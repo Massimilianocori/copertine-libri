@@ -299,3 +299,10 @@ Niente aggiornamenti sul lavoro in corso, sui passaggi o sulle revisioni. A Mass
 Il limite Fable è finito il 27/11 alle 11:00 circa e si azzera il **2/12/2026 alle 20:00 UTC (21:00 in Italia)**. Fino ad allora costruttori, revisori e ricercatori usano il modello normale (opus), con le stesse regole (revisione indipendente ≥ 8,5). Gli agenti Fable fermati si riprendono con SendMessage dopo l'azzeramento solo se il lavoro non è già stato rifatto.
 
 - 27/11/2026: Massimiliano ha comprato il pacchetto da 500 crediti Netlify (5 $). Saldo stimato dopo le 8 pubblicazioni del 27/11: circa 580 fino al 15/12. Avvisarlo di nuovo sotto ~100.
+
+## RICERCA DI BUSINESS NUOVI: PARTIRE DAL MONDO, NON DA NOI (Massimiliano, 28/11/2026)
+«il libro è legato alle visualizzazioni... continui sempre nello stesso cerchio»; «non devi partire da quello che so fare io»; «devi partire come un segugio che trova business come hai fatto all'inizio, il mondo ha opportunità»; «te l'avrò detto cento volte».
+- La ricerca di opportunità (anche la routine serale) parte dai segnali del mondo: domanda nuova o in crescita, leggi e scadenze, mercati con compratori, concorrenti deboli. In qualsiasi settore e paese.
+- NON parte dai nostri siti, dalle loro visite, dai nostri dati, dai libri o dalle competenze di Massimiliano. Idee che dipendono dal traffico dei nostri siti non contano come «idee nuove».
+- Si portano solo opportunità grandi (≥ 3.000 € l'anno nel caso centrale), con numeri misurati; si dice quale regola le blocca e quanto renderebbe toglierla.
+- Errore già fatto più volte: non ripeterlo.
