@@ -1,0 +1,16 @@
+# Scheda: libri «Nuovo TUIR» e «Testo unico IVA» con tavola vecchio → nuovo — 28/11/2026
+
+Da `ricerca-2026-11-28-segugio.md`, 1ª scelta. Decisione che spetta a Massimiliano (linea nuova di libri KDP).
+
+1. Obiettivo in €/visite e come contribuisce al piano: 1.020 / 3.580 / 12.800 € l'anno (prudente / centrale / ottimista) da diritti d'autore KDP. Formula: copie × 5,12 € (60 % × 19,90 ÷ 1,04 − stampa 6,36 € per 480 pagine). Non dipende dalle visite dei nostri siti: il compratore cerca su Amazon.
+2. Dati che giustificano il lavoro: dal 1/1/2027 si applicano 8 testi unici; il TUIR è sostituito dal D.Lgs. 117/2026, l'IVA dal D.Lgs. 10/2026. Ricerche al mese sui riferimenti vecchi (media 2025): «tuir» 12.100, «dpr 633/72» 8.100, «art 51 tuir» 2.900, «art 67 tuir» 2.400; 12 frasi = 34.540. Commercialisti iscritti: 120.424 (2024). Concorrenti: Simone 25-28 € e 85 €, Maggioli 36 € (edizioni 2026). Vendite Amazon: **non lette** (pagina vuota dal server).
+3. Regole fisse che toccano questo lavoro: nessuna vendita diretta (vende Amazon); 0 € di spesa; niente social, niente email; qualità «subito bene» (revisore ≥ 8,5); pubblicazione KDP = la fa solo lui. Fisco: diritti d'autore, ATECO 58.19, come i libri già pubblicati.
+4. Errori già fatti che rischio di ripetere: stime troppo alte (lezione del 10/11: dimezzate tre volte) → si parte da un solo titolo e si misura; numeri di articolo sbagliati (un errore nella tavola rovina il libro) → controllo riga per riga sul testo in Gazzetta; copiare lavoro altrui → la tavola di taxing.it è opera protetta, la nostra si costruisce dal testo ufficiale.
+5. Variabili esterne: decreto correttivo in corso (i numeri possono cambiare: il file KDP si aggiorna in un giorno); strumento ufficiale annunciato dal viceministro, senza data; editori grandi con le edizioni 2027 a febbraio; legge di bilancio 2027 che modifica articoli appena rinumerati.
+6. Cosa NON tocco: nessun sito della rete, nessuna pagina esistente, nessuna affiliazione. Nessun sito nuovo in questa fase.
+7. Come misuro che è fatto bene: tavola di prova su 30 articoli con al massimo 1 errore trovato dal revisore indipendente; poi tavola intera con controllo a campione di 100 righe, 0 errori; copertina e impaginato rivisti ≥ 8,5; ogni pagina cita la Gazzetta e la data di aggiornamento.
+8. Criterio di «fatto» e di stop: **prova entro 48 ore** = (a) Massimiliano fotografa BookBeam su Amazon.it per «codice tributario», «tuir», «testo unico imposte sui redditi», «testo unico iva», «dpr 633» (15 minuti); (b) io consegno la tavola di prova dei 30 articoli. Si costruisce se almeno un titolo simile vende 100 copie al mese o più, oppure se non esiste nessun titolo dedicato al nuovo TUIR. Fatto = libro 1 in vendita entro il 15/12/2026. Stop: meno di 30 copie nei primi 45 giorni di vendita → non si fa il libro IVA e si scrive il motivo.
+9. Costo: 40 ore degli agenti per 2 titoli (22 il primo); 1 ora di Massimiliano (foto + pubblicazione); 0 €.
+10. Dopo: controllo settimanale della Gazzetta per il correttivo (5 minuti, automatico se possibile); a 45 giorni verdetto con le vendite vere; se passa, libro IVA e poi gli altri testi unici (sanzioni, riscossione, registro).
+
+Chiusura: [ ] foto BookBeam · [ ] tavola di prova rivista · [ ] sì di Massimiliano · [ ] libro 1 pubblicato (data) · [ ] verdetto a 45 giorni.

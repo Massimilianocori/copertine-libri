@@ -1,0 +1,16 @@
+# Scheda: libro «Regolamento Macchine 2023/1230» (IT, poi DE ed EN) — 28/11/2026
+
+Da `ricerca-2026-11-28-segugio.md`, 2ª scelta. Decisione che spetta a Massimiliano (linea nuova di libri KDP).
+
+1. Obiettivo in €/visite e come contribuisce al piano: 1.250 / 4.600 / 17.000 € l'anno (prudente / centrale / ottimista) da diritti d'autore KDP. Formula: copie × 8,73 € in Italia (60 % × 24,90 ÷ 1,04 − stampa 5,64 € per 420 pagine), circa 8,4 € all'estero. Centrale = 300 copie IT + 150 DE + 100 EN.
+2. Dati che giustificano il lavoro: dal 20/1/2027 la direttiva 2006/42/CE è sostituita dal regolamento (testo consolidato con il Reg. 2026/1744). Ricerche al mese (2025): it «direttiva macchine» 2.900 (clic 2,19 €), «regolamento macchine» 390; de «maschinenrichtlinie» 4.400, «maschinenverordnung» 1.900. Concorrente letto: Certifico tiene la tavola di concordanza dietro l'abbonamento da 320 € + IVA l'anno; Pilz ha una guida gratis del 2023. Vendite Amazon: **non lette**. Numero dei costruttori: **non misurato**.
+3. Regole fisse che toccano questo lavoro: nessuna vendita diretta (vende Amazon); 0 € di spesa; qualità «subito bene»; pubblicazione KDP = la fa solo lui. Fisco: diritti d'autore, come oggi.
+4. Errori già fatti che rischio di ripetere: stime alte senza misura → prima le foto; dare per ufficiale ciò che è nostro → nel libro il testo EUR-Lex e la tavola dell'allegato XII sono distinti dai nostri riassunti; tradurre a mano un testo che esiste già ufficiale → per DE ed EN si usa il testo EUR-Lex di quella lingua.
+5. Variabili esterne: nuove modifiche al regolamento (pacchetto Omnibus); guide della Commissione in uscita; libri di editori tecnici tedeschi e inglesi (non letti); rinvio della data (oggi nessuna fonte lo dice).
+6. Cosa NON tocco: nessun sito della rete. Nessuna consulenza, nessuna risposta a singoli casi: il libro è una guida.
+7. Come misuro che è fatto bene: revisore indipendente che confronta 50 righe della lista di controllo con l'allegato III su EUR-Lex, 0 errori; avviso chiaro in seconda pagina («fa fede EUR-Lex; non sostituisce la valutazione del fabbricante»); impaginato ≥ 8,5.
+8. Criterio di «fatto» e di stop: **prova entro 48 ore** = (a) Massimiliano fotografa BookBeam: Amazon.it «direttiva macchine», «regolamento macchine»; Amazon.de «maschinenverordnung», «maschinenrichtlinie»; Amazon.co.uk «machinery regulation 2023/1230» (15 minuti); (b) io consegno indice e 10 pagine di prova della lista di controllo. Si costruisce se in almeno un mercato un titolo simile vende 50 copie al mese o più, oppure se non c'è nessun titolo aggiornato al 2026/1744. Fatto = edizione italiana in vendita entro il 20/12/2026 (un mese prima della data). Stop: meno di 20 copie nei primi 45 giorni → niente edizioni DE ed EN.
+9. Costo: 45 ore degli agenti (25 l'italiana, 10 ciascuna le altre); 1 ora di Massimiliano; 0 €.
+10. Dopo: verdetto a 45 giorni; se passa, edizione tedesca (mercato più grande in ricerche) e inglese; controllo mensile di EUR-Lex per modifiche; poi stesso schema per la prossima scadenza tecnica (batterie 18/2/2027) solo se questa rende.
+
+Chiusura: [ ] foto BookBeam · [ ] pagine di prova riviste · [ ] sì di Massimiliano · [ ] edizione IT pubblicata (data) · [ ] verdetto a 45 giorni.
