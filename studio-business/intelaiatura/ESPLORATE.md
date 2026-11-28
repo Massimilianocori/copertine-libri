@@ -1594,3 +1594,26 @@ Tema dato (allargamento di Before You Fly, non fronte nuovo). La domanda sta nel
 | Software fiscale inglese nell'elenco HMRC (circa 460 prodotti nell'elenco IVA, versioni gratuite) | NO (3) | idem |
 | Modelli di conformità con annunci (CMMC clic 37,30 $; E-Rechnung clic 8,64-16,80 €) | NO (4): un cliente costa più di quanto rende | idem |
 | Modelli «Martyn's Law» (12.100) | NO: strumenti gratuiti del governo dal 9-10/11/2026 | idem |
+
+## 28/11/2026 sera — Segugio sui servizi: chi paga già per lavori fatti quasi tutti dall'IA (registro ANAC di settembre 2026, mercati dei freelance, contatti pagati)
+
+Fonte nuova da riusare: file mensili ANAC `cig_csv` e `aggiudicatari_csv` (contratti pubblici con importo e vincitore). Settembre 2026: 39.546 servizi tra 500 e 40.000 €, 93 % affidamento diretto, 40 % via MEPA, 19 % vinti da persone fisiche; solo il 2,7 % mostra una porta aperta nel titolo.
+
+| Idea | Verdetto | File |
+|---|---|---|
+| Fornitore MEPA di servizi fatti dall'IA: verbali di consiglio (10 contratti nel mese, 100.316 €), traduzioni di testi (29-59), contenuti e comunicazione (194, mediana 13.500 €), Amministrazione Trasparente (11) | IN PROVA (6; 0 / 6.000 / 25.000): prima leggere il capitolato MEPA per chi non è in Camera di Commercio; trascrizione = dubbio impresa | ricerca-2026-11-28-sera-segugio-servizi |
+| Vetrine in entrata Malt + Fiverr per agenti IA e automazioni (Fiverr «Claude Code» +938 %, Malt «AI agent» × 60; venditori già presenti non letti, 403) | IN PROVA (5,5; 0 / 3.000 / 15.000): soglia 3 richieste in 30 giorni | idem |
+| Corsi sull'IA per scuole ed enti dagli avvisi pubblici (decreto 219/2025: 99,96 milioni a 2.100 scuole, 122 € l'ora; 137 contratti «IA» nel mese) | IN PROVA (5,5; 0 / 4.000 / 12.200): le scuole chiudono il 31/12/2026, proroga non confermata; sono ore di Massimiliano | idem |
+| Accessibilità dei siti degli enti (24 contratti nel mese, mediana 8.736 €) | NO (4): Eye-Able, OkAccedo, AccessiWay hanno 14 contratti su 22 | idem |
+| Assistente virtuale per il sito del Comune (5.960-9.500 € per 3 anni) | NO (4): tre fornitori a catalogo, prezzi bassi, assistenza continua | idem |
+| Rassegna stampa in abbonamento per enti (8 contratti, mediana 8.734 €) | NO (3,5): licenze dei giornali, 0 persone fisiche tra i vincitori | idem |
+| Servizi fotografici per enti (60 contratti nel mese, 51 % a persone fisiche, mediana 7.440 €) | Nota, non scelta: lavoro in presenza, fotografo = artigiano → Camera di Commercio | idem |
+| Freelancer.com («ai agent» 740 lavori, 36 offerte l'uno, 250 $; «chatbot» 170 offerte; «n8n» 104) | NO (2,5) | idem |
+| Upwork (IA +109 %; gettoni 0,15 $, commissione 0-15 %; offerte per lavoro non lette) | NO adesso (4): candidarsi costa ed è rincorsa di clienti | idem |
+| Programmi USA che pagano a contatto (National Debt Relief 27,50 $, Ethos 55 $, Empower 80 $, Hiscox 25 $) | NO (3,5): servono visite o annunci in perdita | idem |
+| Ricerche con clic caro («cessione del quinto» 40.500 a 7,57 €; «treppenlift kosten» 8.100 a 16,89 €; «hire ai developer» 880 a 66,95 $; gb «ai agency» 12.100 a 22,59 £) | NO (3,5): sito nuovo contro siti forti | idem |
+| Relazione di accessibilità «VPAT» per vendere al governo USA («vpat» 5.400 a 20,55 $) | RISERVA (4,5): serve un sito primo su Google e un tecnico che firma | idem |
+| Persona responsabile GPSR per venditori Amazon extra-UE (150-550 € l'anno a venditore; ricerche 50-320) | NO (3): responsabilità di legge, attività d'impresa | idem |
+| Addestrare l'IA in italiano a ore (Outlier fino a 20 $, Mercor 16-30 $) | NO (3): ore vendute, IA vietata | idem |
+| Taglie sul codice aperto (Algora: 8-158 proposte a taglia) e gare europee TED (588 avvisi di traduzione in UE nel 2026, 9 in Italia, sopra soglia) | NO (2,5) | idem |
+| Esperto valutatore della Commissione europea (450 € al giorno, iscrizione gratuita) | Non è un business: iscrizione facoltativa, 20 minuti | idem |
