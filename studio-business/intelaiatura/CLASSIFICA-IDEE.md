@@ -186,6 +186,11 @@ Colonne: idea · mercato · ricerche/mese misurate · costo per clic · €/anno
 | 164 | Animali in aereo in italiano, tedesco, spagnolo, francese («cane in aereo» 6.600 it, «hund im flugzeug» 2.900 de) | IT, DE, ES, FR, MX | ~27.000 | 0-1,2 € | 5 / 25 / 110 | 15 | 2 | medio | NO (2,5; clic quasi a zero) | fronti-2026-11-18-animali |
 | 165 | Regole sui cani per catena di alberghi (La Quinta, Motel 6, Hampton, Hilton…) con Stay22 | US | ~8.400 (testa «pet friendly hotels» 110.000) | 1-14 $ | 10 / 70 / 350 | 14 | 5 | medio | NO (3; BringFido e Booking padroni) | fronti-2026-11-18-animali |
 | 166 | Assicurazione per animali con copertura in viaggio (nessuna cifra ≥ 50 $ letta: Everypaw «up to £20», PDSA e Pets Best senza cifra) | US, GB | 260 | 9,5 $ | non stimato | – | – | medio | NO (2; domanda quasi nulla) | fronti-2026-11-18-animali |
+| 167 | Guide agli obblighi inglesi 2027 su Amazon UK (fisco digitale per autonomi e proprietari, legge sugli affitti) | GB | 74.000 | 3,56 £ | 400 / 2.800 / manca (l'anno, 3 titoli) | 150 | 19 | non si applica (Amazon) | IN PROVA: foto BookBeam entro il 2/12 (6,5) | ricerca-2026-11-28-business-fuori-dai-siti |
+| 168 | Libro esame cantieri CSCS + serie esami di mestiere USA su Amazon | GB, US | 18.100 + 14.800 | 0,41-4,75 £ | 900 / 3.500 / manca (l'anno, 7 titoli) | 250 | 14 | non si applica | IN PROVA: foto entro il 2/12 (6,5) | ricerca-2026-11-28-business-fuori-dai-siti |
+| 169 | Registri obbligatori per mestiere su Amazon (15 titoli) | IT, GB, DE, US | 14.800 (Fahrtenbuch), 1.000-2.400 gli altri | 0,6-2,4 | 360 / 1.800 / manca | 60 | 30 | non si applica | IN PROVA: foto entro il 2/12 (5,5) | ricerca-2026-11-28-business-fuori-dai-siti |
+| 170 | Plugin WordPress.org per obblighi di legge nuovi | UE, GB | 49.500 (E-Rechnung) | 8,64 € | 100 / 980 / manca | 40 | 25 | non si applica | NO (4,5; copie a 0 installazioni, dubbio fiscale) | ricerca-2026-11-28-business-fuori-dai-siti |
+| 171 | App Atlassian, app d'esame su App Store, software fiscale nell'elenco HMRC | mondo | – | – | 0 / 200-300 / manca | 60-150 | 3 | non si applica | NO (3-3,5; misurato: metà dei venditori singoli a 1 installazione) | ricerca-2026-11-28-business-fuori-dai-siti |
 
 (Da completare con le ricerche in corso: mercati esteri, crescita Visa Income, e tutte le prossime.)
 

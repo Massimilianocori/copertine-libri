@@ -1580,3 +1580,17 @@ Tema dato (allargamento di Before You Fly, non fronte nuovo). La domanda sta nel
 | Stesse pagine in italiano, tedesco, spagnolo, francese («cane in aereo» 6.600, «passaporto cane» 3.600, «hund im flugzeug» 2.900, «volaris mascotas» 1.600) | NO (2,5): clic 0,07-1,2 €; 5 / 25 / 110 | fronti-2026-11-18-animali |
 | Regole sui cani per catena di alberghi (~8.400; «pet friendly hotels» 110.000) con Stay22 | NO (3): BringFido e Booking; 10 / 70 / 350 | fronti-2026-11-18-animali |
 | Pagatori per chi viaggia con animali: assicurazioni (Everypaw «up to £20» su Awin; PDSA, Co-op, Pets Best, Embrace, Figo senza cifra; Trupanion 403), trasporto (PetRelocation nessun programma; Starwood non letto), TrustedHousesitters (serve 5.000 visite al mese), CitizenShipper (senza cifra), Amazon trasportini ~3 % | Non è un'idea: nessuna cifra ≥ 50 $ letta; unico candidato K9 Jets | fronti-2026-11-18-animali |
+
+## 28/11/2026 — Business fuori dai siti: negozi con i clienti già dentro (obblighi 2027, negozi di software e di app, esami di mestiere)
+
+| Idea | Verdetto | File |
+|---|---|---|
+| Guide agli obblighi inglesi 2027 su Amazon UK («making tax digital» 74.000; 1.077.000 obbligati dal 6/4/2027) | IN PROVA (6,5; 400 / 2.800 con 3 titoli): 3 foto BookBeam entro il 2/12 | ricerca-2026-11-28-business-fuori-dai-siti |
+| Libro per l'esame dei cantieri inglesi CSCS («cscs mock test» 18.100, oltre 500.000 prove l'anno) + serie esami di mestiere USA | IN PROVA (6,5; 500 / 1.900; con serie 900 / 3.500): 3 foto entro il 2/12 | idem |
+| Registri obbligatori per mestiere (HACCP per pizzeria, antincendio, fire log book, Fahrtenbuch) | IN PROVA (5,5; 360 / 1.800 con 15 titoli): 3 foto entro il 2/12 | idem |
+| Plugin WordPress.org per obblighi nuovi (pulsante di recesso: nuovi arrivati 300-2.000 negozi; E-Rechnung, Verifactu, KSeF, passaporto prodotto, CRA, PPWR, abbonamenti UK già pieni di copie a 0) | NO (4,5; 100 / 980): licenze = dubbio fiscale; Verifactu no legale | idem |
+| App Atlassian (4.000 app lette: venditori con una sola app, metà a 1 installazione, 8 % a 100) | NO (3,5; 0 / 300) | idem |
+| App d'esame su App Store (34a, patenti nautiche, pesca, SIA, CDL: capi con migliaia di recensioni, copie 2026 a 0) | NO (3,5; 0 / 200; 99 $ l'anno) | idem |
+| Software fiscale inglese nell'elenco HMRC (circa 460 prodotti nell'elenco IVA, versioni gratuite) | NO (3) | idem |
+| Modelli di conformità con annunci (CMMC clic 37,30 $; E-Rechnung clic 8,64-16,80 €) | NO (4): un cliente costa più di quanto rende | idem |
+| Modelli «Martyn's Law» (12.100) | NO: strumenti gratuiti del governo dal 9-10/11/2026 | idem |
