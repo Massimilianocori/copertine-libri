@@ -88,6 +88,7 @@ Una riga al giorno, scritta dal riassunto delle 08:12. Previsto = stima centrale
 | 26/11/2026 | 37.035 | invariato: notte di recupero e correzioni (Visa, BYF, EsameB1 rivisti 9,0/9,0/8,8; 13 siti corretti; 4 pagine /esempi/ e /iscrizione/ su EsameB1), nessuna sezione nuova con stima propria | 173 (25/11; 24/11: 166) · clic libro B1: 2 | 0 |
 | 27/11/2026 | 214 / 724 (12 mesi, prudente / centrale, piano del 26/11) | online il 26/11: EsameB1 /esempi/celi-2/, /prova-b1-online/ con la prova di domanda del Pass (0 clic sul prezzo il 26/11, tolto il nostro clic di prova); Visa: elenco SELT del 20/11 e DTV riletti (giro del lunedì saltato, rifatto oggi) | 168 (26/11; 25/11: 173) · clic libro B1: 0 | 0 |
 | 28/11/2026 | 214 / 724 (12 mesi, prudente / centrale, piano del 26/11; invariato: nessun dato misurato nuovo) | online il 27/11: Cruise Scores focolai per compagnia/anno e classifica 184 navi; Tourist Tax Canarie (5 pagine) e Hawaii, New York, Manchester, Liverpool, Galles; Italy Strikes 13 aeroporti (26 pagine); contatore clic su 544 link di affiliazione (esce con le prossime pubblicazioni) | 117 (27/11; 26/11: 168) · clic libro B1: 2 | 0 |
+| 29/11/2026 | 214 / 724 (12 mesi, prudente / centrale, piano del 26/11; invariato) | online il 28/11: EsameB1 riquadro «avvisami» libro CILS; fonti oltre 45 giorni rilette (Italy Strikes, FHA dati HUD del 28/11); EsamiDiStato chiuso (404 controllato); contatore clic affiliazioni attivo su 4 siti | 109 (28/11; 27/11: 117) · clic libro B1: 0 | 0 |
 
 ## 2b. Stima dei ricavi a 18 mesi (14/10/2026, aggiornata il 17/10 con FloodCost, rifiuti visti, navi e FHA). Sono stime, non numeri: si rifanno con i dati veri.
 
@@ -336,6 +337,11 @@ HelloSafe, formato del link (7/11): il link breve `https://atlas.hellosafe.com/r
 - **visaincomechecker.com** −40 %: solo Google (159 → 15 visite a settimana dal 16-21/11, su tutte le sezioni); ChatGPT stabile (~110 a settimana). Tecnica a posto (813 URL 200, 1.073 vecchi 301). Ipotesi: rivalutazione di Google sul dominio nuovo (aggiornamento principale 10-24/11). Azioni: dati di settembre su 110 pagine e link stessa nazionalità (27/11); dal 10/12 pagine «citabili». File: PIANO-VISITE-VISA-CCNL-2026-11-27.md.
 - **pagaccnl.com** −73 %: solo Google, crollo in un giorno (21/11), nessuna nostra pubblicazione tra 14 e 25/11. Azioni: lastmod vero per pagina, strumento annuncio, 12 pagine preavviso e tredicesima (27/11).
 Prossima misura: lunedì 30/11 (indicatore del recupero) e ogni mattina.
+
+**29/11/2026 — salute.py: 0 errori, 6 avvisi, 3 allarmi visite (Visa, BYF, pagaccnl: già indagati il 27/11).**
+- Settimana: EsameB1 409 / 393 (+4 %), Visa 302 / 312 (−3 %, il calo si ferma), BYF 219 / 257 (−15 %), pagaccnl 15 / 125. Cruise 15 / 38 (sotto la soglia d'allarme, stessa causa Google).
+- Fonti della rete per giorno: ChatGPT stabile 44-55 al giorno; Google 30-38 (21-24/11) → 16-20 (27-28/11); diretto giù nel fine settimana. EsameB1 giornaliero 73 → 40 → 30 (giovedì → sabato): effetto fine settimana più Google; ricontrollo lunedì 30/11.
+- Avvisi: inflation rigenerato e pubblicato (prezzi EIA del 26/11). I 4 avvisi «letto il 10/10» restano nella lista da leggere a mano (fonti bloccate a un client semplice, tentativo del 28/11 scritto nei dati). Registro scioperi del Ministero non raggiungibile dal 23/10 (riserva cgsse in uso).
 
 **28/11/2026 — salute.py: 0 errori, 11 avvisi, 3 allarmi visite (Visa, BYF, pagaccnl: già indagati il 27/11, nessuna causa nuova).**
 - Settimana (ultimi 7 giorni / 7 prima): EsameB1 426 / 400 (+7 %), Visa 275 / 359 (−23 %), BYF 216 / 278 (−22 %), pagaccnl 17 / 135 (−87 %).
