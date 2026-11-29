@@ -1617,3 +1617,5 @@ Fonte nuova da riusare: file mensili ANAC `cig_csv` e `aggiudicatari_csv` (contr
 | Addestrare l'IA in italiano a ore (Outlier fino a 20 $, Mercor 16-30 $) | NO (3): ore vendute, IA vietata | idem |
 | Taglie sul codice aperto (Algora: 8-158 proposte a taglia) e gare europee TED (588 avvisi di traduzione in UE nel 2026, 9 in Italia, sopra soglia) | NO (2,5) | idem |
 | Esperto valutatore della Commissione europea (450 € al giorno, iscrizione gratuita) | Non è un business: iscrizione facoltativa, 20 minuti | idem |
+
+| 29/11/2026 | MEPA servizi IA, Malt/Fiverr agenti IA, corsi IA per scuole, libri-scadenza 2027 (TUIR, Macchine, MTD UK, CSCS, registri) | scartate da Massimiliano: «non sono idee buone» |
