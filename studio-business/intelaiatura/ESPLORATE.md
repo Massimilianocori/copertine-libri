@@ -1619,3 +1619,22 @@ Fonte nuova da riusare: file mensili ANAC `cig_csv` e `aggiudicatari_csv` (contr
 | Esperto valutatore della Commissione europea (450 € al giorno, iscrizione gratuita) | Non è un business: iscrizione facoltativa, 20 minuti | idem |
 
 | 29/11/2026 | MEPA servizi IA, Malt/Fiverr agenti IA, corsi IA per scuole, libri-scadenza 2027 (TUIR, Macchine, MTD UK, CSCS, registri) | scartate da Massimiliano: «non sono idee buone» |
+
+## Segugio col metodo dell'inizio — 29/11/2026
+Da `ricerca-2026-11-29-segugio-metodo-inizio.md`. Cancello nuovo (errore n. 10): almeno 3 risultati deboli nei primi 10, domanda precisa, ChatGPT senza una risposta buona. 142 frasi misurate, 27 ricerche sui risultati. Stime dai nostri siti simili: 150 / 450 visite a settimana.
+
+| Idea | Verdetto | File |
+|---|---|---|
+| Inglese B2 per restare nel Regno Unito dal 26/3/2027 (circa 23.800 ricerche; pagine ferme a B1, risposte sbagliate) | PASSA (7; 75 / 660 €): sito nuovo entro il 3/12 | ricerca-2026-11-29-segugio-metodo-inizio |
+| Examen civique Francia: centri, prezzi, date per città (frase 404; 60+ suggerimenti; prezzo per centro non pubblicato da nessuno) | PASSA (6,5; 75 / 660) con test fonti 20 su 30 centri; sui quiz 5 siti piccoli già forti | idem |
+| Medborgarskapsprov Svezia (primo esame 15/8/2026, 875 persone; 2.000 corone dal 2027; hurbra.se primo) | PASSA (6; 75 / 660): rischio lingua | idem |
+| SNAP: che cosa non si compra, Stato × prodotto (22 Stati; circa 42.000 ricerche) | RISERVA (4,5; 13 / 65): Propel forte, ChatGPT risponde già | idem |
+| Inglese per camionisti USA (1.100 ricerche; risultati deboli) | RISERVA (4,5): domanda piccola | idem |
+| Esame di cittadinanza Finlandia (dal 1/3/2027) | RISERVA (5): riguardare quando esce il materiale Migri | idem |
+| Calcolatore «earned settlement» UK | NO (3,5): 6 calcolatori già online, regole non in vigore | idem |
+| No tax on tips per mestiere (90.500 a 14,47 $), straordinari detassati (6.600), prestito auto deducibile dal telaio (2.900) | NO (2-3): IRS, NHTSA e marchi grandi | idem |
+| Prestiti studenteschi RAP (60.500), test di cittadinanza USA 128 domande (60.500 + 40.500), cittadinanza canadese e italiana per discendenza (4.400; 14.800) | NO (2,5-3): ufficiali chiari, studi legali | idem |
+| 8ª commissione paghe India (110.000 a 0,02 $), Verifactu (18.100), calcolo pensione IT/ES/FR (27.100; 18.100; 49.500) | NO (2-3) | idem |
+| Targa del monopattino IT (circa 20.000 a 0,07 €), baliza V16 ES, kei truck USA, punteggio ATA, semestre filtro, mutuo a 50 anni, dazi d'importazione, «professional degree», PGWP Canada, HECS Australia, servizio militare tedesco 2027 | NO (1-3) | idem |
+| Esami di cittadinanza già vecchi (Life in the UK 135.000, Einbürgerungstest 60.500, CCSE, inburgering) | NO (2,5): il buco è l'esame nuovo, non quello vecchio | idem |
+| Riconfermati NO: Medicaid lavoro (12.100 a 11,75 $), IRMAA 2027, invalidità veterani (135.000), Trump accounts, attese esame di guida UK, Renters' Rights | NO | idem |
