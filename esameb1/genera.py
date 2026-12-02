@@ -934,8 +934,8 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
     elif "<!--cit-->" in corpo:
         raise SystemExit(f"{percorso}: segnaposto <!--cit--> in una pagina che non è in dati/citabile.json")
     if "<!--pass-->" in corpo:
-        corpo = corpo.replace("<!--pass-->", riquadro_pass(rel, qui=True))
-    elif percorso.startswith("esempi/") and percorso.split("/")[1] not in PASS_ESCLUSE:
+        corpo = corpo.replace("<!--pass-->", riquadro_pass(rel, qui=True) if PASS_ACCESO else "")
+    elif PASS_ACCESO and percorso.startswith("esempi/") and percorso.split("/")[1] not in PASS_ESCLUSE:
         i_pass = fine_primo_blocco_di_contenuto(corpo)
         corpo = corpo[:i_pass] + "\n" + riquadro_pass(rel) + corpo[i_pass:]
     if chiave_cit in LIBRO_CILS_PRIMA:
@@ -1192,6 +1192,10 @@ CSS_PASS = (".pass{margin:22px 0 8px;border:2px solid var(--brand)}"
 JS_PASS = ("(function(){var b=document.querySelector('[data-pass-apri]'),p=document.getElementById('pass-pannello');if(!b||!p)return;"
            "b.addEventListener('click',function(){p.hidden=false;b.setAttribute('aria-expanded','true');"
            "try{p.focus({preventScroll:true});p.scrollIntoView({block:'nearest'});}catch(e){}});})();")
+
+
+# 2/12/2026, Massimiliano: «è inutile mettere il pass se ancora non va bene» → riquadro spento finché il sito non riparte.
+PASS_ACCESO = False
 
 
 def riquadro_pass(rel, qui=False):

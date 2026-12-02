@@ -413,7 +413,7 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia):
             if not x or x.group(1) != voce[nome]:
                 err.append(f"{rel}: {nome} cambiato rispetto a dati/citabile.json (se il cambio è voluto, aggiorna lì la voce «{nome}»)")
         # g) Pass, libro, pubblicità
-        if h.count('id="pass"') != (0 if rel.split("/")[1] in ("a1", "a2", "b2", "c1", "c2") else 1):
+        if h.count('id="pass"') != (0 if (not genera.PASS_ACCESO or rel.split("/")[1] in ("a1", "a2", "b2", "c1", "c2")) else 1):
             err.append(f"{rel}: riquadro del Pass assente, doppio o comparso dove non c'era")
         if rel not in ("esempi/a2/", "esempi/b2/") and 'data-libro-proprio="si"' not in h:  # A2 e B2 non hanno mai avuto il riquadro del libro
             err.append(f"{rel}: riquadro del libro sparito")
@@ -524,7 +524,7 @@ def controlli_libro_cils(err, registro, sotto_soglia):
         if genera._parole_main(h) != genera._parole_main(senza) or genera.parole_principali(m_main(h)) != genera.parole_principali(m_main(senza)):
             err.append(f"{rel}: il riquadro del libro CILS entra nella misura delle parole della pubblicità")
         # /risultati/cils/ non ha mai avuto il riquadro del libro 1
-        if (not rel.startswith("risultati/") and 'data-libro-proprio="si"' not in senza) or (rel.startswith("esempi/") and senza.count('id="pass"') != 1):
+        if (not rel.startswith("risultati/") and 'data-libro-proprio="si"' not in senza) or (rel.startswith("esempi/") and senza.count('id="pass"') != (1 if genera.PASS_ACCESO else 0)):
             err.append(f"{rel}: con il riquadro del libro CILS è sparito il riquadro del libro 1 o quello del Pass")
     for rel in PAGINE_LIBRO_CILS:
         if not (SITO / rel).exists():

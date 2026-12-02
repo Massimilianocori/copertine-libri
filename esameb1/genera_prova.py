@@ -455,7 +455,7 @@ def controlli(G):
     dom = re.findall(r'<fieldset data-giusta="([abcvf])" data-parte="([123])">(.*?)</fieldset>', h, re.S)
     if len(dom) != 24 or any(f'value="{g}"' not in corpo for g, _, corpo in dom):
         raise SystemExit("prova B1 online: servono 24 domande, ognuna con la sua risposta giusta tra le opzioni")
-    if "non è un esame ufficiale" not in h or h.count('id="pass"') != 1:
+    if "non è un esame ufficiale" not in h or h.count('id="pass"') != (1 if getattr(G, "PASS_ACCESO", True) else 0):
         raise SystemExit("prova B1 online: manca l'avviso «non è un esame ufficiale» o il riquadro del Pass non è uno solo")
     prova = h[h.find('<section class="prova"'):h.find('id="prova-esito"')]
     if "unistrasi.it" in prova or "unistrapg.it" in prova or "uniroma3.it" in prova or "dante.global" in prova:
