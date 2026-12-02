@@ -284,14 +284,25 @@ def eta_copia_cgsse(righe, adesso):
     a oggi + 30, più il giorno in corso); limite ETA_MAX_ORE_FILE, cioè serve uno sciopero a 29-30 giorni da oggi
     (in caso di dubbio non si usa)."""
     import os
-    try:
-        req = urllib.request.Request(URL_COMMIT_CGSSE, headers={"User-Agent": UA, "Accept": "application/vnd.github+json"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            quando = json.loads(r.read())[0]["commit"]["committer"]["date"]
+    quando, errore = None, None
+    intestazioni = {"User-Agent": UA, "Accept": "application/vnd.github+json"}
+    if os.environ.get("GITHUB_TOKEN"):  # nell'Action, se il workflow lo passa: niente limite delle 60 richieste/ora per IP
+        intestazioni["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    for tentativo in range(3):  # 2/12/2026: l'API a volte non risponde dal runner; 3 tentativi prima di arrendersi
+        try:
+            req = urllib.request.Request(URL_COMMIT_CGSSE, headers=intestazioni)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                quando = json.loads(r.read())[0]["commit"]["committer"]["date"]
+            break
+        except Exception as e:  # noqa: BLE001
+            errore = e
+            if tentativo < 2:
+                __import__("time").sleep(20 * (tentativo + 1))
+    if quando:
         come = "ultimo commit del file (API GitHub)"
-    except Exception as e:  # noqa: BLE001
+    else:
         quando = os.environ.get("CGSSE_AGGIORNATA_IL")
-        come = f"CGSSE_AGGIORNATA_IL (API GitHub non raggiungibile: {str(e)[:80]})"
+        come = f"CGSSE_AGGIORNATA_IL (API GitHub non raggiungibile: {str(errore)[:80]})"
     if quando:
         t = datetime.fromisoformat(quando.replace("Z", "+00:00"))
         t = t if t.tzinfo else t.replace(tzinfo=ROMA)
