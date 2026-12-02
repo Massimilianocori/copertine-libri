@@ -338,6 +338,13 @@ HelloSafe, formato del link (7/11): il link breve `https://atlas.hellosafe.com/r
 - **pagaccnl.com** −73 %: solo Google, crollo in un giorno (21/11), nessuna nostra pubblicazione tra 14 e 25/11. Azioni: lastmod vero per pagina, strumento annuncio, 12 pagine preavviso e tredicesima (27/11).
 Prossima misura: lunedì 30/11 (indicatore del recupero) e ogni mattina.
 
+**2/12/2026 sera — ripresa dopo la pausa. salute.py: 0 errori, 16 avvisi (quasi tutti routine saltate nella pausa), 2 allarmi (Visa, pagaccnl).**
+- Settimana (ultimi 7 giorni / 7 prima): EsameB1 485 / 402 (+21 %), BYF 233 / 215 (+8 %, allarme chiuso), Visa 256 / 287 (−11 %), pagaccnl 16 / 60.
+- Rete al giorno: 24/11 165 · 25/11 171 · 26/11 168 · 27/11 117 · 28/11 109 · 29/11 144 · 30/11 218 · 1/12 191 · 2/12 162 (parziale). Google: 38-39 (24-25/11) → 16-20 (27-28/11) → 40 (30/11 e 1/12): risalito al livello del 24-25/11. ChatGPT 49-70 al giorno.
+- Fatto: Italy Strikes pubblicato prima dello sciopero del 4/12 (adesioni CGSSE, fasce, avviso ATM letto), IndexNow; EsameB1 sedi e calendari riletti (CERT.IT 2027 uguale), pubblicato; FHA rigenerato; aste aggiornate; Action Italy Strikes: 3 tentativi sull'API GitHub (falliva 1 volta su 3).
+- Sfoltimento BYF del 2/12: RINVIATO al 9/12 con l'indicatore della settimana 30/11-6/12. Motivo: Google è risalito dal 29/11 e BYF è uscito dall'allarme; cambiare la struttura adesso rischia di disturbare il recupero (STRATEGIA-RECUPERO: niente sfoltimento senza dati).
+- Milpay: va.gov ha le tabelle «Effective December 1, 2026», ma il sito ha 0 visite da sempre e i primi risultati sono va.gov (errore n. 10): nessun lavoro, verdetto il 10/12.
+
 **29/11/2026 — salute.py: 0 errori, 6 avvisi, 3 allarmi visite (Visa, BYF, pagaccnl: già indagati il 27/11).**
 - Settimana: EsameB1 409 / 393 (+4 %), Visa 302 / 312 (−3 %, il calo si ferma), BYF 219 / 257 (−15 %), pagaccnl 15 / 125. Cruise 15 / 38 (sotto la soglia d'allarme, stessa causa Google).
 - Fonti della rete per giorno: ChatGPT stabile 44-55 al giorno; Google 30-38 (21-24/11) → 16-20 (27-28/11); diretto giù nel fine settimana. EsameB1 giornaliero 73 → 40 → 30 (giovedì → sabato): effetto fine settimana più Google; ricontrollo lunedì 30/11.
