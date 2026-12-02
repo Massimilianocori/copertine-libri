@@ -1638,3 +1638,22 @@ Da `ricerca-2026-11-29-segugio-metodo-inizio.md`. Cancello nuovo (errore n. 10):
 | Targa del monopattino IT (circa 20.000 a 0,07 €), baliza V16 ES, kei truck USA, punteggio ATA, semestre filtro, mutuo a 50 anni, dazi d'importazione, «professional degree», PGWP Canada, HECS Australia, servizio militare tedesco 2027 | NO (1-3) | idem |
 | Esami di cittadinanza già vecchi (Life in the UK 135.000, Einbürgerungstest 60.500, CCSE, inburgering) | NO (2,5): il buco è l'esame nuovo, non quello vecchio | idem |
 | Riconfermati NO: Medicaid lavoro (12.100 a 11,75 $), IRMAA 2027, invalidità veterani (135.000), Trump accounts, attese esame di guida UK, Renters' Rights | NO | idem |
+
+## 2/12/2026 sera — Segugio partendo da come si incassa (negozi con un solo pagatore, premi, fondi)
+Da `ricerca-2026-12-02-sera-segugio-incasso.md`. Misure: elenco pubblico di Apify (125.894 programmi, 7.045 sviluppatori), elenco pubblico di Devpost (51 concorsi online aperti, 540 chiusi dal 20/5 al 30/11/2026), 8 regolamenti letti, 12 frasi su seodata. Nessuna idea a 3.000 € centrali: nessuna scheda.
+
+| Idea | Verdetto | File |
+|---|---|---|
+| Premi dei concorsi online per sviluppatori (Devpost: 32 concorsi aziendali in 6,5 mesi, 1.472.250 $, 263 premi, 288.732 iscrizioni, 5,10 $ per iscritto; aperti oggi 499.000 $ in 9 concorsi) | RISERVA (5,5; 500 / 2.600 / 9.300 €): manca il numero dei progetti consegnati (403 non aggirato; un solo dato, 8,7 %); passa sopra 3.000 € solo se è sotto il 7 %; fisco del premio da chiedere al CAF | ricerca-2026-12-02-sera-segugio-incasso |
+| Negozio Apify con soli dati pubblici e ufficiali (18.145 programmi, 0,74 utenti-mese l'uno, 1,5 % degli utenti del negozio) | NO (5; 800 / 2.300 / 8.000): mediana degli sviluppatori 0 utenti; negozio cresciuto da 8.000 a 125.894 programmi in 13 mesi | idem |
+| Negozio Apify con raccolta da reti sociali e portali (59 % degli utenti; LinkedIn 36,9 utenti a programma; 8.000 € centrali con 150 programmi) | NO: rischio legale e privacy a nome di una persona fisica | idem |
+| Server MCP a pagamento dentro Apify (1.525 programmi, 958 utenti-mese) | NO | idem |
+| Torneo dei robot di previsione Metaculus FutureEval (50.000 $ a stagione, 3 l'anno, 111 robot esterni, 7 hobbisti nei primi 10) | RISERVA (4,5; 0 / 1.160 / 6.000) | idem |
+| Giochi nel browser su CrazyGames (60 % della pubblicità, 35 milioni di utenti) e Poki (1.000 giochi scelti, 50 %) | NO per ora (3,5-4): nessun guadagno per gioco letto, «mediana vicina a zero»; fisco buono (licenza di opera dell'ingegno) | idem |
+| Negozio delle app di Wix (100 % il primo anno, poi 80 %; «wix apps» 2.400 ricerche a 7,87 $) | RISERVA (4,5): guadagni dei singoli e numero di app non trovati, da misurare | idem |
+| Temi Shopify (85 %); Setapp (70 % a uso; negozio iPhone UE chiuso a febbraio 2026); negozio Unity (filtro contro l'IA in arrivo); gare Kaggle e ARC Prize | NO (2-3,5) | idem |
+| Fondo sviluppatori di Reddit (fino a 167.000 $ per app; 163.000 $ pagati a novembre 2025) | NO: rete sociale; programma valido fino al 31/7/2026, stato di oggi non letto | idem |
+| Teachers Pay Teachers (vieta l'IA dal 15/10/2026); modelli n8n a pagamento («zero vendite»); app dentro ChatGPT (vendite digitali vietate); audiolibri KDP con voce sintetica (ancora solo USA) | NO | idem |
+| Elenchi a pagamento («directory»: OpenAlternative 6.500 $ al mese) | NO (3,5): dipende dalle visite | idem |
+| Fondi NLnet per software libero (fondo principale chiuso l'1/6/2026) | NO (3) | idem |
+| Concorsi singoli: Twilio Voice AI (30.000 $, 10 premi, 419 iscritti al 2° giorno, fino al 25/1/2027), Codegeist Atlassian (120.000 $, 6.980 iscritti, fino al 22/12/2026), RevenueCat Shipaton (740.000 $, serve un'app nei negozi), Google Deck the Pixels (Italia esclusa) | dentro la riserva dei concorsi | idem |
