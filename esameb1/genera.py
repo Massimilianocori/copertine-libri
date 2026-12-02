@@ -24,8 +24,7 @@ SITO = RADICE / "sito"
 URL_SITO = "https://esameb1.eu"  # cambiare qui se il nome del sito su Netlify è diverso
 NOME = "EsameB1"
 ALTRI_SITI = [  # blocco "Altri strumenti utili" in fondo a ogni pagina (URL dal genera.py dell'altro sito)
-    ("https://esamidistato.netlify.app/", "EsamiDiStato",
-     "date, scadenze e sedi degli esami di Stato per l'abilitazione professionale (ingegnere, psicologo, commercialista, avvocato e altre), prese dalle ordinanze ufficiali."),
+    # EsamiDiStato tolto il 2/12/2026: sito chiuso il 28/11 (link rotto in fondo a ogni pagina)
     ("https://italy-strikes-today.netlify.app/it/", "Scioperi dei trasporti in Italia oggi e domani",
      "treni, aerei e mezzi pubblici, dal registro ufficiale del Ministero."),
 ]
