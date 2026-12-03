@@ -1,8 +1,8 @@
 {
 "_nota": "Generato da raccolta/h1b.py: non modificare a mano (i valori letti a mano stanno in LETTURE dentro lo script). Fonti: OFLC (DOL), BLS OEWS maggio 2025, Federal Register, lette il giorno indicato.",
-"generato_il": "2026-11-07",
-"letto_il": "2026-11-07",
-"impronta": "95c1abd154a87c019921",
+"generato_il": "2026-12-03",
+"letto_il": "2026-12-03",
+"impronta": "997cda3a3b0ecc7c14da",
 "domanda": {
 "data": "2026-11-07",
 "metodo": "https://suggestqueries.google.com/complete/search?client=firefox&gl=<us|in>&hl=en&q=…",
@@ -516,7 +516,7 @@
 "byte": 12652309,
 "sha256": "edc01f64e2f805efe577337935e5c664adbd93d3135750aff8015fefe805f08f",
 "last_modified": "Wed, 01 Jul 2026 15:13:13 GMT",
-"letto_il": "2026-11-07",
+"letto_il": "2026-12-03",
 "file": {
 "ALC_Export.csv": {
 "sha256": "54115f7bf1230b41a609c78d9756d97250f21bb3330ea5645d1c06b38ccd4396",
@@ -546,7 +546,7 @@
 "titolo": "OFLC Wage Data Downloads",
 "http": 200,
 "sha256": "dc01c965da24cb3ce996cc69a550fa02eac675183646efa980cb631561f4a1d4",
-"letto_il": "2026-11-07"
+"letto_il": "2026-12-03"
 },
 "oflc_ricerca": {
 "url": "https://flag.dol.gov/wage-data/wage-search",
@@ -555,7 +555,7 @@
 "http": 200,
 "script": "https://flag.dol.gov/wage-search/static/js/main.js",
 "sha256": "d62bdf1c186450938028fd46764ab3cf507f54876f4f23e46db7f8fc366df33e",
-"letto_il": "2026-11-07"
+"letto_il": "2026-12-03"
 },
 "bls_aree": {
 "url": "https://www.bls.gov/oes/special-requests/oesm25ma.zip",
@@ -566,7 +566,7 @@
 "byte": 39932338,
 "sha256": "cc3e6fa80edf64ab8fd0e8a6472ef1b513a6bcaef2f5018e9649c485793b0b99",
 "last_modified": "Fri, 15 May 2026 13:24:05 GMT",
-"letto_il": "2026-11-07"
+"letto_il": "2026-12-03"
 },
 "bls_nazionale": {
 "url": "https://www.bls.gov/oes/special-requests/oesm25nat.zip",
@@ -577,7 +577,7 @@
 "byte": 279525,
 "sha256": "b5855a37f3e03e779f6fbf173d3bbc94aeeff33426aef32fa95ce6d025bab1af",
 "last_modified": "Fri, 15 May 2026 13:12:23 GMT",
-"letto_il": "2026-11-07"
+"letto_il": "2026-12-03"
 }
 },
 "federal_register": {
@@ -593,7 +593,7 @@
 "abstract": "The U.S. Department of Homeland Security (DHS) is amending its regulations governing the process by which U.S. Citizenship and Immigration Services (USCIS) selects H-1B registrations for unique beneficiaries for filing of H-1B cap-subject petitions (or H-1B petitions for any year in which the registration requirement is suspended). Through this rule, DHS is implementing a weighted selection process that will generally favor the allocation of H-1B visas to higher-skilled and higher-paid aliens, while maintaining the opportunity for employers to secure H-1B workers at all wage levels, to better serve the congressional intent for the H-1B program. This rule will be effective in time for the FY 2027 registration season.",
 "document_number": "2025-23853",
 "sha256_pdf": "eeace0622e4a644ea761b9d77c999db1867c8311d2340079c1bc8597b40ab80b",
-"letto_il": "2026-11-07"
+"letto_il": "2026-12-03"
 },
 "proclamazione": {
 "title": "Restriction on Entry of Certain Nonimmigrant Workers",
@@ -607,7 +607,7 @@
 "abstract": null,
 "document_number": "2026-19554",
 "sha256_pdf": "bdaae164891e3ed0ef170ca55ea8dc7e9a284048fc71086ed2793b1d93584034",
-"letto_il": "2026-11-07"
+"letto_il": "2026-12-03"
 },
 "tassa": {
 "title": "Fee for Certain H-1B Petitions",
@@ -621,7 +621,7 @@
 "abstract": "The Department of Homeland Security (DHS) proposes to establish a $103,265 fee, payable at the time of filing, for all H-1B cap-subject petitions, including those eligible for the advanced degree exemption, which would be imposed in addition to all other applicable fees or payments. This fee would serve as a dedicated revenue mechanism to help recover a portion of the federal government's costs of administering the lawful immigration system, including activities carried out by DHS, the U.S. Department of Justice (DOJ), the U.S. Department of State (DOS), and the U.S. Department of Labor (DOL).",
 "document_number": "2026-17324",
 "sha256_pdf": "6f07decc4561873d1dc81aec2e73a57c901259cf1701baf0897f4acc945eaef2",
-"letto_il": "2026-11-07"
+"letto_il": "2026-12-03"
 },
 "salari_dol": {
 "title": "Improving Wage Protections for the Temporary and Permanent Employment of Certain Foreign Nationals in the United States",
@@ -635,7 +635,7 @@
 "abstract": "The Department of Labor (DOL or the Department) is issuing this Notice of Proposed Rulemaking (NPRM) to solicit comments and public input regarding its proposal to revise Employment and Training Administration (ETA) regulations governing the prevailing wages for employment opportunities that United States (U.S.) employers seek to fill with alien workers on a permanent or temporary basis through certain EB-2 and EB-3 employment-based immigrant visas via the Permanent Labor Certification (PERM) program or through H-1B, H-1B1, or E-3 nonimmigrant visas. Specifically, DOL is proposing to amend its regulations governing the PERM program and Labor Condition Applications (LCAs) to incorporate changes to the computation of wage levels under the Department's four-tiered prevailing wage structure based on the Occupational Employment and Wage Statistics (OEWS) wage survey administered by the Department's Bureau of Labor Statistics (BLS). These proposed revisions aim to better align prevailing wage levels with the wages paid to U.S. workers who are similarly employed in the occupation and area of intended employment. The Department's proposed revisions also seek to strengthen program integrity by reducing the incentive for employers to use these programs to replace, rather than supplement, U.S. workers by employing lower-paid alien workers. In addition, the revision would enable the Department to more effectively ensure that the employment of immigrant and nonimmigrant workers admitted or otherwise provided one of the covered statuses does not adversely affect the wages and working conditions of U.S. workers.",
 "document_number": "2026-06017",
 "sha256_pdf": "399974e859b7cce67de5fda6613609e99d735e25cbd65e3d8205715c6b1ab405",
-"letto_il": "2026-11-07"
+"letto_il": "2026-12-03"
 }
 },
 "aree": {

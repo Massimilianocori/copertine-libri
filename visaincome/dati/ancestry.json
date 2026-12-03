@@ -1,8 +1,8 @@
 {
 "_nota": "Generato da raccolta/ancestry.py: non modificare a mano. naz: nazionalità -> anno della decisione -> M (richiedenti principali) / D (familiari) = [concessi, rifiutati, ritirati, decaduti], trimestri dell'anno presenti nel file. Home Office e GOV.UK: OGL v3.0.",
-"generato_il": "2026-11-27",
-"letto_il": "2026-11-27",
-"impronta": "69d66768621ed38dae92",
+"generato_il": "2026-12-03",
+"letto_il": "2026-12-03",
+"impronta": "26f25793bda2b02aeabd",
 "domanda": {
 "data": "2026-11-05",
 "metodo": "https://suggestqueries.google.com/complete/search?client=firefox&gl=<Paese>&hl=en&q=…",
@@ -249,7 +249,7 @@
 "titolo": "UK Ancestry visa",
 "aggiornata": "2015-02-26",
 "sha256": "01fb5c4156ce564d06ac085e005adef8d5be91500220270ec69b4f7d0b9ed8b6",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-03",
 "licenza": "Open Government Licence v3.0"
 },
 "ho": {
@@ -260,7 +260,7 @@
 "formato": "XLSX",
 "byte": 33477183,
 "sha256": "e43c612005bca999558b8f0b9eca069e7f9c316c77b50816b79171a81bd28004",
-"scaricato_il": "2026-11-27",
+"scaricato_il": "2026-12-03",
 "pubblicato": "26 November 2026",
 "prossimo": "25 February 2027",
 "periodo": "Year ending September 2026",

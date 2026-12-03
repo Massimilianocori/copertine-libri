@@ -1,8 +1,8 @@
 {
 "_nota": "Generato da raccolta/infermieri.py: non modificare a mano (i valori letti a mano stanno in LETTURE dentro lo script). NMC: registro e nuovi iscritti per Paese di formazione (citati come fatti); Irlanda: JQ06, CC BY 4.0; GOV.UK e Home Office: OGL v3.0; OMS: lista 2023 (la 2026 non è pubblicata). hcw.naz: nazionalità -> anno -> M (richiedenti principali) / D (familiari) = [concessi, rifiutati, ritirati, decaduti].",
-"generato_il": "2026-11-27",
-"letto_il": "2026-11-27",
-"impronta": "ed981e9036a0a37f0bc1",
+"generato_il": "2026-12-03",
+"letto_il": "2026-12-03",
+"impronta": "10c3aaaa4499e5848148",
 "domanda": {
 "data": "2026-11-05",
 "metodo": "https://suggestqueries.google.com/complete/search?client=firefox&gl=<Paese>&hl=en&q=…",
@@ -496,7 +496,7 @@
 "url": "https://www.nmc.org.uk/about-us/reports-and-accounts/registration-statistics/",
 "http": 200,
 "sha256": "838dc0034b670bf4b6528d6b20c2196c99ef2aa80de1ffd1caf5d4f3c2d26b63",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-07-29",
 "titolo": "NMC registration data reports"
 },
@@ -504,7 +504,7 @@
 "url": "https://www.nmc.org.uk/registration/joining-the-register/register-nurse-midwife/trained-outside-uk/how-to-guide/check-ready/costs/",
 "http": 200,
 "sha256": "3fcd6f2eb0a7f819a63b87c91e333104d00dfcc38138d27b2274f5f685b9584c",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-03",
 "aggiornata": "2019-10-07",
 "titolo": "NMC: How much is it going to cost? (trained outside the UK)"
 },
@@ -512,7 +512,7 @@
 "url": "https://www.nmc.org.uk/registration/information-for-internationally-trained-applicants/",
 "http": 200,
 "sha256": "624b8202c37c182b25cb348e7a3202ea541bb0abc6ce4acd95c8a6cea1cbafe5",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-10-08",
 "titolo": "NMC: Information for internationally trained applicants"
 },
@@ -520,7 +520,7 @@
 "url": "https://www.who.int/news-room/questions-and-answers/item/who-health-workforce-support-and-safeguards-list",
 "http": 200,
 "sha256": "061a9c9aaf81e33c6411b3b1ecd89e952ae59108a00c282b3c69d99d867aa779",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-03",
 "titolo": "WHO: WHO health workforce support and safeguards list (questions and answers)",
 "pubblicazioni_collegate": [
 "WHO health workforce support and safeguards list 2023"
@@ -530,7 +530,7 @@
 "url": "https://www.who.int/publications/i/item/9789240069787",
 "http": 200,
 "sha256": "5c0b25b0334b1518c407ecfe8b94d4213d5d3dc2a84736131ff9991489ac7663",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-03",
 "titolo": "WHO health workforce support and safeguards list 2023"
 },
 "codice": {
@@ -540,7 +540,7 @@
 "titolo": "Code of practice for the international recruitment of health and social care personnel in England",
 "aggiornata": "2025-03-27",
 "sha256": "a0dadecc8ce0c72bb8e0fd67f1de5fd6558e28a30d757050e64bb86ac12af914",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-03",
 "licenza": "Open Government Licence v3.0"
 },
 "oms_pdf": {
@@ -548,7 +548,7 @@
 "http": 200,
 "sha256": "aa4ea41ba13fb9bff4268834be059d8fcd93a69bba8c30379f96c3aa250142f9",
 "byte": 1308508,
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-03",
 "titolo": "WHO health workforce support and safeguards list 2023 (PDF)",
 "licenza": "CC BY-NC-SA 3.0 IGO"
 },
@@ -559,7 +559,7 @@
 "sha256": "9f3a97117bdf3b6a19b3fa2f2de8285e4d6e149548c7503052822b1a2a8608c5",
 "http": 200,
 "last_modified": "Tue, 28 Jul 2026 16:37:54 GMT",
-"scaricato_il": "2026-11-27",
+"scaricato_il": "2026-12-03",
 "titolo": "NMC register data tables (UK)",
 "licenza": "NMC terms and conditions (section 6): figures cited as facts with a link"
 },
@@ -572,7 +572,7 @@
 "licenza": "Creative Commons Attribution 4.0",
 "licenza_url": "https://creativecommons.org/licenses/by/4.0/",
 "aggiornata": "2026-09-03",
-"letto_il": "2026-11-27"
+"letto_il": "2026-12-03"
 },
 "jq06_csv": {
 "url": "https://assets.gov.ie/static/documents/7edf5f10/JQ06_-_Stock_of_Nurses_by_country_of_training.csv",
@@ -580,14 +580,14 @@
 "sha256": "1d130d3887c68394d96db02573fe7684a33d4f5515c3873f864eefed4c0230f2",
 "codifica": "cp1252",
 "last_modified": "Tue, 17 Feb 2026 16:08:40 GMT",
-"scaricato_il": "2026-11-27",
+"scaricato_il": "2026-12-03",
 "http": 200
 },
 "jq06_metadati": {
 "url": "https://assets.gov.ie/static/documents/dbf69115/JQ06_-Metadata_Document.pdf",
 "http": 200,
 "sha256": "1dbfc3fd396b09a5fcf2039b5a543f69e3dbe03fcdb43cb24cfc72fed8a8af2a",
-"letto_il": "2026-11-27"
+"letto_il": "2026-12-03"
 }
 },
 "nmc": {
@@ -7702,7 +7702,7 @@
 "formato": "XLSX",
 "byte": 33477183,
 "sha256": "e43c612005bca999558b8f0b9eca069e7f9c316c77b50816b79171a81bd28004",
-"scaricato_il": "2026-11-27",
+"scaricato_il": "2026-12-03",
 "pubblicato": "26 November 2026",
 "prossimo": "25 February 2027",
 "periodo": "Year ending September 2026",

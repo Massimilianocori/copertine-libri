@@ -1,8 +1,8 @@
 {
 "_nota": "Generato da raccolta/top_university.py: non modificare a mano. liste: righe delle liste ufficiali (nome e Paese come scritti, id comune); universita: id -> nome nelle pagine, Paese, liste in cui compare (con il nome scritto in quella lista). GOV.UK: OGL v3.0.",
-"generato_il": "2026-11-05",
-"letto_il": "2026-11-05",
-"impronta": "dab84b4bafceb873c89c",
+"generato_il": "2026-12-03",
+"letto_il": "2026-12-03",
+"impronta": "23d6381163483743f497",
 "domanda": {
 "data": "2026-11-05",
 "metodo": "https://suggestqueries.google.com/complete/search?client=firefox&gl=<Paese>&hl=en&q=…",
@@ -570,7 +570,7 @@
 "sha256_file": "4c4ba9cbf3ff4bd52803c6e040594c4a2112bf9a5f85b9181fbf973523251dc2",
 "sha256_testo": "b53e2f17015377762d4cbbaaa75fed05e7b85e72006f778e67382ed5c4ab07e8",
 "titolo": "High Potential Individual visa: global universities list",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-11-04",
 "licenza": "Open Government Licence v3.0",
 "storia": [
@@ -611,7 +611,7 @@
 "sha256_file": "9637207715e8fadf78e9a2c4c3e7cc3297450670ca38b3447459595791be7973",
 "sha256_testo": "e9cac53a8e32435786664b7e028af0a0508350915abc0975f6cc485d9d925b32",
 "titolo": "High Potential Individual visa: global universities list 2021",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-11-04",
 "licenza": "Open Government Licence v3.0"
 },
@@ -622,7 +622,7 @@
 "sha256_file": "07f54929d1ac9f07a61689721d63f9af0dfbccd65a620c7b4713b92fc8da517d",
 "sha256_testo": "65486389dfe942cd4c35143635024371bf8dcfed5432de2b163443a36ae4a19d",
 "titolo": "High Potential Individual visa: global universities list 2022",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-11-04",
 "licenza": "Open Government Licence v3.0"
 },
@@ -633,7 +633,7 @@
 "sha256_file": "c66e8190a79170fc3500b53f191d89b1633783e3e2a3491af1249e8f39087712",
 "sha256_testo": "b60d5522f1e769b35d54ead4b9a7976017982208ffa46c1485fea6c577e9a617",
 "titolo": "High Potential Individual visa: global universities list 2023",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-11-04",
 "licenza": "Open Government Licence v3.0"
 },
@@ -644,7 +644,7 @@
 "sha256_file": "8cc129578fbf6ebe418d586db2ad68d0e1ec144477ecfc99fab0ea067814163a",
 "sha256_testo": "bac9531c6680a0239b9afef6c94a0225ec6a077cb126b176c54f40476339b718",
 "titolo": "High Potential Individual visa: global universities list 2024",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-11-04",
 "licenza": "Open Government Licence v3.0"
 },
@@ -655,7 +655,7 @@
 "sha256_file": "86d60c87f6150075095bcce5e1a2f06cff066a26f3691fd7eb0b3170e0d2ba3c",
 "sha256_testo": "2e940e492354236387b8e933a1c8b4a3bea1ca32eaa50f0802304dce9f7d8e96",
 "titolo": "High Potential Individual visa: global universities list 2025",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-11-04",
 "licenza": "Open Government Licence v3.0"
 },
@@ -666,7 +666,7 @@
 "sha256_file": "79581df14eaed0024603a4743cb2f0fd35b7efc2b3d3a1adfffcb9c7d21b0b56",
 "sha256_testo": "dfdf5f970f1c4e885a73f365106ecd7bd51a65fcb444ca435e5da9a922ae01ae",
 "titolo": "High Potential Individual visa: global universities list 2026",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "aggiornata": "2026-11-04",
 "licenza": "Open Government Licence v3.0"
 },
@@ -674,10 +674,10 @@
 "url": "https://www.gov.uk/high-potential-individual-visa",
 "http": 200,
 "byte": 61645,
-"sha256_file": "f9ff64fcd168ff66cefa1062b83865312207e13ac30658eed9417ae96fbbfe61",
+"sha256_file": "df3dbfea0652ed39430eac6b5659f3c177ed66a192016dd0b120d886e9a78dfe",
 "sha256_testo": "f6b8f0ada932aee3dd948e7a72545b3ac35d92938885774663b62cc21296ca3e",
 "titolo": "High Potential Individual (HPI) visa",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "aggiornata": "2024-10-21",
 "licenza": "Open Government Licence v3.0",
 "parti": {
@@ -698,7 +698,7 @@
 "sha256_file": "f1b705699f15fd7040db5f80010bf222924fb6db2bb5d90ddbf45be0a61989c8",
 "sha256_testo": "e8df297a0dd921bcd7ec10b8f1aebcd968cd33c27c44b5468ced35528ee17e80",
 "titolo": "Top Talent Pass Scheme",
-"letto_il": "2026-11-05"
+"letto_il": "2026-12-03"
 },
 "ttps_tariffe": {
 "url": "https://www.immd.gov.hk/eng/specifiedschemes.html",
@@ -707,7 +707,7 @@
 "sha256_file": "f55613a14663a85485548cd813e033e0691352e15c3b70b6223c127bd1fd24c5",
 "sha256_testo": "09e23386aa3a5068766a4a6004b34a59b9469df32f5bfc1ca18f41cada0dcc98",
 "titolo": "New Fee Structure for Visa Applications under Specified Schemes",
-"letto_il": "2026-11-05"
+"letto_il": "2026-12-03"
 },
 "ttps_pdf": {
 "url": "https://www.immd.gov.hk/pdf/aggregate_list.pdf",
@@ -716,7 +716,7 @@
 "sha256_file": "dec7a1e29e589b625c32e21700fb8b69d2ff7e19c60ebc242962647e8b789c99",
 "sha256_testo": "8eff1283ccfe395ec4624c190382bd98fac3e0f44bf56ce8bf9ca2c18224683b",
 "titolo": "Aggregate List of Eligible Universities",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "modificato": "Wed Dec 24 01:06:52 2025 UTC"
 },
 "jf_pagina": {
@@ -726,7 +726,7 @@
 "sha256_file": "484e3e5cc8950e82a34952525340532b904465a32f93bd543d9fc5e3d7884f26",
 "sha256_testo": "a0413a0f9195905f7204388f07da9bebc908b886401afa3f1f0e686eddccd43d",
 "titolo": "優秀な海外大学等を卒業した者が起業活動・就職活動を行う場合（J-Find）",
-"letto_il": "2026-11-05"
+"letto_il": "2026-12-03"
 },
 "jf_pdf": {
 "url": "https://www.moj.go.jp/isa/content/001394994.pdf",
@@ -735,7 +735,7 @@
 "sha256_file": "ba31de0ef6240a26df7e2f760fbc946efa2a81fb3cf82c82b2ab8e96c8e222c8",
 "sha256_testo": "553c82b314c0c2a6010b6c6c705d9f07af006a12e0b4f034f2fe21a6c83b1662",
 "titolo": "A list of Universities eligible for J-Find (As of October 2026)",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "modificato": null,
 "pagine": 4
 },
@@ -746,7 +746,7 @@
 "sha256_file": "f7b49e8036c94aee78e06e981f8b89e03099e6183a5897a20018b924dfdbc964",
 "sha256_testo": "82138ca49bc26eff07b69ff01d5094ef7c35e0a2e250beda350962c611fd9d66",
 "titolo": "Outline J-Find (English)",
-"letto_il": "2026-11-05",
+"letto_il": "2026-12-03",
 "modificato": "Thu Aug 17 01:37:57 2023 UTC"
 }
 },

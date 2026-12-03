@@ -1,15 +1,15 @@
 {
  "_nota": "Generato da raccolta/cerimonie.py: non modificare a mano. Righe: [council, Stato, persone approvate in attesa (null = '<5'), % in attesa da meno di 3 mesi, % da 3 a 6 mesi, % da oltre 6 mesi].",
- "letto_il": "2026-11-11",
+ "letto_il": "2026-12-03",
  "fonti": {
   "attese": {
    "titolo": "Ceremony wait times",
    "editore": "Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/citizenship/citizenship-processing-times/ceremony-wait-times",
    "http": 200,
-   "letto_il": "2026-11-11",
-   "byte": 1308621,
-   "sha256": "739c0daa32e1ea0b16e8a3c484e3d50a8f14249b544d410ccf564efc3966f78e"
+   "letto_il": "2026-12-03",
+   "byte": 1318803,
+   "sha256": "7526fa0eecdd83002b2e42fc656805b3b529263975c3c3060b8870710b251762"
   },
   "lista": {
    "titolo": "Ceremony wait times: list data (citizenshipCeremony)",
@@ -20,27 +20,27 @@
     "listName": "citizenshipCeremony"
    },
    "http": 200,
-   "letto_il": "2026-11-11",
-   "byte": 147804,
-   "sha256": "74681781748a58498309746c4ef6e47524e6cc2cfd58f659314f7f1127843bb7"
+   "letto_il": "2026-12-03",
+   "byte": 147777,
+   "sha256": "2f36f3c24f645faab00f216d1e0f524f0a1253449df7de722b1350d51d9b262b"
   },
   "tempi": {
    "titolo": "Citizenship processing times",
    "editore": "Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/citizenship/citizenship-processing-times/citizenship-processing-times",
    "http": 200,
-   "letto_il": "2026-11-11",
-   "byte": 1314850,
-   "sha256": "c1ebc8aa4de2c6fc2dd23cb57d493edb73494b2e4bafb38db8a23a9eea8c13e4"
+   "letto_il": "2026-12-03",
+   "byte": 1324940,
+   "sha256": "784346ab57b1723cd6a555cd5ff98594bb0f211f1cde47ade0fefff511bcaf24"
   },
   "licenza": {
    "titolo": "Copyright and disclaimer",
    "editore": "Department of Home Affairs",
    "url": "https://www.homeaffairs.gov.au/access-and-accountability/using-our-website/copyright-and-disclaimer",
    "http": 200,
-   "letto_il": "2026-11-11",
-   "byte": 1373728,
-   "sha256": "2bab0e98f03f4a600aeef30874ab9d0db3c85fde280d086bc23ff3a7d0dd6b8b"
+   "letto_il": "2026-12-03",
+   "byte": 1385703,
+   "sha256": "7e172e0be7d6fe69d1612b497f956f406f386ce5539c74fd77755a09771cd4e6"
   }
  },
  "licenza": {
@@ -49,10 +49,10 @@
   "attribuzione": "Australian Government Department of Home Affairs"
  },
  "lista": {
-  "al": "2026-09-30",
-  "invitati_al": "2026-09-30",
-  "modificata": "2026-10-16",
-  "pagina_aggiornata": "2026-10-16",
+  "al": "2026-10-31",
+  "invitati_al": "2026-10-31",
+  "modificata": "2026-11-13",
+  "pagina_aggiornata": "2026-11-13",
   "frasi": {
    "consigli": "Citizenship ceremonies are usually organised by local government councils.",
    "indirizzo": "Which council-hosted ceremony you will attend is determined by your current residential address.",
@@ -75,26 +75,26 @@
    [
     "Albury City Council",
     "NSW",
-    26,
-    88,
+    55,
+    93,
     4,
-    8
+    4
    ],
    [
     "Armidale Regional Council",
     "NSW",
-    49,
-    98,
-    2,
+    28,
+    89,
+    11,
     0
    ],
    [
     "Ballina Shire Council",
     "NSW",
-    35,
-    97,
-    0,
-    3
+    60,
+    92,
+    2,
+    7
    ],
    [
     "Balranald Shire Council",
@@ -107,57 +107,57 @@
    [
     "Bathurst Regional Council",
     "NSW",
-    17,
-    100,
-    0,
+    26,
+    92,
+    8,
     0
    ],
    [
     "Bayside Council",
     "NSW",
-    788,
-    91,
-    8,
-    1
+    744,
+    88,
+    10,
+    2
    ],
    [
     "Bega Valley Shire Council",
     "NSW",
-    7,
-    86,
-    14,
+    16,
+    94,
+    6,
     0
    ],
    [
     "Bellingen Shire Council",
     "NSW",
     12,
-    92,
-    8,
+    75,
+    25,
     0
    ],
    [
     "Berrigan Shire Council",
     "NSW",
-    7,
-    57,
-    43,
+    14,
+    79,
+    21,
     0
    ],
    [
     "Blacktown City Council",
     "NSW",
-    2262,
-    92,
+    2292,
+    91,
     8,
-    0
+    1
    ],
    [
     "Bland Shire Council",
     "NSW",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
@@ -171,10 +171,10 @@
    [
     "Blue Mountains City Council",
     "NSW",
-    104,
-    74,
-    24,
-    2
+    69,
+    75,
+    25,
+    0
    ],
    [
     "Bogan Shire Council",
@@ -203,50 +203,50 @@
    [
     "Broken Hill City Council",
     "NSW",
-    5,
-    80,
-    20,
+    6,
+    83,
+    17,
     0
    ],
    [
     "Burwood Council",
     "NSW",
-    63,
-    90,
+    101,
+    91,
     8,
-    2
+    1
    ],
    [
     "Byron Shire Council",
     "NSW",
-    109,
-    87,
-    10,
-    3
+    88,
+    84,
+    15,
+    1
    ],
    [
     "Cabonne Council",
     "NSW",
-    0,
-    0,
+    6,
+    100,
     0,
     0
    ],
    [
     "Camden Council",
     "NSW",
-    306,
-    97,
-    2,
+    416,
+    77,
+    22,
     1
    ],
    [
     "Campbelltown City Council",
     "NSW",
-    244,
-    92,
-    5,
-    2
+    358,
+    94,
+    4,
+    1
    ],
    [
     "Carrathool Shire Council",
@@ -259,97 +259,97 @@
    [
     "Central Coast Council",
     "NSW",
-    258,
-    95,
-    4,
+    381,
+    92,
+    7,
     1
    ],
    [
     "Central Darling Shire Council",
     "NSW",
     6,
-    83,
-    17,
+    0,
+    100,
     0
    ],
    [
     "Cessnock City Council",
     "NSW",
-    21,
-    100,
-    0,
+    38,
+    97,
+    3,
     0
    ],
    [
     "City of Canada Bay Council",
     "NSW",
-    318,
+    332,
     72,
-    26,
-    1
+    28,
+    0
    ],
    [
     "City of Canterbury-Bankstown",
     "NSW",
-    1763,
-    72,
-    28,
-    1
+    962,
+    99,
+    1,
+    0
    ],
    [
     "City of Coffs Harbour",
     "NSW",
-    172,
-    45,
-    51,
-    4
+    92,
+    88,
+    7,
+    5
    ],
    [
     "City of Parramatta Council",
     "NSW",
-    1610,
-    86,
-    13,
+    1807,
+    69,
+    29,
     1
    ],
    [
     "City of Ryde",
     "NSW",
-    828,
-    76,
-    23,
-    1
+    745,
+    81,
+    19,
+    0
    ],
    [
     "City of Sydney",
     "NSW",
-    848,
-    89,
-    9,
-    2
+    871,
+    79,
+    19,
+    1
    ],
    [
     "City of Wagga Wagga",
     "NSW",
-    97,
-    100,
-    0,
-    0
+    83,
+    95,
+    4,
+    1
    ],
    [
     "Clarence Valley Council",
     "NSW",
-    26,
-    96,
-    4,
+    16,
+    100,
+    0,
     0
    ],
    [
     "Cobar Shire Council",
     "NSW",
     null,
-    100,
-    0,
+    67,
+    33,
     0
    ],
    [
@@ -357,15 +357,15 @@
     "NSW",
     null,
     0,
-    100,
-    0
+    0,
+    100
    ],
    [
     "Coonamble Shire Council",
     "NSW",
     null,
-    50,
-    50,
+    67,
+    33,
     0
    ],
    [
@@ -387,57 +387,57 @@
    [
     "Cumberland Council",
     "NSW",
-    696,
-    95,
-    4,
+    839,
+    94,
+    5,
     1
    ],
    [
     "Dubbo Regional Council",
     "NSW",
-    23,
-    96,
-    0,
-    4
+    42,
+    90,
+    7,
+    2
    ],
    [
     "Dungog Shire Council",
     "NSW",
     null,
-    0,
-    100,
+    33,
+    67,
     0
    ],
    [
     "Edward River Council",
     "NSW",
-    8,
-    100,
-    0,
+    14,
+    93,
+    7,
     0
    ],
    [
     "Eurobodalla Shire Council",
     "NSW",
-    16,
-    100,
-    0,
+    25,
+    92,
+    8,
     0
    ],
    [
     "Fairfield City Council",
     "NSW",
-    661,
-    97,
-    3,
+    1034,
+    94,
+    5,
     1
    ],
    [
     "Federation Council",
     "NSW",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
@@ -451,73 +451,73 @@
    [
     "Georges River Council",
     "NSW",
-    191,
-    95,
-    4,
-    2
+    357,
+    92,
+    6,
+    1
    ],
    [
     "Gilgandra Shire Council",
     "NSW",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
     "Glen Innes Severn Council",
     "NSW",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
    [
     "Goulburn Mulwaree Council",
     "NSW",
-    50,
-    88,
-    10,
-    2
+    34,
+    79,
+    21,
+    0
    ],
    [
     "Greater Hume Council",
     "NSW",
-    6,
-    100,
+    0,
+    0,
     0,
     0
    ],
    [
     "Griffith City Council",
     "NSW",
-    26,
-    92,
-    8,
+    39,
+    90,
+    10,
     0
    ],
    [
     "Gunnedah Shire Council",
     "NSW",
-    8,
-    100,
-    0,
+    9,
+    89,
+    11,
     0
    ],
    [
     "Gwydir Shire Council",
     "NSW",
     null,
-    100,
     0,
+    100,
     0
    ],
    [
     "Hawkesbury City Council",
     "NSW",
-    83,
-    64,
-    34,
+    125,
+    61,
+    38,
     2
    ],
    [
@@ -531,39 +531,39 @@
    [
     "Hilltops Council",
     "NSW",
-    10,
-    90,
-    10,
+    15,
+    93,
+    7,
     0
    ],
    [
     "Hornsby Shire Council",
     "NSW",
-    394,
-    97,
-    3,
+    432,
+    94,
+    5,
     1
    ],
    [
     "Hunter's Hill Council",
     "NSW",
-    7,
-    71,
-    29,
+    15,
+    87,
+    13,
     0
    ],
    [
     "Inner West Council",
     "NSW",
-    450,
-    94,
-    4,
-    2
+    503,
+    81,
+    18,
+    1
    ],
    [
     "Inverell Shire Council",
     "NSW",
-    null,
+    7,
     100,
     0,
     0
@@ -571,15 +571,15 @@
    [
     "Junee Shire Council",
     "NSW",
-    7,
-    43,
-    43,
-    14
+    9,
+    56,
+    33,
+    11
    ],
    [
     "Kempsey Shire Council",
     "NSW",
-    null,
+    5,
     100,
     0,
     0
@@ -587,47 +587,47 @@
    [
     "Kiama Municipal Council",
     "NSW",
-    8,
-    63,
-    25,
-    13
+    11,
+    73,
+    18,
+    9
    ],
    [
     "Ku-ring-gai Council",
     "NSW",
-    413,
-    91,
-    8,
+    442,
+    93,
+    6,
     1
    ],
    [
     "Kyogle Council",
     "NSW",
-    9,
+    null,
     67,
-    22,
-    11
+    0,
+    33
    ],
    [
     "Lachlan Shire Council",
     "NSW",
-    13,
-    85,
-    15,
+    14,
+    36,
+    64,
     0
    ],
    [
     "Lake Macquarie City Council",
     "NSW",
-    97,
-    86,
-    13,
+    155,
+    88,
+    12,
     1
    ],
    [
     "Lane Cove Council",
     "NSW",
-    145,
+    156,
     88,
     10,
     1
@@ -643,25 +643,25 @@
    [
     "Lismore City Council",
     "NSW",
-    27,
-    93,
-    7,
+    34,
+    74,
+    26,
     0
    ],
    [
     "Lithgow City Council",
     "NSW",
-    15,
-    100,
-    0,
+    18,
+    94,
+    6,
     0
    ],
    [
     "Liverpool City Council",
     "NSW",
-    1131,
-    84,
-    14,
+    1088,
+    75,
+    24,
     1
    ],
    [
@@ -683,23 +683,23 @@
    [
     "Maitland City Council",
     "NSW",
-    74,
-    95,
+    112,
+    94,
     5,
-    0
+    1
    ],
    [
     "Mid Coast Council",
     "NSW",
-    47,
-    96,
-    4,
+    63,
+    78,
+    22,
     0
    ],
    [
     "Mid-Western Regional Council",
     "NSW",
-    9,
+    6,
     100,
     0,
     0
@@ -707,7 +707,7 @@
    [
     "Moree Plains Shire Council",
     "NSW",
-    null,
+    5,
     100,
     0,
     0
@@ -715,50 +715,50 @@
    [
     "Mosman Council",
     "NSW",
-    114,
-    81,
-    13,
+    48,
+    92,
+    2,
     6
    ],
    [
     "Murray River Council",
     "NSW",
-    9,
-    100,
-    0,
+    11,
+    82,
+    18,
     0
    ],
    [
     "Murrumbidgee Council",
     "NSW",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Muswellbrook Shire Council",
     "NSW",
-    12,
-    92,
-    8,
-    0
+    19,
+    95,
+    0,
+    5
    ],
    [
     "Nambucca Valley Council",
     "NSW",
-    8,
-    75,
-    25,
+    9,
+    78,
+    22,
     0
    ],
    [
     "Narrabri Shire Council",
     "NSW",
-    null,
-    100,
-    0,
-    0
+    11,
+    64,
+    27,
+    9
    ],
    [
     "Narrandera Shire Council",
@@ -779,25 +779,25 @@
    [
     "Newcastle City Council",
     "NSW",
-    310,
-    77,
-    21,
-    2
+    154,
+    94,
+    5,
+    1
    ],
    [
     "North Sydney Council",
     "NSW",
-    170,
-    91,
-    9,
+    287,
+    89,
+    10,
     1
    ],
    [
     "Northern Beaches Council",
     "NSW",
-    558,
-    90,
-    8,
+    802,
+    82,
+    16,
     2
    ],
    [
@@ -811,87 +811,87 @@
    [
     "Orange City Council",
     "NSW",
-    38,
-    100,
-    0,
-    0
+    62,
+    85,
+    8,
+    6
    ],
    [
     "Parkes Shire Council",
     "NSW",
-    null,
-    100,
-    0,
+    19,
+    37,
+    63,
     0
    ],
    [
     "Penrith City Council",
     "NSW",
-    417,
-    95,
-    4,
+    606,
+    87,
+    12,
     1
    ],
    [
     "Port Macquarie-Hastings Council",
     "NSW",
-    63,
-    81,
-    14,
+    80,
+    74,
+    21,
     5
    ],
    [
     "Port Stephens Council",
     "NSW",
-    60,
-    98,
-    2,
+    83,
+    63,
+    37,
     0
    ],
    [
     "Queanbeyan-Palerang Regional Council",
     "NSW",
-    107,
-    79,
-    21,
-    0
+    137,
+    59,
+    36,
+    4
    ],
    [
     "Randwick City Council",
     "NSW",
-    567,
-    86,
-    12,
-    2
+    610,
+    79,
+    20,
+    1
    ],
    [
     "Richmond Valley Council",
     "NSW",
-    7,
-    86,
     14,
+    93,
+    7,
     0
    ],
    [
     "Shellharbour City Council",
     "NSW",
-    84,
-    89,
-    10,
-    1
+    60,
+    90,
+    8,
+    2
    ],
    [
     "Shoalhaven City Council",
     "NSW",
-    52,
-    96,
-    4,
+    85,
+    93,
+    7,
     0
    ],
    [
     "Singleton Council",
     "NSW",
-    5,
+    9,
     100,
     0,
     0
@@ -899,15 +899,15 @@
    [
     "Snowy Monaro Regional Council",
     "NSW",
-    41,
-    41,
-    56,
-    2
+    15,
+    100,
+    0,
+    0
    ],
    [
     "Snowy Valleys Council",
     "NSW",
-    8,
+    12,
     100,
     0,
     0
@@ -915,26 +915,26 @@
    [
     "Strathfield Council",
     "NSW",
-    257,
-    72,
-    26,
-    2
+    320,
+    58,
+    38,
+    3
    ],
    [
     "Sutherland Shire Council",
     "NSW",
-    431,
-    87,
-    12,
-    2
+    352,
+    91,
+    8,
+    1
    ],
    [
     "Tamworth Regional Council",
     "NSW",
-    58,
-    78,
-    9,
-    14
+    39,
+    95,
+    3,
+    3
    ],
    [
     "Temora Shire Council",
@@ -955,26 +955,26 @@
    [
     "The Hills Shire Council",
     "NSW",
-    904,
-    95,
-    4,
+    819,
+    93,
+    6,
     1
    ],
    [
     "Tweed Shire Council",
     "NSW",
-    123,
-    88,
+    178,
+    87,
     8,
-    4
+    5
    ],
    [
     "Upper Hunter Shire Council",
     "NSW",
-    12,
-    83,
-    17,
-    0
+    16,
+    88,
+    6,
+    6
    ],
    [
     "Upper Lachlan Shire Council",
@@ -1003,15 +1003,15 @@
    [
     "Walgett Shire Council",
     "NSW",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
    [
     "Warren Shire Council",
     "NSW",
-    null,
+    10,
     100,
     0,
     0
@@ -1019,18 +1019,18 @@
    [
     "Warrumbungle Shire Council",
     "NSW",
-    null,
-    100,
-    0,
+    7,
+    86,
+    14,
     0
    ],
    [
     "Waverley Council",
     "NSW",
-    414,
-    67,
-    31,
-    2
+    328,
+    79,
+    21,
+    0
    ],
    [
     "Weddin Shire Council",
@@ -1051,58 +1051,58 @@
    [
     "Willoughby City Council",
     "NSW",
-    351,
-    72,
-    26,
+    332,
+    67,
+    32,
     2
    ],
    [
     "Wingecarribee Shire Council",
     "NSW",
-    51,
-    94,
-    6,
-    0
+    73,
+    77,
+    19,
+    4
    ],
    [
     "Wollondilly Shire Council",
     "NSW",
-    69,
-    80,
-    19,
-    1
+    84,
+    56,
+    38,
+    6
    ],
    [
     "Wollongong City Council",
     "NSW",
-    245,
-    98,
-    2,
+    146,
+    97,
+    3,
     0
    ],
    [
     "Woollahra Municipal Council",
     "NSW",
-    84,
-    93,
-    7,
-    0
+    143,
+    87,
+    13,
+    1
    ],
    [
     "Yass Valley Council",
     "NSW",
-    null,
-    100,
-    0,
+    7,
+    86,
+    14,
     0
    ],
    [
     "Alpine Shire Council",
     "VIC",
-    null,
-    100,
-    0,
-    0
+    8,
+    75,
+    13,
+    13
    ],
    [
     "Ararat Rural City Council",
@@ -1115,55 +1115,55 @@
    [
     "Banyule City Council",
     "VIC",
-    270,
-    91,
-    7,
-    3
+    195,
+    94,
+    4,
+    2
    ],
    [
     "Bass Coast Shire Council",
     "VIC",
-    32,
-    94,
-    6,
+    45,
+    96,
+    4,
     0
    ],
    [
     "Baw Baw Shire Council",
     "VIC",
-    63,
-    100,
-    0,
+    81,
+    99,
+    1,
     0
    ],
    [
     "Bayside City Council",
     "VIC",
-    135,
-    89,
-    5,
-    6
+    206,
+    85,
+    11,
+    4
    ],
    [
     "Benalla Rural City Council",
     "VIC",
-    26,
-    100,
-    0,
+    29,
+    76,
+    24,
     0
    ],
    [
     "Boroondara City Council",
     "VIC",
-    512,
-    89,
-    7,
-    4
+    355,
+    90,
+    6,
+    5
    ],
    [
     "Borough of Queenscliffe",
     "VIC",
-    null,
+    10,
     100,
     0,
     0
@@ -1171,10 +1171,10 @@
    [
     "Brimbank City Council",
     "VIC",
-    1434,
-    68,
-    31,
-    1
+    1418,
+    62,
+    36,
+    2
    ],
    [
     "Buloke Shire Council",
@@ -1187,143 +1187,143 @@
    [
     "Campaspe Shire Council",
     "VIC",
-    39,
-    92,
-    8,
+    21,
+    100,
+    0,
     0
    ],
    [
     "Cardinia Shire Council",
     "VIC",
-    489,
-    93,
-    6,
+    391,
+    97,
+    2,
     1
    ],
    [
     "Central Goldfields Shire Council",
     "VIC",
-    9,
-    89,
-    11,
-    0
+    10,
+    40,
+    50,
+    10
    ],
    [
     "City of Ballarat",
     "VIC",
-    159,
-    97,
-    3,
-    1
+    201,
+    94,
+    5,
+    0
    ],
    [
     "City of Casey",
     "VIC",
-    2416,
-    97,
-    2,
-    1
-   ],
-   [
-    "City of Greater Bendigo",
-    "VIC",
-    69,
-    97,
-    3,
-    0
-   ],
-   [
-    "City of Greater Dandenong",
-    "VIC",
-    570,
-    95,
-    2,
-    3
-   ],
-   [
-    "City of Greater Geelong",
-    "VIC",
-    547,
+    2518,
     96,
     3,
     1
    ],
    [
+    "City of Greater Bendigo",
+    "VIC",
+    99,
+    93,
+    7,
+    0
+   ],
+   [
+    "City of Greater Dandenong",
+    "VIC",
+    647,
+    96,
+    2,
+    1
+   ],
+   [
+    "City of Greater Geelong",
+    "VIC",
+    854,
+    86,
+    13,
+    1
+   ],
+   [
     "City of Kingston",
     "VIC",
-    326,
-    95,
-    3,
-    1
+    496,
+    84,
+    15,
+    2
    ],
    [
     "City of Melbourne",
     "VIC",
-    553,
-    92,
-    6,
-    2
+    777,
+    96,
+    3,
+    1
    ],
    [
     "Colac Otway Shire Council",
     "VIC",
-    22,
-    86,
-    14,
-    0
+    32,
+    91,
+    6,
+    3
    ],
    [
     "Corangamite Shire Council",
     "VIC",
-    18,
-    89,
-    11,
+    26,
+    77,
+    23,
     0
    ],
    [
     "Darebin City Council",
     "VIC",
-    269,
-    93,
-    5,
+    243,
+    95,
+    4,
     1
    ],
    [
     "East Gippsland Shire Council",
     "VIC",
-    36,
-    94,
-    6,
+    61,
+    92,
+    8,
     0
    ],
    [
     "Frankston City Council",
     "VIC",
-    188,
-    94,
-    3,
-    3
+    272,
+    91,
+    7,
+    2
    ],
    [
     "Gannawarra Shire Council",
     "VIC",
-    6,
-    83,
-    17,
+    0,
+    0,
+    0,
     0
    ],
    [
     "Glen Eira City Council",
     "VIC",
-    405,
-    94,
-    3,
+    416,
+    90,
+    8,
     2
    ],
    [
     "Glenelg Shire Council",
     "VIC",
-    8,
+    11,
     100,
     0,
     0
@@ -1331,81 +1331,81 @@
    [
     "Golden Plains Shire Council",
     "VIC",
-    17,
-    76,
-    18,
-    6
+    7,
+    100,
+    0,
+    0
    ],
    [
     "Greater Shepparton City Council",
     "VIC",
-    231,
-    98,
-    2,
-    0
+    241,
+    95,
+    4,
+    1
    ],
    [
     "Hepburn Shire Council",
     "VIC",
-    22,
-    59,
-    27,
-    14
+    8,
+    75,
+    13,
+    13
    ],
    [
     "Hindmarsh Shire Council",
     "VIC",
-    6,
-    83,
+    null,
+    100,
     0,
-    17
+    0
    ],
    [
     "Hobsons Bay City Council",
     "VIC",
-    484,
-    57,
-    37,
-    5
+    454,
+    56,
+    43,
+    0
    ],
    [
     "Horsham Rural City Council",
     "VIC",
-    null,
-    67,
-    33,
+    9,
+    89,
+    11,
     0
    ],
    [
     "Hume City Council",
     "VIC",
-    1452,
-    97,
-    2,
+    1133,
+    96,
+    4,
     0
    ],
    [
     "Indigo Shire Council",
     "VIC",
-    10,
-    70,
-    20,
-    10
+    null,
+    100,
+    0,
+    0
    ],
    [
     "Knox City Council",
     "VIC",
-    302,
-    94,
-    4,
-    2
+    469,
+    92,
+    6,
+    1
    ],
    [
     "Latrobe City Council",
     "VIC",
-    92,
-    98,
-    2,
+    107,
+    90,
+    10,
     0
    ],
    [
@@ -1419,23 +1419,23 @@
    [
     "Macedon Ranges Shire Council",
     "VIC",
-    62,
-    81,
     18,
-    2
+    89,
+    6,
+    6
    ],
    [
     "Manningham City Council",
     "VIC",
-    562,
-    96,
-    4,
+    694,
+    78,
+    21,
     1
    ],
    [
     "Mansfield Shire Council",
     "VIC",
-    5,
+    11,
     100,
     0,
     0
@@ -1443,119 +1443,119 @@
    [
     "Maribyrnong City Council",
     "VIC",
-    327,
-    96,
-    4,
-    0
+    242,
+    90,
+    10,
+    1
    ],
    [
     "Maroondah City Council",
     "VIC",
-    353,
-    90,
-    8,
+    335,
+    89,
+    10,
     1
    ],
    [
     "Melton City Council",
     "VIC",
-    965,
-    94,
-    5,
+    1491,
+    93,
+    6,
     1
    ],
    [
     "Merri-bek City Council",
     "VIC",
-    333,
-    98,
-    2,
-    0
-   ],
-   [
-    "Mildura Rural City Council",
-    "VIC",
-    142,
-    54,
-    44,
-    3
-   ],
-   [
-    "Mitchell Shire Council",
-    "VIC",
-    114,
-    96,
-    4,
-    0
-   ],
-   [
-    "Moira Shire Council",
-    "VIC",
-    12,
-    83,
-    17,
-    0
-   ],
-   [
-    "Monash City Council",
-    "VIC",
-    541,
-    98,
-    1,
-    1
-   ],
-   [
-    "Moonee Valley City Council",
-    "VIC",
-    255,
+    252,
     97,
     3,
     0
    ],
    [
+    "Mildura Rural City Council",
+    "VIC",
+    172,
+    45,
+    51,
+    4
+   ],
+   [
+    "Mitchell Shire Council",
+    "VIC",
+    180,
+    97,
+    3,
+    1
+   ],
+   [
+    "Moira Shire Council",
+    "VIC",
+    39,
+    95,
+    5,
+    0
+   ],
+   [
+    "Monash City Council",
+    "VIC",
+    724,
+    93,
+    6,
+    2
+   ],
+   [
+    "Moonee Valley City Council",
+    "VIC",
+    350,
+    92,
+    8,
+    0
+   ],
+   [
     "Moorabool Shire Council",
     "VIC",
-    93,
-    70,
-    27,
-    3
+    49,
+    96,
+    4,
+    0
    ],
    [
     "Mornington Peninsula Shire Council",
     "VIC",
-    196,
-    89,
-    11,
-    0
+    176,
+    96,
+    3,
+    1
    ],
    [
     "Mount Alexander Shire Council",
     "VIC",
-    12,
-    75,
-    25,
-    0
+    14,
+    79,
+    14,
+    7
    ],
    [
     "Moyne Shire Council",
     "VIC",
-    6,
-    100,
-    0,
+    12,
+    92,
+    8,
     0
    ],
    [
     "Murrindindi Shire Council",
     "VIC",
-    16,
-    69,
-    31,
+    9,
+    100,
+    0,
     0
    ],
    [
     "Nillumbik Shire Council",
     "VIC",
-    30,
+    59,
     93,
     7,
     0
@@ -1564,17 +1564,17 @@
     "Northern Grampians Shire Council",
     "VIC",
     null,
-    100,
-    0,
+    75,
+    25,
     0
    ],
    [
     "Port Phillip City Council",
     "VIC",
-    384,
-    87,
-    11,
-    2
+    543,
+    72,
+    25,
+    3
    ],
    [
     "Pyrenees Shire Council",
@@ -1587,15 +1587,15 @@
    [
     "South Gippsland Shire Council",
     "VIC",
-    25,
-    84,
-    4,
-    12
+    15,
+    100,
+    0,
+    0
    ],
    [
     "Southern Grampians Shire Council",
     "VIC",
-    null,
+    5,
     100,
     0,
     0
@@ -1603,15 +1603,15 @@
    [
     "Stonnington City Council",
     "VIC",
-    479,
-    69,
-    30,
+    463,
+    72,
+    28,
     1
    ],
    [
     "Strathbogie Shire Council",
     "VIC",
-    16,
+    19,
     100,
     0,
     0
@@ -1619,31 +1619,31 @@
    [
     "Surf Coast Shire Council",
     "VIC",
-    50,
-    82,
-    14,
+    56,
+    52,
+    45,
     4
    ],
    [
     "Swan Hill Rural City Council",
     "VIC",
-    48,
-    90,
-    10,
+    13,
+    92,
+    8,
     0
    ],
    [
     "Towong Shire Council",
     "VIC",
     null,
-    0,
-    100,
+    50,
+    50,
     0
    ],
    [
     "Wangaratta Rural City Council",
     "VIC",
-    13,
+    21,
     100,
     0,
     0
@@ -1651,18 +1651,18 @@
    [
     "Warrnambool City Council",
     "VIC",
-    76,
-    74,
-    24,
-    3
+    33,
+    91,
+    9,
+    0
    ],
    [
     "Wellington Shire Council",
     "VIC",
-    62,
-    97,
-    2,
-    2
+    28,
+    93,
+    4,
+    4
    ],
    [
     "West Wimmera Shire Council",
@@ -1675,50 +1675,50 @@
    [
     "Whitehorse City Council",
     "VIC",
-    912,
-    70,
-    28,
-    1
+    758,
+    84,
+    14,
+    2
    ],
    [
     "Whittlesea City Council",
     "VIC",
-    1011,
-    98,
-    2,
+    1157,
+    95,
+    5,
     1
    ],
    [
     "Wodonga City Council",
     "VIC",
-    29,
-    97,
-    3,
+    38,
+    89,
+    11,
     0
    ],
    [
     "Wyndham City Council",
     "VIC",
-    967,
-    95,
-    4,
-    1
+    1044,
+    97,
+    3,
+    0
    ],
    [
     "Yarra City Council",
     "VIC",
-    322,
-    80,
-    17,
+    398,
+    60,
+    38,
     3
    ],
    [
     "Yarra Ranges Shire Council",
     "VIC",
-    169,
-    96,
-    4,
-    0
+    194,
+    95,
+    3,
+    2
    ],
    [
     "Yarriambiack Shire Council",
@@ -1731,8 +1731,8 @@
    [
     "Aurukun Shire Council",
     "QLD",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -1747,10 +1747,10 @@
    [
     "Banana Shire Council",
     "QLD",
-    null,
-    67,
+    7,
+    86,
     0,
-    33
+    14
    ],
    [
     "Barcaldine Regional Council",
@@ -1787,9 +1787,9 @@
    [
     "Brisbane City Council",
     "QLD",
-    2074,
-    92,
-    3,
+    3589,
+    88,
+    7,
     5
    ],
    [
@@ -1803,17 +1803,17 @@
    [
     "Bundaberg Regional Council",
     "QLD",
-    47,
-    100,
-    0,
-    0
+    109,
+    86,
+    11,
+    3
    ],
    [
     "Burdekin Shire Council",
     "QLD",
-    9,
-    89,
-    11,
+    10,
+    90,
+    10,
     0
    ],
    [
@@ -1827,10 +1827,10 @@
    [
     "Cairns Regional Council",
     "QLD",
-    166,
-    93,
-    4,
-    3
+    270,
+    91,
+    6,
+    2
    ],
    [
     "Carpentaria Shire Council",
@@ -1843,18 +1843,18 @@
    [
     "Cassowary Coast Regional Council",
     "QLD",
-    20,
-    95,
-    0,
-    5
+    23,
+    57,
+    39,
+    4
    ],
    [
     "Central Highlands Regional Council",
     "QLD",
-    14,
-    71,
-    7,
-    21
+    18,
+    72,
+    6,
+    22
    ],
    [
     "Charters Towers Regional Council",
@@ -1875,24 +1875,24 @@
    [
     "City of Gold Coast",
     "QLD",
-    1527,
-    84,
-    9,
+    2062,
+    74,
+    20,
     7
    ],
    [
     "Cloncurry Shire Council",
     "QLD",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
     "Cook Shire Council",
     "QLD",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -1923,16 +1923,16 @@
    [
     "Douglas Shire Council",
     "QLD",
-    11,
-    91,
-    9,
+    21,
+    95,
+    5,
     0
    ],
    [
     "Etheridge Shire Council",
     "QLD",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -1947,34 +1947,34 @@
    [
     "Fraser Coast Regional Council",
     "QLD",
-    76,
-    91,
-    8,
-    1
+    112,
+    86,
+    12,
+    3
    ],
    [
     "Gladstone Regional Council",
     "QLD",
-    111,
-    74,
-    24,
-    2
+    116,
+    44,
+    53,
+    3
    ],
    [
     "Goondiwindi Regional Council",
     "QLD",
-    null,
-    100,
-    0,
-    0
+    23,
+    83,
+    13,
+    4
    ],
    [
     "Gympie Regional Council",
     "QLD",
-    22,
-    91,
-    9,
-    0
+    31,
+    77,
+    19,
+    3
    ],
    [
     "Hinchinbrook Shire Council",
@@ -1995,18 +1995,18 @@
    [
     "Ipswich City Council",
     "QLD",
-    1238,
-    74,
-    24,
+    993,
+    87,
+    11,
     2
    ],
    [
     "Isaac Regional Council",
     "QLD",
-    21,
-    67,
-    29,
-    5
+    null,
+    100,
+    0,
+    0
    ],
    [
     "Kowanyama Aboriginal Shire Council",
@@ -2019,10 +2019,10 @@
    [
     "Livingstone Shire Council",
     "QLD",
-    46,
-    78,
-    15,
-    7
+    19,
+    100,
+    0,
+    0
    ],
    [
     "Lockhart River Aboriginal Shire Council",
@@ -2035,34 +2035,34 @@
    [
     "Lockyer Valley Regional Council",
     "QLD",
-    55,
-    80,
-    18,
-    2
+    88,
+    74,
+    25,
+    1
    ],
    [
     "Logan City Council",
     "QLD",
-    1027,
-    88,
-    10,
-    3
+    1526,
+    87,
+    9,
+    4
    ],
    [
     "Longreach Regional Council",
     "QLD",
-    5,
-    20,
-    80,
+    0,
+    0,
+    0,
     0
    ],
    [
     "Mackay Regional Council",
     "QLD",
+    144,
     91,
-    91,
-    7,
-    2
+    8,
+    1
    ],
    [
     "Mapoon Aboriginal Shire Council",
@@ -2075,17 +2075,17 @@
    [
     "Maranoa Regional Council",
     "QLD",
-    22,
-    77,
-    14,
-    9
+    26,
+    65,
+    27,
+    8
    ],
    [
     "Mareeba Shire Council",
     "QLD",
-    18,
-    89,
-    11,
+    21,
+    67,
+    33,
     0
    ],
    [
@@ -2099,26 +2099,26 @@
    [
     "Moreton Bay Regional Council",
     "QLD",
-    1676,
-    72,
-    25,
-    4
+    2045,
+    55,
+    38,
+    6
    ],
    [
     "Mornington Shire Council",
     "QLD",
     null,
-    100,
-    0,
+    75,
+    25,
     0
    ],
    [
     "Mount Isa City Council",
     "QLD",
-    31,
-    71,
-    16,
-    13
+    44,
+    75,
+    14,
+    11
    ],
    [
     "Murweh Shire Council",
@@ -2139,18 +2139,18 @@
    [
     "Noosa Council",
     "QLD",
-    92,
-    76,
-    15,
+    128,
+    62,
+    29,
     9
    ],
    [
     "North Burnett Regional Council",
     "QLD",
     null,
-    75,
     25,
-    0
+    50,
+    25
    ],
    [
     "Northern Peninsula Area Regional Council",
@@ -2187,18 +2187,18 @@
    [
     "Quilpie Shire Council",
     "QLD",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
    [
     "Redland City Council",
     "QLD",
-    180,
+    287,
     88,
-    7,
-    5
+    9,
+    3
    ],
    [
     "Richmond Shire Council",
@@ -2211,55 +2211,55 @@
    [
     "Rockhampton Regional Council",
     "QLD",
-    40,
-    90,
-    8,
-    3
+    96,
+    93,
+    5,
+    2
    ],
    [
     "Scenic Rim Regional Council",
     "QLD",
-    28,
-    93,
-    4,
-    4
+    38,
+    87,
+    11,
+    3
    ],
    [
     "Somerset Regional Council",
     "QLD",
-    65,
-    62,
-    31,
-    8
+    28,
+    96,
+    4,
+    0
    ],
    [
     "South Burnett Regional Council",
     "QLD",
-    20,
-    95,
-    5,
+    34,
+    85,
+    15,
     0
    ],
    [
     "Southern Downs Regional Council",
     "QLD",
-    16,
-    94,
-    0,
-    6
+    32,
+    84,
+    13,
+    3
    ],
    [
     "Sunshine Coast Regional Council",
     "QLD",
-    408,
-    90,
-    7,
+    577,
+    86,
+    11,
     3
    ],
    [
     "Tablelands Regional Council",
     "QLD",
-    5,
+    13,
     100,
     0,
     0
@@ -2267,9 +2267,9 @@
    [
     "Toowoomba Regional Council",
     "QLD",
-    291,
-    90,
-    8,
+    319,
+    94,
+    5,
     2
    ],
    [
@@ -2291,26 +2291,26 @@
    [
     "Townsville City Council",
     "QLD",
-    132,
-    73,
-    21,
-    5
+    151,
+    89,
+    8,
+    3
    ],
    [
     "Western Downs Regional Council",
     "QLD",
-    29,
-    62,
-    28,
-    10
+    38,
+    66,
+    24,
+    11
    ],
    [
     "Whitsunday Regional Council",
     "QLD",
-    33,
-    91,
-    9,
-    0
+    52,
+    79,
+    19,
+    2
    ],
    [
     "Winton Shire Council",
@@ -2347,234 +2347,234 @@
    [
     "City of Albany",
     "WA",
+    34,
+    71,
     26,
-    85,
-    12,
-    4
+    3
    ],
    [
     "City of Armadale",
     "WA",
-    466,
-    93,
-    6,
+    640,
+    82,
+    17,
     1
    ],
    [
     "City of Bayswater",
     "WA",
-    414,
-    51,
-    37,
-    12
+    437,
+    64,
+    25,
+    10
    ],
    [
     "City of Belmont",
     "WA",
-    328,
-    63,
-    34,
-    3
+    421,
+    53,
+    43,
+    4
    ],
    [
     "City of Bunbury",
     "WA",
-    67,
-    63,
-    33,
-    4
+    53,
+    89,
+    11,
+    0
    ],
    [
     "City of Busselton",
     "WA",
-    31,
-    94,
-    6,
-    0
+    49,
+    90,
+    8,
+    2
    ],
    [
     "City of Canning",
     "WA",
-    719,
-    75,
-    24,
+    850,
+    61,
+    38,
     1
    ],
    [
     "City of Cockburn",
     "WA",
-    694,
-    65,
+    696,
+    66,
     32,
-    3
+    2
    ],
    [
     "City of Fremantle",
     "WA",
-    98,
-    84,
-    15,
-    1
+    118,
+    69,
+    28,
+    3
    ],
    [
     "City of Gosnells",
     "WA",
-    768,
-    88,
-    11,
+    950,
+    71,
+    28,
     1
    ],
    [
     "City of Greater Geraldton",
     "WA",
-    63,
-    100,
-    0,
-    0
+    56,
+    86,
+    13,
+    2
    ],
    [
     "City of Joondalup",
     "WA",
-    569,
-    65,
-    33,
+    623,
+    59,
+    40,
     1
    ],
    [
     "City of Kalamunda",
     "WA",
-    145,
-    93,
-    3,
+    146,
+    96,
+    1,
     3
    ],
    [
     "City of Kalgoorlie-Boulder",
     "WA",
-    101,
-    81,
-    17,
-    2
+    50,
+    94,
+    6,
+    0
    ],
    [
     "City of Karratha",
     "WA",
-    102,
-    70,
-    23,
-    8
+    101,
+    64,
+    34,
+    2
    ],
    [
     "City of Kwinana",
     "WA",
-    287,
-    86,
-    10,
+    411,
+    71,
+    24,
     5
    ],
    [
     "City of Mandurah",
     "WA",
-    349,
-    63,
-    34,
-    4
+    446,
+    58,
+    35,
+    7
    ],
    [
     "City of Melville",
     "WA",
-    356,
-    69,
-    26,
-    5
+    361,
+    79,
+    18,
+    3
    ],
    [
     "City of Nedlands",
     "WA",
-    62,
-    85,
-    15,
-    0
+    72,
+    65,
+    31,
+    4
    ],
    [
     "City of Perth",
     "WA",
-    240,
+    274,
+    59,
+    38,
+    2
+   ],
+   [
+    "City of Rockingham",
+    "WA",
+    624,
     76,
     23,
     1
    ],
    [
-    "City of Rockingham",
-    "WA",
-    593,
-    76,
-    22,
-    2
-   ],
-   [
     "City of South Perth",
     "WA",
-    188,
-    68,
-    32,
-    0
+    234,
+    62,
+    36,
+    2
    ],
    [
     "City of Stirling",
     "WA",
-    1195,
-    75,
-    24,
+    1277,
+    73,
+    26,
     1
    ],
    [
     "City of Subiaco",
     "WA",
-    91,
-    76,
-    19,
-    5
+    109,
+    58,
+    37,
+    6
    ],
    [
     "City of Swan",
     "WA",
-    943,
-    79,
-    20,
+    1117,
+    74,
+    25,
     1
    ],
    [
     "City of Vincent",
     "WA",
-    212,
-    47,
-    39,
-    15
+    230,
+    57,
+    38,
+    5
    ],
    [
     "City of Wanneroo",
     "WA",
-    1154,
-    77,
-    21,
+    1271,
+    71,
+    26,
     2
    ],
    [
     "Shire of Ashburton",
     "WA",
-    8,
-    75,
-    13,
-    13
+    18,
+    94,
+    6,
+    0
    ],
    [
     "Shire of Augusta-Margaret River",
     "WA",
-    33,
+    46,
     76,
-    9,
-    15
+    13,
+    11
    ],
    [
     "Shire of Beverley",
@@ -2596,16 +2596,16 @@
     "Shire of Boyup Brook",
     "WA",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
     "Shire of Bridgetown-Greenbushes",
     "WA",
     null,
-    100,
-    0,
+    75,
+    25,
     0
    ],
    [
@@ -2619,10 +2619,10 @@
    [
     "Shire of Broome",
     "WA",
-    41,
-    51,
-    49,
-    0
+    21,
+    86,
+    10,
+    5
    ],
    [
     "Shire of Broomehill-Tambellup",
@@ -2643,10 +2643,10 @@
    [
     "Shire of Capel",
     "WA",
-    56,
-    50,
-    45,
-    5
+    37,
+    89,
+    11,
+    0
    ],
    [
     "Shire of Carnamah",
@@ -2659,32 +2659,32 @@
    [
     "Shire of Carnarvon",
     "WA",
-    10,
-    100,
-    0,
+    11,
+    64,
+    36,
     0
    ],
    [
     "Shire of Chapman Valley",
     "WA",
     null,
-    100,
-    0,
+    67,
+    33,
     0
    ],
    [
     "Shire of Chittering",
     "WA",
-    14,
-    93,
-    7,
+    20,
+    90,
+    10,
     0
    ],
    [
     "Shire of Christmas Island",
     "WA",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
@@ -2699,9 +2699,9 @@
    [
     "Shire of Collie",
     "WA",
-    6,
-    50,
-    50,
+    7,
+    14,
+    86,
     0
    ],
    [
@@ -2716,8 +2716,8 @@
     "Shire of Coorow",
     "WA",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
@@ -2756,33 +2756,33 @@
     "Shire of Cunderdin",
     "WA",
     null,
+    0,
     50,
-    50,
-    0
+    50
    ],
    [
     "Shire of Dalwallinu",
     "WA",
-    0,
-    0,
+    5,
+    100,
     0,
     0
    ],
    [
     "Shire of Dandaragan",
     "WA",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
    [
     "Shire of Dardanup",
     "WA",
-    18,
-    44,
-    50,
-    6
+    8,
+    63,
+    25,
+    13
    ],
    [
     "Shire of Denmark",
@@ -2795,17 +2795,17 @@
    [
     "Shire of Derby / West Kimberley",
     "WA",
-    null,
-    100,
-    0,
+    5,
+    60,
+    40,
     0
    ],
    [
     "Shire of Donnybrook-Balingup",
     "WA",
-    5,
-    100,
-    0,
+    null,
+    67,
+    33,
     0
    ],
    [
@@ -2835,15 +2835,15 @@
    [
     "Shire of East Pilbara",
     "WA",
-    13,
-    92,
-    8,
+    22,
+    95,
+    5,
     0
    ],
    [
     "Shire of Esperance",
     "WA",
-    11,
+    9,
     100,
     0,
     0
@@ -2851,15 +2851,15 @@
    [
     "Shire of Exmouth",
     "WA",
-    7,
-    57,
-    0,
-    43
+    5,
+    60,
+    20,
+    20
    ],
    [
     "Shire of Gingin",
     "WA",
-    null,
+    13,
     100,
     0,
     0
@@ -2868,17 +2868,17 @@
     "Shire of Gnowangerup",
     "WA",
     null,
-    50,
-    50,
+    25,
+    75,
     0
    ],
    [
     "Shire of Goomalling",
     "WA",
-    null,
-    50,
     0,
-    50
+    0,
+    0,
+    0
    ],
    [
     "Shire of Halls Creek",
@@ -2891,10 +2891,10 @@
    [
     "Shire of Harvey",
     "WA",
-    52,
-    87,
-    10,
-    4
+    74,
+    65,
+    32,
+    3
    ],
    [
     "Shire of Irwin",
@@ -2923,8 +2923,8 @@
    [
     "Shire of Kellerberrin",
     "WA",
-    5,
-    100,
+    0,
+    0,
     0,
     0
    ],
@@ -2940,32 +2940,32 @@
     "Shire of Kojonup",
     "WA",
     null,
-    0,
-    100,
+    33,
+    67,
     0
    ],
    [
     "Shire of Kondinin",
     "WA",
-    null,
     0,
     0,
-    100
+    0,
+    0
    ],
    [
     "Shire of Koorda",
     "WA",
     null,
     0,
-    67,
-    33
+    33,
+    67
    ],
    [
     "Shire of Kulin",
     "WA",
-    null,
     0,
-    100,
+    0,
+    0,
     0
    ],
    [
@@ -2995,9 +2995,9 @@
    [
     "Shire of Manjimup",
     "WA",
-    6,
-    100,
-    0,
+    9,
+    89,
+    11,
     0
    ],
    [
@@ -3011,8 +3011,8 @@
    [
     "Shire of Menzies",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -3051,8 +3051,8 @@
    [
     "Shire of Mount Magnet",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -3075,10 +3075,10 @@
    [
     "Shire of Mundaring",
     "WA",
-    85,
-    64,
-    29,
-    7
+    48,
+    92,
+    6,
+    2
    ],
    [
     "Shire of Murchison",
@@ -3091,17 +3091,17 @@
    [
     "Shire of Murray",
     "WA",
-    28,
-    61,
-    29,
-    11
+    27,
+    96,
+    0,
+    4
    ],
    [
     "Shire of Nannup",
     "WA",
     null,
-    67,
     33,
+    67,
     0
    ],
    [
@@ -3131,18 +3131,18 @@
    [
     "Shire of Northam",
     "WA",
-    32,
-    41,
-    56,
-    3
+    5,
+    100,
+    0,
+    0
    ],
    [
     "Shire of Northampton",
     "WA",
-    null,
-    50,
-    50,
-    0
+    5,
+    80,
+    0,
+    20
    ],
    [
     "Shire of Nungarin",
@@ -3179,7 +3179,7 @@
    [
     "Shire of Plantagenet",
     "WA",
-    null,
+    5,
     100,
     0,
     0
@@ -3188,8 +3188,8 @@
     "Shire of Quairading",
     "WA",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
@@ -3212,17 +3212,17 @@
     "Shire of Serpentine Jarrahdale",
     "WA",
     231,
-    47,
+    52,
     43,
-    10
+    4
    ],
    [
     "Shire of Shark Bay",
     "WA",
-    6,
-    50,
-    50,
-    0
+    7,
+    29,
+    43,
+    29
    ],
    [
     "Shire of Tammin",
@@ -3235,8 +3235,8 @@
    [
     "Shire of Three Springs",
     "WA",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
@@ -3267,26 +3267,26 @@
    [
     "Shire of Victoria Plains",
     "WA",
-    5,
-    100,
-    0,
+    6,
+    50,
+    50,
     0
    ],
    [
     "Shire of Wagin",
     "WA",
     9,
-    100,
-    0,
+    22,
+    78,
     0
    ],
    [
     "Shire of Wandering",
     "WA",
-    null,
     0,
     0,
-    100
+    0,
+    0
    ],
    [
     "Shire of Waroona",
@@ -3315,9 +3315,9 @@
    [
     "Shire of Wickepin",
     "WA",
-    null,
     0,
-    100,
+    0,
+    0,
     0
    ],
    [
@@ -3331,10 +3331,10 @@
    [
     "Shire of Wiluna",
     "WA",
-    null,
     0,
     0,
-    100
+    0,
+    0
    ],
    [
     "Shire of Wongan-Ballidu",
@@ -3364,8 +3364,8 @@
     "Shire of Wyndham-East Kimberley",
     "WA",
     10,
-    70,
-    10,
+    60,
+    20,
     20
    ],
    [
@@ -3387,7 +3387,7 @@
    [
     "Shire of York",
     "WA",
-    null,
+    9,
     100,
     0,
     0
@@ -3395,87 +3395,87 @@
    [
     "Town of Bassendean",
     "WA",
+    67,
     52,
-    69,
-    29,
-    2
+    45,
+    3
    ],
    [
     "Town of Cambridge",
     "WA",
-    93,
-    66,
-    30,
-    4
+    104,
+    60,
+    35,
+    6
    ],
    [
     "Town of Claremont",
     "WA",
-    37,
-    51,
-    49,
-    0
+    35,
+    77,
+    20,
+    3
    ],
    [
     "Town of Cottesloe",
     "WA",
-    9,
-    78,
-    22,
-    0
+    16,
+    88,
+    6,
+    6
    ],
    [
     "Town of East Fremantle",
     "WA",
-    29,
-    52,
-    28,
-    21
+    15,
+    100,
+    0,
+    0
    ],
    [
     "Town of Mosman Park",
     "WA",
-    18,
-    89,
-    11,
-    0
+    30,
+    93,
+    0,
+    7
    ],
    [
     "Town of Port Hedland",
     "WA",
-    26,
-    81,
-    19,
+    47,
+    83,
+    17,
     0
    ],
    [
     "Town of Victoria Park",
     "WA",
-    222,
-    59,
-    38,
-    3
+    240,
+    63,
+    34,
+    4
    ],
    [
     "Adelaide Hills Council",
     "SA",
-    27,
-    81,
-    11,
-    7
+    37,
+    70,
+    24,
+    5
    ],
    [
     "Adelaide Plains Council",
     "SA",
-    10,
-    70,
+    16,
+    81,
     0,
-    30
+    19
    ],
    [
     "Alexandrina Council",
     "SA",
-    15,
+    26,
     100,
     0,
     0
@@ -3491,169 +3491,169 @@
    [
     "Berri Barmera Council",
     "SA",
-    6,
-    100,
-    0,
+    8,
+    63,
+    38,
     0
    ],
    [
     "Campbelltown City Council - SA",
     "SA",
-    312,
-    70,
-    29,
+    301,
+    83,
+    17,
     1
    ],
    [
     "City of Adelaide",
     "SA",
-    80,
-    99,
-    0,
+    117,
+    92,
+    7,
     1
    ],
    [
     "City of Burnside",
     "SA",
-    226,
-    71,
-    26,
+    277,
+    57,
+    39,
     4
    ],
    [
     "City of Charles Sturt",
     "SA",
-    392,
-    85,
-    14,
-    0
+    519,
+    69,
+    30,
+    1
    ],
    [
     "City of Holdfast Bay",
     "SA",
-    64,
-    95,
-    5,
+    74,
+    88,
+    12,
     0
    ],
    [
     "City of Marion",
     "SA",
-    467,
-    76,
-    22,
+    436,
+    84,
+    15,
     1
    ],
    [
     "City of Mitcham",
     "SA",
-    122,
-    88,
-    11,
+    165,
+    77,
+    22,
     1
    ],
    [
     "City of Mount Gambier",
     "SA",
-    29,
-    93,
-    3,
+    37,
+    51,
+    46,
     3
    ],
    [
     "City of Norwood Payneham and St Peters",
     "SA",
-    160,
-    85,
-    14,
-    1
+    153,
+    89,
+    11,
+    0
    ],
    [
     "City of Onkaparinga",
     "SA",
-    355,
-    88,
-    10,
-    2
+    315,
+    95,
+    4,
+    1
    ],
    [
     "City of Playford",
     "SA",
-    580,
-    81,
-    17,
+    593,
+    80,
+    19,
     2
    ],
    [
     "City of Port Adelaide Enfield",
     "SA",
-    491,
-    97,
-    2,
+    707,
+    82,
+    17,
     1
    ],
    [
     "City of Port Lincoln",
     "SA",
-    7,
-    57,
-    14,
-    29
+    null,
+    100,
+    0,
+    0
    ],
    [
     "City of Prospect",
     "SA",
-    28,
-    93,
-    7,
+    52,
+    90,
+    10,
     0
    ],
    [
     "City of Salisbury",
     "SA",
-    837,
+    850,
+    76,
+    24,
+    0
+   ],
+   [
+    "City of Tea Tree Gully",
+    "SA",
+    326,
     74,
     25,
     1
    ],
    [
-    "City of Tea Tree Gully",
-    "SA",
-    267,
-    96,
-    3,
-    1
-   ],
-   [
     "City of Unley",
     "SA",
-    111,
-    81,
-    18,
+    135,
+    61,
+    37,
     1
    ],
    [
     "City of Victor Harbor",
     "SA",
-    5,
-    80,
-    20,
+    8,
+    88,
+    13,
     0
    ],
    [
     "City of West Torrens",
     "SA",
-    257,
-    86,
-    13,
-    2
+    296,
+    82,
+    18,
+    0
    ],
    [
     "City of Whyalla",
     "SA",
-    18,
-    83,
-    17,
+    null,
+    100,
+    0,
     0
    ],
    [
@@ -3668,14 +3668,14 @@
     "Coorong District Council",
     "SA",
     null,
-    50,
-    50,
+    100,
+    0,
     0
    ],
    [
     "Copper Coast Council",
     "SA",
-    5,
+    null,
     100,
     0,
     0
@@ -3699,7 +3699,7 @@
    [
     "District Council of Coober Pedy",
     "SA",
-    null,
+    6,
     100,
     0,
     0
@@ -3787,25 +3787,25 @@
    [
     "District Council of Tumby Bay",
     "SA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "District Council of Yankalilla",
     "SA",
-    9,
-    100,
-    0,
+    11,
+    45,
+    55,
     0
    ],
    [
     "Kangaroo Island Council",
     "SA",
-    11,
-    100,
-    0,
+    12,
+    92,
+    8,
     0
    ],
    [
@@ -3819,18 +3819,18 @@
    [
     "Light Regional Council",
     "SA",
+    14,
+    93,
     7,
-    100,
-    0,
     0
    ],
    [
     "Lower Eyre Council",
     "SA",
-    10,
-    80,
-    10,
-    10
+    7,
+    71,
+    14,
+    14
    ],
    [
     "Mid Murray Council",
@@ -3843,15 +3843,15 @@
    [
     "Mount Barker District Council",
     "SA",
-    72,
-    97,
-    3,
+    64,
+    100,
+    0,
     0
    ],
    [
     "Naracoorte Lucindale Council",
     "SA",
-    8,
+    16,
     100,
     0,
     0
@@ -3860,14 +3860,14 @@
     "Northern Areas Council",
     "SA",
     null,
-    100,
-    0,
+    75,
+    25,
     0
    ],
    [
     "Port Augusta City Council",
     "SA",
-    5,
+    null,
     100,
     0,
     0
@@ -3875,7 +3875,7 @@
    [
     "Port Pirie Regional Council",
     "SA",
-    10,
+    null,
     100,
     0,
     0
@@ -3899,9 +3899,9 @@
    [
     "Roxby Council",
     "SA",
-    11,
-    55,
-    45,
+    17,
+    71,
+    29,
     0
    ],
    [
@@ -3915,7 +3915,7 @@
    [
     "Southern Mallee District Council",
     "SA",
-    5,
+    6,
     100,
     0,
     0
@@ -3923,7 +3923,7 @@
    [
     "Tatiara District Council",
     "SA",
-    5,
+    7,
     100,
     0,
     0
@@ -3931,29 +3931,13 @@
    [
     "The Barossa Council",
     "SA",
-    10,
-    100,
-    0,
+    13,
+    85,
+    15,
     0
    ],
    [
     "The Flinders Ranges Council",
-    "SA",
-    0,
-    0,
-    0,
-    0
-   ],
-   [
-    "The Rural City of Murray Bridge",
-    "SA",
-    9,
-    78,
-    11,
-    11
-   ],
-   [
-    "Town of Gawler",
     "SA",
     null,
     100,
@@ -3961,17 +3945,33 @@
     0
    ],
    [
+    "The Rural City of Murray Bridge",
+    "SA",
+    16,
+    94,
+    6,
+    0
+   ],
+   [
+    "Town of Gawler",
+    "SA",
+    11,
+    100,
+    0,
+    0
+   ],
+   [
     "Town of Walkerville",
     "SA",
-    7,
-    86,
-    14,
+    11,
+    82,
+    18,
     0
    ],
    [
     "Wakefield Regional Council",
     "SA",
-    6,
+    8,
     100,
     0,
     0
@@ -3995,15 +3995,15 @@
    [
     "Yorke Peninsula Council",
     "SA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Break O'Day Council",
     "TAS",
-    5,
+    7,
     100,
     0,
     0
@@ -4011,15 +4011,15 @@
    [
     "Brighton Council",
     "TAS",
-    13,
-    62,
-    38,
-    0
+    14,
+    50,
+    43,
+    7
    ],
    [
     "Burnie City Council",
     "TAS",
-    14,
+    24,
     100,
     0,
     0
@@ -4036,8 +4036,8 @@
     "Central Highlands Council",
     "TAS",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
@@ -4051,49 +4051,49 @@
    [
     "City of Hobart",
     "TAS",
-    89,
-    99,
-    0,
-    1
+    127,
+    72,
+    24,
+    5
    ],
    [
     "City of Launceston",
     "TAS",
-    49,
-    88,
-    10,
-    2
+    67,
+    90,
+    9,
+    1
    ],
    [
     "Clarence City Council",
     "TAS",
-    86,
-    90,
-    8,
-    2
+    114,
+    69,
+    27,
+    4
    ],
    [
     "Derwent Valley Council",
     "TAS",
     null,
-    100,
-    0,
+    75,
+    25,
     0
    ],
    [
     "Devonport City Council",
     "TAS",
-    14,
-    100,
-    0,
+    20,
+    95,
+    5,
     0
    ],
    [
     "Dorset Council",
     "TAS",
     null,
-    75,
-    25,
+    100,
+    0,
     0
    ],
    [
@@ -4115,31 +4115,31 @@
    [
     "Glamorgan Spring Bay Council",
     "TAS",
-    5,
-    80,
-    20,
-    0
-   ],
-   [
-    "Glenorchy City Council",
-    "TAS",
-    46,
+    null,
     100,
     0,
     0
    ],
    [
+    "Glenorchy City Council",
+    "TAS",
+    91,
+    98,
+    1,
+    1
+   ],
+   [
     "Huon Valley Council",
     "TAS",
-    18,
-    89,
-    6,
-    6
+    7,
+    100,
+    0,
+    0
    ],
    [
     "Kentish Council",
     "TAS",
-    9,
+    null,
     100,
     0,
     0
@@ -4155,17 +4155,17 @@
    [
     "Kingborough Council",
     "TAS",
-    58,
-    88,
-    10,
+    82,
+    78,
+    20,
     2
    ],
    [
     "Latrobe Council",
     "TAS",
-    16,
-    88,
-    13,
+    null,
+    75,
+    25,
     0
    ],
    [
@@ -4179,17 +4179,17 @@
    [
     "Northern Midlands Council",
     "TAS",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Sorell Council",
     "TAS",
-    6,
-    100,
-    0,
+    12,
+    92,
+    8,
     0
    ],
    [
@@ -4211,50 +4211,50 @@
    [
     "Waratah - Wynyard Council",
     "TAS",
-    null,
-    75,
+    5,
+    80,
     0,
-    25
+    20
    ],
    [
     "West Coast Council",
     "TAS",
     null,
-    50,
-    50,
-    0
+    67,
+    0,
+    33
    ],
    [
     "West Tamar Council",
     "TAS",
-    20,
-    95,
-    0,
-    5
+    45,
+    89,
+    9,
+    2
    ],
    [
     "Office For Multicultural Affairs, ACT Government",
     "ACT",
-    547,
-    91,
-    6,
-    3
+    670,
+    81,
+    14,
+    5
    ],
    [
     "Alice Springs Town Council",
     "NT",
-    98,
-    79,
-    15,
-    6
+    130,
+    68,
+    28,
+    3
    ],
    [
     "Barkly Regional Council",
     "NT",
-    13,
-    23,
-    15,
-    62
+    null,
+    50,
+    0,
+    50
    ],
    [
     "Belyuen Community Government Council",
@@ -4267,26 +4267,26 @@
    [
     "Central Desert Regional Council",
     "NT",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "City Of Palmerston",
     "NT",
-    52,
-    94,
+    82,
+    95,
     4,
-    2
+    1
    ],
    [
     "City of Darwin",
     "NT",
     236,
-    83,
-    16,
-    0
+    88,
+    10,
+    3
    ],
    [
     "Coomalie Community Government Council",
@@ -4307,10 +4307,10 @@
    [
     "Groote Archipelago Regional Council",
     "NT",
+    null,
     0,
     0,
-    0,
-    0
+    100
    ],
    [
     "Katherine Town Council",
@@ -4323,26 +4323,26 @@
    [
     "Litchfield Council",
     "NT",
-    12,
+    18,
     67,
-    17,
-    17
+    22,
+    11
    ],
    [
     "MacDonnell Regional Council",
     "NT",
     null,
     0,
-    50,
-    50
+    0,
+    100
    ],
    [
     "Roper Gulf Regional Council",
     "NT",
     null,
+    33,
     0,
-    50,
-    50
+    67
    ],
    [
     "Tiwi Islands Regional Council",
@@ -4371,16 +4371,16 @@
    [
     "West Arnhem Regional Council",
     "NT",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "West Daly Regional Council",
     "NT",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ]
@@ -6554,9 +6554,9 @@
   "percentili": {
    "conferimento": {
     "decisione": [
-     "36 days",
-     "42 days",
-     "78 days",
+     "31 days",
+     "38 days",
+     "70 days",
      "5 months"
     ],
     "approvazione_cerimonia": [
@@ -6567,40 +6567,40 @@
     ],
     "domanda_cerimonia": [
      "5 months",
-     "7 months",
+     "6 months",
      "8 months",
-     "11 months"
+     "10 months"
     ]
    },
    "discendenza": {
     "decisione": [
-     "34 days",
-     "37 days",
-     "70 days",
+     "25 days",
+     "31 days",
+     "63 days",
      "4 months"
     ]
    },
    "prova": {
     "decisione": [
-     "2 days",
-     "4 days",
-     "8 days",
+     "3 days",
+     "5 days",
+     "7 days",
      "15 days"
     ]
    }
   },
   "in_lavorazione": {
-   "al": "2026-09-30",
-   "conferimento": 53298,
-   "discendenza": 2988,
-   "prova": 940
+   "al": "2026-10-31",
+   "conferimento": 47970,
+   "discendenza": 2461,
+   "prova": 673
   },
   "ricevute": {
-   "dal": "2026-09-01",
-   "al": "2026-09-30",
-   "conferimento": 23581,
-   "discendenza": 1664,
-   "prova": 3647
+   "dal": "2026-10-01",
+   "al": "2026-10-31",
+   "conferimento": 22723,
+   "discendenza": 1685,
+   "prova": 3837
   },
   "frasi": {
    "conferimento": "90% of applications are processed within 5 months",
@@ -6610,7 +6610,7 @@
    "guida": "These percentile figures are intended to provide a guide only.",
    "nessuna_info": "if processing of your application is within the advertised processing times there is no further information that the Department can provide at this stage."
   },
-  "aggiornata": "2026-10-16"
+  "aggiornata": "2026-11-13"
  },
  "storico": {
   "2026-09-30": {
@@ -9851,6 +9851,3245 @@
      0
     ]
    }
+  },
+  "2026-10-31": {
+   "pubblicato": "2026-11-13",
+   "righe": {
+    "Albury City Council": [
+     55,
+     93,
+     4,
+     4
+    ],
+    "Armidale Regional Council": [
+     28,
+     89,
+     11,
+     0
+    ],
+    "Ballina Shire Council": [
+     60,
+     92,
+     2,
+     7
+    ],
+    "Balranald Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Bathurst Regional Council": [
+     26,
+     92,
+     8,
+     0
+    ],
+    "Bayside Council": [
+     744,
+     88,
+     10,
+     2
+    ],
+    "Bega Valley Shire Council": [
+     16,
+     94,
+     6,
+     0
+    ],
+    "Bellingen Shire Council": [
+     12,
+     75,
+     25,
+     0
+    ],
+    "Berrigan Shire Council": [
+     14,
+     79,
+     21,
+     0
+    ],
+    "Blacktown City Council": [
+     2292,
+     91,
+     8,
+     1
+    ],
+    "Bland Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Blayney Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Blue Mountains City Council": [
+     69,
+     75,
+     25,
+     0
+    ],
+    "Bogan Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Bourke Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Brewarrina Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Broken Hill City Council": [
+     6,
+     83,
+     17,
+     0
+    ],
+    "Burwood Council": [
+     101,
+     91,
+     8,
+     1
+    ],
+    "Byron Shire Council": [
+     88,
+     84,
+     15,
+     1
+    ],
+    "Cabonne Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Camden Council": [
+     416,
+     77,
+     22,
+     1
+    ],
+    "Campbelltown City Council": [
+     358,
+     94,
+     4,
+     1
+    ],
+    "Carrathool Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Central Coast Council": [
+     381,
+     92,
+     7,
+     1
+    ],
+    "Central Darling Shire Council": [
+     6,
+     0,
+     100,
+     0
+    ],
+    "Cessnock City Council": [
+     38,
+     97,
+     3,
+     0
+    ],
+    "City of Canada Bay Council": [
+     332,
+     72,
+     28,
+     0
+    ],
+    "City of Canterbury-Bankstown": [
+     962,
+     99,
+     1,
+     0
+    ],
+    "City of Coffs Harbour": [
+     92,
+     88,
+     7,
+     5
+    ],
+    "City of Parramatta Council": [
+     1807,
+     69,
+     29,
+     1
+    ],
+    "City of Ryde": [
+     745,
+     81,
+     19,
+     0
+    ],
+    "City of Sydney": [
+     871,
+     79,
+     19,
+     1
+    ],
+    "City of Wagga Wagga": [
+     83,
+     95,
+     4,
+     1
+    ],
+    "Clarence Valley Council": [
+     16,
+     100,
+     0,
+     0
+    ],
+    "Cobar Shire Council": [
+     null,
+     67,
+     33,
+     0
+    ],
+    "Coolamon Shire Council": [
+     null,
+     0,
+     0,
+     100
+    ],
+    "Coonamble Shire Council": [
+     null,
+     67,
+     33,
+     0
+    ],
+    "Cootamundra-Gundagai Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Cowra Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Cumberland Council": [
+     839,
+     94,
+     5,
+     1
+    ],
+    "Dubbo Regional Council": [
+     42,
+     90,
+     7,
+     2
+    ],
+    "Dungog Shire Council": [
+     null,
+     33,
+     67,
+     0
+    ],
+    "Edward River Council": [
+     14,
+     93,
+     7,
+     0
+    ],
+    "Eurobodalla Shire Council": [
+     25,
+     92,
+     8,
+     0
+    ],
+    "Fairfield City Council": [
+     1034,
+     94,
+     5,
+     1
+    ],
+    "Federation Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Forbes Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Georges River Council": [
+     357,
+     92,
+     6,
+     1
+    ],
+    "Gilgandra Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Glen Innes Severn Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Goulburn Mulwaree Council": [
+     34,
+     79,
+     21,
+     0
+    ],
+    "Greater Hume Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Griffith City Council": [
+     39,
+     90,
+     10,
+     0
+    ],
+    "Gunnedah Shire Council": [
+     9,
+     89,
+     11,
+     0
+    ],
+    "Gwydir Shire Council": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Hawkesbury City Council": [
+     125,
+     61,
+     38,
+     2
+    ],
+    "Hay Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Hilltops Council": [
+     15,
+     93,
+     7,
+     0
+    ],
+    "Hornsby Shire Council": [
+     432,
+     94,
+     5,
+     1
+    ],
+    "Hunter's Hill Council": [
+     15,
+     87,
+     13,
+     0
+    ],
+    "Inner West Council": [
+     503,
+     81,
+     18,
+     1
+    ],
+    "Inverell Shire Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "Junee Shire Council": [
+     9,
+     56,
+     33,
+     11
+    ],
+    "Kempsey Shire Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Kiama Municipal Council": [
+     11,
+     73,
+     18,
+     9
+    ],
+    "Ku-ring-gai Council": [
+     442,
+     93,
+     6,
+     1
+    ],
+    "Kyogle Council": [
+     null,
+     67,
+     0,
+     33
+    ],
+    "Lachlan Shire Council": [
+     14,
+     36,
+     64,
+     0
+    ],
+    "Lake Macquarie City Council": [
+     155,
+     88,
+     12,
+     1
+    ],
+    "Lane Cove Council": [
+     156,
+     88,
+     10,
+     1
+    ],
+    "Leeton Shire Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Lismore City Council": [
+     34,
+     74,
+     26,
+     0
+    ],
+    "Lithgow City Council": [
+     18,
+     94,
+     6,
+     0
+    ],
+    "Liverpool City Council": [
+     1088,
+     75,
+     24,
+     1
+    ],
+    "Liverpool Plains Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Lockhart Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Maitland City Council": [
+     112,
+     94,
+     5,
+     1
+    ],
+    "Mid Coast Council": [
+     63,
+     78,
+     22,
+     0
+    ],
+    "Mid-Western Regional Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Moree Plains Shire Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Mosman Council": [
+     48,
+     92,
+     2,
+     6
+    ],
+    "Murray River Council": [
+     11,
+     82,
+     18,
+     0
+    ],
+    "Murrumbidgee Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Muswellbrook Shire Council": [
+     19,
+     95,
+     0,
+     5
+    ],
+    "Nambucca Valley Council": [
+     9,
+     78,
+     22,
+     0
+    ],
+    "Narrabri Shire Council": [
+     11,
+     64,
+     27,
+     9
+    ],
+    "Narrandera Shire Council": [
+     null,
+     67,
+     33,
+     0
+    ],
+    "Narromine Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Newcastle City Council": [
+     154,
+     94,
+     5,
+     1
+    ],
+    "North Sydney Council": [
+     287,
+     89,
+     10,
+     1
+    ],
+    "Northern Beaches Council": [
+     802,
+     82,
+     16,
+     2
+    ],
+    "Oberon Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Orange City Council": [
+     62,
+     85,
+     8,
+     6
+    ],
+    "Parkes Shire Council": [
+     19,
+     37,
+     63,
+     0
+    ],
+    "Penrith City Council": [
+     606,
+     87,
+     12,
+     1
+    ],
+    "Port Macquarie-Hastings Council": [
+     80,
+     74,
+     21,
+     5
+    ],
+    "Port Stephens Council": [
+     83,
+     63,
+     37,
+     0
+    ],
+    "Queanbeyan-Palerang Regional Council": [
+     137,
+     59,
+     36,
+     4
+    ],
+    "Randwick City Council": [
+     610,
+     79,
+     20,
+     1
+    ],
+    "Richmond Valley Council": [
+     14,
+     93,
+     7,
+     0
+    ],
+    "Shellharbour City Council": [
+     60,
+     90,
+     8,
+     2
+    ],
+    "Shoalhaven City Council": [
+     85,
+     93,
+     7,
+     0
+    ],
+    "Singleton Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Snowy Monaro Regional Council": [
+     15,
+     100,
+     0,
+     0
+    ],
+    "Snowy Valleys Council": [
+     12,
+     100,
+     0,
+     0
+    ],
+    "Strathfield Council": [
+     320,
+     58,
+     38,
+     3
+    ],
+    "Sutherland Shire Council": [
+     352,
+     91,
+     8,
+     1
+    ],
+    "Tamworth Regional Council": [
+     39,
+     95,
+     3,
+     3
+    ],
+    "Temora Shire Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Tenterfield Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "The Hills Shire Council": [
+     819,
+     93,
+     6,
+     1
+    ],
+    "Tweed Shire Council": [
+     178,
+     87,
+     8,
+     5
+    ],
+    "Upper Hunter Shire Council": [
+     16,
+     88,
+     6,
+     6
+    ],
+    "Upper Lachlan Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Uralla Shire Council": [
+     6,
+     83,
+     17,
+     0
+    ],
+    "Walcha Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Walgett Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Warren Shire Council": [
+     10,
+     100,
+     0,
+     0
+    ],
+    "Warrumbungle Shire Council": [
+     7,
+     86,
+     14,
+     0
+    ],
+    "Waverley Council": [
+     328,
+     79,
+     21,
+     0
+    ],
+    "Weddin Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wentworth Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Willoughby City Council": [
+     332,
+     67,
+     32,
+     2
+    ],
+    "Wingecarribee Shire Council": [
+     73,
+     77,
+     19,
+     4
+    ],
+    "Wollondilly Shire Council": [
+     84,
+     56,
+     38,
+     6
+    ],
+    "Wollongong City Council": [
+     146,
+     97,
+     3,
+     0
+    ],
+    "Woollahra Municipal Council": [
+     143,
+     87,
+     13,
+     1
+    ],
+    "Yass Valley Council": [
+     7,
+     86,
+     14,
+     0
+    ],
+    "Alpine Shire Council": [
+     8,
+     75,
+     13,
+     13
+    ],
+    "Ararat Rural City Council": [
+     9,
+     89,
+     11,
+     0
+    ],
+    "Banyule City Council": [
+     195,
+     94,
+     4,
+     2
+    ],
+    "Bass Coast Shire Council": [
+     45,
+     96,
+     4,
+     0
+    ],
+    "Baw Baw Shire Council": [
+     81,
+     99,
+     1,
+     0
+    ],
+    "Bayside City Council": [
+     206,
+     85,
+     11,
+     4
+    ],
+    "Benalla Rural City Council": [
+     29,
+     76,
+     24,
+     0
+    ],
+    "Boroondara City Council": [
+     355,
+     90,
+     6,
+     5
+    ],
+    "Borough of Queenscliffe": [
+     10,
+     100,
+     0,
+     0
+    ],
+    "Brimbank City Council": [
+     1418,
+     62,
+     36,
+     2
+    ],
+    "Buloke Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Campaspe Shire Council": [
+     21,
+     100,
+     0,
+     0
+    ],
+    "Cardinia Shire Council": [
+     391,
+     97,
+     2,
+     1
+    ],
+    "Central Goldfields Shire Council": [
+     10,
+     40,
+     50,
+     10
+    ],
+    "City of Ballarat": [
+     201,
+     94,
+     5,
+     0
+    ],
+    "City of Casey": [
+     2518,
+     96,
+     3,
+     1
+    ],
+    "City of Greater Bendigo": [
+     99,
+     93,
+     7,
+     0
+    ],
+    "City of Greater Dandenong": [
+     647,
+     96,
+     2,
+     1
+    ],
+    "City of Greater Geelong": [
+     854,
+     86,
+     13,
+     1
+    ],
+    "City of Kingston": [
+     496,
+     84,
+     15,
+     2
+    ],
+    "City of Melbourne": [
+     777,
+     96,
+     3,
+     1
+    ],
+    "Colac Otway Shire Council": [
+     32,
+     91,
+     6,
+     3
+    ],
+    "Corangamite Shire Council": [
+     26,
+     77,
+     23,
+     0
+    ],
+    "Darebin City Council": [
+     243,
+     95,
+     4,
+     1
+    ],
+    "East Gippsland Shire Council": [
+     61,
+     92,
+     8,
+     0
+    ],
+    "Frankston City Council": [
+     272,
+     91,
+     7,
+     2
+    ],
+    "Gannawarra Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Glen Eira City Council": [
+     416,
+     90,
+     8,
+     2
+    ],
+    "Glenelg Shire Council": [
+     11,
+     100,
+     0,
+     0
+    ],
+    "Golden Plains Shire Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "Greater Shepparton City Council": [
+     241,
+     95,
+     4,
+     1
+    ],
+    "Hepburn Shire Council": [
+     8,
+     75,
+     13,
+     13
+    ],
+    "Hindmarsh Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Hobsons Bay City Council": [
+     454,
+     56,
+     43,
+     0
+    ],
+    "Horsham Rural City Council": [
+     9,
+     89,
+     11,
+     0
+    ],
+    "Hume City Council": [
+     1133,
+     96,
+     4,
+     0
+    ],
+    "Indigo Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Knox City Council": [
+     469,
+     92,
+     6,
+     1
+    ],
+    "Latrobe City Council": [
+     107,
+     90,
+     10,
+     0
+    ],
+    "Loddon Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Macedon Ranges Shire Council": [
+     18,
+     89,
+     6,
+     6
+    ],
+    "Manningham City Council": [
+     694,
+     78,
+     21,
+     1
+    ],
+    "Mansfield Shire Council": [
+     11,
+     100,
+     0,
+     0
+    ],
+    "Maribyrnong City Council": [
+     242,
+     90,
+     10,
+     1
+    ],
+    "Maroondah City Council": [
+     335,
+     89,
+     10,
+     1
+    ],
+    "Melton City Council": [
+     1491,
+     93,
+     6,
+     1
+    ],
+    "Merri-bek City Council": [
+     252,
+     97,
+     3,
+     0
+    ],
+    "Mildura Rural City Council": [
+     172,
+     45,
+     51,
+     4
+    ],
+    "Mitchell Shire Council": [
+     180,
+     97,
+     3,
+     1
+    ],
+    "Moira Shire Council": [
+     39,
+     95,
+     5,
+     0
+    ],
+    "Monash City Council": [
+     724,
+     93,
+     6,
+     2
+    ],
+    "Moonee Valley City Council": [
+     350,
+     92,
+     8,
+     0
+    ],
+    "Moorabool Shire Council": [
+     49,
+     96,
+     4,
+     0
+    ],
+    "Mornington Peninsula Shire Council": [
+     176,
+     96,
+     3,
+     1
+    ],
+    "Mount Alexander Shire Council": [
+     14,
+     79,
+     14,
+     7
+    ],
+    "Moyne Shire Council": [
+     12,
+     92,
+     8,
+     0
+    ],
+    "Murrindindi Shire Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Nillumbik Shire Council": [
+     59,
+     93,
+     7,
+     0
+    ],
+    "Northern Grampians Shire Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Port Phillip City Council": [
+     543,
+     72,
+     25,
+     3
+    ],
+    "Pyrenees Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "South Gippsland Shire Council": [
+     15,
+     100,
+     0,
+     0
+    ],
+    "Southern Grampians Shire Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Stonnington City Council": [
+     463,
+     72,
+     28,
+     1
+    ],
+    "Strathbogie Shire Council": [
+     19,
+     100,
+     0,
+     0
+    ],
+    "Surf Coast Shire Council": [
+     56,
+     52,
+     45,
+     4
+    ],
+    "Swan Hill Rural City Council": [
+     13,
+     92,
+     8,
+     0
+    ],
+    "Towong Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Wangaratta Rural City Council": [
+     21,
+     100,
+     0,
+     0
+    ],
+    "Warrnambool City Council": [
+     33,
+     91,
+     9,
+     0
+    ],
+    "Wellington Shire Council": [
+     28,
+     93,
+     4,
+     4
+    ],
+    "West Wimmera Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Whitehorse City Council": [
+     758,
+     84,
+     14,
+     2
+    ],
+    "Whittlesea City Council": [
+     1157,
+     95,
+     5,
+     1
+    ],
+    "Wodonga City Council": [
+     38,
+     89,
+     11,
+     0
+    ],
+    "Wyndham City Council": [
+     1044,
+     97,
+     3,
+     0
+    ],
+    "Yarra City Council": [
+     398,
+     60,
+     38,
+     3
+    ],
+    "Yarra Ranges Shire Council": [
+     194,
+     95,
+     3,
+     2
+    ],
+    "Yarriambiack Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Aurukun Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Balonne Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Banana Shire Council": [
+     7,
+     86,
+     0,
+     14
+    ],
+    "Barcaldine Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Barcoo Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Blackall-Tambo Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Boulia Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Brisbane City Council": [
+     3589,
+     88,
+     7,
+     5
+    ],
+    "Bulloo Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Bundaberg Regional Council": [
+     109,
+     86,
+     11,
+     3
+    ],
+    "Burdekin Shire Council": [
+     10,
+     90,
+     10,
+     0
+    ],
+    "Burke Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Cairns Regional Council": [
+     270,
+     91,
+     6,
+     2
+    ],
+    "Carpentaria Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Cassowary Coast Regional Council": [
+     23,
+     57,
+     39,
+     4
+    ],
+    "Central Highlands Regional Council": [
+     18,
+     72,
+     6,
+     22
+    ],
+    "Charters Towers Regional Council": [
+     null,
+     50,
+     25,
+     25
+    ],
+    "Cherbourg Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "City of Gold Coast": [
+     2062,
+     74,
+     20,
+     7
+    ],
+    "Cloncurry Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Cook Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Croydon Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Diamantina Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Doomadgee Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Douglas Shire Council": [
+     21,
+     95,
+     5,
+     0
+    ],
+    "Etheridge Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Flinders Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Fraser Coast Regional Council": [
+     112,
+     86,
+     12,
+     3
+    ],
+    "Gladstone Regional Council": [
+     116,
+     44,
+     53,
+     3
+    ],
+    "Goondiwindi Regional Council": [
+     23,
+     83,
+     13,
+     4
+    ],
+    "Gympie Regional Council": [
+     31,
+     77,
+     19,
+     3
+    ],
+    "Hinchinbrook Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Hope Vale Aboriginal Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Ipswich City Council": [
+     993,
+     87,
+     11,
+     2
+    ],
+    "Isaac Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Kowanyama Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Livingstone Shire Council": [
+     19,
+     100,
+     0,
+     0
+    ],
+    "Lockhart River Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Lockyer Valley Regional Council": [
+     88,
+     74,
+     25,
+     1
+    ],
+    "Logan City Council": [
+     1526,
+     87,
+     9,
+     4
+    ],
+    "Longreach Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Mackay Regional Council": [
+     144,
+     91,
+     8,
+     1
+    ],
+    "Mapoon Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Maranoa Regional Council": [
+     26,
+     65,
+     27,
+     8
+    ],
+    "Mareeba Shire Council": [
+     21,
+     67,
+     33,
+     0
+    ],
+    "McKinlay Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Moreton Bay Regional Council": [
+     2045,
+     55,
+     38,
+     6
+    ],
+    "Mornington Shire Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Mount Isa City Council": [
+     44,
+     75,
+     14,
+     11
+    ],
+    "Murweh Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Napranum Aborignal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Noosa Council": [
+     128,
+     62,
+     29,
+     9
+    ],
+    "North Burnett Regional Council": [
+     null,
+     25,
+     50,
+     25
+    ],
+    "Northern Peninsula Area Regional Council": [
+     null,
+     33,
+     33,
+     33
+    ],
+    "Palm Island Aboriginal Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Paroo Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Pormpuraaw Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Quilpie Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Redland City Council": [
+     287,
+     88,
+     9,
+     3
+    ],
+    "Richmond Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Rockhampton Regional Council": [
+     96,
+     93,
+     5,
+     2
+    ],
+    "Scenic Rim Regional Council": [
+     38,
+     87,
+     11,
+     3
+    ],
+    "Somerset Regional Council": [
+     28,
+     96,
+     4,
+     0
+    ],
+    "South Burnett Regional Council": [
+     34,
+     85,
+     15,
+     0
+    ],
+    "Southern Downs Regional Council": [
+     32,
+     84,
+     13,
+     3
+    ],
+    "Sunshine Coast Regional Council": [
+     577,
+     86,
+     11,
+     3
+    ],
+    "Tablelands Regional Council": [
+     13,
+     100,
+     0,
+     0
+    ],
+    "Toowoomba Regional Council": [
+     319,
+     94,
+     5,
+     2
+    ],
+    "Torres Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Torres Strait Island Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Townsville City Council": [
+     151,
+     89,
+     8,
+     3
+    ],
+    "Western Downs Regional Council": [
+     38,
+     66,
+     24,
+     11
+    ],
+    "Whitsunday Regional Council": [
+     52,
+     79,
+     19,
+     2
+    ],
+    "Winton Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Woorabinda Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wujal Wujal Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Yarrabah Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "City of Albany": [
+     34,
+     71,
+     26,
+     3
+    ],
+    "City of Armadale": [
+     640,
+     82,
+     17,
+     1
+    ],
+    "City of Bayswater": [
+     437,
+     64,
+     25,
+     10
+    ],
+    "City of Belmont": [
+     421,
+     53,
+     43,
+     4
+    ],
+    "City of Bunbury": [
+     53,
+     89,
+     11,
+     0
+    ],
+    "City of Busselton": [
+     49,
+     90,
+     8,
+     2
+    ],
+    "City of Canning": [
+     850,
+     61,
+     38,
+     1
+    ],
+    "City of Cockburn": [
+     696,
+     66,
+     32,
+     2
+    ],
+    "City of Fremantle": [
+     118,
+     69,
+     28,
+     3
+    ],
+    "City of Gosnells": [
+     950,
+     71,
+     28,
+     1
+    ],
+    "City of Greater Geraldton": [
+     56,
+     86,
+     13,
+     2
+    ],
+    "City of Joondalup": [
+     623,
+     59,
+     40,
+     1
+    ],
+    "City of Kalamunda": [
+     146,
+     96,
+     1,
+     3
+    ],
+    "City of Kalgoorlie-Boulder": [
+     50,
+     94,
+     6,
+     0
+    ],
+    "City of Karratha": [
+     101,
+     64,
+     34,
+     2
+    ],
+    "City of Kwinana": [
+     411,
+     71,
+     24,
+     5
+    ],
+    "City of Mandurah": [
+     446,
+     58,
+     35,
+     7
+    ],
+    "City of Melville": [
+     361,
+     79,
+     18,
+     3
+    ],
+    "City of Nedlands": [
+     72,
+     65,
+     31,
+     4
+    ],
+    "City of Perth": [
+     274,
+     59,
+     38,
+     2
+    ],
+    "City of Rockingham": [
+     624,
+     76,
+     23,
+     1
+    ],
+    "City of South Perth": [
+     234,
+     62,
+     36,
+     2
+    ],
+    "City of Stirling": [
+     1277,
+     73,
+     26,
+     1
+    ],
+    "City of Subiaco": [
+     109,
+     58,
+     37,
+     6
+    ],
+    "City of Swan": [
+     1117,
+     74,
+     25,
+     1
+    ],
+    "City of Vincent": [
+     230,
+     57,
+     38,
+     5
+    ],
+    "City of Wanneroo": [
+     1271,
+     71,
+     26,
+     2
+    ],
+    "Shire of Ashburton": [
+     18,
+     94,
+     6,
+     0
+    ],
+    "Shire of Augusta-Margaret River": [
+     46,
+     76,
+     13,
+     11
+    ],
+    "Shire of Beverley": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Boddington": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Boyup Brook": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Shire of Bridgetown-Greenbushes": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Shire of Brookton": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Broome": [
+     21,
+     86,
+     10,
+     5
+    ],
+    "Shire of Broomehill-Tambellup": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Bruce Rock": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Capel": [
+     37,
+     89,
+     11,
+     0
+    ],
+    "Shire of Carnamah": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Carnarvon": [
+     11,
+     64,
+     36,
+     0
+    ],
+    "Shire of Chapman Valley": [
+     null,
+     67,
+     33,
+     0
+    ],
+    "Shire of Chittering": [
+     20,
+     90,
+     10,
+     0
+    ],
+    "Shire of Christmas Island": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Cocos (Keeling) Islands": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Collie": [
+     7,
+     14,
+     86,
+     0
+    ],
+    "Shire of Coolgardie": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Coorow": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Shire of Corrigin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Cranbrook": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Cuballing": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Cue": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Cunderdin": [
+     null,
+     0,
+     50,
+     50
+    ],
+    "Shire of Dalwallinu": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Shire of Dandaragan": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Dardanup": [
+     8,
+     63,
+     25,
+     13
+    ],
+    "Shire of Denmark": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Derby / West Kimberley": [
+     5,
+     60,
+     40,
+     0
+    ],
+    "Shire of Donnybrook-Balingup": [
+     null,
+     67,
+     33,
+     0
+    ],
+    "Shire of Dowerin": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Dumbleyung": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Dundas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of East Pilbara": [
+     22,
+     95,
+     5,
+     0
+    ],
+    "Shire of Esperance": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Shire of Exmouth": [
+     5,
+     60,
+     20,
+     20
+    ],
+    "Shire of Gingin": [
+     13,
+     100,
+     0,
+     0
+    ],
+    "Shire of Gnowangerup": [
+     null,
+     25,
+     75,
+     0
+    ],
+    "Shire of Goomalling": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Halls Creek": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Harvey": [
+     74,
+     65,
+     32,
+     3
+    ],
+    "Shire of Irwin": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Shire of Jerramungup": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Katanning": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Kellerberrin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Kent": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Kojonup": [
+     null,
+     33,
+     67,
+     0
+    ],
+    "Shire of Kondinin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Koorda": [
+     null,
+     0,
+     33,
+     67
+    ],
+    "Shire of Kulin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Lake Grace": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Laverton": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Leonora": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Manjimup": [
+     9,
+     89,
+     11,
+     0
+    ],
+    "Shire of Meekatharra": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Menzies": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Merredin": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Shire of Mingenew": [
+     null,
+     0,
+     0,
+     100
+    ],
+    "Shire of Moora": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Morawa": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Mount Magnet": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Mt Marshall": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Shire of Mukinbudin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Mundaring": [
+     48,
+     92,
+     6,
+     2
+    ],
+    "Shire of Murchison": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Murray": [
+     27,
+     96,
+     0,
+     4
+    ],
+    "Shire of Nannup": [
+     null,
+     33,
+     67,
+     0
+    ],
+    "Shire of Narembeen": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Narrogin": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Ngaanyatjarraku": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Shire of Northam": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Shire of Northampton": [
+     5,
+     80,
+     0,
+     20
+    ],
+    "Shire of Nungarin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Peppermint Grove": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Perenjori": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Pingelly": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Plantagenet": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Shire of Quairading": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Shire of Ravensthorpe": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Sandstone": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Serpentine Jarrahdale": [
+     231,
+     52,
+     43,
+     4
+    ],
+    "Shire of Shark Bay": [
+     7,
+     29,
+     43,
+     29
+    ],
+    "Shire of Tammin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Three Springs": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Toodyay": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Shire of Trayning": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Upper Gascoyne": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Victoria Plains": [
+     6,
+     50,
+     50,
+     0
+    ],
+    "Shire of Wagin": [
+     9,
+     22,
+     78,
+     0
+    ],
+    "Shire of Wandering": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Waroona": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of West Arthur": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Westonia": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Wickepin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Williams": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wiluna": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wongan-Ballidu": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Woodanilling": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wyalkatchem": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wyndham-East Kimberley": [
+     10,
+     60,
+     20,
+     20
+    ],
+    "Shire of Yalgoo": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Yilgarn": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of York": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Town of Bassendean": [
+     67,
+     52,
+     45,
+     3
+    ],
+    "Town of Cambridge": [
+     104,
+     60,
+     35,
+     6
+    ],
+    "Town of Claremont": [
+     35,
+     77,
+     20,
+     3
+    ],
+    "Town of Cottesloe": [
+     16,
+     88,
+     6,
+     6
+    ],
+    "Town of East Fremantle": [
+     15,
+     100,
+     0,
+     0
+    ],
+    "Town of Mosman Park": [
+     30,
+     93,
+     0,
+     7
+    ],
+    "Town of Port Hedland": [
+     47,
+     83,
+     17,
+     0
+    ],
+    "Town of Victoria Park": [
+     240,
+     63,
+     34,
+     4
+    ],
+    "Adelaide Hills Council": [
+     37,
+     70,
+     24,
+     5
+    ],
+    "Adelaide Plains Council": [
+     16,
+     81,
+     0,
+     19
+    ],
+    "Alexandrina Council": [
+     26,
+     100,
+     0,
+     0
+    ],
+    "Barunga West Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Berri Barmera Council": [
+     8,
+     63,
+     38,
+     0
+    ],
+    "Campbelltown City Council - SA": [
+     301,
+     83,
+     17,
+     1
+    ],
+    "City of Adelaide": [
+     117,
+     92,
+     7,
+     1
+    ],
+    "City of Burnside": [
+     277,
+     57,
+     39,
+     4
+    ],
+    "City of Charles Sturt": [
+     519,
+     69,
+     30,
+     1
+    ],
+    "City of Holdfast Bay": [
+     74,
+     88,
+     12,
+     0
+    ],
+    "City of Marion": [
+     436,
+     84,
+     15,
+     1
+    ],
+    "City of Mitcham": [
+     165,
+     77,
+     22,
+     1
+    ],
+    "City of Mount Gambier": [
+     37,
+     51,
+     46,
+     3
+    ],
+    "City of Norwood Payneham and St Peters": [
+     153,
+     89,
+     11,
+     0
+    ],
+    "City of Onkaparinga": [
+     315,
+     95,
+     4,
+     1
+    ],
+    "City of Playford": [
+     593,
+     80,
+     19,
+     2
+    ],
+    "City of Port Adelaide Enfield": [
+     707,
+     82,
+     17,
+     1
+    ],
+    "City of Port Lincoln": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "City of Prospect": [
+     52,
+     90,
+     10,
+     0
+    ],
+    "City of Salisbury": [
+     850,
+     76,
+     24,
+     0
+    ],
+    "City of Tea Tree Gully": [
+     326,
+     74,
+     25,
+     1
+    ],
+    "City of Unley": [
+     135,
+     61,
+     37,
+     1
+    ],
+    "City of Victor Harbor": [
+     8,
+     88,
+     13,
+     0
+    ],
+    "City of West Torrens": [
+     296,
+     82,
+     18,
+     0
+    ],
+    "City of Whyalla": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Clare and Gilbert Valleys Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Coorong District Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Copper Coast Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Ceduna": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Cleve": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Coober Pedy": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "District Council of Elliston": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Franklin Harbour": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Karoonda East Murray": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Kimba": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Loxton Waikerie": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Mount Remarkable": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Orroroo Carrieton": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Peterborough": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "District Council of Robe": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Streaky Bay": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Tumby Bay": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Yankalilla": [
+     11,
+     45,
+     55,
+     0
+    ],
+    "Kangaroo Island Council": [
+     12,
+     92,
+     8,
+     0
+    ],
+    "Kingston District Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Light Regional Council": [
+     14,
+     93,
+     7,
+     0
+    ],
+    "Lower Eyre Council": [
+     7,
+     71,
+     14,
+     14
+    ],
+    "Mid Murray Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Mount Barker District Council": [
+     64,
+     100,
+     0,
+     0
+    ],
+    "Naracoorte Lucindale Council": [
+     16,
+     100,
+     0,
+     0
+    ],
+    "Northern Areas Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Port Augusta City Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Port Pirie Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Regional Council of Goyder": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Renmark Paringa Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Roxby Council": [
+     17,
+     71,
+     29,
+     0
+    ],
+    "Southern Limestone Coast Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Southern Mallee District Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Tatiara District Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "The Barossa Council": [
+     13,
+     85,
+     15,
+     0
+    ],
+    "The Flinders Ranges Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "The Rural City of Murray Bridge": [
+     16,
+     94,
+     6,
+     0
+    ],
+    "Town of Gawler": [
+     11,
+     100,
+     0,
+     0
+    ],
+    "Town of Walkerville": [
+     11,
+     82,
+     18,
+     0
+    ],
+    "Wakefield Regional Council": [
+     8,
+     100,
+     0,
+     0
+    ],
+    "Wattle Range Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Wudinna District Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Yorke Peninsula Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Break O'Day Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "Brighton Council": [
+     14,
+     50,
+     43,
+     7
+    ],
+    "Burnie City Council": [
+     24,
+     100,
+     0,
+     0
+    ],
+    "Central Coast Council - TAS": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "Central Highlands Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Circular Head Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "City of Hobart": [
+     127,
+     72,
+     24,
+     5
+    ],
+    "City of Launceston": [
+     67,
+     90,
+     9,
+     1
+    ],
+    "Clarence City Council": [
+     114,
+     69,
+     27,
+     4
+    ],
+    "Derwent Valley Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Devonport City Council": [
+     20,
+     95,
+     5,
+     0
+    ],
+    "Dorset Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Flinders Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "George Town Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Glamorgan Spring Bay Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Glenorchy City Council": [
+     91,
+     98,
+     1,
+     1
+    ],
+    "Huon Valley Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "Kentish Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "King Island Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Kingborough Council": [
+     82,
+     78,
+     20,
+     2
+    ],
+    "Latrobe Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Meander Valley Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Northern Midlands Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Sorell Council": [
+     12,
+     92,
+     8,
+     0
+    ],
+    "Southern Midlands Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Tasman Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Waratah - Wynyard Council": [
+     5,
+     80,
+     0,
+     20
+    ],
+    "West Coast Council": [
+     null,
+     67,
+     0,
+     33
+    ],
+    "West Tamar Council": [
+     45,
+     89,
+     9,
+     2
+    ],
+    "Office For Multicultural Affairs, ACT Government": [
+     670,
+     81,
+     14,
+     5
+    ],
+    "Alice Springs Town Council": [
+     130,
+     68,
+     28,
+     3
+    ],
+    "Barkly Regional Council": [
+     null,
+     50,
+     0,
+     50
+    ],
+    "Belyuen Community Government Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Central Desert Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "City Of Palmerston": [
+     82,
+     95,
+     4,
+     1
+    ],
+    "City of Darwin": [
+     236,
+     88,
+     10,
+     3
+    ],
+    "Coomalie Community Government Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "East Arnhem Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Groote Archipelago Regional Council": [
+     null,
+     0,
+     0,
+     100
+    ],
+    "Katherine Town Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Litchfield Council": [
+     18,
+     67,
+     22,
+     11
+    ],
+    "MacDonnell Regional Council": [
+     null,
+     0,
+     0,
+     100
+    ],
+    "Roper Gulf Regional Council": [
+     null,
+     33,
+     0,
+     67
+    ],
+    "Tiwi Islands Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Victoria Daly Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wagait Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "West Arnhem Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "West Daly Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ]
+   }
   }
  },
  "storico_tempi": {
@@ -9911,6 +13150,65 @@
     "conferimento": 23581,
     "discendenza": 1664,
     "prova": 3647
+   }
+  },
+  "2026-11-13": {
+   "novanta": {
+    "conferimento_mesi": 5,
+    "cerimonia_mesi": 6,
+    "discendenza_mesi": 4,
+    "prova_giorni": 15
+   },
+   "percentili": {
+    "conferimento": {
+     "decisione": [
+      "31 days",
+      "38 days",
+      "70 days",
+      "5 months"
+     ],
+     "approvazione_cerimonia": [
+      "71 days",
+      "4 months",
+      "5 months",
+      "6 months"
+     ],
+     "domanda_cerimonia": [
+      "5 months",
+      "6 months",
+      "8 months",
+      "10 months"
+     ]
+    },
+    "discendenza": {
+     "decisione": [
+      "25 days",
+      "31 days",
+      "63 days",
+      "4 months"
+     ]
+    },
+    "prova": {
+     "decisione": [
+      "3 days",
+      "5 days",
+      "7 days",
+      "15 days"
+     ]
+    }
+   },
+   "in_lavorazione": {
+    "al": "2026-10-31",
+    "conferimento": 47970,
+    "discendenza": 2461,
+    "prova": 673
+   },
+   "ricevute": {
+    "dal": "2026-10-01",
+    "al": "2026-10-31",
+    "conferimento": 22723,
+    "discendenza": 1685,
+    "prova": 3837
    }
   }
  },
@@ -12209,33 +15507,6 @@
    ]
   },
   "council": {
-   "City of Casey": [
-    "citizenship ceremony waiting time casey council",
-    "casey citizenship ceremony",
-    "casey citizenship ceremony dates",
-    "casey citizenship ceremony dates 2026",
-    "casey citizenship ceremony dates 2025",
-    "casey citizenship ceremony 2026",
-    "casey council citizenship ceremony",
-    "casey council citizenship ceremony wait time",
-    "casey council citizenship ceremony dates",
-    "casey central citizenship ceremony",
-    "city of casey citizenship ceremony"
-   ],
-   "Blacktown City Council": [
-    "citizenship ceremony waiting time blacktown council",
-    "citizenship ceremony dates 2026 blacktown council",
-    "blacktown citizenship ceremony dates 2026",
-    "blacktown citizenship ceremony",
-    "blacktown citizenship ceremony dates",
-    "blacktown citizenship ceremony 2026",
-    "blacktown citizenship ceremony wait times",
-    "blacktown citizenship ceremony dates 2025",
-    "blacktown citizenship ceremony schedule",
-    "blacktown citizenship ceremony venue",
-    "blacktown council citizenship ceremony dates",
-    "blacktown council citizenship ceremony"
-   ],
    "Brisbane City Council": [
     "citizenship ceremony wait times brisbane",
     "citizenship ceremony wait times brisbane city council",
@@ -12263,12 +15534,46 @@
     "brisbane city council citizenship ceremony dates 2025",
     "australian citizenship ceremony dates brisbane"
    ],
-   "City of Canterbury-Bankstown": [
-    "canterbury bankstown citizenship ceremony",
-    "canterbury bankstown citizenship ceremony dates",
-    "canterbury bankstown citizenship ceremony 2026",
-    "canterbury bankstown council citizenship ceremony",
-    "citizenship ceremony canterbury bankstown 2025"
+   "City of Casey": [
+    "citizenship ceremony waiting time casey council",
+    "casey citizenship ceremony",
+    "casey citizenship ceremony dates",
+    "casey citizenship ceremony dates 2026",
+    "casey citizenship ceremony dates 2025",
+    "casey citizenship ceremony 2026",
+    "casey council citizenship ceremony",
+    "casey council citizenship ceremony wait time",
+    "casey council citizenship ceremony dates",
+    "casey central citizenship ceremony",
+    "city of casey citizenship ceremony"
+   ],
+   "Blacktown City Council": [
+    "citizenship ceremony waiting time blacktown council",
+    "citizenship ceremony dates 2026 blacktown council",
+    "blacktown citizenship ceremony dates 2026",
+    "blacktown citizenship ceremony",
+    "blacktown citizenship ceremony dates",
+    "blacktown citizenship ceremony 2026",
+    "blacktown citizenship ceremony wait times",
+    "blacktown citizenship ceremony dates 2025",
+    "blacktown citizenship ceremony schedule",
+    "blacktown citizenship ceremony venue",
+    "blacktown council citizenship ceremony dates",
+    "blacktown council citizenship ceremony"
+   ],
+   "City of Gold Coast": [
+    "citizenship ceremony wait times gold coast",
+    "gold coast citizenship ceremony dates 2026",
+    "gold coast citizenship ceremony dates 2027",
+    "gold coast citizenship ceremony",
+    "gold coast citizenship ceremony dates 2025",
+    "gold coast citizenship ceremony dates",
+    "gold coast citizenship ceremony wait times",
+    "gold coast citizenship ceremony 2026",
+    "gold coast citizenship ceremony 2025",
+    "gold coast council citizenship ceremony",
+    "gold coast australian citizenship ceremony",
+    "gold coast city council citizenship ceremony dates"
    ],
    "Moreton Bay Regional Council": [
     "moreton bay citizenship ceremony",
@@ -12294,31 +15599,30 @@
     "parramatta citizenship ceremony schedule",
     "parramatta council citizenship ceremony"
    ],
-   "City of Gold Coast": [
-    "citizenship ceremony wait times gold coast",
-    "gold coast citizenship ceremony dates 2026",
-    "gold coast citizenship ceremony dates 2027",
-    "gold coast citizenship ceremony",
-    "gold coast citizenship ceremony dates 2025",
-    "gold coast citizenship ceremony dates",
-    "gold coast citizenship ceremony wait times",
-    "gold coast citizenship ceremony 2026",
-    "gold coast citizenship ceremony 2025",
-    "gold coast council citizenship ceremony",
-    "gold coast australian citizenship ceremony",
-    "gold coast city council citizenship ceremony dates"
+   "Logan City Council": [
+    "logan citizenship ceremony 2026",
+    "logan citizenship ceremony dates",
+    "logan citizenship ceremony",
+    "logan citizenship ceremony 2025",
+    "logan citizenship ceremony dates 2026",
+    "logan council citizenship ceremony dates",
+    "logan council citizenship ceremony",
+    "logan city citizenship ceremony",
+    "logan central citizenship ceremony",
+    "logan city council citizenship ceremony dates 2025"
    ],
-   "Hume City Council": [
-    "citizenship ceremony waiting time hume city council",
-    "hume citizenship ceremony dates",
-    "hume citizenship ceremony",
-    "hume council citizenship ceremony dates 2026",
-    "hume council citizenship ceremony dates",
-    "hume council citizenship ceremony",
-    "hume city citizenship ceremony",
-    "hume council citizenship ceremony dates 2025",
-    "hume city council citizenship ceremony",
-    "hume city council citizenship ceremony 2026"
+   "Melton City Council": [
+    "citizenship ceremony wait times melton council",
+    "melton citizenship ceremony",
+    "melton citizenship ceremony dates",
+    "melton citizenship ceremony 2026",
+    "melton citizenship ceremony dates 2026",
+    "melton council citizenship ceremony",
+    "melton council citizenship ceremony dates 2025",
+    "melton council citizenship ceremony wait times",
+    "melton council citizenship ceremony dates",
+    "melton council citizenship ceremony 2026",
+    "melton city citizenship ceremony"
    ],
    "Brimbank City Council": [
     "brimbank citizenship ceremony",
@@ -12331,18 +15635,6 @@
     "brimbank council citizenship ceremony",
     "brimbank council citizenship ceremony dates 2025",
     "brimbank council citizenship ceremony dates"
-   ],
-   "Ipswich City Council": [
-    "ipswich citizenship ceremony",
-    "ipswich citizenship ceremony 2026",
-    "ipswich citizenship ceremony dates",
-    "ipswich citizenship ceremony dates 2026",
-    "ipswich citizenship ceremony 2025",
-    "ipswich council citizenship ceremony dates",
-    "ipswich council citizenship ceremony",
-    "ipswich next citizenship ceremony",
-    "ipswich city council citizenship ceremony dates 2026",
-    "ipswich city council citizenship ceremony dates 2025"
    ],
    "City of Stirling": [
     "stirling citizenship ceremony",
@@ -12365,30 +15657,6 @@
     "city of wanneroo citizenship ceremony 2025",
     "city of wanneroo citizenship ceremony wait times"
    ],
-   "Liverpool City Council": [
-    "liverpool citizenship ceremony",
-    "liverpool citizenship ceremony dates 2026",
-    "liverpool citizenship ceremony dates",
-    "liverpool citizenship ceremony 2025",
-    "liverpool citizenship ceremony 2026",
-    "liverpool council citizenship ceremony",
-    "liverpool council citizenship ceremony 2026",
-    "liverpool council citizenship ceremony dates 2025",
-    "liverpool council citizenship ceremony 2025",
-    "liverpool council citizenship ceremony dates"
-   ],
-   "Logan City Council": [
-    "logan citizenship ceremony 2026",
-    "logan citizenship ceremony dates",
-    "logan citizenship ceremony",
-    "logan citizenship ceremony 2025",
-    "logan citizenship ceremony dates 2026",
-    "logan council citizenship ceremony dates",
-    "logan council citizenship ceremony",
-    "logan city citizenship ceremony",
-    "logan central citizenship ceremony",
-    "logan city council citizenship ceremony dates 2025"
-   ],
    "Whittlesea City Council": [
     "citizenship ceremony waiting time whittlesea council",
     "whittlesea citizenship ceremony",
@@ -12400,6 +15668,38 @@
     "city of whittlesea citizenship ceremony",
     "whittlesea council next citizenship ceremony",
     "whittlesea council citizenship ceremony dates"
+   ],
+   "Hume City Council": [
+    "citizenship ceremony waiting time hume city council",
+    "hume citizenship ceremony dates",
+    "hume citizenship ceremony",
+    "hume council citizenship ceremony dates 2026",
+    "hume council citizenship ceremony dates",
+    "hume council citizenship ceremony",
+    "hume city citizenship ceremony",
+    "hume council citizenship ceremony dates 2025",
+    "hume city council citizenship ceremony",
+    "hume city council citizenship ceremony 2026"
+   ],
+   "City of Swan": [
+    "swan council citizenship ceremony",
+    "city of swan citizenship ceremony dates",
+    "city of swan citizenship ceremony",
+    "city of swan citizenship ceremony wait times",
+    "city of swan citizenship ceremony dates 2026",
+    "city of swan citizenship ceremony 2026"
+   ],
+   "Liverpool City Council": [
+    "liverpool citizenship ceremony",
+    "liverpool citizenship ceremony dates 2026",
+    "liverpool citizenship ceremony dates",
+    "liverpool citizenship ceremony 2025",
+    "liverpool citizenship ceremony 2026",
+    "liverpool council citizenship ceremony",
+    "liverpool council citizenship ceremony 2026",
+    "liverpool council citizenship ceremony dates 2025",
+    "liverpool council citizenship ceremony 2025",
+    "liverpool council citizenship ceremony dates"
    ],
    "Wyndham City Council": [
     "citizenship ceremony wait times wyndham council",
@@ -12415,42 +15715,39 @@
     "wyndham council citizenship ceremony waiting time",
     "wyndham council citizenship ceremony dates"
    ],
-   "Melton City Council": [
-    "citizenship ceremony wait times melton council",
-    "melton citizenship ceremony",
-    "melton citizenship ceremony dates",
-    "melton citizenship ceremony 2026",
-    "melton citizenship ceremony dates 2026",
-    "melton council citizenship ceremony",
-    "melton council citizenship ceremony dates 2025",
-    "melton council citizenship ceremony wait times",
-    "melton council citizenship ceremony dates",
-    "melton council citizenship ceremony 2026",
-    "melton city citizenship ceremony"
+   "Fairfield City Council": [
+    "fairfield citizenship ceremony",
+    "fairfield council citizenship ceremony dates 2026",
+    "fairfield council citizenship ceremony dates 2025",
+    "fairfield showground citizenship ceremony",
+    "fairfield council citizenship ceremony dates",
+    "fairfield council citizenship ceremony"
    ],
-   "City of Swan": [
-    "swan council citizenship ceremony",
-    "city of swan citizenship ceremony dates",
-    "city of swan citizenship ceremony",
-    "city of swan citizenship ceremony wait times",
-    "city of swan citizenship ceremony dates 2026",
-    "city of swan citizenship ceremony 2026"
+   "Ipswich City Council": [
+    "ipswich citizenship ceremony",
+    "ipswich citizenship ceremony 2026",
+    "ipswich citizenship ceremony dates",
+    "ipswich citizenship ceremony dates 2026",
+    "ipswich citizenship ceremony 2025",
+    "ipswich council citizenship ceremony dates",
+    "ipswich council citizenship ceremony",
+    "ipswich next citizenship ceremony",
+    "ipswich city council citizenship ceremony dates 2026",
+    "ipswich city council citizenship ceremony dates 2025"
    ],
-   "Whitehorse City Council": [
-    "whitehorse citizenship ceremony",
-    "whitehorse citizenship ceremony dates",
-    "whitehorse citizenship ceremony 2025",
-    "whitehorse council citizenship ceremony",
-    "whitehorse council citizenship ceremony dates",
-    "whitehorse city council citizenship ceremony",
-    "city of whitehorse citizenship ceremony",
-    "whitehorse city council citizenship ceremony dates"
+   "City of Canterbury-Bankstown": [
+    "canterbury bankstown citizenship ceremony",
+    "canterbury bankstown citizenship ceremony dates",
+    "canterbury bankstown citizenship ceremony 2026",
+    "canterbury bankstown council citizenship ceremony",
+    "citizenship ceremony canterbury bankstown 2025"
    ],
-   "The Hills Shire Council": [
-    "the hills citizenship ceremony",
-    "the hills council citizenship ceremony",
-    "the hills shire citizenship ceremony",
-    "the hills shire council citizenship ceremony"
+   "City of Gosnells": [
+    "gosnells citizenship ceremony",
+    "gosnells citizenship ceremony dates",
+    "gosnells ceremony citizenship next date",
+    "gosnells council citizenship ceremony",
+    "city of gosnells citizenship ceremony"
    ],
    "City of Sydney": [
     "sydney citizenship ceremony dates",
@@ -12469,36 +15766,14 @@
     "australian citizenship ceremony dates 2026 sydney",
     "australian citizenship ceremony dates 2025 sydney"
    ],
-   "City of Salisbury": [
-    "salisbury citizenship ceremony dates",
-    "salisbury citizenship ceremony",
-    "salisbury council citizenship ceremony dates",
-    "salisbury council citizenship ceremony dates 2026",
-    "salisbury council citizenship ceremony",
-    "city of salisbury citizenship ceremony"
-   ],
-   "City of Ryde": [
-    "ryde citizenship ceremony",
-    "ryde council citizenship ceremony waiting list"
-   ],
-   "Bayside Council": [
-    "bayside citizenship ceremony dates",
-    "bayside citizenship ceremony",
-    "bayside citizenship ceremony 2025",
-    "bayside council citizenship ceremony",
-    "bayside council citizenship ceremony dates 2026",
-    "bayside council citizenship ceremony dates 2025",
-    "bayside council citizenship ceremony 2026",
-    "bayside council citizenship ceremony dates",
-    "bayside council citizenship ceremony 2025",
-    "bayside council citizenship ceremony wait times"
-   ],
-   "City of Gosnells": [
-    "gosnells citizenship ceremony",
-    "gosnells citizenship ceremony dates",
-    "gosnells ceremony citizenship next date",
-    "gosnells council citizenship ceremony",
-    "city of gosnells citizenship ceremony"
+   "City of Greater Geelong": [
+    "geelong citizenship ceremony",
+    "geelong citizenship ceremony dates 2026",
+    "geelong citizenship ceremony dates",
+    "geelong council citizenship ceremony",
+    "geelong city council citizenship ceremony dates",
+    "city of greater geelong citizenship ceremony",
+    "citizenship ceremony waiting time geelong"
    ],
    "City of Canning": [
     "canning citizenship.ceremony",
@@ -12506,6 +15781,14 @@
     "city of canning citizenship ceremony dates",
     "city of canning citizenship ceremony",
     "city of canning citizenship ceremony dates 2026"
+   ],
+   "City of Salisbury": [
+    "salisbury citizenship ceremony dates",
+    "salisbury citizenship ceremony",
+    "salisbury council citizenship ceremony dates",
+    "salisbury council citizenship ceremony dates 2026",
+    "salisbury council citizenship ceremony",
+    "city of salisbury citizenship ceremony"
    ],
    "Cumberland Council": [
     "citizenship ceremony wait times cumberland council",
@@ -12520,69 +15803,11 @@
     "cumberland council citizenship ceremony dates",
     "cumberland council citizenship ceremony schedule"
    ],
-   "City of Cockburn": [
-    "cockburn citizenship ceremony",
-    "cockburn council citizenship ceremony",
-    "cockburn council citizenship ceremony dates",
-    "city of cockburn citizenship ceremony"
-   ],
-   "Fairfield City Council": [
-    "fairfield citizenship ceremony",
-    "fairfield council citizenship ceremony dates 2026",
-    "fairfield council citizenship ceremony dates 2025",
-    "fairfield showground citizenship ceremony",
-    "fairfield council citizenship ceremony dates",
-    "fairfield council citizenship ceremony"
-   ],
-   "City of Rockingham": [
-    "rockingham citizenship ceremony",
-    "rockingham citizenship ceremony dates",
-    "rockingham citizenship ceremony 2025",
-    "rockingham citizenship ceremony 2026",
-    "rockingham council citizenship ceremony",
-    "city of rockingham citizenship ceremony",
-    "rockingham city council citizenship ceremony dates"
-   ],
-   "City of Playford": [
-    "playford council citizenship ceremony dates",
-    "playford council citizenship ceremony",
-    "playford council citizenship ceremony times",
-    "city of playford citizenship ceremony",
-    "playford council next citizenship ceremony"
-   ],
-   "City of Greater Dandenong": [
-    "dandenong citizenship ceremony",
-    "dandenong citizenship ceremony 2026",
-    "dandenong citizenship ceremony dates",
-    "dandenong citizenship ceremony 2025",
-    "dandenong council citizenship ceremony dates 2026",
-    "dandenong council citizenship ceremony 2026",
-    "dandenong council citizenship ceremony",
-    "greater dandenong citizenship ceremony",
-    "dandenong council citizenship ceremony dates",
-    "dandenong city council citizenship ceremony dates"
-   ],
-   "City of Joondalup": [
-    "joondalup citizenship ceremony",
-    "joondalup citizenship ceremony 2026",
-    "joondalup citizenship ceremony dates",
-    "joondalup citizenship ceremony 2025",
-    "joondalup council citizenship ceremony",
-    "city of joondalup citizenship ceremony"
-   ],
-   "Randwick City Council": [
-    "randwick citizenship ceremony",
-    "randwick citizenship ceremony dates",
-    "randwick council citizenship ceremony",
-    "randwick council citizenship ceremony dates",
-    "randwick city council citizenship ceremony"
-   ],
-   "Manningham City Council": [
-    "manningham citizenship ceremony",
-    "manningham citizenship ceremony dates",
-    "manningham council citizenship ceremony dates",
-    "manningham council citizenship ceremony",
-    "city of manningham citizenship ceremony"
+   "The Hills Shire Council": [
+    "the hills citizenship ceremony",
+    "the hills council citizenship ceremony",
+    "the hills shire citizenship ceremony",
+    "the hills shire council citizenship ceremony"
    ],
    "Northern Beaches Council": [
     "northern beaches citizenship ceremony dates 2026",
@@ -12610,14 +15835,64 @@
     "australian citizenship ceremony dates 2025 melbourne",
     "how often are citizenship ceremonies held in melbourne"
    ],
-   "City of Greater Geelong": [
-    "geelong citizenship ceremony",
-    "geelong citizenship ceremony dates 2026",
-    "geelong citizenship ceremony dates",
-    "geelong council citizenship ceremony",
-    "geelong city council citizenship ceremony dates",
-    "city of greater geelong citizenship ceremony",
-    "citizenship ceremony waiting time geelong"
+   "Whitehorse City Council": [
+    "whitehorse citizenship ceremony",
+    "whitehorse citizenship ceremony dates",
+    "whitehorse citizenship ceremony 2025",
+    "whitehorse council citizenship ceremony",
+    "whitehorse council citizenship ceremony dates",
+    "whitehorse city council citizenship ceremony",
+    "city of whitehorse citizenship ceremony",
+    "whitehorse city council citizenship ceremony dates"
+   ],
+   "City of Ryde": [
+    "ryde citizenship ceremony",
+    "ryde council citizenship ceremony waiting list"
+   ],
+   "Bayside Council": [
+    "bayside citizenship ceremony dates",
+    "bayside citizenship ceremony",
+    "bayside citizenship ceremony 2025",
+    "bayside council citizenship ceremony",
+    "bayside council citizenship ceremony dates 2026",
+    "bayside council citizenship ceremony dates 2025",
+    "bayside council citizenship ceremony 2026",
+    "bayside council citizenship ceremony dates",
+    "bayside council citizenship ceremony 2025",
+    "bayside council citizenship ceremony wait times"
+   ],
+   "Monash City Council": [
+    "monash citizenship ceremony",
+    "monash citizenship ceremony dates",
+    "monash citizenship ceremony dates 2026",
+    "monash citizenship ceremony dates 2025",
+    "monash council citizenship ceremony",
+    "monash council citizenship ceremony dates",
+    "monash council citizenship ceremony dates 2027",
+    "monash council citizenship ceremony wait times",
+    "city of monash citizenship ceremony",
+    "monash city council citizenship ceremony"
+   ],
+   "City of Port Adelaide Enfield": [
+    "port adelaide enfield citizenship ceremony",
+    "port adelaide council citizenship ceremony",
+    "port adelaide enfield council citizenship ceremony",
+    "port adelaide enfield council citizenship ceremony dates 2026",
+    "port adelaide enfield council citizenship ceremony dates",
+    "port adelaide citizenship ceremony"
+   ],
+   "City of Cockburn": [
+    "cockburn citizenship ceremony",
+    "cockburn council citizenship ceremony",
+    "cockburn council citizenship ceremony dates",
+    "city of cockburn citizenship ceremony"
+   ],
+   "Manningham City Council": [
+    "manningham citizenship ceremony",
+    "manningham citizenship ceremony dates",
+    "manningham council citizenship ceremony dates",
+    "manningham council citizenship ceremony",
+    "city of manningham citizenship ceremony"
    ],
    "Office For Multicultural Affairs, ACT Government": [
     "citizenship ceremony wait times canberra",
@@ -12634,62 +15909,17 @@
     "australian citizenship ceremony dates 2025 canberra",
     "australian citizenship ceremony dates 2026 canberra"
    ],
-   "Monash City Council": [
-    "monash citizenship ceremony",
-    "monash citizenship ceremony dates",
-    "monash citizenship ceremony dates 2026",
-    "monash citizenship ceremony dates 2025",
-    "monash council citizenship ceremony",
-    "monash council citizenship ceremony dates",
-    "monash council citizenship ceremony dates 2027",
-    "monash council citizenship ceremony wait times",
-    "city of monash citizenship ceremony",
-    "monash city council citizenship ceremony"
-   ],
-   "Boroondara City Council": [
-    "boroondara citizenship ceremony",
-    "boroondara citizenship ceremony dates",
-    "boroondara citizenship ceremony 2026",
-    "boroondara citizenship ceremony 2025",
-    "boroondara council citizenship ceremony",
-    "city of boroondara citizenship ceremony",
-    "boroondara council citizenship ceremony dates"
-   ],
-   "City of Port Adelaide Enfield": [
-    "port adelaide enfield citizenship ceremony",
-    "port adelaide council citizenship ceremony",
-    "port adelaide enfield council citizenship ceremony",
-    "port adelaide enfield council citizenship ceremony dates 2026",
-    "port adelaide enfield council citizenship ceremony dates",
-    "port adelaide citizenship ceremony"
-   ],
-   "Cardinia Shire Council": [
-    "cardinia citizenship ceremony dates",
-    "cardinia citizenship ceremony",
-    "cardinia council citizenship ceremony dates",
-    "cardinia council citizenship ceremony",
-    "cardinia shire citizenship ceremony",
-    "cardinia cultural centre citizenship ceremony"
-   ],
-   "Hobsons Bay City Council": [
-    "hobsons bay citizenship ceremony",
-    "hobsons bay citizenship ceremony dates 2026",
-    "hobsons bay citizenship ceremony dates"
-   ],
-   "Stonnington City Council": [
-    "stonnington citizenship ceremony",
-    "stonnington council citizenship ceremony",
-    "city of stonnington citizenship ceremony",
-    "stonnington city council citizenship ceremony dates",
-    "stonnington citizenship ceremony dates"
-   ],
-   "City of Marion": [
-    "marion citizenship ceremony",
-    "marion citizenship ceremony dates",
-    "marion council citizenship ceremony dates",
-    "marion council citizenship ceremony",
-    "city of marion citizenship ceremony",
-    "marion city council citizenship ceremony"
+   "City of Greater Dandenong": [
+    "dandenong citizenship ceremony",
+    "dandenong citizenship ceremony 2026",
+    "dandenong citizenship ceremony dates",
+    "dandenong citizenship ceremony 2025",
+    "dandenong council citizenship ceremony dates 2026",
+    "dandenong council citizenship ceremony 2026",
+    "dandenong council citizenship ceremony",
+    "greater dandenong citizenship ceremony",
+    "dandenong council citizenship ceremony dates",
+    "dandenong city council citizenship ceremony dates"
    ],
    "City of Armadale": [
     "armadale citizenship ceremony",
@@ -12698,20 +15928,29 @@
     "armadale council citizenship ceremony dates",
     "city of armadale citizenship ceremony"
    ],
-   "Inner West Council": [
-    "inner west citizenship ceremony",
-    "inner west citizenship ceremony wait times",
-    "inner west citizenship ceremony photos",
-    "inner west council citizenship ceremony",
-    "inner west council citizenship ceremony dates",
-    "inner west council citizenship ceremony photos",
-    "inner west council citizenship ceremony wait times"
+   "City of Rockingham": [
+    "rockingham citizenship ceremony",
+    "rockingham citizenship ceremony dates",
+    "rockingham citizenship ceremony 2025",
+    "rockingham citizenship ceremony 2026",
+    "rockingham council citizenship ceremony",
+    "city of rockingham citizenship ceremony",
+    "rockingham city council citizenship ceremony dates"
    ],
-   "Sutherland Shire Council": [
-    "sutherland citizenship ceremony",
-    "sutherland shire citizenship ceremony",
-    "sutherland shire citizenship ceremony dates",
-    "sutherland council citizenship ceremony"
+   "City of Joondalup": [
+    "joondalup citizenship ceremony",
+    "joondalup citizenship ceremony 2026",
+    "joondalup citizenship ceremony dates",
+    "joondalup citizenship ceremony 2025",
+    "joondalup council citizenship ceremony",
+    "city of joondalup citizenship ceremony"
+   ],
+   "Randwick City Council": [
+    "randwick citizenship ceremony",
+    "randwick citizenship ceremony dates",
+    "randwick council citizenship ceremony",
+    "randwick council citizenship ceremony dates",
+    "randwick city council citizenship ceremony"
    ],
    "Penrith City Council": [
     "penrith citizenship ceremony",
@@ -12722,20 +15961,12 @@
     "penrith council citizenship ceremony dates 2025",
     "penrith council next citizenship ceremony"
    ],
-   "City of Bayswater": [
-    "bayswater citizenship ceremony",
-    "city of bayswater citizenship ceremony dates"
-   ],
-   "Waverley Council": [
-    "waverley citizenship ceremony",
-    "waverley citizenship ceremony dates",
-    "waverley council citizenship ceremony",
-    "waverley council citizenship ceremony dates"
-   ],
-   "Ku-ring-gai Council": [
-    "ku ring gai citizenship ceremony",
-    "ku ring gai council citizenship ceremony",
-    "ku ring gai council citizenship ceremony dates"
+   "City of Playford": [
+    "playford council citizenship ceremony dates",
+    "playford council citizenship ceremony",
+    "playford council citizenship ceremony times",
+    "city of playford citizenship ceremony",
+    "playford council next citizenship ceremony"
    ],
    "Sunshine Coast Regional Council": [
     "sunshine coast citizenship ceremony dates",
@@ -12747,27 +15978,6 @@
     "sunshine coast council citizenship ceremony",
     "sunshine coast regional council citizenship ceremony"
    ],
-   "Glen Eira City Council": [
-    "glen eira citizenship ceremony",
-    "glen eira citizenship ceremony wait times",
-    "glen eira citizenship ceremony dates",
-    "glen eira citizenship ceremony 2026",
-    "glen eira citizenship ceremony 2025",
-    "glen eira council citizenship ceremony",
-    "glen eira council citizenship ceremony dates"
-   ],
-   "Hornsby Shire Council": [
-    "hornsby council citizenship ceremony dates",
-    "hornsby citizenship ceremony",
-    "hornsby citizenship ceremony dates",
-    "hornsby council citizenship ceremony"
-   ],
-   "City of Charles Sturt": [
-    "charles sturt citizenship ceremony",
-    "charles sturt council citizenship ceremony",
-    "charles sturt council citizenship ceremony dates",
-    "city of charles sturt citizenship ceremony"
-   ],
    "Port Phillip City Council": [
     "port phillip citizenship ceremony dates",
     "port phillip citizenship ceremony",
@@ -12775,27 +15985,50 @@
     "port phillip citizenship ceremony wait times",
     "port phillip council citizenship ceremony"
    ],
-   "City of Melville": [
-    "melville citizenship ceremony",
-    "melville citizenship ceremony dates",
-    "melville council citizenship ceremony",
-    "city of melville citizenship ceremony",
-    "city of melville citizenship ceremony dates"
+   "City of Charles Sturt": [
+    "charles sturt citizenship ceremony",
+    "charles sturt council citizenship ceremony",
+    "charles sturt council citizenship ceremony dates",
+    "city of charles sturt citizenship ceremony"
    ],
-   "City of Onkaparinga": [
-    "onkaparinga citizenship ceremony",
-    "onkaparinga council citizenship ceremony"
+   "Inner West Council": [
+    "inner west citizenship ceremony",
+    "inner west citizenship ceremony wait times",
+    "inner west citizenship ceremony photos",
+    "inner west council citizenship ceremony",
+    "inner west council citizenship ceremony dates",
+    "inner west council citizenship ceremony photos",
+    "inner west council citizenship ceremony wait times"
    ],
-   "Maroondah City Council": [
-    "maroondah citizenship ceremony",
-    "maroondah council citizenship ceremony",
-    "maroondah council citizenship ceremony dates"
+   "City of Kingston": [
+    "kingston citizenship ceremony",
+    "kingston citizenship ceremony dates 2026",
+    "kingston citizenship ceremony dates",
+    "kingston council citizenship ceremony",
+    "kingston council citizenship ceremony contact number",
+    "city of kingston citizenship ceremony",
+    "city of kingston citizenship ceremony 2026",
+    "kingston city council citizenship ceremony"
    ],
-   "Willoughby City Council": [
-    "willoughby citizenship ceremony",
-    "willoughby council citizenship ceremony",
-    "willoughby council citizenship ceremony dates",
-    "willoughby council citizenship ceremony dates 2026"
+   "Knox City Council": [
+    "knox citizenship ceremony dates",
+    "knox citizenship ceremony",
+    "knox council citizenship ceremony",
+    "knox council citizenship ceremony dates",
+    "knox city citizenship ceremony",
+    "knox city council citizenship ceremony dates"
+   ],
+   "Stonnington City Council": [
+    "stonnington citizenship ceremony",
+    "stonnington council citizenship ceremony",
+    "city of stonnington citizenship ceremony",
+    "stonnington city council citizenship ceremony dates",
+    "stonnington citizenship ceremony dates"
+   ],
+   "Hobsons Bay City Council": [
+    "hobsons bay citizenship ceremony",
+    "hobsons bay citizenship ceremony dates 2026",
+    "hobsons bay citizenship ceremony dates"
    ],
    "City of Mandurah": [
     "mandurah citizenship ceremony 2026",
@@ -12808,72 +16041,34 @@
     "city of mandurah citizenship ceremony",
     "city of mandurah citizenship ceremony schedule"
    ],
-   "Merri-bek City Council": [
-    "merri bek citizenship ceremony",
-    "merri bek citizenship ceremony dates",
-    "merri bek citizenship ceremony wait times",
-    "merri bek council citizenship ceremony",
-    "merri bek council citizenship ceremony dates"
+   "Ku-ring-gai Council": [
+    "ku ring gai citizenship ceremony",
+    "ku ring gai council citizenship ceremony",
+    "ku ring gai council citizenship ceremony dates"
+   ],
+   "City of Bayswater": [
+    "bayswater citizenship ceremony",
+    "city of bayswater citizenship ceremony dates"
+   ],
+   "City of Marion": [
+    "marion citizenship ceremony",
+    "marion citizenship ceremony dates",
+    "marion council citizenship ceremony dates",
+    "marion council citizenship ceremony",
+    "city of marion citizenship ceremony",
+    "marion city council citizenship ceremony"
+   ],
+   "Hornsby Shire Council": [
+    "hornsby council citizenship ceremony dates",
+    "hornsby citizenship ceremony",
+    "hornsby citizenship ceremony dates",
+    "hornsby council citizenship ceremony"
    ],
    "City of Belmont": [
     "belmont citizenship ceremony dates",
     "belmont citizenship ceremony",
     "belmont council citizenship ceremony",
     "city of belmont citizenship ceremony"
-   ],
-   "Maribyrnong City Council": [
-    "maribyrnong citizenship ceremony",
-    "maribyrnong citizenship ceremony 2026",
-    "maribyrnong citizenship ceremony 2025",
-    "maribyrnong citizenship ceremony dates",
-    "maribyrnong council citizenship ceremony dates 2026",
-    "maribyrnong council citizenship ceremony",
-    "maribyrnong city council citizenship ceremony dates"
-   ],
-   "City of Kingston": [
-    "kingston citizenship ceremony",
-    "kingston citizenship ceremony dates 2026",
-    "kingston citizenship ceremony dates",
-    "kingston council citizenship ceremony",
-    "kingston council citizenship ceremony contact number",
-    "city of kingston citizenship ceremony",
-    "city of kingston citizenship ceremony 2026",
-    "kingston city council citizenship ceremony"
-   ],
-   "Yarra City Council": [
-    "yarra citizenship ceremony",
-    "yarra council citizenship ceremony",
-    "yarra city citizenship ceremony",
-    "yarra council citizenship ceremony dates"
-   ],
-   "City of Canada Bay Council": [
-    "canada bay citizenship ceremony",
-    "canada bay citizenship ceremony dates",
-    "canada bay council citizenship ceremony",
-    "city of canada bay citizenship ceremony"
-   ],
-   "Campbelltown City Council - SA": [
-    "campbelltown citizenship ceremony dates",
-    "campbelltown citizenship ceremony",
-    "campbelltown council citizenship ceremony dates 2026",
-    "campbelltown council citizenship ceremony dates 2025",
-    "campbelltown council citizenship ceremony",
-    "campbelltown council citizenship ceremony dates",
-    "campbelltown council sa citizenship ceremony",
-    "city of campbelltown citizenship ceremony",
-    "campbelltown civic hall citizenship ceremony",
-    "citizenship ceremony campbelltown nsw"
-   ],
-   "Newcastle City Council": [
-    "newcastle citizenship ceremony 2026",
-    "newcastle citizenship ceremony",
-    "newcastle citizenship ceremony dates",
-    "newcastle citizenship ceremony dates 2025",
-    "newcastle citizenship ceremony contact number",
-    "newcastle nsw citizenship ceremony",
-    "newcastle council.citizenship ceremony",
-    "city of newcastle citizenship ceremony",
-    "newcastle city council citizenship ceremony dates"
    ],
    "Camden Council": [
     "camden citizenship ceremony",
@@ -12885,19 +16080,14 @@
     "camden council citizenship ceremony dates 2025",
     "camden council citizenship ceremony contact number"
    ],
-   "Knox City Council": [
-    "knox citizenship ceremony dates",
-    "knox citizenship ceremony",
-    "knox council citizenship ceremony",
-    "knox council citizenship ceremony dates",
-    "knox city citizenship ceremony",
-    "knox city council citizenship ceremony dates"
-   ],
-   "Toowoomba Regional Council": [
-    "toowoomba citizenship ceremony 2026",
-    "toowoomba citizenship ceremony 2025",
-    "toowoomba citizenship ceremony",
-    "toowoomba council citizenship ceremony"
+   "Glen Eira City Council": [
+    "glen eira citizenship ceremony",
+    "glen eira citizenship ceremony wait times",
+    "glen eira citizenship ceremony dates",
+    "glen eira citizenship ceremony 2026",
+    "glen eira citizenship ceremony 2025",
+    "glen eira council citizenship ceremony",
+    "glen eira council citizenship ceremony dates"
    ],
    "City of Kwinana": [
     "kwinana citizenship ceremony",
@@ -12905,25 +16095,19 @@
     "kwinana council citizenship ceremony",
     "city of kwinana citizenship ceremony"
    ],
-   "Banyule City Council": [
-    "banyule citizenship ceremony",
-    "banyule council citizenship ceremony",
-    "banyule council citizenship ceremony dates"
+   "Yarra City Council": [
+    "yarra citizenship ceremony",
+    "yarra council citizenship ceremony",
+    "yarra city citizenship ceremony",
+    "yarra council citizenship ceremony dates"
    ],
-   "Darebin City Council": [
-    "darebin citizenship ceremony",
-    "darebin citizenship ceremony dates",
-    "darebin council citizenship ceremony",
-    "darebin council citizenship ceremony dates 2026",
-    "city of darebin citizenship ceremony",
-    "darebin city council citizenship ceremony dates"
-   ],
-   "City of Tea Tree Gully": [
-    "tea tree gully citizenship ceremony dates",
-    "tea tree gully citizenship ceremony",
-    "tea tree gully council citizenship ceremony",
-    "tea tree gully council citizenship ceremony dates 2026",
-    "next citizenship ceremony tea tree gully"
+   "Cardinia Shire Council": [
+    "cardinia citizenship ceremony dates",
+    "cardinia citizenship ceremony",
+    "cardinia council citizenship ceremony dates",
+    "cardinia council citizenship ceremony",
+    "cardinia shire citizenship ceremony",
+    "cardinia cultural centre citizenship ceremony"
    ],
    "Central Coast Council": [
     "central coast citizenship ceremony",
@@ -12934,16 +16118,45 @@
     "central coast council citizenship ceremony dates",
     "central coast council citizenship ceremonies 2025"
    ],
-   "City of West Torrens": [
-    "west torrens citizenship ceremony",
-    "west torrens council citizenship ceremony dates",
-    "city of west torrens citizenship ceremony 20th feb 2026",
-    "city of west torrens citizenship ceremony"
+   "City of Melville": [
+    "melville citizenship ceremony",
+    "melville citizenship ceremony dates",
+    "melville council citizenship ceremony",
+    "city of melville citizenship ceremony",
+    "city of melville citizenship ceremony dates"
    ],
-   "Strathfield Council": [
-    "strathfield citizenship ceremony",
-    "strathfield council citizenship ceremony",
-    "strathfield council citizenship ceremony dates"
+   "Campbelltown City Council": [
+    "campbelltown citizenship ceremony dates",
+    "campbelltown citizenship ceremony",
+    "campbelltown council citizenship ceremony dates 2026",
+    "campbelltown council citizenship ceremony dates 2025",
+    "campbelltown council citizenship ceremony",
+    "campbelltown council citizenship ceremony dates",
+    "campbelltown council sa citizenship ceremony",
+    "city of campbelltown citizenship ceremony",
+    "campbelltown civic hall citizenship ceremony",
+    "citizenship ceremony campbelltown nsw"
+   ],
+   "Georges River Council": [
+    "georges river citizenship ceremony",
+    "georges river citizenship ceremony dates",
+    "georges river council citizenship ceremony dates",
+    "georges river council citizenship ceremony"
+   ],
+   "Boroondara City Council": [
+    "boroondara citizenship ceremony",
+    "boroondara citizenship ceremony dates",
+    "boroondara citizenship ceremony 2026",
+    "boroondara citizenship ceremony 2025",
+    "boroondara council citizenship ceremony",
+    "city of boroondara citizenship ceremony",
+    "boroondara council citizenship ceremony dates"
+   ],
+   "Sutherland Shire Council": [
+    "sutherland citizenship ceremony",
+    "sutherland shire citizenship ceremony",
+    "sutherland shire citizenship ceremony dates",
+    "sutherland council citizenship ceremony"
    ],
    "Moonee Valley City Council": [
     "moonee valley citizenship ceremony",
@@ -12951,11 +16164,77 @@
     "moonee valley citizenship ceremony 2026",
     "moonee valley council citizenship ceremony"
    ],
-   "Wollongong City Council": [
-    "wollongong citizenship ceremony dates",
-    "wollongong citizenship ceremony",
-    "wollongong council citizenship ceremony",
-    "wollongong council citizenship ceremony dates"
+   "Maroondah City Council": [
+    "maroondah citizenship ceremony",
+    "maroondah council citizenship ceremony",
+    "maroondah council citizenship ceremony dates"
+   ],
+   "City of Canada Bay Council": [
+    "canada bay citizenship ceremony",
+    "canada bay citizenship ceremony dates",
+    "canada bay council citizenship ceremony",
+    "city of canada bay citizenship ceremony"
+   ],
+   "Willoughby City Council": [
+    "willoughby citizenship ceremony",
+    "willoughby council citizenship ceremony",
+    "willoughby council citizenship ceremony dates",
+    "willoughby council citizenship ceremony dates 2026"
+   ],
+   "Waverley Council": [
+    "waverley citizenship ceremony",
+    "waverley citizenship ceremony dates",
+    "waverley council citizenship ceremony",
+    "waverley council citizenship ceremony dates"
+   ],
+   "City of Tea Tree Gully": [
+    "tea tree gully citizenship ceremony dates",
+    "tea tree gully citizenship ceremony",
+    "tea tree gully council citizenship ceremony",
+    "tea tree gully council citizenship ceremony dates 2026",
+    "next citizenship ceremony tea tree gully"
+   ],
+   "Strathfield Council": [
+    "strathfield citizenship ceremony",
+    "strathfield council citizenship ceremony",
+    "strathfield council citizenship ceremony dates"
+   ],
+   "Toowoomba Regional Council": [
+    "toowoomba citizenship ceremony 2026",
+    "toowoomba citizenship ceremony 2025",
+    "toowoomba citizenship ceremony",
+    "toowoomba council citizenship ceremony"
+   ],
+   "City of Onkaparinga": [
+    "onkaparinga citizenship ceremony",
+    "onkaparinga council citizenship ceremony"
+   ],
+   "City of West Torrens": [
+    "west torrens citizenship ceremony",
+    "west torrens council citizenship ceremony dates",
+    "city of west torrens citizenship ceremony 20th feb 2026",
+    "city of west torrens citizenship ceremony"
+   ],
+   "North Sydney Council": [
+    "north sydney citizenship ceremony",
+    "north sydney citizenship ceremony dates",
+    "north sydney council citizenship ceremony",
+    "north sydney council citizenship ceremony dates 2026",
+    "north sydney council citizenship ceremony dates 2025"
+   ],
+   "Redland City Council": [
+    "redlands citizenship ceremony",
+    "redlands citizenship ceremony dates",
+    "redland city citizenship ceremony",
+    "redlands council citizenship ceremony",
+    "redland city council citizenship ceremony dates",
+    "redland city council citizenship ceremony"
+   ],
+   "City of Burnside": [
+    "burnside citizenship ceremony",
+    "burnside council citizenship ceremony",
+    "burnside council citizenship ceremony dates",
+    "city of burnside citizenship ceremony"
    ],
    "City of Perth": [
     "citizenship ceremony dates 2026 perth",
@@ -12970,6 +16249,58 @@
     "citizenship ceremony dates 2025 perth",
     "australian citizenship ceremony dates 2026 perth"
    ],
+   "Frankston City Council": [
+    "frankston citizenship ceremony",
+    "frankston citizenship ceremony dates",
+    "frankston council citizenship ceremony",
+    "frankston council citizenship ceremony dates",
+    "frankston rsl citizenship ceremony"
+   ],
+   "Cairns Regional Council": [
+    "cairns regional council citizenship ceremony dates",
+    "cairns citizenship ceremony dates 2026",
+    "cairns citizenship ceremony",
+    "cairns citizenship ceremony dates",
+    "cairns citizenship ceremony 2025",
+    "cairns citizenship ceremony 2026",
+    "cairns council citizenship ceremony",
+    "cairns australian citizenship ceremony",
+    "cairns regional council citizenship ceremony"
+   ],
+   "Merri-bek City Council": [
+    "merri bek citizenship ceremony",
+    "merri bek citizenship ceremony dates",
+    "merri bek citizenship ceremony wait times",
+    "merri bek council citizenship ceremony",
+    "merri bek council citizenship ceremony dates"
+   ],
+   "Darebin City Council": [
+    "darebin citizenship ceremony",
+    "darebin citizenship ceremony dates",
+    "darebin council citizenship ceremony",
+    "darebin council citizenship ceremony dates 2026",
+    "city of darebin citizenship ceremony",
+    "darebin city council citizenship ceremony dates"
+   ],
+   "Maribyrnong City Council": [
+    "maribyrnong citizenship ceremony",
+    "maribyrnong citizenship ceremony 2026",
+    "maribyrnong citizenship ceremony 2025",
+    "maribyrnong citizenship ceremony dates",
+    "maribyrnong council citizenship ceremony dates 2026",
+    "maribyrnong council citizenship ceremony",
+    "maribyrnong city council citizenship ceremony dates"
+   ],
+   "Greater Shepparton City Council": [
+    "shepparton citizenship ceremony",
+    "shepparton council citizenship ceremony",
+    "greater shepparton citizenship ceremony",
+    "shepparton council citizenship ceremony dates"
+   ],
+   "Town of Victoria Park": [
+    "victoria park citizenship ceremony",
+    "town of victoria park citizenship ceremony"
+   ],
    "City of Darwin": [
     "darwin citizenship ceremony 2026",
     "darwin citizenship ceremony",
@@ -12983,89 +16314,20 @@
     "citizenship ceremony darwin nt",
     "darwin city council citizenship ceremony dates"
    ],
-   "Greater Shepparton City Council": [
-    "shepparton citizenship ceremony",
-    "shepparton council citizenship ceremony",
-    "greater shepparton citizenship ceremony",
-    "shepparton council citizenship ceremony dates"
-   ],
-   "Shire of Serpentine Jarrahdale": [
-    "serpentine jarrahdale citizenship ceremony",
-    "shire of serpentine jarrahdale citizenship ceremony"
-   ],
-   "City of Burnside": [
-    "burnside citizenship ceremony",
-    "burnside council citizenship ceremony",
-    "burnside council citizenship ceremony dates",
-    "city of burnside citizenship ceremony"
-   ],
-   "Town of Victoria Park": [
-    "victoria park citizenship ceremony",
-    "town of victoria park citizenship ceremony"
-   ],
-   "City of Vincent": [
-    "city of vincent citizenship ceremony",
-    "city of vincent citizenship ceremony dates"
-   ],
-   "Mornington Peninsula Shire Council": [
-    "mornington peninsula citizenship ceremonies",
-    "mornington peninsula shire citizenship ceremony"
-   ],
-   "Georges River Council": [
-    "georges river citizenship ceremony",
-    "georges river citizenship ceremony dates",
-    "georges river council citizenship ceremony dates",
-    "georges river council citizenship ceremony"
-   ],
    "City of South Perth": [
     "south perth citizenship ceremony",
     "south perth citizenship ceremony dates",
     "city of south perth citizenship ceremony",
     "south perth council citizenship ceremony"
    ],
-   "Frankston City Council": [
-    "frankston citizenship ceremony",
-    "frankston citizenship ceremony dates",
-    "frankston council citizenship ceremony",
-    "frankston council citizenship ceremony dates",
-    "frankston rsl citizenship ceremony"
+   "Shire of Serpentine Jarrahdale": [
+    "serpentine jarrahdale citizenship ceremony",
+    "shire of serpentine jarrahdale citizenship ceremony"
    ],
-   "Redland City Council": [
-    "redlands citizenship ceremony",
-    "redlands citizenship ceremony dates",
-    "redland city citizenship ceremony",
-    "redlands council citizenship ceremony",
-    "redland city council citizenship ceremony dates",
-    "redland city council citizenship ceremony"
+   "City of Vincent": [
+    "city of vincent citizenship ceremony",
+    "city of vincent citizenship ceremony dates"
    ],
-   "City of Coffs Harbour": [
-    "coffs harbour citizenship ceremony"
-   ],
-   "North Sydney Council": [
-    "north sydney citizenship ceremony",
-    "north sydney citizenship ceremony dates",
-    "north sydney council citizenship ceremony",
-    "north sydney council citizenship ceremony dates 2026",
-    "north sydney council citizenship ceremony dates 2025"
-   ],
-   "Yarra Ranges Shire Council": [
-    "yarra ranges citizenship ceremony",
-    "yarra ranges citizenship ceremony dates",
-    "yarra ranges citizenship ceremony 2025",
-    "yarra ranges council citizenship ceremony"
-   ],
-   "Cairns Regional Council": [
-    "cairns regional council citizenship ceremony dates",
-    "cairns citizenship ceremony dates 2026",
-    "cairns citizenship ceremony",
-    "cairns citizenship ceremony dates",
-    "cairns citizenship ceremony 2025",
-    "cairns citizenship ceremony 2026",
-    "cairns council citizenship ceremony",
-    "cairns australian citizenship ceremony",
-    "cairns regional council citizenship ceremony"
-   ],
-   "City of Norwood Payneham and St Peters": [],
    "City of Ballarat": [
     "ballarat citizenship ceremony 2026",
     "ballarat citizenship ceremony",
@@ -13074,32 +16336,35 @@
     "ballarat council citizenship ceremony",
     "city of ballarat citizenship ceremony"
    ],
-   "City of Kalamunda": [
-    "kalamunda citizenship ceremony",
-    "kalamunda shire citizenship ceremony",
-    "city of kalamunda citizenship ceremony",
-    "city of kalamunda citizenship ceremony dates"
+   "Banyule City Council": [
+    "banyule citizenship ceremony",
+    "banyule council citizenship ceremony",
+    "banyule council citizenship ceremony dates"
    ],
-   "Lane Cove Council": [
-    "lane cove citizenship ceremony",
-    "lane cove citizenship ceremony dates",
-    "lane cove council citizenship ceremony"
+   "Yarra Ranges Shire Council": [
+    "yarra ranges citizenship ceremony",
+    "yarra ranges citizenship ceremony dates",
+    "yarra ranges citizenship ceremony 2025",
+    "yarra ranges council citizenship ceremony"
    ],
-   "Mildura Rural City Council": [
-    "mildura citizenship ceremony",
-    "mildura council citizenship ceremony",
-    "mildura council citizenship ceremony dates"
-   ],
-   "Townsville City Council": [
-    "townsville citizenship ceremony",
-    "townsville citizenship ceremony dates",
-    "townsville city council citizenship ceremony",
-    "townsville city council citizenship ceremony dates"
+   "Mitchell Shire Council": [
+    "mitchell shire citizenship ceremony dates",
+    "mitchell shire citizenship ceremony",
+    "mitchell shire council citizenship ceremony"
    ],
    "Tweed Shire Council": [
     "tweed citizenship ceremony",
     "tweed heads citizenship ceremony",
     "tweed shire council citizenship ceremony"
+   ],
+   "Mornington Peninsula Shire Council": [
+    "mornington peninsula citizenship ceremonies",
+    "mornington peninsula shire citizenship ceremony"
+   ],
+   "Mildura Rural City Council": [
+    "mildura citizenship ceremony",
+    "mildura council citizenship ceremony",
+    "mildura council citizenship ceremony dates"
    ],
    "City of Mitcham": [
     "mitcham citizenship ceremony",
@@ -13107,53 +16372,10 @@
     "mitcham council citizenship ceremony dates",
     "city of mitcham citizenship ceremony"
    ],
-   "Mitchell Shire Council": [
-    "mitchell shire citizenship ceremony dates",
-    "mitchell shire citizenship ceremony",
-    "mitchell shire council citizenship ceremony"
-   ],
-   "Mosman Council": [
-    "mosman citizenship ceremony",
-    "mosman council citizenship ceremony",
-    "mosman council citizenship ceremony dates"
-   ],
-   "City of Unley": [
-    "unley citizenship ceremony",
-    "unley council citizenship ceremony",
-    "city of unley citizenship ceremony"
-   ],
-   "Gladstone Regional Council": [
-    "gladstone citizenship ceremony 2026",
-    "gladstone citizenship ceremony",
-    "gladstone regional council citizenship ceremony"
-   ],
-   "Byron Shire Council": [
-    "citizenship ceremony byron bay",
-    "byron shire citizenship ceremony",
-    "byron shire council citizenship ceremony"
-   ],
-   "Queanbeyan-Palerang Regional Council": [],
-   "Blue Mountains City Council": [
-    "blue mountains citizenship ceremony",
-    "blue mountains council citizenship ceremony"
-   ],
-   "City of Karratha": [
-    "karratha citizenship ceremony",
-    "city of karratha citizenship ceremony"
-   ],
-   "City of Kalgoorlie-Boulder": [],
-   "Alice Springs Town Council": [
-    "alice springs citizenship ceremony",
-    "alice springs citizenship ceremony date",
-    "alice springs town council citizenship ceremony",
-    "alice springs town council citizenship ceremony dates"
-   ],
-   "City of Fremantle": [
-    "fremantle citizenship ceremony"
-   ],
-   "City of Wagga Wagga": [
-    "wagga wagga citizenship ceremony",
-    "wagga wagga citizenship ceremony dates"
+   "Lane Cove Council": [
+    "lane cove citizenship ceremony",
+    "lane cove citizenship ceremony dates",
+    "lane cove council citizenship ceremony"
    ],
    "Lake Macquarie City Council": [
     "lake macquarie citizenship ceremony 2026",
@@ -13162,34 +16384,64 @@
     "lake macquarie council citizenship ceremony",
     "lake macquarie city council citizenship ceremony dates"
    ],
-   "Moorabool Shire Council": [
-    "moorabool shire citizenship ceremony"
+   "Newcastle City Council": [
+    "newcastle citizenship ceremony 2026",
+    "newcastle citizenship ceremony",
+    "newcastle citizenship ceremony dates",
+    "newcastle citizenship ceremony dates 2025",
+    "newcastle citizenship ceremony contact number",
+    "newcastle nsw citizenship ceremony",
+    "newcastle council.citizenship ceremony",
+    "city of newcastle citizenship ceremony",
+    "newcastle city council citizenship ceremony dates"
    ],
-   "Town of Cambridge": [
-    "cambridge citizenship ceremony",
-    "cambridge council citizenship ceremony",
-    "town of cambridge citizenship ceremony",
-    "city of cambridge citizenship ceremony"
+   "City of Norwood Payneham and St Peters": [],
+   "Townsville City Council": [
+    "townsville citizenship ceremony",
+    "townsville citizenship ceremony dates",
+    "townsville city council citizenship ceremony",
+    "townsville city council citizenship ceremony dates"
    ],
-   "Latrobe City Council": [
-    "latrobe city council citizenship ceremony",
-    "latrobe city council citizenship ceremony dates"
+   "City of Kalamunda": [
+    "kalamunda citizenship ceremony",
+    "kalamunda shire citizenship ceremony",
+    "city of kalamunda citizenship ceremony",
+    "city of kalamunda citizenship ceremony dates"
    ],
-   "Noosa Council": [
-    "noosa citizenship ceremony dates",
-    "noosa citizenship ceremony",
-    "noosa council citizenship ceremony",
-    "noosa council citizenship ceremony dates"
-   ],
-   "City of Subiaco": [
-    "subiaco citizenship ceremony",
-    "subiaco council citizenship ceremony"
+   "Wollongong City Council": [
+    "wollongong citizenship ceremony dates",
+    "wollongong citizenship ceremony",
+    "wollongong council citizenship ceremony",
+    "wollongong council citizenship ceremony dates"
    ],
    "Mackay Regional Council": [
     "mackay citizenship ceremony dates",
     "mackay citizenship ceremony",
     "mackay council citizenship ceremony",
     "mackay regional council citizenship ceremony"
+   ],
+   "Woollahra Municipal Council": [
+    "woollahra citizenship ceremony",
+    "woollahra citizenship ceremony dates",
+    "woollahra council citizenship ceremony"
+   ],
+   "Queanbeyan-Palerang Regional Council": [],
+   "City of Unley": [
+    "unley citizenship ceremony",
+    "unley council citizenship ceremony",
+    "city of unley citizenship ceremony"
+   ],
+   "Alice Springs Town Council": [
+    "alice springs citizenship ceremony",
+    "alice springs citizenship ceremony date",
+    "alice springs town council citizenship ceremony",
+    "alice springs town council citizenship ceremony dates"
+   ],
+   "Noosa Council": [
+    "noosa citizenship ceremony dates",
+    "noosa citizenship ceremony",
+    "noosa council citizenship ceremony",
+    "noosa council citizenship ceremony dates"
    ],
    "City of Hobart": [
     "hobart citizenship ceremony 2026",
@@ -13201,27 +16453,12 @@
     "hobart city council citizenship ceremony dates",
     "city of hobart citizenship ceremony"
    ],
-   "Clarence City Council": [
-    "clarence city council citizenship ceremony dates",
-    "clarence city council citizenship ceremony",
-    "city of clarence citizenship ceremony"
-   ],
-   "Shire of Mundaring": [
-    "mundaring citizenship ceremony",
-    "mundaring shire citizenship ceremony"
-   ],
-   "Shellharbour City Council": [
-    "shellharbour citizenship ceremony",
-    "shellharbour council citizenship ceremony"
-   ],
-   "Woollahra Municipal Council": [
-    "woollahra citizenship ceremony",
-    "woollahra citizenship ceremony dates",
-    "woollahra council citizenship ceremony"
-   ],
    "Hawkesbury City Council": [
     "hawkesbury citizenship ceremony",
     "hawkesbury council citizenship ceremony"
+   ],
+   "City of Fremantle": [
+    "fremantle citizenship ceremony"
    ],
    "City of Adelaide": [
     "adelaide citizenship ceremony dates",
@@ -13235,20 +16472,50 @@
     "australian citizenship ceremony dates 2026 adelaide",
     "australian citizenship ceremony dates 2025 adelaide"
    ],
+   "Gladstone Regional Council": [
+    "gladstone citizenship ceremony 2026",
+    "gladstone citizenship ceremony",
+    "gladstone regional council citizenship ceremony"
+   ],
+   "Clarence City Council": [
+    "clarence city council citizenship ceremony dates",
+    "clarence city council citizenship ceremony",
+    "city of clarence citizenship ceremony"
+   ],
    "Fraser Coast Regional Council": [
     "fraser coast citizenship ceremony"
-   ],
-   "Warrnambool City Council": [
-    "warrnambool citizenship ceremony",
-    "warrnambool citizenship ceremony dates",
-    "warrnambool city council citizenship ceremony"
    ],
    "Maitland City Council": [
     "maitland citizenship ceremony"
    ],
-   "Mount Barker District Council": [
-    "mount barker citizenship ceremony",
-    "mount barker council citizenship ceremony"
+   "Bundaberg Regional Council": [
+    "bundaberg citizenship ceremony",
+    "bundaberg citizenship ceremony 2026",
+    "bundaberg citizenship ceremony 2025",
+    "bundaberg council citizenship ceremony"
+   ],
+   "City of Subiaco": [
+    "subiaco citizenship ceremony",
+    "subiaco council citizenship ceremony"
+   ],
+   "Latrobe City Council": [
+    "latrobe city council citizenship ceremony",
+    "latrobe city council citizenship ceremony dates"
+   ],
+   "Town of Cambridge": [
+    "cambridge citizenship ceremony",
+    "cambridge council citizenship ceremony",
+    "town of cambridge citizenship ceremony",
+    "city of cambridge citizenship ceremony"
+   ],
+   "Burwood Council": [
+    "burwood citizenship ceremony",
+    "burwood council citizenship ceremony",
+    "burwood council citizenship ceremony dates"
+   ],
+   "City of Karratha": [
+    "karratha citizenship ceremony",
+    "city of karratha citizenship ceremony"
    ],
    "City of Greater Bendigo": [
     "bendigo citizenship ceremony 2026 dates",
@@ -13258,64 +16525,42 @@
     "bendigo council citizenship ceremony",
     "city of greater bendigo citizenship ceremony"
    ],
+   "Rockhampton Regional Council": [
+    "rockhampton citizenship ceremony",
+    "rockhampton regional council citizenship ceremony"
+   ],
+   "City of Coffs Harbour": [
+    "coffs harbour citizenship ceremony"
+   ],
+   "Glenorchy City Council": [
+    "glenorchy citizenship ceremony",
+    "glenorchy council citizenship ceremony",
+    "glenorchy council citizenship ceremony dates"
+   ],
+   "Byron Shire Council": [
+    "citizenship ceremony byron bay",
+    "byron shire citizenship ceremony",
+    "byron shire council citizenship ceremony"
+   ],
+   "Lockyer Valley Regional Council": [
+    "lockyer valley citizenship ceremony"
+   ],
+   "Shoalhaven City Council": [
+    "shoalhaven citizenship ceremony",
+    "shoalhaven council citizenship ceremony dates",
+    "shoalhaven council citizenship ceremony"
+   ],
    "Wollondilly Shire Council": [
     "wollondilly citizenship ceremony",
     "wollondilly council citizenship ceremony"
    ],
-   "City of Bunbury": [
-    "bunbury citizenship ceremony",
-    "city of bunbury citizenship ceremony"
-   ],
-   "Somerset Regional Council": [
-    "somerset citizenship ceremony",
-    "somerset council citizenship ceremony"
-   ],
-   "City of Holdfast Bay": [
-    "holdfast bay citizenship ceremony",
-    "holdfast bay council citizenship ceremony dates"
-   ],
-   "Baw Baw Shire Council": [
-    "baw baw shire citizenship ceremony"
-   ],
-   "Burwood Council": [
-    "burwood citizenship ceremony",
-    "burwood council citizenship ceremony",
-    "burwood council citizenship ceremony dates"
-   ],
-   "City of Greater Geraldton": [
-    "geraldton citizenship ceremony"
-   ],
-   "Port Macquarie-Hastings Council": [],
-   "City of Nedlands": [
-    "nedlands citizenship ceremony",
-    "city of nedlands citizenship ceremony"
-   ],
-   "Macedon Ranges Shire Council": [
-    "macedon ranges citizenship ceremony"
-   ],
-   "Wellington Shire Council": [
-    "wellington citizenship ceremony",
-    "wellington citizenship ceremony dates",
-    "wellington shire citizenship ceremony",
-    "wellington council citizenship ceremony",
-    "citizenship ceremony wellington 2026",
-    "citizenship ceremony wellington 2025"
+   "City of Wagga Wagga": [
+    "wagga wagga citizenship ceremony",
+    "wagga wagga citizenship ceremony dates"
    ],
    "Port Stephens Council": [
     "port stephens citizenship ceremony",
     "port stephens council citizenship ceremony"
-   ],
-   "Kingborough Council": [],
-   "Tamworth Regional Council": [
-    "tamworth citizenship ceremony",
-    "tamworth citizenship ceremony 2026",
-    "tamworth council citizenship ceremony"
-   ],
-   "Shire of Capel": [
-    "shire of capel citizenship ceremony"
-   ],
-   "Lockyer Valley Regional Council": [
-    "lockyer valley citizenship ceremony"
    ],
    "City Of Palmerston": [
     "palmerston citizenship ceremony",
@@ -13324,26 +16569,29 @@
     "palmerston city council citizenship ceremony",
     "citizenship ceremony palmerston nt"
    ],
+   "Kingborough Council": [],
+   "Baw Baw Shire Council": [
+    "baw baw shire citizenship ceremony"
+   ],
+   "Port Macquarie-Hastings Council": [],
+   "City of Holdfast Bay": [
+    "holdfast bay citizenship ceremony",
+    "holdfast bay council citizenship ceremony dates"
+   ],
    "Shire of Harvey": [
     "shire of harvey citizenship ceremony"
    ],
-   "Shoalhaven City Council": [
-    "shoalhaven citizenship ceremony",
-    "shoalhaven council citizenship ceremony dates",
-    "shoalhaven council citizenship ceremony"
-   ],
-   "Town of Bassendean": [],
    "Wingecarribee Shire Council": [
     "wingecarribee citizenship ceremony",
     "wingecarribee council citizenship ceremony"
    ],
-   "Goulburn Mulwaree Council": [],
-   "Surf Coast Shire Council": [
-    "surf coast shire citizenship ceremony"
+   "City of Nedlands": [
+    "nedlands citizenship ceremony",
+    "city of nedlands citizenship ceremony"
    ],
-   "Armidale Regional Council": [
-    "armidale citizenship ceremony",
-    "armidale regional council citizenship ceremony"
+   "Blue Mountains City Council": [
+    "blue mountains citizenship ceremony",
+    "blue mountains council citizenship ceremony"
    ],
    "City of Launceston": [
     "launceston citizenship ceremony 2026",
@@ -13353,45 +16601,17 @@
     "city of launceston citizenship ceremony",
     "city of launceston citizenship ceremony dates"
    ],
-   "Swan Hill Rural City Council": [
-    "swan hill citizenship ceremony",
-    "swan hill council citizenship ceremony"
-   ],
-   "Bundaberg Regional Council": [
-    "bundaberg citizenship ceremony",
-    "bundaberg citizenship ceremony 2026",
-    "bundaberg citizenship ceremony 2025",
-    "bundaberg council citizenship ceremony"
+   "Town of Bassendean": [],
+   "Mount Barker District Council": [
+    "mount barker citizenship ceremony",
+    "mount barker council citizenship ceremony"
    ],
    "Mid Coast Council": [],
-   "Glenorchy City Council": [
-    "glenorchy citizenship ceremony",
-    "glenorchy council citizenship ceremony",
-    "glenorchy council citizenship ceremony dates"
-   ],
-   "Livingstone Shire Council": [
-    "livingstone shire council citizenship ceremony"
-   ],
-   "Shire of Broome": [
-    "broome citizenship ceremony"
-   ],
-   "Snowy Monaro Regional Council": [],
-   "Rockhampton Regional Council": [
-    "rockhampton citizenship ceremony",
-    "rockhampton regional council citizenship ceremony"
-   ],
-   "Campaspe Shire Council": [
-    "campaspe citizenship ceremony"
-   ],
    "Orange City Council": [
     "orange citizenship ceremony",
     "orange council citizenship ceremony",
     "orange nsw citizenship ceremony",
     "orange city council citizenship ceremony dates"
-   ],
-   "Town of Claremont": [
-    "town of claremont citizenship ceremony",
-    "citizenship ceremony claremont"
    ],
    "East Gippsland Shire Council": [
     "east gippsland citizenship ceremony"
@@ -13400,58 +16620,18 @@
     "ballina citizenship ceremony",
     "ballina council citizenship ceremony"
    ],
-   "Shire of Augusta-Margaret River": [],
-   "Whitsunday Regional Council": [
-    "whitsunday regional council citizenship ceremony"
-   ],
-   "Bass Coast Shire Council": [
-    "bass coast citizenship ceremony",
-    "bass coast shire citizenship ceremony"
-   ],
-   "Shire of Northam": [
-    "northam citizenship ceremony",
-    "shire of northam citizenship ceremony"
-   ],
-   "City of Busselton": [
-    "busselton citizenship ceremony",
-    "city of busselton citizenship ceremony"
-   ],
-   "Mount Isa City Council": [
-    "mount isa citizenship ceremony",
-    "mount isa citizenship ceremony 2026",
-    "mount isa city council citizenship ceremony"
+   "Shellharbour City Council": [
+    "shellharbour citizenship ceremony",
+    "shellharbour council citizenship ceremony"
    ],
    "Nillumbik Shire Council": [
     "nillumbik citizenship ceremony"
    ],
-   "City of Mount Gambier": [
-    "mount gambier citizenship ceremony"
+   "City of Greater Geraldton": [
+    "geraldton citizenship ceremony"
    ],
-   "Town of East Fremantle": [
-    "east fremantle citizenship ceremony"
-   ],
-   "Western Downs Regional Council": [],
-   "Wodonga City Council": [
-    "wodonga citizenship ceremony 2026",
-    "wodonga citizenship ceremony",
-    "wodonga council citizenship ceremony"
-   ],
-   "City of Prospect": [
-    "prospect citizenship ceremony",
-    "prospect council citizenship ceremony",
-    "city of prospect citizenship ceremony"
-   ],
-   "Scenic Rim Regional Council": [
-    "scenic rim citizenship ceremony"
-   ],
-   "Shire of Murray": [],
-   "Adelaide Hills Council": [
-    "adelaide hills citizenship ceremony",
-    "adelaide hills council citizenship ceremony"
-   ],
-   "Lismore City Council": [
-    "lismore citizenship ceremony",
-    "lismore city council citizenship ceremony"
+   "Surf Coast Shire Council": [
+    "surf coast shire citizenship ceremony"
    ],
    "Albury City Council": [
     "albury citizenship ceremony",
@@ -13459,54 +16639,159 @@
     "albury council citizenship ceremony",
     "albury council citizenship ceremony dates"
    ],
-   "Benalla Rural City Council": [],
-   "City of Albany": [
-    "albany citizenship ceremony",
-    "city of albany citizenship ceremony",
-    "citizenship ceremony albany wa"
+   "City of Bunbury": [
+    "bunbury citizenship ceremony",
+    "city of bunbury citizenship ceremony"
    ],
-   "Clarence Valley Council": [
-    "clarence valley council citizenship ceremony"
+   "City of Prospect": [
+    "prospect citizenship ceremony",
+    "prospect council citizenship ceremony",
+    "city of prospect citizenship ceremony"
    ],
-   "Griffith City Council": [
-    "griffith citizenship ceremony",
-    "griffith nsw citizenship ceremony",
-    "griffith city council citizenship ceremony"
+   "Whitsunday Regional Council": [
+    "whitsunday regional council citizenship ceremony"
+   ],
+   "City of Kalgoorlie-Boulder": [],
+   "City of Busselton": [
+    "busselton citizenship ceremony",
+    "city of busselton citizenship ceremony"
+   ],
+   "Moorabool Shire Council": [
+    "moorabool shire citizenship ceremony"
+   ],
+   "Mosman Council": [
+    "mosman citizenship ceremony",
+    "mosman council citizenship ceremony",
+    "mosman council citizenship ceremony dates"
+   ],
+   "Shire of Mundaring": [
+    "mundaring citizenship ceremony",
+    "mundaring shire citizenship ceremony"
    ],
    "Town of Port Hedland": [
     "port hedland citizenship ceremony",
     "town of port hedland citizenship ceremony"
    ],
-   "South Gippsland Shire Council": [
-    "south gippsland citizenship ceremony"
+   "Shire of Augusta-Margaret River": [],
+   "Bass Coast Shire Council": [
+    "bass coast citizenship ceremony",
+    "bass coast shire citizenship ceremony"
+   ],
+   "West Tamar Council": [
+    "west tamar council citizenship ceremony"
+   ],
+   "Mount Isa City Council": [
+    "mount isa citizenship ceremony",
+    "mount isa citizenship ceremony 2026",
+    "mount isa city council citizenship ceremony"
    ],
    "Dubbo Regional Council": [
     "dubbo citizenship ceremony",
     "dubbo council citizenship ceremony",
     "dubbo regional council citizenship ceremony"
    ],
-   "Colac Otway Shire Council": [],
-   "Gympie Regional Council": [
-    "gympie citizenship ceremony",
-    "gympie council citizenship ceremony"
+   "Griffith City Council": [
+    "griffith citizenship ceremony",
+    "griffith nsw citizenship ceremony",
+    "griffith city council citizenship ceremony"
    ],
-   "Hepburn Shire Council": [
-    "hepburn shire citizenship ceremony"
+   "Moira Shire Council": [],
+   "Tamworth Regional Council": [
+    "tamworth citizenship ceremony",
+    "tamworth citizenship ceremony 2026",
+    "tamworth council citizenship ceremony"
    ],
-   "Maranoa Regional Council": [],
    "Cessnock City Council": [
     "cessnock citizenship ceremony",
     "cessnock council citizenship ceremony dates",
     "cessnock city council citizenship ceremony"
    ],
-   "Isaac Regional Council": [
-    "isaac regional council citizenship ceremony"
+   "Scenic Rim Regional Council": [
+    "scenic rim citizenship ceremony"
    ],
-   "Cassowary Coast Regional Council": [],
+   "Western Downs Regional Council": [],
+   "Wodonga City Council": [
+    "wodonga citizenship ceremony 2026",
+    "wodonga citizenship ceremony",
+    "wodonga council citizenship ceremony"
+   ],
+   "Adelaide Hills Council": [
+    "adelaide hills citizenship ceremony",
+    "adelaide hills council citizenship ceremony"
+   ],
+   "City of Mount Gambier": [
+    "mount gambier citizenship ceremony"
+   ],
+   "Shire of Capel": [
+    "shire of capel citizenship ceremony"
+   ],
+   "Town of Claremont": [
+    "town of claremont citizenship ceremony",
+    "citizenship ceremony claremont"
+   ],
+   "City of Albany": [
+    "albany citizenship ceremony",
+    "city of albany citizenship ceremony",
+    "citizenship ceremony albany wa"
+   ],
+   "Goulburn Mulwaree Council": [],
+   "Lismore City Council": [
+    "lismore citizenship ceremony",
+    "lismore city council citizenship ceremony"
+   ],
    "South Burnett Regional Council": [],
-   "West Tamar Council": [
-    "west tamar council citizenship ceremony"
-   ]
+   "Warrnambool City Council": [
+    "warrnambool citizenship ceremony",
+    "warrnambool citizenship ceremony dates",
+    "warrnambool city council citizenship ceremony"
+   ],
+   "Colac Otway Shire Council": [],
+   "Southern Downs Regional Council": [],
+   "Gympie Regional Council": [
+    "gympie citizenship ceremony",
+    "gympie council citizenship ceremony"
+   ],
+   "Town of Mosman Park": [
+    "mosman park citizenship ceremony"
+   ],
+   "Benalla Rural City Council": [],
+   "Armidale Regional Council": [
+    "armidale citizenship ceremony",
+    "armidale regional council citizenship ceremony"
+   ],
+   "Somerset Regional Council": [
+    "somerset citizenship ceremony",
+    "somerset council citizenship ceremony"
+   ],
+   "Wellington Shire Council": [
+    "wellington citizenship ceremony",
+    "wellington citizenship ceremony dates",
+    "wellington shire citizenship ceremony",
+    "wellington council citizenship ceremony",
+    "citizenship ceremony wellington 2026",
+    "citizenship ceremony wellington 2025"
+   ],
+   "Shire of Murray": [],
+   "Alexandrina Council": [],
+   "Bathurst Regional Council": [],
+   "Corangamite Shire Council": [],
+   "Maranoa Regional Council": [],
+   "Eurobodalla Shire Council": [],
+   "Burnie City Council": [],
+   "Cassowary Coast Regional Council": [],
+   "Goondiwindi Regional Council": [],
+   "Shire of East Pilbara": [],
+   "Campaspe Shire Council": [
+    "campaspe citizenship ceremony"
+   ],
+   "Douglas Shire Council": [],
+   "Mareeba Shire Council": [],
+   "Shire of Broome": [
+    "broome citizenship ceremony"
+   ],
+   "Wangaratta Rural City Council": [],
+   "Devonport City Council": [],
+   "Shire of Chittering": []
   },
   "citta": {
    "sydney": {
@@ -13603,5 +16888,5 @@
    }
   }
  },
- "impronta": "40a51fe6bd366167cbda"
+ "impronta": "9cc27c9be5f9fb673649"
 }
