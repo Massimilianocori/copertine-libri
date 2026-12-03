@@ -6,8 +6,8 @@
  "licenza": "Open Government Licence – Canada",
  "licenza_url": "https://open.canada.ca/en/open-government-licence-canada",
  "attribuzione": "Contains information licensed under the Open Government Licence – Canada.",
- "indice_generato": "2026-11-04 11:20:39",
- "controllato_il": "2026-11-04",
+ "indice_generato": "2026-12-02 15:40:16",
+ "controllato_il": "2026-12-03",
  "pagine_indice": 230,
  "paesi": [
   {
@@ -16,7 +16,7 @@
    "slug_fonte": "afghanistan",
    "url": "https://travel.gc.ca/destinations/afghanistan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AF.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -223,7 +223,7 @@
    "slug_fonte": "albania",
    "url": "https://travel.gc.ca/destinations/albania",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AL.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -439,7 +439,7 @@
    "slug_fonte": "algeria",
    "url": "https://travel.gc.ca/destinations/algeria",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-DZ.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -643,7 +643,7 @@
    "slug_fonte": "american-samoa",
    "url": "https://travel.gc.ca/destinations/american-samoa",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AS.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-25",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -944,7 +944,7 @@
    "slug_fonte": "andorra",
    "url": "https://travel.gc.ca/destinations/andorra",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AD.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -1183,7 +1183,7 @@
    "slug_fonte": "angola",
    "url": "https://travel.gc.ca/destinations/angola",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AO.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -1440,7 +1440,7 @@
    "slug_fonte": "anguilla",
    "url": "https://travel.gc.ca/destinations/anguilla",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AI.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -1665,7 +1665,7 @@
    "slug_fonte": "antarctica",
    "url": "https://travel.gc.ca/destinations/antarctica",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AQ.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -1763,7 +1763,7 @@
    "slug_fonte": "antigua-and-barbuda",
    "url": "https://travel.gc.ca/destinations/antigua-and-barbuda",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AG.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -1946,7 +1946,7 @@
    "slug_fonte": "argentina",
    "url": "https://travel.gc.ca/destinations/argentina",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AR.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -2183,7 +2183,7 @@
    "slug_fonte": "armenia",
    "url": "https://travel.gc.ca/destinations/armenia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AM.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -2398,7 +2398,7 @@
    "slug_fonte": "aruba",
    "url": "https://travel.gc.ca/destinations/aruba",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AW.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -2663,7 +2663,7 @@
    "slug_fonte": "australia",
    "url": "https://travel.gc.ca/destinations/australia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AU.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -2859,7 +2859,7 @@
    "slug_fonte": "austria",
    "url": "https://travel.gc.ca/destinations/austria",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AT.json",
-   "aggiornata": "2026-11-04",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -3270,7 +3270,7 @@
    "slug_fonte": "azerbaijan",
    "url": "https://travel.gc.ca/destinations/azerbaijan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AZ.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -3589,7 +3589,7 @@
    "slug_fonte": "azores",
    "url": "https://travel.gc.ca/destinations/azores",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PT-20.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -3984,7 +3984,7 @@
    "slug_fonte": "bahamas",
    "url": "https://travel.gc.ca/destinations/bahamas",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BS.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -4265,7 +4265,7 @@
    "slug_fonte": "bahrain",
    "url": "https://travel.gc.ca/destinations/bahrain",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BH.json",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -4472,7 +4472,7 @@
    "slug_fonte": "bangladesh",
    "url": "https://travel.gc.ca/destinations/bangladesh",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BD.json",
-   "aggiornata": "2026-10-26",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -4777,7 +4777,7 @@
    "slug_fonte": "barbados",
    "url": "https://travel.gc.ca/destinations/barbados",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BB.json",
-   "aggiornata": "2026-10-20",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -6255,7 +6255,7 @@
    "slug_fonte": "benin",
    "url": "https://travel.gc.ca/destinations/benin",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BJ.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -6451,7 +6451,7 @@
    "slug_fonte": "bermuda",
    "url": "https://travel.gc.ca/destinations/bermuda",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BM.json",
-   "aggiornata": "2026-11-04",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -7730,7 +7730,7 @@
    "slug_fonte": "botswana",
    "url": "https://travel.gc.ca/destinations/botswana",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BW.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -7926,7 +7926,7 @@
    "slug_fonte": "brazil",
    "url": "https://travel.gc.ca/destinations/brazil",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BR.json",
-   "aggiornata": "2026-10-26",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -8239,7 +8239,7 @@
    "slug_fonte": "british-virgin-islands",
    "url": "https://travel.gc.ca/destinations/british-virgin-islands",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-VG.json",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -9238,7 +9238,7 @@
    "slug_fonte": "burkina-faso",
    "url": "https://travel.gc.ca/destinations/burkina-faso",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BF.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-26",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -9410,7 +9410,7 @@
    "slug_fonte": "burundi",
    "url": "https://travel.gc.ca/destinations/burundi",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BI.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -9635,7 +9635,7 @@
    "slug_fonte": "cabo-verde",
    "url": "https://travel.gc.ca/destinations/cabo-verde",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CV.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -10131,7 +10131,7 @@
    "slug_fonte": "cameroon",
    "url": "https://travel.gc.ca/destinations/cameroon",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CM.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -10319,7 +10319,7 @@
    "slug_fonte": "canary-islands",
    "url": "https://travel.gc.ca/destinations/canary-islands",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-IC.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -10654,7 +10654,7 @@
    "slug_fonte": "cayman-islands",
    "url": "https://travel.gc.ca/destinations/cayman-islands",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-KY.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -10837,7 +10837,7 @@
    "slug_fonte": "central-african-republic",
    "url": "https://travel.gc.ca/destinations/central-african-republic",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CF.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -11001,7 +11001,7 @@
    "slug_fonte": "chad",
    "url": "https://travel.gc.ca/destinations/chad",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-TD.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -11202,7 +11202,7 @@
    "slug_fonte": "chile",
    "url": "https://travel.gc.ca/destinations/chile",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CL.json",
-   "aggiornata": "2026-10-19",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -11673,7 +11673,7 @@
    "slug_fonte": "china",
    "url": "https://travel.gc.ca/destinations/china",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CN.json",
-   "aggiornata": "2026-11-03",
+   "aggiornata": "2026-11-24",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -12731,7 +12731,7 @@
    "slug_fonte": "comoros",
    "url": "https://travel.gc.ca/destinations/comoros",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-KM.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -13105,7 +13105,7 @@
    "slug_fonte": "costa-rica",
    "url": "https://travel.gc.ca/destinations/costa-rica",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CR.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -13438,7 +13438,7 @@
    "slug_fonte": "croatia",
    "url": "https://travel.gc.ca/destinations/croatia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-HR.json",
-   "aggiornata": "2026-10-05",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -13893,7 +13893,7 @@
    "slug_fonte": "cuba",
    "url": "https://travel.gc.ca/destinations/cuba",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CU.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -14833,7 +14833,7 @@
    "slug_fonte": "cyprus",
    "url": "https://travel.gc.ca/destinations/cyprus",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CY.json",
-   "aggiornata": "2026-09-29",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -15290,7 +15290,7 @@
    "slug_fonte": "czechia",
    "url": "https://travel.gc.ca/destinations/czechia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CZ.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -15727,7 +15727,7 @@
    "slug_fonte": "cote-d-ivoire-ivory-coast",
    "url": "https://travel.gc.ca/destinations/cote-d-ivoire-ivory-coast",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CI.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -15915,7 +15915,7 @@
    "slug_fonte": "congo-kinshasa",
    "url": "https://travel.gc.ca/destinations/congo-kinshasa",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CD.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -16190,7 +16190,7 @@
    "slug_fonte": "denmark",
    "url": "https://travel.gc.ca/destinations/denmark",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-DK.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -16567,7 +16567,7 @@
    "slug_fonte": "djibouti",
    "url": "https://travel.gc.ca/destinations/djibouti",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-DJ.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -16739,7 +16739,7 @@
    "slug_fonte": "dominica",
    "url": "https://travel.gc.ca/destinations/dominica",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-DM.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -16940,7 +16940,7 @@
    "slug_fonte": "dominican-republic",
    "url": "https://travel.gc.ca/destinations/dominican-republic",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-DO.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -17285,7 +17285,7 @@
    "slug_fonte": "ecuador",
    "url": "https://travel.gc.ca/destinations/ecuador",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-EC.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-11-09",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -17720,7 +17720,7 @@
    "slug_fonte": "egypt",
    "url": "https://travel.gc.ca/destinations/egypt",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-EG.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -18145,7 +18145,7 @@
    "slug_fonte": "el-salvador",
    "url": "https://travel.gc.ca/destinations/el-salvador",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SV.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-11-09",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -18568,7 +18568,7 @@
    "slug_fonte": "equatorial-guinea",
    "url": "https://travel.gc.ca/destinations/equatorial-guinea",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GQ.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -19032,7 +19032,7 @@
    "slug_fonte": "estonia",
    "url": "https://travel.gc.ca/destinations/estonia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-EE.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -19182,27 +19182,15 @@
      "visibile": true
     },
     {
-     "titolo": "Vehicles registered in Belarus or Russia",
+     "titolo": "Border crossings with Russia",
      "testo": [
       {
        "t": "p",
-       "x": "Estonia enforces an EU entry ban on vehicles with Belarusian or Russian license plates."
+       "x": "Starting December 1, 2026, Estonia will close all road border crossings with Russia for at least six months."
       },
       {
        "t": "p",
-       "x": "Certain exceptions apply. You should verify with the Estonian authorities before you attempt to cross the border in a private vehicle from Belarus or Russia."
-      },
-      {
-       "t": "h4",
-       "x": "Useful links"
-      },
-      {
-       "t": "li",
-       "x": "Estonia prohibits the entry of Russian motor vehicles – Ministry of the Interior of the Republic of Estonia"
-      },
-      {
-       "t": "li",
-       "x": "Vehicles with Belarusian license plates are banned entry into the European Union – Ministry of Foreign Affairs of the Republic of Estonia"
+       "x": "Government to suspend crossings at the Estonia-Russia road border – Republic of Estonia Government"
       }
      ],
      "visibile": false
@@ -19425,27 +19413,15 @@
     },
     {
      "t": "h3",
-     "x": "Vehicles registered in Belarus or Russia"
+     "x": "Border crossings with Russia"
     },
     {
      "t": "p",
-     "x": "Estonia enforces an EU entry ban on vehicles with Belarusian or Russian license plates."
+     "x": "Starting December 1, 2026, Estonia will close all road border crossings with Russia for at least six months."
     },
     {
      "t": "p",
-     "x": "Certain exceptions apply. You should verify with the Estonian authorities before you attempt to cross the border in a private vehicle from Belarus or Russia."
-    },
-    {
-     "t": "h4",
-     "x": "Useful links"
-    },
-    {
-     "t": "li",
-     "x": "Estonia prohibits the entry of Russian motor vehicles – Ministry of the Interior of the Republic of Estonia"
-    },
-    {
-     "t": "li",
-     "x": "Vehicles with Belarusian license plates are banned entry into the European Union – Ministry of Foreign Affairs of the Republic of Estonia"
+     "x": "Government to suspend crossings at the Estonia-Russia road border – Republic of Estonia Government"
     },
     {
      "t": "h3",
@@ -19647,7 +19623,7 @@
    "slug_fonte": "ethiopia",
    "url": "https://travel.gc.ca/destinations/ethiopia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-ET.json",
-   "aggiornata": "2026-10-29",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -20118,7 +20094,7 @@
    "slug_fonte": "falkland-islands",
    "url": "https://travel.gc.ca/destinations/falkland-islands",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-FK.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -20329,7 +20305,7 @@
    "slug_fonte": "fiji",
    "url": "https://travel.gc.ca/destinations/fiji",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-FJ.json",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-23",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -20520,7 +20496,7 @@
    "slug_fonte": "finland",
    "url": "https://travel.gc.ca/destinations/finland",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-FI.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -20983,7 +20959,7 @@
    "slug_fonte": "france",
    "url": "https://travel.gc.ca/destinations/france",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-FR.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -21446,7 +21422,7 @@
    "slug_fonte": "french-guiana",
    "url": "https://travel.gc.ca/destinations/french-guiana",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GF.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -21926,7 +21902,7 @@
    "slug_fonte": "gabon",
    "url": "https://travel.gc.ca/destinations/gabon",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GA.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -22098,7 +22074,7 @@
    "slug_fonte": "gambia-the",
    "url": "https://travel.gc.ca/destinations/gambia-the",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GM.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-11-25",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -22278,7 +22254,7 @@
    "slug_fonte": "georgia",
    "url": "https://travel.gc.ca/destinations/georgia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GE.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -22637,7 +22613,7 @@
    "slug_fonte": "germany",
    "url": "https://travel.gc.ca/destinations/germany",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-DE.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -23114,7 +23090,7 @@
    "slug_fonte": "ghana",
    "url": "https://travel.gc.ca/destinations/ghana",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GH.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -24162,7 +24138,7 @@
    "slug_fonte": "grenada",
    "url": "https://travel.gc.ca/destinations/grenada",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GD.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -24361,7 +24337,7 @@
    "slug_fonte": "guadeloupe",
    "url": "https://travel.gc.ca/destinations/guadeloupe",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GP.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -24604,7 +24580,7 @@
    "slug_fonte": "guam",
    "url": "https://travel.gc.ca/destinations/guam",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GU.json",
-   "aggiornata": "2026-10-18",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -24788,7 +24764,7 @@
    "slug_fonte": "guatemala",
    "url": "https://travel.gc.ca/destinations/guatemala",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GT.json",
-   "aggiornata": "2026-10-16",
+   "aggiornata": "2026-11-15",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -25207,7 +25183,7 @@
    "slug_fonte": "guinea",
    "url": "https://travel.gc.ca/destinations/guinea",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GN.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -25398,7 +25374,7 @@
    "slug_fonte": "guinea-bissau",
    "url": "https://travel.gc.ca/destinations/guinea-bissau",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GW.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -25562,7 +25538,7 @@
    "slug_fonte": "guyana",
    "url": "https://travel.gc.ca/destinations/guyana",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GY.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-11-26",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -25781,7 +25757,7 @@
    "slug_fonte": "haiti",
    "url": "https://travel.gc.ca/destinations/haiti",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-HT.json",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -26794,7 +26770,7 @@
    "slug_fonte": "hungary",
    "url": "https://travel.gc.ca/destinations/hungary",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-HU.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -27181,7 +27157,7 @@
    "slug_fonte": "iceland",
    "url": "https://travel.gc.ca/destinations/iceland",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-IS.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -27582,7 +27558,7 @@
    "slug_fonte": "india",
    "url": "https://travel.gc.ca/destinations/india",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-IN.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-11-19",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -28181,7 +28157,7 @@
    "slug_fonte": "indonesia",
    "url": "https://travel.gc.ca/destinations/indonesia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-ID.json",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -28215,7 +28191,11 @@
      },
      {
       "t": "p",
-      "x": "Indonesia strictly enforces its immigration and visa requirements. Foreign travellers have been detained in immigration detention centres for visa violations or overstays. Those in violation may be subject to substantial fines and deportation."
+      "x": "Indonesia strictly enforces its immigration and visa requirements. Foreign travellers have been detained in immigration detention centres for visa violations or overstays. If you are travelling to Indonesia to create content that generates income or provides a commercial benefit, including sponsored posts and brand promotions, make sure you have the appropriate visa before travelling. Consult Indonesian immigration authorities for current requirements."
+     },
+     {
+      "t": "p",
+      "x": "Those in violation may be subject to substantial fines, re-entry bans and deportation."
      },
      {
       "t": "p",
@@ -28468,7 +28448,11 @@
     },
     {
      "t": "p",
-     "x": "Indonesia strictly enforces its immigration and visa requirements. Foreign travellers have been detained in immigration detention centres for visa violations or overstays. Those in violation may be subject to substantial fines and deportation."
+     "x": "Indonesia strictly enforces its immigration and visa requirements. Foreign travellers have been detained in immigration detention centres for visa violations or overstays. If you are travelling to Indonesia to create content that generates income or provides a commercial benefit, including sponsored posts and brand promotions, make sure you have the appropriate visa before travelling. Consult Indonesian immigration authorities for current requirements."
+    },
+    {
+     "t": "p",
+     "x": "Those in violation may be subject to substantial fines, re-entry bans and deportation."
     },
     {
      "t": "p",
@@ -28895,7 +28879,7 @@
    "slug_fonte": "iraq",
    "url": "https://travel.gc.ca/destinations/iraq",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-IQ.json",
-   "aggiornata": "2026-10-06",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -29099,7 +29083,7 @@
    "slug_fonte": "ireland",
    "url": "https://travel.gc.ca/destinations/ireland",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-IE.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -29372,7 +29356,7 @@
    "slug_fonte": "israel-and-palestine",
    "url": "https://travel.gc.ca/destinations/israel-and-palestine",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-IL.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -30081,7 +30065,7 @@
    "slug_fonte": "italy",
    "url": "https://travel.gc.ca/destinations/italy",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-IT.json",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -30526,7 +30510,7 @@
    "slug_fonte": "jamaica",
    "url": "https://travel.gc.ca/destinations/jamaica",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-JM.json",
-   "aggiornata": "2026-10-07",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -31056,7 +31040,7 @@
    "slug_fonte": "jordan",
    "url": "https://travel.gc.ca/destinations/jordan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-JO.json",
-   "aggiornata": "2026-10-28",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -31563,7 +31547,7 @@
    "slug_fonte": "kazakhstan",
    "url": "https://travel.gc.ca/destinations/kazakhstan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-KZ.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-20",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -31643,51 +31627,59 @@
    },
    "altre_sezioni": [
     {
-     "titolo": "Electronic Travel Authorization",
+     "titolo": "Electronic travel authorization",
      "testo": [
       {
        "t": "p",
-       "x": "Kazakhstan is currently piloting an Electronic Travel Authorization (ETA) system, QazETA, for citizens of countries with visa-free entry rights."
+       "x": "Kazakhstan is currently piloting an electronic travel authorization (eTA) system, QazETA, for citizens of countries with visa-free entry rights."
       },
       {
        "t": "li",
-       "x": "It is recommended that you obtain an ETA through the QazETA system prior to travelling to Kazakhstan"
+       "x": "It is recommended that you obtain an eTA through the QazETA system prior to travelling to Kazakhstan. As of July 1, 2027, an ETA will be required to enter the country"
       },
       {
        "t": "li",
-       "x": "This service is currently voluntary and free of charge. However, it may become a mandatory entry requirement and could be subject to fees in the future"
+       "x": "This service is currently free of charge"
       },
       {
        "t": "li",
-       "x": "ETA applications must be submitted no later than 72 hours before the planned travel date"
+       "x": "eTA applications must be submitted no later than 72 hours before the planned travel date"
       },
       {
        "t": "li",
-       "x": "The requirement to register with migration authorities remains in effect, including if you enter with an ETA"
+       "x": "The requirement to register with migration authorities remains in effect, including if you enter with an eTA"
       },
       {
        "t": "li",
-       "x": "An ETA does not guarantee you entry. The final decision on admission is made by the authorities of the Republic of Kazakhstan at the border crossing"
+       "x": "An eTA does not guarantee you entry. The final decision on admission is made by the Kazakh authorities at the border crossing"
+      },
+      {
+       "t": "li",
+       "x": "an eTA is valid for multiple entries within 180 days"
       },
       {
        "t": "p",
-       "x": "An ETA is not required if you are:"
+       "x": "An eTA is not required if you:"
       },
       {
        "t": "li",
-       "x": "a foreign citizen holding a valid visa for the Republic of Kazakhstan"
+       "x": "hold a valid visa for Kazakhstan"
       },
       {
        "t": "li",
-       "x": "under 18 years old or over 65 years old"
+       "x": "hold a temporary or permanent residence permit for Kazakhstan"
       },
       {
        "t": "li",
-       "x": "in transit and will not leave the airport transit area"
+       "x": "are under 16 years old or over 65 years old"
       },
       {
-       "t": "p",
-       "x": "An ETA is valid for multiple entries within 180 days."
+       "t": "li",
+       "x": "are in transit and will not leave the airport transit area"
+      },
+      {
+       "t": "li",
+       "x": "are a medical worker arriving as part of an emergency medical assistance team"
       },
       {
        "t": "p",
@@ -31701,7 +31693,19 @@
      "testo": [
       {
        "t": "p",
-       "x": "Kazakh authorities prohibit access to certain areas if you don’t obtain prior authorization. This includes areas along the border with China and close to military installations, such as the city of Baikonur."
+       "x": "Kazakh authorities prohibit access to certain areas if you don’t obtain prior authorization. This includes areas:"
+      },
+      {
+       "t": "li",
+       "x": "along the border with China"
+      },
+      {
+       "t": "li",
+       "x": "close to military installations, such as the city of Baikonur"
+      },
+      {
+       "t": "li",
+       "x": "near the Semey nuclear testing site"
       },
       {
        "t": "p",
@@ -31806,51 +31810,59 @@
     },
     {
      "t": "h3",
-     "x": "Electronic Travel Authorization"
+     "x": "Electronic travel authorization"
     },
     {
      "t": "p",
-     "x": "Kazakhstan is currently piloting an Electronic Travel Authorization (ETA) system, QazETA, for citizens of countries with visa-free entry rights."
+     "x": "Kazakhstan is currently piloting an electronic travel authorization (eTA) system, QazETA, for citizens of countries with visa-free entry rights."
     },
     {
      "t": "li",
-     "x": "It is recommended that you obtain an ETA through the QazETA system prior to travelling to Kazakhstan"
+     "x": "It is recommended that you obtain an eTA through the QazETA system prior to travelling to Kazakhstan. As of July 1, 2027, an ETA will be required to enter the country"
     },
     {
      "t": "li",
-     "x": "This service is currently voluntary and free of charge. However, it may become a mandatory entry requirement and could be subject to fees in the future"
+     "x": "This service is currently free of charge"
     },
     {
      "t": "li",
-     "x": "ETA applications must be submitted no later than 72 hours before the planned travel date"
+     "x": "eTA applications must be submitted no later than 72 hours before the planned travel date"
     },
     {
      "t": "li",
-     "x": "The requirement to register with migration authorities remains in effect, including if you enter with an ETA"
+     "x": "The requirement to register with migration authorities remains in effect, including if you enter with an eTA"
     },
     {
      "t": "li",
-     "x": "An ETA does not guarantee you entry. The final decision on admission is made by the authorities of the Republic of Kazakhstan at the border crossing"
+     "x": "An eTA does not guarantee you entry. The final decision on admission is made by the Kazakh authorities at the border crossing"
+    },
+    {
+     "t": "li",
+     "x": "an eTA is valid for multiple entries within 180 days"
     },
     {
      "t": "p",
-     "x": "An ETA is not required if you are:"
+     "x": "An eTA is not required if you:"
     },
     {
      "t": "li",
-     "x": "a foreign citizen holding a valid visa for the Republic of Kazakhstan"
+     "x": "hold a valid visa for Kazakhstan"
     },
     {
      "t": "li",
-     "x": "under 18 years old or over 65 years old"
+     "x": "hold a temporary or permanent residence permit for Kazakhstan"
     },
     {
      "t": "li",
-     "x": "in transit and will not leave the airport transit area"
+     "x": "are under 16 years old or over 65 years old"
     },
     {
-     "t": "p",
-     "x": "An ETA is valid for multiple entries within 180 days."
+     "t": "li",
+     "x": "are in transit and will not leave the airport transit area"
+    },
+    {
+     "t": "li",
+     "x": "are a medical worker arriving as part of an emergency medical assistance team"
     },
     {
      "t": "p",
@@ -31910,7 +31922,19 @@
     },
     {
      "t": "p",
-     "x": "Kazakh authorities prohibit access to certain areas if you don’t obtain prior authorization. This includes areas along the border with China and close to military installations, such as the city of Baikonur."
+     "x": "Kazakh authorities prohibit access to certain areas if you don’t obtain prior authorization. This includes areas:"
+    },
+    {
+     "t": "li",
+     "x": "along the border with China"
+    },
+    {
+     "t": "li",
+     "x": "close to military installations, such as the city of Baikonur"
+    },
+    {
+     "t": "li",
+     "x": "near the Semey nuclear testing site"
     },
     {
      "t": "p",
@@ -31940,7 +31964,7 @@
    "slug_fonte": "kenya",
    "url": "https://travel.gc.ca/destinations/kenya",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-KE.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -31962,7 +31986,7 @@
     "testo": [
      {
       "t": "p",
-      "x": "Tourist visa: not required, however you must apply for an eTA"
+      "x": "Tourist visa: not required, but you must apply for an eTA"
      },
      {
       "t": "p",
@@ -31982,19 +32006,11 @@
      },
      {
       "t": "h4",
-      "x": "Electronic Travel Authorisation (eTA)"
+      "x": "Electronic travel authorization (eTA)"
      },
      {
       "t": "p",
-      "x": "You must obtain your visa or eTA online prior to your departure. Make sure you are using the official Kenya eTA website for your application to avoid potential fraud and that the dates match the duration of your planned stay in Kenya. You do not need an eTA if you are transiting through an airport in Kenya without passing border control."
-     },
-     {
-      "t": "p",
-      "x": "Mandatory health insurance"
-     },
-     {
-      "t": "p",
-      "x": "As of October 5, 2026, the eTA application includes a mandatory travel health insurance provided by a national insurer for stays of less than 12 months."
+      "x": "You must obtain your visa or eTA online prior to your departure. Make sure you use the official Kenya eTA website to avoid potential fraud and verify that the dates match the duration of your planned stay in Kenya. You do not need an eTA if you are transiting through an airport in Kenya without passing border controls."
      },
      {
       "t": "h4",
@@ -32005,22 +32021,46 @@
       "x": "To stay in Kenya beyond your authorized period, apply for an extension at a Kenyan immigration office in person. The extension must be requested before your eTA or visa expires. Overstaying can result in fines, arrest, imprisonment or deportation."
      },
      {
+      "t": "p",
+      "x": "Apply for an eTA – Government of Kenya"
+     },
+     {
       "t": "h4",
-      "x": "Useful links"
+      "x": "East African Tourist Visa"
      },
      {
       "t": "p",
-      "x": "Apply for an eTA – Government of Kenya"
+      "x": "The East African Tourist Visa (EATV) allows multiple entries to Kenya, Rwanda and Uganda. It is valid for 90 days and cannot be extended. You may apply for this visa:"
+     },
+     {
+      "t": "li",
+      "x": "online"
+     },
+     {
+      "t": "li",
+      "x": "upon arrival"
+     },
+     {
+      "t": "li",
+      "x": "at the nearest Kenyan, Rwandan or Ugandan High Commission or consulate"
+     },
+     {
+      "t": "p",
+      "x": "If you apply for the EATV prior to your departure, your initial point of entry must be the country from which you applied for it."
+     },
+     {
+      "t": "p",
+      "x": "EATV application – Government of Kenya"
      }
     ],
-    "frase": "Tourist visa: not required, however you must apply for an eTA",
+    "frase": "Tourist visa: not required, but you must apply for an eTA",
     "schema": null,
     "sintesi": null,
     "motivo": "The official visa text does not match a wording we summarise."
    },
    "altre_sezioni": [
     {
-     "titolo": "Work Permits",
+     "titolo": "Work permits",
      "testo": [
       {
        "t": "p",
@@ -32125,7 +32165,7 @@
     },
     {
      "t": "p",
-     "x": "Tourist visa: not required, however you must apply for an eTA"
+     "x": "Tourist visa: not required, but you must apply for an eTA"
     },
     {
      "t": "p",
@@ -32145,19 +32185,11 @@
     },
     {
      "t": "h4",
-     "x": "Electronic Travel Authorisation (eTA)"
+     "x": "Electronic travel authorization (eTA)"
     },
     {
      "t": "p",
-     "x": "You must obtain your visa or eTA online prior to your departure. Make sure you are using the official Kenya eTA website for your application to avoid potential fraud and that the dates match the duration of your planned stay in Kenya. You do not need an eTA if you are transiting through an airport in Kenya without passing border control."
-    },
-    {
-     "t": "p",
-     "x": "Mandatory health insurance"
-    },
-    {
-     "t": "p",
-     "x": "As of October 5, 2026, the eTA application includes a mandatory travel health insurance provided by a national insurer for stays of less than 12 months."
+     "x": "You must obtain your visa or eTA online prior to your departure. Make sure you use the official Kenya eTA website to avoid potential fraud and verify that the dates match the duration of your planned stay in Kenya. You do not need an eTA if you are transiting through an airport in Kenya without passing border controls."
     },
     {
      "t": "h4",
@@ -32168,16 +32200,40 @@
      "x": "To stay in Kenya beyond your authorized period, apply for an extension at a Kenyan immigration office in person. The extension must be requested before your eTA or visa expires. Overstaying can result in fines, arrest, imprisonment or deportation."
     },
     {
-     "t": "h4",
-     "x": "Useful links"
-    },
-    {
      "t": "p",
      "x": "Apply for an eTA – Government of Kenya"
     },
     {
+     "t": "h4",
+     "x": "East African Tourist Visa"
+    },
+    {
+     "t": "p",
+     "x": "The East African Tourist Visa (EATV) allows multiple entries to Kenya, Rwanda and Uganda. It is valid for 90 days and cannot be extended. You may apply for this visa:"
+    },
+    {
+     "t": "li",
+     "x": "online"
+    },
+    {
+     "t": "li",
+     "x": "upon arrival"
+    },
+    {
+     "t": "li",
+     "x": "at the nearest Kenyan, Rwandan or Ugandan High Commission or consulate"
+    },
+    {
+     "t": "p",
+     "x": "If you apply for the EATV prior to your departure, your initial point of entry must be the country from which you applied for it."
+    },
+    {
+     "t": "p",
+     "x": "EATV application – Government of Kenya"
+    },
+    {
      "t": "h3",
-     "x": "Work Permits"
+     "x": "Work permits"
     },
     {
      "t": "p",
@@ -32414,7 +32470,7 @@
    "slug_fonte": "kosovo",
    "url": "https://travel.gc.ca/destinations/kosovo",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-XK.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -32673,7 +32729,7 @@
    "slug_fonte": "kuwait",
    "url": "https://travel.gc.ca/destinations/kuwait",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-KW.json",
-   "aggiornata": "2026-10-26",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -33068,7 +33124,7 @@
    "slug_fonte": "kyrgyzstan",
    "url": "https://travel.gc.ca/destinations/kyrgyzstan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-KG.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-20",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -33140,7 +33196,7 @@
      "testo": [
       {
        "t": "p",
-       "x": "You must obtain a special permission from Chinese authorities if you are travelling onward to China from Kyrgyzstan."
+       "x": "You must obtain a special permission from Chinese authorities if you are travelling onward to China from Kyrgyzstan. The Bedel border crossing is closed. Border crossings may close without notice. Before travelling, contact local authorities to confirm the status of your intended border crossing."
       }
      ],
      "visibile": false
@@ -33281,7 +33337,7 @@
     },
     {
      "t": "p",
-     "x": "You must obtain a special permission from Chinese authorities if you are travelling onward to China from Kyrgyzstan."
+     "x": "You must obtain a special permission from Chinese authorities if you are travelling onward to China from Kyrgyzstan. The Bedel border crossing is closed. Border crossings may close without notice. Before travelling, contact local authorities to confirm the status of your intended border crossing."
     },
     {
      "t": "h3",
@@ -33307,7 +33363,7 @@
    "slug_fonte": "laos",
    "url": "https://travel.gc.ca/destinations/laos",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-LA.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -33574,7 +33630,7 @@
    "slug_fonte": "latvia",
    "url": "https://travel.gc.ca/destinations/latvia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-LV.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -34027,7 +34083,7 @@
    "slug_fonte": "lebanon",
    "url": "https://travel.gc.ca/destinations/lebanon",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-LB.json",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -34499,7 +34555,7 @@
    "slug_fonte": "liberia",
    "url": "https://travel.gc.ca/destinations/liberia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-LR.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -34682,7 +34738,7 @@
    "slug_fonte": "libya",
    "url": "https://travel.gc.ca/destinations/libya",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-LY.json",
-   "aggiornata": "2026-10-06",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -34881,7 +34937,7 @@
    "slug_fonte": "liechtenstein",
    "url": "https://travel.gc.ca/destinations/liechtenstein",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-LI.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -35288,7 +35344,7 @@
    "slug_fonte": "lithuania",
    "url": "https://travel.gc.ca/destinations/lithuania",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-LT.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -35439,16 +35495,8 @@
        "x": "Certain exceptions apply. You should verify with the Lithuanian authorities before you attempt to cross the border in a private vehicle from Belarus or Russia."
       },
       {
-       "t": "h4",
-       "x": "Useful links"
-      },
-      {
-       "t": "li",
+       "t": "p",
        "x": "Updated procedure for admitting cars with Belarusian registration – Customs of the Republic of Lithuania"
-      },
-      {
-       "t": "li",
-       "x": "Sanction requirements for vehicles registered in Russia – Customs of the Republic of Lithuania"
       }
      ],
      "visibile": false
@@ -35684,16 +35732,8 @@
      "x": "Certain exceptions apply. You should verify with the Lithuanian authorities before you attempt to cross the border in a private vehicle from Belarus or Russia."
     },
     {
-     "t": "h4",
-     "x": "Useful links"
-    },
-    {
-     "t": "li",
+     "t": "p",
      "x": "Updated procedure for admitting cars with Belarusian registration – Customs of the Republic of Lithuania"
-    },
-    {
-     "t": "li",
-     "x": "Sanction requirements for vehicles registered in Russia – Customs of the Republic of Lithuania"
     },
     {
      "t": "h3",
@@ -36471,7 +36511,7 @@
    "slug_fonte": "madagascar",
    "url": "https://travel.gc.ca/destinations/madagascar",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MG.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -36667,7 +36707,7 @@
    "slug_fonte": "malawi",
    "url": "https://travel.gc.ca/destinations/malawi",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MW.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -37462,7 +37502,7 @@
    "slug_fonte": "mali",
    "url": "https://travel.gc.ca/destinations/mali",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-ML.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -37634,7 +37674,7 @@
    "slug_fonte": "malta",
    "url": "https://travel.gc.ca/destinations/malta",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MT.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-11-18",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -39081,7 +39121,7 @@
    "slug_fonte": "mexico",
    "url": "https://travel.gc.ca/destinations/mexico",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MX.json",
-   "aggiornata": "2026-10-23",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -40116,7 +40156,7 @@
    "slug_fonte": "monaco",
    "url": "https://travel.gc.ca/destinations/monaco",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MC.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -40319,7 +40359,7 @@
    "slug_fonte": "mongolia",
    "url": "https://travel.gc.ca/destinations/mongolia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MN.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -40901,7 +40941,7 @@
    "slug_fonte": "montserrat",
    "url": "https://travel.gc.ca/destinations/montserrat",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MS.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -41114,7 +41154,7 @@
    "slug_fonte": "morocco",
    "url": "https://travel.gc.ca/destinations/morocco",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MA.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -41339,7 +41379,7 @@
    "slug_fonte": "mozambique",
    "url": "https://travel.gc.ca/destinations/mozambique",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MZ.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -41771,7 +41811,7 @@
    "slug_fonte": "myanmar",
    "url": "https://travel.gc.ca/destinations/myanmar",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MM.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-06",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -42020,7 +42060,7 @@
    "slug_fonte": "namibia",
    "url": "https://travel.gc.ca/destinations/namibia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-NA.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -42929,7 +42969,7 @@
    "slug_fonte": "netherlands",
    "url": "https://travel.gc.ca/destinations/netherlands",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-NL.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -43531,7 +43571,7 @@
    "slug_fonte": "new-zealand",
    "url": "https://travel.gc.ca/destinations/new-zealand",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-NZ.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -43818,7 +43858,7 @@
    "slug_fonte": "nicaragua",
    "url": "https://travel.gc.ca/destinations/nicaragua",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-NI.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-11-23",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -44315,7 +44355,7 @@
    "slug_fonte": "niger",
    "url": "https://travel.gc.ca/destinations/niger",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-NE.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -44506,7 +44546,7 @@
    "slug_fonte": "nigeria",
    "url": "https://travel.gc.ca/destinations/nigeria",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-NG.json",
-   "aggiornata": "2026-10-21",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -45233,7 +45273,7 @@
    "slug_fonte": "north-macedonia",
    "url": "https://travel.gc.ca/destinations/north-macedonia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MK.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -45492,7 +45532,7 @@
    "slug_fonte": "northern-marianas",
    "url": "https://travel.gc.ca/destinations/northern-marianas",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MP.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -45719,7 +45759,7 @@
    "slug_fonte": "norway",
    "url": "https://travel.gc.ca/destinations/norway",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-NO.json",
-   "aggiornata": "2026-10-19",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -46148,8 +46188,8 @@
    "slug_fonte": "oman",
    "url": "https://travel.gc.ca/destinations/oman",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-OM.json",
-   "aggiornata": "2026-09-24",
-   "livello": "Avoid non-essential travel",
+   "aggiornata": "2026-12-01",
+   "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
     "testo": [
@@ -46407,7 +46447,7 @@
    "slug_fonte": "pakistan",
    "url": "https://travel.gc.ca/destinations/pakistan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PK.json",
-   "aggiornata": "2026-10-19",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -46965,7 +47005,7 @@
    "slug_fonte": "panama",
    "url": "https://travel.gc.ca/destinations/panama",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PA.json",
-   "aggiornata": "2026-10-16",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -47274,7 +47314,7 @@
    "slug_fonte": "papua-new-guinea",
    "url": "https://travel.gc.ca/destinations/papua-new-guinea",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PG.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -47489,7 +47529,7 @@
    "slug_fonte": "paraguay",
    "url": "https://travel.gc.ca/destinations/paraguay",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PY.json",
-   "aggiornata": "2026-10-20",
+   "aggiornata": "2026-11-24",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -47684,7 +47724,7 @@
    "slug_fonte": "peru",
    "url": "https://travel.gc.ca/destinations/peru",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PE.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -48484,7 +48524,7 @@
    "slug_fonte": "poland",
    "url": "https://travel.gc.ca/destinations/poland",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PL.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -49095,7 +49135,7 @@
    "slug_fonte": "portugal",
    "url": "https://travel.gc.ca/destinations/portugal",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PT.json",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -49546,7 +49586,7 @@
    "slug_fonte": "puerto-rico",
    "url": "https://travel.gc.ca/destinations/puerto-rico",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PR.json",
-   "aggiornata": "2026-10-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -49797,7 +49837,7 @@
    "slug_fonte": "qatar",
    "url": "https://travel.gc.ca/destinations/qatar",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-QA.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -50113,7 +50153,7 @@
    "slug_fonte": "congo-brazzaville",
    "url": "https://travel.gc.ca/destinations/congo-brazzaville",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CG.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -50309,7 +50349,7 @@
    "slug_fonte": "romania",
    "url": "https://travel.gc.ca/destinations/romania",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-RO.json",
-   "aggiornata": "2026-10-26",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -50722,7 +50762,7 @@
    "slug_fonte": "russia",
    "url": "https://travel.gc.ca/destinations/russia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-RU.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -50850,7 +50890,7 @@
      "testo": [
       {
        "t": "p",
-       "x": "Finnish authorities have closed border crossings along the land border with Russia. Since April 15, 2024, land and maritime border crossings are closed to vehicles and personal watercraft. Vehicles registered in Russia can no longer enter Finland, even if entering from a third country."
+       "x": "Finnish authorities have closed land border crossings with Russia. Maritime border crossings are closed to vehicles and personal watercraft. Vehicles registered in Russia can no longer enter Finland, even if entering from a third country."
       },
       {
        "t": "p",
@@ -50866,11 +50906,11 @@
       },
       {
        "t": "p",
-       "x": "Starting February 24, 2026, Estonian authorities will close the Luhamaa-Shumilkino and Koidula-Kunichina border crossings to all overnight traffic. The Narva-Ivangorod border crossing will remain open at all times."
+       "x": "Starting December 1, 2026, Estonian authorities will close all border crossings with Russia."
       },
       {
        "t": "p",
-       "x": "Only local residents are allowed to travel by land from Russia to Belarus. This restriction applies to cars, tour buses and trains. If you intend to travel between Belarus and Russia, you must have visas for both countries and travel by air."
+       "x": "If you intend to travel between Belarus and Russia, you may only do so at certain border crossings, and you must have a visa recognized under a mutual agreement between the two countries."
       },
       {
        "t": "h4",
@@ -50886,7 +50926,7 @@
       },
       {
        "t": "li",
-       "x": "Border crossing information – State Border Committee of the Republic of Belarus"
+       "x": "Agreement between the Republic of Belarus and the Russian Federation on mutual recognition of visas enters into force – Ministry of Foreign Affairs of the Republic of Belarus"
       },
       {
        "t": "li",
@@ -51027,7 +51067,7 @@
     },
     {
      "t": "p",
-     "x": "Finnish authorities have closed border crossings along the land border with Russia. Since April 15, 2024, land and maritime border crossings are closed to vehicles and personal watercraft. Vehicles registered in Russia can no longer enter Finland, even if entering from a third country."
+     "x": "Finnish authorities have closed land border crossings with Russia. Maritime border crossings are closed to vehicles and personal watercraft. Vehicles registered in Russia can no longer enter Finland, even if entering from a third country."
     },
     {
      "t": "p",
@@ -51043,11 +51083,11 @@
     },
     {
      "t": "p",
-     "x": "Starting February 24, 2026, Estonian authorities will close the Luhamaa-Shumilkino and Koidula-Kunichina border crossings to all overnight traffic. The Narva-Ivangorod border crossing will remain open at all times."
+     "x": "Starting December 1, 2026, Estonian authorities will close all border crossings with Russia."
     },
     {
      "t": "p",
-     "x": "Only local residents are allowed to travel by land from Russia to Belarus. This restriction applies to cars, tour buses and trains. If you intend to travel between Belarus and Russia, you must have visas for both countries and travel by air."
+     "x": "If you intend to travel between Belarus and Russia, you may only do so at certain border crossings, and you must have a visa recognized under a mutual agreement between the two countries."
     },
     {
      "t": "h4",
@@ -51063,7 +51103,7 @@
     },
     {
      "t": "li",
-     "x": "Border crossing information – State Border Committee of the Republic of Belarus"
+     "x": "Agreement between the Republic of Belarus and the Russian Federation on mutual recognition of visas enters into force – Ministry of Foreign Affairs of the Republic of Belarus"
     },
     {
      "t": "li",
@@ -51373,7 +51413,7 @@
    "slug_fonte": "rwanda",
    "url": "https://travel.gc.ca/destinations/rwanda",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-RW.json",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -51395,7 +51435,11 @@
     "testo": [
      {
       "t": "p",
-      "x": "Tourist visa: required - a 30 day visa can be obtained upon arrival or in advance via the Irembo platform"
+      "x": "Tourist visa: not required for stays of up to 30 days"
+     },
+     {
+      "t": "p",
+      "x": "Business visa: not required for stays of up to 30 days"
      },
      {
       "t": "p",
@@ -51403,7 +51447,7 @@
      },
      {
       "t": "p",
-      "x": "Business visa: required, valid for 90 days and may be extended once. You may obtain a 30-day visa upon arrival. Visa extension requests can be made via the Irembo platform."
+      "x": "Student visa: required"
      },
      {
       "t": "h4",
@@ -51420,44 +51464,42 @@
      {
       "t": "li",
       "x": "Foreign Representatives in Canada"
+     },
+     {
+      "t": "h4",
+      "x": "East African Tourist Visa"
+     },
+     {
+      "t": "p",
+      "x": "The East African Tourist Visa (EATV) allows multiple entries to Rwanda, Kenya and Uganda. It is valid for 90 days and cannot be extended. You may apply for this visa:"
+     },
+     {
+      "t": "li",
+      "x": "online"
+     },
+     {
+      "t": "li",
+      "x": "upon arrival"
+     },
+     {
+      "t": "li",
+      "x": "at the nearest Rwandan, Kenyan or Ugandan High Commission or consulate"
+     },
+     {
+      "t": "p",
+      "x": "If you apply for the EATV prior to your departure, your initial point of entry must be the country from which you applied for it."
+     },
+     {
+      "t": "p",
+      "x": "EATV application – Government of Rwanda"
      }
     ],
-    "frase": "Tourist visa: required - a 30 day visa can be obtained upon arrival or in advance via the Irembo platform",
+    "frase": "Tourist visa: not required for stays of up to 30 days",
     "schema": null,
     "sintesi": null,
-    "motivo": "The official visa text does not match a wording we summarise."
+    "motivo": "The official text also mentions an electronic travel authorization, e-visa, arrival card, online form or registration, tourist card or fee: read it in full."
    },
    "altre_sezioni": [
-    {
-     "titolo": "East African Tourist Visa",
-     "testo": [
-      {
-       "t": "p",
-       "x": "The East African Tourist Visa (EATV) allows for multiple entries to Kenya, Uganda, and Rwanda. It is valid for 90 days and cannot be extended. You may obtain this visa:"
-      },
-      {
-       "t": "li",
-       "x": "online"
-      },
-      {
-       "t": "li",
-       "x": "upon arrival"
-      },
-      {
-       "t": "li",
-       "x": "at the nearest Rwandan embassy or consulate"
-      },
-      {
-       "t": "p",
-       "x": "If you get the EATV visa prior to your departure, your first entry point must be the country that issued the visa."
-      },
-      {
-       "t": "p",
-       "x": "EATV application – Government of Rwanda."
-      }
-     ],
-     "visibile": false
-    },
     {
      "titolo": "Border closures",
      "testo": [
@@ -51560,7 +51602,11 @@
     },
     {
      "t": "p",
-     "x": "Tourist visa: required - a 30 day visa can be obtained upon arrival or in advance via the Irembo platform"
+     "x": "Tourist visa: not required for stays of up to 30 days"
+    },
+    {
+     "t": "p",
+     "x": "Business visa: not required for stays of up to 30 days"
     },
     {
      "t": "p",
@@ -51568,7 +51614,7 @@
     },
     {
      "t": "p",
-     "x": "Business visa: required, valid for 90 days and may be extended once. You may obtain a 30-day visa upon arrival. Visa extension requests can be made via the Irembo platform."
+     "x": "Student visa: required"
     },
     {
      "t": "h4",
@@ -51587,12 +51633,12 @@
      "x": "Foreign Representatives in Canada"
     },
     {
-     "t": "h3",
+     "t": "h4",
      "x": "East African Tourist Visa"
     },
     {
      "t": "p",
-     "x": "The East African Tourist Visa (EATV) allows for multiple entries to Kenya, Uganda, and Rwanda. It is valid for 90 days and cannot be extended. You may obtain this visa:"
+     "x": "The East African Tourist Visa (EATV) allows multiple entries to Rwanda, Kenya and Uganda. It is valid for 90 days and cannot be extended. You may apply for this visa:"
     },
     {
      "t": "li",
@@ -51604,15 +51650,15 @@
     },
     {
      "t": "li",
-     "x": "at the nearest Rwandan embassy or consulate"
+     "x": "at the nearest Rwandan, Kenyan or Ugandan High Commission or consulate"
     },
     {
      "t": "p",
-     "x": "If you get the EATV visa prior to your departure, your first entry point must be the country that issued the visa."
+     "x": "If you apply for the EATV prior to your departure, your initial point of entry must be the country from which you applied for it."
     },
     {
      "t": "p",
-     "x": "EATV application – Government of Rwanda."
+     "x": "EATV application – Government of Rwanda"
     },
     {
      "t": "h3",
@@ -51646,7 +51692,7 @@
    "slug_fonte": "reunion",
    "url": "https://travel.gc.ca/destinations/reunion",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-RE.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -51849,7 +51895,7 @@
    "slug_fonte": "saint-kitts-and-nevis",
    "url": "https://travel.gc.ca/destinations/saint-kitts-and-nevis",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-KN.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -52032,7 +52078,7 @@
    "slug_fonte": "saint-lucia",
    "url": "https://travel.gc.ca/destinations/saint-lucia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-LC.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -52309,7 +52355,7 @@
    "slug_fonte": "saint-martin",
    "url": "https://travel.gc.ca/destinations/saint-martin",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-MF.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -52572,7 +52618,7 @@
    "slug_fonte": "saint-vincent-the-grenadines",
    "url": "https://travel.gc.ca/destinations/saint-vincent-the-grenadines",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-VC.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -52763,7 +52809,7 @@
    "slug_fonte": "saint-barthelemy",
    "url": "https://travel.gc.ca/destinations/saint-barthelemy",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-BL.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -52966,7 +53012,7 @@
    "slug_fonte": "saint-pierre-et-miquelon",
    "url": "https://travel.gc.ca/destinations/saint-pierre-et-miquelon",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-PM.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -53166,7 +53212,7 @@
    "slug_fonte": "samoa",
    "url": "https://travel.gc.ca/destinations/samoa",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-WS.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -53365,7 +53411,7 @@
    "slug_fonte": "san-marino",
    "url": "https://travel.gc.ca/destinations/san-marino",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SM.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -53600,7 +53646,7 @@
    "slug_fonte": "sao-tome-and-principe",
    "url": "https://travel.gc.ca/destinations/sao-tome-and-principe",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-ST.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -53799,7 +53845,7 @@
    "slug_fonte": "saudi-arabia",
    "url": "https://travel.gc.ca/destinations/saudi-arabia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SA.json",
-   "aggiornata": "2026-10-29",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -54391,7 +54437,7 @@
    "slug_fonte": "serbia",
    "url": "https://travel.gc.ca/destinations/serbia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-RS.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -54632,7 +54678,7 @@
    "slug_fonte": "seychelles",
    "url": "https://travel.gc.ca/destinations/seychelles",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SC.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -54812,7 +54858,7 @@
    "slug_fonte": "sierra-leone",
    "url": "https://travel.gc.ca/destinations/sierra-leone",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SL.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -55107,7 +55153,7 @@
    "slug_fonte": "singapore",
    "url": "https://travel.gc.ca/destinations/singapore",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SG.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -55129,11 +55175,11 @@
     "testo": [
      {
       "t": "p",
-      "x": "Tourist visa: not required for stays of up to 30 days"
+      "x": "Tourist visa: not required for stays of up to 90 days"
      },
      {
       "t": "p",
-      "x": "Business visa: not required for stays of up to 30 days"
+      "x": "Business visa: not required for stays of up to 90 days"
      },
      {
       "t": "p",
@@ -55145,7 +55191,7 @@
      },
      {
       "t": "p",
-      "x": "The Singapore Immigration and Checkpoints Authority may also approve, under certain circumstances, an extension of the 30-day stay period."
+      "x": "Applications for extension of stay are assessed on case-by-case basis by the Singapore Immigration & Checkpoints Authority."
      },
      {
       "t": "h4",
@@ -55153,7 +55199,7 @@
      },
      {
       "t": "li",
-      "x": "Visa extensions – Immigration and Checkpoints Authority of Singapore"
+      "x": "Visa extensions – Singapore Immigration & Checkpoints Authority"
      },
      {
       "t": "li",
@@ -55161,10 +55207,10 @@
      },
      {
       "t": "li",
-      "x": "Entry security requirements – Singaporean Immigration and checkpoints authority"
+      "x": "Entry and departure security requirements – Singapore Immigration & Checkpoints Authority"
      }
     ],
-    "frase": "Tourist visa: not required for stays of up to 30 days",
+    "frase": "Tourist visa: not required for stays of up to 90 days",
     "schema": null,
     "sintesi": null,
     "motivo": "The official text also mentions an electronic travel authorization, e-visa, arrival card, online form or registration, tourist card or fee: read it in full."
@@ -55320,11 +55366,11 @@
     },
     {
      "t": "p",
-     "x": "Tourist visa: not required for stays of up to 30 days"
+     "x": "Tourist visa: not required for stays of up to 90 days"
     },
     {
      "t": "p",
-     "x": "Business visa: not required for stays of up to 30 days"
+     "x": "Business visa: not required for stays of up to 90 days"
     },
     {
      "t": "p",
@@ -55336,7 +55382,7 @@
     },
     {
      "t": "p",
-     "x": "The Singapore Immigration and Checkpoints Authority may also approve, under certain circumstances, an extension of the 30-day stay period."
+     "x": "Applications for extension of stay are assessed on case-by-case basis by the Singapore Immigration & Checkpoints Authority."
     },
     {
      "t": "h4",
@@ -55344,7 +55390,7 @@
     },
     {
      "t": "li",
-     "x": "Visa extensions – Immigration and Checkpoints Authority of Singapore"
+     "x": "Visa extensions – Singapore Immigration & Checkpoints Authority"
     },
     {
      "t": "li",
@@ -55352,7 +55398,7 @@
     },
     {
      "t": "li",
-     "x": "Entry security requirements – Singaporean Immigration and checkpoints authority"
+     "x": "Entry and departure security requirements – Singapore Immigration & Checkpoints Authority"
     },
     {
      "t": "h3",
@@ -55434,7 +55480,7 @@
    "slug_fonte": "sint-maarten",
    "url": "https://travel.gc.ca/destinations/sint-maarten",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SX.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -55733,7 +55779,7 @@
    "slug_fonte": "slovakia",
    "url": "https://travel.gc.ca/destinations/slovakia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SK.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -56170,7 +56216,7 @@
    "slug_fonte": "slovenia",
    "url": "https://travel.gc.ca/destinations/slovenia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SI.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -56816,7 +56862,7 @@
    "slug_fonte": "somalia",
    "url": "https://travel.gc.ca/destinations/somalia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SO.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -57012,7 +57058,7 @@
    "slug_fonte": "south-africa",
    "url": "https://travel.gc.ca/destinations/south-africa",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-ZA.json",
-   "aggiornata": "2026-10-28",
+   "aggiornata": "2026-11-23",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -57381,7 +57427,7 @@
    "slug_fonte": "south-korea",
    "url": "https://travel.gc.ca/destinations/south-korea",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-KR.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-27",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -57419,7 +57465,7 @@
      },
      {
       "t": "p",
-      "x": "*Canadians are exempt from the Korea Electronic Travel Authority (K-ETA) requirement until December 31, 2026."
+      "x": "*Canadians are exempt from the Korea Electronic Travel Authority (K-ETA) requirement until December 31, 2027."
      },
      {
       "t": "p",
@@ -57618,7 +57664,7 @@
     },
     {
      "t": "p",
-     "x": "*Canadians are exempt from the Korea Electronic Travel Authority (K-ETA) requirement until December 31, 2026."
+     "x": "*Canadians are exempt from the Korea Electronic Travel Authority (K-ETA) requirement until December 31, 2027."
     },
     {
      "t": "p",
@@ -57720,7 +57766,7 @@
    "slug_fonte": "south-sudan",
    "url": "https://travel.gc.ca/destinations/south-sudan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SS.json",
-   "aggiornata": "2026-10-02",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -57932,7 +57978,7 @@
    "slug_fonte": "spain",
    "url": "https://travel.gc.ca/destinations/spain",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-ES.json",
-   "aggiornata": "2026-11-03",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -58600,7 +58646,7 @@
    "slug_fonte": "sudan",
    "url": "https://travel.gc.ca/destinations/sudan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SD.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -58852,7 +58898,7 @@
    "slug_fonte": "suriname",
    "url": "https://travel.gc.ca/destinations/suriname",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-SR.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -59556,7 +59602,7 @@
    "slug_fonte": "switzerland",
    "url": "https://travel.gc.ca/destinations/switzerland",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-CH.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-05",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -60236,7 +60282,7 @@
    "slug_fonte": "taiwan",
    "url": "https://travel.gc.ca/destinations/taiwan",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-TW.json",
-   "aggiornata": "2026-10-26",
+   "aggiornata": "2026-11-06",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -60744,7 +60790,7 @@
    "slug_fonte": "tanzania",
    "url": "https://travel.gc.ca/destinations/tanzania",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-TZ.json",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -61833,7 +61879,7 @@
    "slug_fonte": "togo",
    "url": "https://travel.gc.ca/destinations/togo",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-TG.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -62176,7 +62222,7 @@
    "slug_fonte": "tonga",
    "url": "https://travel.gc.ca/destinations/tonga",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-TO.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-11-23",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -62383,7 +62429,7 @@
    "slug_fonte": "trinidad-and-tobago",
    "url": "https://travel.gc.ca/destinations/trinidad-and-tobago",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-TT.json",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-11-30",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -62443,10 +62489,22 @@
      "testo": [
       {
        "t": "p",
+       "x": "You must complete an online arrival/departure card prior to arriving or departing the country. Access to the platform to complete the card is available 72 hours before arrival or departure."
+      },
+      {
+       "t": "p",
        "x": "You must show a return or onward ticket and proof of sufficient funds to cover your stay."
+      },
+      {
+       "t": "h4",
+       "x": "Useful link"
+      },
+      {
+       "t": "li",
+       "x": "Trinidad and Tobago Online Arrival/Departure Platform – Government of Trinidad and Tobago"
       }
      ],
-     "visibile": false
+     "visibile": true
     }
    ],
    "ingresso": [
@@ -62572,7 +62630,19 @@
     },
     {
      "t": "p",
+     "x": "You must complete an online arrival/departure card prior to arriving or departing the country. Access to the platform to complete the card is available 72 hours before arrival or departure."
+    },
+    {
+     "t": "p",
      "x": "You must show a return or onward ticket and proof of sufficient funds to cover your stay."
+    },
+    {
+     "t": "h4",
+     "x": "Useful link"
+    },
+    {
+     "t": "li",
+     "x": "Trinidad and Tobago Online Arrival/Departure Platform – Government of Trinidad and Tobago"
     },
     {
      "t": "h3",
@@ -62598,7 +62668,7 @@
    "slug_fonte": "tunisia",
    "url": "https://travel.gc.ca/destinations/tunisia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-TN.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-24",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -63068,7 +63138,7 @@
    "slug_fonte": "turks-and-caicos-islands",
    "url": "https://travel.gc.ca/destinations/turks-and-caicos-islands",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-TC.json",
-   "aggiornata": "2026-11-03",
+   "aggiornata": "2026-11-13",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -63785,7 +63855,7 @@
    "slug_fonte": "uganda",
    "url": "https://travel.gc.ca/destinations/uganda",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-UG.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid non-essential travel (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -63832,6 +63902,34 @@
      {
       "t": "p",
       "x": "Apply for an electronic visa – Uganda’s official application service"
+     },
+     {
+      "t": "h4",
+      "x": "East African Tourist Visa"
+     },
+     {
+      "t": "p",
+      "x": "The East African Tourist Visa (EATV) allows multiple entries to Uganda, Kenya and Rwanda. It is valid for 90 days and cannot be extended. You may apply for this visa:"
+     },
+     {
+      "t": "li",
+      "x": "online"
+     },
+     {
+      "t": "li",
+      "x": "upon arrival"
+     },
+     {
+      "t": "li",
+      "x": "at the nearest Ugandan, Kenyan or Rwandan High Commission or consulate"
+     },
+     {
+      "t": "p",
+      "x": "If you apply for the EATV prior to your departure, your initial point of entry must be the country from which you applied for it."
+     },
+     {
+      "t": "p",
+      "x": "EATV application – Government of Uganda"
      }
     ],
     "frase": "You need to apply for an electronic visa before travelling to Uganda.",
@@ -63981,6 +64079,34 @@
      "x": "Apply for an electronic visa – Uganda’s official application service"
     },
     {
+     "t": "h4",
+     "x": "East African Tourist Visa"
+    },
+    {
+     "t": "p",
+     "x": "The East African Tourist Visa (EATV) allows multiple entries to Uganda, Kenya and Rwanda. It is valid for 90 days and cannot be extended. You may apply for this visa:"
+    },
+    {
+     "t": "li",
+     "x": "online"
+    },
+    {
+     "t": "li",
+     "x": "upon arrival"
+    },
+    {
+     "t": "li",
+     "x": "at the nearest Ugandan, Kenyan or Rwandan High Commission or consulate"
+    },
+    {
+     "t": "p",
+     "x": "If you apply for the EATV prior to your departure, your initial point of entry must be the country from which you applied for it."
+    },
+    {
+     "t": "p",
+     "x": "EATV application – Government of Uganda"
+    },
+    {
      "t": "h3",
      "x": "Land border crossings"
     },
@@ -64012,7 +64138,7 @@
    "slug_fonte": "ukraine",
    "url": "https://travel.gc.ca/destinations/ukraine",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-UA.json",
-   "aggiornata": "2026-10-26",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -64321,7 +64447,7 @@
    "slug_fonte": "united-arab-emirates",
    "url": "https://travel.gc.ca/destinations/united-arab-emirates",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-AE.json",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -64748,7 +64874,7 @@
    "slug_fonte": "united-kingdom",
    "url": "https://travel.gc.ca/destinations/united-kingdom",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-GB.json",
-   "aggiornata": "2026-10-05",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -65233,7 +65359,7 @@
    "slug_fonte": "united-states",
    "url": "https://travel.gc.ca/destinations/united-states",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-US.json",
-   "aggiornata": "2026-11-02",
+   "aggiornata": "2026-12-02",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Passport",
@@ -67557,7 +67683,7 @@
    "slug_fonte": "vietnam",
    "url": "https://travel.gc.ca/destinations/vietnam",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-VN.json",
-   "aggiornata": "2026-10-28",
+   "aggiornata": "2026-11-18",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -67709,11 +67835,7 @@
       },
       {
        "t": "p",
-       "x": "The hotel staff may ask to see your passport at check-in and may make copies of it."
-      },
-      {
-       "t": "p",
-       "x": "They may also insist on holding your passport until you leave, however there is no known local legal requirement for the retention of your passport. Make sure you request the return of your passport once it has been registered by hotel staff."
+       "x": "The hotel staff may ask to see your passport at check-in and may make copies of it. They may also insist on holding your passport until you leave, however there is no known local legal requirement for the retention of your passport. Make sure you request the return of your passport once it has been registered by hotel staff."
       },
       {
        "t": "li",
@@ -68016,11 +68138,7 @@
     },
     {
      "t": "p",
-     "x": "The hotel staff may ask to see your passport at check-in and may make copies of it."
-    },
-    {
-     "t": "p",
-     "x": "They may also insist on holding your passport until you leave, however there is no known local legal requirement for the retention of your passport. Make sure you request the return of your passport once it has been registered by hotel staff."
+     "x": "The hotel staff may ask to see your passport at check-in and may make copies of it. They may also insist on holding your passport until you leave, however there is no known local legal requirement for the retention of your passport. Make sure you request the return of your passport once it has been registered by hotel staff."
     },
     {
      "t": "li",
@@ -68122,7 +68240,7 @@
    "slug_fonte": "virgin-islands-u-s",
    "url": "https://travel.gc.ca/destinations/virgin-islands-u-s",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-VI.json",
-   "aggiornata": "2026-09-24",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -68373,7 +68491,7 @@
    "slug_fonte": "yemen",
    "url": "https://travel.gc.ca/destinations/yemen",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-YE.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Avoid all travel",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -68604,7 +68722,7 @@
    "slug_fonte": "zambia",
    "url": "https://travel.gc.ca/destinations/zambia",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-ZM.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise normal security precautions (with regional advisories)",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",
@@ -68843,7 +68961,7 @@
    "slug_fonte": "zimbabwe",
    "url": "https://travel.gc.ca/destinations/zimbabwe",
    "api": "https://data.international.gc.ca/travel-voyage/cta-cap-ZW.json",
-   "aggiornata": "2026-10-13",
+   "aggiornata": "2026-12-01",
    "livello": "Exercise a high degree of caution",
    "passaporto": {
     "titolo_sezione": "Regular Canadian passport",

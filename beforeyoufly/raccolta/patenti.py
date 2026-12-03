@@ -487,7 +487,8 @@ def road_travel_uk(j):
 
 
 # pagine FCDO che coprono più territori o con un nome diverso da paesi_iso.json (controllate a mano il 28/10/2026)
-FCDO_ISO = {"bonaire-st-eustatius-saba": ["BQ"], "st-martin-and-st-barthelemy": ["MF", "BL"], "antarctica-british-antarctic-territory": [], "cook-islands-tokelau-and-niue": ["CK", "TK", "NU"], "st-helena-ascension-and-tristan-da-cunha": ["SH"],
+# (3/12/2026: GOV.UK ha rinominato bonaire-st-eustatius-saba e st-maarten in bonaire-sint-eustatius-saba e sint-maarten; vecchi nomi lasciati)
+FCDO_ISO = {"bonaire-st-eustatius-saba": ["BQ"], "bonaire-sint-eustatius-saba": ["BQ"], "sint-maarten": ["SX"], "st-martin-and-st-barthelemy": ["MF", "BL"], "antarctica-british-antarctic-territory": [], "cook-islands-tokelau-and-niue": ["CK", "TK", "NU"], "st-helena-ascension-and-tristan-da-cunha": ["SH"],
             "the-occupied-palestinian-territories": ["PS"], "british-antarctic-territory": [], "antarctica": [], "south-georgia-and-the-south-sandwich-islands": ["GS"],
             "british-indian-ocean-territory": ["IO"], "pitcairn-island": ["PN"], "usa": ["US"], "democratic-republic-of-the-congo": ["CD"], "congo": ["CG"],
             "ivory-coast": ["CI"], "st-maarten": ["SX"], "st-martin": ["MF"], "st-pierre-and-miquelon": ["PM"], "st-barthelemy": ["BL"],

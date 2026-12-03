@@ -24,7 +24,7 @@
      "lettura": "browser"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-03",
    "borse": [
     {
      "id": "personale",
@@ -88,7 +88,7 @@
       {
        "f": "c",
        "righe": [
-        "Basic Fare: It’s our cheapest fare and includes 1 Small Cabin Bag (40x20x30cm), which must fit under the seat in front of you, with no additional baggage allowance. Online check-in opens 24 hours before your flight departure time and your seat will be randomly assigned to you during this time."
+        "Basic Fare: It’s our cheapest fare and includes 1 Small Cabin Bag (40x20x30cm), which must fit under the seat in front of you, with no additional baggage allowance. Online check-in opens 72 hours before your flight departure time and your seat will be randomly assigned to you during this time."
        ]
       },
       {
@@ -106,7 +106,7 @@
      ]
     },
     {
-     "nome": "Regular, Flexi Plus, Time Saver",
+     "nome": "Regular, Flexi Plus",
      "sotto": "Included",
      "sopra": "Included (10 kg bag, Priority & 2 Cabin Bags)",
      "cit": [
@@ -120,12 +120,6 @@
        "f": "c",
        "righe": [
         "Flexi Plus: This includes Priority Boarding & 2 Cabin Bags (1 Small Cabin Bag and 1 10kg Cabin Bag), reserved seating in any of our seating options, and Airport Security Fast Track (where available)."
-       ]
-      },
-      {
-       "f": "c",
-       "righe": [
-        "Time Saver: This includes Priority Boarding & 2 Cabin Bags (1 Small Cabin Bag and 1 10kg Cabin Bag), front row reserved seating (in rows 1-5. Once these rows are sold-out, remaining seats on the plane will become available) and Airport Security Fast Track (where available)."
        ]
       }
      ]
@@ -594,7 +588,7 @@
      "lettura": "browser"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-03",
    "borse": [
     {
      "id": "hand-bag",
@@ -1087,7 +1081,7 @@
      "lettura": "browser"
     }
    },
-   "controllato_il": "2026-10-18",
+   "controllato_il": "2026-12-03",
    "borse": [
     {
      "id": "accessory",
@@ -1111,13 +1105,19 @@
       {
        "f": "a",
        "righe": [
-        "In addition to your carry-on, ITA Airways allows one personal item, such as a handbag, small backpack, or laptop bag."
+        "ITA Airways also allows you to choose an accessory item: either a backpack, handbag and laptop."
        ]
       },
       {
        "f": "a",
        "righe": [
-        "Carry-on luggage: max 8 kg (17.6 lbs) / 55 cm, 40 cm, 23 cm (21,7 in, 15,7 in, 9,0 in) + Accessory: 30 cm, 40 cm, 15 cm (11,8 in, 15,7 in, 5,9 in)."
+        "The Economy Basic fare does not include hand baggage, only an accessory. However, you can purchase hand baggage up to 2h before departure."
+       ]
+      },
+      {
+       "f": "a",
+       "righe": [
+        "Hand baggage: max 8 kg (17.6 lbs) / 55 cm, 40 cm, 23 cm (21.7 in, 15.7 in, 9.0 in) + Accessory: 30 cm, 40 cm, 15 cm (11.8 in, 15.7 in, 5.9 in)"
        ]
       }
      ]
@@ -1139,18 +1139,18 @@
      ],
      "pollici_ufficiali": true,
      "peso": "8 kg",
-     "incluso": "tutte",
+     "incluso": "alcune",
      "cit": [
       {
        "f": "a",
        "righe": [
-        "You may bring one carry-on bag, with a maximum weight of 8 kg and dimensions of 55 cm x 40 cm x 23 cm. These measurements include all handles, side pockets, and wheels."
+        "If you have purchased a Light, Comfort or Flex fare, you can bring one cabin bag up to 8kg, with dimensions up to 55cm in height, 40cm in width and 23cm in thickness, including handles, side pockets and wheels."
        ]
       },
       {
        "f": "a",
        "righe": [
-        "Carry-on luggage: max 8 kg (17.6 lbs) / 55 cm, 40 cm, 23 cm (21,7 in, 15,7 in, 9,0 in) + Accessory: 30 cm, 40 cm, 15 cm (11,8 in, 15,7 in, 5,9 in)."
+        "Hand baggage: max 8 kg (17.6 lbs) / 55 cm, 40 cm, 23 cm (21.7 in, 15.7 in, 9.0 in) + Accessory: 30 cm, 40 cm, 15 cm (11.8 in, 15.7 in, 5.9 in)"
        ]
       }
      ]
@@ -1158,14 +1158,27 @@
    ],
    "tariffe": [
     {
-     "nome": "All passengers (the page does not list fare differences)",
+     "nome": "Economy Basic",
+     "sotto": "Included",
+     "sopra": "Not included (can be bought up to 2 hours before departure)",
+     "cit": [
+      {
+       "f": "a",
+       "righe": [
+        "The Economy Basic fare does not include hand baggage, only an accessory. However, you can purchase hand baggage up to 2h before departure."
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "Light, Comfort, Flex",
      "sotto": "Included",
      "sopra": "Included (8 kg)",
      "cit": [
       {
        "f": "a",
        "righe": [
-        "You may bring one carry-on bag, with a maximum weight of 8 kg and dimensions of 55 cm x 40 cm x 23 cm. These measurements include all handles, side pockets, and wheels."
+        "If you have purchased a Light, Comfort or Flex fare, you can bring one cabin bag up to 8kg, with dimensions up to 55cm in height, 40cm in width and 23cm in thickness, including handles, side pockets and wheels."
        ]
       }
      ]
@@ -2994,7 +3007,7 @@
      "lettura": "browser"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-03",
    "borse": [
     {
      "id": "personal",
@@ -3002,14 +3015,14 @@
      "nome": "personal item",
      "cm": [
       41,
-      33,
-      14
+      15,
+      33
      ],
      "cm_ufficiali": true,
      "pollici": [
       16,
-      13,
-      6
+      6,
+      13
      ],
      "pollici_ufficiali": true,
      "peso": null,
@@ -3018,16 +3031,16 @@
       {
        "f": "a",
        "righe": [
-        "The personal item must be within 41 centimeters or 16 inches in length, by 33 centimeters or 13 inches in width, by 14 centimeters or 6 inches in height."
+        "Personal item",
+        "Maximum size (L x W X H)",
+        "41 cm x 15 cm x 33 cm",
+        "(16 in. X 6 in. X 13 in.)"
        ]
       },
       {
        "f": "a",
        "righe": [
-        "Personal item",
-        "Fits under the seat in front of you.",
-        "41 cm x 15 cm x 33 cm",
-        "(16 in. X 6 in. X 13 in.)"
+        "Personal items must fit completely under the seat in front of you."
        ]
       }
      ]
@@ -3054,10 +3067,16 @@
       {
        "f": "a",
        "righe": [
-        "Carry-on bag",
-        "Must be able to place in the overhead bin without assistance.",
+        "Carry-on baggage",
+        "Maximum size (L x W X H)",
         "56 cm x 23 cm x 36 cm",
         "(22 in. X 9 in. X 14 in.)"
+       ]
+      },
+      {
+       "f": "a",
+       "righe": [
+        "Carry-on bags must be light enough for you to place in the overhead bin without assistance."
        ]
       }
      ]
@@ -3072,32 +3091,28 @@
       {
        "f": "a",
        "righe": [
-        "WestJet allows each UltraBasic guest to bring one (1) personal item. WestJet does not allow UltraBasic guests to bring or pay for a carry-on bag except in the following cases:"
+        "Guests travelling on an UltraBasic fare may bring one personal item that fits under the seat in front of them."
        ]
       },
       {
        "f": "a",
        "righe": [
-        "UltraBasic guests travelling to and from Europe and Asia are allowed to bring one (1) carry-on bag and one (1) personal item."
-       ]
-      },
-      {
-       "f": "a",
-       "righe": [
-        "UltraBasic guests are allowed to bring one (1) carry-on bag and one (1) personal item when Extended Comfort has been purchased for all flights in a single direction, including connections."
+        "A carry-on bag is only included when:",
+        "Travelling to or from Europe or Asia",
+        "Extended Comfort has been purchased for all flights in one direction of travel, including connections"
        ]
       }
      ]
     },
     {
-     "nome": "Econo, EconoFlex, Premium, PremiumFlex, Business, BusinessFlex",
+     "nome": "Other fares",
      "sotto": "Included",
      "sopra": "Included",
      "cit": [
       {
        "f": "a",
        "righe": [
-        "WestJet allows each Econo, Member Exclusive, EconoFlex, Premium, PremiumFlex, Business or BusinessFlex guest to bring one (1) carry-on bag and one (1) personal item."
+        "Most guests can bring one carry-on bag and one personal item onboard."
        ]
       }
      ]
@@ -3106,10 +3121,10 @@
    "avvisi": [],
    "extra": [],
    "ambito": null,
-   "nota": "The same WestJet page gives two heights for the personal item: 14 cm in the text and 15 cm in the size box (both quoted below). Our bag checker uses the smaller figure, 14 cm.",
+   "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": "WestJet gives 14 cm and 15 cm for the personal item's depth on the same page: we use 14 cm."
+   "nota_strumento": null
   },
   {
    "slug": "alaska-airlines",

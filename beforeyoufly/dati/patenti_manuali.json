@@ -1366,10 +1366,10 @@
   "AR": {
    "esito": "non_detto",
    "frasi": [
-    "You should check with the rental car company whether you also need to have an international driver permit."
+    "You should check with the rental car company whether you also need to have an international driving permit."
    ],
-   "motivo": "rimanda alla società di noleggio",
-   "impronta": "9ee7c9e5094dc35e",
+   "motivo": "rimanda alla società di noleggio (riletto 3/12/2026: cambiata solo la parola 'driver permit' in 'driving permit')",
+   "impronta": "ce85b4b15fa44b31",
    "auto": "consigliato"
   },
   "BN": {
@@ -1486,6 +1486,16 @@
    "motivo": "revisione 28/10: come Francia, Svizzera, Irlanda e Norvegia (patente valida, IDP forse per il noleggio) = 'dipende', non 'no'",
    "impronta": "929d9b9b730366d2",
    "auto": "no"
+  },
+  "CK": {
+   "esito": "dipende",
+   "frasi": [
+    "You can use a valid Australian driver's licence for up to 6 months (digital driver's licences may not be accepted).",
+    "Some vehicle hire companies operating in the Cook Islands require hirers to hold a Cook Islands 30-days visitor driver licence as a condition of their hire agreement, regardless of whether you hold a valid Australian licence."
+   ],
+   "motivo": "revisione 3/12/2026: patente australiana valida fino a 6 mesi, ma alcuni noleggi chiedono la patente visitatori delle Cook: 'dipende'",
+   "impronta": "375b99fee93cbcc9",
+   "auto": "da_leggere"
   }
  }
 }

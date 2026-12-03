@@ -1435,6 +1435,8 @@ def _chiave_nome(s):
 
 
 UK_PER_NOME = {_chiave_nome(P["nome"]): P["slug"] for P in PASS["paesi"]}
+# dal 2/12/2026 GOV.UK chiama Nauru «Naoero» (pagina /foreign-travel-advice/naoero, sinonimo «Nauru»): le altre fonti scrivono ancora Nauru
+UK_PER_NOME.setdefault(_chiave_nome("Nauru"), "nauru")
 # destinazione della fonte -> pagine britanniche dello stesso territorio (controllate a mano il 17/10/2026); lista vuota = nessuna pagina britannica
 UK_ALIAS = {
     "ca": {"CV": ["cape-verde"], "FM": ["federated-states-of-micronesia"], "CG": ["congo"], "SX": ["st-maarten"], "PM": ["st-pierre-and-miquelon"],

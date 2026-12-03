@@ -1,6 +1,170 @@
 {
  "cambi": [
   {
+   "rilevato_il": "2026-12-03",
+   "iso3": "ZMB",
+   "nome": "Zambia",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2026-03-27",
+   "scheda_dopo": "2026-11-18"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "VEN",
+   "nome": "Venezuela",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2025-10-01",
+   "scheda_dopo": "2026-11-23"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "VUT",
+   "nome": "Vanuatu",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2026-03-27",
+   "scheda_dopo": "2026-11-19"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "TTO",
+   "nome": "Trinidad - Tobago",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2026-09-22",
+   "scheda_dopo": "2026-11-12"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "SWE",
+   "nome": "Svezia",
+   "campi": [
+    "passaporto"
+   ],
+   "scheda_prima": "2026-08-19",
+   "scheda_dopo": "2026-11-11"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "CHN",
+   "nome": "Repubblica Popolare Cinese",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2026-10-08",
+   "scheda_dopo": "2026-12-01"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "DOM",
+   "nome": "Repubblica Dominicana",
+   "campi": [
+    "passaporto",
+    "visto"
+   ],
+   "scheda_prima": "2026-04-09",
+   "scheda_dopo": "2026-12-02"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "KOR",
+   "nome": "Repubblica di Corea (Corea del Sud)",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2026-10-07",
+   "scheda_dopo": "2026-11-23"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "MOZ",
+   "nome": "Mozambico",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2026-09-21",
+   "scheda_dopo": "2026-11-26"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "MWI",
+   "nome": "Malawi",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2026-02-24",
+   "scheda_dopo": "2026-11-18"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "KAZ",
+   "nome": "Kazakhstan",
+   "campi": [
+    "passaporto",
+    "visto"
+   ],
+   "scheda_prima": "2026-09-07",
+   "scheda_dopo": "2026-11-12"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "HND",
+   "nome": "Honduras",
+   "campi": [
+    "passaporto",
+    "visto"
+   ],
+   "scheda_prima": "2026-02-12",
+   "scheda_dopo": "2026-11-27"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "GTM",
+   "nome": "Guatemala",
+   "campi": [
+    "passaporto",
+    "visto"
+   ],
+   "scheda_prima": "2026-02-18",
+   "scheda_dopo": "2026-11-25"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "GMB",
+   "nome": "Gambia",
+   "campi": [
+    "passaporto"
+   ],
+   "scheda_prima": "2026-07-07",
+   "scheda_dopo": "2026-11-25"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "CUB",
+   "nome": "Cuba",
+   "campi": [
+    "visto"
+   ],
+   "scheda_prima": "2026-10-05",
+   "scheda_dopo": "2026-11-26"
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "iso3": "BWA",
+   "nome": "Botswana",
+   "campi": [
+    "passaporto"
+   ],
+   "scheda_prima": "2026-10-12",
+   "scheda_dopo": "2026-11-26"
+  },
+  {
    "rilevato_il": "2026-11-04",
    "iso3": "TKM",
    "nome": "Turkmenistan",

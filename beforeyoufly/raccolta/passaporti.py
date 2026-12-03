@@ -341,6 +341,12 @@ SENZA_DURATA = " (the FCDO text says how long you can stay)"
 ALIAS_VISTO = {"british-virgin-islands": ["the BVI"], "democratic-republic-of-the-congo": ["DRC"], "congo": ["the Republic of Congo"],
                "myanmar": ["Myanmar"], "st-pierre-and-miquelon": ["St Pierre and Miquelon"]}
 
+# GOV.UK ha cambiato l'indirizzo di alcune pagine (il vecchio risponde 301): l'indirizzo delle NOSTRE pagine
+# (passport-validity/<slug>/) resta quello di prima, perché è nell'elenco dello sfoltimento congelato, nella sitemap
+# dei vecchi indirizzi e nei legami UK_ALIAS; "url" e "api" puntano alla pagina GOV.UK nuova. Rinomine viste il 3/12/2026.
+SLUG_SITO = {"the-bahamas": "bahamas", "naoero": "nauru", "sint-maarten": "st-maarten",
+             "bonaire-sint-eustatius-saba": "bonaire-st-eustatius-saba"}
+
 
 def _app(s):
     return re.sub(r"[‘’']", "'", s).strip().lower()
@@ -461,7 +467,9 @@ def main():
         slug = c["base_path"].rsplit("/", 1)[-1]
         try:
             j = scarica(API + "/" + slug, slug + ".json")
-            paesi.append(leggi_paese(slug, j))
+            p = leggi_paese(slug, j)
+            p["slug"] = SLUG_SITO.get(slug, slug)
+            paesi.append(p)
         except Exception as e:  # noqa: BLE001
             errori.append(f"{slug}: {e}")
         if not OFFLINE:

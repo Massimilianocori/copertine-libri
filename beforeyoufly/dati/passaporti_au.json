@@ -5,7 +5,7 @@
  "licenza_url": "https://creativecommons.org/licenses/by/4.0/",
  "copyright_url": "https://www.smartraveller.gov.au/copyright",
  "attribuzione": "the Department of Foreign Affairs and Trade's Smartraveller website - www.smartraveller.gov.au",
- "controllato_il": "2026-11-10",
+ "controllato_il": "2026-12-03",
  "pagine_indice": 179,
  "paesi": [
   {
@@ -13,8 +13,8 @@
    "regione": "asia",
    "nome": "Afghanistan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/afghanistan",
-   "aggiornata": "2026-06-29",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -133,7 +133,7 @@
    "nome": "Albania",
    "url": "https://www.smartraveller.gov.au/destinations/europe/albania",
    "aggiornata": "2026-10-16",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -251,8 +251,8 @@
    "regione": "africa",
    "nome": "Algeria",
    "url": "https://www.smartraveller.gov.au/destinations/africa/algeria",
-   "aggiornata": "2026-06-04",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -442,8 +442,8 @@
    "regione": "africa",
    "nome": "Angola",
    "url": "https://www.smartraveller.gov.au/destinations/africa/angola",
-   "aggiornata": "2026-06-02",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -639,8 +639,8 @@
    "regione": "americas",
    "nome": "Argentina",
    "url": "https://www.smartraveller.gov.au/destinations/americas/argentina",
-   "aggiornata": "2026-07-21",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -732,12 +732,16 @@
       "generico": true
      },
      {
+      "t": "p",
+      "x": "Due to enhanced border security measures in Argentina following the situation in the Middle East, some travellers are experiencing delays or being refused entry into the country."
+     },
+     {
       "t": "h4",
       "x": "Visas"
      },
      {
       "t": "p",
-      "x": "Entry and exit conditions can change at short notice. Contact an embassy or consulate of Argentina for details about visas, currency and customs regulations."
+      "x": "Contact an embassy or consulate of Argentina for details about visas, currency and customs regulations."
      },
      {
       "t": "h4",
@@ -745,7 +749,7 @@
      },
      {
       "t": "p",
-      "x": "As a tourist, you can stay for up to 90 days without a visa, but you'll need evidence that you intend to depart the country within the 90 days, for example:"
+      "x": "If you’re travelling on an ordinary passport as a tourist, you can stay in Argentina for up to 90 days without a visa. You'll need evidence that you intend to depart the country within the 90-day period, for example:"
      },
      {
       "t": "li",
@@ -757,11 +761,11 @@
      },
      {
       "t": "p",
-      "x": "Officials may also ask for proof of accommodation and evidence that you have enough money or a credit card to cover your trip."
+      "x": "Immigration officials may also ask for proof of accommodation and evidence that you have sufficient funds or a credit card to cover your trip."
      },
      {
       "t": "p",
-      "x": "If you are travelling on a passport other than a regular passport (for example, official, diplomatic or emergency) and/or for a reason other than tourism, you may require a visa. Please contact the nearest Argentine Consulate/Embassy for further information and to apply for a visa."
+      "x": "If you are travelling on a passport other than an ordinary passport, for example, an official, diplomatic or emergency passport or travelling for a purpose other than tourism, you may require a visa."
      },
      {
       "t": "p",
@@ -773,31 +777,31 @@
      },
      {
       "t": "p",
-      "x": "Biometric entry procedures are in place at all international airports and ferry terminals."
+      "x": "Biometric entry procedures are in place at all international airports and ferry terminals. These may include a digital photograph and digital fingerprints."
      },
      {
       "t": "p",
-      "x": "Argentine immigration officials may not stamp your passport on entry or exit. Should you require evidence of entry/exit, click here to fill out a form on the migration agency website."
+      "x": "Argentine immigration officials do not usually stamp passports on entry or exit. Should you require evidence of entry/exit, click here to fill out a form on the migration agency website."
      },
      {
       "t": "h4",
-      "x": "Travelling with children"
+      "x": "Travelling with Children"
      },
      {
       "t": "p",
-      "x": "Children younger than 18 years may need to provide an authorisation or a letter of consent from the parent(s) or legal guardian(s) who aren't travelling with them."
+      "x": "Children younger than 18 years may need authorisation or a letter of consent from any parent or legal guardian who isn't travelling with them. Requirements depend on the child's circumstances, including their age, residency and travel arrangements."
      },
      {
       "t": "p",
-      "x": "Children younger than 18 years who normally reside in Argentina or have resided in the country for one year or more need legal notarised authorisation from the non-accompanying parent(s) to leave the country if travelling alone or with only one parent or legal guardian."
+      "x": "Children younger than 18 years who normally reside in Argentina, or who have resided in Argentina for one year or more need a legal, notarised authorisation from any non-accompanying parent or parents to leave Argentina if travelling alone or with only one parent or legal guardian."
      },
      {
       "t": "p",
-      "x": "Children younger than 13 years must have a translated and apostilled authorisation to enter the country if one or both parents and/or legal guardian(s) are not travelling with them."
+      "x": "Parents of children younger than 18 who were born in Argentina or normally reside there must be prepared to prove their parentage when leaving Argentina."
      },
      {
       "t": "p",
-      "x": "When a child is travelling with both parents, be prepared to prove you're the parent(s) or legal guardian(s) (birth certificate or court documents). Parents of children younger than 18 years who were born in Argentina or normally reside in Argentina need to prove they’re the parents when leaving Argentina."
+      "x": "Children younger than 13 years must have a translated and apostilled authorisation to enter Argentina if one or both parents or legal guardians are not travelling with them."
      },
      {
       "t": "p",
@@ -837,7 +841,7 @@
      },
      {
       "t": "p",
-      "x": "Please see our Travel Advice for Brazil. Australians need a visa to enter Brazil. To learn more about Brazil’s visa requirements please contact an embassy or consulate of Brazil."
+      "x": "Please see our Travel Advice for Brazil. Australians need a visa to enter Brazil. To learn more about Brazil’s visa requirements please contact an embassy or consulate of Brazil. The Embassy of Australia cannot help you to obtain a Brazilian visa nor apply for one."
      },
      {
       "t": "h4",
@@ -845,7 +849,7 @@
      },
      {
       "t": "p",
-      "x": "If you’re boarding an Antarctic cruise ship please see Travel to Antarctica and the Arctic."
+      "x": "If you’re boarding an Antarctic cruise ship, see Travel to Antarctica and the Arctic."
      },
      {
       "t": "h4",
@@ -878,12 +882,16 @@
       "x": "​​​​​"
      },
      {
+      "t": "p",
+      "x": "Due to enhanced border security measures in Argentina following the situation in the Middle East, some travellers are experiencing delays or being refused entry into the country."
+     },
+     {
       "t": "h4",
       "x": "Visas"
      },
      {
       "t": "p",
-      "x": "Entry and exit conditions can change at short notice. Contact an embassy or consulate of Argentina for details about visas, currency and customs regulations."
+      "x": "Contact an embassy or consulate of Argentina for details about visas, currency and customs regulations."
      },
      {
       "t": "h4",
@@ -891,7 +899,7 @@
      },
      {
       "t": "p",
-      "x": "As a tourist, you can stay for up to 90 days without a visa, but you'll need evidence that you intend to depart the country within the 90 days, for example:"
+      "x": "If you’re travelling on an ordinary passport as a tourist, you can stay in Argentina for up to 90 days without a visa. You'll need evidence that you intend to depart the country within the 90-day period, for example:"
      },
      {
       "t": "li",
@@ -903,11 +911,11 @@
      },
      {
       "t": "p",
-      "x": "Officials may also ask for proof of accommodation and evidence that you have enough money or a credit card to cover your trip."
+      "x": "Immigration officials may also ask for proof of accommodation and evidence that you have sufficient funds or a credit card to cover your trip."
      },
      {
       "t": "p",
-      "x": "If you are travelling on a passport other than a regular passport (for example, official, diplomatic or emergency) and/or for a reason other than tourism, you may require a visa. Please contact the nearest Argentine Consulate/Embassy for further information and to apply for a visa."
+      "x": "If you are travelling on a passport other than an ordinary passport, for example, an official, diplomatic or emergency passport or travelling for a purpose other than tourism, you may require a visa."
      },
      {
       "t": "p",
@@ -919,31 +927,31 @@
      },
      {
       "t": "p",
-      "x": "Biometric entry procedures are in place at all international airports and ferry terminals."
+      "x": "Biometric entry procedures are in place at all international airports and ferry terminals. These may include a digital photograph and digital fingerprints."
      },
      {
       "t": "p",
-      "x": "Argentine immigration officials may not stamp your passport on entry or exit. Should you require evidence of entry/exit, click here to fill out a form on the migration agency website."
+      "x": "Argentine immigration officials do not usually stamp passports on entry or exit. Should you require evidence of entry/exit, click here to fill out a form on the migration agency website."
      },
      {
       "t": "h4",
-      "x": "Travelling with children"
+      "x": "Travelling with Children"
      },
      {
       "t": "p",
-      "x": "Children younger than 18 years may need to provide an authorisation or a letter of consent from the parent(s) or legal guardian(s) who aren't travelling with them."
+      "x": "Children younger than 18 years may need authorisation or a letter of consent from any parent or legal guardian who isn't travelling with them. Requirements depend on the child's circumstances, including their age, residency and travel arrangements."
      },
      {
       "t": "p",
-      "x": "Children younger than 18 years who normally reside in Argentina or have resided in the country for one year or more need legal notarised authorisation from the non-accompanying parent(s) to leave the country if travelling alone or with only one parent or legal guardian."
+      "x": "Children younger than 18 years who normally reside in Argentina, or who have resided in Argentina for one year or more need a legal, notarised authorisation from any non-accompanying parent or parents to leave Argentina if travelling alone or with only one parent or legal guardian."
      },
      {
       "t": "p",
-      "x": "Children younger than 13 years must have a translated and apostilled authorisation to enter the country if one or both parents and/or legal guardian(s) are not travelling with them."
+      "x": "Parents of children younger than 18 who were born in Argentina or normally reside there must be prepared to prove their parentage when leaving Argentina."
      },
      {
       "t": "p",
-      "x": "When a child is travelling with both parents, be prepared to prove you're the parent(s) or legal guardian(s) (birth certificate or court documents). Parents of children younger than 18 years who were born in Argentina or normally reside in Argentina need to prove they’re the parents when leaving Argentina."
+      "x": "Children younger than 13 years must have a translated and apostilled authorisation to enter Argentina if one or both parents or legal guardians are not travelling with them."
      },
      {
       "t": "p",
@@ -983,7 +991,7 @@
      },
      {
       "t": "p",
-      "x": "Please see our Travel Advice for Brazil. Australians need a visa to enter Brazil. To learn more about Brazil’s visa requirements please contact an embassy or consulate of Brazil."
+      "x": "Please see our Travel Advice for Brazil. Australians need a visa to enter Brazil. To learn more about Brazil’s visa requirements please contact an embassy or consulate of Brazil. The Embassy of Australia cannot help you to obtain a Brazilian visa nor apply for one."
      },
      {
       "t": "h4",
@@ -991,7 +999,7 @@
      },
      {
       "t": "p",
-      "x": "If you’re boarding an Antarctic cruise ship please see Travel to Antarctica and the Arctic."
+      "x": "If you’re boarding an Antarctic cruise ship, see Travel to Antarctica and the Arctic."
      },
      {
       "t": "h4",
@@ -1031,7 +1039,7 @@
    "nome": "Armenia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/armenia",
    "aggiornata": "2026-06-17",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -1310,7 +1318,7 @@
    "nome": "Austria",
    "url": "https://www.smartraveller.gov.au/destinations/europe/austria",
    "aggiornata": "2026-09-02",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -1670,7 +1678,7 @@
    "nome": "Azerbaijan",
    "url": "https://www.smartraveller.gov.au/destinations/europe/azerbaijan",
    "aggiornata": "2026-06-17",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -1926,8 +1934,8 @@
    "regione": "middle-east",
    "nome": "Bahrain",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/bahrain",
-   "aggiornata": "2026-10-23",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -2272,8 +2280,8 @@
    "regione": "asia",
    "nome": "Bangladesh",
    "url": "https://www.smartraveller.gov.au/destinations/asia/bangladesh",
-   "aggiornata": "2026-09-17",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -2446,7 +2454,7 @@
    "nome": "Belarus",
    "url": "https://www.smartraveller.gov.au/destinations/europe/belarus",
    "aggiornata": "2026-07-09",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -2828,7 +2836,7 @@
    "nome": "Belgium",
    "url": "https://www.smartraveller.gov.au/destinations/europe/belgium",
    "aggiornata": "2026-04-29",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -3212,8 +3220,8 @@
    "regione": "americas",
    "nome": "Belize",
    "url": "https://www.smartraveller.gov.au/destinations/americas/belize",
-   "aggiornata": "2026-11-06",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -3507,8 +3515,8 @@
    "regione": "africa",
    "nome": "Benin",
    "url": "https://www.smartraveller.gov.au/destinations/africa/benin",
-   "aggiornata": "2025-12-23",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -3668,8 +3676,8 @@
    "regione": "asia",
    "nome": "Bhutan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/bhutan",
-   "aggiornata": "2026-01-28",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -3915,8 +3923,8 @@
    "regione": "americas",
    "nome": "Bolivia",
    "url": "https://www.smartraveller.gov.au/destinations/americas/bolivia",
-   "aggiornata": "2026-09-18",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -4115,7 +4123,7 @@
    "nome": "Bosnia and Herzegovina",
    "url": "https://www.smartraveller.gov.au/destinations/europe/bosnia-and-herzegovina",
    "aggiornata": "2026-07-31",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -4345,8 +4353,8 @@
    "regione": "africa",
    "nome": "Botswana",
    "url": "https://www.smartraveller.gov.au/destinations/africa/botswana",
-   "aggiornata": "2026-10-09",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -4586,8 +4594,8 @@
    "regione": "americas",
    "nome": "Brazil",
    "url": "https://www.smartraveller.gov.au/destinations/americas/brazil",
-   "aggiornata": "2026-10-27",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -4815,8 +4823,8 @@
    "regione": "asia",
    "nome": "Brunei Darussalam",
    "url": "https://www.smartraveller.gov.au/destinations/asia/brunei-darussalam",
-   "aggiornata": "2026-09-14",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -5088,8 +5096,8 @@
    "regione": "europe",
    "nome": "Bulgaria",
    "url": "https://www.smartraveller.gov.au/destinations/europe/bulgaria",
-   "aggiornata": "2026-10-07",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-01",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -5437,8 +5445,8 @@
    "regione": "africa",
    "nome": "Burkina Faso",
    "url": "https://www.smartraveller.gov.au/destinations/africa/burkina-faso",
-   "aggiornata": "2026-10-28",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -5606,8 +5614,8 @@
    "regione": "africa",
    "nome": "Burundi",
    "url": "https://www.smartraveller.gov.au/destinations/africa/burundi",
-   "aggiornata": "2026-05-28",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -5837,8 +5845,8 @@
    "regione": "asia",
    "nome": "Cambodia",
    "url": "https://www.smartraveller.gov.au/destinations/asia/cambodia",
-   "aggiornata": "2026-09-22",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -6116,7 +6124,7 @@
    "nome": "Cameroon",
    "url": "https://www.smartraveller.gov.au/destinations/africa/cameroon",
    "aggiornata": "2026-11-09",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -6384,8 +6392,8 @@
    "regione": "americas",
    "nome": "Canada",
    "url": "https://www.smartraveller.gov.au/destinations/americas/canada",
-   "aggiornata": "2026-10-26",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -6760,7 +6768,7 @@
    "nome": "Central African Republic",
    "url": "https://www.smartraveller.gov.au/destinations/africa/central-african-republic",
    "aggiornata": "2026-06-03",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -6920,8 +6928,8 @@
    "regione": "africa",
    "nome": "Chad",
    "url": "https://www.smartraveller.gov.au/destinations/africa/chad",
-   "aggiornata": "2025-11-10",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-16",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -7014,7 +7022,7 @@
      },
      {
       "t": "p",
-      "x": "If despite our advice you are travelling to Chad, you need to get a visa before arrival."
+      "x": "If, despite our advice, you are travelling to Chad, you need to get a visa before arrival."
      },
      {
       "t": "p",
@@ -7026,11 +7034,11 @@
      },
      {
       "t": "p",
-      "x": "You'll need a valid yellow fever vaccination certificate to enter Chad. Some airlines may want to see one when you leave."
+      "x": "Yellow fever transmission occurs in parts of Chad. To enter Chad, you must present a valid yellow fever vaccination certificate. Some airlines may also require proof of vaccination when you depart the country."
      },
      {
       "t": "p",
-      "x": "Find out about returning to Australia after exposure to yellow fever."
+      "x": "When entering Australia, you must declare if you’ve visited a yellow fever risk country or area"
      },
      {
       "t": "p",
@@ -7048,7 +7056,7 @@
      },
      {
       "t": "p",
-      "x": "If despite our advice you are travelling to Chad, you need to get a visa before arrival."
+      "x": "If, despite our advice, you are travelling to Chad, you need to get a visa before arrival."
      },
      {
       "t": "p",
@@ -7060,11 +7068,11 @@
      },
      {
       "t": "p",
-      "x": "You'll need a valid yellow fever vaccination certificate to enter Chad. Some airlines may want to see one when you leave."
+      "x": "Yellow fever transmission occurs in parts of Chad. To enter Chad, you must present a valid yellow fever vaccination certificate. Some airlines may also require proof of vaccination when you depart the country."
      },
      {
       "t": "p",
-      "x": "Find out about returning to Australia after exposure to yellow fever."
+      "x": "When entering Australia, you must declare if you’ve visited a yellow fever risk country or area"
      },
      {
       "t": "p",
@@ -7075,7 +7083,7 @@
       "x": "Countries with a risk of yellow fever"
      }
     ],
-    "frase": "If despite our advice you are travelling to Chad, you need to get a visa before arrival.",
+    "frase": "If, despite our advice, you are travelling to Chad, you need to get a visa before arrival.",
     "schema": null,
     "sintesi": null,
     "motivo": "The first official sentence does not match a wording we summarise."
@@ -7088,7 +7096,7 @@
    "nome": "Chile",
    "url": "https://www.smartraveller.gov.au/destinations/americas/chile",
    "aggiornata": "2026-10-22",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -7393,8 +7401,8 @@
    "regione": "asia",
    "nome": "China",
    "url": "https://www.smartraveller.gov.au/destinations/asia/china",
-   "aggiornata": "2026-09-28",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -7560,7 +7568,7 @@
      },
      {
       "t": "p",
-      "x": "China has included Australia in its visa waiver program, effective until 31 December 2026."
+      "x": "On 1 December, China announced an extension to its visa waiver program for Australian travellers until 31 December 2028."
      },
      {
       "t": "p",
@@ -7630,7 +7638,7 @@
      },
      {
       "t": "p",
-      "x": "China has included Australia in its visa waiver program, effective until 31 December 2026."
+      "x": "On 1 December, China announced an extension to its visa waiver program for Australian travellers until 31 December 2028."
      },
      {
       "t": "p",
@@ -7693,7 +7701,7 @@
       "x": "You may be subject to medical screening when entering China. You may be refused entry into China if you don't comply with on-arrival medical screening requirements. This may include answering medical questions, undergoing a medical examination or providing a blood sample."
      }
     ],
-    "frase": "China has included Australia in its visa waiver program, effective until 31 December 2026.",
+    "frase": "On 1 December, China announced an extension to its visa waiver program for Australian travellers until 31 December 2028.",
     "schema": null,
     "sintesi": null,
     "motivo": "The first official sentence does not match a wording we summarise."
@@ -7800,8 +7808,8 @@
    "regione": "americas",
    "nome": "Colombia",
    "url": "https://www.smartraveller.gov.au/destinations/americas/colombia",
-   "aggiornata": "2026-10-06",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -8157,8 +8165,8 @@
    "regione": "pacific",
    "nome": "Cook Islands",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/cook-islands",
-   "aggiornata": "2026-07-22",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -8251,7 +8259,7 @@
      },
      {
       "t": "p",
-      "x": "Authorities will issue you a visa on arrival, generally a 31-day visitor visa. On application you may visit up to 8 months in total. Contact the Cook Islands Ministry of Foreign Affairs and Immigration for the latest details and fees."
+      "x": "Authorities will issue you a visa on arrival, generally a 90-day visitor visa. On application you may visit up to 6 months in total. Contact the Cook Islands Ministry of Foreign Affairs and Immigration for the latest details and fees."
      },
      {
       "t": "p",
@@ -8293,7 +8301,7 @@
      },
      {
       "t": "p",
-      "x": "Authorities will issue you a visa on arrival, generally a 31-day visitor visa. On application you may visit up to 8 months in total. Contact the Cook Islands Ministry of Foreign Affairs and Immigration for the latest details and fees."
+      "x": "Authorities will issue you a visa on arrival, generally a 90-day visitor visa. On application you may visit up to 6 months in total. Contact the Cook Islands Ministry of Foreign Affairs and Immigration for the latest details and fees."
      },
      {
       "t": "p",
@@ -8328,7 +8336,7 @@
       "x": "If you have a criminal conviction, contact the Cook Islands Ministry of Foreign Affairs and Immigration ahead of your intended travel. Immigration Cook Islands will review cases with external agencies. Failure to declare could impact travel in the future."
      }
     ],
-    "frase": "Authorities will issue you a visa on arrival, generally a 31-day visitor visa.",
+    "frase": "Authorities will issue you a visa on arrival, generally a 90-day visitor visa.",
     "schema": null,
     "sintesi": null,
     "motivo": "The first official sentence does not match a wording we summarise."
@@ -8340,8 +8348,8 @@
    "regione": "americas",
    "nome": "Costa Rica",
    "url": "https://www.smartraveller.gov.au/destinations/americas/costa-rica",
-   "aggiornata": "2026-03-12",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -8644,7 +8652,7 @@
    "nome": "Croatia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/croatia",
    "aggiornata": "2026-10-16",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -8931,8 +8939,8 @@
    "regione": "americas",
    "nome": "Cuba",
    "url": "https://www.smartraveller.gov.au/destinations/americas/cuba",
-   "aggiornata": "2026-06-05",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -9259,7 +9267,7 @@
    "nome": "Cyprus",
    "url": "https://www.smartraveller.gov.au/destinations/europe/cyprus",
    "aggiornata": "2026-07-23",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -9618,8 +9626,8 @@
    "regione": "europe",
    "nome": "Czech Republic",
    "url": "https://www.smartraveller.gov.au/destinations/europe/czech-republic",
-   "aggiornata": "2026-04-14",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-23",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -9995,8 +10003,8 @@
    "regione": "africa",
    "nome": "Côte d'Ivoire (Ivory Coast)",
    "url": "https://www.smartraveller.gov.au/destinations/africa/cote-divoire-ivory-coast",
-   "aggiornata": "2026-09-07",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-12",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -10177,6 +10185,14 @@
       },
       {
        "t": "h4",
+       "x": "Ebola"
+      },
+      {
+       "t": "p",
+       "x": "Due to the outbreak of Ebola in parts of Africa, you may need to complete an online health declaration form prior to travelling to Côte d'Ivoire. You may also need to undergo health screening on arrival."
+      },
+      {
+       "t": "h4",
        "x": "Yellow fever vaccination"
       },
       {
@@ -10205,7 +10221,7 @@
    "nome": "Democratic Republic of the Congo",
    "url": "https://www.smartraveller.gov.au/destinations/africa/democratic-republic-congo",
    "aggiornata": "2026-07-06",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -10460,7 +10476,7 @@
    "nome": "Denmark",
    "url": "https://www.smartraveller.gov.au/destinations/europe/denmark",
    "aggiornata": "2026-04-14",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -10870,7 +10886,7 @@
    "nome": "Djibouti",
    "url": "https://www.smartraveller.gov.au/destinations/africa/djibouti",
    "aggiornata": "2026-02-06",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -11028,8 +11044,8 @@
    "regione": "americas",
    "nome": "Dominican Republic",
    "url": "https://www.smartraveller.gov.au/destinations/americas/dominican-republic",
-   "aggiornata": "2026-02-25",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -11297,8 +11313,8 @@
    "regione": "americas",
    "nome": "Ecuador",
    "url": "https://www.smartraveller.gov.au/destinations/americas/ecuador",
-   "aggiornata": "2026-06-23",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-14",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -11603,7 +11619,7 @@
    "nome": "Egypt",
    "url": "https://www.smartraveller.gov.au/destinations/africa/egypt",
    "aggiornata": "2026-09-14",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -11972,8 +11988,8 @@
    "regione": "americas",
    "nome": "El Salvador",
    "url": "https://www.smartraveller.gov.au/destinations/americas/el-salvador",
-   "aggiornata": "2026-01-12",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -12266,7 +12282,15 @@
       },
       {
        "t": "p",
-       "x": "Countries with a risk of yellow fever (PDF 151KB)"
+       "x": "Countries with a risk of yellow fever"
+      },
+      {
+       "t": "h4",
+       "x": "Ebola health measures"
+      },
+      {
+       "t": "p",
+       "x": "El Salvador has introduced Ebola health measures. You'll need to quarantine for 21 days for health monitoring if you’ve visited or transited through Angola, Burundi, Ethiopia, Kenya, the Central African Republic, the Democratic Republic of the Congo, Rwanda or Uganda in the 21 days before arrival. Contact the nearest Embassy or Consulate of El Salvador prior to travel."
       },
       {
        "t": "h4",
@@ -12298,7 +12322,7 @@
    "nome": "Eritrea",
    "url": "https://www.smartraveller.gov.au/destinations/africa/eritrea",
    "aggiornata": "2026-06-05",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -12530,8 +12554,8 @@
    "regione": "europe",
    "nome": "Estonia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/estonia",
-   "aggiornata": "2026-10-29",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-27",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -12652,7 +12676,7 @@
      },
      {
       "t": "p",
-      "x": "Border crossings between Estonia and Russia can close at short notice. Check with Estonia's 'Go Swift' website before crossing. There may be lengthy delays and private cars bearing Russian number plates are banned from entering Estonia."
+      "x": "Estonia will close its road border crossings with Russia on 1 December. Stay alert if travelling in areas of Estonia bordering Russia. The closure will be reviewed every six months. Check for updates with Estonian border 'Go Swift'."
      },
      {
       "t": "p",
@@ -12726,7 +12750,7 @@
      },
      {
       "t": "p",
-      "x": "Border crossings between Estonia and Russia can close at short notice. Check with Estonia's 'Go Swift' website before crossing. There may be lengthy delays and private cars bearing Russian number plates are banned from entering Estonia."
+      "x": "Estonia will close its road border crossings with Russia on 1 December. Stay alert if travelling in areas of Estonia bordering Russia. The closure will be reviewed every six months. Check for updates with Estonian border 'Go Swift'."
      },
      {
       "t": "p",
@@ -12939,7 +12963,7 @@
    "nome": "Eswatini",
    "url": "https://www.smartraveller.gov.au/destinations/africa/eswatini",
    "aggiornata": "2026-11-06",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -13196,7 +13220,7 @@
    "nome": "Ethiopia",
    "url": "https://www.smartraveller.gov.au/destinations/africa/ethiopia",
    "aggiornata": "2026-10-01",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -13368,8 +13392,8 @@
    "regione": "pacific",
    "nome": "Federated States of Micronesia",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/federated-states-micronesia",
-   "aggiornata": "2026-11-09",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -13751,8 +13775,8 @@
    "regione": "pacific",
    "nome": "Fiji",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/fiji",
-   "aggiornata": "2026-10-19",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -13991,7 +14015,7 @@
    "nome": "Finland",
    "url": "https://www.smartraveller.gov.au/destinations/europe/finland",
    "aggiornata": "2026-08-03",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -14359,7 +14383,7 @@
    "nome": "France",
    "url": "https://www.smartraveller.gov.au/destinations/europe/france",
    "aggiornata": "2026-11-06",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -14751,8 +14775,8 @@
    "regione": "pacific",
    "nome": "French Polynesia",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/french-polynesia",
-   "aggiornata": "2026-07-22",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -15225,7 +15249,7 @@
    "nome": "Gabon",
    "url": "https://www.smartraveller.gov.au/destinations/africa/gabon",
    "aggiornata": "2026-11-05",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -15416,7 +15440,7 @@
    "nome": "Georgia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/georgia",
    "aggiornata": "2026-08-05",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -15632,7 +15656,7 @@
    "nome": "Germany",
    "url": "https://www.smartraveller.gov.au/destinations/europe/germany",
    "aggiornata": "2026-10-30",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -16040,8 +16064,8 @@
    "regione": "africa",
    "nome": "Ghana",
    "url": "https://www.smartraveller.gov.au/destinations/africa/ghana",
-   "aggiornata": "2026-11-06",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-12",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -16154,7 +16178,7 @@
      },
      {
       "t": "p",
-      "x": "Due to the outbreak of Ebola in some parts of Africa, international travellers may need to undergo thermal screening and complete health declaration forms on arrival in Ghana."
+      "x": "Due to the outbreak of Ebola in parts of Africa, you'll need to complete an online health declaration form prior to travelling to Ghana. You'll also be subject to health screening and body temperature checks on arrival."
      },
      {
       "t": "h4",
@@ -16204,7 +16228,7 @@
      },
      {
       "t": "p",
-      "x": "Due to the outbreak of Ebola in some parts of Africa, international travellers may need to undergo thermal screening and complete health declaration forms on arrival in Ghana."
+      "x": "Due to the outbreak of Ebola in parts of Africa, you'll need to complete an online health declaration form prior to travelling to Ghana. You'll also be subject to health screening and body temperature checks on arrival."
      },
      {
       "t": "h4",
@@ -16262,7 +16286,7 @@
    "nome": "Greece",
    "url": "https://www.smartraveller.gov.au/destinations/europe/greece",
    "aggiornata": "2026-09-30",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -16595,8 +16619,8 @@
    "regione": "pacific",
    "nome": "Guam",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/guam",
-   "aggiornata": "2026-10-20",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -16709,7 +16733,7 @@
      },
      {
       "t": "p",
-      "x": "If you only intend on traveling directly to Guam or CNMI for less than 45 days and will not enter any other parts of the US, you may be eligible to enter under the G-CNMI Visa Waiver Program. Otherwise, you'll need to get a visa before you travel."
+      "x": "If you only intend on travelling directly to Guam or CNMI for less than 45 days and will not enter any other parts of the US, you may be eligible to enter under the G-CNMI Visa Waiver Program. Otherwise, you'll need to get a visa before you travel."
      },
      {
       "t": "p",
@@ -16767,7 +16791,7 @@
      },
      {
       "t": "p",
-      "x": "If you only intend on traveling directly to Guam or CNMI for less than 45 days and will not enter any other parts of the US, you may be eligible to enter under the G-CNMI Visa Waiver Program. Otherwise, you'll need to get a visa before you travel."
+      "x": "If you only intend on travelling directly to Guam or CNMI for less than 45 days and will not enter any other parts of the US, you may be eligible to enter under the G-CNMI Visa Waiver Program. Otherwise, you'll need to get a visa before you travel."
      },
      {
       "t": "p",
@@ -16829,11 +16853,11 @@
       },
       {
        "t": "p",
-       "x": "All vessels must clear customs and immigration at Apra Harbour."
+       "x": "International passengers arriving on a cruise ship face standard U.S. Customs and Border Protection procedures on arrival."
       },
       {
        "t": "p",
-       "x": "Contact the Port Authority of Guam and US Customs and Border Protection (CBP) well in advance of your arrival."
+       "x": "If arriving on a private vessel (such as a sailboat, yacht, or catamaran) contact the Port Authority of Guam and US Customs and Border Protection (CBP) well in advance of your arrival. All vessels must clear customs and immigration at Apra Harbour."
       },
       {
        "t": "p",
@@ -16893,8 +16917,8 @@
    "regione": "americas",
    "nome": "Guatemala",
    "url": "https://www.smartraveller.gov.au/destinations/americas/guatemala",
-   "aggiornata": "2026-10-06",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -17263,7 +17287,7 @@
    "nome": "Guinea",
    "url": "https://www.smartraveller.gov.au/destinations/africa/guinea",
    "aggiornata": "2026-06-15",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -17443,8 +17467,8 @@
    "regione": "americas",
    "nome": "Guyana",
    "url": "https://www.smartraveller.gov.au/destinations/americas/guyana",
-   "aggiornata": "2026-04-29",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -17682,8 +17706,8 @@
    "regione": "americas",
    "nome": "Haiti",
    "url": "https://www.smartraveller.gov.au/destinations/americas/haiti",
-   "aggiornata": "2026-07-06",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -17953,8 +17977,8 @@
    "regione": "americas",
    "nome": "Honduras",
    "url": "https://www.smartraveller.gov.au/destinations/americas/honduras",
-   "aggiornata": "2026-09-01",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -18266,8 +18290,8 @@
    "regione": "asia",
    "nome": "Hong Kong",
    "url": "https://www.smartraveller.gov.au/destinations/asia/hong-kong",
-   "aggiornata": "2026-07-30",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -18506,7 +18530,7 @@
    "nome": "Hungary",
    "url": "https://www.smartraveller.gov.au/destinations/europe/hungary",
    "aggiornata": "2026-09-30",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -18847,7 +18871,7 @@
    "nome": "Iceland",
    "url": "https://www.smartraveller.gov.au/destinations/europe/iceland",
    "aggiornata": "2026-10-29",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -19134,8 +19158,8 @@
    "regione": "asia",
    "nome": "India",
    "url": "https://www.smartraveller.gov.au/destinations/asia/india",
-   "aggiornata": "2026-10-29",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -19787,8 +19811,8 @@
    "regione": "asia",
    "nome": "Indonesia",
    "url": "https://www.smartraveller.gov.au/destinations/asia/indonesia",
-   "aggiornata": "2026-10-21",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-30",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -20289,8 +20313,8 @@
    "regione": "middle-east",
    "nome": "Iran",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/iran",
-   "aggiornata": "2026-10-29",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -20634,8 +20658,8 @@
    "regione": "middle-east",
    "nome": "Iraq",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/iraq",
-   "aggiornata": "2026-09-02",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -20902,7 +20926,7 @@
    "nome": "Ireland",
    "url": "https://www.smartraveller.gov.au/destinations/europe/ireland",
    "aggiornata": "2026-02-19",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -21220,8 +21244,8 @@
    "regione": "middle-east",
    "nome": "Israel",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/israel",
-   "aggiornata": "2026-10-15",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -21608,7 +21632,7 @@
    "nome": "Italy",
    "url": "https://www.smartraveller.gov.au/destinations/europe/italy",
    "aggiornata": "2026-10-29",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -21935,8 +21959,8 @@
    "regione": "americas",
    "nome": "Jamaica",
    "url": "https://www.smartraveller.gov.au/destinations/americas/jamaica",
-   "aggiornata": "2026-11-04",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -22024,32 +22048,24 @@
       "generico": true
      },
      {
-      "t": "p",
-      "x": "If you've been in an Ebola-affected country in the last 21 days, you will be subject to enhanced health screening on arrival in Jamaica."
-     },
-     {
       "t": "h4",
       "x": "Visa-free travel for short stays"
      },
      {
       "t": "p",
-      "x": "You won't need a visa to enter Jamaica if your visit is for either:"
-     },
-     {
-      "t": "li",
-      "x": "tourism, if you're staying for less than 6 months, or"
-     },
-     {
-      "t": "li",
-      "x": "business, if you're staying for less than 30 days"
+      "x": "You don't need a visa to enter Jamaica if your visit is for either tourism or business for less than 90 days. If you wish to extend your stay, you can apply to the Jamaican Passport, Immigration and Citizenship Agency. If you overstay without authorisation, you could be fined or arrested."
      },
      {
       "t": "p",
-      "x": "In other situations, apply for a visa through a Jamaican Embassy or Consulate."
+      "x": "If you've been in an Ebola-affected country in the last 21 days, you will be subject to enhanced health screening on arrival in Jamaica."
      },
      {
       "t": "p",
       "x": "All travellers to Jamaica are required to complete the Immigration / Customs C5 Form online before arrival in Jamaica. The C5 online form is free of charge and can be completed before your journey via the Government of Jamaica Passport Immigration Citizenship Agency (PICA) website."
+     },
+     {
+      "t": "p",
+      "x": "You may need a valid yellow fever vaccination certificate to enter Jamaica if you arrive from or transit through a country where yellow fever is widespread. Carry your yellow fever vaccination certificate."
      },
      {
       "t": "p",
@@ -22094,32 +22110,24 @@
     ],
     "testo_paese": [
      {
-      "t": "p",
-      "x": "If you've been in an Ebola-affected country in the last 21 days, you will be subject to enhanced health screening on arrival in Jamaica."
-     },
-     {
       "t": "h4",
       "x": "Visa-free travel for short stays"
      },
      {
       "t": "p",
-      "x": "You won't need a visa to enter Jamaica if your visit is for either:"
-     },
-     {
-      "t": "li",
-      "x": "tourism, if you're staying for less than 6 months, or"
-     },
-     {
-      "t": "li",
-      "x": "business, if you're staying for less than 30 days"
+      "x": "You don't need a visa to enter Jamaica if your visit is for either tourism or business for less than 90 days. If you wish to extend your stay, you can apply to the Jamaican Passport, Immigration and Citizenship Agency. If you overstay without authorisation, you could be fined or arrested."
      },
      {
       "t": "p",
-      "x": "In other situations, apply for a visa through a Jamaican Embassy or Consulate."
+      "x": "If you've been in an Ebola-affected country in the last 21 days, you will be subject to enhanced health screening on arrival in Jamaica."
      },
      {
       "t": "p",
       "x": "All travellers to Jamaica are required to complete the Immigration / Customs C5 Form online before arrival in Jamaica. The C5 online form is free of charge and can be completed before your journey via the Government of Jamaica Passport Immigration Citizenship Agency (PICA) website."
+     },
+     {
+      "t": "p",
+      "x": "You may need a valid yellow fever vaccination certificate to enter Jamaica if you arrive from or transit through a country where yellow fever is widespread. Carry your yellow fever vaccination certificate."
      },
      {
       "t": "p",
@@ -22162,10 +22170,10 @@
       "x": "Travel advice for the US"
      }
     ],
-    "frase": "If you've been in an Ebola-affected country in the last 21 days, you will be subject to enhanced health screening on arrival in Jamaica.",
+    "frase": "You don't need a visa to enter Jamaica if your visit is for either tourism or business for less than 90 days.",
     "schema": null,
     "sintesi": null,
-    "motivo": "The first official sentence does not match a wording we summarise."
+    "motivo": "The first official sentence is not about this destination."
    },
    "altre_sezioni": []
   },
@@ -22174,8 +22182,8 @@
    "regione": "asia",
    "nome": "Japan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/japan",
-   "aggiornata": "2026-08-25",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -22431,8 +22439,8 @@
    "regione": "middle-east",
    "nome": "Jordan",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/jordan",
-   "aggiornata": "2026-09-02",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -22563,6 +22571,38 @@
      {
       "t": "li",
       "x": "you're going to Jordan for a purpose other than tourism, such as work or study."
+     },
+     {
+      "t": "h4",
+      "x": "Border with Israel"
+     },
+     {
+      "t": "p",
+      "x": "Some land border crossings from Israel into Jordan (Jordan River/Sheikh Hussein, King Hussein/Allenby Bridge, and Wadi Araba/Yitzhak -Aqaba) are scheduled to be opened daily, but crossings may close without notice and for an unknown period of time."
+     },
+     {
+      "t": "p",
+      "x": "Be prepared for delays when crossing into Jordan. If you're departing Israel to Jordan, check Jordanian Border Crossings for regular opening times and also check the latest public information from local authorities in both Israel and Jordan to determine if border crossings are open before travel. Note: Israel's National Emergency Portal (link may not be accessible from Jordan)."
+     },
+     {
+      "t": "p",
+      "x": "Travellers crossing from Jordan to the West Bank via the King Hussein Bridge (Allenby Bridge) are required to have a pre-booked reservation. The Jordanian Government provides advice on the booking process."
+     },
+     {
+      "t": "p",
+      "x": "For details about travel to the West Bank, read the travel advice for Israel."
+     },
+     {
+      "t": "p",
+      "x": "The security situation in the region remains unpredictable and could deteriorate with little or no warning."
+     },
+     {
+      "t": "p",
+      "x": "You must pay a departure tax of 10 JOD in cash at all land border crossings. There are usually ATMs at the border."
+     },
+     {
+      "t": "p",
+      "x": "Borders can open and close and entry and exit requirements can change without notice. Confirm requirements with local authorities before you travel. Plan for possible delays at border crossings."
      }
     ],
     "testo_paese": [
@@ -22601,6 +22641,38 @@
      {
       "t": "li",
       "x": "you're going to Jordan for a purpose other than tourism, such as work or study."
+     },
+     {
+      "t": "h4",
+      "x": "Border with Israel"
+     },
+     {
+      "t": "p",
+      "x": "Some land border crossings from Israel into Jordan (Jordan River/Sheikh Hussein, King Hussein/Allenby Bridge, and Wadi Araba/Yitzhak -Aqaba) are scheduled to be opened daily, but crossings may close without notice and for an unknown period of time."
+     },
+     {
+      "t": "p",
+      "x": "Be prepared for delays when crossing into Jordan. If you're departing Israel to Jordan, check Jordanian Border Crossings for regular opening times and also check the latest public information from local authorities in both Israel and Jordan to determine if border crossings are open before travel. Note: Israel's National Emergency Portal (link may not be accessible from Jordan)."
+     },
+     {
+      "t": "p",
+      "x": "Travellers crossing from Jordan to the West Bank via the King Hussein Bridge (Allenby Bridge) are required to have a pre-booked reservation. The Jordanian Government provides advice on the booking process."
+     },
+     {
+      "t": "p",
+      "x": "For details about travel to the West Bank, read the travel advice for Israel."
+     },
+     {
+      "t": "p",
+      "x": "The security situation in the region remains unpredictable and could deteriorate with little or no warning."
+     },
+     {
+      "t": "p",
+      "x": "You must pay a departure tax of 10 JOD in cash at all land border crossings. There are usually ATMs at the border."
+     },
+     {
+      "t": "p",
+      "x": "Borders can open and close and entry and exit requirements can change without notice. Confirm requirements with local authorities before you travel. Plan for possible delays at border crossings."
      }
     ],
     "frase": "You need a visa to enter Jordan.",
@@ -22609,67 +22681,6 @@
     "motivo": "The official text also mentions an eVisa, electronic travel authority, arrival card, online form or registration, visa on arrival, tourist card or fee: read it in full."
    },
    "altre_sezioni": [
-    {
-     "titolo": "Departing Jordan",
-     "testo": [
-      {
-       "t": "p",
-       "x": "Borders can open and close and entry and exit requirements can change without notice. Confirm requirements with local authorities before you travel. Plan for possible delays at border crossings."
-      },
-      {
-       "t": "h4",
-       "x": "Border with Israel"
-      },
-      {
-       "t": "p",
-       "x": "Some land border crossings from Israel into Jordan (Jordan River/Sheikh Hussein, King Hussein/Allenby Bridge, and Wadi Araba/Yitzhak -Aqaba) are scheduled to be opened daily, but crossings may close without notice and for an unknown period of time."
-      },
-      {
-       "t": "p",
-       "x": "Be prepared for delays when crossing into Jordan. If you're departing Israel to Jordan, check Jordanian Border Crossings for regular opening times and also check the latest public information from local authorities in both Israel and Jordan to determine if border crossings are open before travel. Note: Israel's National Emergency Portal (link may not be accessible from Jordan)."
-      },
-      {
-       "t": "p",
-       "x": "Travellers crossing from Jordan to the West Bank via the King Hussein Bridge (Allenby Bridge) are required to have a pre-booked reservation. The Jordanian Government provides advice on the booking process."
-      },
-      {
-       "t": "p",
-       "x": "For details about travel to the West Bank, read the travel advice for Israel."
-      },
-      {
-       "t": "p",
-       "x": "The security situation in the region remains unpredictable and could deteriorate with little or no warning."
-      },
-      {
-       "t": "p",
-       "x": "You must pay a departure tax of 10 JOD in cash at all land border crossings. There are usually ATMs at the border."
-      },
-      {
-       "t": "h4",
-       "x": "Border with Saudi Arabia"
-      },
-      {
-       "t": "p",
-       "x": "The border between Jordan and Saudi Arabia remains open. It may close or have restricted hours at short notice."
-      },
-      {
-       "t": "h4",
-       "x": "Border regions with Syria and Iraq"
-      },
-      {
-       "t": "p",
-       "x": "Security is unstable in Syria and Iraq. Land border crossings could close without notice."
-      },
-      {
-       "t": "p",
-       "x": "There's frequent military activity near Jordan's borders with these countries. This includes shelling, gunfire and drone attacks from smugglers and militias in Syria and Iraq."
-      },
-      {
-       "t": "p",
-       "x": "People have died or been injured on the Jordanian side of the border with Syria. Jordan has deployed extra security forces to the area."
-      }
-     ]
-    },
     {
      "titolo": "Other formalities",
      "testo": [
@@ -22707,7 +22718,7 @@
       },
       {
        "t": "p",
-       "x": "Countries with a risk of yellow fever (PDF 253KB)"
+       "x": "Countries with a risk of yellow fever"
       }
      ]
     }
@@ -22719,7 +22730,7 @@
    "nome": "Kazakhstan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/kazakhstan",
    "aggiornata": "2026-09-11",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -23033,7 +23044,7 @@
    "nome": "Kenya",
    "url": "https://www.smartraveller.gov.au/destinations/africa/kenya",
    "aggiornata": "2026-11-04",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -23345,8 +23356,8 @@
    "regione": "europe",
    "nome": "Kosovo",
    "url": "https://www.smartraveller.gov.au/destinations/europe/kosovo",
-   "aggiornata": "2026-09-26",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-30",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -23568,8 +23579,8 @@
    "regione": "middle-east",
    "nome": "Kuwait",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/kuwait",
-   "aggiornata": "2026-10-30",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -23928,7 +23939,7 @@
    "nome": "Kyrgyz Republic",
    "url": "https://www.smartraveller.gov.au/destinations/asia/kyrgyz-republic",
    "aggiornata": "2026-09-03",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -24225,8 +24236,8 @@
    "regione": "asia",
    "nome": "Laos",
    "url": "https://www.smartraveller.gov.au/destinations/asia/laos",
-   "aggiornata": "2026-08-18",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-20",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -24488,7 +24499,7 @@
    "nome": "Latvia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/latvia",
    "aggiornata": "2026-06-02",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -24872,8 +24883,8 @@
    "regione": "middle-east",
    "nome": "Lebanon",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/lebanon",
-   "aggiornata": "2026-09-24",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -25118,7 +25129,7 @@
    "nome": "Lesotho",
    "url": "https://www.smartraveller.gov.au/destinations/africa/lesotho",
    "aggiornata": "2026-03-26",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -25328,7 +25339,7 @@
    "nome": "Liberia",
    "url": "https://www.smartraveller.gov.au/destinations/africa/liberia",
    "aggiornata": "2026-11-05",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -25487,7 +25498,7 @@
    "nome": "Libya",
    "url": "https://www.smartraveller.gov.au/destinations/africa/libya",
    "aggiornata": "2026-08-13",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -25697,7 +25708,7 @@
    "nome": "Lithuania",
    "url": "https://www.smartraveller.gov.au/destinations/europe/lithuania",
    "aggiornata": "2026-04-14",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -26094,7 +26105,7 @@
    "nome": "Macau",
    "url": "https://www.smartraveller.gov.au/destinations/asia/macau",
    "aggiornata": "2026-07-30",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -26316,8 +26327,8 @@
    "regione": "africa",
    "nome": "Madagascar",
    "url": "https://www.smartraveller.gov.au/destinations/africa/madagascar",
-   "aggiornata": "2026-08-25",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-26",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -26430,11 +26441,7 @@
      },
      {
       "t": "h4",
-      "x": "Border measures"
-     },
-     {
-      "t": "h4",
-      "x": "Ebola"
+      "x": "Ebola border measures"
      },
      {
       "t": "p",
@@ -26442,23 +26449,39 @@
      },
      {
       "t": "p",
-      "x": "All travellers entering Madagascar must complete the Health Declaration Form and undergo an enhanced health screening check on arrival. You will need to declare if you've travelled to or transited any country affected by Ebola within the previous 21 days."
+      "x": "All travellers entering Madagascar must complete the Health Declaration Form and undergo an enhanced health screening check on arrival. The Health Declaration Form is not yet available digitally and will be provided by airlines, shipping companies or on arrival in Madagascar."
      },
      {
       "t": "p",
-      "x": "The Health Declaration Form is not yet available digitally and will be provided by airlines, shipping companies or on arrival in Madagascar."
+      "x": "If you have been in or transited through the Democratic Republic of the Congo, Kenya or Nigeria in the last 21 days, you may not be allowed to enter Madagascar. You must declare your recent travel history and may be subject to health screening on arrival."
      },
      {
       "t": "p",
-      "x": "Madagascar has temporarily suspended entry for foreign nationals who have stayed in or transited through an Ebola-affected country within the previous 21 days, subject to the prevailing epidemiological situation."
+      "x": "You can enter Madagascar after travelling from or transiting through these countries if you are a:"
+     },
+     {
+      "t": "li",
+      "x": "Malagasy national"
+     },
+     {
+      "t": "li",
+      "x": "foreign resident"
+     },
+     {
+      "t": "li",
+      "x": "holder of a valid work or student visa"
+     },
+     {
+      "t": "li",
+      "x": "diplomat"
+     },
+     {
+      "t": "li",
+      "x": "member of staff of an international organisation or non-governmental organisation"
      },
      {
       "t": "p",
-      "x": "Madagascar has temporarily suspended travel from Madagascar to countries affected by Ebola."
-     },
-     {
-      "t": "p",
-      "x": "Travellers displaying symptoms consistent with Ebola may be referred to health authorities and managed in accordance with national protocols."
+      "x": "If this applies to you, you must complete 21 days of quarantine and health monitoring at an approved location. You must pay for your accommodation, food and transport."
      },
      {
       "t": "h4",
@@ -26467,6 +26490,10 @@
      {
       "t": "p",
       "x": "If you arrive from a country where yellow fever is widespread, you’ll need to provide proof of vaccination to enter Madagascar."
+     },
+     {
+      "t": "p",
+      "x": "When entering Australia, you must declare if you’ve visited a yellow fever risk country or area."
      },
      {
       "t": "p",
@@ -26508,11 +26535,7 @@
      },
      {
       "t": "h4",
-      "x": "Border measures"
-     },
-     {
-      "t": "h4",
-      "x": "Ebola"
+      "x": "Ebola border measures"
      },
      {
       "t": "p",
@@ -26520,23 +26543,39 @@
      },
      {
       "t": "p",
-      "x": "All travellers entering Madagascar must complete the Health Declaration Form and undergo an enhanced health screening check on arrival. You will need to declare if you've travelled to or transited any country affected by Ebola within the previous 21 days."
+      "x": "All travellers entering Madagascar must complete the Health Declaration Form and undergo an enhanced health screening check on arrival. The Health Declaration Form is not yet available digitally and will be provided by airlines, shipping companies or on arrival in Madagascar."
      },
      {
       "t": "p",
-      "x": "The Health Declaration Form is not yet available digitally and will be provided by airlines, shipping companies or on arrival in Madagascar."
+      "x": "If you have been in or transited through the Democratic Republic of the Congo, Kenya or Nigeria in the last 21 days, you may not be allowed to enter Madagascar. You must declare your recent travel history and may be subject to health screening on arrival."
      },
      {
       "t": "p",
-      "x": "Madagascar has temporarily suspended entry for foreign nationals who have stayed in or transited through an Ebola-affected country within the previous 21 days, subject to the prevailing epidemiological situation."
+      "x": "You can enter Madagascar after travelling from or transiting through these countries if you are a:"
+     },
+     {
+      "t": "li",
+      "x": "Malagasy national"
+     },
+     {
+      "t": "li",
+      "x": "foreign resident"
+     },
+     {
+      "t": "li",
+      "x": "holder of a valid work or student visa"
+     },
+     {
+      "t": "li",
+      "x": "diplomat"
+     },
+     {
+      "t": "li",
+      "x": "member of staff of an international organisation or non-governmental organisation"
      },
      {
       "t": "p",
-      "x": "Madagascar has temporarily suspended travel from Madagascar to countries affected by Ebola."
-     },
-     {
-      "t": "p",
-      "x": "Travellers displaying symptoms consistent with Ebola may be referred to health authorities and managed in accordance with national protocols."
+      "x": "If this applies to you, you must complete 21 days of quarantine and health monitoring at an approved location. You must pay for your accommodation, food and transport."
      },
      {
       "t": "h4",
@@ -26545,6 +26584,10 @@
      {
       "t": "p",
       "x": "If you arrive from a country where yellow fever is widespread, you’ll need to provide proof of vaccination to enter Madagascar."
+     },
+     {
+      "t": "p",
+      "x": "When entering Australia, you must declare if you’ve visited a yellow fever risk country or area."
      },
      {
       "t": "p",
@@ -26597,6 +26640,10 @@
        "x": "You must declare anything that may be prohibited or subject to tax or duty on arrival."
       },
       {
+       "t": "p",
+       "x": "There are regulations governing the importation and operation of drones (unmanned aircraft systems) in Madagascar. Operators may be required to register their equipment with the Malagasy Civil Aviation Authority before use. Check current requirements before bringing a drone into the country."
+      },
+      {
        "t": "h4",
        "x": "Foreign currency"
       },
@@ -26622,7 +26669,7 @@
    "nome": "Malawi",
    "url": "https://www.smartraveller.gov.au/destinations/africa/malawi",
    "aggiornata": "2026-07-10",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -26818,7 +26865,7 @@
    "nome": "Malaysia",
    "url": "https://www.smartraveller.gov.au/destinations/asia/malaysia",
    "aggiornata": "2026-10-02",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -27112,7 +27159,7 @@
    "nome": "Maldives",
    "url": "https://www.smartraveller.gov.au/destinations/asia/maldives",
    "aggiornata": "2026-06-11",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -27301,7 +27348,7 @@
    "nome": "Mali",
    "url": "https://www.smartraveller.gov.au/destinations/africa/mali",
    "aggiornata": "2026-06-11",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -27458,7 +27505,7 @@
    "nome": "Malta",
    "url": "https://www.smartraveller.gov.au/destinations/europe/malta",
    "aggiornata": "2026-10-07",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -27793,8 +27840,8 @@
    "regione": "pacific",
    "nome": "Marshall Islands",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/marshall-islands",
-   "aggiornata": "2026-11-06",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -28063,7 +28110,7 @@
    "nome": "Mauritania",
    "url": "https://www.smartraveller.gov.au/destinations/africa/mauritania",
    "aggiornata": "2026-05-14",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -28216,7 +28263,7 @@
    "nome": "Mauritius",
    "url": "https://www.smartraveller.gov.au/destinations/africa/mauritius",
    "aggiornata": "2026-11-09",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -28478,8 +28525,8 @@
    "regione": "americas",
    "nome": "Mexico",
    "url": "https://www.smartraveller.gov.au/destinations/americas/mexico",
-   "aggiornata": "2026-10-15",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -28652,6 +28699,22 @@
      },
      {
       "t": "h4",
+      "x": "Travelling with minor children"
+     },
+     {
+      "t": "p",
+      "x": "Accommodation providers in Mexico may ask adults travelling with children under 18 to provide documents showing their relationship to the child or their authority to travel with them. This is part of measures to protect children from trafficking and sexual exploitation."
+     },
+     {
+      "t": "p",
+      "x": "If you're travelling with a child, carry appropriate identification and documents showing your relationship to the child. This may include the child's birth certificate or legal guardianship documents. If the child is travelling with only one parent, another relative or an unrelated adult, you may also be asked to show written or notarised consent from the child's parent(s) or legal guardian."
+     },
+     {
+      "t": "p",
+      "x": "Check documentation requirements with your accommodation provider before you travel. You may be refused check-in or the matter may be referred to local authorities if you can't provide appropriate documentation."
+     },
+     {
+      "t": "h4",
       "x": "Border measures"
      },
      {
@@ -28671,7 +28734,7 @@
       "x": "If you enter by land, your length of stay will be determined on arrival by immigration authorities, and could be up to 180 days. You'll be required to pay a fee. Non-compliance with visa conditions may result in fines or detention."
      },
      {
-      "t": "p",
+      "t": "h4",
       "x": "Customs"
      },
      {
@@ -28822,6 +28885,22 @@
      },
      {
       "t": "h4",
+      "x": "Travelling with minor children"
+     },
+     {
+      "t": "p",
+      "x": "Accommodation providers in Mexico may ask adults travelling with children under 18 to provide documents showing their relationship to the child or their authority to travel with them. This is part of measures to protect children from trafficking and sexual exploitation."
+     },
+     {
+      "t": "p",
+      "x": "If you're travelling with a child, carry appropriate identification and documents showing your relationship to the child. This may include the child's birth certificate or legal guardianship documents. If the child is travelling with only one parent, another relative or an unrelated adult, you may also be asked to show written or notarised consent from the child's parent(s) or legal guardian."
+     },
+     {
+      "t": "p",
+      "x": "Check documentation requirements with your accommodation provider before you travel. You may be refused check-in or the matter may be referred to local authorities if you can't provide appropriate documentation."
+     },
+     {
+      "t": "h4",
       "x": "Border measures"
      },
      {
@@ -28841,7 +28920,7 @@
       "x": "If you enter by land, your length of stay will be determined on arrival by immigration authorities, and could be up to 180 days. You'll be required to pay a fee. Non-compliance with visa conditions may result in fines or detention."
      },
      {
-      "t": "p",
+      "t": "h4",
       "x": "Customs"
      },
      {
@@ -28952,7 +29031,7 @@
    "nome": "Moldova",
    "url": "https://www.smartraveller.gov.au/destinations/europe/moldova",
    "aggiornata": "2026-07-31",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -29159,7 +29238,7 @@
    "nome": "Mongolia",
    "url": "https://www.smartraveller.gov.au/destinations/asia/mongolia",
    "aggiornata": "2026-10-12",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -29445,8 +29524,8 @@
    "regione": "europe",
    "nome": "Montenegro",
    "url": "https://www.smartraveller.gov.au/destinations/europe/montenegro",
-   "aggiornata": "2026-07-31",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-30",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -29543,6 +29622,18 @@
      },
      {
       "t": "p",
+      "x": "If you want to extend your stay beyond 90 days, apply for a Temporary Residence Permit."
+     },
+     {
+      "t": "p",
+      "x": "You can apply for the permit at a police station in the district where you're staying."
+     },
+     {
+      "t": "p",
+      "x": "List of police stations in Montenegro List of Police Station in Montenegro - Police Station"
+     },
+     {
+      "t": "p",
       "x": "Entry and exit conditions can change at short notice. Contact the nearest embassy or consulate of Montenegro for details about visas, currency, customs and quarantine rules."
      }
     ],
@@ -29554,6 +29645,18 @@
      {
       "t": "p",
       "x": "You can stay for up to 90 days in 6 months without a tourist visa from the date of entry into Montenegro."
+     },
+     {
+      "t": "p",
+      "x": "If you want to extend your stay beyond 90 days, apply for a Temporary Residence Permit."
+     },
+     {
+      "t": "p",
+      "x": "You can apply for the permit at a police station in the district where you're staying."
+     },
+     {
+      "t": "p",
+      "x": "List of police stations in Montenegro List of Police Station in Montenegro - Police Station"
      },
      {
       "t": "p",
@@ -29583,18 +29686,6 @@
       },
       {
        "t": "p",
-       "x": "If you want to extend your stay beyond 90 days, apply for a Temporary Residence Permit."
-      },
-      {
-       "t": "p",
-       "x": "You can apply for the permit at a police station in the district where you're staying."
-      },
-      {
-       "t": "p",
-       "x": "Check the Montenegrin Ministry of the Interior for details or contact the Montenegro Border Protection Police at +382 20 224491 on weekdays from 7am to 3pm."
-      },
-      {
-       "t": "p",
        "x": "You must always carry a valid ID, such as a driver's licence or passport. You might be fined if you can't show your ID to local authorities."
       }
      ]
@@ -29607,7 +29698,7 @@
    "nome": "Morocco",
    "url": "https://www.smartraveller.gov.au/destinations/africa/morocco",
    "aggiornata": "2026-07-29",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -29830,7 +29921,7 @@
    "nome": "Mozambique",
    "url": "https://www.smartraveller.gov.au/destinations/africa/mozambique",
    "aggiornata": "2026-09-24",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -30135,7 +30226,7 @@
    "nome": "Myanmar",
    "url": "https://www.smartraveller.gov.au/destinations/asia/myanmar",
    "aggiornata": "2026-04-07",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -30489,7 +30580,7 @@
    "nome": "Namibia",
    "url": "https://www.smartraveller.gov.au/destinations/africa/namibia",
    "aggiornata": "2026-03-11",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -30778,8 +30869,8 @@
    "regione": "asia",
    "nome": "Nepal",
    "url": "https://www.smartraveller.gov.au/destinations/asia/nepal",
-   "aggiornata": "2026-10-13",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-12",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -30995,7 +31086,7 @@
    "nome": "Netherlands",
    "url": "https://www.smartraveller.gov.au/destinations/europe/netherlands",
    "aggiornata": "2026-09-29",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -31362,8 +31453,8 @@
    "regione": "pacific",
    "nome": "New Caledonia",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/new-caledonia",
-   "aggiornata": "2026-08-27",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -31647,8 +31738,8 @@
    "regione": "pacific",
    "nome": "New Zealand",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/new-zealand",
-   "aggiornata": "2026-07-22",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -31951,8 +32042,8 @@
    "regione": "americas",
    "nome": "Nicaragua",
    "url": "https://www.smartraveller.gov.au/destinations/americas/nicaragua",
-   "aggiornata": "2026-06-22",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -32349,7 +32440,7 @@
    "nome": "Niger",
    "url": "https://www.smartraveller.gov.au/destinations/africa/niger",
    "aggiornata": "2026-06-24",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -32518,7 +32609,7 @@
    "nome": "Nigeria",
    "url": "https://www.smartraveller.gov.au/destinations/africa/nigeria",
    "aggiornata": "2026-10-23",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -32734,8 +32825,8 @@
    "regione": "pacific",
    "nome": "Niue",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/niue",
-   "aggiornata": "2026-07-22",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -32924,7 +33015,7 @@
    "nome": "North Korea (Democratic People's Republic of Korea)",
    "url": "https://www.smartraveller.gov.au/destinations/asia/north-korea-democratic-peoples-republic-korea",
    "aggiornata": "2026-03-31",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -33245,7 +33336,7 @@
    "nome": "North Macedonia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/north-macedonia",
    "aggiornata": "2026-09-02",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -33452,7 +33543,7 @@
    "nome": "Norway",
    "url": "https://www.smartraveller.gov.au/destinations/europe/norway",
    "aggiornata": "2026-06-09",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -33848,8 +33939,8 @@
    "regione": "middle-east",
    "nome": "Oman",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/oman",
-   "aggiornata": "2026-10-23",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -34064,6 +34155,18 @@
      {
       "t": "p",
       "x": "Visit the Oman Airports portal for information on Security and Customs requirements."
+     },
+     {
+      "t": "h4",
+      "x": "Border with Yemen"
+     },
+     {
+      "t": "p",
+      "x": "Omani authorities may not allow you to enter Oman from Yemen without prior approval. Crossing the border into Yemen can be dangerous due to the threat of armed conflict and violence. If you decide, against our advice, to travel to border areas, be alert to possible threats. If you decide to cross the border from either Oman or Yemen, prior approval may be required. For advice, visit the Royal Oman Police portal or contact the nearest Embassy or Consulate of the Sultanate of Oman."
+     },
+     {
+      "t": "p",
+      "x": "Borders can open and close and entry and exit requirements can change without notice, especially during a conflict. Confirm requirements with local authorities."
      }
     ],
     "testo_paese": [
@@ -34126,6 +34229,18 @@
      {
       "t": "p",
       "x": "Visit the Oman Airports portal for information on Security and Customs requirements."
+     },
+     {
+      "t": "h4",
+      "x": "Border with Yemen"
+     },
+     {
+      "t": "p",
+      "x": "Omani authorities may not allow you to enter Oman from Yemen without prior approval. Crossing the border into Yemen can be dangerous due to the threat of armed conflict and violence. If you decide, against our advice, to travel to border areas, be alert to possible threats. If you decide to cross the border from either Oman or Yemen, prior approval may be required. For advice, visit the Royal Oman Police portal or contact the nearest Embassy or Consulate of the Sultanate of Oman."
+     },
+     {
+      "t": "p",
+      "x": "Borders can open and close and entry and exit requirements can change without notice, especially during a conflict. Confirm requirements with local authorities."
      }
     ],
     "frase": "Australian citizens visiting Oman for up to 14 days for the purpose of tourism may be eligible for a free-of-charge entry visa.",
@@ -34134,23 +34249,6 @@
     "motivo": "The first official sentence does not match a wording we summarise."
    },
    "altre_sezioni": [
-    {
-     "titolo": "Departing Oman",
-     "testo": [
-      {
-       "t": "p",
-       "x": "Borders can open and close and entry and exit requirements can change without notice, especially during a conflict. Confirm requirements with local authorities."
-      },
-      {
-       "t": "p",
-       "x": "Check the latest information from local authorities on entry requirements and border arrangements. Plan for possible delays at border crossings. Make sure you have all documentation, and enough food, water and medication."
-      },
-      {
-       "t": "p",
-       "x": "Omani authorities may not allow you to enter Oman from Yemen without prior approval. Crossing the border into Yemen can be dangerous due to the threat of armed conflict and violence. If you decide, against our advice, to travel to border areas, be alert to possible threats. If you decide to cross the border from either Oman or Yemen, prior approval may be required. For advice, visit the Royal Oman Police portal or contact the nearest Embassy or Consulate of the Sultanate of Oman."
-      }
-     ]
-    },
     {
      "titolo": "Other formalities",
      "testo": [
@@ -34204,7 +34302,7 @@
    "nome": "Pakistan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/pakistan",
    "aggiornata": "2026-11-06",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -34577,8 +34675,8 @@
    "regione": "pacific",
    "nome": "Palau",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/palau",
-   "aggiornata": "2026-07-22",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -34834,8 +34932,8 @@
    "regione": "middle-east",
    "nome": "Palestine",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/palestine",
-   "aggiornata": "2026-09-14",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -35151,8 +35249,8 @@
    "regione": "americas",
    "nome": "Panama",
    "url": "https://www.smartraveller.gov.au/destinations/americas/panama",
-   "aggiornata": "2026-09-17",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -35510,8 +35608,8 @@
    "regione": "pacific",
    "nome": "Papua New Guinea",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/papua-new-guinea",
-   "aggiornata": "2026-09-07",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -35725,8 +35823,8 @@
    "regione": "americas",
    "nome": "Paraguay",
    "url": "https://www.smartraveller.gov.au/destinations/americas/paraguay",
-   "aggiornata": "2026-10-20",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -36006,8 +36104,8 @@
    "regione": "americas",
    "nome": "Peru",
    "url": "https://www.smartraveller.gov.au/destinations/americas/peru",
-   "aggiornata": "2026-10-02",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -36324,8 +36422,8 @@
    "regione": "asia",
    "nome": "Philippines",
    "url": "https://www.smartraveller.gov.au/destinations/asia/philippines",
-   "aggiornata": "2026-09-24",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-19",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -36805,7 +36903,7 @@
    "nome": "Poland",
    "url": "https://www.smartraveller.gov.au/destinations/europe/poland",
    "aggiornata": "2026-10-16",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -37234,7 +37332,7 @@
    "nome": "Portugal",
    "url": "https://www.smartraveller.gov.au/destinations/europe/portugal",
    "aggiornata": "2026-10-16",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -37705,8 +37803,8 @@
    "regione": "middle-east",
    "nome": "Qatar",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/qatar",
-   "aggiornata": "2026-10-08",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -38000,7 +38098,7 @@
    "nome": "Romania",
    "url": "https://www.smartraveller.gov.au/destinations/europe/romania",
    "aggiornata": "2026-06-17",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -38345,7 +38443,7 @@
    "nome": "Russia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/russia",
    "aggiornata": "2026-10-30",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -39048,7 +39146,7 @@
    "nome": "Rwanda",
    "url": "https://www.smartraveller.gov.au/destinations/africa/rwanda",
    "aggiornata": "2026-10-02",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -39276,8 +39374,8 @@
    "regione": "pacific",
    "nome": "Samoa",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/samoa",
-   "aggiornata": "2026-08-05",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -39515,8 +39613,8 @@
    "regione": "middle-east",
    "nome": "Saudi Arabia",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/saudi-arabia",
-   "aggiornata": "2026-11-04",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -40227,7 +40325,7 @@
    "nome": "Senegal",
    "url": "https://www.smartraveller.gov.au/destinations/africa/senegal",
    "aggiornata": "2026-05-06",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -40416,7 +40514,7 @@
    "nome": "Serbia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/serbia",
    "aggiornata": "2026-10-27",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -40647,7 +40745,7 @@
    "nome": "Seychelles",
    "url": "https://www.smartraveller.gov.au/destinations/africa/seychelles",
    "aggiornata": "2026-10-28",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -40880,7 +40978,7 @@
    "nome": "Sierra Leone",
    "url": "https://www.smartraveller.gov.au/destinations/africa/sierra-leone",
    "aggiornata": "2026-10-14",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -41142,8 +41240,8 @@
    "regione": "asia",
    "nome": "Singapore",
    "url": "https://www.smartraveller.gov.au/destinations/asia/singapore",
-   "aggiornata": "2026-11-03",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-19",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -41423,7 +41521,7 @@
    "nome": "Slovakia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/slovakia",
    "aggiornata": "2026-04-14",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -41799,7 +41897,7 @@
    "nome": "Slovenia",
    "url": "https://www.smartraveller.gov.au/destinations/europe/slovenia",
    "aggiornata": "2026-04-14",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -42182,8 +42280,8 @@
    "regione": "pacific",
    "nome": "Solomon Islands",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/solomon-islands",
-   "aggiornata": "2026-09-28",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -42350,7 +42448,7 @@
    "nome": "Somalia",
    "url": "https://www.smartraveller.gov.au/destinations/africa/somalia",
    "aggiornata": "2026-06-18",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -42661,7 +42759,7 @@
    "nome": "South Africa",
    "url": "https://www.smartraveller.gov.au/destinations/africa/south-africa",
    "aggiornata": "2026-09-08",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -42980,7 +43078,7 @@
    "nome": "South Korea (Republic of Korea)",
    "url": "https://www.smartraveller.gov.au/destinations/asia/south-korea-republic-korea",
    "aggiornata": "2026-10-12",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -43246,7 +43344,7 @@
    "nome": "South Sudan",
    "url": "https://www.smartraveller.gov.au/destinations/africa/south-sudan",
    "aggiornata": "2026-05-22",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -43486,7 +43584,7 @@
    "nome": "Spain",
    "url": "https://www.smartraveller.gov.au/destinations/europe/spain",
    "aggiornata": "2026-11-06",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -43834,8 +43932,8 @@
    "regione": "asia",
    "nome": "Sri Lanka",
    "url": "https://www.smartraveller.gov.au/destinations/asia/sri-lanka",
-   "aggiornata": "2026-08-14",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-26",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -43928,7 +44026,7 @@
      },
      {
       "t": "p",
-      "x": "To enter Sri Lanka, you'll need a valid visa or an approved Electronic Travel Authorisation (ETA). You should do this before you travel, as you can no longer obtain an ETA on arrival at Colombo's Bandaranaike International Airport."
+      "x": "To enter Sri Lanka, you'll need a valid visa or an approved Electronic Travel Authorisation (ETA). You should do this before you travel, as you can't obtain an ETA on arrival at Colombo's Bandaranaike International Airport."
      },
      {
       "t": "p",
@@ -43949,38 +44047,6 @@
      {
       "t": "p",
       "x": "Check when your visa expires. You could receive a large fine if you overstay."
-     },
-     {
-      "t": "h4",
-      "x": "Yellow fever and Cholera"
-     },
-     {
-      "t": "p",
-      "x": "If you're travelling from a country with yellow fever or cholera you need to show evidence that you've received the relevant vaccines."
-     },
-     {
-      "t": "p",
-      "x": "You need a yellow fever vaccination certificate if you've travelled to, or transited an affected country in the 9 days before you travel to Sri Lanka. Babies under one year old are exempt."
-     },
-     {
-      "t": "p",
-      "x": "Border authorities and airlines may request evidence of vaccinations. All travellers should carry proof of vaccination status in English."
-     },
-     {
-      "t": "p",
-      "x": "Find out about returning to Australia after exposure to yellow fever."
-     },
-     {
-      "t": "p",
-      "x": "More information:"
-     },
-     {
-      "t": "li",
-      "x": "Sri Lanka Ministry of Foreign Affairs"
-     },
-     {
-      "t": "li",
-      "x": "Countries with a risk of yellow fever (PDF 152KB)"
      }
     ],
     "testo_paese": [
@@ -43990,7 +44056,7 @@
      },
      {
       "t": "p",
-      "x": "To enter Sri Lanka, you'll need a valid visa or an approved Electronic Travel Authorisation (ETA). You should do this before you travel, as you can no longer obtain an ETA on arrival at Colombo's Bandaranaike International Airport."
+      "x": "To enter Sri Lanka, you'll need a valid visa or an approved Electronic Travel Authorisation (ETA). You should do this before you travel, as you can't obtain an ETA on arrival at Colombo's Bandaranaike International Airport."
      },
      {
       "t": "p",
@@ -44011,38 +44077,6 @@
      {
       "t": "p",
       "x": "Check when your visa expires. You could receive a large fine if you overstay."
-     },
-     {
-      "t": "h4",
-      "x": "Yellow fever and Cholera"
-     },
-     {
-      "t": "p",
-      "x": "If you're travelling from a country with yellow fever or cholera you need to show evidence that you've received the relevant vaccines."
-     },
-     {
-      "t": "p",
-      "x": "You need a yellow fever vaccination certificate if you've travelled to, or transited an affected country in the 9 days before you travel to Sri Lanka. Babies under one year old are exempt."
-     },
-     {
-      "t": "p",
-      "x": "Border authorities and airlines may request evidence of vaccinations. All travellers should carry proof of vaccination status in English."
-     },
-     {
-      "t": "p",
-      "x": "Find out about returning to Australia after exposure to yellow fever."
-     },
-     {
-      "t": "p",
-      "x": "More information:"
-     },
-     {
-      "t": "li",
-      "x": "Sri Lanka Ministry of Foreign Affairs"
-     },
-     {
-      "t": "li",
-      "x": "Countries with a risk of yellow fever (PDF 152KB)"
      }
     ],
     "frase": "To enter Sri Lanka, you'll need a valid visa or an approved Electronic Travel Authorisation (ETA).",
@@ -44058,7 +44092,7 @@
    "nome": "Sudan",
    "url": "https://www.smartraveller.gov.au/destinations/africa/sudan",
    "aggiornata": "2026-05-01",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -44289,7 +44323,7 @@
    "nome": "Sweden",
    "url": "https://www.smartraveller.gov.au/destinations/europe/sweden",
    "aggiornata": "2026-10-07",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -44670,7 +44704,7 @@
    "nome": "Switzerland",
    "url": "https://www.smartraveller.gov.au/destinations/europe/switzerland",
    "aggiornata": "2026-09-07",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -45034,8 +45068,8 @@
    "regione": "middle-east",
    "nome": "Syria",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/syria",
-   "aggiornata": "2026-09-02",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -45448,7 +45482,7 @@
    "nome": "Taiwan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/taiwan",
    "aggiornata": "2026-10-27",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -45733,7 +45767,7 @@
    "nome": "Tajikistan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/tajikistan",
    "aggiornata": "2026-07-30",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -45978,8 +46012,8 @@
    "regione": "africa",
    "nome": "Tanzania",
    "url": "https://www.smartraveller.gov.au/destinations/africa/tanzania",
-   "aggiornata": "2026-10-23",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-25",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -46072,7 +46106,7 @@
      },
      {
       "t": "p",
-      "x": "You need a visa to enter Tanzania. Apply for an eVisa online before travelling."
+      "x": "You need a visa to enter Tanzania. Apply online for an e-visa before travelling."
      },
      {
       "t": "p",
@@ -46080,7 +46114,15 @@
      },
      {
       "t": "p",
-      "x": "You must purchase inbound travel insurance from the National Insurance Corporation (NIC) prior to arrival in mainland Tanzania. For travel to Zanzibar, you must purchase insurance from the Zanzibar Insurance Corporation (ZIC). There are limits to what is covered by this insurance. Make sure you also have separate comprehensive travel insurance."
+      "x": "You must purchase inbound travel insurance from the National Insurance Corporation (NIC) prior to arrival in mainland Tanzania. For travel to Zanzibar, you must purchase insurance from the Zanzibar Insurance Corporation (ZIC). There are limits to what is covered by this insurance."
+     },
+     {
+      "t": "p",
+      "x": "Make sure you also take out comprehensive personal travel insurance appropriate for your circumstances, including cover for overseas medical expenses, hospital treatment and medical evacuation."
+     },
+     {
+      "t": "p",
+      "x": "If you make a claim using the mandatory insurance scheme, it may affect the validity of your personal travel insurance. You may not be able to make claims on both insurance policies. Check with your personal travel insurer before you make a claim."
      },
      {
       "t": "p",
@@ -46174,7 +46216,7 @@
      },
      {
       "t": "p",
-      "x": "You need a visa to enter Tanzania. Apply for an eVisa online before travelling."
+      "x": "You need a visa to enter Tanzania. Apply online for an e-visa before travelling."
      },
      {
       "t": "p",
@@ -46182,7 +46224,15 @@
      },
      {
       "t": "p",
-      "x": "You must purchase inbound travel insurance from the National Insurance Corporation (NIC) prior to arrival in mainland Tanzania. For travel to Zanzibar, you must purchase insurance from the Zanzibar Insurance Corporation (ZIC). There are limits to what is covered by this insurance. Make sure you also have separate comprehensive travel insurance."
+      "x": "You must purchase inbound travel insurance from the National Insurance Corporation (NIC) prior to arrival in mainland Tanzania. For travel to Zanzibar, you must purchase insurance from the Zanzibar Insurance Corporation (ZIC). There are limits to what is covered by this insurance."
+     },
+     {
+      "t": "p",
+      "x": "Make sure you also take out comprehensive personal travel insurance appropriate for your circumstances, including cover for overseas medical expenses, hospital treatment and medical evacuation."
+     },
+     {
+      "t": "p",
+      "x": "If you make a claim using the mandatory insurance scheme, it may affect the validity of your personal travel insurance. You may not be able to make claims on both insurance policies. Check with your personal travel insurer before you make a claim."
      },
      {
       "t": "p",
@@ -46281,8 +46331,8 @@
    "regione": "asia",
    "nome": "Thailand",
    "url": "https://www.smartraveller.gov.au/destinations/asia/thailand",
-   "aggiornata": "2026-10-26",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-01",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -46657,8 +46707,8 @@
    "regione": "americas",
    "nome": "The Bahamas",
    "url": "https://www.smartraveller.gov.au/destinations/americas/bahamas",
-   "aggiornata": "2026-06-02",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-24",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -46747,7 +46797,7 @@
      },
      {
       "t": "p",
-      "x": "Due to the outbreak of Ebola disease in parts of Africa, if you've been present in the Democratic Republic of the Congo, Uganda or South Sudan within 30 days of arrival in The Bahamas, you may be subject to health screening and quarantine."
+      "x": "Due to the outbreak of Ebola disease in parts of Africa, if you've been present in the Democratic Republic of the Congo, Uganda or South Sudan within 30 days of arrival in The Bahamas, you may be subject to health screening and quarantine or isolation measures."
      },
      {
       "t": "h4",
@@ -46807,7 +46857,7 @@
      },
      {
       "t": "li",
-      "x": "US - list of overseas missions"
+      "x": "List of US overseas missions"
      },
      {
       "t": "h4",
@@ -46827,7 +46877,7 @@
      },
      {
       "t": "p",
-      "x": "You are required to produce a yellow fever vaccination certificate if you have arrived from, or transited for more than 12 hours from the countries listed, as having a risk of yellow fever transmission."
+      "x": "You are required to produce a yellow fever vaccination certificate if you have arrived from, or transited for more than 12 hours through the countries listed, as having a risk of yellow fever transmission."
      },
      {
       "t": "p",
@@ -46845,7 +46895,7 @@
     "testo_paese": [
      {
       "t": "p",
-      "x": "Due to the outbreak of Ebola disease in parts of Africa, if you've been present in the Democratic Republic of the Congo, Uganda or South Sudan within 30 days of arrival in The Bahamas, you may be subject to health screening and quarantine."
+      "x": "Due to the outbreak of Ebola disease in parts of Africa, if you've been present in the Democratic Republic of the Congo, Uganda or South Sudan within 30 days of arrival in The Bahamas, you may be subject to health screening and quarantine or isolation measures."
      },
      {
       "t": "h4",
@@ -46905,7 +46955,7 @@
      },
      {
       "t": "li",
-      "x": "US - list of overseas missions"
+      "x": "List of US overseas missions"
      },
      {
       "t": "h4",
@@ -46925,7 +46975,7 @@
      },
      {
       "t": "p",
-      "x": "You are required to produce a yellow fever vaccination certificate if you have arrived from, or transited for more than 12 hours from the countries listed, as having a risk of yellow fever transmission."
+      "x": "You are required to produce a yellow fever vaccination certificate if you have arrived from, or transited for more than 12 hours through the countries listed, as having a risk of yellow fever transmission."
      },
      {
       "t": "p",
@@ -46940,7 +46990,7 @@
       "x": "Department of Immigration"
      }
     ],
-    "frase": "Due to the outbreak of Ebola disease in parts of Africa, if you've been present in the Democratic Republic of the Congo, Uganda or South Sudan within 30 days of arrival in The Bahamas, you may be subject to health screening and quarantine.",
+    "frase": "Due to the outbreak of Ebola disease in parts of Africa, if you've been present in the Democratic Republic of the Congo, Uganda or South Sudan within 30 days of arrival in The Bahamas, you may be subject to health screening and quarantine or isolation measures.",
     "schema": null,
     "sintesi": null,
     "motivo": "The first official sentence does not match a wording we summarise."
@@ -46952,8 +47002,8 @@
    "regione": "africa",
    "nome": "The Gambia",
    "url": "https://www.smartraveller.gov.au/destinations/africa/gambia",
-   "aggiornata": "2026-08-07",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-17",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -47167,8 +47217,8 @@
    "regione": "asia",
    "nome": "Timor-Leste",
    "url": "https://www.smartraveller.gov.au/destinations/asia/timor-leste",
-   "aggiornata": "2026-07-23",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -47261,23 +47311,11 @@
      },
      {
       "t": "p",
-      "x": "You can get a 30-day visa when you arrive, if you're both:"
-     },
-     {
-      "t": "li",
-      "x": "visiting as a tourist, and"
-     },
-     {
-      "t": "li",
-      "x": "arriving via President Nicolau Lobato International Airport or Dili Seaport"
+      "x": "You can get a 30-day tourist visa on arrival in most cases. This costs USD30 and is available at official air, land and sea points of entry that are open to foreign nationals and staffed by the Timor-Leste Migration Service (see Tourist Visa - Migration Service of Timor-Leste)."
      },
      {
       "t": "p",
-      "x": "You have to pay for a visa on arrival with cash in US dollars. There are no money exchange facilities at the airport. Debit or credit cards are not accepted."
-     },
-     {
-      "t": "p",
-      "x": "If you enter at another location including by land from West Timor (Indonesia), you need to get a visa before you arrive."
+      "x": "You have to pay a fee of USD 30 for a visa on arrival with cash in US dollars. There are no money exchange facilities at the airport. Debit or credit cards are not accepted."
      },
      {
       "t": "p",
@@ -47289,7 +47327,15 @@
      },
      {
       "t": "p",
-      "x": "Entry and exit conditions can change at short notice. Contact the nearest embassy or consulate or Timor-Leste Immigration for details about visas, currency, customs and quarantine rules."
+      "x": "Entry and exit conditions can change at short notice. Contact the nearest embassy or consulate or Migration Service of Timor-Leste for details about visas, currency, customs and quarantine rules."
+     },
+     {
+      "t": "h4",
+      "x": "Customs declaration"
+     },
+     {
+      "t": "p",
+      "x": "You must complete an electronic customs declaration. You can complete it online up to 5 days before arrival through the official Tourism website of Timor-Leste. You must show the QR code for your completed declaration on arrival. Computers are available at Dili International Airport if you haven’t completed the declaration in advance."
      }
     ],
     "testo_paese": [
@@ -47299,23 +47345,11 @@
      },
      {
       "t": "p",
-      "x": "You can get a 30-day visa when you arrive, if you're both:"
-     },
-     {
-      "t": "li",
-      "x": "visiting as a tourist, and"
-     },
-     {
-      "t": "li",
-      "x": "arriving via President Nicolau Lobato International Airport or Dili Seaport"
+      "x": "You can get a 30-day tourist visa on arrival in most cases. This costs USD30 and is available at official air, land and sea points of entry that are open to foreign nationals and staffed by the Timor-Leste Migration Service (see Tourist Visa - Migration Service of Timor-Leste)."
      },
      {
       "t": "p",
-      "x": "You have to pay for a visa on arrival with cash in US dollars. There are no money exchange facilities at the airport. Debit or credit cards are not accepted."
-     },
-     {
-      "t": "p",
-      "x": "If you enter at another location including by land from West Timor (Indonesia), you need to get a visa before you arrive."
+      "x": "You have to pay a fee of USD 30 for a visa on arrival with cash in US dollars. There are no money exchange facilities at the airport. Debit or credit cards are not accepted."
      },
      {
       "t": "p",
@@ -47327,10 +47361,18 @@
      },
      {
       "t": "p",
-      "x": "Entry and exit conditions can change at short notice. Contact the nearest embassy or consulate or Timor-Leste Immigration for details about visas, currency, customs and quarantine rules."
+      "x": "Entry and exit conditions can change at short notice. Contact the nearest embassy or consulate or Migration Service of Timor-Leste for details about visas, currency, customs and quarantine rules."
+     },
+     {
+      "t": "h4",
+      "x": "Customs declaration"
+     },
+     {
+      "t": "p",
+      "x": "You must complete an electronic customs declaration. You can complete it online up to 5 days before arrival through the official Tourism website of Timor-Leste. You must show the QR code for your completed declaration on arrival. Computers are available at Dili International Airport if you haven’t completed the declaration in advance."
      }
     ],
-    "frase": "You can get a 30-day visa when you arrive, if you're both:",
+    "frase": "You can get a 30-day tourist visa on arrival in most cases.",
     "schema": null,
     "sintesi": null,
     "motivo": "The first official sentence does not match a wording we summarise."
@@ -47342,8 +47384,8 @@
    "regione": "pacific",
    "nome": "Tonga",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/tonga",
-   "aggiornata": "2026-09-11",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -47469,8 +47511,8 @@
    "regione": "americas",
    "nome": "Trinidad and Tobago",
    "url": "https://www.smartraveller.gov.au/destinations/americas/trinidad-and-tobago",
-   "aggiornata": "2026-09-21",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-26",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -47563,7 +47605,7 @@
      },
      {
       "t": "p",
-      "x": "Trinidad and Tobago has introduced a digital Immigration and Customs form for arrival and departure. This form must be completed within 72 hours prior to travel. Visit the Immigration & Customs portal to complete the form."
+      "x": "Trinidad and Tobago has introduced a digital Immigration and Customs form for arrival and departure. This form must be completed within 72 hours prior to travel. Visit the Immigration and Customs portal to complete the form."
      },
      {
       "t": "p",
@@ -47637,7 +47679,7 @@
      },
      {
       "t": "p",
-      "x": "Trinidad and Tobago has introduced a digital Immigration and Customs form for arrival and departure. This form must be completed within 72 hours prior to travel. Visit the Immigration & Customs portal to complete the form."
+      "x": "Trinidad and Tobago has introduced a digital Immigration and Customs form for arrival and departure. This form must be completed within 72 hours prior to travel. Visit the Immigration and Customs portal to complete the form."
      },
      {
       "t": "p",
@@ -47717,7 +47759,7 @@
    "nome": "Tunisia",
    "url": "https://www.smartraveller.gov.au/destinations/africa/tunisia",
    "aggiornata": "2026-10-30",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -47852,7 +47894,7 @@
    "nome": "Turkmenistan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/turkmenistan",
    "aggiornata": "2026-11-09",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -48265,8 +48307,8 @@
    "regione": "europe",
    "nome": "Türkiye",
    "url": "https://www.smartraveller.gov.au/destinations/europe/turkiye",
-   "aggiornata": "2026-10-30",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-27",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -48607,7 +48649,7 @@
    "nome": "Uganda",
    "url": "https://www.smartraveller.gov.au/destinations/africa/uganda",
    "aggiornata": "2026-11-03",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -48821,8 +48863,8 @@
    "regione": "europe",
    "nome": "Ukraine",
    "url": "https://www.smartraveller.gov.au/destinations/europe/ukraine",
-   "aggiornata": "2026-11-02",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -48875,11 +48917,11 @@
       "generico": true
      },
      {
-      "t": "li",
+      "t": "p",
       "x": "Due to the security situation, the Australian Embassy is not able to provide in-person consular or passport services in Ukraine."
      },
      {
-      "t": "li",
+      "t": "p",
       "x": "Obtaining a replacement passport may take extra time. You'll need to travel to the nearest Australian embassy or consulate outside Ukraine, at your own expense and risk, to obtain a travel document."
      },
      {
@@ -48888,7 +48930,7 @@
      },
      {
       "t": "p",
-      "x": "Ukrainian citizens aged under 16 years need consent from both parents to depart Ukraine unaccompanied. This includes dual nationals. See Local laws"
+      "x": "Ukrainian citizens aged under 16 years need consent from both parents to depart Ukraine unaccompanied. This includes dual nationals."
      },
      {
       "t": "p",
@@ -48920,16 +48962,16 @@
     ],
     "testo_paese": [
      {
-      "t": "li",
+      "t": "p",
       "x": "Due to the security situation, the Australian Embassy is not able to provide in-person consular or passport services in Ukraine."
      },
      {
-      "t": "li",
+      "t": "p",
       "x": "Obtaining a replacement passport may take extra time. You'll need to travel to the nearest Australian embassy or consulate outside Ukraine, at your own expense and risk, to obtain a travel document."
      },
      {
       "t": "p",
-      "x": "Ukrainian citizens aged under 16 years need consent from both parents to depart Ukraine unaccompanied. This includes dual nationals. See Local laws"
+      "x": "Ukrainian citizens aged under 16 years need consent from both parents to depart Ukraine unaccompanied. This includes dual nationals."
      },
      {
       "t": "p",
@@ -48955,12 +48997,12 @@
       "generico": true
      },
      {
-      "t": "p",
-      "x": "We continue to advise do not travel to Ukraine."
-     },
-     {
       "t": "h4",
       "x": "Visas"
+     },
+     {
+      "t": "p",
+      "x": "We continue to advise do not travel to Ukraine."
      },
      {
       "t": "p",
@@ -48988,11 +49030,11 @@
      },
      {
       "t": "p",
-      "x": "You need to carefully consider the safest means and route to depart. Roads, including bridges and facilities, may be crowded, exposed to military action or damaged. Plan for delays at land border crossings. Expect disruption to travel and changes at short notice."
+      "x": "If you're in Ukraine, plan the safest route and time to leave. Roads, bridges and border crossings may be crowded, damaged or exposed to military action."
      },
      {
       "t": "p",
-      "x": "Ensure you have an adequate supply of food, water, medication, and fuel. Use your judgement to decide the best time and safest means of exit. If you judge it's safe to leave and travel by road, check the entry requirements for where you travel, such as Poland, Romania, Moldova, Slovakia and Hungary, for more information. Be aware that some borders may close without notice."
+      "x": "Carry enough food, water, medication and fuel. Check entry requirements for the country you're entering. Borders may close without notice."
      },
      {
       "t": "p",
@@ -49013,12 +49055,12 @@
     ],
     "testo_paese": [
      {
-      "t": "p",
-      "x": "We continue to advise do not travel to Ukraine."
-     },
-     {
       "t": "h4",
       "x": "Visas"
+     },
+     {
+      "t": "p",
+      "x": "We continue to advise do not travel to Ukraine."
      },
      {
       "t": "p",
@@ -49046,11 +49088,11 @@
      },
      {
       "t": "p",
-      "x": "You need to carefully consider the safest means and route to depart. Roads, including bridges and facilities, may be crowded, exposed to military action or damaged. Plan for delays at land border crossings. Expect disruption to travel and changes at short notice."
+      "x": "If you're in Ukraine, plan the safest route and time to leave. Roads, bridges and border crossings may be crowded, damaged or exposed to military action."
      },
      {
       "t": "p",
-      "x": "Ensure you have an adequate supply of food, water, medication, and fuel. Use your judgement to decide the best time and safest means of exit. If you judge it's safe to leave and travel by road, check the entry requirements for where you travel, such as Poland, Romania, Moldova, Slovakia and Hungary, for more information. Be aware that some borders may close without notice."
+      "x": "Carry enough food, water, medication and fuel. Check entry requirements for the country you're entering. Borders may close without notice."
      },
      {
       "t": "p",
@@ -49115,8 +49157,8 @@
    "regione": "middle-east",
    "nome": "United Arab Emirates",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/united-arab-emirates",
-   "aggiornata": "2026-10-08",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -49418,7 +49460,7 @@
    "nome": "United Kingdom",
    "url": "https://www.smartraveller.gov.au/destinations/europe/united-kingdom",
    "aggiornata": "2026-09-11",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -49834,8 +49876,8 @@
    "regione": "americas",
    "nome": "United States of America",
    "url": "https://www.smartraveller.gov.au/destinations/americas/united-states-america",
-   "aggiornata": "2026-11-06",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-19",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -50768,8 +50810,8 @@
    "regione": "americas",
    "nome": "Uruguay",
    "url": "https://www.smartraveller.gov.au/destinations/americas/uruguay",
-   "aggiornata": "2026-05-18",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -50990,7 +51032,7 @@
    "nome": "Uzbekistan",
    "url": "https://www.smartraveller.gov.au/destinations/asia/uzbekistan",
    "aggiornata": "2026-01-23",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -51296,8 +51338,8 @@
    "regione": "pacific",
    "nome": "Vanuatu",
    "url": "https://www.smartraveller.gov.au/destinations/pacific/vanuatu",
-   "aggiornata": "2026-11-09",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -51545,8 +51587,8 @@
    "regione": "americas",
    "nome": "Venezuela",
    "url": "https://www.smartraveller.gov.au/destinations/americas/venezuela",
-   "aggiornata": "2026-09-02",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-02",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -51802,8 +51844,8 @@
    "regione": "asia",
    "nome": "Vietnam",
    "url": "https://www.smartraveller.gov.au/destinations/asia/vietnam",
-   "aggiornata": "2026-09-24",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-18",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -51912,10 +51954,6 @@
      },
      {
       "t": "p",
-      "x": "Learn more about visa requirements."
-     },
-     {
-      "t": "p",
       "x": "You can now apply for an eVisa for tourism or business purposes. It allows eligible travellers to stay up to 90 days in Vietnam if granted. The eVisa is valid for single or multiple entries."
      },
      {
@@ -51944,7 +51982,7 @@
      },
      {
       "t": "p",
-      "x": "For stays longer than 90 days, contact the nearest embassy or consulate of Vietnam."
+      "x": "For stays longer than 90 days, contact the nearest embassy or consulate of Vietnam to get the right visa."
      },
      {
       "t": "p",
@@ -52034,10 +52072,6 @@
      },
      {
       "t": "p",
-      "x": "Learn more about visa requirements."
-     },
-     {
-      "t": "p",
       "x": "You can now apply for an eVisa for tourism or business purposes. It allows eligible travellers to stay up to 90 days in Vietnam if granted. The eVisa is valid for single or multiple entries."
      },
      {
@@ -52066,7 +52100,7 @@
      },
      {
       "t": "p",
-      "x": "For stays longer than 90 days, contact the nearest embassy or consulate of Vietnam."
+      "x": "For stays longer than 90 days, contact the nearest embassy or consulate of Vietnam to get the right visa."
      },
      {
       "t": "p",
@@ -52199,8 +52233,8 @@
    "regione": "middle-east",
    "nome": "Yemen",
    "url": "https://www.smartraveller.gov.au/destinations/middle-east/yemen",
-   "aggiornata": "2026-10-23",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-12-03",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -52509,8 +52543,8 @@
    "regione": "africa",
    "nome": "Zambia",
    "url": "https://www.smartraveller.gov.au/destinations/africa/zambia",
-   "aggiornata": "2026-08-21",
-   "ancora_valida_il": "2026-11-10",
+   "aggiornata": "2026-11-13",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [
@@ -52832,11 +52866,15 @@
       },
       {
        "t": "p",
-       "x": "If you're travelling from an Ebola-affected area, you may be subject to a medical check at the Zambian border."
+       "x": "If you're travelling from an Ebola-affected location, you may be subject to enhanced health screening measures on arrival in Zambia. Entry and exit conditions can change at short notice."
       },
       {
        "t": "p",
-       "x": "Zambian authorities have refused entry to people arriving from Ebola-affected countries. When there are outbreaks, authorities may ban people arriving from affected areas."
+       "x": "Entry restrictions for travellers who have visited Ebola-affected countries may be imposed with limited notice and can change quickly, including for transit passengers."
+      },
+      {
+       "t": "p",
+       "x": "Check the latest requirements with your airline or travel provider before departure."
       }
      ]
     }
@@ -52848,7 +52886,7 @@
    "nome": "Zimbabwe",
    "url": "https://www.smartraveller.gov.au/destinations/africa/zimbabwe",
    "aggiornata": "2026-06-05",
-   "ancora_valida_il": "2026-11-10",
+   "ancora_valida_il": "2026-12-03",
    "passaporto": {
     "titolo_sezione": "Passport",
     "testo": [

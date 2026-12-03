@@ -2,7 +2,7 @@
  "fonte": "Viaggiare Sicuri – Ministero degli Affari Esteri e della Cooperazione Internazionale (Unità di Crisi)",
  "fonte_url": "https://www.viaggiaresicuri.it/",
  "elenco_url": "https://www.viaggiaresicuri.it/schede_paese/lista_nazioni.json",
- "controllato_il": "2026-11-10",
+ "controllato_il": "2026-12-03",
  "schede_elenco": 223,
  "max_parole_citazione": 20,
  "licenza": "Nessuna licenza indicata su viaggiaresicuri.it: il sito riporta solo fatti con parole proprie, citazioni brevi, data e link alla scheda.",
@@ -77,8 +77,16 @@
    "nome_fonte": "Albania",
    "url": "https://www.viaggiaresicuri.it/find-country/country/ALB",
    "api": "https://www.viaggiaresicuri.it/schede_paese/ALB.json",
-   "aggiornata": "2026-07-31",
+   "aggiornata": "2026-11-26",
    "cronologia": [
+    {
+     "data": "2026-11-26",
+     "nota": "Situazione sanitaria"
+    },
+    {
+     "data": "2026-11-19",
+     "nota": "Sicurezza > Normative locali"
+    },
     {
      "data": "2026-07-31",
      "nota": "Requisiti di ingresso"
@@ -94,14 +102,6 @@
     {
      "data": "2026-06-03",
      "nota": "Informazioni Generali"
-    },
-    {
-     "data": "2026-05-28",
-     "nota": "Sicurezza > Normative locali"
-    },
-    {
-     "data": "2025-12-03",
-     "nota": "Requisiti di ingresso e Situazione sanitaria"
     }
    ],
    "impronte": {
@@ -400,8 +400,12 @@
    "nome_fonte": "Antigua e Barbuda",
    "url": "https://www.viaggiaresicuri.it/find-country/country/ATG",
    "api": "https://www.viaggiaresicuri.it/schede_paese/ATG.json",
-   "aggiornata": "2026-03-16",
+   "aggiornata": "2026-11-25",
    "cronologia": [
+    {
+     "data": "2026-11-25",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-03-16",
      "nota": "Sicurezza > Normative locali rilevanti"
@@ -420,10 +424,6 @@
     },
     {
      "data": "2024-08-28",
-     "nota": "Informazioni Generali"
-    },
-    {
-     "data": "2024-01-07",
      "nota": "Informazioni Generali"
     }
    ],
@@ -720,8 +720,12 @@
    "nome_fonte": "Australia",
    "url": "https://www.viaggiaresicuri.it/find-country/country/AUS",
    "api": "https://www.viaggiaresicuri.it/schede_paese/AUS.json",
-   "aggiornata": "2026-01-28",
+   "aggiornata": "2026-11-24",
    "cronologia": [
+    {
+     "data": "2026-11-24",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-01-28",
      "nota": "Sicurezza"
@@ -741,10 +745,6 @@
     {
      "data": "2025-04-02",
      "nota": "Sicurezza > Rischi ambientali e calamità naturali"
-    },
-    {
-     "data": "2024-03-28",
-     "nota": "Informazioni Generali"
     }
    ],
    "impronte": {
@@ -967,8 +967,12 @@
    "nome_fonte": "Bahrein",
    "url": "https://www.viaggiaresicuri.it/find-country/country/BHR",
    "api": "https://www.viaggiaresicuri.it/schede_paese/BHR.json",
-   "aggiornata": "2026-02-17",
+   "aggiornata": "2026-11-24",
    "cronologia": [
+    {
+     "data": "2026-11-24",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-02-17",
      "nota": "Sicurezza > Rischio Terrorismo"
@@ -988,10 +992,6 @@
     {
      "data": "2025-05-09",
      "nota": "Revisione generale"
-    },
-    {
-     "data": "2024-11-04",
-     "nota": "Informazioni Generali (cellulare reperibilità Ambasciata)"
     }
    ],
    "impronte": {
@@ -1568,8 +1568,12 @@
    "nome_fonte": "Bosnia ed Erzegovina",
    "url": "https://www.viaggiaresicuri.it/find-country/country/BIH",
    "api": "https://www.viaggiaresicuri.it/schede_paese/BIH.json",
-   "aggiornata": "2026-07-30",
+   "aggiornata": "2026-11-20",
    "cronologia": [
+    {
+     "data": "2027-11-20",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-07-30",
      "nota": "Requisiti di Ingresso"
@@ -1589,10 +1593,6 @@
     {
      "data": "2025-03-11",
      "nota": "Sicurezza e Mobilità"
-    },
-    {
-     "data": "2024-07-17",
-     "nota": "Revisione generale di tutte le Sezioni"
     }
    ],
    "impronte": {
@@ -1636,8 +1636,12 @@
    "nome_fonte": "Botswana",
    "url": "https://www.viaggiaresicuri.it/find-country/country/BWA",
    "api": "https://www.viaggiaresicuri.it/schede_paese/BWA.json",
-   "aggiornata": "2026-10-12",
+   "aggiornata": "2026-11-26",
    "cronologia": [
+    {
+     "data": "2026-11-26",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-10-12",
      "nota": "Requisiti di Ingresso > Formalità Valutarie e Doganali"
@@ -1657,16 +1661,12 @@
     {
      "data": "2024-07-31",
      "nota": "Revisione Generale Scheda"
-    },
-    {
-     "data": "2024-02-06",
-     "nota": "Situazione sanitaria (rimozione restrizioni Covid-19)"
     }
    ],
    "impronte": {
-    "passaporto": "609520b8ef20f4aa51a7bbced2cfe53efb6c1e5a334a14f37fc9749ba70adb11",
+    "passaporto": "c81d45fe18cf55159f678bfcab47ce21a7078c76ec915b9c5c573a65e8226ea8",
     "visto": "816d3abb5c5e4b7ac797322d8f0255064f020497926941c51d92ef5b977204fa",
-    "primo_piano": "63fbe9156915fa0f9c6ba9b7d1372e4189826b8cf589248b6ec3f2ff6a1c679a"
+    "primo_piano": "b01fe749770cbd81ba67a2eeb415f23e30a719f79df9b5654ed3a6cb707b9dca"
    },
    "documento": {
     "esito": "passaporto",
@@ -1677,7 +1677,7 @@
     "esito": "numero",
     "n": 6,
     "unita": "mesi",
-    "citazione": "necessario, con almeno 6 (sei) mesi di validità residua e almeno tre pagine bianche/libere.",
+    "citazione": "necessario, con almeno 6 (sei) mesi di validità residua ed almeno tre pagine bianche/libere.",
     "campo": "passaporto",
     "dall_ingresso": false,
     "dall_uscita": false,
@@ -1703,8 +1703,12 @@
    "nome_fonte": "Brasile",
    "url": "https://www.viaggiaresicuri.it/find-country/country/BRA",
    "api": "https://www.viaggiaresicuri.it/schede_paese/BRA.json",
-   "aggiornata": "2026-09-10",
+   "aggiornata": "2026-11-19",
    "cronologia": [
+    {
+     "data": "2026-11-19",
+     "nota": "Sicurezza (Rischi Ambientali e calamità naturali)"
+    },
     {
      "data": "2026-09-10",
      "nota": "Sicurezza> Avvertenze"
@@ -1724,10 +1728,6 @@
     {
      "data": "2024-11-20",
      "nota": "Requisiti di Ingresso (Viaggiatori con animali)"
-    },
-    {
-     "data": "2024-09-25",
-     "nota": "Requisiti di Ingresso (formalità valutarie e doganali)"
     }
    ],
    "impronte": {
@@ -2540,8 +2540,12 @@
    "nome_fonte": "Comore",
    "url": "https://www.viaggiaresicuri.it/find-country/country/COM",
    "api": "https://www.viaggiaresicuri.it/schede_paese/COM.json",
-   "aggiornata": "2026-10-16",
+   "aggiornata": "2026-11-25",
    "cronologia": [
+    {
+     "data": "2026-11-25",
+     "nota": "Mobilità"
+    },
     {
      "data": "2026-10-16",
      "nota": "Sicurezza > Rischi Ambientali e Calamità Naturali"
@@ -2560,10 +2564,6 @@
     },
     {
      "data": "2026-03-16",
-     "nota": "Revisione generale"
-    },
-    {
-     "data": "2026-02-20",
      "nota": "Revisione generale"
     }
    ],
@@ -2668,8 +2668,12 @@
    "nome_fonte": "Costa d'Avorio",
    "url": "https://www.viaggiaresicuri.it/find-country/country/CIV",
    "api": "https://www.viaggiaresicuri.it/schede_paese/CIV.json",
-   "aggiornata": "2026-03-12",
+   "aggiornata": "2026-11-18",
    "cronologia": [
+    {
+     "data": "2026-11-18",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-03-12",
      "nota": "Requisiti di Ingresso"
@@ -2689,10 +2693,6 @@
     {
      "data": "2022-12-09",
      "nota": "Modifiche editoriali minime nelle Sezioni Info Generali, Sicurezza e Sanità"
-    },
-    {
-     "data": "2021-05-27",
-     "nota": "Revisione sezione Sicurezza"
     }
    ],
    "impronte": {
@@ -2876,8 +2876,12 @@
    "nome_fonte": "Cuba",
    "url": "https://www.viaggiaresicuri.it/find-country/country/CUB",
    "api": "https://www.viaggiaresicuri.it/schede_paese/CUB.json",
-   "aggiornata": "2026-10-05",
+   "aggiornata": "2026-11-26",
    "cronologia": [
+    {
+     "data": "2026-11-26",
+     "nota": "Requisiti di ingresso (nuovo portale e-visa)"
+    },
     {
      "data": "2026-10-05",
      "nota": "Revisione generale"
@@ -2897,16 +2901,12 @@
     {
      "data": "2025-10-24",
      "nota": "Situazione Sanitaria > Malattie Presenti"
-    },
-    {
-     "data": "2025-10-23",
-     "nota": "Situazione Sanitaria > Malattie Presenti"
     }
    ],
    "impronte": {
     "passaporto": "855962b728c206ba5dbe62dbcdf76cbe98fe1dcc3927bc3ff5fa1788a91ffeca",
-    "visto": "0db6d06e8f50edaecefff6fe1de0ab7ce1697a44a2ba855ca91b4e4c3caaf6b4",
-    "primo_piano": "1993bf89136acf70c30e1995dc24f38beb593d96700245f508a43163a1d4c0b5"
+    "visto": "31880bdf62229c56a58818be15346e6c5ce16f28d82cff4c5f5b80e490f01dfc",
+    "primo_piano": "fc946c4a5b4031c58826a2f085231f5420dbed3802bb3f68fbe965e8c4288fa2"
    },
    "documento": {
     "campo": "passaporto",
@@ -2935,14 +2935,15 @@
     "campo": "visto",
     "esito": "necessario",
     "turismo": true,
-    "scritto_il": "2026-10-18",
-    "sintesi": "Sì, serve il visto, da ottenere prima della partenza: senza, si può essere respinti all'imbarco. Le autorità cubane rilasciano solo visti elettronici: si ottiene tramite il tour operator che vende il biglietto aereo oppure, per chi viaggia da solo, online sulla piattaforma EVISA, presso gli uffici consolari cubani in Italia o presso agenzie autorizzate. Dopo averlo ricevuto bisogna compilare online il formulario D'VIAJEROS, da mostrare all'ingresso a Cuba. Il visto vale al massimo 90 giorni e si può rinnovare per altri 90.",
+    "scritto_il": "2026-12-03",
+    "sintesi": "Sì, serve il visto, da ottenere prima della partenza: senza, si può essere respinti all'imbarco. Le autorità cubane rilasciano solo visti elettronici: si ottiene tramite il tour operator che vende il biglietto aereo oppure, per chi viaggia da solo, online sul «Portal de servicios consulares de la Republica de Cuba», presso gli uffici consolari cubani in Italia o presso agenzie autorizzate. Dopo averlo ricevuto bisogna compilare online il formulario D'VIAJEROS, da mostrare all'ingresso a Cuba. Il visto vale al massimo 90 giorni e si può rinnovare per altri 90.",
     "citazioni": [
      "E' necessario il visto di ingresso.",
      "E’ comunque sempre necessario aver ottenuto il visto, prima della partenza",
      "si potrebbe essere respinti all’imbarco",
      "le Autorità cubane emettono esclusivamente visti in formato elettronico",
-     "tramite la piattaforma EVISA o in presenza, presso gli Uffici consolari cubani in Italia",
+     "per chi viaggi individualmente, online, tramite la piattaforma \"Portal de servicios consulares de la Republica de Cuba\"",
+     "in presenza, presso gli Uffici consolari cubani in Italia",
      "è anche d’obbligo compilare il formulario online D'VIAJEROS",
      "che andrà esibito al momento dell'entrata in territorio cubano",
      "concesso per un periodo massimo di 90 (novanta) giorni, rinnovabile per ulteriori 90 (novanta) giorni"
@@ -2963,7 +2964,7 @@
    "nome_fonte": "Curacao",
    "url": "https://www.viaggiaresicuri.it/find-country/country/CUW",
    "api": "https://www.viaggiaresicuri.it/schede_paese/CUW.json",
-   "aggiornata": "2025-12-10",
+   "aggiornata": "2026-11-18",
    "cronologia": [
     {
      "data": "2025-12-10",
@@ -3481,8 +3482,16 @@
    "nome_fonte": "Estonia",
    "url": "https://www.viaggiaresicuri.it/find-country/country/EST",
    "api": "https://www.viaggiaresicuri.it/schede_paese/EST.json",
-   "aggiornata": "2026-09-02",
+   "aggiornata": "2026-11-20",
    "cronologia": [
+    {
+     "data": "2026-11-20",
+     "nota": "Requisiti di Ingresso > Formalità doganali e valutarie"
+    },
+    {
+     "data": "2026-11-18",
+     "nota": "Sicurezza > Aree Particolare Cautela"
+    },
     {
      "data": "2026-09-02",
      "nota": "Requisiti di Ingresso"
@@ -3497,14 +3506,6 @@
     },
     {
      "data": "2026-05-18",
-     "nota": "Requisiti di Ingresso > Formalità doganali e valutarie"
-    },
-    {
-     "data": "2026-02-16",
-     "nota": "Requisiti di Ingresso > Formalità doganali e valutarie"
-    },
-    {
-     "data": "2026-02-09",
      "nota": "Requisiti di Ingresso > Formalità doganali e valutarie"
     }
    ],
@@ -3672,8 +3673,12 @@
    "nome_fonte": "Figi",
    "url": "https://www.viaggiaresicuri.it/find-country/country/FJI",
    "api": "https://www.viaggiaresicuri.it/schede_paese/FJI.json",
-   "aggiornata": "2026-09-22",
+   "aggiornata": "2026-12-01",
    "cronologia": [
+    {
+     "data": "2026-12-01",
+     "nota": "Sicurezza > Rischi Ambientali e Calamità Naturali"
+    },
     {
      "data": "2026-09-22",
      "nota": "Revisione generale"
@@ -3693,10 +3698,6 @@
     {
      "data": "2023-09-19",
      "nota": "Situazione Sanitaria"
-    },
-    {
-     "data": "2023-05-09",
-     "nota": "Revisione generale di tutte le Sezioni"
     }
    ],
    "impronte": {
@@ -4008,8 +4009,12 @@
    "nome_fonte": "Gambia",
    "url": "https://www.viaggiaresicuri.it/find-country/country/GMB",
    "api": "https://www.viaggiaresicuri.it/schede_paese/GMB.json",
-   "aggiornata": "2026-07-07",
+   "aggiornata": "2026-11-25",
    "cronologia": [
+    {
+     "data": "2026-11-25",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-07-07",
      "nota": "Sicurezza > Rischi ambientali e calamità naturali"
@@ -4029,27 +4034,23 @@
     {
      "data": "2023-03-03",
      "nota": "Revisione Sezione \"Informazioni generali\""
-    },
-    {
-     "data": "2022-05-12",
-     "nota": "Revisione \"Informazioni Generali\""
     }
    ],
    "impronte": {
-    "passaporto": "4b2dcb698a386509a6ea904590510daa06449d4820af2085ed94130ad5ad1a44",
+    "passaporto": "9bce3e44d57627720ff7950bd79d88c5444c100076fd8d5914b380126c46fcc4",
     "visto": "1d7346439a208fa840a096823633b78de425ad01632fd02c2deee39f035e3059",
     "primo_piano": "77d276b4fb74f1773c5ac75506c1a4d9c66a8166ad3f4e6108624d5ca1972475"
    },
    "documento": {
     "esito": "passaporto",
-    "citazione": "E' necessario il passaporto con validità residua di sei mesi alla data di arrivo nel Paese",
+    "citazione": "E' necessario il passaporto con validità residua di 6 (sei) mesi alla data di arrivo nel Paese",
     "campo": "passaporto"
    },
    "validita": {
     "esito": "numero",
     "n": 6,
     "unita": "mesi",
-    "citazione": "E' necessario il passaporto con validità residua di sei mesi alla data di arrivo nel Paese.",
+    "citazione": "E' necessario il passaporto con validità residua di 6 (sei) mesi alla data di arrivo nel Paese.",
     "campo": "passaporto",
     "dall_ingresso": true,
     "dall_uscita": false,
@@ -4678,8 +4679,12 @@
    "nome_fonte": "Grenada",
    "url": "https://www.viaggiaresicuri.it/find-country/country/GRD",
    "api": "https://www.viaggiaresicuri.it/schede_paese/GRD.json",
-   "aggiornata": "2026-01-22",
+   "aggiornata": "2026-11-25",
    "cronologia": [
+    {
+     "data": "2026-11-25",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-01-22",
      "nota": "Revisione generale"
@@ -4847,8 +4852,12 @@
    "nome_fonte": "Guatemala",
    "url": "https://www.viaggiaresicuri.it/find-country/country/GTM",
    "api": "https://www.viaggiaresicuri.it/schede_paese/GTM.json",
-   "aggiornata": "2026-02-18",
+   "aggiornata": "2026-11-25",
    "cronologia": [
+    {
+     "data": "2026-11-25",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-02-18",
      "nota": "Sicurezza > Avvertenze"
@@ -4868,44 +4877,31 @@
     {
      "data": "2024-10-31",
      "nota": "Situazione sanitaria (Malattie presenti)"
-    },
-    {
-     "data": "2024-03-14",
-     "nota": "Situazione sanitaria (Malattie presenti)"
     }
    ],
    "impronte": {
-    "passaporto": "28f0b51837d5c56c06b4647deaccd6c351a12071cf382be9db4b7f6a09439752",
-    "visto": "8250d29f3ec82d681a7a9e5b48716b733ec48cac9a3a92013f40c4c02e6c9387",
-    "primo_piano": "e33819f7767bd0e202f94b8e2e0701a2b28d80a9f3522fab0e9de884970e5400"
+    "passaporto": "aead876b3f8048726ec6b9bf9083c7fddfc9e1a3fa912489c8744db21bb25860",
+    "visto": "8b6b8eef3419607e07152f464871ecf8985b8d42046e7572049ec83c5521ca94",
+    "primo_piano": "73bd1570096eb1ea0ac3c6aab8f77f0cb224e342135886f00164c3a4c785aff6"
    },
    "documento": {
     "esito": "passaporto",
-    "citazione": "E' necessario il passaporto",
+    "citazione": "È necessario il passaporto",
     "campo": "passaporto"
    },
    "validita": {
     "esito": "numero",
     "n": 6,
     "unita": "mesi",
-    "citazione": "E' necessario il passaporto, con almeno 6 (sei) mesi di validità, al momento dell’ingresso nel Paese.",
+    "citazione": "È necessario il passaporto, con almeno 6 (sei) mesi di validità, al momento dell’ingresso nel Paese.",
     "campo": "passaporto",
     "dall_ingresso": true,
     "dall_uscita": false,
     "oltre_soggiorno": false
    },
    "visto": {
-    "campo": "visto",
-    "turismo": true,
-    "esito": "non_necessario",
-    "citazione": "Il visto d'ingresso per turismo, fino a 90 giorni, non é richiesto.",
-    "durata": "fino a 90 giorni",
-    "formalita": [],
-    "consigli": false,
-    "registrazione_locale": false,
-    "tasse": true,
-    "altri_casi": false,
-    "obblighi_pp": []
+    "esito": null,
+    "motivo": "La scheda descrive il visto con condizioni, casi diversi o altre formalità che non si possono riassumere in una riga."
    }
   },
   {
@@ -4978,8 +4974,12 @@
    "nome_fonte": "Guinea Bissau",
    "url": "https://www.viaggiaresicuri.it/find-country/country/GNB",
    "api": "https://www.viaggiaresicuri.it/schede_paese/GNB.json",
-   "aggiornata": "2025-12-31",
+   "aggiornata": "2026-11-24",
    "cronologia": [
+    {
+     "data": "2026-11-24",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2025-12-31",
      "nota": "Informazioni generali"
@@ -4999,10 +4999,6 @@
     {
      "data": "2023-08-11",
      "nota": "Situazione Sanitaria (abolizione restrizioni Covid-19)"
-    },
-    {
-     "data": "2023-05-31",
-     "nota": "Revisione generale di tutte le Sezioni."
     }
    ],
    "impronte": {
@@ -5284,8 +5280,12 @@
    "nome_fonte": "Honduras",
    "url": "https://www.viaggiaresicuri.it/find-country/country/HND",
    "api": "https://www.viaggiaresicuri.it/schede_paese/HND.json",
-   "aggiornata": "2026-02-12",
+   "aggiornata": "2026-11-27",
    "cronologia": [
+    {
+     "data": "2026-11-27",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-02-12",
      "nota": "Sicurezza > Indicazioni generali"
@@ -5305,27 +5305,23 @@
     {
      "data": "2025-08-20",
      "nota": "Sicurezza (stato emergenza)"
-    },
-    {
-     "data": "2025-07-29",
-     "nota": "Situazione Sanitaria (patologie respiratorie)"
     }
    ],
    "impronte": {
-    "passaporto": "f6502050c613da25b719c8b28727ff8020f913635f60cf573b9d40776be51032",
-    "visto": "f03fd8e64fba792e7d45228a654478c1bf7b98329aa01a234693253cd0fdb8ba",
-    "primo_piano": "2ffec849ffc9924ddd2be70a8d6614f80fe07864d635eb5989acc8c50f05aa5c"
+    "passaporto": "59ef70876573dac4a877f5cef2ad78d27016f1898dfdc830c0e42c01719bd91b",
+    "visto": "c56a133abecc818db21dc822f9dc0de618a2b2e6e1ddaf5a5f6e8a35a674c5c6",
+    "primo_piano": "03ac7df1f2f8aaecfa4d8f3cb3db0b24b873c25246f38e79c8bcab81e70d105a"
    },
    "documento": {
     "esito": "passaporto",
-    "citazione": "E' necessario il passaporto",
+    "citazione": "È necessario il passaporto",
     "campo": "passaporto"
    },
    "validita": {
     "esito": "numero",
     "n": 6,
     "unita": "mesi",
-    "citazione": "E' necessario il passaporto, con validità residua di almeno 6 (sei) mesi, al momento dell'ingresso nel Paese.",
+    "citazione": "È necessario il passaporto, con validità residua di almeno 6 (sei) mesi, al momento dell'ingresso nel Paese.",
     "campo": "passaporto",
     "dall_ingresso": true,
     "dall_uscita": false,
@@ -5335,7 +5331,7 @@
     "campo": "visto",
     "turismo": true,
     "esito": "non_necessario",
-    "citazione": "Il visto d’ingresso non è necessario, per soggiorno turistico fino a 90 giorni.",
+    "citazione": "Non è necessario il visto di ingress, per soggiorno turistico fino a 90 giorni.",
     "durata": "per soggiorno turistico fino a 90 giorni",
     "formalita": [],
     "consigli": false,
@@ -5343,7 +5339,7 @@
     "tasse": false,
     "altri_casi": false,
     "obblighi_pp": [
-     "Dal 27 marzo 2023, è obbligatorio compilare la \"Dichiarazione Regionale del Viaggiatore\", attraverso il sito ufficiale della dogana honduregna (…)"
+     "Sia in entrata che in uscita dal Paese è obbligatorio compilare la \"Dichiarazione Regionale del Viaggiatore\", attraverso il sito (…)"
     ]
    }
   },
@@ -6493,8 +6489,12 @@
    "nome_fonte": "Kazakhstan",
    "url": "https://www.viaggiaresicuri.it/find-country/country/KAZ",
    "api": "https://www.viaggiaresicuri.it/schede_paese/KAZ.json",
-   "aggiornata": "2026-09-07",
+   "aggiornata": "2026-11-12",
    "cronologia": [
+    {
+     "data": "2026-11-12",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-09-07",
      "nota": "Requisiti di Ingresso > Visto di Ingresso"
@@ -6514,20 +6514,16 @@
     {
      "data": "2024-12-10",
      "nota": "Mobilità"
-    },
-    {
-     "data": "2024-11-25",
-     "nota": "Informazioni generali, mobilità"
     }
    ],
    "impronte": {
-    "passaporto": "a063260dfaf693a6118bcd6ac1ba6eeeca99326bbda08d6a0fde114306b8dfe8",
-    "visto": "ab19c8284c8990bfd864f60ac628bfc6b25b560ebc111b6d28b4d972094afec2",
-    "primo_piano": "7547d07f0584d549184e4394e31056fe2297703333f2b4dea3e6b1324fff3170"
+    "passaporto": "b761a0985708567a9309a27aa4c4cae233cdc5a587430f8e0ace264e2b300e0f",
+    "visto": "702e7ad03d0be77fed57cc46593ba65eefe90c23641004a968b8b5607d4cd713",
+    "primo_piano": "ee2c176e87d5ff37d41e86b63acd3568919dc06c5dfbd22aa6f3297690a6b255"
    },
    "documento": {
     "esito": "passaporto",
-    "citazione": "E' necessario il passaporto",
+    "citazione": "È necessario il passaporto",
     "campo": "passaporto"
    },
    "validita": {
@@ -7019,8 +7015,12 @@
    "nome_fonte": "Lettonia",
    "url": "https://www.viaggiaresicuri.it/find-country/country/LVA",
    "api": "https://www.viaggiaresicuri.it/schede_paese/LVA.json",
-   "aggiornata": "2026-08-19",
+   "aggiornata": "2026-11-18",
    "cronologia": [
+    {
+     "data": "2026-11-18",
+     "nota": "Informazioni generali e Sicurezza > Avvertenze"
+    },
     {
      "data": "2026-08-19",
      "nota": "Requisiti di Ingresso"
@@ -7040,10 +7040,6 @@
     {
      "data": "2025-03-07",
      "nota": "Revisione generale Scheda"
-    },
-    {
-     "data": "2024-10-28",
-     "nota": "Requisiti di Ingresso e Mobilità"
     }
    ],
    "impronte": {
@@ -7578,8 +7574,12 @@
    "nome_fonte": "Malawi",
    "url": "https://www.viaggiaresicuri.it/find-country/country/MWI",
    "api": "https://www.viaggiaresicuri.it/schede_paese/MWI.json",
-   "aggiornata": "2026-02-24",
+   "aggiornata": "2026-11-18",
    "cronologia": [
+    {
+     "data": "2026-11-18",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-02-24",
      "nota": "Informazioni Generali > Indicazioni per Operatori Economici"
@@ -7599,15 +7599,11 @@
     {
      "data": "2025-12-10",
      "nota": "Revisione generale Scheda"
-    },
-    {
-     "data": "2025-05-29",
-     "nota": "Requisiti di Ingresso > Formalità Valutarie e Doganali"
     }
    ],
    "impronte": {
     "passaporto": "2b6d88392324f919c71beb9592a0050d697828309cb14b5f51a1334d3be462e0",
-    "visto": "8b07891fdea6d12040d8658c6d7f7e4c05aad9358957e4d6d5876dbe743a523c",
+    "visto": "af4136e9a2839a971960134518e8b4b5068d30d3e895a29df739d9d0e1829ae8",
     "primo_piano": "4ee12a90ee85ce46a417fa7e153f35d48fb4fe7c87f32933bdda20a263ce005c"
    },
    "documento": {
@@ -8583,7 +8579,7 @@
    "nome_fonte": "Mozambico",
    "url": "https://www.viaggiaresicuri.it/find-country/country/MOZ",
    "api": "https://www.viaggiaresicuri.it/schede_paese/MOZ.json",
-   "aggiornata": "2026-09-21",
+   "aggiornata": "2026-11-26",
    "cronologia": [
     {
      "data": "2026-09-21",
@@ -8612,7 +8608,7 @@
    ],
    "impronte": {
     "passaporto": "7ff01925cf582f5aceb1b642ba73a0e47d8f9ac146af62d25c16eb4c7d03d9f6",
-    "visto": "d211b4a48edce3381b2d59a997c7831e7ea403986f2c4faded339d2b5e789ab1",
+    "visto": "fd43a49c526e14e04366c91dd80d10446e7ec81782f724f54f47e22e65319f9e",
     "primo_piano": "7814f7f44e8ee025b383ae2aee43776cc664c3923228a7fbf84dcfaa9f4d3081"
    },
    "documento": {
@@ -8705,8 +8701,12 @@
    "nome_fonte": "Namibia",
    "url": "https://www.viaggiaresicuri.it/find-country/country/NAM",
    "api": "https://www.viaggiaresicuri.it/schede_paese/NAM.json",
-   "aggiornata": "2026-02-24",
+   "aggiornata": "2026-11-25",
    "cronologia": [
+    {
+     "data": "2026-11-25",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-05-24",
      "nota": "Informazioni Generali > Indicazioni per operatori economici"
@@ -8726,10 +8726,6 @@
     {
      "data": "2025-01-17",
      "nota": "Requisiti di Ingresso > Visto di Ingresso"
-    },
-    {
-     "data": "2024-08-01",
-     "nota": "Mobilità"
     }
    ],
    "impronte": {
@@ -9539,8 +9535,12 @@
    "nome_fonte": "Panama",
    "url": "https://www.viaggiaresicuri.it/find-country/country/PAN",
    "api": "https://www.viaggiaresicuri.it/schede_paese/PAN.json",
-   "aggiornata": "2026-10-08",
+   "aggiornata": "2026-11-25",
    "cronologia": [
+    {
+     "data": "2026-11-25",
+     "nota": "Situazione Sanitaria (Malattie presenti)"
+    },
     {
      "data": "2026-10-08",
      "nota": "Sicurezza > Indicazioni generali, ordine pubblico e Mobilità"
@@ -9560,10 +9560,6 @@
     {
      "data": "2025-01-07",
      "nota": "Sicurezza > Indicazioni generali, ordine pubblico"
-    },
-    {
-     "data": "2024-08-29",
-     "nota": "Informazioni generali"
     }
    ],
    "impronte": {
@@ -9859,8 +9855,12 @@
    "nome_fonte": "Polonia",
    "url": "https://www.viaggiaresicuri.it/find-country/country/POL",
    "api": "https://www.viaggiaresicuri.it/schede_paese/POL.json",
-   "aggiornata": "2026-09-30",
+   "aggiornata": "2026-11-11",
    "cronologia": [
+    {
+     "data": "2026-11-11",
+     "nota": "Sicurezza > Avvertenze"
+    },
     {
      "data": "2026-09-30",
      "nota": "Requisiti di Ingresso > Documento di identità provvisorio cartaceo valido per l'espatrio"
@@ -9879,10 +9879,6 @@
     },
     {
      "data": "2025-11-18",
-     "nota": "Requisiti di Ingresso > Altre Informazioni (Valichi di frontiera)"
-    },
-    {
-     "data": "2025-09-24",
      "nota": "Requisiti di Ingresso > Altre Informazioni (Valichi di frontiera)"
     }
    ],
@@ -10080,8 +10076,16 @@
    "nome_fonte": "Regno di eSwatini",
    "url": "https://www.viaggiaresicuri.it/find-country/country/SWZ",
    "api": "https://www.viaggiaresicuri.it/schede_paese/SWZ.json",
-   "aggiornata": "2026-02-24",
+   "aggiornata": "2026-11-26",
    "cronologia": [
+    {
+     "data": "2026-11-26",
+     "nota": "Situazione Sanitaria"
+    },
+    {
+     "data": "2026-11-25",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-02-24",
      "nota": "Sicurezza > Avvertenze e Mobilità"
@@ -10097,20 +10101,12 @@
     {
      "data": "2024-02-05",
      "nota": "Revisione generale Scheda"
-    },
-    {
-     "data": "2023-10-20",
-     "nota": "Situazione Sanitaria (Malattie Presenti)"
-    },
-    {
-     "data": "2023-01-27",
-     "nota": "Revisione Sezione Sicurezza"
     }
    ],
    "impronte": {
     "passaporto": "0cfc44f3e40f77cb253229e20c7d0ac3e64468eb5144c3bb6dc705661a6bd422",
     "visto": "30206b07cccb03364cf3a3d5adb562db31843113b21b311ee302333d9fa7cecb",
-    "primo_piano": "8f0165fcc4f190aab99001d11a8d21d7d20b0e0ff8e4c650f137fda615b139e3"
+    "primo_piano": "7787303bae493e476db46189d8a042f17ef7e98112e6fd6059cd5a135c580d78"
    },
    "documento": {
     "esito": "passaporto",
@@ -10350,8 +10346,12 @@
    "nome_fonte": "Repubblica Democratica del Congo",
    "url": "https://www.viaggiaresicuri.it/find-country/country/COD",
    "api": "https://www.viaggiaresicuri.it/schede_paese/COD.json",
-   "aggiornata": "2026-05-18",
+   "aggiornata": "2026-11-24",
    "cronologia": [
+    {
+     "data": "2026-11-24",
+     "nota": "Informazioni generali"
+    },
     {
      "data": "2026-05-18",
      "nota": "Situazione Sanitaria > Malattie Presenti"
@@ -10371,10 +10371,6 @@
     {
      "data": "2025-03-27",
      "nota": "Revisione Sicurezza, Situazione Sanitaria, Mobilità"
-    },
-    {
-     "data": "2025-03-25",
-     "nota": "Revisione Generale Scheda"
     }
    ],
    "impronte": {
@@ -10475,8 +10471,12 @@
    "nome_fonte": "Repubblica di Corea (Corea del Sud)",
    "url": "https://www.viaggiaresicuri.it/find-country/country/KOR",
    "api": "https://www.viaggiaresicuri.it/schede_paese/KOR.json",
-   "aggiornata": "2026-10-07",
+   "aggiornata": "2026-11-23",
    "cronologia": [
+    {
+     "data": "2027-11-23",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-10-07",
      "nota": "Revisione generale"
@@ -10496,16 +10496,12 @@
     {
      "data": "2025-03-13",
      "nota": "Requisiti di Ingresso"
-    },
-    {
-     "data": "2025-01-14",
-     "nota": "Informazioni Generali, Sicurezza."
     }
    ],
    "impronte": {
     "passaporto": "9444a791c299856eb08b580d605a5078c08d4cbe3f4bcd784d8ca93bc173243a",
-    "visto": "2925003b996447bc596612633d777ce517fae56ef4dac7975d04991d50a159ef",
-    "primo_piano": "ee184c5222585ea467a5afeacdc3d15e96dd220052b095b4581cebd0b31b5594"
+    "visto": "e5d85cc2934b721f4873fcd8a970c109812bbd552292dd243c36ee62f2218a04",
+    "primo_piano": "09318e78b32575383dcde75b7770c7b06da2594a859c1117d1665522200ebadc"
    },
    "documento": {
     "esito": "passaporto",
@@ -10528,7 +10524,7 @@
     "campo": "visto",
     "esito": "non_necessario",
     "turismo": true,
-    "sintesi": "Per turismo e attività non retribuite (per esempio congressi) non serve il visto per soggiorni inferiori a 90 giorni. La K-ETA, l'autorizzazione elettronica richiesta a chi entra senza visto, non è obbligatoria per i cittadini italiani fino al 31 dicembre 2026 (esenzione temporanea).",
+    "sintesi": "Per turismo e attività non retribuite (per esempio congressi) non serve il visto per soggiorni inferiori a 90 giorni. La K-ETA, l'autorizzazione elettronica richiesta a chi entra senza visto, non è obbligatoria per i cittadini italiani: la scheda scrive che l'esenzione è temporanea, al momento fino al 31 dicembre 2027.",
     "durata": "inferiori a 90 (novanta) giorni",
     "citazioni": [
      "Non necessario, per soggiorni per turismo o altre attività non remunerative (es. congressi, conferenze, seminari) inferiori a 90 (novanta) giorni."
@@ -10538,12 +10534,23 @@
      "All'ingresso può essere chiesto il biglietto di ritorno."
     ],
     "citazioni_note": [
-     "I cittadini italiani sono temporaneamente esenti dall'obbligo di richiedere la K-ETA fino al 31 dicembre 2026.",
+     "I cittadini italiani sono temporaneamente esenti dall'obbligo di richiedere la K-ETA, al momento fino al 31 dicembre 2027.",
      "All'ingresso nel Paese, può essere richiesto di esibire un biglietto di ritorno"
     ],
-    "manuale": true,
-    "scritto_il": "2026-10-18"
-   }
+    "scritto_il": "2026-12-03",
+    "manuale": true
+   },
+   "note_extra": [
+    {
+     "campo": "primo_piano",
+     "scritto_il": "2026-12-03",
+     "testo": "Nel riquadro «Documenti e visti» la scheda scrive che all'ingresso bisogna avere anche il biglietto aereo di ritorno.",
+     "citazioni": [
+      "Al momento dell'ingresso nel Paese, occorre essere in possesso anche del biglietto aereo di ritorno."
+     ],
+     "manuale": true
+    }
+   ]
   },
   {
    "iso3": "MKD",
@@ -10808,8 +10815,12 @@
    "nome_fonte": "Repubblica Dominicana",
    "url": "https://www.viaggiaresicuri.it/find-country/country/DOM",
    "api": "https://www.viaggiaresicuri.it/schede_paese/DOM.json",
-   "aggiornata": "2026-04-09",
+   "aggiornata": "2026-12-02",
    "cronologia": [
+    {
+     "data": "2026-12-02",
+     "nota": "Requisiti di Ingresso > Visto di Ingresso"
+    },
     {
      "data": "2026-04-09",
      "nota": "Revisione generale"
@@ -10829,16 +10840,12 @@
     {
      "data": "2024-06-14",
      "nota": "Requisiti di Ingresso (Passaporto)"
-    },
-    {
-     "data": "2024-05-31",
-     "nota": "Situazione Sanitaria"
     }
    ],
    "impronte": {
-    "passaporto": "6abbe829b90f4511540dc21769aadd140438d8b746f1625b1c12af5869c6c717",
-    "visto": "96b7c5e6fc985904e192a5196aec2db41ce62d8d74366935f0a647e5ecbf9ec5",
-    "primo_piano": "0290d3ecef8c805d1a336e110ea27b9041a1c3ce19cbf1a5285afe4b3284f192"
+    "passaporto": "26206580564a1320b0977f44e08e01c9ee71a421475f72479954e60d7cac8db3",
+    "visto": "1e171a1c93714f47c7067caffef39e5aa1a6c20dcc2ad843c795e28779796775",
+    "primo_piano": "f8c3831f2cfc8ecd4efcbeb562be6572e963acb3990557b9a6c0289085d5e450"
    },
    "documento": {
     "esito": "passaporto",
@@ -10847,17 +10854,18 @@
    },
    "validita": {
     "esito": "soggiorno",
-    "citazione": "validità pari alla durata del soggiorno",
+    "citazione": "validità almeno per tutta la durata del soggiorno",
     "campo": "passaporto"
    },
    "visto": {
     "campo": "visto",
     "esito": "non_necessario",
     "turismo": true,
-    "sintesi": "Per turismo non serve il visto per soggiorni inferiori a 30 giorni. Per entrare serve la «Tarjeta de Turista» (10 dollari o 10 euro), già inclusa nel prezzo del biglietto aereo. Prima di arrivare bisogna compilare online l'E-Ticket, da mostrare all'arrivo e alla partenza.",
+    "sintesi": "Fino al 31 dicembre 2027 non serve il visto, solo per turismo e per soggiorni inferiori a 30 giorni. Per entrare serve la «Tarjeta de Turista» (10 dollari o 10 euro), già inclusa nel prezzo del biglietto aereo. Prima di arrivare bisogna compilare online l'E-Ticket, da mostrare all'arrivo e alla partenza.",
     "durata": "per soggiorni inferiori ai 30 giorni",
     "citazioni": [
-     "non necessario per motivi di turismo, per soggiorni inferiori ai 30 giorni."
+     "fino al 31 dicembre 2027 il visto é non necessario",
+     "solo per motivi di turismo e per soggiorni inferiori ai 30 giorni."
     ],
     "formalita": [
      {
@@ -10882,8 +10890,9 @@
      "Tassa d'uscita: 20 USD o 20 EURO",
      "Tale tassa e' stata conglobata all'interno della tariffa del biglietto aereo, in caso di voli di linea."
     ],
-    "manuale": true,
-    "scritto_il": "2026-10-18"
+    "scritto_il": "2026-12-03",
+    "fino_al": "2027-12-31",
+    "manuale": true
    }
   },
   {
@@ -10892,8 +10901,20 @@
    "nome_fonte": "Repubblica Popolare Cinese",
    "url": "https://www.viaggiaresicuri.it/find-country/country/CHN",
    "api": "https://www.viaggiaresicuri.it/schede_paese/CHN.json",
-   "aggiornata": "2026-10-08",
+   "aggiornata": "2026-12-01",
    "cronologia": [
+    {
+     "data": "2026-12-01",
+     "nota": "Requisiti di Ingresso > Visto di Ingresso"
+    },
+    {
+     "data": "2026-11-12",
+     "nota": "Requisiti di Ingresso > Visto di Ingresso (transito)"
+    },
+    {
+     "data": "2026-11-11",
+     "nota": "Requisiti di Ingresso > Altre Informazioni"
+    },
     {
      "data": "2026-10-08",
      "nota": "Informazioni Generali"
@@ -10905,24 +10926,12 @@
     {
      "data": "2026-08-18",
      "nota": "Requisiti di Ingresso > Altre Informazioni"
-    },
-    {
-     "data": "2026-04-30",
-     "nota": "Sicurezza e Mobilità"
-    },
-    {
-     "data": "2025-11-04",
-     "nota": "Requisiti di Ingresso > Visto di Ingresso"
-    },
-    {
-     "data": "2025-10-15",
-     "nota": "Requisiti di Ingresso > Visto di Ingresso"
     }
    ],
    "impronte": {
     "passaporto": "9c77ea45d9b1c705c004b879959f0c269574df3c9c97b1df8ac3c245fe316de5",
-    "visto": "2208c5c4d2dcbb61938f23cb154ae6e86a6a4ad69f36a64c0d4ff2bfbaa8fa14",
-    "primo_piano": "40ffe74d7977046e959a8005f2bc6da1b37777053982bd1e1533cddaea511b2e"
+    "visto": "2ba920688abd5491fd04e98d1f7b7f1b41b65458c0e6bc359271b74fc60406fd",
+    "primo_piano": "f585893cd67c90ff825b8a387a7a7f4845227a104c09aeebd5448699c42f64cf"
    },
    "documento": {
     "esito": "passaporto",
@@ -10943,13 +10952,13 @@
     "campo": "visto",
     "esito": "non_necessario",
     "turismo": true,
-    "fino_al": "2026-12-31",
-    "sintesi": "Fino al 31 dicembre 2026 non serve il visto, con il passaporto ordinario, per soggiorni fino a 30 giorni per affari, turismo, visite a familiari o amici e transito. Per restare di più o per altri motivi serve il visto, da chiedere prima della partenza alle sedi diplomatico-consolari cinesi in Italia: alla frontiera non si rilascia e chi ne è sprovvisto viene respinto.",
+    "fino_al": "2028-12-31",
+    "sintesi": "Fino al 31 dicembre 2028 non serve il visto, con il passaporto ordinario, per soggiorni fino a 30 giorni per affari, turismo, visite a familiari o amici e transito. Per restare di più o per altri motivi serve il visto, da chiedere prima della partenza alle sedi diplomatico-consolari cinesi in Italia: alla frontiera non si rilascia e chi ne è sprovvisto viene respinto.",
     "durata": "per un soggiorno massimo di 30 giorni",
     "citazioni": [
-     "Fino al 31 dicembre 2026 i cittadini italiani che siano in possesso di passaporto ordinario",
+     "Fino al 31 dicembre 2028 i cittadini italiani che siano in possesso di passaporto ordinario",
      "per un soggiorno massimo di 30 giorni, senza richiedere il visto di ingresso",
-     "Le richieste di visto d'ingresso vanno indirizzate alle Rappresentanze diplomatico-consolari cinesi in Italia",
+     "Le richieste di visto di ingresso vanno indirizzate alle Rappresentanze diplomatico-consolari cinesi in Italia",
      "Non è previsto il rilascio di visti ai posti di frontiera",
      "ne risultassero sprovvisti, verranno respinti"
     ],
@@ -10964,8 +10973,8 @@
      "Per i visitatori temporanei che siano ospiti presso abitazioni di residenti",
      "e' previsto l'obbligo di registrazione - entro le 24 ore - presso i Commissariati di Polizia di zona"
     ],
-    "manuale": true,
-    "scritto_il": "2026-10-18"
+    "scritto_il": "2026-12-03",
+    "manuale": true
    }
   },
   {
@@ -11914,8 +11923,12 @@
    "nome_fonte": "Singapore",
    "url": "https://www.viaggiaresicuri.it/find-country/country/SGP",
    "api": "https://www.viaggiaresicuri.it/schede_paese/SGP.json",
-   "aggiornata": "2026-03-06",
+   "aggiornata": "2026-11-30",
    "cronologia": [
+    {
+     "data": "2026-11-30",
+     "nota": "Mobilità"
+    },
     {
      "data": "2026-03-06",
      "nota": "Informazioni generali e Sicurezza"
@@ -11935,10 +11948,6 @@
     {
      "data": "2022-07-28",
      "nota": "Modificato indirizzo Ambasciata d'Italia a Singapore"
-    },
-    {
-     "data": "2022-04-26",
-     "nota": "Minime revisioni a info generali, sicurezza e sanità."
     }
    ],
    "impronte": {
@@ -12854,8 +12863,12 @@
    "nome_fonte": "Svezia",
    "url": "https://www.viaggiaresicuri.it/find-country/country/SWE",
    "api": "https://www.viaggiaresicuri.it/schede_paese/SWE.json",
-   "aggiornata": "2026-08-19",
+   "aggiornata": "2026-11-11",
    "cronologia": [
+    {
+     "data": "2026-11-11",
+     "nota": "Informazioni Generali e Requisiti di Ingresso"
+    },
     {
      "data": "2026-08-19",
      "nota": "Requisiti di Ingresso"
@@ -12875,14 +12888,10 @@
     {
      "data": "2024-08-27",
      "nota": "Situazione Sanitaria (Malattie Presenti)"
-    },
-    {
-     "data": "2024-08-23",
-     "nota": "Situazione Sanitaria (Malattie Presenti)"
     }
    ],
    "impronte": {
-    "passaporto": "9ea09e6dbc1ff19467a39db1141fd64a91316de892255bd8cfe0968148ab5a1f",
+    "passaporto": "1218e863a77ca15c63c8c221ebd07213d93126f0e918ca7320d9d32a9effc879",
     "visto": "80f0fcd7765f39ab5eacff1dde6899fd1d2866f8988acce9d1a11a83277b92ba",
     "primo_piano": "dd68771f90db40c4c911f6bb89ebe6868098797b9965ccf335451bcd950e16f8"
    },
@@ -13382,8 +13391,12 @@
    "nome_fonte": "Tonga",
    "url": "https://www.viaggiaresicuri.it/find-country/country/TON",
    "api": "https://www.viaggiaresicuri.it/schede_paese/TON.json",
-   "aggiornata": "2026-05-29",
+   "aggiornata": "2026-12-01",
    "cronologia": [
+    {
+     "data": "2026-12-01",
+     "nota": "Sicurezza > Rischi Ambientali e Calamità Naturali"
+    },
     {
      "data": "2026-05-29",
      "nota": "Revisione Generale"
@@ -13402,10 +13415,6 @@
     },
     {
      "data": "2024-11-29",
-     "nota": "Revisione Generale"
-    },
-    {
-     "data": "2024-05-23",
      "nota": "Revisione Generale"
     }
    ],
@@ -13440,8 +13449,12 @@
    "nome_fonte": "Trinidad - Tobago",
    "url": "https://www.viaggiaresicuri.it/find-country/country/TTO",
    "api": "https://www.viaggiaresicuri.it/schede_paese/TTO.json",
-   "aggiornata": "2026-09-22",
+   "aggiornata": "2026-11-12",
    "cronologia": [
+    {
+     "data": "2026-11-12",
+     "nota": "Requisiti di ingresso (Arrival / Departure Card)"
+    },
     {
      "data": "2026-09-22",
      "nota": "Revisione generale"
@@ -13461,16 +13474,12 @@
     {
      "data": "2024-08-28",
      "nota": "Informazioni Generali"
-    },
-    {
-     "data": "2023-10-10",
-     "nota": "Situazione sanitaria."
     }
    ],
    "impronte": {
     "passaporto": "36f6002df74f6e2683abb09028107e4ebb64a1c017f2e9863e4556cd4ef8a44f",
-    "visto": "280c96335840d4795d7739f7b00a7e382ca6887cc2cee0bf75a41f924a06d394",
-    "primo_piano": "d967e449639bd263ae6853f065a0149bdef45138c732c741c52aba3ef8b241f8"
+    "visto": "d4e24d3bb708cebd9c94b8a2db1047b11388de1d946fd7bb5bef5886c5d91cf6",
+    "primo_piano": "7300252841b1dac87167b07326ebca742ec643f990125dec7df688ce3cfb00a9"
    },
    "documento": {
     "esito": "passaporto",
@@ -14023,8 +14032,12 @@
    "nome_fonte": "Uzbekistan",
    "url": "https://www.viaggiaresicuri.it/find-country/country/UZB",
    "api": "https://www.viaggiaresicuri.it/schede_paese/UZB.json",
-   "aggiornata": "2026-09-07",
+   "aggiornata": "2026-11-23",
    "cronologia": [
+    {
+     "data": "2026-11-23",
+     "nota": "Requisiti di ingresso > Formalità valutarie e doganali"
+    },
     {
      "data": "2026-09-07",
      "nota": "Requisiti di ingresso > Formalità valutarie e doganali"
@@ -14044,10 +14057,6 @@
     {
      "data": "2026-01-20",
      "nota": "Requisiti di Ingresso > Formalità valutarie e doganali"
-    },
-    {
-     "data": "2025-10-20",
-     "nota": "Revisione Generale"
     }
    ],
    "impronte": {
@@ -14081,8 +14090,12 @@
    "nome_fonte": "Vanuatu",
    "url": "https://www.viaggiaresicuri.it/find-country/country/VUT",
    "api": "https://www.viaggiaresicuri.it/schede_paese/VUT.json",
-   "aggiornata": "2026-03-27",
+   "aggiornata": "2026-11-19",
    "cronologia": [
+    {
+     "data": "2026-11-19",
+     "nota": "Revisione Generale"
+    },
     {
      "data": "2026-03-27",
      "nota": "Requisiti di Ingresso > Formalità Valutarie e doganali e Sicurezza > Avvertenze"
@@ -14102,16 +14115,12 @@
     {
      "data": "2024-05-23",
      "nota": "Revisione Generale"
-    },
-    {
-     "data": "2024-01-30",
-     "nota": "Sicurezza (Rischi per la balneazione, causa aumentata presenza di squali)"
     }
    ],
    "impronte": {
     "passaporto": "1f5315b80a1ff81696295d707f4540a0fd4b48cc880b7ff7f23a46abb732e7c1",
-    "visto": "3d1c330e97128b6971e172674392e8185d56d5a1af8c5aa791610211685b72a5",
-    "primo_piano": "af4ac436f096275db1e49833a55213e61404e7817290edcbef0c07e96483fbf3"
+    "visto": "f44596349df92df34d598aec9ecedd3d676e04374376a2a3c02c5252cd80a43e",
+    "primo_piano": "097f70f22ed231c5a6bf218ec19066e6cf20b42b73b2730701b3bccc89b93ae7"
    },
    "documento": {
     "esito": "passaporto",
@@ -14132,8 +14141,8 @@
     "campo": "visto",
     "turismo": false,
     "esito": "non_necessario",
-    "citazione": "non richiesto",
-    "durata": "per brevi soggiorni (fino a 90 giorni)",
+    "citazione": "Non è richiesto un visto prima della partenza",
+    "durata": "per brevi soggiorni (fino a 120 giorni)",
     "formalita": [],
     "consigli": false,
     "registrazione_locale": false,
@@ -14148,8 +14157,12 @@
    "nome_fonte": "Venezuela",
    "url": "https://www.viaggiaresicuri.it/find-country/country/VEN",
    "api": "https://www.viaggiaresicuri.it/schede_paese/VEN.json",
-   "aggiornata": "2025-10-01",
+   "aggiornata": "2026-11-23",
    "cronologia": [
+    {
+     "data": "2026-11-23",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2025-10-01",
      "nota": "Sicurezza > Indicazioni generali, ordine pubblico e criminalità"
@@ -14169,16 +14182,12 @@
     {
      "data": "2024-10-03",
      "nota": "Sicurezza, Sanità, Mobilità."
-    },
-    {
-     "data": "2024-03-19",
-     "nota": "Revisione di tutte le Sezioni della Scheda."
     }
    ],
    "impronte": {
     "passaporto": "bf84a728c4cdbbd85e15a117cd323fc5840ab8e1c3b0e0fedc6c8f1005aa8600",
-    "visto": "0aba9b4da9933a73c8fa60a3da94a2af4f0e81af514fadd47706bab3fc47e3b8",
-    "primo_piano": "18a9f926de809afc231fcabf76bd7ddd62adff897a5919c6943705db982059dd"
+    "visto": "1f57f7335d7612a4ef0d75fb425d3140a059ff091268a324193b0dd251aec2f3",
+    "primo_piano": "d726f21a03993b7782f8ad04f6116cfc5a7e4c02061f18e32adc6c3a1a797cb1"
    },
    "documento": {
     "esito": "passaporto",
@@ -14196,8 +14205,17 @@
     "oltre_soggiorno": false
    },
    "visto": {
-    "esito": null,
-    "motivo": "Il riquadro “In primo piano” della scheda dice che il visto è necessario: leggi la scheda."
+    "campo": "visto",
+    "turismo": true,
+    "esito": "non_necessario",
+    "citazione": "Non necessario, per motivi turistici, per soggiorni fino a 90 giorni e con possibilità di proroga di ulteriori 3 mesi.",
+    "durata": null,
+    "formalita": [],
+    "consigli": false,
+    "registrazione_locale": false,
+    "tasse": false,
+    "altri_casi": false,
+    "obblighi_pp": []
    }
   },
   {
@@ -14354,15 +14372,19 @@
    "nome_fonte": "Zambia",
    "url": "https://www.viaggiaresicuri.it/find-country/country/ZMB",
    "api": "https://www.viaggiaresicuri.it/schede_paese/ZMB.json",
-   "aggiornata": "2026-03-27",
+   "aggiornata": "2026-11-18",
    "cronologia": [
+    {
+     "data": "2026-11-18",
+     "nota": "Revisione generale"
+    },
     {
      "data": "2026-03-27",
      "nota": "Sicurezza > Avvertenze"
     },
     {
      "data": "2025-12-10",
-     "nota": "Revisione generale Scheda"
+     "nota": "Revisione generale"
     },
     {
      "data": "2025-08-04",
@@ -14375,15 +14397,11 @@
     {
      "data": "2024-11-19",
      "nota": "Situazione Sanitaria (Malattie presenti)"
-    },
-    {
-     "data": "2024-08-09",
-     "nota": "Informazioni Generali e Sicurezza (avvertenze)"
     }
    ],
    "impronte": {
     "passaporto": "a6284b61e70639b9cf58f31fe2aad85c29dd6df9e269eefe77131fd15c24d38b",
-    "visto": "db4832d8472632c6a3f44da94c5bbce609875c59a96bdb29dceddb1b076b3ac1",
+    "visto": "fd537b3e50ade54f388dcfefed365d4b053c2e0a006df16c3fb4f6fe411345c9",
     "primo_piano": "fd68a4757a12b4544f36ab66109794edad84c606a589a9de213b275de3894cd9"
    },
    "documento": {

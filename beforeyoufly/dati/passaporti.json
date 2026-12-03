@@ -3,7 +3,7 @@
  "fonte_url": "https://www.gov.uk/api/content/foreign-travel-advice",
  "licenza": "Open Government Licence v3.0",
  "licenza_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
- "controllato_il": "2026-11-04",
+ "controllato_il": "2026-12-03",
  "pagine_indice": 226,
  "paesi": [
   {
@@ -67,10 +67,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/albania",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/albania/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/albania",
-   "aggiornata": "2026-10-15",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-10-15",
-    "nota": "New information about demonstrations in Tirana ('Warnings and insurance' page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -241,10 +241,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/andorra",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/andorra/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/andorra",
-   "aggiornata": "2025-12-10",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2025-12-10",
-    "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -1038,10 +1038,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/austria",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/austria/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/austria",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -1302,94 +1302,15 @@
    }
   },
   {
-   "slug": "bahamas",
-   "nome": "Bahamas",
-   "url": "https://www.gov.uk/foreign-travel-advice/bahamas",
-   "url_ingresso": "https://www.gov.uk/foreign-travel-advice/bahamas/entry-requirements",
-   "api": "https://www.gov.uk/api/content/foreign-travel-advice/bahamas",
-   "aggiornata": "2026-05-28",
-   "ultimo_cambio": {
-    "data": "2026-05-28",
-    "nota": "New information about Ebola screening when arriving in country ('Entry requirements' page)."
-   },
-   "cambi_ingresso": [
-    {
-     "data": "2026-05-28",
-     "nota": "New information about Ebola screening when arriving in country ('Entry requirements' page)."
-    },
-    {
-     "data": "2025-12-10",
-     "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
-    },
-    {
-     "data": "2022-09-28",
-     "nota": "Updated information on entry requirements ('Coronavirus' and 'Entry requirements' pages)."
-    },
-    {
-     "data": "2022-06-16",
-     "nota": "Updated information on the removal of the Travel Health Visa and COVID-19 testing requirements for all vaccinated travellers to The Bahamas, effective  from 19 June 2022 (‘Entry requirements' page)"
-    },
-    {
-     "data": "2022-04-08",
-     "nota": "Updated information on removal of inter-island COVID-19 testing requirements and relaxation of some other rules ('Travel in The Bahamas’, ‘Entry requirements' and ‘Safety and Security’ pages)"
-    }
-   ],
-   "titolo_sezione": "Passport validity requirements",
-   "testo": [
-    {
-     "t": "p",
-     "x": "To enter The Bahamas, your passport must have an ‘expiry date’ at least 6 months after the date you plan to leave."
-    }
-   ],
-   "regola": {
-    "condizioni": [
-     {
-      "base": "partenza",
-      "n": 6,
-      "u": "m",
-      "op": ">="
-     }
-    ],
-    "emissione_anni": null,
-    "schengen": false,
-    "luogo_uscita": null,
-    "emissione_testo": null,
-    "consiglio": false,
-    "frase": "To enter The Bahamas, your passport must have an ‘expiry date’ at least 6 months after the date you plan to leave."
-   },
-   "stato": "auto",
-   "motivo": null,
-   "avvisi": [],
-   "altre_regole": [],
-   "pagine_bianche": null,
-   "visto": {
-    "titolo_sezione": "Visa requirements",
-    "testo": [
-     {
-      "t": "p",
-      "x": "You can usually stay in The Bahamas for up to 30 days without a visa. You can get extensions up to a maximum of 8 months. Penalties for overstaying include a fine, detention and deportation. The Bahamas High Commission lists more information about visas."
-     },
-     {
-      "t": "p",
-      "x": "If you arrive in The Bahamas from the USA, and you have an Electronic System for Travel Authorization (ESTA), the time you spend in The Bahamas counts towards the 90 days you have on your ESTA. If you are in any doubt about your US visa status, ask the US Immigration and Naturalization Service or any US diplomatic mission before starting your return journey."
-     }
-    ],
-    "frase": "You can usually stay in The Bahamas for up to 30 days without a visa.",
-    "schema": null,
-    "sintesi": null,
-    "motivo": "The first FCDO sentence has conditions we do not summarise."
-   }
-  },
-  {
    "slug": "bahrain",
    "nome": "Bahrain",
    "url": "https://www.gov.uk/foreign-travel-advice/bahrain",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/bahrain/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/bahrain",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page) ."
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -1744,10 +1665,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/belarus",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/belarus/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/belarus",
-   "aggiornata": "2026-09-10",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-09-10",
-    "nota": "Updated information on buying flight tickets if the journey is starting in, or within, Russia ('Safety and security’ page)"
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -1847,10 +1768,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/belgium",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/belgium/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/belgium",
-   "aggiornata": "2026-10-17",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-10-17",
-    "nota": "Additional information on demonstrations and strikes (Safety and security)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -1982,10 +1903,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/belize",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/belize/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/belize",
-   "aggiornata": "2026-06-12",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-06-12",
-    "nota": "Removal of information about the State of Emergency, which has now ended ('Warnings and insurance' page)."
+    "data": "2026-12-02",
+    "nota": "Removal of information following the end of a 30-day State of Emergency, as announced by the Government of Belize ('Warnings and insurance' page)."
    },
    "cambi_ingresso": [
     {
@@ -2388,10 +2309,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/bolivia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/bolivia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/bolivia",
-   "aggiornata": "2026-09-22",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-09-22",
-    "nota": "Updated information about the State of Emergency ('Warnings and insurance' page)."
+    "data": "2026-12-02",
+    "nota": "Addition of information about an ongoing public transport strike ('Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -2467,10 +2388,10 @@
   },
   {
    "slug": "bonaire-st-eustatius-saba",
-   "nome": "Bonaire/St Eustatius/Saba",
-   "url": "https://www.gov.uk/foreign-travel-advice/bonaire-st-eustatius-saba",
-   "url_ingresso": "https://www.gov.uk/foreign-travel-advice/bonaire-st-eustatius-saba/entry-requirements",
-   "api": "https://www.gov.uk/api/content/foreign-travel-advice/bonaire-st-eustatius-saba",
+   "nome": "Bonaire/Sint Eustatius/Saba",
+   "url": "https://www.gov.uk/foreign-travel-advice/bonaire-sint-eustatius-saba",
+   "url_ingresso": "https://www.gov.uk/foreign-travel-advice/bonaire-sint-eustatius-saba/entry-requirements",
+   "api": "https://www.gov.uk/api/content/foreign-travel-advice/bonaire-sint-eustatius-saba",
    "aggiornata": "2025-12-10",
    "ultimo_cambio": {
     "data": "2025-12-10",
@@ -2535,14 +2456,14 @@
     "testo": [
      {
       "t": "p",
-      "x": "You can stay in Bonaire, St Eustatius and Saba for up to 3 months per island without a visa."
+      "x": "You can stay in Bonaire, Sint Eustatius and Saba for up to 3 months per island without a visa."
      },
      {
       "t": "p",
       "x": "For more information about visas and other entry requirements, contact the Netherlands Embassy or check Netherlands Worldwide."
      }
     ],
-    "frase": "You can stay in Bonaire, St Eustatius and Saba for up to 3 months per island without a visa.",
+    "frase": "You can stay in Bonaire, Sint Eustatius and Saba for up to 3 months per island without a visa.",
     "schema": null,
     "sintesi": null,
     "motivo": "The first FCDO sentence has conditions we do not summarise."
@@ -2554,10 +2475,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/bosnia-and-herzegovina/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/bosnia-and-herzegovina",
-   "aggiornata": "2026-08-13",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-13",
-    "nota": "New information on wait times if travelling to and from the Schengen area from Bosnia and Herzegovina. New information that the border crossing at Gradiška has been relocated to a new facility ('Warnings and insurance' page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -2681,12 +2602,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/botswana",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/botswana/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/botswana",
-   "aggiornata": "2026-06-01",
+   "aggiornata": "2026-11-06",
    "ultimo_cambio": {
-    "data": "2026-06-01",
-    "nota": "New information about entry requirements for those entering from Ebola-affected regions ('Entry requirements' page)."
+    "data": "2026-11-06",
+    "nota": "Updated information about the documents needed when travelling with children (see 'Travelling with children' on the 'Entry requirements' page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-06",
+     "nota": "Updated information about the documents needed when travelling with children (see 'Travelling with children' on the 'Entry requirements' page)."
+    },
     {
      "data": "2026-06-01",
      "nota": "New information about entry requirements for those entering from Ebola-affected regions ('Entry requirements' page)."
@@ -2702,10 +2627,6 @@
     {
      "data": "2022-03-28",
      "nota": "Republished following a review of information in the 'Entry requirements' section."
-    },
-    {
-     "data": "2022-03-22",
-     "nota": "Change of COVID-19 entry restrictions for Botswana with effect from 18 March 2022. ('Coronavirus' and 'Entry requirements' pages)"
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -2765,11 +2686,19 @@
      },
      {
       "t": "p",
-      "x": "You must have an original or certified copy of the full birth certificate of any child aged 17 or under when you enter or leave the country."
+      "x": "You must carry the original or a certified copy of the full birth certificate for any child aged 17 or under entering or leaving Botswana."
      },
      {
       "t": "p",
-      "x": "Any parent not present must sign an affidavit giving their consent for the child to travel. For more information contact the Botswana High Commission in the UK."
+      "x": "If a child is travelling with only one parent, with a guardian or another adult, or alone, carry the required parental consent or documents showing authority to travel. If parental consent is required, also carry a certified copy of the consenting parent’s passport or identity document."
+     },
+     {
+      "t": "p",
+      "x": "You can use GOV.UK guidance to find a notary in the UK. In Botswana, police stations can help with affidavits of consent. You can also use Find a professional service abroad to find an English-speaking lawyer."
+     },
+     {
+      "t": "p",
+      "x": "For more information, contact the Botswana High Commission in the UK."
      }
     ],
     "frase": "You can visit Botswana for up to 90 days without a visa.",
@@ -2784,10 +2713,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/brazil",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/brazil/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/brazil",
-   "aggiornata": "2026-10-28",
+   "aggiornata": "2026-11-17",
    "ultimo_cambio": {
-    "data": "2026-10-28",
-    "nota": "Removal of information about elections ('Warnings and insurance' and 'Safety and security' pages)."
+    "data": "2026-11-17",
+    "nota": "New information about the risk of extreme weather due to the El Niño climate event (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -3153,10 +3082,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/bulgaria",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/bulgaria/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/bulgaria",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -3478,10 +3407,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/cambodia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/cambodia",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "New information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-11-18",
+    "nota": "New information about cannabis and drug offences (‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -3627,12 +3556,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/cameroon",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/cameroon/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/cameroon",
-   "aggiornata": "2026-02-09",
+   "aggiornata": "2026-11-06",
    "ultimo_cambio": {
-    "data": "2026-02-09",
-    "nota": "FCDO no longer advises against all but essential travel  to the majority of Adamawa Region. FCDO continues to advise against all but essential or all travel to parts of Cameroon."
+    "data": "2026-11-06",
+    "nota": "New information about the introduction of health screening on arrival at Nsimalen International Airport and Douala International Airport ('Entry requirements' page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-06",
+     "nota": "New information about the introduction of health screening on arrival at Nsimalen International Airport and Douala International Airport ('Entry requirements' page)."
+    },
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
@@ -3648,10 +3581,6 @@
     {
      "data": "2023-01-10",
      "nota": "Updated information on testing/screening on arrival at Yaoundé and Douala international airports ('Entry requirements' page)."
-    },
-    {
-     "data": "2022-12-21",
-     "nota": "Updated information on COVID-19 vaccination and entry requirements ('Entry requirements' page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -4203,10 +4132,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/chile",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/chile/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/chile",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-11-30",
    "ultimo_cambio": {
-    "data": "2026-10-09",
-    "nota": "Information on heavy rain and severe mudslides in eastern Santiago ('Warnings and insurance’ page)."
+    "data": "2026-11-30",
+    "nota": "Addition of information about El Niño weather alert (‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -4286,12 +4215,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/china",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/china/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/china",
-   "aggiornata": "2026-08-27",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-08-27",
-    "nota": "\"Updated information on Warnings and insurance\""
+    "data": "2026-12-02",
+    "nota": "Updated information about visa requirements, including the extension of the visa free policy for entry to China up until the end of 2028 ('Entry requirements' page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-12-02",
+     "nota": "Updated information about visa requirements, including the extension of the visa free policy for entry to China up until the end of 2028 ('Entry requirements' page)."
+    },
     {
      "data": "2026-08-10",
      "nota": "Updated information about visa requirements ('Entry requirements' page)."
@@ -4307,10 +4240,6 @@
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
-    },
-    {
-     "data": "2025-10-27",
-     "nota": "Updated information about visa requirements in China ('Entry requirements'  page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -4350,7 +4279,7 @@
     "testo": [
      {
       "t": "p",
-      "x": "Until 31 December 2026, you can enter China visa free for stays of up to 30 days for business, tourism, family or friend visits or transit."
+      "x": "Until 31 December 2028, you can enter China visa free for stays of up to 30 days for business, tourism, family or friend visits or transit."
      },
      {
       "t": "p",
@@ -4413,7 +4342,7 @@
       "x": "Teachers have been detained and deported for working on the wrong visa. It is your responsibility to check you’re working on the correct visa."
      }
     ],
-    "frase": "Until 31 December 2026, you can enter China visa free for stays of up to 30 days for business, tourism, family or friend visits or transit.",
+    "frase": "Until 31 December 2028, you can enter China visa free for stays of up to 30 days for business, tourism, family or friend visits or transit.",
     "schema": null,
     "sintesi": null,
     "motivo": "The first FCDO sentence has conditions we do not summarise."
@@ -4425,10 +4354,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/colombia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/colombia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/colombia",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-11-23",
    "ultimo_cambio": {
-    "data": "2026-10-30",
-    "nota": "New information about the the temporary deployment of security forces in the city of Cucuta (‘Warnings and Insurance’ page)."
+    "data": "2026-11-23",
+    "nota": "Removal of information about the the temporary deployment of security forces in the city of Cucuta (‘Warnings and Insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -4511,10 +4440,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/comoros",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/comoros/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/comoros",
-   "aggiornata": "2025-12-10",
+   "aggiornata": "2026-11-25",
    "ultimo_cambio": {
-    "data": "2025-12-10",
-    "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
+    "data": "2026-11-25",
+    "nota": "Updated information about political situation, religion and sea travel (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -4884,10 +4813,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/croatia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/croatia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/croatia",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -5247,10 +5176,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/cyprus",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/cyprus/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/cyprus",
-   "aggiornata": "2026-08-14",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-14",
-    "nota": "New information about fertility treatment (‘Safety and security’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -5462,10 +5391,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/czechia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/czechia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/czechia",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -5597,12 +5526,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/cote-d-ivoire/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/cote-d-ivoire",
-   "aggiornata": "2026-05-29",
+   "aggiornata": "2026-11-09",
    "ultimo_cambio": {
-    "data": "2026-05-29",
-    "nota": "Addition of information about heightened health screening measures for those entering Côte d'Ivoire from Ebola-affected regions ('Entry requirements' page)."
+    "data": "2026-11-09",
+    "nota": "New information about Ebola screening and health declarations when arriving in country (‘Entry requirements’ page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-09",
+     "nota": "New information about Ebola screening and health declarations when arriving in country (‘Entry requirements’ page)."
+    },
     {
      "data": "2026-05-29",
      "nota": "Addition of information about heightened health screening measures for those entering Côte d'Ivoire from Ebola-affected regions ('Entry requirements' page)."
@@ -5618,10 +5551,6 @@
     {
      "data": "2022-10-25",
      "nota": "Updated information on the Declaration of Travel by Air formand an increased number of dengue fever in Abidjan ('Entry requirements' and 'Health' pages)."
-    },
-    {
-     "data": "2022-07-01",
-     "nota": "Updated information on entry requirements and  a small localised outbreak of dengue fever in a part of Abidjan ('Entry requirements' and 'Health' pages)"
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -5791,10 +5720,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/denmark",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/denmark/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/denmark",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -6196,10 +6125,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/ecuador",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/ecuador/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/ecuador",
-   "aggiornata": "2026-11-01",
+   "aggiornata": "2026-11-20",
    "ultimo_cambio": {
-    "data": "2026-11-01",
-    "nota": "Updated information about heavy rain and flooding on Santa Cruz Island, Galapagos. (Warnings and insurance)"
+    "data": "2026-11-20",
+    "nota": "Updated information following the Ecuadorean government extending the state of emergency for a further 30 days, and updated information about drug-assisted robbery ('Warnings and insurance' and 'Safety and security' pages)."
    },
    "cambi_ingresso": [
     {
@@ -6494,12 +6423,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/el-salvador",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/el-salvador/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/el-salvador",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-05",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "New information about Ebola-related health measures and quarantine requirements for some travellers (‘Entry requirements’ page)."
+    "data": "2026-11-05",
+    "nota": "Updated information about visa requirements when travelling between El Salvador, Guatemala, Honduras and Nicaragua ('Entry requirements' page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-05",
+     "nota": "Updated information about visa requirements when travelling between El Salvador, Guatemala, Honduras and Nicaragua ('Entry requirements' page)."
+    },
     {
      "data": "2026-10-27",
      "nota": "New information about Ebola-related health measures and quarantine requirements for some travellers (‘Entry requirements’ page)."
@@ -6515,10 +6448,6 @@
     {
      "data": "2023-05-23",
      "nota": "Getting a new entry immigration stamp if issued an Emergency Travel Document whilst in El Salvador ('Entry requirements' page)."
-    },
-    {
-     "data": "2023-01-17",
-     "nota": "Updated information on State of Exception, Seismic Activity, Entry Requirements and Political Situation (‘Summary’, 'Safety and security’, ‘Entry requirements’, and ‘Natural disasters’ pages)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -6582,11 +6511,15 @@
      },
      {
       "t": "p",
-      "x": "You can travel between El Salvador, Guatemala, and Nicaragua for up to 90 days without a visa. The CA-4 Agreement also includes Honduras, however British Nationals must have a visa to visit Honduras. If you’re entering Honduras, read the entry requirements. Read the travel advice for:"
+      "x": "You can travel between El Salvador, Guatemala, Honduras and Nicaragua for up to 90 days without a visa. Read the travel advice for:"
      },
      {
       "t": "li",
       "x": "Guatemala"
+     },
+     {
+      "t": "li",
+      "x": "Honduras"
      },
      {
       "t": "li",
@@ -6716,10 +6649,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/eritrea",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/eritrea/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/eritrea",
-   "aggiornata": "2026-10-12",
+   "aggiornata": "2026-11-09",
    "ultimo_cambio": {
-    "data": "2026-10-12",
-    "nota": "Addition of information about the temporary withdrawal of dependants of British Embassy staff from Eritrea (‘Warnings and insurance’ page)."
+    "data": "2026-11-09",
+    "nota": "Removal of information about the temporary withdrawal of dependants of British Embassy staff from Eritrea ('Warnings and insurance' page)."
    },
    "cambi_ingresso": [
     {
@@ -6791,12 +6724,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/estonia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/estonia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/estonia",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-30",
+     "nota": "New information about the closure of Estonia’s border with Russia and updated information about drone incidents (‘Entry requirements’ and ‘Safety and security’ pages)."
+    },
     {
      "data": "2026-08-11",
      "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
@@ -6812,10 +6749,6 @@
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
-    },
-    {
-     "data": "2025-10-06",
-     "nota": "Updated with information about the new Entry/Exit System (EES) which will start to be rolled out on 12 October to people travelling into the EU (‘Entry requirements’ page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -6926,12 +6859,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/eswatini",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/eswatini/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/eswatini",
-   "aggiornata": "2025-12-10",
+   "aggiornata": "2026-11-09",
    "ultimo_cambio": {
-    "data": "2025-12-10",
-    "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
+    "data": "2026-11-09",
+    "nota": "Updated information about visa requirements, LGBT+ travellers, road travel and conditions and the health risks you’ll face in Eswatini (‘Entry requirements’, ‘Safety and security’ and ‘Health’ pages)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-09",
+     "nota": "Updated information about visa requirements, LGBT+ travellers, road travel and conditions and the health risks you’ll face in Eswatini (‘Entry requirements’, ‘Safety and security’ and ‘Health’ pages)."
+    },
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
@@ -6947,10 +6884,6 @@
     {
      "data": "2021-01-13",
      "nota": "New information on entry requirements to Eswatini; visitors arriving into the UK who have been in or transited through Eswatini in the previous 10 days will not be permitted entry. British and Irish citizens, and third country nationals with residence rights in the UK arriving in the UK from Eswatini, will need to self-isolate on their return. The South African Government has closed the land borders between South Africa and neighbouring countries until 15 February 2021. ('Summary', 'Coronavirus' and 'Entry requirements' pages)"
-    },
-    {
-     "data": "2020-10-16",
-     "nota": "Update to information on entry requirements for Eswatini ('Entry requirements' page)"
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -7002,7 +6935,7 @@
      },
      {
       "t": "p",
-      "x": "Check the stamp in your passport has the correct date. If you do not have the correct dates, the Eswatini authorities may stop you from re-entering the country for up to a year."
+      "x": "Check the stamp in your passport has the correct date. This is recommended to ensure you stay within your 30-day limit."
      }
     ],
     "frase": "You can visit Eswatini without a visa for up to 30 days.",
@@ -7017,10 +6950,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/ethiopia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/ethiopia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/ethiopia",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-11-30",
    "ultimo_cambio": {
-    "data": "2026-10-30",
-    "nota": "Update on areas that the FCDO advise against all travel to within 10km of the border with Kenya (Warnings and Insurance page)"
+    "data": "2026-11-30",
+    "nota": "FCDO now advises against all travel to within 10km of the border with Kenya, including Moyale town, and advises against all but essential travel to all of Borena. FCDO continues to advise against all travel and all but essential travel to other parts of Ethiopia (‘Warnings and insurance’ and ‘Regional risks’ pages)."
    },
    "cambi_ingresso": [
     {
@@ -7211,10 +7144,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/federated-states-of-micronesia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/federated-states-of-micronesia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/federated-states-of-micronesia",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -7298,10 +7231,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/fiji",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/fiji/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/fiji",
-   "aggiornata": "2026-08-10",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-08-10",
-    "nota": "Removal of information about Tropical Cyclone Vaianu (‘Warnings and Insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -7389,10 +7322,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/finland",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/finland/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/finland",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about drone activity and emergency alerts in Finland (see ‘Drone activity’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -7528,10 +7461,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/france",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/france/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/france",
-   "aggiornata": "2026-10-22",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-10-22",
-    "nota": "Updated information about demonstrations (‘Warnings and insurance’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -7960,10 +7893,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/georgia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/georgia",
-   "aggiornata": "2026-09-15",
+   "aggiornata": "2026-11-12",
    "ultimo_cambio": {
-    "data": "2026-09-15",
-    "nota": "Updated information about the political situation and driving conditions ('Safety and security' page)."
+    "data": "2026-11-12",
+    "nota": "Updated information about the political situation ('Safety and security' page)."
    },
    "cambi_ingresso": [
     {
@@ -8063,10 +7996,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/germany",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/germany/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/germany",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -8382,10 +8315,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/greece",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/greece/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/greece",
-   "aggiornata": "2026-11-03",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-11-03",
-    "nota": "New information about winter weather in Greece, including flash flooding ('Warnings and insurance' page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -8699,12 +8632,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/guatemala",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/guatemala/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/guatemala",
-   "aggiornata": "2026-08-13",
+   "aggiornata": "2026-11-16",
    "ultimo_cambio": {
-    "data": "2026-08-13",
-    "nota": "Removal of information about Fuego volcanic activity ('Warnings and insurance' page)."
+    "data": "2026-11-16",
+    "nota": "New information about a State of Emergency in Zacapa and Izabal ('Warnings and insurance' page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-05",
+     "nota": "Updated information about visa requirements when travelling between Guatemala, El Salvador, Honduras and Nicaragua ('Entry requirements' page)."
+    },
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
@@ -8720,10 +8657,6 @@
     {
      "data": "2023-05-26",
      "nota": "New information about getting an immigration stamp if issued an Emergency Travel Document whilst in Guatemala ('Entry requirements' page), and what to do in case of an Earthquake ( ‘Natural Disasters’ page)."
-    },
-    {
-     "data": "2022-08-22",
-     "nota": "State of Siege and State of Calamity ended; local authorities change measures against COVID-19 (‘ Summary’ ‘Safety and Security (Local Travel)’  and 'Entry requirements' pages)"
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -9142,12 +9075,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/honduras",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/honduras/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/honduras",
-   "aggiornata": "2026-07-29",
+   "aggiornata": "2026-11-05",
    "ultimo_cambio": {
-    "data": "2026-07-29",
-    "nota": "This travel advice has been reviewed for accuracy with minor updates made throughout, including updated information on airport tax, crime and violent attacks against vehicles ('Safety and security' page)."
+    "data": "2026-11-05",
+    "nota": "Updated information about visa requirements, including British citizens now being able to visit Honduras for up to 90 days without a visa ('Entry requirements' page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-05",
+     "nota": "Updated information about visa requirements, including British citizens now being able to visit Honduras for up to 90 days without a visa ('Entry requirements' page)."
+    },
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
@@ -9163,10 +9100,6 @@
     {
      "data": "2024-08-15",
      "nota": "From August  2024, you must have a visa to visit Honduras('Entry requirements' page)."
-    },
-    {
-     "data": "2024-07-17",
-     "nota": "From 15 August British Nationals will require a visa to enter Honduras (‘Entry requirements’ page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -9202,31 +9135,23 @@
     "testo": [
      {
       "t": "p",
-      "x": "You must have a visa to visit Honduras."
+      "x": "British citizens can visit Honduras for up to 90 days without a visa."
      },
      {
       "t": "p",
-      "x": "However, passengers of cruise ships are permitted to enter Honduras under a “short pass”. This allows passengers to disembark during the hours the ship is docked in Honduras (usually less than a day). If passengers remain in Honduras beyond the hours of docking a visa will be required. Check with your cruise line or with your nearest Honduran Embassy for further information."
+      "x": "This visa exemption for British citizens took effect on 31 October 2026. Contact the Honduran Embassy in the UK for further information on entry requirements."
+     },
+     {
+      "t": "p",
+      "x": "If you overstay the 90 days, you may have to pay a fine before leaving Honduras. Contact the Honduran National Institute of Migration for information on overstaying or extending your stay."
      },
      {
       "t": "h3",
-      "x": "Applying for a visa"
+      "x": "Applying for or extending your stay"
      },
      {
       "t": "p",
-      "x": "Find out how to apply for a Honduran visa (Spanish language website - with English instructions on visa application process) in London from the Honduran Embassy."
-     },
-     {
-      "t": "p",
-      "x": "If you are not in the UK, contact the nearest Honduras Embassy for information and instructions about how to apply for a visa. You can also contact the National Institute of Migration (Spanish language website)."
-     },
-     {
-      "t": "p",
-      "x": "To work, study or for business travel, you must meet the Honduran government’s entry requirements. Check which type of visa or work permit you need with the Honduran Embassy (Spanish language website)."
-     },
-     {
-      "t": "p",
-      "x": "If you overstay, you may get a fine that you must pay before you leave Honduras. For information on how to extend your stay or pay a fine, contact the National Institute of Migration (Spanish language website)."
+      "x": "To stay longer than 90 days, including to work, study or for business, you must meet the Honduran government’s entry requirements. Check what type of visa or work permit you need with the Honduran Embassy in the UK."
      },
      {
       "t": "p",
@@ -9241,10 +9166,10 @@
       "x": "You can apply at an immigration office to extend your stay."
      }
     ],
-    "frase": "You must have a visa to visit Honduras.",
-    "schema": "visto_richiesto",
-    "sintesi": "You need a visa to visit Honduras",
-    "motivo": null
+    "frase": "British citizens can visit Honduras for up to 90 days without a visa.",
+    "schema": null,
+    "sintesi": null,
+    "motivo": "The first FCDO sentence does not match a pattern we summarise."
    }
   },
   {
@@ -9336,10 +9261,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/hungary",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/hungary/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/hungary",
-   "aggiornata": "2026-09-23",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-09-23",
-    "nota": "Removal of information about restrictions to LGBT+ marches and events ('Safety and security' page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -9479,10 +9404,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/iceland",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/iceland/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/iceland",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -9777,10 +9702,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/indonesia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/indonesia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/indonesia",
-   "aggiornata": "2026-09-18",
+   "aggiornata": "2026-12-03",
    "ultimo_cambio": {
-    "data": "2026-09-18",
-    "nota": "FCDO no longer advises against all travel to volcanoes in Indonesia and will no longer advise against all travel in the event of future volcanic eruptions. FCDO have added new information about volcanoes in Indonesia, including information from the local authorities who enforce exclusion zones on a number of volcanically active sites (See ‘Warnings and insurance’ and ‘Safety and security’ pages)."
+    "data": "2026-12-03",
+    "nota": "Reports of protests and travel disruption in the Papua region (Warnings and insurance)"
    },
    "cambi_ingresso": [
     {
@@ -9964,10 +9889,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/iran",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/iran/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/iran",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about Regional tensions (‘Warnings and insurance’ page)"
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -10095,9 +10020,9 @@
    "url": "https://www.gov.uk/foreign-travel-advice/iraq",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/iraq/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/iraq",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
+    "data": "2026-11-18",
     "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
@@ -10182,10 +10107,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/ireland",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/ireland",
-   "aggiornata": "2026-09-04",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-09-04",
-    "nota": "Addition of information about ID requirements for travel between the UK and Ireland under the Common Travel Area (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -10258,10 +10183,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/israel",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/israel/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/israel",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about Regional tensions (‘Warnings and insurance’ page)"
+    "data": "2026-12-01",
+    "nota": "Updated information about location of recent violent incidents (‘Regional risks’ page)."
    },
    "cambi_ingresso": [
     {
@@ -10337,10 +10262,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/italy",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/italy/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/italy",
-   "aggiornata": "2026-11-03",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-11-03",
-    "nota": "Removal of information about national strike."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -10563,12 +10488,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/japan",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/japan/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/japan",
-   "aggiornata": "2026-08-28",
+   "aggiornata": "2026-11-30",
    "ultimo_cambio": {
-    "data": "2026-08-28",
-    "nota": "Addition of information about flooding and heavy rain ('Safety and security' page)."
+    "data": "2026-11-30",
+    "nota": "Updated information about pre-registering for immigration clearance and customs declaration (see ‘Visa requirements’ on 'Entry requirements’ page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-30",
+     "nota": "Updated information about pre-registering for immigration clearance and customs declaration (see ‘Visa requirements’ on 'Entry requirements’ page)."
+    },
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
@@ -10584,10 +10513,6 @@
     {
      "data": "2023-04-04",
      "nota": "Information on passengers arriving from China being required to submit either a certificate showing a negative result of an approved COVID-19 test conducted within 72 hours prior to departure or provide proof of being triple-vaccinated against COVID-19 ('Entry requirements' page). \r\n\r\nUpdated information on what to do if you think you have Covid-19 symptoms ('Coronavirus' page)."
-    },
-    {
-     "data": "2023-03-07",
-     "nota": "Updated information about travelling to Japan from China ('Entry requirements' page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -10627,6 +10552,10 @@
      },
      {
       "t": "p",
+      "x": "Pre-registration for immigration clearance and customs declaration can be completed online. For information, see Visit Japan Web."
+     },
+     {
+      "t": "p",
       "x": "If you need a multiple-entry visa, you must ask the immigration officials when you arrive."
      },
      {
@@ -10658,10 +10587,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/jordan",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/jordan/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/jordan",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)."
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions, demonstrations and mass gatherings, and incidents of terrorism (‘Warnings and insurance’ and ‘Safety and security’ pages)."
    },
    "cambi_ingresso": [
     {
@@ -10858,10 +10787,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/kenya",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/kenya/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/kenya",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-11-06",
    "ultimo_cambio": {
-    "data": "2026-10-30",
-    "nota": "Updated information about the Kenya-Ethiopia border (‘Regional risks’ page)."
+    "data": "2026-11-06",
+    "nota": "FCDO now advises against all but essential travel to Moyale Town and up to 5km around it, including to the border with Ethiopia. Updated information about the Kenya-Ethiopia border ('Warnings and insurance' and 'Regional risks' pages)."
    },
    "cambi_ingresso": [
     {
@@ -10941,10 +10870,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/kiribati",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/kiribati/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/kiribati",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -11020,10 +10949,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/kosovo",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/kosovo/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/kosovo",
-   "aggiornata": "2026-09-23",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-09-23",
-    "nota": "Updated information about large gatherings in Pristina and other urban areas of Kosovo (‘Warnings and insurance’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -11103,10 +11032,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/kuwait",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/kuwait/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/kuwait",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)."
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -11349,10 +11278,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/laos",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/laos/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/laos",
-   "aggiornata": "2026-08-13",
+   "aggiornata": "2026-11-19",
    "ultimo_cambio": {
-    "data": "2026-08-13",
-    "nota": "Updated information on flooding risks during periods of heavy rain (‘Safety and security’ page)."
+    "data": "2026-11-19",
+    "nota": "Updated information about the Laos legal system and the consequences of illegal drugs in Laos (See ‘Legal system’ and ‘Illegal drugs and the death penalty’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -11482,10 +11411,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/latvia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/latvia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/latvia",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about drone activity and emergency alerts in Latvia (see ‘Drone activity’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -11819,12 +11748,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/liberia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/liberia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/liberia",
-   "aggiornata": "2026-05-27",
+   "aggiornata": "2026-11-11",
    "ultimo_cambio": {
-    "data": "2026-05-27",
-    "nota": "Addition of information about heightened health screening measures for travellers arriving into Liberia (‘Entry requirements’ page)."
+    "data": "2026-11-11",
+    "nota": "Updated information about heightened health screening measures for travellers arriving into Liberia (See 'Ebola screening' on the ‘Entry requirements’ page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-11",
+     "nota": "Updated information about heightened health screening measures for travellers arriving into Liberia (See 'Ebola screening' on the ‘Entry requirements’ page)."
+    },
     {
      "data": "2026-05-27",
      "nota": "Addition of information about heightened health screening measures for travellers arriving into Liberia (‘Entry requirements’ page)."
@@ -11840,10 +11773,6 @@
     {
      "data": "2023-05-19",
      "nota": "Updated information on COVID-19 testing for departing travellers; Travel in Liberia; Healthcare in Liberia; Entry requirements ('Coronavirus' and 'Entry requirements' pages)."
-    },
-    {
-     "data": "2022-07-11",
-     "nota": "Updated information on international travel and Liberia’s entry requirements  ('Coronavirus' and 'Entry requirements' pages)"
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -12112,10 +12041,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/lithuania",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/lithuania/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/lithuania",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about drone activity and emergency alerts in Lithuania (see ‘Drone activity’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -12255,10 +12184,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/luxembourg",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/luxembourg/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/luxembourg",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -12497,12 +12426,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/madagascar",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/madagascar/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/madagascar",
-   "aggiornata": "2026-11-03",
+   "aggiornata": "2026-11-16",
    "ultimo_cambio": {
-    "data": "2026-11-03",
-    "nota": "Updated information about Ebola including entry requirements and health screening (‘Entry requirements’ page)."
+    "data": "2026-11-16",
+    "nota": "New information on the presence of ‘Africa Corps’ in Madagascar (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-11",
+     "nota": "Updated information about Ebola including entry requirements and health screening (‘Entry requirements’ page)."
+    },
     {
      "data": "2026-11-03",
      "nota": "Updated information about Ebola including entry requirements and health screening (‘Entry requirements’ page)."
@@ -12518,10 +12451,6 @@
     {
      "data": "2024-02-29",
      "nota": "Information on Cholera screenings at the airport (‘Entry requirements’ page)."
-    },
-    {
-     "data": "2022-10-19",
-     "nota": "Updated to reflect visa waivers for international travellers staying less than 15 days ('Entry requirements' page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -12600,12 +12529,20 @@
    "url": "https://www.gov.uk/foreign-travel-advice/malawi",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/malawi/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/malawi",
-   "aggiornata": "2026-10-20",
+   "aggiornata": "2026-11-26",
    "ultimo_cambio": {
-    "data": "2026-10-20",
-    "nota": "New information about foreign currency rules (‘Entry requirements’ page)."
+    "data": "2026-11-26",
+    "nota": "Removal of polio as a vaccine requirement when entering Malawi ('Entry requirements' page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-26",
+     "nota": "Removal of polio as a vaccine requirement when entering Malawi ('Entry requirements' page)."
+    },
+    {
+     "data": "2026-11-25",
+     "nota": "New information about Ebola screening (‘Entry requirements’ page)."
+    },
     {
      "data": "2026-10-20",
      "nota": "New information about foreign currency rules (‘Entry requirements’ page)."
@@ -12617,14 +12554,6 @@
     {
      "data": "2026-01-05",
      "nota": "New information about visa requirements when visiting Malawi (‘Entry requirements’ page)."
-    },
-    {
-     "data": "2025-12-10",
-     "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
-    },
-    {
-     "data": "2025-12-04",
-     "nota": "Addition of information that the Malawian government has announced a stop to visa-free entry. You might need a visa when you arrive. It is not clear when this will start ('Entry requirements' page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -12703,10 +12632,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/malaysia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/malaysia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/malaysia",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-11-18",
+    "nota": "New information about cannabis and drug offences (‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -12988,10 +12917,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/malta",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/malta/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/malta",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -13123,10 +13052,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/marshall-islands",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/marshall-islands/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/marshall-islands",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -13392,10 +13321,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/mauritius",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/mauritius/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/mauritius",
-   "aggiornata": "2026-10-19",
+   "aggiornata": "2026-11-26",
    "ultimo_cambio": {
-    "data": "2026-10-19",
-    "nota": "Updated information about local demonstrations and community unrest ('Safety and security' page)."
+    "data": "2026-11-26",
+    "nota": "Updated information about local demonstrations ('Safety and security' page)."
    },
    "cambi_ingresso": [
     {
@@ -13570,12 +13499,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/mexico",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/mexico/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/mexico",
-   "aggiornata": "2026-10-20",
+   "aggiornata": "2026-11-24",
    "ultimo_cambio": {
-    "data": "2026-10-20",
-    "nota": "Removal of information about Hurricane Trudy ('Warnings and insurance' page)."
+    "data": "2026-11-24",
+    "nota": "Updated information about travelling with children (‘Entry requirements’ page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-24",
+     "nota": "Updated information about travelling with children (‘Entry requirements’ page)."
+    },
     {
      "data": "2026-06-02",
      "nota": "Addition of  information about entry requirements for those entering from Ebola-affected regions ('Entry requirements' page)."
@@ -13591,10 +13524,6 @@
     {
      "data": "2023-04-19",
      "nota": "Updated information on Visa stamping ('Summary' and 'Entry requirements' page) and editorial changes throughout."
-    },
-    {
-     "data": "2022-10-05",
-     "nota": "Updated information on immigration documentation required for travel in Mexico ('Local laws and customs' and 'Entry requirements' pages)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -13672,10 +13601,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/moldova",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/moldova/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/moldova",
-   "aggiornata": "2026-11-04",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-11-04",
-    "nota": "This travel advice has been reviewed for accuracy with changes made throughout, including updated information about visa requirements, land border crossings, entering Moldova from Ukraine, political situation, humanitarian support workers, crime, using cameras, money and taxi's ('Entry requirements' and 'Safety and security' pages)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -13755,10 +13684,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/monaco",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/monaco/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/monaco",
-   "aggiornata": "2025-12-10",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2025-12-10",
-    "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -14001,10 +13930,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/montenegro",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/montenegro/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/montenegro",
-   "aggiornata": "2026-08-13",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-13",
-    "nota": "New information on wait times if travelling to and from the Schengen area from Montenegro and updated information about road travel and swimming safety ('Warnings and insurance' and ‘Safety and security’ pages)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -14619,14 +14548,14 @@
   },
   {
    "slug": "nauru",
-   "nome": "Nauru",
-   "url": "https://www.gov.uk/foreign-travel-advice/nauru",
-   "url_ingresso": "https://www.gov.uk/foreign-travel-advice/nauru/entry-requirements",
-   "api": "https://www.gov.uk/api/content/foreign-travel-advice/nauru",
-   "aggiornata": "2026-03-19",
+   "nome": "Naoero",
+   "url": "https://www.gov.uk/foreign-travel-advice/naoero",
+   "url_ingresso": "https://www.gov.uk/foreign-travel-advice/naoero/entry-requirements",
+   "api": "https://www.gov.uk/api/content/foreign-travel-advice/naoero",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -14646,7 +14575,7 @@
    "testo": [
     {
      "t": "p",
-     "x": "To enter Nauru, your passport must have an ‘expiry date’ at least 3 months after the date you arrive."
+     "x": "To enter Naoero, your passport must have an ‘expiry date’ at least 3 months after the date you arrive."
     }
    ],
    "regola": {
@@ -14663,7 +14592,7 @@
     "luogo_uscita": null,
     "emissione_testo": null,
     "consiglio": false,
-    "frase": "To enter Nauru, your passport must have an ‘expiry date’ at least 3 months after the date you arrive."
+    "frase": "To enter Naoero, your passport must have an ‘expiry date’ at least 3 months after the date you arrive."
    },
    "stato": "auto",
    "motivo": null,
@@ -14675,7 +14604,7 @@
     "testo": [
      {
       "t": "p",
-      "x": "You must have a visa to visit Nauru."
+      "x": "You must have a visa to visit Naoero."
      },
      {
       "t": "h3",
@@ -14683,12 +14612,12 @@
      },
      {
       "t": "p",
-      "x": "For details on how to apply, see the Nauru government’s visa requirements."
+      "x": "For details on how to apply, see the Naoero government’s visa requirements."
      }
     ],
-    "frase": "You must have a visa to visit Nauru.",
+    "frase": "You must have a visa to visit Naoero.",
     "schema": "visto_richiesto",
-    "sintesi": "You need a visa to visit Nauru",
+    "sintesi": "You need a visa to visit Naoero",
     "motivo": null
    }
   },
@@ -14813,10 +14742,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/netherlands",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/netherlands/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/netherlands",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -15152,12 +15081,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/nicaragua",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/nicaragua/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/nicaragua",
-   "aggiornata": "2025-12-10",
+   "aggiornata": "2026-11-05",
    "ultimo_cambio": {
-    "data": "2025-12-10",
-    "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
+    "data": "2026-11-05",
+    "nota": "Updated information on visa requirements when travelling between Nicaragua, El Salvador, Guatemala and Honduras ('Entry requirements' page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-05",
+     "nota": "Updated information on visa requirements when travelling between Nicaragua, El Salvador, Guatemala and Honduras ('Entry requirements' page)."
+    },
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
@@ -15173,10 +15106,6 @@
     {
      "data": "2023-08-03",
      "nota": "Information relating to the removal of all COVID-19 related travel restrictions in Nicaragua (‘Summary’, ‘Coronavirus’, and ‘Entry requirements’ page)."
-    },
-    {
-     "data": "2021-12-20",
-     "nota": "Update to information on the Central America Border Control Agreement ('Entry requirements' page)"
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -15217,30 +15146,6 @@
      {
       "t": "p",
       "x": "Check with your travel company or nearest Nicaraguan embassy what the policy is for entry at the Nicaraguan border."
-     },
-     {
-      "t": "h3",
-      "x": "Travelling between Nicaragua, El Salvador, Guatemala and Honduras"
-     },
-     {
-      "t": "p",
-      "x": "You can travel between Nicaragua, Guatemala, and El Salvador for up to 90 days without a visa. The CA-4 Agreement also includes Honduras, however British Nationals must have a visa to visit Honduras. If you’re entering Honduras, read the entry requirements. Read the travel advice for:"
-     },
-     {
-      "t": "li",
-      "x": "Guatemala"
-     },
-     {
-      "t": "li",
-      "x": "El Salvador"
-     },
-     {
-      "t": "p",
-      "x": "The 90-day period starts when you enter any of these countries and does not restart when you cross borders. You’ll have to go through immigration checks at borders. If you’re expelled from one of these countries, you’re also excluded from the other 3."
-     },
-     {
-      "t": "p",
-      "x": "In Nicaragua, you can extend your stay by up to 30 days by paying a fee before the 90 days expires. If you overstay, you may get a fine."
      }
     ],
     "frase": "You can visit Nicaragua for up to 90 days without a visa.",
@@ -15334,12 +15239,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/nigeria",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/nigeria/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/nigeria",
-   "aggiornata": "2026-10-28",
+   "aggiornata": "2026-11-10",
    "ultimo_cambio": {
-    "data": "2026-10-28",
-    "nota": "Updated information about Ebola screening and Healthcare in Nigeria (‘Entry requirements’ and ‘Health’ pages)."
+    "data": "2026-11-10",
+    "nota": "This travel advice has been reviewed for accuracy with changes made throughout, including on land borders, street and vehicle crime, withdrawing and exchanging money, financial scams, terrorism in Nigeria, kidnapping for ransom, transport risks, dangers at road checkpoints, taxis and buses, sea travel, swimming safety, North West Nigeria and South East and South South Nigeria (See ‘Entry requirements’, ‘Safety and security’ and ‘Regional risks’ pages)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-10",
+     "nota": "This travel advice has been reviewed for accuracy with changes made throughout, including on land borders, street and vehicle crime, withdrawing and exchanging money, financial scams, terrorism in Nigeria, kidnapping for ransom, transport risks, dangers at road checkpoints, taxis and buses, sea travel, swimming safety, North West Nigeria and South East and South South Nigeria (See ‘Entry requirements’, ‘Safety and security’ and ‘Regional risks’ pages)."
+    },
     {
      "data": "2026-10-28",
      "nota": "Updated information about Ebola screening and Healthcare in Nigeria (‘Entry requirements’ and ‘Health’ pages)."
@@ -15355,10 +15264,6 @@
     {
      "data": "2026-06-12",
      "nota": "New information about Ebola screening ('Entry requirements' page)."
-    },
-    {
-     "data": "2025-12-10",
-     "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -15520,10 +15425,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/north-macedonia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/north-macedonia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/north-macedonia",
-   "aggiornata": "2026-08-13",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-13",
-    "nota": "New information on wait times if travelling to and from the Schengen area from North Macedonia ('Warnings and insurance' page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -15631,10 +15536,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/norway",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/norway/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/norway",
-   "aggiornata": "2026-08-25",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-25",
-    "nota": "Removal of information about an ongoing air traffic controllers' strike ('Warnings and insurance' page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -15774,10 +15679,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/oman",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/oman/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/oman",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)."
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -15865,10 +15770,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/pakistan",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/pakistan/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/pakistan",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)"
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -15969,10 +15874,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/palau",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/palau/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/palau",
-   "aggiornata": "2025-12-10",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2025-12-10",
-    "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -16060,10 +15965,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/palestine",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/palestine/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/palestine",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about Regional tensions (‘Warnings and insurance’ page)"
+    "data": "2026-12-01",
+    "nota": "Updated information about location of recent violent incidents (‘Regional risks’ page)."
    },
    "cambi_ingresso": [
     {
@@ -16256,10 +16161,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/papua-new-guinea/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/papua-new-guinea",
-   "aggiornata": "2026-08-17",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-08-17",
-    "nota": "Updated information about interruptions to the supply of water and electricity (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -16438,10 +16343,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/peru",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/peru/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/peru",
-   "aggiornata": "2026-10-09",
+   "aggiornata": "2026-11-26",
    "ultimo_cambio": {
-    "data": "2026-10-09",
-    "nota": "Removal of information about local elections ('Warnings and insurance' page)."
+    "data": "2026-11-26",
+    "nota": "Removal of information about Pope Leo XIV’s visit to Peru."
    },
    "cambi_ingresso": [
     {
@@ -16715,10 +16620,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/poland",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/poland/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/poland",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -16850,10 +16755,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/portugal",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/portugal/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/portugal",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -16981,10 +16886,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/qatar",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/qatar/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/qatar",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page) ."
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -17106,10 +17011,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/romania",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/romania/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/romania",
-   "aggiornata": "2026-09-18",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-09-18",
-    "nota": "New information about drones crossing into Romanian airspace (‘Safety and security’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -17249,10 +17154,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/russia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/russia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/russia",
-   "aggiornata": "2026-09-18",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-09-18",
-    "nota": "Updated information about drone attacks leading to short-notice restrictions on airspace use and airport operations (‘Warnings and insurance’ and ‘Safety and security’ pages)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -17535,10 +17440,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/samoa",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/samoa/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/samoa",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -17626,10 +17531,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/san-marino",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/san-marino/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/san-marino",
-   "aggiornata": "2025-12-10",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2025-12-10",
-    "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -17737,10 +17642,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/saudi-arabia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/saudi-arabia",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about Regional tensions (‘Warnings and insurance’ page)"
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -18055,10 +17960,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/serbia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/serbia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/serbia",
-   "aggiornata": "2026-10-22",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-10-22",
-    "nota": "New information about Serbian parliamentary elections taking place on 25 October (‘Warnings and insurance’ and ‘Safety and security’ pages)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -18433,15 +18338,90 @@
    }
   },
   {
+   "slug": "st-maarten",
+   "nome": "Sint Maarten",
+   "url": "https://www.gov.uk/foreign-travel-advice/sint-maarten",
+   "url_ingresso": "https://www.gov.uk/foreign-travel-advice/sint-maarten/entry-requirements",
+   "api": "https://www.gov.uk/api/content/foreign-travel-advice/sint-maarten",
+   "aggiornata": "2025-12-10",
+   "ultimo_cambio": {
+    "data": "2025-12-10",
+    "nota": "New information about dual nationals returning to the UK (‘ Entry requirements’ page)."
+   },
+   "cambi_ingresso": [
+    {
+     "data": "2025-12-10",
+     "nota": "New information about dual nationals returning to the UK (‘ Entry requirements’ page)."
+    },
+    {
+     "data": "2023-03-21",
+     "nota": "Updated information on entry requirements for St Maarten ('Entry requirements' page)."
+    },
+    {
+     "data": "2022-09-27",
+     "nota": "Updated information on the COVID-19 entry requirements provided by the government of St. Maarten ('Entry requirements' page)."
+    },
+    {
+     "data": "2022-03-21",
+     "nota": "Updated information on entry requirements for St Maarten ('Entry requirements' page)"
+    },
+    {
+     "data": "2022-01-06",
+     "nota": "Updated information on entry requirements (see ‘Entry requirements’ page)"
+    }
+   ],
+   "titolo_sezione": "Passport validity requirements",
+   "testo": [
+    {
+     "t": "p",
+     "x": "To enter Sint Maarten, your passport must have an ‘expiry date’ at least 6 months after the date you arrive."
+    }
+   ],
+   "regola": {
+    "condizioni": [
+     {
+      "base": "arrivo",
+      "n": 6,
+      "u": "m",
+      "op": ">="
+     }
+    ],
+    "emissione_anni": null,
+    "schengen": false,
+    "luogo_uscita": null,
+    "emissione_testo": null,
+    "consiglio": false,
+    "frase": "To enter Sint Maarten, your passport must have an ‘expiry date’ at least 6 months after the date you arrive."
+   },
+   "stato": "auto",
+   "motivo": null,
+   "avvisi": [],
+   "altre_regole": [],
+   "pagine_bianche": null,
+   "visto": {
+    "titolo_sezione": "Visa requirements",
+    "testo": [
+     {
+      "t": "p",
+      "x": "You can stay in Sint Maarten for up to 90 days without a visa. See Sint Maarten visa information."
+     }
+    ],
+    "frase": "You can stay in Sint Maarten for up to 90 days without a visa.",
+    "schema": null,
+    "sintesi": null,
+    "motivo": "The first FCDO sentence does not match a pattern we summarise."
+   }
+  },
+  {
    "slug": "slovakia",
    "nome": "Slovakia",
    "url": "https://www.gov.uk/foreign-travel-advice/slovakia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/slovakia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/slovakia",
-   "aggiornata": "2026-08-28",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-28",
-    "nota": "This travel advice has been updated for accuracy with changes made throughout, including border with Ukraine, political demonstrations, skiing and hiking, taxi’s, and extreme weather and natural disasters (‘Safety and security page’)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -18577,10 +18557,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/slovenia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/slovenia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/slovenia",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -18712,10 +18692,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/solomon-islands",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/solomon-islands/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/solomon-islands",
-   "aggiornata": "2026-10-12",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-10-12",
-    "nota": "New information about Solomon Islands’ new electronic visa system (see ‘Visa requirements' on the ‘Entry requirements’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -18934,10 +18914,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/south-africa",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/south-africa/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/south-africa",
-   "aggiornata": "2026-11-04",
+   "aggiornata": "2026-11-05",
    "ultimo_cambio": {
-    "data": "2026-11-04",
-    "nota": "New information about local government elections taking place in South Africa ('Warnings and insurance' page)."
+    "data": "2026-11-05",
+    "nota": "Updated information about fraud and scams, and taxis and ride-hailing apps (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -19300,10 +19280,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/spain",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/spain/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/spain",
-   "aggiornata": "2026-10-28",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-10-28",
-    "nota": "New information following a high speed rail collision in Toledo ('Warnings and insurance' page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -19919,81 +19899,6 @@
    }
   },
   {
-   "slug": "st-maarten",
-   "nome": "St Maarten",
-   "url": "https://www.gov.uk/foreign-travel-advice/st-maarten",
-   "url_ingresso": "https://www.gov.uk/foreign-travel-advice/st-maarten/entry-requirements",
-   "api": "https://www.gov.uk/api/content/foreign-travel-advice/st-maarten",
-   "aggiornata": "2025-12-10",
-   "ultimo_cambio": {
-    "data": "2025-12-10",
-    "nota": "New information about dual nationals returning to the UK (‘ Entry requirements’ page)."
-   },
-   "cambi_ingresso": [
-    {
-     "data": "2025-12-10",
-     "nota": "New information about dual nationals returning to the UK (‘ Entry requirements’ page)."
-    },
-    {
-     "data": "2023-03-21",
-     "nota": "Updated information on entry requirements for St Maarten ('Entry requirements' page)."
-    },
-    {
-     "data": "2022-09-27",
-     "nota": "Updated information on the COVID-19 entry requirements provided by the government of St. Maarten ('Entry requirements' page)."
-    },
-    {
-     "data": "2022-03-21",
-     "nota": "Updated information on entry requirements for St Maarten ('Entry requirements' page)"
-    },
-    {
-     "data": "2022-01-06",
-     "nota": "Updated information on entry requirements (see ‘Entry requirements’ page)"
-    }
-   ],
-   "titolo_sezione": "Passport validity requirements",
-   "testo": [
-    {
-     "t": "p",
-     "x": "To enter St Maarten, your passport must have an ‘expiry date’ at least 6 months after the date you arrive."
-    }
-   ],
-   "regola": {
-    "condizioni": [
-     {
-      "base": "arrivo",
-      "n": 6,
-      "u": "m",
-      "op": ">="
-     }
-    ],
-    "emissione_anni": null,
-    "schengen": false,
-    "luogo_uscita": null,
-    "emissione_testo": null,
-    "consiglio": false,
-    "frase": "To enter St Maarten, your passport must have an ‘expiry date’ at least 6 months after the date you arrive."
-   },
-   "stato": "auto",
-   "motivo": null,
-   "avvisi": [],
-   "altre_regole": [],
-   "pagine_bianche": null,
-   "visto": {
-    "titolo_sezione": "Visa requirements",
-    "testo": [
-     {
-      "t": "p",
-      "x": "You can stay in St Maarten for up to 90 days without a visa. See St Maarten visa information."
-     }
-    ],
-    "frase": "You can stay in St Maarten for up to 90 days without a visa.",
-    "schema": null,
-    "sintesi": null,
-    "motivo": "The first FCDO sentence does not match a pattern we summarise."
-   }
-  },
-  {
    "slug": "st-martin-and-st-barthelemy",
    "nome": "St Martin and St Barthélemy",
    "url": "https://www.gov.uk/foreign-travel-advice/st-martin-and-st-barthelemy",
@@ -20434,10 +20339,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/sweden",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/sweden/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/sweden",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -20585,10 +20490,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/switzerland",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/switzerland/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/switzerland",
-   "aggiornata": "2026-08-11",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-08-11",
-    "nota": "Updated information on European Entry-Exit System (EES) (‘Entry requirements’ page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -20732,10 +20637,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/syria",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/syria/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/syria",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)."
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -20918,10 +20823,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/taiwan",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/taiwan/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/taiwan",
-   "aggiornata": "2026-08-28",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-08-28",
-    "nota": "Updated information of the health risks you’ll face in Taiwan (‘Health’ page)."
+    "data": "2026-11-18",
+    "nota": "Updated information about illegal drug offences and penalties (‘Warnings and insurance’ and ‘Safety and security’ pages)."
    },
    "cambi_ingresso": [
     {
@@ -21401,15 +21306,94 @@
    }
   },
   {
+   "slug": "bahamas",
+   "nome": "The Bahamas",
+   "url": "https://www.gov.uk/foreign-travel-advice/the-bahamas",
+   "url_ingresso": "https://www.gov.uk/foreign-travel-advice/the-bahamas/entry-requirements",
+   "api": "https://www.gov.uk/api/content/foreign-travel-advice/the-bahamas",
+   "aggiornata": "2026-05-28",
+   "ultimo_cambio": {
+    "data": "2026-05-28",
+    "nota": "New information about Ebola screening when arriving in country ('Entry requirements' page)."
+   },
+   "cambi_ingresso": [
+    {
+     "data": "2026-05-28",
+     "nota": "New information about Ebola screening when arriving in country ('Entry requirements' page)."
+    },
+    {
+     "data": "2025-12-10",
+     "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
+    },
+    {
+     "data": "2022-09-28",
+     "nota": "Updated information on entry requirements ('Coronavirus' and 'Entry requirements' pages)."
+    },
+    {
+     "data": "2022-06-16",
+     "nota": "Updated information on the removal of the Travel Health Visa and COVID-19 testing requirements for all vaccinated travellers to The Bahamas, effective  from 19 June 2022 (‘Entry requirements' page)"
+    },
+    {
+     "data": "2022-04-08",
+     "nota": "Updated information on removal of inter-island COVID-19 testing requirements and relaxation of some other rules ('Travel in The Bahamas’, ‘Entry requirements' and ‘Safety and Security’ pages)"
+    }
+   ],
+   "titolo_sezione": "Passport validity requirements",
+   "testo": [
+    {
+     "t": "p",
+     "x": "To enter The Bahamas, your passport must have an ‘expiry date’ at least 6 months after the date you plan to leave."
+    }
+   ],
+   "regola": {
+    "condizioni": [
+     {
+      "base": "partenza",
+      "n": 6,
+      "u": "m",
+      "op": ">="
+     }
+    ],
+    "emissione_anni": null,
+    "schengen": false,
+    "luogo_uscita": null,
+    "emissione_testo": null,
+    "consiglio": false,
+    "frase": "To enter The Bahamas, your passport must have an ‘expiry date’ at least 6 months after the date you plan to leave."
+   },
+   "stato": "auto",
+   "motivo": null,
+   "avvisi": [],
+   "altre_regole": [],
+   "pagine_bianche": null,
+   "visto": {
+    "titolo_sezione": "Visa requirements",
+    "testo": [
+     {
+      "t": "p",
+      "x": "You can usually stay in The Bahamas for up to 30 days without a visa. You can get extensions up to a maximum of 8 months. Penalties for overstaying include a fine, detention and deportation. The Bahamas High Commission lists more information about visas."
+     },
+     {
+      "t": "p",
+      "x": "If you arrive in The Bahamas from the USA, and you have an Electronic System for Travel Authorization (ESTA), the time you spend in The Bahamas counts towards the 90 days you have on your ESTA. If you are in any doubt about your US visa status, ask the US Immigration and Naturalization Service or any US diplomatic mission before starting your return journey."
+     }
+    ],
+    "frase": "You can usually stay in The Bahamas for up to 30 days without a visa.",
+    "schema": null,
+    "sintesi": null,
+    "motivo": "The first FCDO sentence has conditions we do not summarise."
+   }
+  },
+  {
    "slug": "the-gambia",
    "nome": "The Gambia",
    "url": "https://www.gov.uk/foreign-travel-advice/the-gambia",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/the-gambia/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/the-gambia",
-   "aggiornata": "2026-07-07",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-07-07",
-    "nota": "Updated information about flooding and addition of information about power shortages and preparing for power cuts ('Safety and security' page)."
+    "data": "2026-12-02",
+    "nota": "Updated information about upcoming presidential elections (‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -21697,10 +21681,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/tonga",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/tonga/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/tonga",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -21792,12 +21776,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/trinidad-and-tobago/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/trinidad-and-tobago",
-   "aggiornata": "2026-09-21",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-09-21",
-    "nota": "Removal of information about State of Emergency ('Warnings and insurance' page)."
+    "data": "2026-12-02",
+    "nota": "Updated information about LGBT+ travellers (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-11",
+     "nota": "New information about Arrival/Departure card (‘Entry requirements’ page)."
+    },
     {
      "data": "2025-12-10",
      "nota": "New information about dual nationals returning to the UK (‘Entry requirements’ page)."
@@ -21813,10 +21801,6 @@
     {
      "data": "2022-07-01",
      "nota": "Addition of information on the lifting of the requirement for vaccinated and unvaccinated travellers to produce a negative RT-PCR or Antigen test to enter Trinidad and Tobago ('Entry requirements' page)"
-    },
-    {
-     "data": "2022-06-01",
-     "nota": "Updated information on COVID-19 entry restrictions for Trinidad and Tobago (Entry requirements page)."
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -22026,10 +22010,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/turkey",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/turkey",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)."
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -22349,10 +22333,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/tuvalu",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/tuvalu/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/tuvalu",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -22416,10 +22400,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/uganda",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/uganda/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/uganda",
-   "aggiornata": "2026-10-28",
+   "aggiornata": "2026-11-06",
    "ultimo_cambio": {
-    "data": "2026-10-28",
-    "nota": "Updated information about precautionary measures around the Ebola outbreak in the region (‘Entry requirements’ and ‘Health’ pages)."
+    "data": "2026-11-06",
+    "nota": "Updated information about precautionary measures in response to the Ebola outbreak in the region (‘Health’ page)."
    },
    "cambi_ingresso": [
     {
@@ -22511,10 +22495,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/ukraine",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/ukraine/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/ukraine",
-   "aggiornata": "2026-10-02",
+   "aggiornata": "2026-12-01",
    "ultimo_cambio": {
-    "data": "2026-10-02",
-    "nota": "Updated information about the Russian invasion of Ukraine ('Warnings and insurance' page)."
+    "data": "2026-12-01",
+    "nota": "New information about Christmas markets, festive events and other large public gatherings that could be targets for terrorist attacks (‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -22664,10 +22648,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/united-arab-emirates",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)"
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {
@@ -22917,10 +22901,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/usa",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/usa/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/usa",
-   "aggiornata": "2026-10-30",
+   "aggiornata": "2026-11-20",
    "ultimo_cambio": {
-    "data": "2026-10-30",
-    "nota": "Updated information about Ebola (‘Entry requirements’ page)."
+    "data": "2026-11-20",
+    "nota": "Removal of information about air traffic disruptions across the US"
    },
    "cambi_ingresso": [
     {
@@ -23237,10 +23221,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/vanuatu",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/vanuatu/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/vanuatu",
-   "aggiornata": "2026-03-19",
+   "aggiornata": "2026-12-02",
    "ultimo_cambio": {
-    "data": "2026-03-19",
-    "nota": "Updated information about global travel impacts due to escalation in the Middle East (‘Warnings and insurance’ page)."
+    "data": "2026-12-02",
+    "nota": "New information about the El Niño climate event, including the risk of extreme and unpredictable weather and disruption (See ‘Extreme weather and natural disasters’ on the ‘Safety and security’ page)."
    },
    "cambi_ingresso": [
     {
@@ -23312,12 +23296,16 @@
    "url": "https://www.gov.uk/foreign-travel-advice/venezuela",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/venezuela/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/venezuela",
-   "aggiornata": "2026-10-14",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-14",
-    "nota": "FCDO now advises against all travel to Amazonas state and to within 40km (25 miles) of the border with Colombia. FCDO continues to advise against all travel to the Orinoco Mining Arc (‘Arco Minero’) region to the south of the Orinoco river, and within 40km (25 miles) of the border Brazil  and Guyana . FCDO advises against all but essential travel to the remaining areas of Venezuela  including Zulia state, Maracaibo and the eastern shore of Lake Maracaibo ('Warnings and insurance' page). Updated information about political and economic situation ('Safety and Security' page)."
+    "data": "2026-11-18",
+    "nota": "Updated information about documents you must show to immigration authorities upon arrival and the ban on any vaping device, including those that do not contain nicotine (‘Entry requirements’ page)."
    },
    "cambi_ingresso": [
+    {
+     "data": "2026-11-18",
+     "nota": "Updated information about documents you must show to immigration authorities upon arrival and the ban on any vaping device, including those that do not contain nicotine (‘Entry requirements’ page)."
+    },
     {
      "data": "2024-11-04",
      "nota": "Updated advice on visa requirements for non-tourism visits and on detailed questioning for arriving foreign nationals on the purpose and details of their visit, including recent detentions of foreign nationals (‘Entry requirements' and 'Safety and security' pages)."
@@ -23333,10 +23321,6 @@
     {
      "data": "2023-05-10",
      "nota": "Updated information on the suspension of COVID-19 specific entry requirements from May 2023 (’Entry requirements' page) and information on the risk of altitude sickness (‘Health’ page)."
-    },
-    {
-     "data": "2022-12-31",
-     "nota": "Updated information on COVID-19 entry rules for travellers entering Venezuela from 01 January 2023 ('Entry requirements’ page)"
     }
    ],
    "titolo_sezione": "Passport validity requirements",
@@ -23382,7 +23366,19 @@
     "testo": [
      {
       "t": "p",
-      "x": "If you arrive by air, you can stay for up to 90 days visa-free on a ‘tourist card’, issued on arrival. You must show your return or onward travel ticket."
+      "x": "If you arrive by air, you can stay for up to 90 days visa-free on a ‘tourist card’, issued on arrival. Upon arrival, you must show proof of:"
+     },
+     {
+      "t": "li",
+      "x": "your accommodation, either a private accommodation booking or a notarised invitation letter issued via SAREN (Servicio Autónomo de Registros y Notarías) from relatives or friends you may be staying with"
+     },
+     {
+      "t": "li",
+      "x": "available funds to cover the length of your visit"
+     },
+     {
+      "t": "li",
+      "x": "a return or onward travel ticket"
      },
      {
       "t": "p",
@@ -23734,10 +23730,10 @@
    "url": "https://www.gov.uk/foreign-travel-advice/yemen",
    "url_ingresso": "https://www.gov.uk/foreign-travel-advice/yemen/entry-requirements",
    "api": "https://www.gov.uk/api/content/foreign-travel-advice/yemen",
-   "aggiornata": "2026-10-27",
+   "aggiornata": "2026-11-18",
    "ultimo_cambio": {
-    "data": "2026-10-27",
-    "nota": "Updated information about regional tensions (‘Warnings and insurance’ page)"
+    "data": "2026-11-18",
+    "nota": "Updated information about regional tensions (See ‘Warnings and insurance’ page)."
    },
    "cambi_ingresso": [
     {

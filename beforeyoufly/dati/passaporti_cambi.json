@@ -1,6 +1,295 @@
 {
  "cambi": [
   {
+   "rilevato_il": "2026-12-03",
+   "slug": "venezuela",
+   "nome": "Venezuela",
+   "sezione": "visa",
+   "prima": [
+    "If you arrive by air, you can stay for up to 90 days visa-free on a ‘tourist card’, issued on arrival. You must show your return or onward travel ticket.",
+    "If you’re arriving overland or by sea, you may need to get a visa in advance. Contact the nearest Venezuelan embassy or consulate for advice.",
+    "You can apply for an extension of up to 90 days before your tourist card and entry stamp expire. Apply and pay the fee at any SAIME (immigration service) office (in Spanish). If you live in Venezuela, you must apply at the main regional SAIME office of the state where you are living.",
+    "If you overstay your allowed time, you may be arrested and fined when trying to leave Venezuela.",
+    "If you aren’t visiting for tourism, you must get a visa before travelling to Venezuela. It must be related to the purpose and duration of your stay. This includes visits related to work of any nature, whether paid or unpaid, including for:",
+    "Non-governmental organisations (NGOs)",
+    "journalism",
+    "documentary or filmmaking",
+    "volunteering",
+    "You will also need a visa if you are coming to Venezuela to study or for an internship.",
+    "Contact the nearest Venezuelan embassy or consulate for information on how to obtain a visa."
+   ],
+   "dopo": [
+    "If you arrive by air, you can stay for up to 90 days visa-free on a ‘tourist card’, issued on arrival. Upon arrival, you must show proof of:",
+    "your accommodation, either a private accommodation booking or a notarised invitation letter issued via SAREN (Servicio Autónomo de Registros y Notarías) from relatives or friends you may be staying with",
+    "available funds to cover the length of your visit",
+    "a return or onward travel ticket",
+    "If you’re arriving overland or by sea, you may need to get a visa in advance. Contact the nearest Venezuelan embassy or consulate for advice.",
+    "You can apply for an extension of up to 90 days before your tourist card and entry stamp expire. Apply and pay the fee at any SAIME (immigration service) office (in Spanish). If you live in Venezuela, you must apply at the main regional SAIME office of the state where you are living.",
+    "If you overstay your allowed time, you may be arrested and fined when trying to leave Venezuela.",
+    "If you aren’t visiting for tourism, you must get a visa before travelling to Venezuela. It must be related to the purpose and duration of your stay. This includes visits related to work of any nature, whether paid or unpaid, including for:",
+    "Non-governmental organisations (NGOs)",
+    "journalism",
+    "documentary or filmmaking",
+    "volunteering",
+    "You will also need a visa if you are coming to Venezuela to study or for an internship.",
+    "Contact the nearest Venezuelan embassy or consulate for information on how to obtain a visa."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "st-maarten",
+   "nome": "Sint Maarten",
+   "sezione": "visa",
+   "prima": [
+    "You can stay in St Maarten for up to 90 days without a visa. See St Maarten visa information."
+   ],
+   "dopo": [
+    "You can stay in Sint Maarten for up to 90 days without a visa. See Sint Maarten visa information."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "st-maarten",
+   "nome": "Sint Maarten",
+   "prima": [
+    "To enter St Maarten, your passport must have an ‘expiry date’ at least 6 months after the date you arrive."
+   ],
+   "dopo": [
+    "To enter Sint Maarten, your passport must have an ‘expiry date’ at least 6 months after the date you arrive."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "nicaragua",
+   "nome": "Nicaragua",
+   "sezione": "visa",
+   "prima": [
+    "You can visit Nicaragua for up to 90 days without a visa. You may be refused entry if you do not have an onward ticket.",
+    "Check with your travel company or nearest Nicaraguan embassy what the policy is for entry at the Nicaraguan border.",
+    "Travelling between Nicaragua, El Salvador, Guatemala and Honduras",
+    "You can travel between Nicaragua, Guatemala, and El Salvador for up to 90 days without a visa. The CA-4 Agreement also includes Honduras, however British Nationals must have a visa to visit Honduras. If you’re entering Honduras, read the entry requirements. Read the travel advice for:",
+    "Guatemala",
+    "El Salvador",
+    "The 90-day period starts when you enter any of these countries and does not restart when you cross borders. You’ll have to go through immigration checks at borders. If you’re expelled from one of these countries, you’re also excluded from the other 3.",
+    "In Nicaragua, you can extend your stay by up to 30 days by paying a fee before the 90 days expires. If you overstay, you may get a fine."
+   ],
+   "dopo": [
+    "You can visit Nicaragua for up to 90 days without a visa. You may be refused entry if you do not have an onward ticket.",
+    "Check with your travel company or nearest Nicaraguan embassy what the policy is for entry at the Nicaraguan border."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "nauru",
+   "nome": "Naoero",
+   "sezione": "visa",
+   "prima": [
+    "You must have a visa to visit Nauru.",
+    "Applying for a visa",
+    "For details on how to apply, see the Nauru government’s visa requirements."
+   ],
+   "dopo": [
+    "You must have a visa to visit Naoero.",
+    "Applying for a visa",
+    "For details on how to apply, see the Naoero government’s visa requirements."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "nauru",
+   "nome": "Naoero",
+   "prima": [
+    "To enter Nauru, your passport must have an ‘expiry date’ at least 3 months after the date you arrive."
+   ],
+   "dopo": [
+    "To enter Naoero, your passport must have an ‘expiry date’ at least 3 months after the date you arrive."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "japan",
+   "nome": "Japan",
+   "sezione": "visa",
+   "prima": [
+    "You can get a visa on arrival in Japan for tourism or business for up to 90 days. You do not need to apply before you travel.",
+    "If you need a multiple-entry visa, you must ask the immigration officials when you arrive.",
+    "If you want to stay longer, you can apply at your nearest immigration office for an extension for another 90 days. Your passport must be valid for the period of the extension.",
+    "For long-term stays or to work or study, you must meet the Japanese government’s entry requirements. Check which type of visa you need. It is illegal to work in Japan without the correct visa no matter how informal or temporary the work.",
+    "If you overstay your permission to remain in Japan, you risk arrest, detention and a heavy fine.",
+    "For residency information, see the Japanese Immigration Services Agency website and read about living in Japan."
+   ],
+   "dopo": [
+    "You can get a visa on arrival in Japan for tourism or business for up to 90 days. You do not need to apply before you travel.",
+    "Pre-registration for immigration clearance and customs declaration can be completed online. For information, see Visit Japan Web.",
+    "If you need a multiple-entry visa, you must ask the immigration officials when you arrive.",
+    "If you want to stay longer, you can apply at your nearest immigration office for an extension for another 90 days. Your passport must be valid for the period of the extension.",
+    "For long-term stays or to work or study, you must meet the Japanese government’s entry requirements. Check which type of visa you need. It is illegal to work in Japan without the correct visa no matter how informal or temporary the work.",
+    "If you overstay your permission to remain in Japan, you risk arrest, detention and a heavy fine.",
+    "For residency information, see the Japanese Immigration Services Agency website and read about living in Japan."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "honduras",
+   "nome": "Honduras",
+   "sezione": "visa",
+   "prima": [
+    "You must have a visa to visit Honduras.",
+    "However, passengers of cruise ships are permitted to enter Honduras under a “short pass”. This allows passengers to disembark during the hours the ship is docked in Honduras (usually less than a day). If passengers remain in Honduras beyond the hours of docking a visa will be required. Check with your cruise line or with your nearest Honduran Embassy for further information.",
+    "Applying for a visa",
+    "Find out how to apply for a Honduran visa (Spanish language website - with English instructions on visa application process) in London from the Honduran Embassy.",
+    "If you are not in the UK, contact the nearest Honduras Embassy for information and instructions about how to apply for a visa. You can also contact the National Institute of Migration (Spanish language website).",
+    "To work, study or for business travel, you must meet the Honduran government’s entry requirements. Check which type of visa or work permit you need with the Honduran Embassy (Spanish language website).",
+    "If you overstay, you may get a fine that you must pay before you leave Honduras. For information on how to extend your stay or pay a fine, contact the National Institute of Migration (Spanish language website).",
+    "Make sure you get your passport stamped.",
+    "You will get a 30-day visit entry stamp in your passport when you arrive. Make sure the border control officer puts a stamp in your passport otherwise you may get a fine. If your passport is missing a stamp, return to the immigration desk immediately, or go to the National Institute of Migration in Tegucigalpa as soon as possible.",
+    "You can apply at an immigration office to extend your stay."
+   ],
+   "dopo": [
+    "British citizens can visit Honduras for up to 90 days without a visa.",
+    "This visa exemption for British citizens took effect on 31 October 2026. Contact the Honduran Embassy in the UK for further information on entry requirements.",
+    "If you overstay the 90 days, you may have to pay a fine before leaving Honduras. Contact the Honduran National Institute of Migration for information on overstaying or extending your stay.",
+    "Applying for or extending your stay",
+    "To stay longer than 90 days, including to work, study or for business, you must meet the Honduran government’s entry requirements. Check what type of visa or work permit you need with the Honduran Embassy in the UK.",
+    "Make sure you get your passport stamped.",
+    "You will get a 30-day visit entry stamp in your passport when you arrive. Make sure the border control officer puts a stamp in your passport otherwise you may get a fine. If your passport is missing a stamp, return to the immigration desk immediately, or go to the National Institute of Migration in Tegucigalpa as soon as possible.",
+    "You can apply at an immigration office to extend your stay."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "eswatini",
+   "nome": "Eswatini",
+   "sezione": "visa",
+   "prima": [
+    "You can visit Eswatini without a visa for up to 30 days.",
+    "You can apply for a 30-day extension from the Ministry of Home Affairs. If you want to stay longer than 60 days, you must apply for a temporary residence permit.",
+    "Make sure you get your passport stamped.",
+    "Check the stamp in your passport has the correct date. If you do not have the correct dates, the Eswatini authorities may stop you from re-entering the country for up to a year."
+   ],
+   "dopo": [
+    "You can visit Eswatini without a visa for up to 30 days.",
+    "You can apply for a 30-day extension from the Ministry of Home Affairs. If you want to stay longer than 60 days, you must apply for a temporary residence permit.",
+    "Make sure you get your passport stamped.",
+    "Check the stamp in your passport has the correct date. This is recommended to ensure you stay within your 30-day limit."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "el-salvador",
+   "nome": "El Salvador",
+   "sezione": "visa",
+   "prima": [
+    "You can travel to El Salvador for tourism or business for up to 180 days without a visa.",
+    "You can extend your stay by contacting the General Directorate of Migration and Immigration.",
+    "To stay longer (to work or study, for business travel or for other reasons), you must meet the Salvadoran government’s entry requirements. Check which type of visa or work permit you need with the Salvadoran Embassy in the UK.",
+    "If you overstay your visa, you may have to pay a fine before leaving the country.",
+    "Applying for a visa",
+    "If you need a visa, contact the Salvadoran Embassy in the UK.",
+    "Travelling between El Salvador, Guatemala, Honduras and Nicaragua",
+    "You can travel between El Salvador, Guatemala, and Nicaragua for up to 90 days without a visa. The CA-4 Agreement also includes Honduras, however British Nationals must have a visa to visit Honduras. If you’re entering Honduras, read the entry requirements. Read the travel advice for:",
+    "Guatemala",
+    "Nicaragua",
+    "The 90-day period starts when you enter any of these countries and does not restart when you cross borders. You’ll have to go through immigration checks at borders.",
+    "If you’re expelled from one of these countries, you’re also excluded from the other 3. If you overstay, you may get a fine."
+   ],
+   "dopo": [
+    "You can travel to El Salvador for tourism or business for up to 180 days without a visa.",
+    "You can extend your stay by contacting the General Directorate of Migration and Immigration.",
+    "To stay longer (to work or study, for business travel or for other reasons), you must meet the Salvadoran government’s entry requirements. Check which type of visa or work permit you need with the Salvadoran Embassy in the UK.",
+    "If you overstay your visa, you may have to pay a fine before leaving the country.",
+    "Applying for a visa",
+    "If you need a visa, contact the Salvadoran Embassy in the UK.",
+    "Travelling between El Salvador, Guatemala, Honduras and Nicaragua",
+    "You can travel between El Salvador, Guatemala, Honduras and Nicaragua for up to 90 days without a visa. Read the travel advice for:",
+    "Guatemala",
+    "Honduras",
+    "Nicaragua",
+    "The 90-day period starts when you enter any of these countries and does not restart when you cross borders. You’ll have to go through immigration checks at borders.",
+    "If you’re expelled from one of these countries, you’re also excluded from the other 3. If you overstay, you may get a fine."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "china",
+   "nome": "China",
+   "sezione": "visa",
+   "prima": [
+    "Until 31 December 2026, you can enter China visa free for stays of up to 30 days for business, tourism, family or friend visits or transit.",
+    "This policy applies to all holders of standard British passports whose nationality is listed as ‘British citizen.’ Holders of British Crown Dependency passports whose nationality is listed as ‘British citizen’ are eligible for this policy.",
+    "If you travel to China for any other reason (this includes paid work, long-term assignments, journalism, or study) or for a stay exceeding 30 days, you must apply for a visa before your trip to China.",
+    "If you have any doubt about your eligibility, verify the conditions for visa free entry with the Chinese Embassy in London.",
+    "If you visit China without the appropriate visa or visa free access you will be refused entry.",
+    "Holders of Emergency Travel Documents are not allowed to enter China without a visa.",
+    "Visa requirements for Hong Kong and Macao are different.",
+    "Applying for a visa",
+    "Unless you meet the requirement for visa-free access, you must arrange a visa before travelling to China.",
+    "If you’re 14 to 70 years old, you must apply for a visa online and then go in person to a visa for China application centre. Officials will take a scan of your fingerprints as part of your application. There are visa application centres in London, Manchester, Belfast and Edinburgh. If you’re aged 13 or under, or 71 or over, you do not have to attend in person, but someone will need to submit your application on your behalf.",
+    "The Chinese Embassy has further information on visa categories and how to apply.",
+    "If you visit Hong Kong from mainland China and want to return to the mainland, you need a visa that allows you to make a second entry into China.",
+    "Check your visa details carefully and do not overstay your visa. The authorities carry out regular checks and may fine, detain and deport you.",
+    "If you want to stay in China longer than 6 months, you may need to get a residence permit.",
+    "Teaching visas",
+    "Teachers have been detained and deported for working on the wrong visa. It is your responsibility to check you’re working on the correct visa."
+   ],
+   "dopo": [
+    "Until 31 December 2028, you can enter China visa free for stays of up to 30 days for business, tourism, family or friend visits or transit.",
+    "This policy applies to all holders of standard British passports whose nationality is listed as ‘British citizen.’ Holders of British Crown Dependency passports whose nationality is listed as ‘British citizen’ are eligible for this policy.",
+    "If you travel to China for any other reason (this includes paid work, long-term assignments, journalism, or study) or for a stay exceeding 30 days, you must apply for a visa before your trip to China.",
+    "If you have any doubt about your eligibility, verify the conditions for visa free entry with the Chinese Embassy in London.",
+    "If you visit China without the appropriate visa or visa free access you will be refused entry.",
+    "Holders of Emergency Travel Documents are not allowed to enter China without a visa.",
+    "Visa requirements for Hong Kong and Macao are different.",
+    "Applying for a visa",
+    "Unless you meet the requirement for visa-free access, you must arrange a visa before travelling to China.",
+    "If you’re 14 to 70 years old, you must apply for a visa online and then go in person to a visa for China application centre. Officials will take a scan of your fingerprints as part of your application. There are visa application centres in London, Manchester, Belfast and Edinburgh. If you’re aged 13 or under, or 71 or over, you do not have to attend in person, but someone will need to submit your application on your behalf.",
+    "The Chinese Embassy has further information on visa categories and how to apply.",
+    "If you visit Hong Kong from mainland China and want to return to the mainland, you need a visa that allows you to make a second entry into China.",
+    "Check your visa details carefully and do not overstay your visa. The authorities carry out regular checks and may fine, detain and deport you.",
+    "If you want to stay in China longer than 6 months, you may need to get a residence permit.",
+    "Teaching visas",
+    "Teachers have been detained and deported for working on the wrong visa. It is your responsibility to check you’re working on the correct visa."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "botswana",
+   "nome": "Botswana",
+   "sezione": "visa",
+   "prima": [
+    "You can visit Botswana for up to 90 days without a visa.",
+    "If you want to work, study or volunteer in Botswana, see the requirements for business, study and employment visas.",
+    "Overstaying a visa or a permitted visit can cause a delay to your departure. If you want to extend your stay, contact Botswana’s Department of Immigration.",
+    "Travelling with children",
+    "You must have an original or certified copy of the full birth certificate of any child aged 17 or under when you enter or leave the country.",
+    "Any parent not present must sign an affidavit giving their consent for the child to travel. For more information contact the Botswana High Commission in the UK."
+   ],
+   "dopo": [
+    "You can visit Botswana for up to 90 days without a visa.",
+    "If you want to work, study or volunteer in Botswana, see the requirements for business, study and employment visas.",
+    "Overstaying a visa or a permitted visit can cause a delay to your departure. If you want to extend your stay, contact Botswana’s Department of Immigration.",
+    "Travelling with children",
+    "You must carry the original or a certified copy of the full birth certificate for any child aged 17 or under entering or leaving Botswana.",
+    "If a child is travelling with only one parent, with a guardian or another adult, or alone, carry the required parental consent or documents showing authority to travel. If parental consent is required, also carry a certified copy of the consenting parent’s passport or identity document.",
+    "You can use GOV.UK guidance to find a notary in the UK. In Botswana, police stations can help with affidavits of consent. You can also use Find a professional service abroad to find an English-speaking lawyer.",
+    "For more information, contact the Botswana High Commission in the UK."
+   ]
+  },
+  {
+   "rilevato_il": "2026-12-03",
+   "slug": "bonaire-st-eustatius-saba",
+   "nome": "Bonaire/Sint Eustatius/Saba",
+   "sezione": "visa",
+   "prima": [
+    "You can stay in Bonaire, St Eustatius and Saba for up to 3 months per island without a visa.",
+    "For more information about visas and other entry requirements, contact the Netherlands Embassy or check Netherlands Worldwide."
+   ],
+   "dopo": [
+    "You can stay in Bonaire, Sint Eustatius and Saba for up to 3 months per island without a visa.",
+    "For more information about visas and other entry requirements, contact the Netherlands Embassy or check Netherlands Worldwide."
+   ]
+  },
+  {
    "rilevato_il": "2026-11-04",
    "slug": "turkmenistan",
    "nome": "Turkmenistan",

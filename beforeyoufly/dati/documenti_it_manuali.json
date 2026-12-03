@@ -231,19 +231,19 @@
   },
   "CHN": {
    "campi": {
-    "visto": "2208c5c4d2dcbb61"
+    "visto": "2ba920688abd5491"
    },
    "visto": {
     "campo": "visto",
     "esito": "non_necessario",
     "turismo": true,
-    "fino_al": "2026-12-31",
-    "sintesi": "Fino al 31 dicembre 2026 non serve il visto, con il passaporto ordinario, per soggiorni fino a 30 giorni per affari, turismo, visite a familiari o amici e transito. Per restare di più o per altri motivi serve il visto, da chiedere prima della partenza alle sedi diplomatico-consolari cinesi in Italia: alla frontiera non si rilascia e chi ne è sprovvisto viene respinto.",
+    "fino_al": "2028-12-31",
+    "sintesi": "Fino al 31 dicembre 2028 non serve il visto, con il passaporto ordinario, per soggiorni fino a 30 giorni per affari, turismo, visite a familiari o amici e transito. Per restare di più o per altri motivi serve il visto, da chiedere prima della partenza alle sedi diplomatico-consolari cinesi in Italia: alla frontiera non si rilascia e chi ne è sprovvisto viene respinto.",
     "durata": "per un soggiorno massimo di 30 giorni",
     "citazioni": [
-     "Fino al 31 dicembre 2026 i cittadini italiani che siano in possesso di passaporto ordinario",
+     "Fino al 31 dicembre 2028 i cittadini italiani che siano in possesso di passaporto ordinario",
      "per un soggiorno massimo di 30 giorni, senza richiedere il visto di ingresso",
-     "Le richieste di visto d'ingresso vanno indirizzate alle Rappresentanze diplomatico-consolari cinesi in Italia",
+     "Le richieste di visto di ingresso vanno indirizzate alle Rappresentanze diplomatico-consolari cinesi in Italia",
      "Non è previsto il rilascio di visti ai posti di frontiera",
      "ne risultassero sprovvisti, verranno respinti"
     ],
@@ -257,7 +257,8 @@
      "mediante scansione di un apposito QR che si trova al valico di frontiera",
      "Per i visitatori temporanei che siano ospiti presso abitazioni di residenti",
      "e' previsto l'obbligo di registrazione - entro le 24 ore - presso i Commissariati di Polizia di zona"
-    ]
+    ],
+    "scritto_il": "2026-12-03"
    }
   },
   "VNM": {
@@ -384,16 +385,17 @@
   },
   "DOM": {
    "campi": {
-    "visto": "96b7c5e6fc985904"
+    "visto": "1e171a1c93714f47"
    },
    "visto": {
     "campo": "visto",
     "esito": "non_necessario",
     "turismo": true,
-    "sintesi": "Per turismo non serve il visto per soggiorni inferiori a 30 giorni. Per entrare serve la «Tarjeta de Turista» (10 dollari o 10 euro), già inclusa nel prezzo del biglietto aereo. Prima di arrivare bisogna compilare online l'E-Ticket, da mostrare all'arrivo e alla partenza.",
+    "sintesi": "Fino al 31 dicembre 2027 non serve il visto, solo per turismo e per soggiorni inferiori a 30 giorni. Per entrare serve la «Tarjeta de Turista» (10 dollari o 10 euro), già inclusa nel prezzo del biglietto aereo. Prima di arrivare bisogna compilare online l'E-Ticket, da mostrare all'arrivo e alla partenza.",
     "durata": "per soggiorni inferiori ai 30 giorni",
     "citazioni": [
-     "non necessario per motivi di turismo, per soggiorni inferiori ai 30 giorni."
+     "fino al 31 dicembre 2027 il visto é non necessario",
+     "solo per motivi di turismo e per soggiorni inferiori ai 30 giorni."
     ],
     "formalita": [
      {
@@ -417,7 +419,9 @@
      "Tale periodo può essere prorogato di altri 30 giorni",
      "Tassa d'uscita: 20 USD o 20 EURO",
      "Tale tassa e' stata conglobata all'interno della tariffa del biglietto aereo, in caso di voli di linea."
-    ]
+    ],
+    "scritto_il": "2026-12-03",
+    "fino_al": "2027-12-31"
    }
   },
   "KEN": {
@@ -479,7 +483,8 @@
   "KOR": {
    "campi": {
     "passaporto": "9444a791c299856e",
-    "visto": "2925003b996447bc"
+    "visto": "e5d85cc2934b721f",
+    "primo_piano": "09318e78b3257538"
    },
    "validita": {
     "campo": "passaporto",
@@ -495,7 +500,7 @@
     "campo": "visto",
     "esito": "non_necessario",
     "turismo": true,
-    "sintesi": "Per turismo e attività non retribuite (per esempio congressi) non serve il visto per soggiorni inferiori a 90 giorni. La K-ETA, l'autorizzazione elettronica richiesta a chi entra senza visto, non è obbligatoria per i cittadini italiani fino al 31 dicembre 2026 (esenzione temporanea).",
+    "sintesi": "Per turismo e attività non retribuite (per esempio congressi) non serve il visto per soggiorni inferiori a 90 giorni. La K-ETA, l'autorizzazione elettronica richiesta a chi entra senza visto, non è obbligatoria per i cittadini italiani: la scheda scrive che l'esenzione è temporanea, al momento fino al 31 dicembre 2027.",
     "durata": "inferiori a 90 (novanta) giorni",
     "citazioni": [
      "Non necessario, per soggiorni per turismo o altre attività non remunerative (es. congressi, conferenze, seminari) inferiori a 90 (novanta) giorni."
@@ -505,10 +510,21 @@
      "All'ingresso può essere chiesto il biglietto di ritorno."
     ],
     "citazioni_note": [
-     "I cittadini italiani sono temporaneamente esenti dall'obbligo di richiedere la K-ETA fino al 31 dicembre 2026.",
+     "I cittadini italiani sono temporaneamente esenti dall'obbligo di richiedere la K-ETA, al momento fino al 31 dicembre 2027.",
      "All'ingresso nel Paese, può essere richiesto di esibire un biglietto di ritorno"
-    ]
-   }
+    ],
+    "scritto_il": "2026-12-03"
+   },
+   "note_extra": [
+    {
+     "campo": "primo_piano",
+     "scritto_il": "2026-12-03",
+     "testo": "Nel riquadro «Documenti e visti» la scheda scrive che all'ingresso bisogna avere anche il biglietto aereo di ritorno.",
+     "citazioni": [
+      "Al momento dell'ingresso nel Paese, occorre essere in possesso anche del biglietto aereo di ritorno."
+     ]
+    }
+   ]
   },
   "NZL": {
    "campi": {
@@ -775,7 +791,7 @@
   "CUB": {
    "campi": {
     "passaporto": "855962b728c206ba",
-    "visto": "0db6d06e8f50edae"
+    "visto": "31880bdf62229c56"
    },
    "documento": {
     "campo": "passaporto",
@@ -802,14 +818,15 @@
     "campo": "visto",
     "esito": "necessario",
     "turismo": true,
-    "scritto_il": "2026-10-18",
-    "sintesi": "Sì, serve il visto, da ottenere prima della partenza: senza, si può essere respinti all'imbarco. Le autorità cubane rilasciano solo visti elettronici: si ottiene tramite il tour operator che vende il biglietto aereo oppure, per chi viaggia da solo, online sulla piattaforma EVISA, presso gli uffici consolari cubani in Italia o presso agenzie autorizzate. Dopo averlo ricevuto bisogna compilare online il formulario D'VIAJEROS, da mostrare all'ingresso a Cuba. Il visto vale al massimo 90 giorni e si può rinnovare per altri 90.",
+    "scritto_il": "2026-12-03",
+    "sintesi": "Sì, serve il visto, da ottenere prima della partenza: senza, si può essere respinti all'imbarco. Le autorità cubane rilasciano solo visti elettronici: si ottiene tramite il tour operator che vende il biglietto aereo oppure, per chi viaggia da solo, online sul «Portal de servicios consulares de la Republica de Cuba», presso gli uffici consolari cubani in Italia o presso agenzie autorizzate. Dopo averlo ricevuto bisogna compilare online il formulario D'VIAJEROS, da mostrare all'ingresso a Cuba. Il visto vale al massimo 90 giorni e si può rinnovare per altri 90.",
     "citazioni": [
      "E' necessario il visto di ingresso.",
      "E’ comunque sempre necessario aver ottenuto il visto, prima della partenza",
      "si potrebbe essere respinti all’imbarco",
      "le Autorità cubane emettono esclusivamente visti in formato elettronico",
-     "tramite la piattaforma EVISA o in presenza, presso gli Uffici consolari cubani in Italia",
+     "per chi viaggi individualmente, online, tramite la piattaforma \"Portal de servicios consulares de la Republica de Cuba\"",
+     "in presenza, presso gli Uffici consolari cubani in Italia",
      "è anche d’obbligo compilare il formulario online D'VIAJEROS",
      "che andrà esibito al momento dell'entrata in territorio cubano",
      "concesso per un periodo massimo di 90 (novanta) giorni, rinnovabile per ulteriori 90 (novanta) giorni"
