@@ -665,7 +665,7 @@
     "Each passenger may carry only one such bag (including children).",
     "Bags must be placed in security checkpoint trays, separate from luggage."
    ],
-   "nota": "Source: Aena's general hand-luggage page (Aena runs Spain's public airports). It does not list airport- or lane-specific exceptions; we found no airport-specific liquids page. Barcelona-El Prat is one of the airports Aena lists on its own website (aena.es/en/josep-tarradellas-barcelona-el-prat.html); the hand-luggage page quoted here is Aena's general page, not a page for this airport.",
+   "nota": "Source: Aena's general hand-luggage page (Aena runs Spain's public airports). It does not list airport- or lane-specific exceptions; we found no liquids page for this airport alone. Two other Aena pages for Barcelona-El Prat, on the departures area and on Fast Track (read on 2 December 2026), say how liquids are handled at its security check: both are quoted on this page. Barcelona-El Prat is one of the airports Aena lists on its own website (aena.es/en/josep-tarradellas-barcelona-el-prat.html); the hand-luggage page quoted here is Aena's general page, not a page for this airport.",
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
@@ -673,7 +673,31 @@
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat.html",
    "http": 200,
-   "impronta": "42fab2661f44bd97"
+   "impronta": "42fab2661f44bd97",
+   "fonte2": {
+    "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/airport-services/categories-and-terminals/departures-area.html",
+    "titolo": "Aena – Josep Tarradellas Barcelona-El Prat Airport: Departures area, “Security checks”",
+    "letto_il": "2026-12-02",
+    "citazioni": [
+     "All passengers must go through the security checkpoint to get to the boarding area. They must pass through a metal detector and their carry-on luggage and other objects (coats, jackets, mobile phones, keys) must pass through an X-ray machine.",
+     "Accepted liquids and electronic equipment without a cover must be removed from the carry-on luggage.",
+     "To ensure items and small articles in particular pass through the scan, passengers must place them in the special trays put at their disposal.",
+     "Both terminals have a Fast Lane which airlines can use for their preferential passengers."
+    ],
+    "impronta": "3e0405ea08144e43"
+   },
+   "contrasto": {
+    "citazione": "You can now leave your electronic devices and LAGs (liquids, aerosols and gels) in your baggage.",
+    "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/vip-services/fast-track.html",
+    "titolo": "Aena – Fast Track at Josep Tarradellas Barcelona-El Prat Airport",
+    "letto_il": "2026-12-02",
+    "intestazione": "Fast Track lane at Barcelona-El Prat: Aena says liquids can stay in your bag",
+    "faq": [
+     "terminal",
+     "scanner"
+    ],
+    "commento": "This sentence is on Aena's page for Fast Track at Barcelona-El Prat, a priority lane to the security checkpoint that you buy or get through your airline; the page lists it in Terminal T1 (floor 3), from 4:00 to 23:00. It is only about leaving liquids and electronics inside the bag in that lane: it gives no new size limit, and Aena's hand-luggage page quoted above still says 100 ml containers in one 1-litre bag. Aena's page on the departures area, quoted above, still says liquids must be taken out at the security check. So keep to 100 ml containers in the 1-litre bag in every lane, and expect to take the bag out unless you go through Fast Track."
+   }
   },
   {
    "slug": "malaga",

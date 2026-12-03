@@ -3,20 +3,1594 @@
 "soglia_parole_proprie": 100,
 "gruppo_parole": 5,
 "pagine_per_gruppo_comune": 3,
-"pagine_in_indice": 1554,
-"con_script": 661,
-"senza_script_per_il_cancello": 891,
+"pagine_in_indice": 898,
+"con_script": 351,
+"senza_script_per_il_cancello": 888,
+"fuori_indice_senza_affiliati": [
+"available-in/google-fi/australia/",
+"available-in/google-fi/canada/",
+"available-in/google-fi/china/",
+"available-in/google-fi/germany/",
+"available-in/google-fi/india/",
+"available-in/google-fi/japan/",
+"available-in/google-fi/mexico/",
+"available-in/google-fi/netherlands/",
+"available-in/google-fi/nigeria/",
+"available-in/google-fi/philippines/",
+"available-in/google-fi/south-africa/",
+"available-in/google-fi/south-korea/",
+"available-in/google-fi/taiwan/",
+"available-in/google-fi/thailand/",
+"available-in/google-fi/united-arab-emirates/",
+"available-in/google-fi/united-kingdom/",
+"available-in/google-fi/vietnam/"
+],
 "per_sezione": {
 "australian-passport": 32,
-"available-in": 445,
+"available-in": 443,
 "blue-badge-abroad": 12,
 "cabin-bags": 10,
 "canadian-passport": 132,
 "driving-abroad": 90,
 "india-e-visa-fee": 21,
-"liquids": 46,
+"liquids": 45,
 "passport-validity": 90,
 "pets": 13
+},
+"soglia_citazioni": 0.3,
+"min_proprie_fuori_citazioni": 100,
+"soglia_somiglianza": 0.6,
+"senza_script_per_citazioni": {
+"australian-passport/angola/": {
+"citazioni": 347,
+"parole": 896,
+"proprie_fuori": 5
+},
+"australian-passport/argentina/": {
+"citazioni": 630,
+"parole": 1134,
+"proprie_fuori": 4
+},
+"australian-passport/armenia/": {
+"citazioni": 353,
+"parole": 881,
+"proprie_fuori": 5
+},
+"australian-passport/azerbaijan/": {
+"citazioni": 641,
+"parole": 1161,
+"proprie_fuori": 4
+},
+"australian-passport/bahamas/": {
+"citazioni": 442,
+"parole": 978,
+"proprie_fuori": 9
+},
+"australian-passport/bahrain/": {
+"citazioni": 783,
+"parole": 1317,
+"proprie_fuori": 5
+},
+"australian-passport/bangladesh/": {
+"citazioni": 289,
+"parole": 853,
+"proprie_fuori": 5
+},
+"australian-passport/belarus/": {
+"citazioni": 984,
+"parole": 1514,
+"proprie_fuori": 5
+},
+"australian-passport/belgium/": {
+"citazioni": 930,
+"parole": 1464,
+"proprie_fuori": 5
+},
+"australian-passport/belize/": {
+"citazioni": 445,
+"parole": 973,
+"proprie_fuori": 5
+},
+"australian-passport/bhutan/": {
+"citazioni": 261,
+"parole": 805,
+"proprie_fuori": 5
+},
+"australian-passport/bolivia/": {
+"citazioni": 354,
+"parole": 900,
+"proprie_fuori": 29
+},
+"australian-passport/botswana/": {
+"citazioni": 459,
+"parole": 993,
+"proprie_fuori": 5
+},
+"australian-passport/brazil/": {
+"citazioni": 494,
+"parole": 1034,
+"proprie_fuori": 4
+},
+"australian-passport/brunei/": {
+"citazioni": 540,
+"parole": 1051,
+"proprie_fuori": 7
+},
+"australian-passport/burundi/": {
+"citazioni": 289,
+"parole": 833,
+"proprie_fuori": 5
+},
+"australian-passport/cambodia/": {
+"citazioni": 827,
+"parole": 1354,
+"proprie_fuori": 10
+},
+"australian-passport/cameroon/": {
+"citazioni": 510,
+"parole": 1060,
+"proprie_fuori": 5
+},
+"australian-passport/canada/": {
+"citazioni": 548,
+"parole": 1088,
+"proprie_fuori": 12
+},
+"australian-passport/chile/": {
+"citazioni": 767,
+"parole": 1289,
+"proprie_fuori": 4
+},
+"australian-passport/china/": {
+"citazioni": 982,
+"parole": 1528,
+"proprie_fuori": 5
+},
+"australian-passport/colombia/": {
+"citazioni": 944,
+"parole": 1474,
+"proprie_fuori": 5
+},
+"australian-passport/costa-rica/": {
+"citazioni": 382,
+"parole": 919,
+"proprie_fuori": 10
+},
+"australian-passport/cuba/": {
+"citazioni": 436,
+"parole": 980,
+"proprie_fuori": 5
+},
+"australian-passport/cyprus/": {
+"citazioni": 597,
+"parole": 1121,
+"proprie_fuori": 5
+},
+"australian-passport/czechia/": {
+"citazioni": 894,
+"parole": 1431,
+"proprie_fuori": 5
+},
+"australian-passport/democratic-republic-of-the-congo/": {
+"citazioni": 486,
+"parole": 1061,
+"proprie_fuori": 0
+},
+"australian-passport/denmark/": {
+"citazioni": 1130,
+"parole": 1652,
+"proprie_fuori": 4
+},
+"australian-passport/dominican-republic/": {
+"citazioni": 363,
+"parole": 911,
+"proprie_fuori": 8
+},
+"australian-passport/ecuador/": {
+"citazioni": 675,
+"parole": 1225,
+"proprie_fuori": 5
+},
+"australian-passport/egypt/": {
+"citazioni": 910,
+"parole": 1444,
+"proprie_fuori": 5
+},
+"australian-passport/el-salvador/": {
+"citazioni": 492,
+"parole": 1035,
+"proprie_fuori": 10
+},
+"australian-passport/eritrea/": {
+"citazioni": 345,
+"parole": 898,
+"proprie_fuori": 9
+},
+"australian-passport/estonia/": {
+"citazioni": 905,
+"parole": 1439,
+"proprie_fuori": 5
+},
+"australian-passport/eswatini/": {
+"citazioni": 470,
+"parole": 996,
+"proprie_fuori": 4
+},
+"australian-passport/ethiopia/": {
+"citazioni": 305,
+"parole": 855,
+"proprie_fuori": 5
+},
+"australian-passport/federated-states-of-micronesia/": {
+"citazioni": 458,
+"parole": 1018,
+"proprie_fuori": 12
+},
+"australian-passport/france/": {
+"citazioni": 919,
+"parole": 1469,
+"proprie_fuori": 5
+},
+"australian-passport/french-polynesia/": {
+"citazioni": 512,
+"parole": 1055,
+"proprie_fuori": 9
+},
+"australian-passport/georgia/": {
+"citazioni": 314,
+"parole": 836,
+"proprie_fuori": 5
+},
+"australian-passport/germany/": {
+"citazioni": 894,
+"parole": 1444,
+"proprie_fuori": 5
+},
+"australian-passport/guam/": {
+"citazioni": 511,
+"parole": 1043,
+"proprie_fuori": 15
+},
+"australian-passport/guatemala/": {
+"citazioni": 492,
+"parole": 1002,
+"proprie_fuori": 4
+},
+"australian-passport/guyana/": {
+"citazioni": 322,
+"parole": 850,
+"proprie_fuori": 5
+},
+"australian-passport/haiti/": {
+"citazioni": 325,
+"parole": 853,
+"proprie_fuori": 5
+},
+"australian-passport/honduras/": {
+"citazioni": 551,
+"parole": 1061,
+"proprie_fuori": 4
+},
+"australian-passport/hong-kong/": {
+"citazioni": 332,
+"parole": 886,
+"proprie_fuori": 10
+},
+"australian-passport/india/": {
+"citazioni": 1363,
+"parole": 1909,
+"proprie_fuori": 6
+},
+"australian-passport/indonesia/": {
+"citazioni": 1217,
+"parole": 1741,
+"proprie_fuori": 4
+},
+"australian-passport/iran/": {
+"citazioni": 1061,
+"parole": 1595,
+"proprie_fuori": 5
+},
+"australian-passport/iraq/": {
+"citazioni": 755,
+"parole": 1289,
+"proprie_fuori": 5
+},
+"australian-passport/ireland/": {
+"citazioni": 376,
+"parole": 920,
+"proprie_fuori": 9
+},
+"australian-passport/israel/": {
+"citazioni": 1133,
+"parole": 1646,
+"proprie_fuori": 12
+},
+"australian-passport/italy/": {
+"citazioni": 887,
+"parole": 1437,
+"proprie_fuori": 5
+},
+"australian-passport/jamaica/": {
+"citazioni": 326,
+"parole": 866,
+"proprie_fuori": 5
+},
+"australian-passport/japan/": {
+"citazioni": 375,
+"parole": 925,
+"proprie_fuori": 5
+},
+"australian-passport/jordan/": {
+"citazioni": 808,
+"parole": 1358,
+"proprie_fuori": 5
+},
+"australian-passport/kazakhstan/": {
+"citazioni": 617,
+"parole": 1127,
+"proprie_fuori": 4
+},
+"australian-passport/kenya/": {
+"citazioni": 532,
+"parole": 1066,
+"proprie_fuori": 5
+},
+"australian-passport/kosovo/": {
+"citazioni": 280,
+"parole": 784,
+"proprie_fuori": 4
+},
+"australian-passport/kuwait/": {
+"citazioni": 802,
+"parole": 1324,
+"proprie_fuori": 4
+},
+"australian-passport/kyrgyzstan/": {
+"citazioni": 553,
+"parole": 1086,
+"proprie_fuori": 5
+},
+"australian-passport/laos/": {
+"citazioni": 550,
+"parole": 1080,
+"proprie_fuori": 5
+},
+"australian-passport/lebanon/": {
+"citazioni": 484,
+"parole": 1030,
+"proprie_fuori": 5
+},
+"australian-passport/lesotho/": {
+"citazioni": 425,
+"parole": 965,
+"proprie_fuori": 24
+},
+"australian-passport/libya/": {
+"citazioni": 326,
+"parole": 860,
+"proprie_fuori": 8
+},
+"australian-passport/lithuania/": {
+"citazioni": 914,
+"parole": 1448,
+"proprie_fuori": 5
+},
+"australian-passport/macao/": {
+"citazioni": 324,
+"parole": 852,
+"proprie_fuori": 5
+},
+"australian-passport/madagascar/": {
+"citazioni": 598,
+"parole": 1148,
+"proprie_fuori": 5
+},
+"australian-passport/malawi/": {
+"citazioni": 305,
+"parole": 849,
+"proprie_fuori": 9
+},
+"australian-passport/malaysia/": {
+"citazioni": 673,
+"parole": 1199,
+"proprie_fuori": 4
+},
+"australian-passport/maldives/": {
+"citazioni": 311,
+"parole": 850,
+"proprie_fuori": 6
+},
+"australian-passport/marshall-islands/": {
+"citazioni": 311,
+"parole": 859,
+"proprie_fuori": 6
+},
+"australian-passport/mauritius/": {
+"citazioni": 530,
+"parole": 1070,
+"proprie_fuori": 5
+},
+"australian-passport/mexico/": {
+"citazioni": 988,
+"parole": 1510,
+"proprie_fuori": 7
+},
+"australian-passport/moldova/": {
+"citazioni": 309,
+"parole": 813,
+"proprie_fuori": 4
+},
+"australian-passport/mongolia/": {
+"citazioni": 518,
+"parole": 1052,
+"proprie_fuori": 5
+},
+"australian-passport/montenegro/": {
+"citazioni": 301,
+"parole": 811,
+"proprie_fuori": 4
+},
+"australian-passport/morocco/": {
+"citazioni": 314,
+"parole": 854,
+"proprie_fuori": 5
+},
+"australian-passport/mozambique/": {
+"citazioni": 474,
+"parole": 1008,
+"proprie_fuori": 5
+},
+"australian-passport/myanmar/": {
+"citazioni": 627,
+"parole": 1167,
+"proprie_fuori": 7
+},
+"australian-passport/namibia/": {
+"citazioni": 449,
+"parole": 959,
+"proprie_fuori": 4
+},
+"australian-passport/nepal/": {
+"citazioni": 339,
+"parole": 849,
+"proprie_fuori": 7
+},
+"australian-passport/new-caledonia/": {
+"citazioni": 556,
+"parole": 1099,
+"proprie_fuori": 9
+},
+"australian-passport/new-zealand/": {
+"citazioni": 363,
+"parole": 917,
+"proprie_fuori": 9
+},
+"australian-passport/nicaragua/": {
+"citazioni": 489,
+"parole": 999,
+"proprie_fuori": 4
+},
+"australian-passport/nigeria/": {
+"citazioni": 392,
+"parole": 938,
+"proprie_fuori": 5
+},
+"australian-passport/niue/": {
+"citazioni": 268,
+"parole": 807,
+"proprie_fuori": 12
+},
+"australian-passport/north-korea/": {
+"citazioni": 509,
+"parole": 1070,
+"proprie_fuori": 3
+},
+"australian-passport/norway/": {
+"citazioni": 874,
+"parole": 1400,
+"proprie_fuori": 4
+},
+"australian-passport/oman/": {
+"citazioni": 934,
+"parole": 1451,
+"proprie_fuori": 4
+},
+"australian-passport/pakistan/": {
+"citazioni": 591,
+"parole": 1117,
+"proprie_fuori": 4
+},
+"australian-passport/palau/": {
+"citazioni": 429,
+"parole": 939,
+"proprie_fuori": 4
+},
+"australian-passport/palestine/": {
+"citazioni": 748,
+"parole": 1285,
+"proprie_fuori": 12
+},
+"australian-passport/panama/": {
+"citazioni": 556,
+"parole": 1084,
+"proprie_fuori": 5
+},
+"australian-passport/papua-new-guinea/": {
+"citazioni": 377,
+"parole": 921,
+"proprie_fuori": 6
+},
+"australian-passport/paraguay/": {
+"citazioni": 444,
+"parole": 978,
+"proprie_fuori": 8
+},
+"australian-passport/peru/": {
+"citazioni": 761,
+"parole": 1280,
+"proprie_fuori": 19
+},
+"australian-passport/philippines/": {
+"citazioni": 1154,
+"parole": 1673,
+"proprie_fuori": 4
+},
+"australian-passport/poland/": {
+"citazioni": 999,
+"parole": 1549,
+"proprie_fuori": 5
+},
+"australian-passport/portugal/": {
+"citazioni": 1039,
+"parole": 1589,
+"proprie_fuori": 6
+},
+"australian-passport/qatar/": {
+"citazioni": 609,
+"parole": 1153,
+"proprie_fuori": 5
+},
+"australian-passport/russia/": {
+"citazioni": 1950,
+"parole": 2480,
+"proprie_fuori": 5
+},
+"australian-passport/rwanda/": {
+"citazioni": 329,
+"parole": 863,
+"proprie_fuori": 5
+},
+"australian-passport/samoa/": {
+"citazioni": 281,
+"parole": 797,
+"proprie_fuori": 4
+},
+"australian-passport/saudi-arabia/": {
+"citazioni": 1895,
+"parole": 2426,
+"proprie_fuori": 12
+},
+"australian-passport/serbia/": {
+"citazioni": 307,
+"parole": 823,
+"proprie_fuori": 4
+},
+"australian-passport/seychelles/": {
+"citazioni": 600,
+"parole": 1139,
+"proprie_fuori": 6
+},
+"australian-passport/sierra-leone/": {
+"citazioni": 347,
+"parole": 900,
+"proprie_fuori": 10
+},
+"australian-passport/singapore/": {
+"citazioni": 464,
+"parole": 980,
+"proprie_fuori": 4
+},
+"australian-passport/solomon-islands/": {
+"citazioni": 340,
+"parole": 882,
+"proprie_fuori": 6
+},
+"australian-passport/somalia/": {
+"citazioni": 575,
+"parole": 1103,
+"proprie_fuori": 5
+},
+"australian-passport/south-africa/": {
+"citazioni": 698,
+"parole": 1211,
+"proprie_fuori": 5
+},
+"australian-passport/south-korea/": {
+"citazioni": 722,
+"parole": 1285,
+"proprie_fuori": 14
+},
+"australian-passport/south-sudan/": {
+"citazioni": 407,
+"parole": 944,
+"proprie_fuori": 5
+},
+"australian-passport/sri-lanka/": {
+"citazioni": 360,
+"parole": 912,
+"proprie_fuori": 10
+},
+"australian-passport/sudan/": {
+"citazioni": 369,
+"parole": 897,
+"proprie_fuori": 5
+},
+"australian-passport/switzerland/": {
+"citazioni": 831,
+"parole": 1379,
+"proprie_fuori": 5
+},
+"australian-passport/syria/": {
+"citazioni": 599,
+"parole": 1133,
+"proprie_fuori": 5
+},
+"australian-passport/taiwan/": {
+"citazioni": 610,
+"parole": 1132,
+"proprie_fuori": 4
+},
+"australian-passport/tajikistan/": {
+"citazioni": 403,
+"parole": 913,
+"proprie_fuori": 4
+},
+"australian-passport/tanzania/": {
+"citazioni": 463,
+"parole": 1007,
+"proprie_fuori": 5
+},
+"australian-passport/thailand/": {
+"citazioni": 950,
+"parole": 1438,
+"proprie_fuori": 4
+},
+"australian-passport/the-gambia/": {
+"citazioni": 315,
+"parole": 852,
+"proprie_fuori": 9
+},
+"australian-passport/timor-leste/": {
+"citazioni": 267,
+"parole": 804,
+"proprie_fuori": 10
+},
+"australian-passport/trinidad-and-tobago/": {
+"citazioni": 444,
+"parole": 990,
+"proprie_fuori": 6
+},
+"australian-passport/turkey/": {
+"citazioni": 685,
+"parole": 1235,
+"proprie_fuori": 5
+},
+"australian-passport/turkmenistan/": {
+"citazioni": 634,
+"parole": 1164,
+"proprie_fuori": 10
+},
+"australian-passport/uganda/": {
+"citazioni": 365,
+"parole": 909,
+"proprie_fuori": 5
+},
+"australian-passport/ukraine/": {
+"citazioni": 520,
+"parole": 1050,
+"proprie_fuori": 5
+},
+"australian-passport/united-arab-emirates/": {
+"citazioni": 823,
+"parole": 1369,
+"proprie_fuori": 0
+},
+"australian-passport/united-kingdom/": {
+"citazioni": 830,
+"parole": 1366,
+"proprie_fuori": 11
+},
+"australian-passport/uruguay/": {
+"citazioni": 348,
+"parole": 913,
+"proprie_fuori": 23
+},
+"australian-passport/usa/": {
+"citazioni": 2279,
+"parole": 2820,
+"proprie_fuori": 11
+},
+"australian-passport/uzbekistan/": {
+"citazioni": 505,
+"parole": 1035,
+"proprie_fuori": 5
+},
+"australian-passport/vanuatu/": {
+"citazioni": 261,
+"parole": 783,
+"proprie_fuori": 4
+},
+"australian-passport/venezuela/": {
+"citazioni": 515,
+"parole": 1025,
+"proprie_fuori": 4
+},
+"australian-passport/vietnam/": {
+"citazioni": 967,
+"parole": 1493,
+"proprie_fuori": 5
+},
+"australian-passport/yemen/": {
+"citazioni": 777,
+"parole": 1311,
+"proprie_fuori": 5
+},
+"australian-passport/zambia/": {
+"citazioni": 689,
+"parole": 1211,
+"proprie_fuori": 4
+},
+"australian-passport/zimbabwe/": {
+"citazioni": 699,
+"parole": 1237,
+"proprie_fuori": 4
+},
+"blue-badge-abroad/austria/": {
+"citazioni": 389,
+"parole": 1288,
+"proprie_fuori": 61
+},
+"blue-badge-abroad/bulgaria/": {
+"citazioni": 349,
+"parole": 1133,
+"proprie_fuori": 55
+},
+"blue-badge-abroad/denmark/": {
+"citazioni": 450,
+"parole": 1417,
+"proprie_fuori": 93
+},
+"blue-badge-abroad/poland/": {
+"citazioni": 526,
+"parole": 1441,
+"proprie_fuori": 35
+},
+"cabin-bags/iberia/": {
+"citazioni": 515,
+"parole": 1389,
+"proprie_fuori": 78
+},
+"cabin-bags/lufthansa/": {
+"citazioni": 531,
+"parole": 1475,
+"proprie_fuori": 96
+},
+"cabin-bags/porter/": {
+"citazioni": 317,
+"parole": 1007,
+"proprie_fuori": 60
+},
+"cabin-bags/tui/": {
+"citazioni": 368,
+"parole": 1086,
+"proprie_fuori": 94
+},
+"canadian-passport/american-samoa/": {
+"citazioni": 208,
+"parole": 639,
+"proprie_fuori": 22
+},
+"canadian-passport/andorra/": {
+"citazioni": 196,
+"parole": 642,
+"proprie_fuori": 13
+},
+"canadian-passport/angola/": {
+"citazioni": 217,
+"parole": 641,
+"proprie_fuori": 6
+},
+"canadian-passport/azerbaijan/": {
+"citazioni": 374,
+"parole": 826,
+"proprie_fuori": 6
+},
+"canadian-passport/bangladesh/": {
+"citazioni": 272,
+"parole": 720,
+"proprie_fuori": 6
+},
+"canadian-passport/belarus/": {
+"citazioni": 620,
+"parole": 1071,
+"proprie_fuori": 6
+},
+"canadian-passport/belgium/": {
+"citazioni": 628,
+"parole": 1108,
+"proprie_fuori": 4
+},
+"canadian-passport/bolivia/": {
+"citazioni": 297,
+"parole": 720,
+"proprie_fuori": 6
+},
+"canadian-passport/brunei/": {
+"citazioni": 292,
+"parole": 705,
+"proprie_fuori": 6
+},
+"canadian-passport/cambodia/": {
+"citazioni": 351,
+"parole": 786,
+"proprie_fuori": 6
+},
+"canadian-passport/chile/": {
+"citazioni": 417,
+"parole": 857,
+"proprie_fuori": 6
+},
+"canadian-passport/china/": {
+"citazioni": 658,
+"parole": 1097,
+"proprie_fuori": 12
+},
+"canadian-passport/colombia/": {
+"citazioni": 646,
+"parole": 1074,
+"proprie_fuori": 6
+},
+"canadian-passport/costa-rica/": {
+"citazioni": 293,
+"parole": 736,
+"proprie_fuori": 8
+},
+"canadian-passport/cuba/": {
+"citazioni": 848,
+"parole": 1278,
+"proprie_fuori": 6
+},
+"canadian-passport/cyprus/": {
+"citazioni": 596,
+"parole": 1073,
+"proprie_fuori": 6
+},
+"canadian-passport/democratic-republic-of-the-congo/": {
+"citazioni": 223,
+"parole": 697,
+"proprie_fuori": 17
+},
+"canadian-passport/dominican-republic/": {
+"citazioni": 366,
+"parole": 818,
+"proprie_fuori": 20
+},
+"canadian-passport/ecuador/": {
+"citazioni": 406,
+"parole": 830,
+"proprie_fuori": 6
+},
+"canadian-passport/egypt/": {
+"citazioni": 689,
+"parole": 1127,
+"proprie_fuori": 6
+},
+"canadian-passport/el-salvador/": {
+"citazioni": 529,
+"parole": 941,
+"proprie_fuori": 8
+},
+"canadian-passport/eritrea/": {
+"citazioni": 262,
+"parole": 697,
+"proprie_fuori": 5
+},
+"canadian-passport/ethiopia/": {
+"citazioni": 550,
+"parole": 979,
+"proprie_fuori": 6
+},
+"canadian-passport/georgia/": {
+"citazioni": 424,
+"parole": 883,
+"proprie_fuori": 12
+},
+"canadian-passport/germany/": {
+"citazioni": 687,
+"parole": 1194,
+"proprie_fuori": 4
+},
+"canadian-passport/gibraltar/": {
+"citazioni": 213,
+"parole": 659,
+"proprie_fuori": 11
+},
+"canadian-passport/guatemala/": {
+"citazioni": 635,
+"parole": 1073,
+"proprie_fuori": 9
+},
+"canadian-passport/honduras/": {
+"citazioni": 727,
+"parole": 1157,
+"proprie_fuori": 4
+},
+"canadian-passport/india/": {
+"citazioni": 555,
+"parole": 1033,
+"proprie_fuori": 20
+},
+"canadian-passport/indonesia/": {
+"citazioni": 560,
+"parole": 1033,
+"proprie_fuori": 24
+},
+"canadian-passport/iraq/": {
+"citazioni": 189,
+"parole": 589,
+"proprie_fuori": 8
+},
+"canadian-passport/israel-and-palestine/": {
+"citazioni": 954,
+"parole": 1412,
+"proprie_fuori": 51
+},
+"canadian-passport/italy/": {
+"citazioni": 641,
+"parole": 1148,
+"proprie_fuori": 4
+},
+"canadian-passport/jamaica/": {
+"citazioni": 251,
+"parole": 682,
+"proprie_fuori": 6
+},
+"canadian-passport/japan/": {
+"citazioni": 215,
+"parole": 690,
+"proprie_fuori": 6
+},
+"canadian-passport/jordan/": {
+"citazioni": 589,
+"parole": 1013,
+"proprie_fuori": 6
+},
+"canadian-passport/kazakhstan/": {
+"citazioni": 442,
+"parole": 830,
+"proprie_fuori": 4
+},
+"canadian-passport/kenya/": {
+"citazioni": 254,
+"parole": 663,
+"proprie_fuori": 6
+},
+"canadian-passport/kuwait/": {
+"citazioni": 403,
+"parole": 849,
+"proprie_fuori": 6
+},
+"canadian-passport/kyrgyzstan/": {
+"citazioni": 239,
+"parole": 678,
+"proprie_fuori": 6
+},
+"canadian-passport/laos/": {
+"citazioni": 263,
+"parole": 701,
+"proprie_fuori": 6
+},
+"canadian-passport/latvia/": {
+"citazioni": 732,
+"parole": 1226,
+"proprie_fuori": 4
+},
+"canadian-passport/lebanon/": {
+"citazioni": 276,
+"parole": 720,
+"proprie_fuori": 6
+},
+"canadian-passport/malaysia/": {
+"citazioni": 434,
+"parole": 888,
+"proprie_fuori": 6
+},
+"canadian-passport/mexico/": {
+"citazioni": 788,
+"parole": 1230,
+"proprie_fuori": 6
+},
+"canadian-passport/moldova/": {
+"citazioni": 194,
+"parole": 623,
+"proprie_fuori": 6
+},
+"canadian-passport/mongolia/": {
+"citazioni": 316,
+"parole": 767,
+"proprie_fuori": 6
+},
+"canadian-passport/mozambique/": {
+"citazioni": 433,
+"parole": 849,
+"proprie_fuori": 6
+},
+"canadian-passport/myanmar/": {
+"citazioni": 389,
+"parole": 832,
+"proprie_fuori": 7
+},
+"canadian-passport/namibia/": {
+"citazioni": 264,
+"parole": 714,
+"proprie_fuori": 16
+},
+"canadian-passport/nepal/": {
+"citazioni": 287,
+"parole": 737,
+"proprie_fuori": 6
+},
+"canadian-passport/nicaragua/": {
+"citazioni": 633,
+"parole": 1069,
+"proprie_fuori": 6
+},
+"canadian-passport/north-korea/": {
+"citazioni": 272,
+"parole": 704,
+"proprie_fuori": 10
+},
+"canadian-passport/oman/": {
+"citazioni": 201,
+"parole": 633,
+"proprie_fuori": 6
+},
+"canadian-passport/pakistan/": {
+"citazioni": 326,
+"parole": 766,
+"proprie_fuori": 6
+},
+"canadian-passport/panama/": {
+"citazioni": 248,
+"parole": 697,
+"proprie_fuori": 9
+},
+"canadian-passport/peru/": {
+"citazioni": 361,
+"parole": 781,
+"proprie_fuori": 6
+},
+"canadian-passport/philippines/": {
+"citazioni": 379,
+"parole": 836,
+"proprie_fuori": 6
+},
+"canadian-passport/poland/": {
+"citazioni": 926,
+"parole": 1384,
+"proprie_fuori": 4
+},
+"canadian-passport/qatar/": {
+"citazioni": 307,
+"parole": 756,
+"proprie_fuori": 6
+},
+"canadian-passport/russia/": {
+"citazioni": 1334,
+"parole": 1758,
+"proprie_fuori": 6
+},
+"canadian-passport/rwanda/": {
+"citazioni": 186,
+"parole": 601,
+"proprie_fuori": 6
+},
+"canadian-passport/san-marino/": {
+"citazioni": 187,
+"parole": 598,
+"proprie_fuori": 21
+},
+"canadian-passport/saudi-arabia/": {
+"citazioni": 471,
+"parole": 928,
+"proprie_fuori": 12
+},
+"canadian-passport/serbia/": {
+"citazioni": 277,
+"parole": 731,
+"proprie_fuori": 6
+},
+"canadian-passport/sierra-leone/": {
+"citazioni": 177,
+"parole": 587,
+"proprie_fuori": 8
+},
+"canadian-passport/singapore/": {
+"citazioni": 342,
+"parole": 789,
+"proprie_fuori": 6
+},
+"canadian-passport/south-africa/": {
+"citazioni": 480,
+"parole": 940,
+"proprie_fuori": 6
+},
+"canadian-passport/south-korea/": {
+"citazioni": 362,
+"parole": 804,
+"proprie_fuori": 14
+},
+"canadian-passport/sri-lanka/": {
+"citazioni": 221,
+"parole": 675,
+"proprie_fuori": 12
+},
+"canadian-passport/st-maarten/": {
+"citazioni": 235,
+"parole": 685,
+"proprie_fuori": 17
+},
+"canadian-passport/sudan/": {
+"citazioni": 222,
+"parole": 634,
+"proprie_fuori": 5
+},
+"canadian-passport/suriname/": {
+"citazioni": 209,
+"parole": 630,
+"proprie_fuori": 13
+},
+"canadian-passport/syria/": {
+"citazioni": 233,
+"parole": 665,
+"proprie_fuori": 6
+},
+"canadian-passport/taiwan/": {
+"citazioni": 248,
+"parole": 698,
+"proprie_fuori": 6
+},
+"canadian-passport/tanzania/": {
+"citazioni": 327,
+"parole": 765,
+"proprie_fuori": 6
+},
+"canadian-passport/thailand/": {
+"citazioni": 628,
+"parole": 1074,
+"proprie_fuori": 6
+},
+"canadian-passport/timor-leste/": {
+"citazioni": 262,
+"parole": 719,
+"proprie_fuori": 18
+},
+"canadian-passport/turkey/": {
+"citazioni": 515,
+"parole": 977,
+"proprie_fuori": 8
+},
+"canadian-passport/turkmenistan/": {
+"citazioni": 300,
+"parole": 713,
+"proprie_fuori": 4
+},
+"canadian-passport/ukraine/": {
+"citazioni": 425,
+"parole": 884,
+"proprie_fuori": 6
+},
+"canadian-passport/united-arab-emirates/": {
+"citazioni": 400,
+"parole": 854,
+"proprie_fuori": 3
+},
+"canadian-passport/united-kingdom/": {
+"citazioni": 819,
+"parole": 1295,
+"proprie_fuori": 16
+},
+"canadian-passport/usa/": {
+"citazioni": 2405,
+"parole": 2843,
+"proprie_fuori": 35
+},
+"canadian-passport/uzbekistan/": {
+"citazioni": 264,
+"parole": 708,
+"proprie_fuori": 6
+},
+"canadian-passport/venezuela/": {
+"citazioni": 306,
+"parole": 738,
+"proprie_fuori": 6
+},
+"canadian-passport/vietnam/": {
+"citazioni": 786,
+"parole": 1238,
+"proprie_fuori": 6
+},
+"canadian-passport/zambia/": {
+"citazioni": 264,
+"parole": 705,
+"proprie_fuori": 10
+},
+"canadian-passport/zimbabwe/": {
+"citazioni": 288,
+"parole": 732,
+"proprie_fuori": 6
+},
+"driving-abroad/australian-licence/vietnam/": {
+"citazioni": 193,
+"parole": 633,
+"proprie_fuori": 27
+},
+"driving-abroad/uk-licence/thailand/": {
+"citazioni": 265,
+"parole": 819,
+"proprie_fuori": 45
+},
+"liquids/bournemouth/": {
+"citazioni": 731,
+"parole": 1382,
+"proprie_fuori": 47
+},
+"liquids/cardiff/": {
+"citazioni": 360,
+"parole": 1178,
+"proprie_fuori": 67
+},
+"liquids/cork/": {
+"citazioni": 628,
+"parole": 1184,
+"proprie_fuori": 55
+},
+"liquids/dusseldorf/": {
+"citazioni": 280,
+"parole": 886,
+"proprie_fuori": 48
+},
+"liquids/exeter/": {
+"citazioni": 513,
+"parole": 1163,
+"proprie_fuori": 58
+},
+"liquids/glasgow-prestwick/": {
+"citazioni": 296,
+"parole": 971,
+"proprie_fuori": 88
+},
+"liquids/guernsey/": {
+"citazioni": 497,
+"parole": 1183,
+"proprie_fuori": 80
+},
+"liquids/jersey/": {
+"citazioni": 487,
+"parole": 1170,
+"proprie_fuori": 62
+},
+"liquids/knock/": {
+"citazioni": 470,
+"parole": 1133,
+"proprie_fuori": 97
+},
+"liquids/liverpool/": {
+"citazioni": 839,
+"parole": 1577,
+"proprie_fuori": 88
+},
+"liquids/london-city/": {
+"citazioni": 369,
+"parole": 1227,
+"proprie_fuori": 94
+},
+"liquids/milan-bergamo/": {
+"citazioni": 261,
+"parole": 869,
+"proprie_fuori": 49
+},
+"liquids/porto/": {
+"citazioni": 456,
+"parole": 1115,
+"proprie_fuori": 79
+},
+"liquids/southampton/": {
+"citazioni": 348,
+"parole": 1050,
+"proprie_fuori": 39
+},
+"passport-validity/azerbaijan/": {
+"citazioni": 608,
+"parole": 1128,
+"proprie_fuori": 81
+},
+"passport-validity/bangladesh/": {
+"citazioni": 392,
+"parole": 911,
+"proprie_fuori": 78
+},
+"passport-validity/belarus/": {
+"citazioni": 293,
+"parole": 858,
+"proprie_fuori": 99
+},
+"passport-validity/bosnia-and-herzegovina/": {
+"citazioni": 294,
+"parole": 875,
+"proprie_fuori": 39
+},
+"passport-validity/cambodia/": {
+"citazioni": 434,
+"parole": 1027,
+"proprie_fuori": 83
+},
+"passport-validity/canada/": {
+"citazioni": 263,
+"parole": 849,
+"proprie_fuori": 77
+},
+"passport-validity/china/": {
+"citazioni": 432,
+"parole": 1006,
+"proprie_fuori": 32
+},
+"passport-validity/colombia/": {
+"citazioni": 235,
+"parole": 651,
+"proprie_fuori": 44
+},
+"passport-validity/cook-islands-tokelau-and-niue/": {
+"citazioni": 334,
+"parole": 832,
+"proprie_fuori": 61
+},
+"passport-validity/cuba/": {
+"citazioni": 357,
+"parole": 909,
+"proprie_fuori": 68
+},
+"passport-validity/cyprus/": {
+"citazioni": 535,
+"parole": 1138,
+"proprie_fuori": 56
+},
+"passport-validity/egypt/": {
+"citazioni": 953,
+"parole": 1502,
+"proprie_fuori": 32
+},
+"passport-validity/honduras/": {
+"citazioni": 328,
+"parole": 895,
+"proprie_fuori": 45
+},
+"passport-validity/india/": {
+"citazioni": 552,
+"parole": 1210,
+"proprie_fuori": 87
+},
+"passport-validity/indonesia/": {
+"citazioni": 671,
+"parole": 1261,
+"proprie_fuori": 38
+},
+"passport-validity/iran/": {
+"citazioni": 303,
+"parole": 884,
+"proprie_fuori": 98
+},
+"passport-validity/ireland/": {
+"citazioni": 308,
+"parole": 757,
+"proprie_fuori": 89
+},
+"passport-validity/jordan/": {
+"citazioni": 340,
+"parole": 944,
+"proprie_fuori": 57
+},
+"passport-validity/kuwait/": {
+"citazioni": 280,
+"parole": 867,
+"proprie_fuori": 54
+},
+"passport-validity/malaysia/": {
+"citazioni": 296,
+"parole": 896,
+"proprie_fuori": 89
+},
+"passport-validity/namibia/": {
+"citazioni": 327,
+"parole": 874,
+"proprie_fuori": 57
+},
+"passport-validity/new-zealand/": {
+"citazioni": 290,
+"parole": 856,
+"proprie_fuori": 54
+},
+"passport-validity/panama/": {
+"citazioni": 328,
+"parole": 894,
+"proprie_fuori": 59
+},
+"passport-validity/philippines/": {
+"citazioni": 252,
+"parole": 787,
+"proprie_fuori": 35
+},
+"passport-validity/qatar/": {
+"citazioni": 290,
+"parole": 857,
+"proprie_fuori": 57
+},
+"passport-validity/russia/": {
+"citazioni": 268,
+"parole": 697,
+"proprie_fuori": 36
+},
+"passport-validity/saudi-arabia/": {
+"citazioni": 517,
+"parole": 1080,
+"proprie_fuori": 57
+},
+"passport-validity/somalia/": {
+"citazioni": 273,
+"parole": 802,
+"proprie_fuori": 44
+},
+"passport-validity/south-korea/": {
+"citazioni": 541,
+"parole": 1084,
+"proprie_fuori": 53
+},
+"passport-validity/spain/": {
+"citazioni": 491,
+"parole": 1189,
+"proprie_fuori": 27
+},
+"passport-validity/taiwan/": {
+"citazioni": 312,
+"parole": 933,
+"proprie_fuori": 81
+},
+"passport-validity/tajikistan/": {
+"citazioni": 461,
+"parole": 1043,
+"proprie_fuori": 24
+},
+"passport-validity/tanzania/": {
+"citazioni": 282,
+"parole": 898,
+"proprie_fuori": 78
+},
+"passport-validity/thailand/": {
+"citazioni": 413,
+"parole": 995,
+"proprie_fuori": 25
+},
+"passport-validity/tunisia/": {
+"citazioni": 305,
+"parole": 914,
+"proprie_fuori": 81
+},
+"passport-validity/turkmenistan/": {
+"citazioni": 534,
+"parole": 1069,
+"proprie_fuori": 52
+},
+"passport-validity/ukraine/": {
+"citazioni": 335,
+"parole": 918,
+"proprie_fuori": 77
+},
+"passport-validity/united-arab-emirates/": {
+"citazioni": 651,
+"parole": 1239,
+"proprie_fuori": 50
+},
+"passport-validity/usa/": {
+"citazioni": 689,
+"parole": 1242,
+"proprie_fuori": 17
+},
+"passport-validity/venezuela/": {
+"citazioni": 307,
+"parole": 845,
+"proprie_fuori": 77
+},
+"passport-validity/vietnam/": {
+"citazioni": 376,
+"parole": 988,
+"proprie_fuori": 38
+},
+"passport-validity/zimbabwe/": {
+"citazioni": 283,
+"parole": 880,
+"proprie_fuori": 51
+}
+},
+"senza_script_per_somiglianza": {
+"available-in/stripe/": {
+"somiglianza": 0.667,
+"con": "available-in/bolt/"
+},
+"blue-badge-abroad/malta/": {
+"somiglianza": 0.649,
+"con": "blue-badge-abroad/cyprus/"
+},
+"blue-badge-abroad/portugal/": {
+"somiglianza": 0.645,
+"con": "blue-badge-abroad/cyprus/"
+},
+"blue-badge-abroad/sweden/": {
+"somiglianza": 0.622,
+"con": "blue-badge-abroad/cyprus/"
+},
+"india-e-visa-fee/bangladesh/": {
+"somiglianza": 0.685,
+"con": "india-e-visa-fee/ireland/"
+},
+"india-e-visa-fee/united-kingdom/": {
+"somiglianza": 0.734,
+"con": "india-e-visa-fee/australia/"
+},
+"liquids/aberdeen/": {
+"somiglianza": 0.611,
+"con": "liquids/stansted/"
+},
+"liquids/brussels/": {
+"somiglianza": 0.683,
+"con": "liquids/budapest/"
+},
+"liquids/budapest/": {
+"somiglianza": 0.683,
+"con": "liquids/brussels/"
+},
+"liquids/copenhagen/": {
+"somiglianza": 0.668,
+"con": "liquids/budapest/"
+},
+"liquids/gothenburg-landvetter/": {
+"somiglianza": 0.772,
+"con": "liquids/malmo/"
+},
+"liquids/leeds-bradford/": {
+"somiglianza": 0.616,
+"con": "liquids/stansted/"
+},
+"liquids/luton/": {
+"somiglianza": 0.632,
+"con": "liquids/manchester/"
+},
+"liquids/malmo/": {
+"somiglianza": 0.772,
+"con": "liquids/gothenburg-landvetter/"
+},
+"liquids/malta/": {
+"somiglianza": 0.612,
+"con": "liquids/krakow/"
+},
+"liquids/vienna/": {
+"somiglianza": 0.638,
+"con": "liquids/krakow/"
+},
+"pets/uk-to-france/": {
+"somiglianza": 0.669,
+"con": "pets/uk-to-cyprus/"
+}
 },
 "pagine": {
 "australian-passport/albania/": 10,
@@ -52,7 +1626,6 @@
 "australian-passport/sweden/": 80,
 "australian-passport/tunisia/": 20,
 "available-in/apple-music/": 46,
-"available-in/apple-pay/": 44,
 "available-in/apple-pay/australia/": 3,
 "available-in/apple-pay/bahamas/": 3,
 "available-in/apple-pay/bangladesh/": 3,
@@ -369,7 +1942,6 @@
 "available-in/starlink/yemen/": 28,
 "available-in/starlink/zambia/": 8,
 "available-in/starlink/zimbabwe/": 8,
-"available-in/stripe/": 69,
 "available-in/stripe/australia/": 3,
 "available-in/stripe/bahamas/": 2,
 "available-in/stripe/bangladesh/": 2,
@@ -466,7 +2038,7 @@
 "available-in/wise/united-states/": 2,
 "available-in/wise/vietnam/": 20,
 "available-in/wise/zimbabwe/": 3,
-"available-in/youtube-premium/": 42,
+"available-in/youtube-premium/": 45,
 "available-in/youtube-premium/albania/": 10,
 "available-in/youtube-premium/armenia/": 25,
 "available-in/youtube-premium/bahamas/": 4,
@@ -763,7 +2335,6 @@
 "india-e-visa-fee/vietnam/": 11,
 "liquids/alicante/": 44,
 "liquids/almeria/": 28,
-"liquids/barcelona/": 58,
 "liquids/bilbao/": 28,
 "liquids/bologna/": 95,
 "liquids/chania/": 30,

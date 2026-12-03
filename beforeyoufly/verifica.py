@@ -205,6 +205,10 @@ Uso (dalla radice del repository, dopo python3 beforeyoufly/genera.py):
     ogni regola è quello scritto nel file ("pagine"), ogni percorso di "tranne" e "solo" esiste; le pagine fuori indice restano linkate
     dalla loro pagina indice; in "Available in?" restano in indice Starlink, le pagine indice dei servizi e le pagine con visite; nessuna
     sezione che porta visite (liquidi, biglietti, India, mezzi pubblici, bagaglio a mano, passaporti in inglese, driving abroad) è fuori indice.
+    Dal 3/12/2026 (audit AdSense, punti 2, 3, 5 e 6): cancello di qualità ricalcolato qui (qualita_v): senza script anche le pagine con più
+    del 30 % di parole citate e meno di 100 parole proprie fuori dalle citazioni e le pagine simili per almeno 6/10 a un'altra pagina in
+    indice della stessa sezione (elenchi = dati/cancello_pubblicita.json); in TUTTE le pagine, anche fuori indice: nessun link di
+    affiliazione sotto la soglia delle parole proprie e mai più di un riquadro di affiliazione.
 34. Wise (13/11/2026, Partnerize, interruttore _wise in dati/affiliati.json): riquadro «Affiliate» solo nella sezione «Available in?» di
     Wise: pagina del servizio e pagine Paese in indice con "Yes" o "Not for holding money" (ricalcolate da dati/servizi.json); un solo link =
     dati (wise.prf.hn/click/camref:…), rel="sponsored nofollow noopener", target _blank, riga di trasparenza, rimando a Wise per commissioni e
@@ -239,10 +243,11 @@ Uso (dalla radice del repository, dopo python3 beforeyoufly/genera.py):
 40. Recupero dopo il cambio di dominio (25/11/2026): sitemap di sezione = pagine in indice, lastmod dal registro, vecchi indirizzi a parte,
     blocchi «Most used» e «Related pages»; dal 27/11/2026 anche il blocco «Related» in alto sulle pagine di arrivo (piano di rilancio, P4):
     uno per pagina, 3-5 link, subito dopo il riquadro della risposta, solo verso pagine in indice che lo sfoltimento del 2/12 non fa uscire.
-41. Sfoltimento del 2/12/2026 (27/11/2026, piano di rilancio, sezione 3.3; genera.py, SFOLTIMENTO, spento): regola ricalcolata qui (meno
-    di 100 parole proprie con la misura del punto 33, zero visite in dati/visite.json, non home né indice né pagina di servizio, non
-    liquidi, meno di 10 impressioni nella proprietà vecchia se c'è il file) = dati/sfoltimento.json. Spenta: nessuna pagina toccata.
-    Accesa: errore prima del 2/12; visite rimisurate da non più di 2 giorni; «Available in» con <meta name="googlebot" content="noindex">
+41. Sfoltimento del 2/12/2026 (27/11/2026, piano di rilancio, sezione 3.3; genera.py, SFOLTIMENTO, acceso dal 3/12/2026): elenco CONGELATO
+    (dati/sfoltimento_congelato.json, ricalcolato solo con BYF_RIMISURA=1: meno di 100 parole proprie, zero visite, non home né indice né
+    pagina di servizio, non liquidi, meno di 10 impressioni nella proprietà vecchia se c'è il file). Qui: l'elenco applicato
+    (dati/sfoltimento.json) = pagine congelate ancora in indice e sotto la soglia delle parole proprie (misura del punto 33); nessun indice,
+    nessuna pagina dei liquidi, tipo di noindex giusto. Spenta: nessuna pagina toccata. Accesa: errore prima del 2/12; «Available in» con <meta name="googlebot" content="noindex">
     e canonical, le altre con noindex e senza canonical; fuori dalla sitemap e dai vecchi indirizzi; nessun link dagli indici e dalla home.
 AVVISI (10/11/2026): le copie delle fonti in raccolta/.cache/ non sono nel repository. Il ricalcolo dalla copia (frasi, impronte, tabelle,
 seconda lettura dei PDF) dei punti 13, 17, 18, 20-29 si salta con un avviso (stampato, contato, elencato in fondo, non è un errore) se la
@@ -735,6 +740,8 @@ def controlla_liquidi_nuovi():
         voci = faq[0]["mainEntity"]
         if not 4 <= len(voci) <= 6 or t.count("<h3>") < len(voci):
             errori.append(f"liquidi {a['slug']}: numero di domande FAQ sbagliato ({len(voci)})")
+        if K and K.get("faq") and sum(1 for v in voci if K["citazione"] in v["acceptedAnswer"]["text"]) != len(K["faq"]):
+            errori.append(f"liquidi {a['slug']}: la frase del contrasto non è nelle FAQ dichiarate in contrasto['faq'] (JSON-LD)")
         data_a = G.data_lunga(a["controllato_il"])
         prima, ultima = f"{attesa if not a.get('risposta') else a['risposta']}. {a['sintesi']}." if not a.get("risposta") else f"{a['risposta']}. {a['sintesi']}.", None
         prima = f"{a.get('risposta') or {'2l': 'Yes', '100ml': 'No', 'dipende': 'It depends on the checkpoint', 'contraddice': 'Not clear: the official texts disagree'}[a['regola']]}. {a['sintesi']}."
@@ -767,10 +774,14 @@ def controlla_liquidi_nuovi():
             for fonte, data, cit in blocchi:
                 if fonte == a["titolo_fonte"] and data == data_a:
                     pool = ammesse
-                elif a.get("fonte2") and fonte == a["fonte2"]["titolo"] and data == data_a:  # seconda pagina ufficiale (dal 5/11/2026)
+                elif a.get("fonte2") and fonte == a["fonte2"]["titolo"] and data == G.data_lunga(a["fonte2"].get("letto_il") or a["controllato_il"]):  # seconda pagina ufficiale (dal 5/11/2026; dal 3/12/2026 con la sua data di lettura, se c'è)
                     pool = a["fonte2"]["citazioni"]
                     if escape(f"Quoted from {fonte} (checked on {data}).") not in seg:
                         errori.append(f"liquidi {a['slug']}: seconda fonte non indicata sotto la citazione: {q}")
+                elif K and K.get("faq") and fonte == K["titolo"] and data == G.data_lunga(K.get("letto_il") or a["controllato_il"]):  # 3/12/2026: frase dell'altra pagina ufficiale (contrasto) nelle FAQ dichiarate
+                    pool = [K["citazione"]]
+                    if escape(f"Quoted from {fonte} (checked on {data}).") not in seg:
+                        errori.append(f"liquidi {a['slug']}: fonte del contrasto non indicata sotto la citazione: {q}")
                 elif fonte in contesto and data == G.data_lunga(contesto[fonte]["controllato_il"]):
                     C = contesto[fonte]
                     pool = C["citazioni"]
@@ -1025,7 +1036,7 @@ def controlla_liquidi_0511():
             errori.append(f"{rel}: promessa di prezzo nel riquadro noleggio")
         conti["noleggio"] += 1
         # Stay22
-        att = attesi_s22.get(rel)
+        att = None if UN_SOLO_RIQUADRO_V else attesi_s22.get(rel)  # 3/12/2026: qui c'è già il riquadro del noleggio, quindi niente Stay22
         if not att:
             if s22 or "data-alloggio" in t:
                 errori.append(f"{rel}: riquadro Stay22 dove non c'è un link della stessa città")
@@ -2197,11 +2208,21 @@ def controlla_servizi():
     sm = leggi("sitemap.xml")
     # ricalcolo dalla cache delle pagine grezze (fuori dal repository): le liste del JSON devono essere quelle delle pagine salvate
     cache = RS.CACHE
-    if all((cache / f"{k}.{F['tipo']}").exists() for k, F in RS.FONTI.items()):
+    # 2/12/2026: una fonte non raggiungibile da un programma (RS.NON_RAGGIUNGIBILI, oggi YouTube: pagina anti-robot di Google) non ha una
+    # copia da cui ricalcolare: il suo servizio tiene i dati dell'ultima lettura buona con la loro data. Avviso, non errore.
+    fuori = getattr(RS, "NON_RAGGIUNGIBILI", {})
+    fonti_v = {k: F for k, F in RS.FONTI.items() if k not in fuori}
+    for S in D["servizi"]:
+        if S["fonte"] in fuori:
+            avviso(17, f"servizi {S['slug']}: fonte non raggiungibile da un programma ({fuori[S['fonte']]}); lista e frasi non ricalcolate, "
+                       f"restano i dati letti il {S['letto_il']} (data mostrata nelle pagine); rileggere a mano")
+    if all((cache / f"{k}.{F['tipo']}").exists() for k, F in fonti_v.items()):
         conti["cache"] = "presente"
-        grezzi = {k: (cache / f"{k}.{F['tipo']}").read_text(encoding="utf-8") for k, F in RS.FONTI.items()}
+        grezzi = {k: (cache / f"{k}.{F['tipo']}").read_text(encoding="utf-8") for k, F in fonti_v.items()}
         ef = []
         for S in D["servizi"]:
+            if S["fonte"] in fuori:
+                continue
             paesi, extra = RS.costruisci(S["slug"], grezzi)
             if paesi != S["paesi"]:
                 ef.append(f"servizi {S['slug']}: la lista del JSON non è quella ricalcolata dalla pagina salvata")
@@ -2209,9 +2230,11 @@ def controlla_servizi():
                 if extra.get(k) != S.get("extra", {}).get(k):
                     ef.append(f"servizi {S['slug']}: lista in più '{k}' diversa da quella ricalcolata dalla pagina salvata")
         for k, x in D["frasi"].items():
+            if x["fonte"] in fuori:
+                continue
             if x["frase"] not in RS.testo(grezzi[x["fonte"]]):
                 ef.append(f"servizi: frase {k} non più nella pagina salvata")
-        f_rec = max((cache / f"{k}.{F['tipo']}" for k, F in RS.FONTI.items()), key=lambda f: f.stat().st_mtime)
+        f_rec = max((cache / f"{k}.{F['tipo']}" for k, F in fonti_v.items()), key=lambda f: f.stat().st_mtime)
         errori += esito_copia(17, "servizi", ef, f_rec, D.get("letto_il"))
     else:
         avviso(17, f"copie salvate delle liste ufficiali assenti o incomplete ({cache.relative_to(SITO.parent)}/, fuori dal repository): ricalcolo "
@@ -2232,6 +2255,35 @@ def controlla_servizi():
         if escape(S["pagina"]) not in t or f"checked on {d}" not in t:
             errori.append(f"servizi {sl}: pagina del servizio senza fonte o data")
         righe = dict(re.findall(r'<tr data-voce id="([a-z]{2})"><td[^>]*>.*?</td><td[^>]*><span class="badge[^"]*">([^<]*)</span>', t))
+        # 3/12/2026: sezioni scritte per la pagina del servizio (Apple Pay per area, etichette di Stripe), ricontate qui dai dati
+        if sl == "apple-pay":
+            gruppi = S.get("extra", {}).get("gruppi") or []
+            if gruppi and sorted(x for g in gruppi for x in g["paesi"]) != sorted(k for k, v in S["paesi"].items() if v["stato"] == "si"):
+                errori.append("servizi apple-pay: i gruppi per area non coprono esattamente i Paesi della lista")
+            if bool(gruppi) != ('id="by-region"' in t):
+                errori.append("servizi apple-pay: sezione per area presente senza i gruppi nei dati (o assente con i gruppi)")
+            for g in gruppi:
+                m = re.search(r"<li><strong>" + re.escape(escape(g["nome"])) + r"</strong> \((\d+)\): ([^<]*)</li>", t)
+                nomi = sorted(escape(G.PAESI_ISO[x]["nome"]) for x in g["paesi"])
+                if not m or int(m.group(1)) != len(g["paesi"]) or sorted(m.group(2).split(", ")) != nomi:
+                    errori.append(f"servizi apple-pay: gruppo «{g['nome']}» nella pagina diverso dai dati")
+            if gruppi and f"puts the {len(S['paesi'])} countries and regions under {len(gruppi)} headings" not in t:
+                errori.append("servizi apple-pay: numero dei Paesi o dei gruppi nella frase diverso dai dati")
+        if sl == "stripe":
+            et = {}
+            for k, v in S["paesi"].items():
+                if v["stato"] == "si" and v.get("nota"):
+                    et.setdefault(v["nota"], []).append(G.PAESI_ISO[k]["nome"])
+            tot = sum(1 for v in S["paesi"].values() if v["stato"] == "si")
+            if et and f"{tot - sum(len(x) for x in et.values())} of the {tot} countries and regions on the list have no label." not in t:
+                errori.append("servizi stripe: conteggio dei Paesi senza etichetta diverso dai dati")
+            for nome, pp in et.items():
+                m = re.search(r"(\d+) carry the label “" + re.escape(escape(nome)) + r"”: ([^.]*)\.", t)
+                if not m or int(m.group(1)) != len(pp) or sorted(re.split(r", | and ", unescape(m.group(2)))) != sorted(pp):
+                    errori.append(f"servizi stripe: etichetta «{nome}» nella pagina diversa dai dati")
+            for k in ("stripe_fuori", "stripe_atlas"):
+                if (k in D["frasi"]) != (escape(D["frasi"].get(k, {}).get("frase", "\x00")) in t):
+                    errori.append(f"servizi stripe: frase facoltativa {k} nella pagina senza il dato (o dato senza la frase)")
         if len(righe) != len(iso):
             errori.append(f"servizi {sl}: {len(righe)} righe nella tabella invece di {len(iso)}")
         for c in iso:
@@ -3343,6 +3395,8 @@ def controlla_stay22_big(attese, idx, conti):
         t = leggi(p)
         voci = [(h, r) for h, host, r in G.MON.link_affiliati(t) if G.MON.dominio_in(host, ["stay22.com"])]
         attesi = set(dati.values()) if p == idx else ({dati[pagine[p]]} if pagine.get(p) in dati else set())
+        if UN_SOLO_RIQUADRO_V and "data-tour" in t:  # 3/12/2026, audit AdSense punto 5: dove c'è il riquadro delle visite guidate, niente Stay22
+            attesi = set()
         trovati = [h for h, _ in voci]
         if set(trovati) != attesi or len(trovati) != len(attesi):
             errori.append(f"{p}: link Stay22 {sorted(trovati)} invece di {sorted(attesi)}")
@@ -3379,6 +3433,11 @@ def controlla_stay22_big(attese, idx, conti):
         if nome not in attese and nome not in {f"liquids/{x}/index.html" for x in STAY22_LIQ} and "stay22" in q.read_text(encoding="utf-8").lower():
             errori.append(f"{nome}: link Stay22 fuori dalla sezione Ticket release dates e dalle pagine liquidi previste (punto 30)")
     return errori
+
+
+# 3/12/2026 (audit AdSense, punto 5): un solo riquadro di affiliazione per pagina, scritto qui a mano e non letto da genera.py.
+# Resta il primo: visite guidate nelle pagine dei biglietti, noleggio nelle pagine dei liquidi; il riquadro Stay22 esce dove c'è l'altro.
+UN_SOLO_RIQUADRO_V = True
 
 
 # Stay22 nelle pagine liquidi (5/11/2026): aeroporto -> attrazione della stessa città (link in STAY22_ATTESI), scritto qui a mano
@@ -6047,7 +6106,8 @@ def controlla_amazon_esim():
             continue
         coperto = any(iso in el[k] for k in el if k in accese)
         attese = [k for k in ("esim", "esim_vodafone", "esim_pocket") if k in accese and (k == "esim" or iso in el[k])] if coperto else []
-        attese = [] if _percorso(SITO / rel) in sotto else attese[:G.MAX_ESIM]  # 26/11/2026: una voce sola, nessuna sotto il cancello
+        # 26/11/2026: una voce sola, nessuna sotto il cancello; 3/12/2026: nessuna sotto la soglia nemmeno nelle pagine fuori indice
+        attese = [] if (_percorso(SITO / rel) in sotto or _CANCELLO["proprie"][_percorso(SITO / rel)] < G.MIN_PAROLE_PROPRIE) else attese[:G.MAX_ESIM]
         trovate = [k for k, _ in righe_esim.get(rel, [])]
         c["esim_srv"] += bool(trovate)
         if trovate != attese:
@@ -6263,9 +6323,77 @@ def sotto_cancello():
                     fuori[j] = False
         proprie[u] = sum(fuori)
     _CANCELLO["proprie"] = proprie
+    _CANCELLO["parole"], _CANCELLO["conta"] = parole, conta
     _CANCELLO["sotto"] = {u: x for u, x in proprie.items() if x < G.MIN_PAROLE_PROPRIE and u != "404.html" and not G.fuori_indice(u)
                           and u not in N["senza_pubblicita"]}
     return _CANCELLO["sotto"]
+
+
+# 3/12/2026 — cancello di qualità (audit AdSense del 26/11, punti 2, 3, 5 e 6 della lista): soglie scritte QUI a mano, non lette da genera.py
+CIT_MAX_PER_CENTO_V, CIT_MIN_PROPRIE_FUORI_V = 30, 100   # più del 30 % di parole citate e meno di 100 parole proprie fuori dalle citazioni
+SIM_NUM_V, SIM_DEN_V = 6, 10                              # almeno 6/10 dei gruppi di parole in comune con un'altra pagina della sezione
+MAX_RIQUADRI_AFF_V = 1
+_QUALITA = {}
+
+
+def qualita_v():
+    """Le due regole che tolgono lo script AdSense oltre alla soglia delle parole proprie, RICALCOLATE qui sul sito finito con codice scritto
+    a parte: ("citazioni": {percorso: (parole citate, parole, parole proprie fuori dalle citazioni)}, "simili": {percorso: (quota, con)}).
+    Pagine in indice = senza noindex (né per tutti né solo per Google) nel <head>, lette dai file e non dall'elenco di genera.py."""
+    if _QUALITA:
+        return _QUALITA
+    sotto = sotto_cancello()
+    N = json.loads((SITO.parent / "dati" / "noindex.json").read_text(encoding="utf-8"))
+    n, k, parole, conta = G.GRUPPO_PAROLE, G.MIN_PAGINE_COMUNE, _CANCELLO["parole"], _CANCELLO["conta"]
+    indice, cit = [], {}
+    for f in SITO.rglob("*.html"):
+        u = _percorso(f)
+        if f.name.startswith("google") or u == "404.html":
+            continue
+        h = f.read_text(encoding="utf-8")
+        if re.search(r'<meta name="(?:robots|googlebot)" content="noindex', h[:h.find("</head>")]):
+            continue
+        indice.append(u)
+        if u in sotto or u in N["senza_pubblicita"]:
+            continue
+        # parole dentro le citazioni: stesso testo della misura delle parole proprie, diviso sui <blockquote>
+        h = re.sub(r"(?s)<!--riquadro-esim-->.*?<!--/riquadro-esim-->|<!--riquadro-affiliati-->.*?<!--/riquadro-affiliati-->", " ", h)
+        for tag in ("head", "header", "footer", "nav", "script", "style", "svg", "select"):
+            h = re.sub(rf"(?s)<{tag}.*?</{tag}>", " ", h)
+        segni = []
+        for j, pezzo in enumerate(re.split(r"(?s)<blockquote.*?>|</blockquote>", h)):
+            segni += [j % 2 == 1] * len(re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", pezzo))))
+        w = parole[u]
+        if len(segni) != len(w):
+            raise SystemExit(f"verifica, cancello di qualità: {u}, citazioni annidate o parole contate in modo diverso ({len(segni)} / {len(w)})")
+        propria = [True] * len(w)
+        for i, g in enumerate(zip(*(w[j:] for j in range(n)))):
+            if conta[g] >= k:
+                for j in range(i, i + n):
+                    propria[j] = False
+        citate, fuori = sum(segni), sum(1 for a, b in zip(propria, segni) if a and not b)
+        if citate * 100 > CIT_MAX_PER_CENTO_V * len(w) and fuori < CIT_MIN_PROPRIE_FUORI_V:
+            cit[u] = (citate, len(w), fuori)
+    insiemi = {u: set(zip(*(parole[u][j:] for j in range(n)))) for u in indice}
+    sezioni = {}
+    for u in indice:
+        if "/" in u.rstrip("/"):
+            sezioni.setdefault(u.split("/")[0], []).append(u)
+    simili = {}
+    for u in indice:
+        if u in sotto or u in N["senza_pubblicita"] or u in cit or "/" not in u.rstrip("/") or not insiemi[u]:
+            continue
+        a, meglio = insiemi[u], (0, 1, None)
+        for t in sezioni[u.split("/")[0]]:
+            if t != u:
+                x = len(a & insiemi[t])
+                y = len(a) + len(insiemi[t]) - x
+                if x * meglio[1] > meglio[0] * y:
+                    meglio = (x, y, t)
+        if meglio[0] * SIM_DEN_V >= SIM_NUM_V * meglio[1]:
+            simili[u] = (round(meglio[0] / meglio[1], 3), meglio[2])
+    _QUALITA.update(citazioni=cit, simili=simili, indice=indice)
+    return _QUALITA
 
 
 def controlla_noindex():
@@ -6286,6 +6414,20 @@ def controlla_noindex():
         diversi = sorted(set(C["pagine"]) ^ set(sotto)) or sorted(u for u in sotto if C["pagine"][u] != sotto[u])
         errori.append(f"cancello della pubblicità: la misura rifatta qui è diversa da dati/cancello_pubblicita.json in {len(diversi)} pagine (es. {diversi[:5]})")
     c["con_ads"] = c["senza_aff"] = 0
+    # cancello di qualità (3/12/2026): citazioni senza commento nostro e pagine troppo simili, misure rifatte qui
+    Q = qualita_v()
+    c["citazioni"], c["simili"] = len(Q["citazioni"]), len(Q["simili"])
+    if (C.get("soglia_citazioni"), C.get("min_proprie_fuori_citazioni"), C.get("soglia_somiglianza")) != (CIT_MAX_PER_CENTO_V / 100, CIT_MIN_PROPRIE_FUORI_V, SIM_NUM_V / SIM_DEN_V) \
+            or (G.MAX_QUOTA_CITAZIONI, G.MIN_PROPRIE_FUORI_CITAZIONI, G.MAX_SOMIGLIANZA) != (CIT_MAX_PER_CENTO_V / 100, CIT_MIN_PROPRIE_FUORI_V, SIM_NUM_V / SIM_DEN_V):
+        errori.append("cancello di qualità: soglie di genera.py o di dati/cancello_pubblicita.json diverse da quelle scritte in verifica.py (30 %, 100 parole, 0,6)")
+    jc = {u: (x["citazioni"], x["parole"], x["proprie_fuori"]) for u, x in C.get("senza_script_per_citazioni", {}).items()}
+    if jc != Q["citazioni"]:
+        errori.append(f"cancello di qualità: pagine con troppe citazioni diverse tra la misura rifatta qui e dati/cancello_pubblicita.json: {sorted(set(jc) ^ set(Q['citazioni']))[:5]}")
+    js = {u: (x["somiglianza"], x["con"]) for u, x in C.get("senza_script_per_somiglianza", {}).items()}
+    if set(js) != set(Q["simili"]) or any(abs(js[u][0] - Q["simili"][u][0]) > 0.0011 for u in js):
+        errori.append(f"cancello di qualità: pagine troppo simili diverse tra la misura rifatta qui e dati/cancello_pubblicita.json: {sorted(set(js) ^ set(Q['simili']))[:5]}")
+    if C.get("pagine_in_indice") != len(Q["indice"]):
+        errori.append(f"cancello_pubblicita.json: {C.get('pagine_in_indice')} pagine in indice invece di {len(Q['indice'])}")
     # regole scritte bene: prefissi ammessi (mai una sezione che porta visite), percorsi esistenti
     VIETATI = ("liquids/", "ticket-release-dates/", "india-e-visa-fee/", "public-transport-rules/", "cabin-bags/", "passport-validity/",
                "canadian-passport/", "australian-passport/", "driving-abroad/", f"{G.SRV_BASE}/starlink/", f"{G.SRV_BASE}/apple-pay/",
@@ -6345,10 +6487,28 @@ def controlla_noindex():
                 if aff or G.MON.ha_link_sponsorizzati(t) or G.E_INIZIO in t or G.A_INIZIO in t or G.MON.RIGA_EN in t or "aff-tag" in t[t.find("<main"):]:
                     errori.append(f"{rel}: link o riquadro di affiliazione in una pagina sotto il cancello della pubblicità ({aff[:1]})")
                 c["senza_aff"] += 1
+            elif rel in Q["citazioni"] or rel in Q["simili"]:  # 3/12/2026: sopra la soglia ma senza script per il cancello di qualità
+                if ads or segno not in testa:
+                    errori.append(f"{rel}: troppe citazioni senza commento nostro o troppo simile a un'altra pagina, ma con lo script AdSense")
             elif G.MON.adsense_attivo(G.SITO_ID) and (not ads or segno in testa):
                 errori.append(f"{rel}: pagina in indice con {_CANCELLO['proprie'][rel]} parole proprie senza lo script AdSense")
             else:
                 c["con_ads"] += 1
+    # 3/12/2026, punto 5 dell'audit alla lettera, su TUTTE le pagine (anche fuori indice): nessun link di affiliazione sotto la soglia delle
+    # parole proprie, e mai più di un riquadro di affiliazione nella stessa pagina
+    c["aff_riquadri"] = 0
+    for rel, t in pagine.items():
+        riquadri = [b for b in re.findall(r"(?s)<!--riquadro-esim-->.*?<!--/riquadro-esim-->|<!--riquadro-affiliati-->.*?<!--/riquadro-affiliati-->", t)
+                    if re.search(r'<a\b[^>]*rel="[^"]*sponsored', b)]
+        c["aff_riquadri"] += len(riquadri)
+        if len(riquadri) > MAX_RIQUADRI_AFF_V:
+            errori.append(f"{rel}: {len(riquadri)} riquadri di affiliazione nella stessa pagina (al massimo {MAX_RIQUADRI_AFF_V})")
+        if len(re.findall(r'<a\b[^>]*rel="[^"]*sponsored', t)) != sum(len(re.findall(r'<a\b[^>]*rel="[^"]*sponsored', b)) for b in riquadri):
+            errori.append(f"{rel}: link di affiliazione fuori dai riquadri segnati")
+        if rel != "404.html" and _CANCELLO["proprie"][rel] < G.MIN_PAROLE_PROPRIE and G.MON.ha_link_sponsorizzati(t):
+            errori.append(f"{rel}: link di affiliazione in una pagina con {_CANCELLO['proprie'][rel]} parole proprie (sotto la soglia)")
+    if C.get("con_script") != c["con_ads"]:
+        errori.append(f"cancello_pubblicita.json: con_script {C.get('con_script')} invece delle {c['con_ads']} pagine con lo script contate qui")
     for i, r in enumerate(N["fuori_indice"]):
         if per_regola[i] != r["pagine"]:
             errori.append(f"noindex.json, regola {r['prefisso']}: {per_regola[i]} pagine fuori indice invece delle {r['pagine']} scritte nel file")
@@ -6356,6 +6516,8 @@ def controlla_noindex():
     for rel in ("", "liquids/", "cabin-bags/", "passport-validity/", f"{G.SRV_BASE}/", "about/"):
         if rel in sotto:
             errori.append(f"{rel or 'home'}: pagina di punta sotto il cancello della pubblicità ({sotto[rel]} parole proprie)")
+        if rel in Q["citazioni"] or rel in Q["simili"]:
+            errori.append(f"{rel or 'home'}: pagina di punta senza script per il cancello di qualità (citazioni o somiglianza)")
     blocco = re.search(re.escape(G.B_INIZIO) + "(.*?)" + re.escape(G.B_FINE), pagine[""], re.S)
     for h in re.findall(r'href="([^"]+)"', blocco.group(1) if blocco else ""):
         if h in sotto:
@@ -6668,14 +6830,30 @@ def controlla_sfoltimento():
         while "/" in p_:
             p_ = p_.rsplit("/", 1)[0]
             con_sotto.add(p_ + "/")
-    attese = {u: ("google" if u.startswith(G.SRV_BASE + "/") else "tutti") for u in base
-              if u in sotto and not vis.get(u) and u.count("/") > 1 and not u.endswith(".html") and u not in con_sotto
-              and not u.startswith("liquids/") and imp.get(u, 0) < 10}
+    # 3/12/2026 (revisione): l'elenco è CONGELATO (dati/sfoltimento_congelato.json, scritto solo con BYF_RIMISURA=1). Qui si controlla che
+    # l'elenco applicato sia proprio quello: le pagine congelate ancora in indice per le altre regole e ancora sotto la soglia delle parole
+    # proprie, né una di più né una di meno; e che l'elenco congelato rispetti la regola nei punti che non dipendono dal giorno (non indici,
+    # non liquidi, tipo di noindex giusto, zero visite nei dati con cui è stato calcolato, se sono ancora quelli, impressioni sotto soglia).
+    f_c = SITO.parent / "dati" / "sfoltimento_congelato.json"
+    if not f_c.exists():
+        return errori + ["dati/sfoltimento_congelato.json assente: BYF_RIMISURA=1 python3 beforeyoufly/genera.py (dopo raccolta/visite.py)"], c
+    K = json.loads(f_c.read_text(encoding="utf-8"))
+    c["congelato_il"], c["congelate"] = K.get("congelato_il", ""), len(K["pagine"])
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", K.get("congelato_il", "")) or K["congelato_il"] > G.OGGI.isoformat() or K["congelato_il"] < G.SFOLTIMENTO_NON_PRIMA:
+        errori.append("sfoltimento: data dell'elenco congelato assente, futura o prima del giorno deciso")
+    for u, chi in K["pagine"].items():
+        if u.startswith("liquids/") or u in con_sotto or u.count("/") < 2 or u.endswith(".html") or chi != ("google" if u.startswith(G.SRV_BASE + "/") else "tutti"):
+            errori.append(f"sfoltimento: {u} nell'elenco congelato è un indice, una pagina dei liquidi o ha il tipo sbagliato")
+        if imp.get(u, 0) >= 10:
+            errori.append(f"sfoltimento: {u} nell'elenco congelato ha 10 o più impressioni nella proprietà vecchia")
+    if V.get("letto_il") == K.get("visite_lette_il") and any(vis.get(u) for u in K["pagine"]):
+        errori.append("sfoltimento: una pagina dell'elenco congelato ha visite nei dati con cui l'elenco è stato calcolato")
+    attese = {u: chi for u, chi in K["pagine"].items() if u in base and u in sotto}
     if attese != pagine:
         diversi = sorted(set(attese) ^ set(pagine)) or sorted(u for u in attese if attese[u] != pagine[u])
-        errori.append(f"sfoltimento: la regola ricalcolata qui è diversa da dati/sfoltimento.json in {len(diversi)} pagine (es. {diversi[:5]})")
-    if any(u.startswith("liquids/") or vis.get(u) for u in pagine):
-        errori.append("sfoltimento: una pagina dei liquidi o con visite è nell'elenco")
+        errori.append(f"sfoltimento: l'elenco applicato (dati/sfoltimento.json) è diverso dall'elenco congelato in {len(diversi)} pagine (es. {diversi[:5]})")
+    if S.get("periodo_visite") != K.get("periodo_visite") or S.get("visite_lette_il") != K.get("visite_lette_il"):
+        errori.append("sfoltimento: dati/sfoltimento.json non riporta il periodo delle visite dell'elenco congelato")
     if S["escono"] != len(pagine) or S["restano"] + S["escono"] != len(base) or S["restano"] != len(base) - len(pagine):
         errori.append(f"sfoltimento: conteggi di dati/sfoltimento.json ({S['escono']} + {S['restano']}) diversi dalle pagine in indice ({len(base)})")
     sm = leggi("sitemap.xml")
@@ -6689,9 +6867,6 @@ def controlla_sfoltimento():
         if fuori:
             errori.append(f"sfoltimento spento ma {len(fuori)} pagine della regola sono fuori indice, fuori sitemap o senza canonical (es. {fuori[:3]})")
         return errori, c
-    eta = (G.OGGI - G.date.fromisoformat(V["letto_il"])).days if V.get("letto_il") else 999
-    if eta > G.MAX_GIORNI_VISITE:
-        errori.append(f"sfoltimento acceso con dati/visite.json letto {eta} giorni fa: rimisurare")
     for u, chi in pagine.items():
         h = testa[u]
         ok = (G.META_SOLO_GOOGLE in h and canon(u) and '<meta name="robots" content="noindex">' not in h) if chi == "google" else \
@@ -7716,7 +7891,10 @@ def main():
     print(f"33. Fuori indice e senza pubblicità (dati/noindex.json, {c33['regole']} regole): {c33['fuori']} pagine fuori indice (noindex, senza canonical, "
           f"fuori dalla sitemap, senza AdSense, linkate dal loro indice), {c33['indice']} pagine in indice = URL della sitemap, di cui "
           f"{c33['senza_ads']} pagine di servizio senza AdSense (più la 404); cancello della pubblicità (misura rifatta qui, soglia "
-          f"{G.MIN_PAROLE_PROPRIE} parole proprie): script AdSense su {c33['con_ads']} pagine, tolto da {c33['cancello']}, {c33['senza_aff']} delle quali senza alcun link di affiliazione, nessuna in «Most used» della home: {len(e33)} errori")
+          f"{G.MIN_PAROLE_PROPRIE} parole proprie): script AdSense su {c33['con_ads']} pagine, tolto da {c33['cancello']}, {c33['senza_aff']} delle quali senza alcun link di affiliazione, nessuna in «Most used» della home; "
+          f"cancello di qualità (misure rifatte qui): script tolto anche da {c33['citazioni']} pagine con più del {CIT_MAX_PER_CENTO_V} % di citazioni e meno di {CIT_MIN_PROPRIE_FUORI_V} parole "
+          f"proprie fuori e da {c33['simili']} pagine simili per almeno {SIM_NUM_V}/{SIM_DEN_V} a un'altra della sezione; {c33['aff_riquadri']} riquadri di affiliazione, "
+          f"mai più di {MAX_RIQUADRI_AFF_V} per pagina e nessuno sotto la soglia (anche fuori indice): {len(e33)} errori")
     e34, c34 = controlla_wise()
     print(f"34. Wise (Partnerize, interruttore {'acceso' if G.WISE_SRV else 'spento'}): riquadro in {c34['pagine']} pagine su {c34['attese']} attese "
           f"(pagina del servizio + Paesi 'Yes' o 'Not for holding money' in indice), link = dati, rel sponsored nofollow, trasparenza, nessuna cifra né "
@@ -7756,7 +7934,7 @@ def main():
           f"e «Who runs it» in About senza dati personali: {len(e40)} errori")
     e41, c41 = controlla_sfoltimento()
     print(f"41. Sfoltimento del 2/12 (regola {'ACCESA' if c41['acceso'] else 'spenta: solo calcolata, nessuna pagina toccata'}; dati/sfoltimento.json): "
-          f"la regola ricalcolata qui fa uscire {c41['escono']} pagine ({', '.join(f'{k} {n}' for k, n in sorted(c41['per_sezione'].items()))}), "
+          f"elenco congelato il {c41.get('congelato_il', '?')} ({c41.get('congelate', 0)} pagine), applicato e ricontrollato qui: escono {c41['escono']} pagine ({', '.join(f'{k} {n}' for k, n in sorted(c41['per_sezione'].items()))}), "
           f"{c41['google']} con noindex solo per Google, {c41['tutti']} con noindex per tutti; restano {c41.get('restano', 0)}: {len(e41)} errori")
     e19, i19 = G.MON.controlla_sito(G.SITO_ID, SITO)  # controllo comune di monetizzazione (monetizzazione.py)
     print("19. " + G.MON.riepilogo(G.SITO_ID, i19, e19))

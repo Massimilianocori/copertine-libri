@@ -143,6 +143,22 @@ def riquadro_aff(f):
 
 
 TOGLI_AFFILIATI_SOTTO_CANCELLO = True
+SENZA_AFF_FUORI_INDICE = []  # pagine fuori indice sotto la soglia a cui sono stati tolti i riquadri di affiliazione (3/12/2026)
+# 3/12/2026 — audit AdSense del 26/11, punti 2, 3 e 6 della lista (sezione 7): altre due regole tolgono lo script AdSense (SOLO lo script:
+# riquadri, titolo, URL, canonical, robots e sitemap restano) da pagine che passano la soglia delle parole proprie. Nessun elenco a mano:
+#  - CITAZIONI (punto 6, Google: «copied content from others without additional commentary»): più del MAX_QUOTA_CITAZIONI delle parole della
+#    pagina sta dentro citazioni (<blockquote>) e fuori dalle citazioni ci sono meno di MIN_PROPRIE_FUORI_CITAZIONI parole proprie, cioè il
+#    testo nostro è solo il modello. Sono quasi tutte le pagine dei passaporti australiano e canadese («we quote and do not summarise»).
+#    Una pagina riprende lo script da sola quando le si scrive un commento vero.
+#  - SOMIGLIANZA (punti 2 e 3, Google: «many pages that are similar»): la pagina ha in comune con un'altra pagina in indice della stessa
+#    sezione almeno MAX_SOMIGLIANZA dei gruppi di GRUPPO_PAROLE parole (indice di Jaccard, la misura dell'audit).
+# cancello_qualita() gira dopo sfoltimento() (le pagine uscite dall'indice non contano più) e prima di recupero(); i numeri vanno in
+# dati/cancello_pubblicita.json; verifica.py, punto 33, rifà le due misure con codice scritto a parte.
+MAX_QUOTA_CITAZIONI, MIN_PROPRIE_FUORI_CITAZIONI = 0.30, 100
+MAX_SOMIGLIANZA = 0.6
+SENZA_SCRIPT_CITAZIONI = {}   # percorso -> {"citazioni": parole citate, "parole": parole misurate, "proprie_fuori": parole proprie fuori dalle citazioni}
+SENZA_SCRIPT_SOMIGLIANZA = {}  # percorso -> {"somiglianza": quota, "con": percorso della pagina più simile}
+MAX_RIQUADRI_AFF = 1  # 3/12/2026, punto 5 dell'audit: un solo riquadro di affiliazione per pagina (resta il primo: noleggio, visite guidate)
 PAROLE_PROPRIE = {}  # percorso -> parole proprie (tutte le pagine; riempito da cancello_pubblicita())
 SOTTO_CANCELLO = {}  # percorso -> parole proprie, pagine in indice a cui il cancello ha tolto lo script
 _RE_ESIM = re.compile(re.escape(E_INIZIO) + ".*?" + re.escape(E_FINE) + "|" + re.escape(A_INIZIO) + ".*?" + re.escape(A_FINE), re.S)  # eSIM e ogni altro riquadro di affiliazione
@@ -172,6 +188,85 @@ def parole_proprie(pagine):
                 comune[i:i + n] = [True] * n
         out[u] = comune.count(False)
     return out
+
+
+def _parole_e_citazioni(html):
+    """(parole, dentro): le parole di parole_misura(html) e, per ognuna, True se sta dentro una citazione (<blockquote>)."""
+    t = _RE_FUORI_MISURA.sub(" ", _RE_ESIM.sub(" ", html))
+    parole, dentro = [], []
+    for pezzo in re.split(r"(?s)(<blockquote.*?</blockquote>)", t):
+        w = re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", pezzo)).lower())
+        parole += w
+        dentro += [pezzo.startswith("<blockquote")] * len(w)
+    return parole, dentro
+
+
+def cancello_qualita():
+    """Toglie lo script AdSense dalle pagine in indice con troppe citazioni senza commento nostro o troppo simili a un'altra pagina della
+    stessa sezione (vedi MAX_QUOTA_CITAZIONI e MAX_SOMIGLIANZA). Tocca solo il <head>. Riscrive dati/cancello_pubblicita.json con i numeri."""
+    from collections import Counter
+    pagine = pagine_del_sito()
+    n = GRUPPO_PAROLE
+    testi = {u: _parole_e_citazioni(h) for u, h in pagine.items()}
+    gruppi = {u: {tuple(w[i:i + n]) for i in range(len(w) - n + 1)} for u, (w, _) in testi.items()}
+    in_pagine = Counter()
+    for g in gruppi.values():
+        in_pagine.update(g)
+    candidate = [u for u in URLS if u not in SOTTO_CANCELLO and u not in NOINDEX["senza_pubblicita"]]
+    # a) citazioni senza commento nostro
+    for u in candidate:
+        w, dentro = testi[u]
+        assert w == parole_misura(pagine[u]), u
+        comune = [False] * len(w)
+        for i in range(len(w) - n + 1):
+            if in_pagine[tuple(w[i:i + n])] >= MIN_PAGINE_COMUNE:
+                comune[i:i + n] = [True] * n
+        citate = sum(dentro)
+        fuori = sum(1 for c, q in zip(comune, dentro) if not c and not q)
+        if citate * 100 > MAX_QUOTA_CITAZIONI * 100 * len(w) and fuori < MIN_PROPRIE_FUORI_CITAZIONI:
+            SENZA_SCRIPT_CITAZIONI[u] = {"citazioni": citate, "parole": len(w), "proprie_fuori": fuori}
+    # b) somiglianza con un'altra pagina in indice della stessa sezione (le pagine della radice non hanno sezione)
+    per_sezione = {}
+    for u in URLS:
+        if "/" in u.rstrip("/"):
+            per_sezione.setdefault(u.split("/")[0], []).append(u)
+    for u in candidate:
+        if u in SENZA_SCRIPT_CITAZIONI or "/" not in u.rstrip("/") or not gruppi[u]:
+            continue
+        a, meglio = gruppi[u], (0.0, None)
+        for t in per_sezione[u.split("/")[0]]:
+            if t == u:
+                continue
+            comuni = len(a & gruppi[t])
+            if comuni and comuni / (len(a) + len(gruppi[t]) - comuni) > meglio[0]:
+                meglio = (comuni / (len(a) + len(gruppi[t]) - comuni), t)
+        if meglio[0] >= MAX_SOMIGLIANZA:
+            SENZA_SCRIPT_SOMIGLIANZA[u] = {"somiglianza": round(meglio[0], 3), "con": meglio[1]}
+    for u in list(SENZA_SCRIPT_CITAZIONI) + list(SENZA_SCRIPT_SOMIGLIANZA):
+        if ADSENSE_HEAD:
+            h = pagine[u]
+            assert h.count(ADSENSE_HEAD) == 1, u
+            _file_di(u).write_text(h.replace(ADSENSE_HEAD, ADSENSE_HEAD_NO), encoding="utf-8")
+    # c) un solo riquadro di affiliazione per pagina (punto 5): qui solo il controllo, la regola sta nelle funzioni dei riquadri
+    for u, h in pagine.items():
+        if sum(1 for b in _RE_ESIM.findall(h) if MON.ha_link_sponsorizzati(b)) > MAX_RIQUADRI_AFF:
+            raise SystemExit(f"{u}: più di {MAX_RIQUADRI_AFF} riquadro di affiliazione nella pagina (audit AdSense, punto 5)")
+    f = DATI / "cancello_pubblicita.json"
+    C = json.loads(f.read_text(encoding="utf-8"))
+    senza = set(SOTTO_CANCELLO) | set(SENZA_SCRIPT_CITAZIONI) | set(SENZA_SCRIPT_SOMIGLIANZA)
+    C.update({"pagine_in_indice": len(URLS),
+              "con_script": sum(1 for u in URLS if u not in senza and u not in NOINDEX["senza_pubblicita"]),
+              "soglia_citazioni": MAX_QUOTA_CITAZIONI, "min_proprie_fuori_citazioni": MIN_PROPRIE_FUORI_CITAZIONI, "soglia_somiglianza": MAX_SOMIGLIANZA,
+              "senza_script_per_citazioni": dict(sorted(SENZA_SCRIPT_CITAZIONI.items())),
+              "senza_script_per_somiglianza": dict(sorted(SENZA_SCRIPT_SOMIGLIANZA.items()))})
+    pagine_c = C.pop("pagine")
+    C["pagine"] = pagine_c  # l'elenco lungo resta in fondo
+    f.write_text(json.dumps(C, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    fam = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(Counter(u.split("/")[0] for u in d).items()))  # noqa: E731
+    print(f"Cancello di qualità: script AdSense tolto anche da {len(SENZA_SCRIPT_CITAZIONI)} pagine con più del {int(MAX_QUOTA_CITAZIONI * 100)} % di "
+          f"citazioni e meno di {MIN_PROPRIE_FUORI_CITAZIONI} parole proprie fuori ({fam(SENZA_SCRIPT_CITAZIONI)}) e da {len(SENZA_SCRIPT_SOMIGLIANZA)} "
+          f"pagine simili per almeno il {int(MAX_SOMIGLIANZA * 100)} % a un'altra della sezione ({fam(SENZA_SCRIPT_SOMIGLIANZA)}); "
+          f"restano con lo script {C['con_script']} pagine su {len(URLS)} in indice")
 
 
 def pagine_del_sito():
@@ -204,6 +299,19 @@ def cancello_pubblicita():
                 raise SystemExit(f"cancello della pubblicità: {u} è sotto la soglia ma ha ancora un link di affiliazione fuori dai segni "
                                  "(manca @riquadro_aff sulla funzione che scrive il riquadro)")
         (SITO / (u if u.endswith(".html") else u + "index.html")).write_text(h, encoding="utf-8")
+    # 3/12/2026, criterio 5 dell'audit alla lettera («nessuno sotto 100 parole proprie»): anche le pagine FUORI indice sotto la soglia
+    # perdono i riquadri di affiliazione (erano rimasti i riquadri eSIM di 17 pagine Google Fi per Paese). Lo script AdSense lì non c'è già.
+    if TOGLI_AFFILIATI_SOTTO_CANCELLO:
+        for u in FUORI_INDICE:
+            if PAROLE_PROPRIE.get(u, MIN_PAROLE_PROPRIE) >= MIN_PAROLE_PROPRIE or not MON.ha_link_sponsorizzati(pagine[u]):
+                continue
+            h = _RE_ESIM.sub("", pagine[u])
+            for lingua in ("en", "it"):
+                h = h.replace(MON.nota_trasparenza(lingua) + "\n</div>\n</main>", "\n</div>\n</main>")
+            if MON.ha_link_sponsorizzati(h):
+                raise SystemExit(f"cancello della pubblicità: {u} (fuori indice) è sotto la soglia ma ha ancora un link di affiliazione fuori dai segni")
+            SENZA_AFF_FUORI_INDICE.append(u)
+            (SITO / (u if u.endswith(".html") else u + "index.html")).write_text(h, encoding="utf-8")
     from collections import Counter
     fam = Counter((u.split("/")[0] if "/" in u else "(root)") for u in SOTTO_CANCELLO)
     (DATI / "cancello_pubblicita.json").write_text(json.dumps({
@@ -211,6 +319,7 @@ def cancello_pubblicita():
                  "il riquadro eSIM. Regola e metodo in genera.py (MIN_PAROLE_PROPRIE). Non modificare a mano: si riscrive a ogni generazione.",
         "soglia_parole_proprie": MIN_PAROLE_PROPRIE, "gruppo_parole": GRUPPO_PAROLE, "pagine_per_gruppo_comune": MIN_PAGINE_COMUNE,
         "pagine_in_indice": len(URLS), "con_script": con_script, "senza_script_per_il_cancello": len(SOTTO_CANCELLO),
+        "fuori_indice_senza_affiliati": sorted(SENZA_AFF_FUORI_INDICE),
         "per_sezione": dict(sorted(fam.items())), "pagine": dict(sorted(SOTTO_CANCELLO.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     print(f"Cancello della pubblicità: soglia {MIN_PAROLE_PROPRIE} parole proprie; script AdSense su {con_script} pagine in indice, tolto da "
           f"{len(SOTTO_CANCELLO)} ({', '.join(f'{k} {v}' for k, v in sorted(fam.items()))})")
@@ -591,6 +700,9 @@ tr:last-child td{border-bottom:0}
 .griglia a{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:700;min-width:0;overflow-wrap:anywhere;box-shadow:var(--sh-1);transition:border-color .15s,box-shadow .15s,transform .15s}
 .griglia a small{display:block;font-weight:400;color:var(--ink-3);font-size:.84rem;margin-top:2px;line-height:1.4}
 .griglia a:hover{border-color:var(--accent);box-shadow:var(--sh-2);transform:translateY(-1px);color:var(--ink)}
+/* 3/12/2026 (revisione): voce senza link (pagina uscita con lo sfoltimento): stessa scheda, piatta e senza ombra */
+.griglia>span{display:block;border:1px dashed var(--line);border-radius:var(--r-s);padding:12px 14px;color:var(--ink);font-weight:700;min-width:0;overflow-wrap:anywhere}
+.griglia>span small{display:block;font-weight:400;color:var(--ink-3);font-size:.84rem;margin-top:2px;line-height:1.4}
 .tre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .tre .card{position:relative;padding-top:18px}
 .tre .card h2{margin-top:0;font-size:1.15rem}
@@ -2484,8 +2596,13 @@ def frasi_fonte2_liq(A):
     return list((A.get("fonte2") or {}).get("citazioni") or [])
 
 
+def data_fonte2(A):
+    """Data di lettura della seconda fonte: la sua ("letto_il", dal 3/12/2026: Barcellona, letta dopo la pagina principale) o quella della scheda."""
+    return A["fonte2"].get("letto_il") or A["controllato_il"]
+
+
 def prefisso_fonte2(A):
-    return f"Quoted from {A['fonte2']['titolo']} (checked on {data_lunga(A['controllato_il'])}): "
+    return f"Quoted from {A['fonte2']['titolo']} (checked on {data_lunga(data_fonte2(A))}): "
 
 
 def prefisso_faq(A):
@@ -2592,8 +2709,13 @@ def faq_liquidi(A, nazionale=False):
                                              and not (fuori and fuori.search(x)) for x in g) for f in g]
             # seconda fonte: le frasi su medicine e neonati solo nella domanda sui neonati (Antalya: pagina delle eccezioni)
             ff, ff2 = tema(gruppi), tema(gruppi2, None if chiave in ("baby", "dutyfree") else dict((c, r) for c, _, r in FAQ_LIQ)["baby"])
-            if ff or ff2:
-                blocchi = ([(pre, ff)] if ff else []) + ([(prefisso_fonte2(A), ff2)] if ff2 else [])
+            # 3/12/2026 (revisione): la frase dell'altra pagina ufficiale («contrasto», es. Fast Track a Barcellona) entra nelle domande
+            # elencate in contrasto["faq"], con il suo titolo e la sua data: la risposta non tace una frase ufficiale che sta più su nella pagina
+            K = A.get("contrasto") or {}
+            ff3 = [K["citazione"]] if chiave in K.get("faq", []) and K.get("url") != A["url"] else []
+            if ff or ff2 or ff3:
+                blocchi = (([(pre, ff)] if ff else []) + ([(prefisso_fonte2(A), ff2)] if ff2 else [])
+                           + ([(f"Quoted from {K['titolo']} (checked on {data_lunga(K.get('letto_il') or A['controllato_il'])}): ", ff3)] if ff3 else []))
                 intro = NOTA_FONTE2_LIQ if (ff and ff2 and chiave in A.get("faq_nota_fonte2", [])) else ""
                 voci[chiave] = (q, intro, blocchi)
             elif chiave in MANCA_LIQ:
@@ -2667,6 +2789,8 @@ def box_alloggio_liq(A):
     v = STAY22_BIG.get(ALLOGGI_LIQ.get(A["slug"], ""))
     if not v or A["slug"] not in NOLEGGIO_LIQ:
         return ""
+    if MAX_RIQUADRI_AFF == 1 and box_noleggio_liq(A):  # 3/12/2026: un solo riquadro di affiliazione per pagina, resta il noleggio
+        return ""
     c = v["citta"]
     return (f'<h2 id="where-to-stay">Where to stay in {escape(c)} <span class="aff-tag">Affiliate</span></h2>'
             f'<section class="card noleggio" aria-label="Where to stay, affiliate link" data-alloggio>'
@@ -2687,13 +2811,13 @@ def pagina_aeroporto(A, nazionale=False):
     if A.get("fonte2"):
         f2 = A["fonte2"]
         fonte2 = ((cit_html(f2["citazioni"]) if f2.get("citazioni") else "") +
-                  f'<p class="fonte">Also from: <a href="{escape(f2["url"])}" rel="noopener">{escape(f2["titolo"])}</a> · checked on {data_lunga(A["controllato_il"])}</p>')
+                  f'<p class="fonte">Also from: <a href="{escape(f2["url"])}" rel="noopener">{escape(f2["titolo"])}</a> · checked on {data_lunga(data_fonte2(A))}</p>')
     contrasto = ""
     if A.get("contrasto"):
         K = A["contrasto"]
         commento = K.get("commento") or "We do not choose between the two: if you cannot confirm the rule for your checkpoint with the airport, pack for 100 ml."
         contrasto = (f'<h2>{escape(K.get("intestazione") or "But another official text says something different")}</h2>{cit_html([K["citazione"]])}'
-                     f'<p class="fonte">Source: <a href="{escape(K["url"])}" rel="noopener">{escape(K["titolo"])}</a> · checked on {data_lunga(A["controllato_il"])}</p>'
+                     f'<p class="fonte">Source: <a href="{escape(K["url"])}" rel="noopener">{escape(K["titolo"])}</a> · checked on {data_lunga(K.get("letto_il") or A["controllato_il"])}</p>'
                      f'<p>{escape(commento)}</p>')
     nota = f'<p class="small">{escape(A["nota"])}</p>' if A.get("nota") else ""
     simili = [B for B in AER["aeroporti"] if B is not A and B.get("paese") == A.get("paese")]
@@ -2738,7 +2862,8 @@ def pagina_aeroporto(A, nazionale=False):
     pagina(f"liquids/{A['slug']}/", scegli(titoli_liquidi(A, nazionale), LIMITE_TITOLO), scegli(descrizioni_liquidi(A, nazionale), LIMITE_DESCRIZIONE), corpo,
            briciole=[("Liquids by airport", "liquids/"), (titolo_breve, f"liquids/{A['slug']}/")], ld_extra=faq_ld)
     if A.get("controllato_il"):
-        LASTMOD[f"liquids/{A['slug']}/"] = A["controllato_il"]  # 25/11/2026: data della lettura della pagina ufficiale
+        # 25/11/2026: data della lettura della pagina ufficiale; dal 3/12/2026 la più recente tra quella e le letture delle altre fonti citate
+        LASTMOD[f"liquids/{A['slug']}/"] = max([A["controllato_il"]] + [x["letto_il"] for x in (A.get("fonte2"), A.get("contrasto")) if x and x.get("letto_il")])
     GRUPPO_VICINE[f"liquids/{A['slug']}/"] = "liquidi:" + (A.get("paese") or "")
 
 
@@ -4361,6 +4486,68 @@ def extra_servizio_srv(S):
     return ""
 
 
+def _elenco_e(nomi):
+    return nomi[0] if len(nomi) == 1 else ", ".join(nomi[:-1]) + " and " + nomi[-1]
+
+
+def riassunto_srv(S):
+    """Sezione scritta per la pagina del servizio (3/12/2026, audit AdSense punto 7: le pagine più viste con testo proprio e con fonte).
+    Solo fatti della pagina ufficiale già letta da raccolta/servizi.py: per Apple Pay i gruppi per area sotto cui Apple mette i Paesi
+    (extra "gruppi") e che cosa la lista copre; per Stripe le etichette della lista (campo "nota" dei Paesi) e che cosa la stessa pagina
+    dice a chi sta in un Paese fuori lista (frasi facoltative). '' per gli altri servizi o se il dato manca. I numeri sono contati dai dati."""
+    T, d = SRV_TESTI[S["slug"]], data_controllo_srv(S)
+    if S["slug"] == "apple-pay":
+        gruppi = (S.get("extra") or {}).get("gruppi") or []
+        if not gruppi:
+            return ""
+        tot = sum(len(g["paesi"]) for g in gruppi)
+        righe = "".join(f'<li><strong>{escape(g["nome"])}</strong> ({len(g["paesi"])}): {escape(", ".join(nome_srv(c) for c in sorted(g["paesi"], key=ordine_srv)))}</li>'
+                        for g in gruppi)
+        per_n = sorted(gruppi, key=lambda g: -len(g["paesi"]))
+        grande, piccolo = per_n[0], per_n[-1]
+        h = (f'<h2 id="by-region">Apple Pay countries by region</h2>'
+             f'<p>Apple does not publish one alphabetical list. Its page puts the {tot} countries and regions under {len(gruppi)} headings, each with a link to '
+             f'the banks and card issuers that take part there. These are Apple\'s own headings, in Apple\'s order ({escape(T["fonte"])}, checked on {d}):</p>'
+             f'<ul>{righe}</ul>'
+             f'<p>{escape(grande["nome"])} is the largest group, with {len(grande["paesi"])} of the {tot} entries; {escape(piccolo["nome"])} is the smallest, with '
+             f'{len(piccolo["paesi"])} ({escape(_elenco_e([frase_srv(c) for c in sorted(piccolo["paesi"], key=ordine_srv)]))}).</p>')
+        if "apple_pay_accettato" in SRV["frasi"] and "apple_pay_cash" in SRV["frasi"]:
+            h += ('<h2 id="what-the-list-covers">What Apple\'s list covers, and what it does not</h2>'
+                  '<p>The list answers one question: in which countries can you add a card to Apple Pay, because banks or card issuers there take part. '
+                  'It is not a list of the countries or shops where you can pay with a card that is already in your Wallet. About paying, the same page says:</p>'
+                  f'{cit_srv(["apple_pay_accettato"])}'
+                  '<p>So for a trip, the country of your bank matters, not only the country you visit: the list does not say whether a card from your own bank '
+                  'works abroad: ask your bank before you travel. Sending money to other people is narrower than paying in shops:</p>'
+                  f'{cit_srv(["apple_pay_cash"])}')
+        return h
+    if S["slug"] == "stripe":
+        con = [c for c in sorted(S["paesi"], key=ordine_srv) if S["paesi"][c]["stato"] == "si"]
+        etichette = {}
+        for c in con:
+            if S["paesi"][c].get("nota"):
+                etichette.setdefault(S["paesi"][c]["nota"], []).append(nome_srv(c))
+        if not etichette:
+            return ""
+        senza = len(con) - sum(len(v) for v in etichette.values())
+        frasi_et = " ".join(f'{len(v)} carry the label “{escape(k)}”: {escape(_elenco_e(v))}.' for k, v in sorted(etichette.items(), key=lambda x: (len(x[1]), x[0])))
+        h = (f'<h2 id="labels">Labels on Stripe\'s list</h2>'
+             f'<p>{senza} of the {len(con)} countries and regions on the list have no label. {frasi_et} {escape(STRIPE_ETICHETTE)}, so we do not guess what '
+             f'they mean. If your country has a label, ask Stripe what an account there can and cannot do before you build a business on it '
+             f'({escape(T["fonte"])}, checked on {d}).</p>')
+        if "stripe_fuori" in SRV["frasi"] and "stripe_fuori_titolo" in SRV["frasi"]:
+            h += ('<h2 id="not-on-the-list">If your country is not on Stripe\'s list</h2>'
+                  f'<p>The same page speaks to businesses in other countries. Under the heading “{escape(SRV["frasi"]["stripe_fuori_titolo"]["frase"])}” it says:</p>'
+                  f'{cit_srv(["stripe_fuori"])}'
+                  '<p>Read the last words: this is a way to manage money, and Stripe itself says payments are not supported yet.</p>')
+            if "stripe_atlas" in SRV["frasi"]:
+                h += ('<p>The page also presents Stripe Atlas:</p>'
+                      f'{cit_srv(["stripe_atlas"])}'
+                      '<p>That means owning a company in the United States, with the legal and tax duties of one. The availability page gives no price and '
+                      'no conditions for it, so read Stripe\'s own Atlas pages and take advice before you rely on it. This is information, not advice.</p>')
+        return h
+    return ""
+
+
 def titoli_srv_servizio(S):
     return [f"Where Is {S['nome']} Available? All Countries ({ANNO} Official List)", f"Where Is {S['nome']} Available? Countries List ({ANNO})",
             f"{S['nome']} Countries ({ANNO})"]
@@ -4432,6 +4619,7 @@ def pagina_srv_servizio(S):
 {f'<p>These are the countries people search for most. The table below has every country and territory in the official data; {len(pagine)} of them (the linked names) have their own page.</p>' if S["slug"] in SRV_DOMANDA_PER_PAESE else ""}
 <div class="griglia g-srv">{griglia}</div>
 {AD}
+{riassunto_srv(S)}
 <h2>All countries and regions</h2>
 {spiega}
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a country, e.g. India" data-filtro-multi aria-label="Search countries"></div>
@@ -4447,6 +4635,10 @@ def pagina_srv_servizio(S):
 def indice_srv():
     rel = "../"
     d = data_lunga(max(S["letto_il"] for S in SERVIZI_SRV))
+    # 3/12/2026 (revisione): se le liste non sono state lette tutte lo stesso giorno (YouTube Premium e Google Wallet fermi al 25/11) l'indice
+    # non dice «checked on <la data più recente>» per tutte: dà l'intervallo; la data di ogni lista sta nella tabella dei servizi.
+    d_prima = data_lunga(min(S["letto_il"] for S in SERVIZI_SRV))
+    quando = f"checked on {d}" if d_prima == d else f"checked between {d_prima} and {d}"
     nomi = ", ".join(S["nome"] for S in SERVIZI_SRV[:-1]) + " and " + SERVIZI_SRV[-1]["nome"]
     tab_s = "".join(f'<tr data-voce><td data-l="Service"><a href="{rel}{url_srv(S)}"><strong>{escape(S["nome"])}</strong></a></td>'
                     f'<td data-l="Countries on the list">{sum(1 for c in PAESI_ISO if stato_srv(S, c)[0] == "si")}</td>'
@@ -4461,7 +4653,7 @@ def indice_srv():
             if c in pagine_srv(S) and len(popolari) < 18:
                 popolari.append(f'<a href="{rel}{url_srv(S, c)}">{escape(S["nome"])} in {escape(frase_srv(c))}<small>{escape(breve_srv(S, c))}</small></a>')
     corpo = f"""<section class="hero">{h1_diviso(f"Is it available in my country? Apps and services by country ({ANNO})")}
-<p class="lead" id="answer">The official country lists of {nomi}, as each provider publishes them, checked on {d}. Every answer links to the provider's own page.</p></section>
+<p class="lead" id="answer">The official country lists of {nomi}, as each provider publishes them, {quando}{"" if d_prima == d else " (the date of each list is in the table below)"}. Every answer links to the provider's own page.</p></section>
 <p class="avviso"><strong>“Not on the list” is not the same as “banned”.</strong> We copy each provider's list as published and only say what it says. Lists change without notice: check the official page before you pay for a subscription or equipment.</p>
 <h2>The {len(SERVIZI_SRV)} services and their official lists</h2>
 <div class="tab tab-b"><table><caption class="sr">Services, number of countries on each official list, source and date checked</caption><thead><tr><th>Service</th><th>Countries on the list</th><th>Official source</th><th>Checked</th></tr></thead><tbody>{tab_s}</tbody></table></div>
@@ -4471,12 +4663,12 @@ def indice_srv():
 <h2>Every country, every service</h2>
 <p>“Yes” means the country is on the provider's list; for Starlink, “Coming soon”, “No service shown” and “By region” describe the provider's map. For Google Wallet, “Yes, no tap to pay” means the app is listed but tap to pay is not; for Wise, “Not supported” means Wise lists the country among the places where it does not offer its services, and “Not for holding money” means you can send money there but the country is not on Wise's list for holding money. Uber's and Bolt's pages list cities, not whole countries; Stripe's list is for businesses opening an account; Google Fi's list is of the destinations its Flexible and Unlimited Premium plans cover abroad. Click an answer for the details and the source.</p>
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a country, e.g. Nigeria" data-filtro-multi aria-label="Search countries"></div>
-<div class="tab tab-b tab-srv"><table><caption class="sr">Official availability of {len(SERVIZI_SRV)} services in {len(PAESI_ISO)} countries and territories, checked on {d}</caption><thead><tr><th>Country or region</th>{"".join(f"<th>{escape(S['nome'])}</th>" for S in SERVIZI_SRV)}</tr></thead><tbody>{righe}</tbody></table></div>
+<div class="tab tab-b tab-srv"><table><caption class="sr">Official availability of {len(SERVIZI_SRV)} services in {len(PAESI_ISO)} countries and territories, {quando}</caption><thead><tr><th>Country or region</th>{"".join(f"<th>{escape(S['nome'])}</th>" for S in SERVIZI_SRV)}</tr></thead><tbody>{righe}</tbody></table></div>
 <h2>How we check</h2>
 <p>We include a service only if the provider itself publishes a list of countries that we can read without a browser, and we read it again before every update. Services whose list exists only inside an app or a script, or that block automated reading, are left out. Country names are matched to ISO 3166-1 codes; regions inside a country (for example the Canary Islands) are not shown separately. More on the <a href="{rel}about/#available-in">About page</a>. Spotted a change? <a href="{rel}contact/?ref=available-in">Tell us</a>.</p>"""
     pagina(f"{SRV_BASE}/", f"Is It Available in My Country? Apps by Country ({ANNO})",
-           scegli([f"Is {nomi} available in your country? Official country lists, checked on {d}.",
-                   f"Official country lists of {len(SERVIZI_SRV)} services (Starlink, Apple Pay, Spotify…), checked on {d}."], LIMITE_DESCRIZIONE),
+           scegli([f"Is {nomi} available in your country? Official country lists, {quando}.",
+                   f"Official country lists of {len(SERVIZI_SRV)} services (Starlink, Apple Pay, Spotify…), {quando}."], LIMITE_DESCRIZIONE),
            corpo, briciole=[("Available in?", f"{SRV_BASE}/")], js=APP_JS_FILTRO)
     LASTMOD[f"{SRV_BASE}/"] = max(S["letto_il"] for S in SERVIZI_SRV)
 
@@ -6190,6 +6382,8 @@ def box_alloggio_big(a):
     v = STAY22_BIG.get(a["slug"])
     if not v:
         return ""
+    if MAX_RIQUADRI_AFF == 1 and box_tour_big(a):  # 3/12/2026: un solo riquadro di affiliazione per pagina, restano le visite guidate
+        return ""
     return (f'<h2 id="where-to-stay">{escape(v["titolo"])} <span class="aff-tag">Affiliate</span></h2>'
             f'<section class="card noleggio" aria-label="Where to stay, affiliate link" data-alloggio>'
             f'<p>{escape(v["frase"])}</p><p class="noleggio-btn"><a class="btn" href="{escape(v["url"])}" rel="sponsored noopener" target="_blank">'
@@ -6203,6 +6397,8 @@ def riga_alloggi_big(rel):
     """Riga "Where to stay" dell'indice (tutti i link Stay22, uno per città): '' senza link. Dopo i calendari."""
     voci = [(a, STAY22_BIG[a["slug"]]) for a in BIG_ATT if a["slug"] in STAY22_BIG]
     if not voci:
+        return ""
+    if MAX_RIQUADRI_AFF == 1 and box_tour_big():  # 3/12/2026: un solo riquadro di affiliazione per pagina
         return ""
     link = " · ".join(f'<a href="{escape(v["url"])}" rel="sponsored noopener" target="_blank">{escape(v["citta"])}</a>' for _, v in voci)
     return (f'<h2 id="where-to-stay">Where to stay <span class="aff-tag">Affiliate</span></h2>'
@@ -10415,7 +10611,9 @@ def _dopo_apertura(html):
         j += m.end()
 
 
-# ---------------------------------------------------------------- Sfoltimento del 2/12/2026: regola pronta, SPENTA (27/11/2026)
+# ---------------------------------------------------------------- Sfoltimento del 2/12/2026: regola del 27/11/2026, ACCESA dal 3/12/2026
+# (primo gruppo del piano, 656 pagine con le visite fino all'1/12; il secondo gruppo, 339 pagine dei passaporti, NON è partito: mancano le
+# esportazioni P1 e P2 di Search Console). Dal 3/12 (revisione) l'elenco è CONGELATO in dati/sfoltimento_congelato.json: vedi sotto RIMISURA.
 # studio-business/BYF-PIANO-RILANCIO-2026-11-27.md, sezione 3.3 (primo gruppo), azione P6. Fino al 9/12 vale il fermo di
 # STRATEGIA-RECUPERO.md (nessuna nuova ondata di noindex): la regola si accende solo nella data decisa, una volta sola.
 # Una pagina in indice ESCE se sono vere tutte:
@@ -10435,12 +10633,22 @@ def _dopo_apertura(html):
 #    «Related» linkano solo pagine in indice (recupero() lavora su URLS, da cui le pagine uscite sono tolte);
 #  - pubblicità e affiliazioni: già tolte dal cancello (sono tutte sotto la soglia). Nessun 301, nessun URL cambiato, niente robots.txt.
 # Si annulla rigenerando con l'interruttore spento. verifica.py, punto 41.
-SFOLTIMENTO = os.environ.get("BYF_SFOLTIMENTO") == "1"  # SPENTO. Non accendere prima di SFOLTIMENTO_NON_PRIMA (verifica.py lo blocca)
+# 3/12/2026: ACCESO (primo gruppo del piano, sezione 3.3, con le visite rimisurate fino all'1/12). Per spegnerlo: BYF_SFOLTIMENTO=0.
+# 3/12/2026 (revisione): ELENCO CONGELATO. La regola è stata applicata una volta, con le visite fino all'1/12; l'elenco delle pagine uscite
+# sta in dati/sfoltimento_congelato.json e ogni generazione usa QUELLO, non le visite del giorno: una visita arrivata dopo non fa rientrare
+# una pagina, e genera.py non ha bisogno di dati/visite.json fresco (nessun fermo dei 2 giorni nelle generazioni normali).
+# L'elenco si ricalcola solo per decisione: BYF_RIMISURA=1 python3 beforeyoufly/genera.py, dopo python3 -I beforeyoufly/raccolta/visite.py
+# (solo in quel caso vale MAX_GIORNI_VISITE). Dall'elenco congelato escono da sole: le pagine che non esistono più o non sono più in indice
+# per altre regole, e le pagine arrivate a MIN_PAROLE_PROPRIE parole proprie (arricchite: tornano in indice). Mai aggiunte senza rimisura.
+RIMISURA = os.environ.get("BYF_RIMISURA") == "1"
+SFOLTIMENTO = os.environ.get("BYF_SFOLTIMENTO", "1") == "1"  # non prima di SFOLTIMENTO_NON_PRIMA (verifica.py lo blocca)
 SFOLTIMENTO_NON_PRIMA = "2026-12-02"
 SFOLT_SOLO_GOOGLE = (f"{SRV_BASE}/",)
 SFOLT_MAI = ("liquids/",)
 MIN_IMPRESSIONI_VECCHIA = 10
-MAX_GIORNI_VISITE = 2  # con la regola accesa, dati/visite.json deve essere stato letto da non più di tanti giorni
+MAX_GIORNI_VISITE = 2  # solo con BYF_RIMISURA=1: dati/visite.json deve essere stato letto da non più di tanti giorni
+F_CONGELATO = DATI / "sfoltimento_congelato.json"
+CONGELATO = json.loads(F_CONGELATO.read_text(encoding="utf-8")) if F_CONGELATO.exists() else None
 META_SOLO_GOOGLE = '<meta name="googlebot" content="noindex">'
 _f_visite = DATI / "visite.json"
 VISITE = json.loads(_f_visite.read_text(encoding="utf-8")) if _f_visite.exists() else {"visite": {}, "periodo": "", "letto_il": ""}
@@ -10505,13 +10713,36 @@ def sfoltimento():
     """Calcola la regola del 2/12 e scrive dati/sfoltimento.json. Con SFOLTIMENTO acceso la applica alle pagine già scritte (dopo il
     cancello della pubblicità, prima dei blocchi di recupero e della sitemap). Con SFOLTIMENTO spento non tocca nessuna pagina."""
     from collections import Counter
-    DA_SFOLTIRE.update(regola_sfoltimento())
-    indici = sorted(u for u in ({""} | _con_pagine_sotto(URLS)) if u in URLS and u not in DA_SFOLTIRE)
-    if SFOLTIMENTO:  # 27/11: il controllo viene prima di riscrivere gli indici
+    global CONGELATO
+    if RIMISURA or CONGELATO is None:
+        if not RIMISURA:
+            raise SystemExit("sfoltimento: manca dati/sfoltimento_congelato.json (elenco congelato delle pagine uscite). Per calcolarlo: "
+                             "python3 -I beforeyoufly/raccolta/visite.py, poi BYF_RIMISURA=1 python3 beforeyoufly/genera.py")
         eta = (OGGI - date.fromisoformat(VISITE["letto_il"])).days if VISITE.get("letto_il") else 999
-        if not DA_SFOLTIRE or eta > MAX_GIORNI_VISITE:
-            raise SystemExit(f"sfoltimento acceso ma dati/visite.json manca o è stato letto {eta} giorni fa: rimisurare prima "
+        nuove = regola_sfoltimento()
+        if not nuove or eta > MAX_GIORNI_VISITE:  # il controllo viene prima di riscrivere gli indici
+            raise SystemExit(f"BYF_RIMISURA=1 ma dati/visite.json manca o è stato letto {eta} giorni fa: rimisurare prima "
                              "(python3 -I beforeyoufly/raccolta/visite.py), poi rigenerare")
+        CONGELATO = {"_nota": "Elenco CONGELATO delle pagine uscite con lo sfoltimento (piano di rilancio, sezione 3.3). genera.py lo usa a ogni "
+                              "generazione al posto delle visite del giorno; si riscrive solo con BYF_RIMISURA=1 (dopo raccolta/visite.py). "
+                              "Non modificare a mano.",
+                     "congelato_il": OGGI.isoformat(), "periodo_visite": VISITE.get("periodo", ""), "visite_lette_il": VISITE.get("letto_il", ""),
+                     "pagine": dict(sorted(nuove.items()))}
+        F_CONGELATO.write_text(json.dumps(CONGELATO, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+        print(f"Sfoltimento: elenco RIMISURATO e congelato ({len(nuove)} pagine, visite {VISITE.get('periodo', '')})")
+    indici_ora = _con_pagine_sotto(URLS) | {url_srv(S) for S in SERVIZI_SRV}
+    for u, chi in CONGELATO["pagine"].items():
+        if u.startswith(SFOLT_MAI) or u in indici_ora or u.count("/") < 2 or chi != ("google" if u.startswith(SFOLT_SOLO_GOOGLE) else "tutti"):
+            raise SystemExit(f"sfoltimento: {u} è nell'elenco congelato ma è un indice, una pagina dei liquidi o ha il tipo sbagliato")
+    in_indice_ora = set(URLS)
+    rientrate = sorted(u for u in CONGELATO["pagine"] if u in in_indice_ora and PAROLE_PROPRIE[u] >= MIN_PAROLE_PROPRIE)
+    if rientrate:
+        print(f"Sfoltimento: {len(rientrate)} pagine dell'elenco congelato hanno ora almeno {MIN_PAROLE_PROPRIE} parole proprie e restano in indice: "
+              + ", ".join(rientrate[:10]))
+    DA_SFOLTIRE.update({u: chi for u, chi in CONGELATO["pagine"].items() if u in in_indice_ora and PAROLE_PROPRIE[u] < MIN_PAROLE_PROPRIE})
+    indici = sorted(u for u in ({""} | _con_pagine_sotto(URLS)) if u in URLS and u not in DA_SFOLTIRE)
+    if SFOLTIMENTO and not DA_SFOLTIRE:
+        raise SystemExit("sfoltimento acceso ma l'elenco congelato non contiene nessuna pagina in indice")
     via = set(DA_SFOLTIRE)
     link_indici = {}
     for u in indici:
@@ -10539,7 +10770,8 @@ def sfoltimento():
                  "Google (studio-business/BYF-PIANO-RILANCIO-2026-11-27.md, sezione 3.3; regola in genera.py, SFOLTIMENTO). "
                  "\"acceso\": false = la regola è solo calcolata, il sito non cambia. Non modificare a mano: si riscrive a ogni generazione.",
         "acceso": SFOLTIMENTO, "non_prima_del": SFOLTIMENTO_NON_PRIMA, "soglia_parole_proprie": MIN_PAROLE_PROPRIE,
-        "periodo_visite": VISITE.get("periodo", ""), "visite_lette_il": VISITE.get("letto_il", ""),
+        "elenco": f"congelato il {CONGELATO['congelato_il']} (dati/sfoltimento_congelato.json, {len(CONGELATO['pagine'])} pagine); si ricalcola solo con BYF_RIMISURA=1",
+        "periodo_visite": CONGELATO.get("periodo_visite", ""), "visite_lette_il": CONGELATO.get("visite_lette_il", ""),
         "impressioni_proprieta_vecchia": (f"applicate: restano le pagine con almeno {MIN_IMPRESSIONI_VECCHIA} impressioni" if IMPRESSIONI
                                            else "non applicate: manca dati/impressioni_vecchia.json (esportazione P2 del titolare)"),
         "pagine_in_indice_prima": len(URLS) + len(SFOLTITE), "escono": len(DA_SFOLTIRE), "restano": len(URLS) + len(SFOLTITE) - len(DA_SFOLTIRE),
@@ -10547,7 +10779,7 @@ def sfoltimento():
         "link_dagli_indici": sum(link_indici.values()), "indici_con_link": len(link_indici), "vecchi_indirizzi": vecchi,
         "per_sezione": dict(sorted(fam.items())), "link_per_indice": dict(sorted(link_indici.items())),
         "pagine": dict(sorted(DA_SFOLTIRE.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-    print(f"Sfoltimento del 2/12 ({'ACCESO' if SFOLTIMENTO else 'spento: solo calcolato'}; visite {VISITE.get('periodo', '')}): la regola fa uscire "
+    print(f"Sfoltimento del 2/12 ({'ACCESO' if SFOLTIMENTO else 'spento: solo calcolato'}; elenco congelato il {CONGELATO['congelato_il']}, visite {CONGELATO.get('periodo_visite', '')}): la regola fa uscire "
           f"{len(DA_SFOLTIRE)} pagine su {len(URLS) + len(SFOLTITE)} ({', '.join(f'{k} {n}' for k, n in sorted(fam.items()))}); noindex solo per "
           f"Google {sum(1 for x in DA_SFOLTIRE.values() if x == 'google')}; link dagli indici {sum(link_indici.values())} in {len(link_indici)} "
           f"pagine; vecchi indirizzi {vecchi}")
@@ -11278,6 +11510,7 @@ def main():
     privacy()
     cancello_pubblicita()
     sfoltimento()
+    cancello_qualita()
     recupero()
     extra()
     auto = sum(1 for P in PAESI if P["regola"])

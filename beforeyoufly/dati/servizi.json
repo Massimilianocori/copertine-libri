@@ -1,6 +1,6 @@
 {
  "_nota": "Liste ufficiali dei Paesi dei servizi digitali, lette da raccolta/servizi.py. stato: si = nella lista con il servizio; no = la fonte nomina il Paese ma senza il servizio (motivo in 'nota'); in_arrivo = Starlink 'Coming soon'; per_regione = Starlink a livello di regione ('exclude'). Paesi assenti = non nominati dalla fonte (mai 'vietato'). Codici ISO 3166-1 alfa-2 (dati/paesi_iso.json).",
- "letto_il": "2026-11-25",
+ "letto_il": "2026-12-02",
  "letture": {
   "starlink": {
    "url": "https://api.starlink.com/public-files/availability.json",
@@ -34,14 +34,14 @@
    "url": "https://support.spotify.com/us/article/where-spotify-is-available/",
    "url_finale": "https://support.spotify.com/us/article/where-spotify-is-available/",
    "http": 200,
-   "byte": 784411,
+   "byte": 785393,
    "data_fonte": null
   },
   "spotify_estero": {
    "url": "https://support.spotify.com/us/article/cant-play-abroad/",
    "url_finale": "https://support.spotify.com/us/article/cant-play-abroad/",
    "http": 200,
-   "byte": 729186,
+   "byte": 730168,
    "data_fonte": null
   },
   "google_wallet": {
@@ -62,49 +62,49 @@
    "url": "https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise",
    "url_finale": "https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise",
    "http": 200,
-   "byte": 76432,
+   "byte": 76430,
    "data_fonte": null
   },
   "wise_dove": {
    "url": "https://wise.com/help/articles/2978049/where-can-i-use-wise",
    "url_finale": "https://wise.com/help/articles/2978049/where-can-i-use-wise",
    "http": 200,
-   "byte": 86258,
+   "byte": 86256,
    "data_fonte": null
   },
   "wise_invio": {
    "url": "https://wise.com/help/articles/2571942/what-countriesregions-can-i-send-to",
    "url_finale": "https://wise.com/help/articles/2571942/what-countriesregions-can-i-send-to",
    "http": 200,
-   "byte": 123306,
+   "byte": 123304,
    "data_fonte": null
   },
   "uber": {
    "url": "https://www.uber.com/global/en/cities/",
    "url_finale": "https://www.uber.com/us/en/r/cities/",
    "http": 200,
-   "byte": 472893,
+   "byte": 479588,
    "data_fonte": null
   },
   "stripe": {
    "url": "https://stripe.com/global",
    "url_finale": "https://stripe.com/global",
    "http": 200,
-   "byte": 509780,
+   "byte": 510122,
    "data_fonte": null
   },
   "bolt": {
    "url": "https://bolt.eu/en/cities/",
    "url_finale": "https://bolt.eu/en/cities/",
    "http": 200,
-   "byte": 3202165,
+   "byte": 3201643,
    "data_fonte": null
   },
   "google_fi": {
    "url": "https://fi.google.com/about/international-rates",
    "url_finale": "https://fi.google.com/about/international-rates",
    "http": 200,
-   "byte": 2295453,
+   "byte": 2308506,
    "data_fonte": null
   },
   "google_wallet_paesi": {
@@ -308,6 +308,24 @@
    "fonte": "google_fi",
    "url": "https://fi.google.com/about/international-rates",
    "frase": "If you're traveling to a country that isn't included, you will need to get a local SIM card for that country for cellular coverage."
+  },
+  "stripe_fuori_titolo": {
+   "fonte": "stripe",
+   "url": "https://stripe.com/global",
+   "frase": "Is your business outside of a supported country/region?",
+   "facoltativa": true
+  },
+  "stripe_fuori": {
+   "fonte": "stripe",
+   "url": "https://stripe.com/global",
+   "frase": "Use Stripe Treasury with stablecoins to manage your money globally—accessible from the USA and 100+ additional countries/regions. Payments not supported yet.",
+   "facoltativa": true
+  },
+  "stripe_atlas": {
+   "fonte": "stripe",
+   "url": "https://stripe.com/global",
+   "frase": "Incorporate a US company from anywhere in the world with just a few clicks. You'll be able to open a US bank account, accept payments, and fundraise in two business days.",
+   "facoltativa": true
   }
  },
  "servizi": [
@@ -320,7 +338,7 @@
    "titolo_fonte": "Starlink availability map",
    "cosa": "Starlink internet service",
    "url_fonte": "https://api.starlink.com/public-files/availability.json",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-10-28",
    "data_fonte": null,
    "http": 200,
@@ -1437,7 +1455,7 @@
    "titolo_fonte": "Apple Support: Countries and regions that support Apple Pay",
    "cosa": "adding cards from local banks to Apple Pay",
    "url_fonte": "https://support.apple.com/en-us/102775",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-10-28",
    "data_fonte": "2026-10-27",
    "http": 200,
@@ -2061,6 +2079,142 @@
       "South Africa"
      ]
     }
+   },
+   "extra": {
+    "gruppi": [
+     {
+      "nome": "Africa",
+      "paesi": [
+       "EG",
+       "MU",
+       "MA",
+       "ZA"
+      ]
+     },
+     {
+      "nome": "Asia-Pacific",
+      "paesi": [
+       "AU",
+       "CN",
+       "HK",
+       "JP",
+       "MO",
+       "MY",
+       "MN",
+       "NZ",
+       "PH",
+       "SG",
+       "KR",
+       "TW",
+       "VN"
+      ]
+     },
+     {
+      "nome": "Europe",
+      "paesi": [
+       "AL",
+       "AD",
+       "AM",
+       "AT",
+       "AZ",
+       "BY",
+       "BE",
+       "BA",
+       "BG",
+       "HR",
+       "CY",
+       "CZ",
+       "DK",
+       "EE",
+       "FO",
+       "FI",
+       "FR",
+       "GE",
+       "DE",
+       "GR",
+       "GL",
+       "GG",
+       "HU",
+       "IS",
+       "IE",
+       "IM",
+       "IT",
+       "KZ",
+       "XK",
+       "KG",
+       "JE",
+       "LV",
+       "LI",
+       "LT",
+       "LU",
+       "MT",
+       "MD",
+       "MC",
+       "ME",
+       "NL",
+       "MK",
+       "NO",
+       "PL",
+       "PT",
+       "RO",
+       "RS",
+       "SK",
+       "SI",
+       "ES",
+       "SE",
+       "CH",
+       "TJ",
+       "UA",
+       "GB",
+       "UZ",
+       "VA"
+      ]
+     },
+     {
+      "nome": "Latin America and the Caribbean",
+      "paesi": [
+       "AR",
+       "BR",
+       "CL",
+       "CO",
+       "CR",
+       "DO",
+       "EC",
+       "SV",
+       "GT",
+       "HN",
+       "MX",
+       "PA",
+       "PY",
+       "PE",
+       "BS",
+       "UY"
+      ]
+     },
+     {
+      "nome": "Middle East and India",
+      "paesi": [
+       "BH",
+       "IN",
+       "IL",
+       "JO",
+       "KW",
+       "OM",
+       "PS",
+       "QA",
+       "SA",
+       "AE"
+      ]
+     },
+     {
+      "nome": "North America",
+      "paesi": [
+       "CA",
+       "US",
+       "PR"
+      ]
+     }
+    ]
    }
   },
   {
@@ -2072,7 +2226,7 @@
    "titolo_fonte": "Apple Support: Availability of Apple Media Services",
    "cosa": "Apple Music",
    "url_fonte": "https://support.apple.com/en-us/118205",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-10-28",
    "data_fonte": "2026-10-30",
    "http": 200,
@@ -3145,7 +3299,7 @@
    "titolo_fonte": "Apple Support: Availability of Apple Media Services",
    "cosa": "the Apple TV subscription",
    "url_fonte": "https://support.apple.com/en-us/118205",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-10-28",
    "data_fonte": "2026-10-30",
    "http": 200,
@@ -4976,7 +5130,7 @@
    "titolo_fonte": "Spotify Support: Where is Spotify available?",
    "cosa": "signing up for Spotify",
    "url_fonte": "https://support.spotify.com/us/article/where-spotify-is-available/",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-10-28",
    "data_fonte": null,
    "http": 200,
@@ -8661,7 +8815,7 @@
    "titolo_fonte": "Wise Help Centre: Where do I need to live to hold money with Wise?",
    "cosa": "holding money in a Wise account",
    "url_fonte": "https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-11-07",
    "data_fonte": null,
    "http": 200,
@@ -9357,7 +9511,7 @@
    "titolo_fonte": "Uber Cities: Use Uber in cities around the world",
    "cosa": "Uber rides",
    "url_fonte": "https://www.uber.com/global/en/cities/",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-11-07",
    "data_fonte": null,
    "http": 200,
@@ -9824,7 +9978,7 @@
    "titolo_fonte": "Stripe global availability",
    "cosa": "opening a Stripe account for a business",
    "url_fonte": "https://stripe.com/global",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-11-07",
    "data_fonte": null,
    "http": 200,
@@ -10160,11 +10314,11 @@
    "titolo_fonte": "Bolt cities: Use Bolt in cities around the world",
    "cosa": "Bolt in the cities on its list",
    "url_fonte": "https://bolt.eu/en/cities/",
-   "letto_il": "2026-11-25",
-   "cambiato_il": "2026-11-25",
+   "letto_il": "2026-12-02",
+   "cambiato_il": "2026-12-02",
    "data_fonte": null,
    "http": 200,
-   "impronta": "4941aac2876d47c163185c0ef0e6553adc9ea62b9429009b8c3ee4fbad615829",
+   "impronta": "6ff2525f296586e2221f1184fa0aa727e15fbd137b5997271efe5c884ea5de8d",
    "conteggi": {
     "si": 50,
     "no": 0,
@@ -11014,7 +11168,7 @@
       "Glogow",
       "Gniezno",
       "Gorzów Wielkopolski",
-      "grudziadz",
+      "Grudziądz",
       "Inowroclaw",
       "Jastrzebie Zdroj",
       "Jelenia Gora",
@@ -11452,7 +11606,7 @@
    "titolo_fonte": "Google Fi Wireless: International Coverage & Rates",
    "cosa": "using a Google Fi plan while travelling abroad",
    "url_fonte": "https://fi.google.com/about/international-rates",
-   "letto_il": "2026-11-25",
+   "letto_il": "2026-12-02",
    "cambiato_il": "2026-11-12",
    "data_fonte": null,
    "http": 200,

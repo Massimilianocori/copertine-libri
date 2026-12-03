@@ -76,6 +76,11 @@ FONTI = {
     "google_fi": {"url": "https://fi.google.com/about/international-rates", "tipo": "html"},
 }
 # Fonti di ogni servizio (per --solo): la fonte della lista più quelle delle frasi citate nelle pagine
+# Fonti non raggiungibili da un programma (2/12/2026): la pagina ufficiale di YouTube Premium risponde a un client semplice con la pagina
+# anti-robot di Google (302 verso /sorry, poi 429). NON si aggira (niente browser finto): la fonte non si legge più da qui. Il servizio resta
+# com'è nell'ultima lettura buona, con la SUA data di lettura (25/11/2026), e la raccolta dà un avviso, non un errore. Si rilegge solo a mano.
+NON_RAGGIUNGIBILI = {"youtube": "pagina anti-robot di Google dal 2/12/2026 (302 verso /sorry, 429)"}
+
 FONTI_SERVIZIO = {"spotify": ["spotify", "spotify_estero"], "google-wallet": ["google_wallet", "google_pay"],
                   "wise": ["wise", "wise_dove", "wise_invio"]}
 
@@ -173,6 +178,16 @@ FRASI = {
     "google_fi_90": ("google_fi", "If the majority of your usage occurs outside of the United States over a consecutive 90-day period, we will suspend your international data."),
     "google_fi_essentials": ("google_fi", "On Unlimited Essentials, data, calls and texts are not supported outside of the US."),
     "google_fi_sim": ("google_fi", "If you're traveling to a country that isn't included, you will need to get a local SIM card for that country for cellular coverage."),
+}
+
+# Frasi FACOLTATIVE (3/12/2026, audit AdSense punto 7: testo vero e con fonte sulle pagine dei servizi più viste). Sono frasi della stessa
+# pagina ufficiale, citate SOLO nella pagina del servizio. Si cercano parola per parola come le altre, ma se una manca la raccolta NON si
+# ferma: la frase esce da dati/servizi.json (la pagina perde quel paragrafo) e resta un avviso. Così un testo che il fornitore cambia
+# spesso non blocca la lettura delle liste.
+FRASI_FACOLTATIVE = {
+    "stripe_fuori_titolo": ("stripe", "Is your business outside of a supported country/region?"),
+    "stripe_fuori": ("stripe", "Use Stripe Treasury with stablecoins to manage your money globally—accessible from the USA and 100+ additional countries/regions. Payments not supported yet."),
+    "stripe_atlas": ("stripe", "Incorporate a US company from anywhere in the world with just a few clicks. You'll be able to open a US bank account, accept payments, and fundraise in two business days."),
 }
 
 # Starlink: significato degli stati del file, letto il 28/10/2026 nel codice della mappa ufficiale (starlink.com/map, file page-*.js):
@@ -322,6 +337,25 @@ def lista_apple_pay(html_):
         else:
             nomi.append(" ".join(parti))
     return nomi
+
+
+def gruppi_apple_pay(html_):
+    """Apple Pay: i titoli sotto cui la pagina ufficiale mette i Paesi ("Africa", "Asia-Pacific", "Europe"…), nell'ordine della pagina:
+    [(titolo, [nomi della fonte])]. [] se la forma della pagina non è quella attesa (dato facoltativo: non ferma la raccolta)."""
+    i = html_.find("prepaid cards from participating banks and card issuers in these countries and regions")
+    j = html_.find("Sending and receiving money with Apple Pay")
+    if i < 0 or j < 0:
+        return []
+    out = []
+    for m in re.finditer(r'<h2 class="gb-header[^"]*">([^<]*)</h2>|<p class="gb-paragraph[^"]*">((?:<b>[^<]*</b>)+)</p>', html_[i:j]):
+        if m.group(1) is not None:
+            out.append((pulito(m.group(1)), []))
+            continue
+        if not out:
+            return []
+        parti = [pulito(x) for x in re.findall(r"<b>([^<]*)</b>", m.group(2))]
+        out[-1][1].extend([parti[0], parti[1][4:]] if len(parti) == 2 and parti[1].startswith("and ") else [" ".join(parti)])
+    return out if len(out) >= 3 and all(n and nn for n, nn in out) else []
 
 
 def lista_youtube(html_):
@@ -508,6 +542,12 @@ def costruisci(slug, grezzi):
     elif slug == "apple-pay":
         for nome in lista_apple_pay(grezzi["apple_pay"]):
             aggiungi(paesi, regioni, nome, "si")
+        # 3/12/2026: i gruppi della pagina ufficiale (facoltativi): si tengono solo se coprono esattamente i Paesi della lista
+        gruppi = [{"nome": g, "paesi": [iso_di(x) for x in nn]} for g, nn in gruppi_apple_pay(grezzi["apple_pay"])]
+        if gruppi and all(None not in g["paesi"] for g in gruppi) and sorted(c for g in gruppi for c in g["paesi"]) == sorted(paesi):
+            extra["gruppi"] = gruppi
+        else:
+            print("  AVVISO apple-pay: gruppi per area della pagina ufficiale non letti (forma cambiata): la pagina del servizio esce senza")
     elif slug == "youtube-premium":
         for nome in lista_youtube(grezzi["youtube"]):
             m = re.match(r"^(.*?)\s+-\s+(.*)$", nome)
@@ -807,6 +847,12 @@ def main(solo=None):
             if k in prima.get("letture", {}):
                 letture[k] = prima["letture"][k]
             continue
+        if k in NON_RAGGIUNGIBILI:  # non si chiede nemmeno: resta la lettura precedente, con la sua data
+            if k in prima.get("letture", {}):
+                letture[k] = prima["letture"][k]
+            print(f"  AVVISO {k}: fonte non raggiungibile da un programma ({NON_RAGGIUNGIBILI[k]}): non letta, "
+                  "restano i dati dell'ultima lettura buona con la loro data; rileggere a mano")
+            continue
         # Spotify a volte risponde 200 con una pagina d'errore ("This page got tripped up"): si riprova finché c'è il segno atteso
         segno = SEGNI.get(k)
         raw = None
@@ -843,12 +889,21 @@ def main(solo=None):
     frasi = {}
     for k, (fonte, frase) in FRASI.items():
         if fonte not in grezzi:
-            if da_leggere is not None and k in prima.get("frasi", {}):
+            if (da_leggere is not None or fonte in NON_RAGGIUNGIBILI) and k in prima.get("frasi", {}):
                 frasi[k] = prima["frasi"][k]  # fonte non riletta (--solo): frase della lettura precedente
             continue
         if frase not in testo(grezzi[fonte]):
             problemi.append(f"frase {k} non trovata in {fonte}: {frase!r}")
         frasi[k] = {"fonte": fonte, "url": FONTI[fonte]["url"], "frase": frase}
+    for k, (fonte, frase) in FRASI_FACOLTATIVE.items():
+        if fonte not in grezzi:
+            if (da_leggere is not None or fonte in NON_RAGGIUNGIBILI) and k in prima.get("frasi", {}):
+                frasi[k] = prima["frasi"][k]
+            continue
+        if frase in testo(grezzi[fonte]):
+            frasi[k] = {"fonte": fonte, "url": FONTI[fonte]["url"], "frase": frase, "facoltativa": True}
+        else:
+            print(f"  AVVISO frase facoltativa {k} non più in {fonte}: tolta dai dati (la pagina del servizio perde quel paragrafo)")
     servizi, cambi = [], []
     for S in SERVIZI:
         if solo and S["slug"] not in solo:
@@ -856,6 +911,13 @@ def main(solo=None):
                 servizi.append(prima_per[S["slug"]])  # non riletto: voce dell'ultima lettura buona, invariata
             else:
                 problemi.append(f"{S['slug']}: mai letto (aggiungerlo a --solo)")
+            continue
+        if S["fonte"] in NON_RAGGIUNGIBILI:
+            if S["slug"] in prima_per:  # voce dell'ultima lettura buona, invariata: stessa lista, stessa data di lettura
+                servizi.append(prima_per[S["slug"]])
+                print(f"  AVVISO {S['slug']}: tenuti i dati letti il {prima_per[S['slug']]['letto_il']} (fonte non raggiungibile)")
+            else:
+                problemi.append(f"{S['slug']}: fonte non raggiungibile e nessuna lettura precedente")
             continue
         if S["fonte"] not in grezzi:
             problemi.append(f"{S['slug']}: fonte non letta")
@@ -875,8 +937,11 @@ def main(solo=None):
         cambiato = P["cambiato_il"] if P and P["impronta"] == imp else oggi
         if P and P["impronta"] != imp:
             vecchi, nuovi = P["paesi"], paesi
+            def _citta(c):  # 3/12/2026 (revisione): se cambia solo l'elenco delle città (Bolt, Uber) la voce lo dice, non resta «si → si» vuota
+                a_, b_ = set(vecchi.get(c, {}).get("citta") or []), set(nuovi.get(c, {}).get("citta") or [])
+                return ({"citta_tolte": sorted(a_ - b_)} if a_ - b_ else {}) | ({"citta_aggiunte": sorted(b_ - a_)} if b_ - a_ else {})
             diff = [{"iso2": c, "prima": vecchi.get(c, {}).get("stato"), "dopo": nuovi.get(c, {}).get("stato"),
-                     "nota_prima": vecchi.get(c, {}).get("nota"), "nota_dopo": nuovi.get(c, {}).get("nota")}
+                     "nota_prima": vecchi.get(c, {}).get("nota"), "nota_dopo": nuovi.get(c, {}).get("nota"), **_citta(c)}
                     for c in sorted(set(vecchi) | set(nuovi))
                     if (firma(vecchi[c]) if c in vecchi else None) != (firma(nuovi[c]) if c in nuovi else None)]
             for k in LISTE_IN_PIU:  # liste in più (Google Pay online, Wise invio)

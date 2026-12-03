@@ -409,3 +409,81 @@ Soglie nostre, costruite sulle frasi di Google. Stato al 26/11.
 - Le soglie (100 parole proprie, 0,6, 0,8, 30 %) sono mie. Google non dà numeri.
 - Il messaggio di consenso non è verificato da qui.
 - Il periodo esatto dei file delle visite non l'ho ricontrollato: ho usato i file così come sono in `dati-recupero/`.
+
+## 10. Stato al 3/12 — Before You Fly
+
+Lavoro del 2-3/12/2026. **Costruito in locale, non salvato e non pubblicato.** `genera.py`, `verifica.py` (TUTTO OK, 0 errori, 13 avvisi già noti più YouTube) e `monetizzazione.py verifica beforeyoufly` (0 errori).
+
+### 10.1 Che cosa è stato fatto
+
+1. **YouTube Premium: fonte non raggiungibile.** La pagina ufficiale risponde ai programmi con la pagina anti-robot di Google. Non si aggira. `raccolta/servizi.py` e `verifica.py` tengono i dati del 25/11 con la loro data e danno un avviso, non un errore. Oggi anche Google Wallet ha risposto 429: resta ai dati del 25/11 (riletti gli altri 10 servizi; Bolt: 1 Paese cambiato).
+2. **Visite rimisurate** (GoatCounter, 17/10-1/12): 1.256 visite su 387 pagine.
+3. **Sfoltimento, primo gruppo (piano di rilancio, 3.3): 656 pagine fuori da indice, sitemap e link degli indici.** Regola invariata: meno di 100 parole proprie, zero visite, non indice, non liquidi. Erano 671 con i dati del 26/11: 21 pagine hanno preso una visita e restano.
+
+| Sezione | Escono | Come |
+|---|---|---|
+| available-in | 325 | `noindex` solo per Google (Starlink 147, Uber 34, Google Wallet 30, Wise 30, Apple Pay 24, Bolt 23, YouTube Premium 20, Stripe 17) |
+| canadian-passport | 112 | `noindex` |
+| passport-validity | 82 | `noindex` |
+| driving-abroad | 74 | `noindex` |
+| australian-passport | 31 | `noindex` |
+| blue-badge-abroad | 10 | `noindex` |
+| pets | 9 | `noindex` |
+| india-e-visa-fee | 8 | `noindex` |
+| cabin-bags (misure) | 5 | `noindex` |
+| **Totale** | **656** | in indice restano 898 pagine (erano 1.554) |
+
+4. **Secondo gruppo (339 pagine dei passaporti): NON partito.** Mancano le esportazioni P1 e P2 di Search Console (`dati/impressioni_vecchia.json` non c'è). Per il piano aspetta il 23/12.
+5. **Cancello di qualità, due regole nuove nel generatore** (tolgono solo lo script AdSense; URL, titoli, indice e riquadri restano):
+   - **citazioni**: più del 30 % delle parole dentro citazioni e meno di 100 parole proprie fuori dalle citazioni → 296 pagine (australian-passport 141 su 142, canadian-passport 89 su 98, passport-validity 42, liquids 14, blue-badge 4, cabin-bags 4, driving-abroad 2). È il punto 6: su quelle pagine il testo nostro era solo il modello (mediana 8 parole proprie fuori dalle citazioni);
+   - **somiglianza**: pagina uguale per almeno il 60 % a un'altra pagina in indice della stessa sezione → 17 pagine (liquids 10, blue-badge 3, india-e-visa-fee 2, pets 1, indice di Stripe 1).
+   - Una pagina riprende lo script da sola quando viene arricchita. `verifica.py`, punto 33, rifà le due misure con codice a parte.
+6. **Affiliazioni:** un solo riquadro per pagina (il riquadro «Where to stay» di Stay22 esce dalle 9 pagine che avevano già noleggio o visite guidate: oggi Stay22 non compare più in nessuna pagina); nessun link di affiliazione sotto 100 parole proprie nemmeno nelle pagine fuori indice (17 pagine Google Fi).
+7. **Testo vero su 3 delle 7 pagine deboli tra le 20 più viste**, solo da pagine ufficiali lette:
+   - `available-in/apple-pay/` (da 44 a 340 parole proprie): i 6 gruppi per area della pagina di Apple, con i Paesi; che cosa la lista copre e che cosa no;
+   - `available-in/stripe/` (da 69 a 276): le etichette «Preview» e «Extended network» Paese per Paese; che cosa la pagina di Stripe dice a chi sta fuori lista (Treasury, Atlas);
+   - `liquids/barcelona/` (da 58 a 425): due pagine di Aena per questo aeroporto lette il 2/12 (controlli di sicurezza nell'area partenze; Fast Track: «You can now leave your electronic devices and LAGs… in your baggage»).
+
+### 10.2 La lista dei 17 punti
+
+Colonne: audit del 26/11 · sito online il 2/12 prima di questo lavoro (rimisurato con le visite all'1/12) · sito costruito ora.
+
+| N. | Criterio | 26/11 | 2/12 online | Costruito ora | Esito |
+|---|---|---|---|---|---|
+| 1 | 0 pagine con codice sotto 100 parole proprie | 891 | 0 | 0 | **SÌ** |
+| 2 | 0 pagine con codice con somiglianza ≥ 0,8 | 66 | 0 | 0 | **SÌ** |
+| 3 | Meno del 5 % delle pagine con codice con somiglianza ≥ 0,6 | 47 % (729) | 5,7 % (38 su 661) | 0 % (0 su 351) | **SÌ** |
+| 4 | Mediana delle parole proprie sulle pagine con codice ≥ 200 | 71 | 279 | 375 | **SÌ** |
+| 5 | Al massimo 1 riquadro di affiliazione; nessuno sotto 100 parole proprie | 643 pagine con 3 | 9 pagine con 2 riquadri; 17 pagine sotto soglia con riquadro | 0 e 0 | **SÌ** |
+| 6 | Nessuna famiglia con codice e citazioni oltre il 30 % senza commento nostro | australian 50 %, canadian 35 % | australian 52 %, canadian 46 %; 296 pagine con codice senza commento nostro | 0 pagine (australian: 1 pagina con codice, canadian: 9, tutte sotto il 30 %) | **SÌ** (vedi nota) |
+| 7 | Le 20 pagine più viste hanno tutte ≥ 100 parole proprie | 6 sotto | 7 sotto | 4 sotto | **NO** |
+| 8 | Codice sulla home e sulle pagine di punta | sì | sì | sì (home, indici principali, 15 delle 20 più viste) | SÌ |
+| 9 | Nessun codice su 404, contatti, privacy, pagine noindex | 0 | 0 | 0 (comprese le 325 con noindex solo per Google) | SÌ |
+| 10 | 0 link interni rotti; 404 vero; menu su ogni pagina | 0 | 0 | 0 (`verifica.py`) | SÌ |
+| 11 | Privacy con AdSense e cookie di terzi; link nel piè di pagina | sì | sì | sì | SÌ |
+| 12 | Chi siamo, Come controlliamo, Contatti | sì | sì | sì | SÌ |
+| 13 | ads.txt giusto | sì | sì | sì | SÌ |
+| 14 | Messaggio di consenso di Google visibile dall'Italia | non verificato | non verificato | non verificabile da qui | **DA VERIFICARE** (titolare, 2 minuti) |
+| 15 | Pagine deboli indicizzabili sotto il 20 % delle pagine in indice | 57 % (892 su 1.554) | 57 % (892 su 1.554) | 26 % (233 su 898) | **NO** |
+| 16 | Correzioni in linea da 14 giorni, nessuna pubblicazione di massa | non partito | non partito | parte dal giorno della pubblicazione | **NO** (tempo) |
+| 17 | Almeno 20 delle 30 pagine di punta indicizzate, impressioni ogni giorno | da verificare | da verificare | serve Search Console | **DA VERIFICARE** |
+
+**Ora: 12 SÌ, 3 NO, 2 da verificare** (il 26/11: 6 SÌ, 9 NO, 2 da verificare).
+
+Nota al punto 6. Misurato pagina per pagina: 0 pagine con codice hanno più del 30 % di citazioni e meno di 100 parole proprie fuori dalle citazioni. Restano sopra il 30 % come somma di famiglia `cabin-bags` (33 %) e `blue-badge-abroad` (32 %) e tre pagine singole (`ees-etias` 53 %, `eurostar-check-in-times` 35 %, `india-visa-on-arrival` 31 %): lì ogni pagina ha il commento nostro (55 pagine, mediana 264 parole proprie fuori dalle citazioni).
+
+### 10.3 Che cosa resta NO e perché
+
+- **Punto 7 (4 pagine).** `available-in/starlink/saudi-arabia/` (19 parole proprie, 26 visite), `/turkey/` (9, 20), `/germany/` (7, 11), `/afghanistan/` (26, 10). A pari visite con l'ultima c'è `/taiwan/`. L'unica fonte ufficiale leggibile è il file della mappa di Starlink, che dà uno stato per Paese: non ci sono 100 parole vere da scrivere. Cercato il 2/12: per Arabia Saudita, Turchia e Afghanistan si trovano solo notizie di stampa, nessuna pagina di un'autorità o di SpaceX. Regola del piano: senza fonte ufficiale non si scrive. Restano in indice (hanno visite), senza pubblicità e fuori da «Most used» della home. Si chiude solo con una fonte ufficiale letta a mano per ogni Paese, oppure quando le visite si spostano.
+- **Punto 15 (26 %).** Le 233 pagine deboli rimaste hanno quasi tutte visite (203) o sono liquidi (45, di cui 29 senza visite, tenuti dalla regola 4 del piano). Per sezione: available-in 118, liquids 45, canadian-passport 20, driving-abroad 16, india-e-visa-fee 13, passport-validity 8, cabin-bags 5, pets 4, altre 4. Per scendere sotto il 20 % servono 54 pagine arricchite oppure 67 tolte. Strada dentro le regole: unione dei 29 liquidi senza visite in pagine per Paese (dal 23/12) → 23,5 %; i 6 indici di servizio ancora deboli (Apple Music, Apple TV, YouTube Premium, Spotify, Uber, Bolt) arricchiti come Apple Pay e Stripe → 22,8 %; i 16 liquidi deboli con visite arricchiti come Barcellona (Aena ha pagine «Departures area» e «Fast Track» per aeroporto) → 20,9 %; poi una decina di pagine ancora. Il secondo gruppo non aiuta: toglie pagine non deboli.
+- **Punto 16.** È tempo: 14 giorni dalla pubblicazione, senza altre pubblicazioni di massa.
+- **Punti 14 e 17.** Li può controllare solo il titolare (finestra anonima; Search Console).
+
+### 10.4 Da sapere prima di pubblicare
+
+- L'interruttore dello sfoltimento ora è acceso nel codice (`SFOLTIMENTO`; `BYF_SFOLTIMENTO=0` lo spegne e il sito torna come prima). **L'elenco delle 656 pagine è congelato** in `dati/sfoltimento_congelato.json` (revisione del 3/12): le generazioni normali e le routine usano quello, non serve `visite.py` e una visita arrivata dopo non fa rientrare una pagina. Si ricalcola solo per decisione: `python3 -I beforeyoufly/raccolta/visite.py`, poi `BYF_RIMISURA=1 python3 beforeyoufly/genera.py`.
+- È una pubblicazione di massa (656 `noindex`, 1.396 link tolti dagli indici, script tolto da altre 313 pagine) dentro il fermo che finisce il 9/12: la data la decide chi pubblica. `lastmod` cambia su 4 pagine: le tre arricchite e l'indice `available-in/` (frase sulle date di lettura corretta dal revisore).
+- Pagine con lo script AdSense: da 661 a 351. Costo oggi: zero, il sito non è approvato.
+- **Revisione indipendente fatta il 3/12 (voto 8,6 su 10).** I tre testi riletti sulle pagine di Apple, Stripe e Aena con `curl` semplice: nessun fatto sbagliato. Le 656 pagine controllate tutte (zero visite, meta, canonical, sitemap), le due regole nuove ricalcolate con codice a parte su 898 pagine: 0 differenze. Correzioni del revisore: l'indice `available-in/` diceva «checked on 2 December» anche per YouTube Premium e Google Wallet (letti il 25/11), ora dà l'intervallo; le voci senza link delle griglie erano testo attaccato, ora sono schede; Apple Pay: tolta una frase senza fonte; Barcellona: aggiunti terminal e orario del Fast Track e la frase del Fast Track nelle due FAQ (anche JSON-LD); elenco dello sfoltimento congelato. Dettagli in `beforeyoufly/NOTE.md`.
+- Restano 1.749 link da 512 pagine in indice (non indici) verso pagine uscite: il piano chiede solo indici, «Most used» e «Related»; lasciati per decisione.
+- Le raccolte `servizi.py` e `liquidi.py` usano un User-Agent da browser, come prima di questo lavoro; YouTube Premium non viene chiesto.

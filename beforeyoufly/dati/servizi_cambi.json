@@ -1,6 +1,25 @@
 {
  "cambi": [
   {
+   "data": "2026-12-02",
+   "servizio": "bolt",
+   "differenze": [
+    {
+     "iso2": "PL",
+     "prima": "si",
+     "dopo": "si",
+     "nota_prima": null,
+     "nota_dopo": null,
+     "citta_tolte": [
+      "grudziadz"
+     ],
+     "citta_aggiunte": [
+      "Grudziądz"
+     ]
+    }
+   ]
+  },
+  {
    "data": "2026-11-25",
    "servizio": "bolt",
    "differenze": [
