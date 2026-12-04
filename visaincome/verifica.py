@@ -180,6 +180,14 @@ Uso (dalla radice del repository, dopo python3 visaincome/genera.py):
     L'impronta non cambia se si cambiano le date di lettura/scaricamento («downloaded on …», «read on …», «leído el …»).
     Con git: ogni URL il cui lastmod è diverso da quello del commit HEAD deve avere una pagina diversa da quella di HEAD anche dopo
     aver tolto (con codice proprio) date di lettura/scaricamento, data «Updated on» dell'esperimento e blocchi di link.
+44. (4/12/2026) Sfoltimento con elenco congelato (genera.py, SFOLTIMENTO; dati/sfoltimento_congelato.json; STRATEGIA-RECUPERO.md, azione 7),
+    rifatto con codice proprio: ogni pagina dell'elenco ha noindex, follow, è senza canonical, fuori da ogni sitemap, senza script AdSense
+    e senza affiliazioni, ma è ancora online e linkata (i link interni restano: controllo 34); nessuna pagina dell'elenco ha visite
+    (dati/visite.json dello stesso periodo, dati/pagine_con_visite.json, dati/noindex.json), né è home, pagina della radice, indice,
+    pagina di Stato o pagina dell'esperimento A/B; ogni pagina uscita è debole con la misura rifatta qui (meno di 100 parole uniche o
+    somiglianza ≥ 0,6 con un'altra pagina in indice della sezione); la regola intera rifatta qui dà lo stesso elenco; pagine in indice =
+    sitemap = conteggi di dati/sfoltimento.json, per sezione; nessuna sezione svuotata. Con VISA_SFOLTIMENTO=0: nessuna pagina toccata.
+    I controlli delle sezioni non chiedono sitemap, canonical e riquadri alle pagine uscite (SFOLTITE_V).
 Il controllo 16 comprende dall'11/11/2026, sulle 4 pagine per livello: voto minimo = elenco ufficiale con i separatori uniformi e ripetuto
 sotto il nome del test (visibile solo sotto i 480 px, dove la colonna si nasconde), avviso con "aged 65 or over", tutti i fornitori dei test
 del livello in "How to book", frase del livello nel riquadro italki, Appendix FM E-ILRP.1.6 e Appendix KoLL 2.2(c)(ii) per il partner
@@ -208,6 +216,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import genera as G  # noqa: E402
 
 SITO = G.SITO
+# 4/12/2026, sfoltimento (controllo 44): pagine uscite da Google con l'elenco congelato (dati/sfoltimento.json, scritto da genera.py; vuoto
+# con la regola spenta). Sono noindex, follow, senza canonical, fuori dalla sitemap, senza AdSense e senza riquadri di affiliazione: i
+# controlli delle sezioni non chiedono loro sitemap, canonical e riquadri; il controllo 44 chiede che non li abbiano.
+_F_SF = SITO.parent / "dati" / "sfoltimento.json"
+_SF_V = json.loads(_F_SF.read_text(encoding="utf-8")) if _F_SF.exists() else {}
+SFOLTITE_V = set(_SF_V.get("pagine", {})) if _SF_V.get("acceso") else set()
+
+
+def fuori_indice(p):
+    """Pagina fuori indice per la regola delle pagine in scala (genera.fuori_indice, controllo 34) o per lo sfoltimento (controllo 44)."""
+    return G.fuori_indice(p) or p in SFOLTITE_V
 P = {p["slug"]: p for p in G.PROG}
 
 # ---------------------------------------------------------------- avvisi sulle fonti rilette online (11/11/2026, come beforeyoufly/verifica.py)
@@ -610,7 +629,10 @@ def senza_aff(testo):
     """26/11/2026 (audit AdSense, criterio 5): pagina in indice rimasta senza lo script AdSense (poche parole proprie o pagina di
     servizio). genera.py le toglie anche i riquadri di affiliazione: i controlli dei riquadri qui non li chiedono (il controllo 34
     chiede che non ci siano)."""
-    return G.MON.SEGNO_SENZA_ADSENSE in testo and 'content="noindex' not in testo
+    if G.MON.SEGNO_SENZA_ADSENSE in testo and 'content="noindex' not in testo:
+        return True
+    m = re.search(r'<meta property="og:url" content="([^"]*)"', testo)   # 4/12/2026: anche le pagine uscite con lo sfoltimento
+    return bool(m) and m.group(1)[len(G.URL_SITO) + 1:] in SFOLTITE_V
 
 
 def senza_aff_p(rel_p):
@@ -744,7 +766,8 @@ def controlla_recupero():
     home = leggi("index.html")
     for h in sorted(set(re.findall(r'<a\b[^>]*\bhref="([^"#?:]*)"', home))):
         d = SITO / h / "index.html" if (h.endswith("/") or h == "") else SITO / h
-        if d.is_file() and 'name="robots" content="noindex' in d.read_text(encoding="utf-8"):
+        # 4/12/2026: i link verso le pagine uscite con lo sfoltimento restano (regola dello sfoltimento: nessun link interno tolto)
+        if d.is_file() and 'name="robots" content="noindex' in d.read_text(encoding="utf-8") and h not in SFOLTITE_V:
             errori.append(f"42: la home linka una pagina noindex: {h}")
     return errori, n_file, len(visti), len(vecchi), n_blocchi, n_link
 
@@ -1261,7 +1284,7 @@ def controlla_trasferimenti():
     for f in pagine:
         rel = f.parent.relative_to(SITO).as_posix() + "/"
         t = f.read_text(encoding="utf-8")
-        if f"<loc>{G.URL_SITO}/{rel}</loc>" not in mappa and not G.fuori_indice(rel):   # pagine fuori indice: controllo 34
+        if f"<loc>{G.URL_SITO}/{rel}</loc>" not in mappa and not fuori_indice(rel):   # pagine fuori indice: controllo 34
             errori.append(f"Trasferimenti: {rel} non in sitemap")
         titolo = re.search(r"<title>(.*?)</title>", t).group(1)
         anno_t = ult[:4] if rel.endswith("/ireland/") else y1   # pagine Irlanda: anno dei PPS
@@ -1567,7 +1590,7 @@ def controlla_selt():
         percorso = f"uk-english-test/{slug + '/' if slug else ''}"
         t = f.read_text(encoding="utf-8")
         main = t.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-        if f"{G.URL_SITO}/{percorso}</loc>" not in sitemap:
+        if f"{G.URL_SITO}/{percorso}</loc>" not in sitemap and percorso not in SFOLTITE_V:
             errori.append(f"SELT: {percorso} non in sitemap")
         titolo = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
         if len(titolo) > 70:
@@ -1770,7 +1793,7 @@ def controlla_ppsn():
         percorso = f"moved-to/{s}/ireland/"
         t = f.read_text(encoding="utf-8")
         main = t.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and not G.fuori_indice(percorso):   # pagine fuori indice: controllo 34
+        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and not fuori_indice(percorso):   # pagine fuori indice: controllo 34
             errori.append(f"PPS: {percorso} non in sitemap")
         titolo = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
         if len(titolo) > 70 or (ytd or pieno) not in titolo:
@@ -1884,7 +1907,7 @@ def controlla_dtv(online=True):
         t = f.read_text(encoding="utf-8")
         main = togli_wise(t.split('<main id="main">', 1)[1].split("</main>", 1)[0])  # riquadro Wise: controllo 36
         testo_main = html.unescape(re.sub(r"<[^>]+>", " ", main))
-        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap:
+        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and percorso not in SFOLTITE_V:
             errori.append(f"DTV: {percorso} non in sitemap")
         titolo = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
         if len(titolo) > 70:
@@ -2367,13 +2390,13 @@ def _pagine_sezione(sez, attese, errori, nome, affiliati=False):
         percorso = f"{sez}{s + '/' if s else ''}"
         t = f.read_text(encoding="utf-8")
         main = t.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and not G.fuori_indice(percorso):   # pagine fuori indice: controllo 34
+        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and not fuori_indice(percorso):   # pagine fuori indice: controllo 34
             errori.append(f"{nome}: {percorso} non in sitemap")
         titolo = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
         if len(titolo) > 70:
             errori.append(f"{nome}: titolo oltre 70 caratteri in {percorso} ({len(titolo)})")
         for x in ("FAQPage", "BreadcrumbList", "Not legal or immigration advice.", 'rel="canonical"'):
-            if x not in t and not (x == 'rel="canonical"' and G.fuori_indice(percorso)):
+            if x not in t and not (x == 'rel="canonical"' and fuori_indice(percorso)):
                 errori.append(f"{nome}: manca {x!r} in {percorso}")
         if not affiliati and re.search(r'rel="[^"]*sponsored', main):
             errori.append(f"{nome}: link sponsorizzato in {percorso} (nessuna affiliazione prevista in questa sezione)")
@@ -3842,11 +3865,11 @@ def controlla_ee(online=True):
             pagine[(l, i)] = (perc, t)
             main = t.split('<main id="main">', 1)[1].split("</main>", 1)[0]
             testo = html.unescape(re.sub(r"<[^>]+>", " ", main))
-            if f"<loc>{G.URL_SITO}/{perc}</loc>" not in sitemap:
+            if f"<loc>{G.URL_SITO}/{perc}</loc>" not in sitemap and perc not in SFOLTITE_V:
                 errori.append(f"ES/PT: {perc} non in sitemap")
             if f'<html lang="{l}">' not in t:
                 errori.append(f"ES/PT: {perc} senza lang=\"{l}\"")
-            if f'<link rel="canonical" href="{G.URL_SITO}/{perc}">' not in t:
+            if f'<link rel="canonical" href="{G.URL_SITO}/{perc}">' not in t and perc not in SFOLTITE_V:
                 errori.append(f"ES/PT: canonical sbagliato in {perc}")
             tit = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
             if len(tit) > 70:
@@ -4158,11 +4181,11 @@ def controlla_vl(online=True):
             continue
         t = f.read_text(encoding="utf-8")
         pagine[p] = t
-        if f"<loc>{G.URL_SITO}/{p}</loc>" not in sitemap:
+        if f"<loc>{G.URL_SITO}/{p}</loc>" not in sitemap and p not in SFOLTITE_V:
             errori.append(f"VL: {p} non in sitemap")
         if f'<html lang="{l}">' not in t:
             errori.append(f"VL: {p} senza lang={l}")
-        if f'<link rel="canonical" href="{G.URL_SITO}/{p}">' not in t:
+        if f'<link rel="canonical" href="{G.URL_SITO}/{p}">' not in t and p not in SFOLTITE_V:
             errori.append(f"VL: {p} canonical errato")
         tit = html.unescape(re.search(r"<title>(.*?)</title>", t, re.S).group(1))
         if len(tit) > 70:
@@ -4416,13 +4439,13 @@ def controlla_infermieri():
             continue
         t = f.read_text(encoding="utf-8")
         main = t.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap:
+        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and percorso not in SFOLTITE_V:
             errori.append(f"29: {percorso} non in sitemap")
         titolo = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
         if len(titolo) > 70:
             errori.append(f"29: titolo oltre 70 caratteri in {percorso} ({len(titolo)})")
         for x in ("FAQPage", "BreadcrumbList", f'<link rel="canonical" href="{G.URL_SITO}/{percorso}">'):
-            if x not in t:
+            if x not in t and not ("canonical" in x and percorso in SFOLTITE_V):
                 errori.append(f"29: manca {x!r} in {percorso}")
         if "not advice.</strong>" not in main and "Not immigration or legal advice.</strong>" not in main:
             errori.append(f"29: avviso mancante in {percorso}")
@@ -4779,13 +4802,13 @@ def controlla_tu():
         percorso = f"{sez}{s + '/' if s else ''}"
         t = (SITO / percorso / "index.html").read_text(encoding="utf-8")
         main = t.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and not G.fuori_indice(percorso):   # pagine fuori indice: controllo 34
+        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and not fuori_indice(percorso):   # pagine fuori indice: controllo 34
             errori.append(f"30: {percorso} non in sitemap")
         titolo = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
         if len(titolo) > 70 or not re.search(r"\b20\d\d\b", titolo):
             errori.append(f"30: titolo oltre 70 caratteri o senza anno in {percorso} ({titolo!r})")
         for x in ("FAQPage", "BreadcrumbList", f'<link rel="canonical" href="{G.URL_SITO}/{percorso}">', "Not immigration or legal advice.</strong>"):
-            if x not in t and not ("canonical" in x and G.fuori_indice(percorso)):
+            if x not in t and not ("canonical" in x and fuori_indice(percorso)):
                 errori.append(f"30: manca {x!r} in {percorso}")
         if re.search(r'rel="[^"]*sponsored', main) or "Affiliate" in main or "wise.com" in main:
             errori.append(f"30: link di affiliazione in {percorso} (nessun riquadro previsto: Wise non ha un link attivo)")
@@ -5079,13 +5102,13 @@ def controlla_h1b(online=True):
         t = (SITO / percorso / "index.html").read_text(encoding="utf-8")
         main = t.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         pagine[s_] = (t, main)
-        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and not G.fuori_indice(percorso):   # pagine fuori indice: controllo 34
+        if f"<loc>{G.URL_SITO}/{percorso}</loc>" not in sitemap and not fuori_indice(percorso):   # pagine fuori indice: controllo 34
             errori.append(f"31: {percorso} non in sitemap")
         titolo = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1))
         if len(titolo) > 70 or not re.search(r"\b20\d\d\b", titolo):
             errori.append(f"31: titolo oltre 70 caratteri o senza anno in {percorso} ({titolo!r})")
         for x in ("FAQPage", "BreadcrumbList", f'<link rel="canonical" href="{G.URL_SITO}/{percorso}">', "Not legal or immigration advice.</strong>", "ask an immigration lawyer"):
-            if x not in t and not ("canonical" in x and G.fuori_indice(percorso)):
+            if x not in t and not ("canonical" in x and fuori_indice(percorso)):
                 errori.append(f"31: manca {x!r} in {percorso}")
         if re.search(r'rel="[^"]*sponsored', main) or "Affiliate" in main:
             errori.append(f"31: link di affiliazione in {percorso}")
@@ -5319,7 +5342,7 @@ def controlla_ass(online=True):
         tit = re.search(r"<title>(.*?)</title>", t).group(1)
         if len(html.unescape(tit)) > 70 or str(G.ANNO) not in tit:
             errori.append(f"32: {p}: titolo oltre 70 caratteri o senza l'anno ({tit})")
-        if f"<loc>{G.URL_SITO}/{p}</loc>" not in mappa or f'rel="canonical" href="{G.URL_SITO}/{p}"' not in t:
+        if (f"<loc>{G.URL_SITO}/{p}</loc>" not in mappa or f'rel="canonical" href="{G.URL_SITO}/{p}"' not in t) and p not in SFOLTITE_V:
             errori.append(f"32: {p}: fuori dalla sitemap o senza canonical")
         if '"FAQPage"' not in t or '"BreadcrumbList"' not in t or "Not immigration or insurance advice." not in t:
             errori.append(f"32: {p}: FAQPage, BreadcrumbList o avviso mancanti")
@@ -5468,7 +5491,7 @@ def controlla_gk(online=True):
             errori.append(f"39: _genki.pagine, {pp}: lettura o prodotti non validi")
         elif not all(("Genki " + p.capitalize()) in L[x["lettura"]]["frammento"] for p in x["prodotti"]):
             errori.append(f"39: {pp}: un prodotto linkato non è nominato nella frase di Genki per quel visto")
-        if G.fuori_indice(pp):
+        if G.fuori_indice(pp):   # le pagine uscite con lo sfoltimento restano nell'elenco chiuso ma non hanno il riquadro (senza_aff_p, controllo 44)
             errori.append(f"39: {pp} è fuori indice: niente riquadro")
     guida = gk.get("fonti", {}).get("guida", {}).get("url", "")
     vietate = ("per month", "a month", "per year", "from €", "from only", "cheapest", "cheaper", "best ", "recommend", "will be accepted", "accepted by every",
@@ -5634,7 +5657,7 @@ def controlla_meta_nuove():
         if not f.exists():
             errori.append(f"33: {pp} mancante")
             continue
-        if f"<loc>{G.URL_SITO}/{pp}</loc>" not in sitemap and not G.fuori_indice(pp):   # pagine fuori indice: controllo 34
+        if f"<loc>{G.URL_SITO}/{pp}</loc>" not in sitemap and not fuori_indice(pp):   # pagine fuori indice: controllo 34
             errori.append(f"33: {pp} non in sitemap")
         t = f.read_text(encoding="utf-8")
         tit = html.unescape(re.search(r"<title>(.*?)</title>", t, re.S).group(1))
@@ -5696,10 +5719,12 @@ def controlla_al(online=True):
     attese |= {f.parent.relative_to(SITO).as_posix() + "/" for f in (SITO / "study-in-italy").rglob("index.html")}
     attese |= {"italy-7-percent-flat-tax/", "italy-7-percent-flat-tax/regions/"}
     attese = {p for p in attese if not G.fuori_indice(p)}
+    n_base35 = len(attese)
     if attese != set(G.pagine_al()):
         errori.append(f"35: pagine del riquadro diverse da genera.pagine_al(): {sorted(attese ^ set(G.pagine_al()))}")
-    if len(attese) != 19:
-        errori.append(f"35: attese 19 pagine con il riquadro (1 programma, 1 Paese, 15 Study in Italy, 2 flat tax), trovate {len(attese)}")
+    attese -= SFOLTITE_V   # 4/12/2026: alle pagine uscite con lo sfoltimento genera.py toglie i riquadri (come sotto il cancello)
+    if n_base35 != 19:
+        errori.append(f"35: attese 19 pagine con il riquadro (1 programma, 1 Paese, 15 Study in Italy, 2 flat tax), trovate {n_base35}")
     sitemap = sitemap_completa()
     vietate = ("guarantee", "will be approved", "you will get", "100%", "official partner", "approved by", "best ", "cheapest", "fastest")
     con_box = set()
@@ -5747,7 +5772,7 @@ def controlla_al(online=True):
         for x in vietate:
             if x in tb.lower():
                 errori.append(f"35: {rel_p}: parola vietata nel riquadro ({x!r})")
-        if G.fuori_indice(rel_p) or 'name="robots" content="noindex' in t or f"<loc>{G.URL_SITO}/{rel_p}</loc>" not in sitemap:
+        if fuori_indice(rel_p) or 'name="robots" content="noindex' in t or f"<loc>{G.URL_SITO}/{rel_p}</loc>" not in sitemap:
             errori.append(f"35: {rel_p}: riquadro in una pagina fuori indice o fuori sitemap")
         if main.find('id="aff-al-h"') < main.find("<h2"):
             errori.append(f"35: {rel_p}: riquadro prima delle informazioni della pagina")
@@ -5837,7 +5862,7 @@ def controlla_wise(online=True):
     attese |= cartelle("moved-to", 1) | cartelle("moved-to", 2)
     attese |= {"study-in-italy/student-visa-funds/"}
     attese = {p for p in attese if in_sitemap(p)}
-    if attese != {p for p in attese if G.in_wise(p)} or any(G.in_wise(p) for p in cartelle("moved-to", 2) - attese):
+    if attese != {p for p in attese if G.in_wise(p)} or any(G.in_wise(p) for p in cartelle("moved-to", 2) - attese - SFOLTITE_V):
         errori.append(f"36: pagine del riquadro diverse da genera.in_wise(): {sorted(p for p in attese if not G.in_wise(p))[:5]}")
     n_tr = len({p for p in attese if p.startswith("moved-to/")})
     if len(attese) < 100 or n_tr < 80:
@@ -5886,7 +5911,7 @@ def controlla_wise(online=True):
         for x in vietate:
             if x in tb.lower():
                 errori.append(f"36: {rel_p}: parola vietata nel riquadro ({x!r})")
-        if (G.fuori_indice(rel_p) or 'name="robots" content="noindex' in t or not in_sitemap(rel_p) or not t.startswith("<!DOCTYPE html>\n<html lang=\"en\"")):
+        if (fuori_indice(rel_p) or 'name="robots" content="noindex' in t or not in_sitemap(rel_p) or not t.startswith("<!DOCTYPE html>\n<html lang=\"en\"")):
             errori.append(f"36: {rel_p}: riquadro in una pagina fuori indice, fuori sitemap o non inglese")
         if rel_p.startswith(("visa-refusal-rates/", "es/", "pt/")):
             errori.append(f"36: {rel_p}: riquadro in una sezione vietata (esperimento A/B o es/pt)")
@@ -6163,17 +6188,20 @@ def controlla_fuori_indice():
         atteso_fuori = (bool(sez) and p not in tieni) or p == "teach-english-abroad/south-korea/"   # 19/11/2026: pagina fissa fuori indice (controllo 41)
         if atteso_fuori != G.fuori_indice(p):
             errori.append(f"34: {p}: genera.py la mette {'fuori' if G.fuori_indice(p) else 'in'} indice, il ricalcolo no")
+        sfoltita = p in SFOLTITE_V   # 4/12/2026: uscita con lo sfoltimento (controllo 44): stessa forma delle pagine in scala fuori indice
+        if sfoltita and atteso_fuori:
+            errori.append(f"34: {p} è insieme tra le pagine in scala fuori indice e nell'elenco dello sfoltimento")
         if sez:
-            per_sez[sez][1 if atteso_fuori else 0] += 1
+            per_sez[sez][1 if atteso_fuori or sfoltita else 0] += 1
         url = f"{G.URL_SITO}/{p}"
         ads = t.count("pagead2.googlesyndication.com/pagead/js/adsbygoogle.js")
         segno = G.MON.SEGNO_SENZA_ADSENSE in t
         main = t.split('<main id="main">', 1)[1].split("</main>", 1)[0]
-        if atteso_fuori:
+        if atteso_fuori or sfoltita:
             fuori.add(p)
             if '<meta name="robots" content="noindex, follow">' not in t or 'rel="canonical"' in t or url in sitemap or ads or not segno:
                 errori.append(f"34: {p} fuori indice ma con canonical, sitemap, AdSense o senza 'noindex, follow'")
-            if p in controllo_ab or N["visite"].get(p):
+            if p in controllo_ab or atteso_fuori and N["visite"].get(p):
                 errori.append(f"34: {p} fuori indice ma è dell'esperimento A/B o ha visite")
         elif p != "404.html":
             if 'content="noindex' in t or f'<link rel="canonical" href="{url}">' not in t or url not in sitemap:
@@ -6198,7 +6226,7 @@ def controlla_fuori_indice():
         else:
             if ads or 'content="noindex"' not in t:
                 errori.append("34: la 404 deve essere noindex e senza AdSense")
-        if not atteso_fuori and p != "404.html":   # link verso le pagine fuori indice dalle pagine in indice
+        if not atteso_fuori and not sfoltita and p != "404.html":   # link verso le pagine fuori indice dalle pagine in indice
             base = p if p.endswith("/") or p == "" else p.rsplit("/", 1)[0] + "/" if "/" in p else ""
             for h in re.findall(r'href="([^"#?]+)', t):
                 if h.startswith(("http", "mailto:", "data:", "/")):
@@ -6216,8 +6244,9 @@ def controlla_fuori_indice():
         errori.append("34: la home è rimasta senza AdSense (criterio C14 dell'audit: lo script deve stare sulla home)")
     if len(sitemap) != len(pagine) - len(fuori) - 1:
         errori.append(f"34: sitemap con {len(sitemap)} URL, attesi {len(pagine) - len(fuori) - 1} (pagine meno fuori indice meno la 404)")
-    if any(tot[0] == 0 for tot in per_sez.values()) or len(fuori) > 0.5 * len(pagine):
-        errori.append(f"34: sezioni in scala svuotate o più di metà del sito fuori indice ({per_sez}, {len(fuori)} su {len(pagine)})")
+    # 4/12/2026: il tetto della metà vale per le pagine in scala; le pagine uscite con lo sfoltimento hanno il loro controllo (44)
+    if any(tot[0] == 0 for tot in per_sez.values()) or len(fuori - SFOLTITE_V) > 0.5 * len(pagine):
+        errori.append(f"34: sezioni in scala svuotate o più di metà del sito fuori indice ({per_sez}, {len(fuori - SFOLTITE_V)} su {len(pagine)})")
     ab, co = pagine["about/"], pagine["contact/"]
     for x in ("<h2>Who runs it</h2>", "run from Italy by one person", "<h2>How the site is paid for</h2>", "partners never decide what we publish", "privacy.html", "how-it-works/"):
         if x not in ab:
@@ -6761,7 +6790,7 @@ def controlla_stessa_naz_lastmod():
                 errori.append(f"43: {p}: {blocchi[0].count('<a ')} link nella riga")
         fuori = re.sub(r"<!--stessa-naz-->.*?<!--/stessa-naz-->", "", t, flags=re.S)
         for d in link:
-            if f"{G.URL_SITO}/{d}" not in sitemap or not d.startswith(("moved-to/", "uk-english-test/", "nurses-abroad/")) or d.count("/") != 2:
+            if f"{G.URL_SITO}/{d}" not in sitemap and d not in SFOLTITE_V or not d.startswith(("moved-to/", "uk-english-test/", "nurses-abroad/")) or d.count("/") != 2:
                 errori.append(f"43: {p}: link della riga non ammesso o fuori sitemap: {d}")
             if f'href="../../{d}"' in fuori:
                 errori.append(f"43: {p}: {d} è già linkata fuori dalla riga")
@@ -6804,6 +6833,177 @@ def controlla_stessa_naz_lastmod():
         if r.returncode == 0 and pulisci(r.stdout) == pulisci((G.RADICE.parent / file).read_text(encoding="utf-8")):
             errori.append(f"43: {u}: lastmod spostato ({prima[u][0]} -> {ora[u][0]}) ma la pagina cambia solo nelle date di lettura o nei blocchi di link")
     return errori, n_righe, n_link, provate, len(mossi)
+
+
+# ---------------------------------------------------------------- 44. Sfoltimento del 4/12/2026 (STRATEGIA-RECUPERO.md, azione 7)
+# Rifatto qui con codice proprio (nessuna funzione di misura di genera.py): soglie, giorno e periodo sono scritti qui; se genera.py
+# cambia i suoi, i due file non coincidono più e il controllo fallisce.
+SF_SOGLIA_PAROLE, SF_SOGLIA_SOMIGLIANZA = 100, 0.6
+SF_NON_PRIMA, SF_INIZIO_VISITE = "2026-12-04", "2026-10-17"
+SF_STATI_CER = ("new-south-wales", "victoria", "queensland", "western-australia", "south-australia", "tasmania", "northern-territory")
+
+
+def controlla_sfoltimento():
+    """44 (4/12/2026): sfoltimento con elenco congelato (genera.py, SFOLTIMENTO; dati/sfoltimento_congelato.json). Ricontrolla sul sito
+    scritto: ogni pagina dell'elenco ancora viva è noindex, follow, senza canonical, fuori da ogni sitemap, senza AdSense e senza
+    affiliazioni, ma esiste ancora ed è linkata (controllo 34); nessuna pagina dell'elenco ha visite (dati/visite.json dello stesso periodo,
+    dati/pagine_con_visite.json, dati/noindex.json), è dell'esperimento A/B, è la home, una pagina della radice, un indice o una pagina di
+    Stato; ogni pagina dell'elenco è debole con la misura rifatta qui (parole uniche del cancello indipendente, somiglianza di Jaccard con
+    un'altra pagina in indice della stessa sezione); elenco applicato (dati/sfoltimento.json) = elenco congelato meno le pagine sparite o
+    già fuori indice; numero di pagine in indice = sitemap = conteggi scritti; nessuna pagina con visite è uscita. Con la regola spenta:
+    nessuna pagina dell'elenco toccata. Ritorna (errori, conteggi)."""
+    from collections import Counter
+    from datetime import date
+    errori = []
+    c = {"acceso": False, "elenco": 0, "uscite": 0, "in_indice": 0, "prima": 0, "per_sezione": {}, "deboli_rimaste": 0, "con_visite": 0,
+         "periodo": "", "ads": 0, "visite_ricontrollate": False}
+    d = SITO.parent / "dati"
+    if not (d / "sfoltimento.json").exists() or not (d / "sfoltimento_congelato.json").exists():
+        return ["44: manca dati/sfoltimento.json o dati/sfoltimento_congelato.json (VISA_RIMISURA=1 python3 visaincome/genera.py, dopo "
+                "raccolta/visite_sfoltimento.py)"], c
+    S = json.loads((d / "sfoltimento.json").read_text(encoding="utf-8"))
+    K = json.loads((d / "sfoltimento_congelato.json").read_text(encoding="utf-8"))
+    acceso = c["acceso"] = bool(S.get("acceso"))
+    elenco = K.get("pagine", {})
+    c["elenco"], c["periodo"] = len(elenco), K.get("periodo_visite", "")
+    if acceso != G.SFOLTIMENTO:
+        errori.append("44: dati/sfoltimento.json e genera.py non dicono la stessa cosa sull'interruttore (rigenerare)")
+    oggi = date.today().isoformat()
+    if acceso and oggi < SF_NON_PRIMA:
+        errori.append(f"44: sfoltimento acceso prima del {SF_NON_PRIMA}")
+    if (G.MIN_PAROLE_SFOLT, G.MAX_SOMIGLIANZA_SFOLT, G.SFOLTIMENTO_NON_PRIMA) != (SF_SOGLIA_PAROLE, SF_SOGLIA_SOMIGLIANZA, SF_NON_PRIMA) or \
+            (K.get("soglia_parole_proprie"), K.get("soglia_somiglianza")) != (SF_SOGLIA_PAROLE, SF_SOGLIA_SOMIGLIANZA):
+        errori.append("44: soglie o giorno dello sfoltimento diversi tra genera.py, l'elenco congelato e verifica.py")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", K.get("congelato_il", "")) or not SF_NON_PRIMA <= K["congelato_il"] <= oggi:
+        errori.append("44: data dell'elenco congelato assente, futura o prima del giorno deciso")
+    m = re.fullmatch(r"(\d{4}-\d{2}-\d{2}) / (\d{4}-\d{2}-\d{2})", K.get("periodo_visite", ""))
+    if not m or m.group(1) != SF_INIZIO_VISITE or m.group(2) > K.get("visite_lette_il", "") or K.get("visite_lette_il", "") > K.get("congelato_il", ""):
+        errori.append(f"44: periodo delle visite dell'elenco congelato assente o non dal {SF_INIZIO_VISITE} ({K.get('periodo_visite')!r})")
+    elif (date.fromisoformat(K["congelato_il"]) - date.fromisoformat(m.group(2))).days > 3:
+        errori.append("44: elenco congelato con visite lette più di 3 giorni prima")
+    if not elenco or any(v not in ("parole", "somiglianza", "parole+somiglianza") for v in elenco.values()):
+        errori.append("44: elenco congelato vuoto o con un motivo non previsto")
+    # --- il sito scritto
+    pagine = {}
+    for f in SITO.rglob("*.html"):
+        if re.fullmatch(r"google[0-9a-f]+\.html", f.name):
+            continue
+        r = f.relative_to(SITO).as_posix()
+        pagine[r[:-len("index.html")] if r.endswith("index.html") else r] = f.read_text(encoding="utf-8")
+    testa = {p: t[:t.find("</head>")] for p, t in pagine.items()}
+    noindex = {p for p, h in testa.items() if re.search(r'<meta\s+name="(?:robots|googlebot)"\s+content="[^"]*noindex', h)}
+    in_mappa = set()
+    for f in SITO.glob("sitemap*.xml"):
+        if f.name != G.SITEMAP_VECCHI:
+            in_mappa |= {u[len(G.URL_SITO) + 1:] for u in re.findall(r"<loc>([^<]+)</loc>", f.read_text(encoding="utf-8")) if not u.endswith(".xml")}
+    sopra = set()   # pagine con altre pagine sotto
+    for p in pagine:
+        q = p.rstrip("/")
+        while "/" in q:
+            q = q.rsplit("/", 1)[0]
+            sopra.add(q + "/")
+    ab = {f"visa-refusal-rates/{k}/" for k in json.loads((d / "esperimento_citazioni.json").read_text(encoding="utf-8"))["pagine"]}
+    vive = {u for u in elenco if u in pagine and not G.fuori_indice(u)}   # le altre: sparite o già fuori indice per le pagine in scala
+    for u in sorted(elenco):
+        if u.count("/") < 2 or u.endswith(".html") or u in sopra or u in ab or u.split("/")[1] in SF_STATI_CER and u.startswith("australian-citizenship"):
+            errori.append(f"44: {u} è nell'elenco congelato ma è la home, una pagina della radice, un indice, una pagina di Stato o dell'esperimento A/B")
+    if acceso:
+        if set(S.get("pagine", {})) != vive:
+            errori.append(f"44: elenco applicato (dati/sfoltimento.json, {len(S.get('pagine', {}))}) diverso dall'elenco congelato ancora vivo ({len(vive)}): "
+                          f"{sorted(set(S.get('pagine', {})) ^ vive)[:5]}")
+        for u in sorted(vive):
+            t, h = pagine[u], testa[u]
+            if '<meta name="robots" content="noindex, follow">' not in h:
+                errori.append(f"44: {u} è nell'elenco ma senza noindex")
+            if 'rel="canonical"' in t:
+                errori.append(f"44: {u} è uscita ma ha ancora il canonical")
+            if u in in_mappa:
+                errori.append(f"44: {u} è uscita ma è ancora in una sitemap")
+            if JS_ADSENSE in t or "adsbygoogle" in t:
+                errori.append(f"44: {u} è uscita ma ha ancora lo script AdSense")
+            if re.search(r'(?i)<a\b[^>]*\brel="[^"]*\bsponsored\b', t) or 'class="card aff-r"' in t:
+                errori.append(f"44: {u} è uscita ma ha un link o un riquadro di affiliazione")
+            if "<h1" not in t or len(_parole_del_main(t)) < 50:
+                errori.append(f"44: {u} è uscita ma la pagina è vuota (deve restare online com'era)")
+        for u in sorted(noindex - vive):
+            if u != "404.html" and not G.fuori_indice(u):
+                errori.append(f"44: {u} ha il noindex ma non è né nell'elenco congelato né tra le pagine in scala fuori indice")
+    else:
+        for u in sorted(vive & noindex):
+            errori.append(f"44: sfoltimento spento ma {u} ha il noindex")
+        if S.get("pagine") or S.get("escono"):
+            errori.append("44: sfoltimento spento ma dati/sfoltimento.json elenca pagine uscite")
+    uscite = vive if acceso else set()
+    in_indice = set(pagine) - noindex - {"404.html"}
+    base = in_indice | uscite
+    c["uscite"], c["in_indice"], c["prima"] = len(uscite), len(in_indice), len(base)
+    c["ads"] = sum(1 for t in pagine.values() if JS_ADSENSE in t)
+    if in_indice != in_mappa:
+        errori.append(f"44: pagine in indice ({len(in_indice)}) diverse dalle pagine in sitemap ({len(in_mappa)}): {sorted(in_indice ^ in_mappa)[:5]}")
+    if (S.get("restano"), S.get("escono"), S.get("pagine_in_indice_prima")) != (len(in_indice), len(uscite), len(base)):
+        errori.append(f"44: conteggi di dati/sfoltimento.json ({S.get('pagine_in_indice_prima')} - {S.get('escono')} = {S.get('restano')}) diversi dal sito "
+                      f"({len(base)} - {len(uscite)} = {len(in_indice)})")
+    if acceso and K.get("pagine_in_indice_prima") == len(base) and len(uscite) != len(elenco):
+        errori.append("44: stesse pagine in indice del giorno del congelamento ma non tutte le pagine dell'elenco sono uscite")
+    if len(in_indice) < 0.6 * len(base) or not {"", "about/", "contact/", "privacy.html", "how-it-works/"} <= in_indice:
+        errori.append(f"44: restano in indice solo {len(in_indice)} pagine su {len(base)}, oppure è uscita la home o una pagina di servizio")
+    # --- visite: nessuna pagina dell'elenco ne ha (tre letture diverse del contatore)
+    f_v = d / "visite.json"
+    V = json.loads(f_v.read_text(encoding="utf-8")) if f_v.exists() else {}
+    if V.get("periodo") == K.get("periodo_visite") and V.get("letto_il") == K.get("visite_lette_il"):
+        c["visite_ricontrollate"] = True
+        for u in sorted(elenco):
+            if V["visite"].get(u):
+                errori.append(f"44: {u} è nell'elenco congelato ma ha {V['visite'][u]} visite nel periodo {V['periodo']}")
+        if not V.get("visite", {}).get("") or len(V["visite"]) < 100 or len(V.get("per_host", {})) != 2:
+            errori.append("44: dati/visite.json senza la home, con meno di 100 pagine o senza i due indirizzi (nuovo dominio e netlify.app)")
+        c["con_visite"] = sum(1 for u in in_indice if V["visite"].get(u))
+        if K.get("pagine_in_indice_con_visite") is not None and K.get("pagine_in_indice_prima") == len(base) and K["pagine_in_indice_con_visite"] != c["con_visite"]:
+            errori.append(f"44: pagine in indice con visite {c['con_visite']}, l'elenco congelato ne scrive {K['pagine_in_indice_con_visite']}")
+    altre = dict(json.loads((d / "pagine_con_visite.json").read_text(encoding="utf-8")).get("pagine", {}))
+    altre.update({p: n for p, n in json.loads((d / "noindex.json").read_text(encoding="utf-8")).get("visite", {}).items() if n})
+    for u in sorted(set(elenco) & set(altre)):
+        errori.append(f"44: {u} è nell'elenco congelato ma ha visite in dati/pagine_con_visite.json o dati/noindex.json")
+    # --- debolezza rimisurata: parole uniche (cancello indipendente) e somiglianza di Jaccard nella sezione, sulle pagine in indice senza sfoltimento
+    _, uniche, _ = cancello_indipendente()
+    n = GRUPPO_UNICHE
+    gruppi, per_sez = {}, {}
+    for u in base:
+        if "/" in u.rstrip("/"):
+            w = _parole_del_main(pagine[u])
+            gruppi[u] = set(zip(*(w[k:] for k in range(n))))
+            per_sez.setdefault(u.split("/")[0], []).append(u)
+
+    def simile(u):
+        a = gruppi.get(u)
+        if not a:
+            return False
+        for t in per_sez[u.split("/")[0]]:
+            if t != u:
+                k = len(a & gruppi[t])
+                if k and k >= SF_SOGLIA_SOMIGLIANZA * (len(a) + len(gruppi[t]) - k):
+                    return True
+        return False
+    deboli = {u for u in base if uniche[u] < SF_SOGLIA_PAROLE or simile(u)}
+    for u in sorted(uscite - deboli):
+        errori.append(f"44: {u} è uscita ma non è (più) debole: {uniche[u]} parole uniche e nessuna pagina simile; per farla rientrare: VISA_RIMISURA=1")
+    c["deboli_rimaste"] = len(deboli & in_indice)
+    if S.get("deboli_rimaste_in_indice") != c["deboli_rimaste"]:
+        errori.append(f"44: pagine deboli rimaste in indice {c['deboli_rimaste']}, dati/sfoltimento.json ne scrive {S.get('deboli_rimaste_in_indice')}")
+    if c["visite_ricontrollate"] and K.get("pagine_in_indice_prima") == len(base):   # il giorno del congelamento: la regola intera, rifatta
+        attese = {u for u in deboli if not V["visite"].get(u) and u.count("/") > 1 and u not in sopra
+                  and not (u.startswith("australian-citizenship") and u.split("/")[1] in SF_STATI_CER)}
+        if attese != set(elenco):
+            errori.append(f"44: la regola rifatta qui dà {len(attese)} pagine, l'elenco congelato {len(elenco)}: {sorted(attese ^ set(elenco))[:5]}")
+    sez = lambda u: u.split("/")[0] if "/" in u.rstrip("/") else "(radice)"   # noqa: E731
+    esc, rest = Counter(map(sez, uscite)), Counter(map(sez, in_indice))
+    c["per_sezione"] = {k: (esc[k], rest[k]) for k in sorted(set(esc) | set(rest))}
+    for k, (e, r) in c["per_sezione"].items():
+        if (S.get("per_sezione", {}).get(k, {}).get("escono"), S.get("per_sezione", {}).get(k, {}).get("restano")) != (e, r):
+            errori.append(f"44: sezione {k}: escono {e} e restano {r}, dati/sfoltimento.json dice altro")
+        if e and not r:
+            errori.append(f"44: la sezione {k} è uscita tutta dall'indice (deve restare almeno l'indice di sezione)")
+    return errori, c
 
 
 def main():
@@ -6957,7 +7157,14 @@ def main():
     e43, r43, l43, p43, m43 = controlla_stessa_naz_lastmod()
     print(f"43. Riga «More about <Paese>» ({r43} pagine Paese, {l43} link, fuori dall'impronta) e lastmod senza le date di lettura "
           f"({p43} pagine provate cambiando le date; {m43} URL con lastmod diverso dal commit HEAD, tutti con un cambio di contenuto): {len(e43)} errori")
-    tutti = errori +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
+    e44, c44 = controlla_sfoltimento()
+    print(f"44. Sfoltimento del 4/12/2026 ({'ACCESO' if c44['acceso'] else 'spento: nessuna pagina toccata'}; elenco congelato di {c44['elenco']} pagine, "
+          f"visite {c44['periodo']}{'' if c44['visite_ricontrollate'] else ' NON ricontrollate: dati/visite.json è di un altro periodo'}): "
+          f"{c44['uscite']} pagine uscite (noindex, follow; senza canonical, sitemap, AdSense e affiliazioni; ancora online e linkate), "
+          f"nessuna con visite; in indice {c44['in_indice']} su {c44['prima']} (= sitemap), {c44['con_visite']} con visite; deboli rimaste in indice "
+          f"{c44['deboli_rimaste']}; script AdSense su {c44['ads']} pagine; per sezione (escono/restano): "
+          + ", ".join(f"{k} {e}/{r}" for k, (e, r) in c44["per_sezione"].items() if e) + f": {len(e44)} errori")
+    tutti = errori + e44 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
     if AVVISI:  # fonti che rispondono non-200 o con una pagina anti-robot (controllo 28): non sono errori
         per_punto = {}
         for k, _ in AVVISI:

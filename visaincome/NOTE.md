@@ -1598,3 +1598,56 @@ Scheda: `studio-business/schede/2026-11-27-visa-dati-settembre-link.md`; piano: 
 **Verifica del 4/12.** `verifica.py --offline`: TUTTO OK, 0 errori. `verifica.py` con i controlli online e il client semplice: controlli 1-40 con 0 errori (Genki: fonte non raggiungibile da `urllib` con il client semplice, 0 frasi su 10 rilette = avviso; con `curl` la guida si legge e le 10 frasi ci sono), poi **fermo al controllo 41** (Teach English abroad, riletture online) per oltre 5 minuti in due lanci: interrotto. Da decidere a mano: tempo massimo per le riletture del controllo 41, oppure quale client semplice usare. `monetizzazione.py verifica visaincome`: 0 errori. Esperimento A/B delle citazioni: impronte delle 36 pagine di controllo riscritte con `impronte --motivo` (rigenerazione con i file statistici del 3/12, uguali per i due gruppi).
 
 **Rifiniture dopo la revisione indipendente (8,6, nessun bloccante), 4/12.** Solo `genera.py`: (1) `andamento_cer`: sotto 50 persone in coda la frase sulle attese oltre 3 mesi dà solo le percentuali (prima «about 1 people» su swan-hill/, «against about 0» su glenorchy/); «none» per zero; (2) i numeri di persone ricavati dalle percentuali intere di Home Affairs sono arrotondati a due cifre significative, alla decina sotto 100, «fewer than 10» sotto 10 (casey/: «about 100 people, against about 70»; hobart/: «about 40 people, against fewer than 10»); (3) `cambi_selt`: la metà a zero non si scrive (turkey/: solo «1 row of the older list is not in the new one») e, a numero invariato, «still has 66 approved centres» (pakistan/).
+
+## 4/12/2026 (sera) — Sfoltimento: 207 pagine deboli e mai visitate fuori da Google, elenco congelato — NON PUBBLICATO (si pubblica il 10/12 dopo revisione; nessun commit)
+
+**Perché.** Dal 17/11 Search Console mostra clic e impressioni vicini a zero (nessuna azione manuale, nessuna rimozione): giudizio di qualità sul sito intero (core update di novembre e dicembre) su un sito con centinaia di pagine a modello con poco testo proprio (`ADSENSE-AUDIT-2026-11-26.md`, sezione 4). Stesso intervento fatto su Before You Fly il 3/12 (`STRATEGIA-RECUPERO.md`, azione 7): UNO solo, con le visite misurate.
+
+**Regola** (in `genera.py`, blocco «Sfoltimento del 4/12/2026», prima di `main()`). Una pagina in indice esce da Google solo se sono vere tutte:
+1. **zero visite** da qualunque sorgente dal 17/10 al 4/12 (`dati/visite.json`, scritto dal nuovo `raccolta/visite_sfoltimento.py`: GoatCounter pubblico, un giorno alla volta, somma di `visaincomechecker.com` e del vecchio `visa-income-checker.netlify.app`: 1.677 visite su 445 pagine del sito, 1.343 + 357 per host; 23 visite su 11 percorsi che non esistono più);
+2. **contenuto debole**: meno di 100 parole proprie (la misura del cancello AdSense, `parole_proprie()`) **oppure** somiglianza ≥ 0,6 (gruppi di 5 parole in comune, indice di Jaccard, la misura dell'audit) con un'altra pagina in indice della stessa sezione;
+3. è una pagina «foglia» dentro una sezione: mai la home, le pagine della radice (calcolatore, indici di sezione, pagine singole, About, Contact, privacy), le pagine con altre pagine sotto, le pagine di Stato delle cerimonie.
+
+Ogni pagina con almeno 1 visita resta in indice, anche se debole.
+
+**Che cosa cambia per le 207 pagine** (lo fa `pagina()`, come per le pagine in scala del 12/11): `<meta name="robots" content="noindex, follow">`, nessun canonical, fuori dalla sitemap, senza script AdSense, senza riquadri di affiliazione. **Che cosa NON cambia:** nessun indirizzo, nessuna pagina cancellata, nessun 301, niente robots.txt; il contenuto delle 207 pagine è identico; **tutti i link interni verso di loro restano** (home, indici, riga «More about <Paese>»); le date nel registro del lastmod restano (`dati/lastmod.json` invariato). Confronto file per file tra il sito con la regola spenta e accesa: cambiano solo le 207 pagine (testata; in 14 anche il riquadro di affiliazione tolto) e le sitemap; **tutte le altre 1.103 pagine sono identiche byte per byte**, comprese le 121 con il testo aggiunto del 4/12 (nessuna delle 136 pagine di `dati/pagine_con_visite.json` è nell'elenco).
+
+**Elenco congelato:** `dati/sfoltimento_congelato.json` (207 pagine con il motivo; congelato il 4/12, visite 17/10–4/12). `genera.py` usa quello a ogni generazione e non chiama il contatore: una visita arrivata dopo non fa rientrare una pagina. Si ricalcola solo per decisione: `python3 -I visaincome/raccolta/visite_sfoltimento.py && VISA_RIMISURA=1 python3 visaincome/genera.py` (genera senza sfoltimento, misura, scrive l'elenco, rigenera da capo). Si spegne con `VISA_SFOLTIMENTO=0` (provato: 813 pagine in indice, script su 499, `verifica.py --offline` 0 errori; la stessa variabile va data anche a `verifica.py`). `dati/sfoltimento.json` è il resoconto riscritto a ogni generazione (conteggi per sezione, pagine deboli rimaste, pagine dell'elenco non più deboli: oggi nessuna). Una pagina uscita che viene arricchita NON rientra da sola: `genera.py` avvisa, `verifica.py` (44) dà errore, si decide con una rimisura.
+
+**Conto per sezione** (in indice prima → escono → restano; tra parentesi le pagine deboli rimaste, tutte con visite):
+
+| Sezione | Prima | Escono | Restano | Deboli rimaste |
+|---|---|---|---|---|
+| australian-citizenship-ceremony-wait-times | 173 | 93 | 80 | 73 |
+| uk-english-test | 84 | 26 | 58 | 49 |
+| es (visados) | 40 | 20 | 20 | 11 |
+| h1b-wage-level (occupazione × area) | 55 | 16 | 39 | 4 |
+| country | 13 | 12 | 1 | 1 |
+| schengen-visa-from-dubai | 8 | 7 | 1 | 1 |
+| moved-to (tutte verso il Canada) | 94 | 6 | 88 | 2 |
+| schengen-visa-from-uk | 9 | 5 | 4 | 0 |
+| thailand-dtv-visa (sedi) | 22 | 5 | 17 | 0 |
+| top-university-visas (hpi-2021, 2023, 2024; India, Nigeria) | 12 | 5 | 7 | 4 |
+| visa-health-insurance | 9 | 5 | 4 | 0 |
+| mexico-residency (consolati) | 12 | 4 | 8 | 1 |
+| nurses-abroad (kenya) | 16 | 1 | 15 | 3 |
+| pt (quanto-dinheiro-para-entrar-na-italia) | 20 | 1 | 19 | 1 |
+| visa-refusal-rates (schengen/iceland) | 153 | 1 | 152 | 0 |
+| radice (48), australia-visas (10), germany-health-insurance (7), study-in-italy (14), teach-english-abroad (5), uk-graduate-visa (3), us-opt (5), italy-7-percent-flat-tax (1) | 93 | 0 | 93 | 0 |
+| **Totale** | **813** | **207** | **606** | **150** |
+
+Motivo delle 207: 141 parole + somiglianza, 38 solo parole, 28 solo somiglianza. Pagine in indice con almeno una visita: 406 (restano tutte). Pagine in indice con zero visite che restano: 200 (non deboli, oppure indici e pagine della radice).
+
+**Numeri prima → dopo.** Pagine in indice 813 → 606 (su 1.310; fuori indice 497 → 704). Script AdSense 499 → 480 pagine (le 19 uscite che lo avevano: simili ≥ 0,6 ma con almeno 110 parole proprie). Pagine deboli in indice 357 su 813 (44 %) → **150 su 606 (25 %)**, tutte con visite nel periodo: 73 council, 49 uk-english-test, 11 es/visados e 17 altre; 28 di queste hanno lo script AdSense (22 uk-english-test, 3 nurses-abroad, 2 es, 1 top-university: sopra le 110 parole proprie ma simili ≥ 0,6 a un'altra pagina). Sono il lavoro che resta: testo proprio, non altro sfoltimento.
+
+**Da sapere prima di pubblicare (da decidere a mano, non toccato):**
+- Escono anche pagine che la regola del 12/11 teneva in indice «per domanda» senza visite: le 16 pagine H-1B di Software Developers e Data Scientists per area, 6 coppie «Who moved where» verso il Canada, `top-university-visas/countries/india/` e `nigeria/`, 12 Stati di `schengen-visa-from-uk/` e `-dubai/`. Le visite misurate valgono più della regola a priori. `dati/noindex.json` e il controllo 34 non sono cambiati.
+- Escono council grandi con zero visite (Brisbane, Gold Coast, Moreton Bay, Perth, Adelaide…): il dato è questo; restano linkati dalla home e dall'indice. Il controllo 42 («la home non linka pagine noindex») ora ammette le pagine uscite, perché la regola dello sfoltimento è non togliere link.
+- 5 sezioni scendono sotto 10 pagine in indice e perdono il loro file di sitemap (`sitemap-country.xml`, `sitemap-mexico-residency.xml`, `sitemap-schengen-visa-from-uk.xml`, `sitemap-top-university-visas.xml`, `sitemap-visa-health-insurance.xml`): le loro pagine passano in `sitemap-pages.xml`, l'indice `sitemap.xml` è aggiornato. Se in Search Console quei 5 file sono stati inviati uno per uno, dopo la pubblicazione daranno «impossibile recuperare»: toglierli lì (resta `sitemap.xml`).
+- `sitemap-vecchi-indirizzi.xml` è invariata (1.073 indirizzi): i vecchi indirizzi delle pagine uscite portano con il 301 a una pagina noindex, come già per le pagine in scala.
+- `es/cuanto-dinero-para-entrar-a-italia/` resta in indice e ha l'hreflang verso la gemella portoghese uscita (1 caso): Google lo ignora, non è un errore.
+- Riquadri: genera.py li toglie dalle pagine uscite come già sotto il cancello (le 14 che ne avevano ancora uno: 11 italki, 2 del visto Schengen per residenti, 1 HelloSafe). `country/italy/` (AnchorLess), 4 consolati del Messico (Wise) e `visa-health-insurance/portugal-d8-digital-nomad-visa/` (Genki) restano negli elenchi dei partner ma senza riquadro: i controlli 35, 36 e 39 lo sanno.
+
+**File cambiati.** `genera.py` (blocco dello sfoltimento; `pagina()`; `date_lastmod()`; `applica_soglia_adsense()`; `pagine_stessa_naz()`; `extra()`; `import os`), `verifica.py` (controllo 44 nuovo, con misura rifatta in proprio; `SFOLTITE_V` e `fuori_indice()` locali; i controlli delle sezioni (SELT, DTV, es/pt, visti per nazionalità, infermieri, assicurazione, 34, 35, 36, 39, 42, 43 e tutti quelli che già usavano `G.fuori_indice`) non chiedono più sitemap, canonical e riquadri alle pagine uscite; il 34 le conta tra le pagine fuori indice e chiede che siano linkate da una pagina in indice), nuovi `raccolta/visite_sfoltimento.py`, `dati/visite.json`, `dati/sfoltimento_congelato.json`, `dati/sfoltimento.json`. `raccolta/visite.py` e `dati/pagine_con_visite.json` non toccati.
+
+**Verifica del 4/12 sera.** `python3 visaincome/genera.py`: 606 pagine indicizzabili. `verifica.py --offline`: TUTTO OK, 0 errori; controllo 44: 207 uscite, nessuna con visite, in indice 606 = sitemap, la regola rifatta in proprio dà lo stesso elenco di 207. `monetizzazione.py verifica visaincome`: 0 errori. Controlli online non lanciati (il 41 si blocca sulle riletture: noto dal mattino). `sito/` rigenerato e lasciato non salvato.

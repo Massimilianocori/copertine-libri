@@ -13,6 +13,7 @@ Il calcolatore gira nel browser (JS in pagina, nessuno script esterno). La stess
 """
 import json
 import math
+import os
 import re
 import shutil
 import sys
@@ -1123,6 +1124,13 @@ def applica_soglia_adsense():
             con += 1
             continue
         if 'content="noindex' in t:   # pagine fuori indice e 404: già senza script, non passano dalla soglia
+            if p in SFOLTITE and _RE_RIQUADRO_AFF.search(t):   # 4/12/2026: una pagina uscita con lo sfoltimento è debole: niente riquadri di affiliazione
+                nuovo = _RE_RIQUADRO_AFF.sub("", t)
+                if 'rel="sponsored' in nuovo:
+                    raise SystemExit(f"sfoltimento: {p} ha un link di affiliazione fuori da un riquadro aff-r")
+                link += t.count('rel="sponsored') - nuovo.count('rel="sponsored')
+                pag_link += 1
+                (SITO / (p if p.endswith(".html") else p + "index.html")).write_text(nuovo, encoding="utf-8")
             continue
         SOTTO_CANCELLO[p] = n
         nuovo = t
@@ -1152,6 +1160,11 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
     in_scala = indicizza and fuori_indice(percorso)
     if in_scala:
         indicizza = False
+    # 4/12/2026, sfoltimento (più sotto, SFOLTIMENTO): le pagine dell'elenco congelato escono allo stesso modo delle pagine in scala
+    # (noindex, follow; nessun canonical; fuori dalla sitemap; senza AdSense). Indirizzo, contenuto e link verso di loro non cambiano.
+    if indicizza and percorso in SFOLT_ATTIVE:
+        indicizza, in_scala = False, True
+        SFOLTITE.add(percorso)
     if percorso in indici_piu_usate():   # indice di sezione: le pagine più visitate della sezione, sopra tabelle ed elenchi (dopo il primo spazio pubblicitario)
         if AD not in corpo:
             raise SystemExit(f"più usate: {percorso} senza il punto dove mettere il blocco")
@@ -1248,7 +1261,7 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
     dest = SITO / file
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(testo, encoding="utf-8")
-    if indicizza:
+    if indicizza or percorso in SFOLTITE:   # le pagine uscite con lo sfoltimento tengono impronta e data nel registro del lastmod
         IMPRONTE[percorso] = impronta_contenuto(testo)
 
 
@@ -1361,7 +1374,7 @@ def pagine_stessa_naz(p):
     i = next((k for k in PAG_INF if k.upper() == p), None)
     if i:
         cand.append(f"{SEZ_INF}{PAESI_INF[i][0]}/")
-    in_indice = set(URLS)
+    in_indice = set(URLS) | SFOLTITE   # 4/12/2026: i link verso le pagine uscite con lo sfoltimento restano
     return [x for x in cand if x in in_indice]
 
 
@@ -1461,7 +1474,7 @@ def date_lastmod():
     reg = json.loads(REGISTRO_LASTMOD.read_text(encoding="utf-8"))["pagine"] if REGISTRO_LASTMOD.exists() else {}
     oggi = OGGI.isoformat()
     nuovo = {}
-    for u in URLS:
+    for u in URLS + sorted(SFOLTITE):  # le pagine uscite con lo sfoltimento restano nel registro: se rientrano, riprendono la loro data
         imp = IMPRONTE[u]
         if u in reg and reg[u][1] == imp:
             d = reg[u][0]
@@ -1473,6 +1486,11 @@ def date_lastmod():
     REGISTRO_LASTMOD.write_text(json.dumps({"_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
                                             "pagine": dict(sorted(nuovo.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     return {u: v[0] for u, v in nuovo.items()}
+
+
+# Sfoltimento del 4/12/2026 (elenco e regola più sotto, prima di main()): qui solo i nomi che servono a pagina() e a date_lastmod().
+SFOLT_ATTIVE = set()   # pagine dell'elenco congelato da far uscire in questa generazione (vuoto con VISA_SFOLTIMENTO=0 o VISA_RIMISURA=1)
+SFOLTITE = set()       # pagine uscite davvero (erano in indice per tutte le altre regole)
 
 
 FORM_JS = r"""
@@ -14333,6 +14351,7 @@ def scrivi_sitemap(date_):
         indice += f"<sitemap><loc>{URL_SITO}/{nome}</loc><lastmod>{max(date_[u] for u in gruppi[nome])}</lastmod></sitemap>"
     (SITO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex {_XMLNS}>{indice}</sitemapindex>\n')
     # vecchi indirizzi: solo quelli la cui pagina esiste oggi (il 301 del vecchio host porta allo stesso percorso)
+    # (4/12/2026: le pagine uscite con lo sfoltimento restano qui, come le pagine in scala: il 301 del vecchio indirizzo porta al noindex)
     vivi = [p for p in VECCHI_INDIRIZZI["percorsi"] if (SITO / (p if p.endswith(".html") else p + "index.html")).is_file()]
     voci = "".join(f'<url><loc>{VECCHI_INDIRIZZI["host"]}/{p}</loc></url>' for p in vivi)
     (SITO / SITEMAP_VECCHI).write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {_XMLNS}>{voci}</urlset>\n')
@@ -14381,6 +14400,7 @@ def extra():
     # allo stesso modo il segnaposto e il blocco): dal 26/11/2026 dopo il cancello, perché la home elenca solo le pagine che lo passano
     scrivi_piu_usate()
     scrivi_stessa_naz()   # riga «More about <Paese>» delle pagine Paese dei rifiuti (27/11/2026), anche lei dopo il cancello
+    sfoltimento()         # 4/12/2026: misura le pagine deboli, ricontrolla l'elenco congelato e scrive dati/sfoltimento.json
 
 
 def copia_grafica():
@@ -18343,6 +18363,173 @@ FUORI_INDICE_FISSE = {f"{SEZ_TF}south-korea/"}   # 19/11/2026 (revisione): pagin
 def fuori_indice(percorso):
     """True se la pagina è di una sezione in scala e non è tra quelle che restano in indice (o è tra le pagine fisse fuori indice)."""
     return percorso in FUORI_INDICE_FISSE or any(r.match(percorso) for r in SEZIONI_IN_SCALA.values()) and percorso not in in_indice_scala()
+
+
+# ---------------------------------------------------------------- Sfoltimento del 4/12/2026 (STRATEGIA-RECUPERO.md, azione 7)
+# Stesso metodo di Before You Fly (beforeyoufly/genera.py, sfoltimento del 3/12), UNA volta sola, con le visite misurate.
+# Motivo: dal 17/11 Google mostra quasi zero il sito intero (giudizio di qualità sul sito, core update di novembre e dicembre) e il sito
+# ha centinaia di pagine fatte a modello con poco testo proprio (ADSENSE-AUDIT-2026-11-26.md, sezione 4).
+# Una pagina in indice ESCE da Google se sono vere tutte:
+#  1. zero visite da qualunque sorgente nel periodo misurato (dati/visite.json, scritto da raccolta/visite_sfoltimento.py: GoatCounter,
+#     dominio nuovo + vecchio indirizzo netlify.app, dal 17/10/2026);
+#  2. contenuto debole: meno di MIN_PAROLE_SFOLT parole proprie (la misura del cancello della pubblicità, parole_proprie()) OPPURE almeno
+#     MAX_SOMIGLIANZA_SFOLT di gruppi di 5 parole in comune (indice di Jaccard, la misura dell'audit) con un'altra pagina in indice
+#     della stessa sezione;
+#  3. non è la home, una pagina della radice (calcolatore, indici di sezione, pagine singole, pagine di servizio), una pagina con altre
+#     pagine sotto (indici di occupazione, di nazionalità, di lingua…) né una pagina di Stato delle cerimonie australiane (indice dei
+#     council dello Stato): escono solo pagine «foglia» dentro una sezione.
+# Ogni pagina con almeno 1 visita resta in indice, anche se debole. Che cosa cambia per una pagina uscita (lo fa pagina(), come per le
+# pagine in scala del 12/11): <meta name="robots" content="noindex, follow">, nessun canonical, fuori dalla sitemap (e dalla sitemap dei
+# vecchi indirizzi), senza script AdSense e senza riquadri di affiliazione. NON cambia: l'indirizzo, il contenuto, i link interni verso
+# la pagina (restano tutti: è una pagina utile per chi naviga), nessuna pagina cancellata, nessun 301, niente robots.txt.
+# ELENCO CONGELATO: dati/sfoltimento_congelato.json. Ogni generazione usa QUELLO, non le visite del giorno: una visita arrivata dopo non
+# fa rientrare una pagina e genera.py non chiama il contatore. Si ricalcola solo per decisione:
+#     python3 -I visaincome/raccolta/visite_sfoltimento.py && VISA_RIMISURA=1 python3 visaincome/genera.py
+# (genera il sito senza sfoltimento, misura, scrive l'elenco e rigenera da capo con l'elenco nuovo). Per spegnerlo: VISA_SFOLTIMENTO=0
+# (il sito torna com'era: tutte le pagine dell'elenco di nuovo in indice). Dall'elenco escono da sole solo le pagine che non esistono più
+# o che un'altra regola tiene già fuori indice. Una pagina dell'elenco che non è più debole (arricchita) NON rientra da sola: genera.py
+# lo scrive (dati/sfoltimento.json, "non_piu_deboli") e si decide con una rimisura. Mai pagine aggiunte senza rimisura.
+# verifica.py, controllo 44, ricontrolla tutto in modo indipendente.
+RIMISURA = os.environ.get("VISA_RIMISURA") == "1"
+SFOLTIMENTO = os.environ.get("VISA_SFOLTIMENTO", "1") == "1"
+SFOLTIMENTO_NON_PRIMA = "2026-12-04"
+MIN_PAROLE_SFOLT = 100          # soglia dell'audit («sotto 100 parole proprie»); il cancello della pubblicità usa 110 (100 + margine)
+MAX_SOMIGLIANZA_SFOLT = 0.6     # criterio C2 dell'audit
+MAX_GIORNI_VISITE = 2           # solo con VISA_RIMISURA=1: dati/visite.json deve essere stato letto da non più di tanti giorni
+F_CONGELATO = DATI / "sfoltimento_congelato.json"
+F_VISITE_SFOLT = DATI / "visite.json"
+CONGELATO = json.loads(F_CONGELATO.read_text(encoding="utf-8")) if F_CONGELATO.exists() else None
+if SFOLTIMENTO and not RIMISURA:
+    if CONGELATO is None:
+        raise SystemExit("sfoltimento: manca dati/sfoltimento_congelato.json (elenco congelato delle pagine uscite). Per calcolarlo: "
+                         "python3 -I visaincome/raccolta/visite_sfoltimento.py, poi VISA_RIMISURA=1 python3 visaincome/genera.py; "
+                         "per generare senza sfoltimento: VISA_SFOLTIMENTO=0")
+    SFOLT_ATTIVE.update(CONGELATO["pagine"])
+
+
+def _con_pagine_sotto(urls):
+    """Le pagine che hanno altre pagine sotto di sé (indici di sezione, di Stato, di occupazione…)."""
+    out = set()
+    for u in urls:
+        p = u.rstrip("/")
+        while "/" in p:
+            p = p.rsplit("/", 1)[0]
+            out.add(p + "/")
+    return out
+
+
+def somiglianza_sezione(pagine, in_indice):
+    """{percorso: (quota, pagina più simile)} per le pagine di in_indice che stanno in una sezione: la quota più alta di gruppi di
+    GRUPPO_PAROLE_PROPRIE parole in comune (indice di Jaccard) con un'altra pagina di in_indice della stessa sezione (primo pezzo del percorso)."""
+    n = GRUPPO_PAROLE_PROPRIE
+    gruppi, per_sezione = {}, {}
+    for u in in_indice:
+        if "/" in u.rstrip("/"):
+            w = parole_testo_proprio(pagine[u])
+            gruppi[u] = {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+            per_sezione.setdefault(u.split("/")[0], []).append(u)
+    esito = {}
+    for u, a in gruppi.items():
+        meglio = (0.0, None)
+        for t in per_sezione[u.split("/")[0]] if a else ():
+            if t != u:
+                comuni = len(a & gruppi[t])
+                if comuni and comuni / (len(a) + len(gruppi[t]) - comuni) > meglio[0]:
+                    meglio = (comuni / (len(a) + len(gruppi[t]) - comuni), t)
+        esito[u] = meglio
+    return esito
+
+
+def sfoltimento():
+    """Dopo l'ultima pagina e il cancello della pubblicità: misura le pagine deboli (parole proprie e somiglianza, sull'insieme delle pagine
+    che sarebbero in indice senza sfoltimento), con VISA_RIMISURA=1 ricalcola e congela l'elenco e rigenera, altrimenti ricontrolla
+    l'elenco applicato e scrive dati/sfoltimento.json."""
+    from collections import Counter
+    pagine = pagine_del_sito()
+    base = set(URLS) | SFOLTITE                      # le pagine in indice senza lo sfoltimento
+    proprie = parole_proprie(pagine)
+    simili = somiglianza_sezione(pagine, base)
+    # indici: le pagine con altre pagine sotto e le pagine di Stato delle cerimonie (indice dei council dello Stato, stesso livello dei council)
+    indici = _con_pagine_sotto(pagine) | {f"{SEZ_CER}{SLUG_STATI_CER[s]}/" for s in STATI_PAG_CER}
+    foglia = lambda u: u.count("/") > 1 and not u.endswith(".html") and u not in indici   # noqa: E731
+    motivo = {}
+    for u in base:
+        m = (["parole"] if proprie[u] < MIN_PAROLE_SFOLT else []) + (["somiglianza"] if simili.get(u, (0,))[0] >= MAX_SOMIGLIANZA_SFOLT else [])
+        if m:
+            motivo[u] = "+".join(m)
+    sez = lambda u: u.split("/")[0] if "/" in u.rstrip("/") else "(radice)"   # noqa: E731
+    if RIMISURA:
+        V = json.loads(F_VISITE_SFOLT.read_text(encoding="utf-8")) if F_VISITE_SFOLT.exists() else {}
+        eta = (OGGI - date.fromisoformat(V["letto_il"])).days if V.get("letto_il") else 999
+        if not V.get("visite") or eta > MAX_GIORNI_VISITE:
+            raise SystemExit(f"VISA_RIMISURA=1 ma dati/visite.json manca o è stato letto {eta} giorni fa: rimisurare prima "
+                             "(python3 -I visaincome/raccolta/visite_sfoltimento.py), poi rigenerare")
+        if OGGI.isoformat() < SFOLTIMENTO_NON_PRIMA:
+            raise SystemExit(f"sfoltimento: non prima del {SFOLTIMENTO_NON_PRIMA}")
+        v = V["visite"]
+        nuove = {u: motivo[u] for u in sorted(base) if u in motivo and foglia(u) and not v.get(u)}
+        if not nuove:
+            raise SystemExit("VISA_RIMISURA=1 ma la regola non fa uscire nessuna pagina: elenco non scritto")
+        F_CONGELATO.write_text(json.dumps({
+            "_nota": "Elenco CONGELATO delle pagine uscite da Google con lo sfoltimento del 4/12/2026 (studio-business/STRATEGIA-RECUPERO.md, "
+                     "azione 7; regola in genera.py, SFOLTIMENTO): pagine in indice con zero visite nel periodo E deboli (meno di "
+                     f"{MIN_PAROLE_SFOLT} parole proprie, oppure somiglianza di almeno {MAX_SOMIGLIANZA_SFOLT} con un'altra pagina in indice della "
+                     "stessa sezione), esclusi home, pagine della radice e indici. Restano online e linkate: noindex, follow; fuori dalla "
+                     "sitemap; senza AdSense. genera.py usa questo elenco a ogni generazione al posto delle visite del giorno; si riscrive "
+                     "solo con VISA_RIMISURA=1 (dopo raccolta/visite_sfoltimento.py); VISA_SFOLTIMENTO=0 lo spegne. Valore = motivo "
+                     "(parole, somiglianza o tutti e due). Non modificare a mano.",
+            "congelato_il": OGGI.isoformat(), "periodo_visite": V.get("periodo", ""), "visite_lette_il": V.get("letto_il", ""),
+            "fonte_visite": "GoatCounter rete-siti, stats/hits, un giorno alla volta; somma di " + " e ".join(V.get("per_host", {})),
+            "soglia_parole_proprie": MIN_PAROLE_SFOLT, "soglia_somiglianza": MAX_SOMIGLIANZA_SFOLT,
+            "pagine_in_indice_prima": len(base), "pagine_in_indice_con_visite": sum(1 for u in base if v.get(u)),
+            "pagine": nuove}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+        print(f"Sfoltimento: elenco RIMISURATO e congelato ({len(nuove)} pagine su {len(base)} in indice, visite {V.get('periodo', '')}). "
+              "Ora il sito si rigenera da capo con l'elenco nuovo.", flush=True)
+        amb = dict(os.environ)
+        amb.pop("VISA_RIMISURA")
+        os.execve(sys.executable, [sys.executable] + sys.argv, amb)
+    for u in SFOLTITE:
+        if not foglia(u):
+            raise SystemExit(f"sfoltimento: {u} è nell'elenco congelato ma è la home, una pagina della radice o un indice")
+    if SFOLTIMENTO and not SFOLTITE:
+        raise SystemExit("sfoltimento acceso ma l'elenco congelato non contiene nessuna pagina in indice")
+    for u in SFOLTITE:
+        t = pagine[u]
+        if ('<meta name="robots" content="noindex, follow">' not in t or 'rel="canonical"' in t or ADSENSE_HEAD and ADSENSE_HEAD in t
+                or 'rel="sponsored' in t):
+            raise SystemExit(f"sfoltimento: {u} è uscita ma ha canonical, AdSense, un link di affiliazione o non ha il noindex")
+    elenco = CONGELATO["pagine"] if CONGELATO else {}
+    non_applicate = sorted(u for u in elenco if u not in SFOLTITE) if SFOLTIMENTO else []
+    non_piu_deboli = sorted(u for u in SFOLTITE if u not in motivo)
+    restano_deboli = {u: motivo[u] for u in sorted(URLS) if u in motivo}
+    fam_esc, fam_rest, fam_deb = Counter(map(sez, SFOLTITE)), Counter(map(sez, URLS)), Counter(map(sez, restano_deboli))
+    (DATI / "sfoltimento.json").write_text(json.dumps({
+        "_nota": "Scritto da genera.py (sfoltimento) a ogni generazione: che cosa l'elenco congelato (dati/sfoltimento_congelato.json) ha fatto "
+                 "uscire da Google in questa generazione e quante pagine deboli restano in indice (tutte con visite nel periodo o non «foglia»). "
+                 "\"acceso\": false = nessuna pagina toccata. Non modificare a mano.",
+        "acceso": SFOLTIMENTO, "non_prima_del": SFOLTIMENTO_NON_PRIMA,
+        "soglia_parole_proprie": MIN_PAROLE_SFOLT, "soglia_somiglianza": MAX_SOMIGLIANZA_SFOLT,
+        "elenco": (f"congelato il {CONGELATO['congelato_il']} (dati/sfoltimento_congelato.json, {len(elenco)} pagine); si ricalcola solo con "
+                   "VISA_RIMISURA=1" if CONGELATO else "assente"),
+        "periodo_visite": (CONGELATO or {}).get("periodo_visite", ""), "visite_lette_il": (CONGELATO or {}).get("visite_lette_il", ""),
+        "pagine_in_indice_prima": len(base), "escono": len(SFOLTITE), "restano": len(URLS),
+        "deboli_in_indice_prima": len(motivo), "deboli_rimaste_in_indice": len(restano_deboli),
+        "per_sezione": {k: {"prima": fam_esc[k] + fam_rest[k], "escono": fam_esc[k], "restano": fam_rest[k], "deboli_rimaste": fam_deb[k]}
+                        for k in sorted(set(fam_esc) | set(fam_rest))},
+        "elenco_non_applicate": non_applicate, "non_piu_deboli": non_piu_deboli,
+        "deboli_rimaste": restano_deboli,
+        "pagine": {u: elenco[u] for u in sorted(SFOLTITE)}}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    if non_applicate:
+        print(f"Sfoltimento: {len(non_applicate)} pagine dell'elenco congelato non esistono più o sono già fuori indice per un'altra regola: "
+              + ", ".join(non_applicate[:10]))
+    if non_piu_deboli:
+        print(f"Sfoltimento: ATTENZIONE, {len(non_piu_deboli)} pagine uscite non sono più deboli (restano fuori finché non si rimisura con "
+              "VISA_RIMISURA=1): " + ", ".join(non_piu_deboli[:10]))
+    print(f"Sfoltimento del 4/12 ({'ACCESO' if SFOLTIMENTO else 'spento: nessuna pagina toccata'}; elenco "
+          + (f"congelato il {CONGELATO['congelato_il']}, visite {CONGELATO.get('periodo_visite', '')}" if CONGELATO else "assente")
+          + f"): escono {len(SFOLTITE)} pagine su {len(base)} in indice ("
+          + ", ".join(f"{k} {n}" for k, n in sorted(fam_esc.items())) + f"); restano in indice {len(URLS)}; pagine deboli rimaste in indice "
+          f"{len(restano_deboli)} su {len(URLS)} (erano {len(motivo)} su {len(base)})")
 
 
 def main():
