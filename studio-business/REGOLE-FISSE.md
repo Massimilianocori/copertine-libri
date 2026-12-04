@@ -319,3 +319,6 @@ Dal 4/12/2026 la ricerca «segugio» di business nuovi gira solo il **lunedì e 
 
 ## COSA CONTA PER MASSIMILIANO (4/12/2026)
 «Per me quello che conta è che riporti su i siti, dei dettagli non mi interessa.» Nei messaggi: solo l'andamento delle visite (Google, ChatGPT, totale) e i soldi, più le azioni che può fare solo lui. Niente elenchi di pagine, controlli, revisioni o file. Obiettivo di Massimiliano (4/12): «far volare i siti», cioè crescere oltre il massimo, non solo recuperare. Primo traguardo: tornare alle visite della settimana 9-15/11 (1.792 nella rete; Visa 572, BYF 414, EsameB1 635) e far ripartire le impressioni di Google su before-you-fly.com e visaincomechecker.com.
+
+## CREDITI SOLO DOVE C'È GUADAGNO (4/12/2026 sera)
+Massimiliano: «fammi guadagnare, finora mi hai fatto solo pagare». Da oggi le pubblicazioni Netlify si spendono solo su EsameB1 (vende il libro: 4 copie, 19 clic sul libro in 14 giorni), Visa e Before You Fly (recupero Google + AdSense). Gli altri siti si pubblicano solo per correggere un errore di fatto. Il 10/12 i siti con meno di 10 visite a settimana si fermano (nessuna pubblicazione, nessuna rilettura). Dato del 4/12: il libro è già sulle pagine che fanno l'85 % delle visite di EsameB1 (688 su 813 in 14 giorni); il limite sono le visite, non il riquadro.
