@@ -312,3 +312,7 @@ Il limite Fable è finito il 27/11 alle 11:00 circa e si azzera il **2/12/2026 a
 
 ## PAUSA DAL 29/11 SERA A MERCOLEDÌ 2/12 SERA (Massimiliano: «Sei in pausa fino a mercoledì sera»)
 Spente le routine di questa sessione che sarebbero partite prima (mattino, sera, costruzione, lunedì, ciclo mensile del 1°, mercoledì mattina). Ripresa: routine del mercoledì 2/12 alle 21:07 (trig_01K6ScSzcWSRo3QtjbkZTUqA), che le riaccende e fa per prima la pubblicazione di Italy Strikes prima dello sciopero del 4/12. Restano attivi solo l'Action di GitHub di Italy Strikes (non usa crediti Claude) e i promemoria della sessione dei libri.
+
+## RICERCA 2 VOLTE A SETTIMANA (Massimiliano, 4/12/2026)
+
+Dal 4/12/2026 la ricerca «segugio» di business nuovi gira solo il **lunedì e il giovedì sera** (prima ogni sera). Motivo: 18 ricerche scritte, le ultime 8 sere di fila senza niente ≥ 3.000 €/anno; i mercati online dove si entra da soli, senza spendere e senza vendere direttamente, sono pieni di chi costruisce con l'IA (Apify, Udemy, JetBrains misurati). Le due ricerche sono più approfondite (più tempo e più fonti) e ognuna misura con numeri quanto renderebbe togliere una regola che blocca (contatto diretto dei clienti, piccolo budget di prova, un'autorizzazione): la decisione resta a Massimiliano. I crediti risparmiati vanno su AdSense e sulla resa delle visite dei siti esistenti. La Parte A della sera (aste, pubblicazioni, crediti Netlify) resta ogni sera. Se una ricerca trova qualcosa che regge, si parte entro 48 ore come prima.
