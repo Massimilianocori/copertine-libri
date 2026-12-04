@@ -6,8 +6,8 @@
   "pagina": "https://data.bls.gov/timeseries/CUUR0000SA0",
   "file": "grezzi/bls_cpiu.csv",
   "http": 200,
-  "letto_il": "2026-11-25",
-  "sha256_pagina": "e2d0c76f85c9784e375b3964a6554bd55fcdf60f38e34e10a8b65264edd4b09a",
+  "letto_il": "2026-12-04",
+  "sha256_pagina": "2001ab1308e8afe2d765ea32788ba1624fe923a856d0c44cdbc5f9a13cebfcce",
   "titolo_letto": "All items in U.S. city average, all urban consumers, not seasonally adjusted",
   "licenza": {
    "nome": "Public domain (U.S. federal government work, 17 U.S.C. § 105)",
@@ -20,7 +20,7 @@
   "titolo": "CPI Inflation Calculator",
   "url": "https://data.bls.gov/cgi-bin/cpicalc.pl",
   "http": 200,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-04",
   "licenza": {
    "nome": "Public domain (U.S. federal government work, 17 U.S.C. § 105)",
    "url": "https://www.bls.gov/opub/copyright-information.htm",
@@ -34,7 +34,7 @@
   "pagina": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23",
   "file": "grezzi/ons_d7bt.csv",
   "http": 200,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-04",
   "sha256": "fe1d758dfed5205f458062a27097983e266989c8a2d262642b80c4e827a3bfab",
   "uscita": "18-11-2026",
   "prossima_uscita": "16 December 2026",
@@ -52,7 +52,7 @@
   "pagina": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/cdko/mm23",
   "file": "grezzi/ons_cdko.csv",
   "http": 200,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-04",
   "sha256": "c116995e973bf0aea52280c409da55716a198746f25e2f73804b0ca3567c0f9d",
   "uscita": "18-11-2026",
   "prossima_uscita": "16 December 2026",
@@ -70,7 +70,7 @@
   "pagina": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/chaw/mm23",
   "file": "grezzi/ons_chaw.csv",
   "http": 200,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-04",
   "sha256": "4df04c33271b81da8b7271ccbd063cddce7a0148cf5fdea17d5692ee9c540340",
   "uscita": "18-11-2026",
   "prossima_uscita": "16 December 2026",
@@ -88,7 +88,7 @@
   "pagina": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
   "file": "grezzi/ons_d7g7.csv",
   "http": 200,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-04",
   "sha256": "4ffe4b42bb060a8138d1c55fc1442343ca77aa687e4428415545bc297a15ec6f",
   "uscita": "18-11-2026",
   "prossima_uscita": "16 December 2026",
@@ -106,7 +106,7 @@
   "pagina": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/czbh/mm23",
   "file": "grezzi/ons_czbh.csv",
   "http": 200,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-04",
   "sha256": "b17401031fde62d9e1a902955274aedba3ebf8111186a24420c8ddf13cbb5166",
   "uscita": "18-11-2026",
   "prossima_uscita": "16 December 2026",
@@ -124,7 +124,7 @@
   "pagina": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html",
   "file": "grezzi/destatis_lange_reihen.csv",
   "http": 200,
-  "letto_il": "2026-11-25",
+  "letto_il": "2026-12-04",
   "sha256": "8c728e44fa400d762009fa34507a34e1fee3947641d2579484d7d040763b11f4",
   "titolo_letto": "Statistischer Bericht Verbraucherpreisindex für Deutschland - Lange Reihen ab 1948 45809",
   "impressum_letto": "r: DE 206511374 © Statistisches Bundesamt (Destatis), 2025 Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet. Ende des Impressums",
@@ -141,8 +141,8 @@
   "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/Tabellen/Verbraucherpreise-12Kategorien.html",
   "file": "grezzi/destatis_12kategorien.csv",
   "http": 200,
-  "letto_il": "2026-11-25",
-  "sha256": "71345d102e66c57b0b58f80f5fb73f10b6e303599c300887683de942614783f6",
+  "letto_il": "2026-12-04",
+  "sha256": "4ff73eba0dea1acac9c59b4bba6a482e9ba780c8593dc06d0576a538ce922b5e",
   "stand": "17. November 2026",
   "licenza": {
    "nome": "© Statistisches Bundesamt (Destatis); Vervielfältigung und Verbreitung, auch auszugsweise, mit Quellenangabe gestattet (Inhalte von GENESIS-Online: Datenlizenz Deutschland – Namensnennung – Version 2.0, dl-de/by-2-0)",
@@ -169,8 +169,8 @@
   "titolo": "Why does the Federal Reserve aim for inflation of 2 percent over the longer run?",
   "url": "https://www.federalreserve.gov/faqs/economy_14400.htm",
   "http": 200,
-  "letto_il": "2026-11-25",
-  "sha256": "bfa609686bba846b3acf07c3ae2ae8a84f9b7a389089bd057b089365480a93b4",
+  "letto_il": "2026-12-04",
+  "sha256": "573b5c94787d6c193c452f3a9bd7a45a40942d1ca5d2e66aeacbebfcedaf3a7c",
   "cerca": [
    "inflation of 2 percent over the longer run, as measured by the annual change in the price index for personal consumption expenditures"
   ],
@@ -183,8 +183,8 @@
   "titolo": "Our currency: the euro (irrevocable conversion rates)",
   "url": "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
   "http": 200,
-  "letto_il": "2026-11-25",
-  "sha256": "e035a0a383750895987ed35c17adfe45c5c98157ccc98fdcec9d9c11c0b1c330",
+  "letto_il": "2026-12-04",
+  "sha256": "1a8202c35e2e4c5fb67dfae4cd1d8a869608b44a547b93b1986893bb7f6830c1",
   "cerca": [
    "1 DEM 1.95583 (Deutsche Mark)",
    "Germany 1957 1999 (cash since 2002)"
@@ -198,31 +198,31 @@
   "chi": "Rat der Europäischen Union",
   "titolo": "Verordnung (EG) Nr. 2866/98 des Rates über die Umrechnungskurse zwischen dem Euro und den Währungen der Mitgliedstaaten, die den Euro einführen",
   "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=CELEX:31998R2866",
-  "http": 200,
-  "letto_il": "2026-11-25",
-  "sha256": "1af7488c89447433549c55f8f1ef91b2ccdf84a341fd75f105607d4557c95fab",
+  "http": 202,
+  "letto_il": "2026-12-04",
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "cerca": [
    "1,95583 Deutsche Mark"
   ],
   "trovate": {
-   "1,95583 Deutsche Mark": true
+   "1,95583 Deutsche Mark": false
   }
  },
  "_non_lette": {
   "bls_flat": {
    "url": "https://download.bls.gov/pub/time.series/cu/cu.data.1.AllItems",
    "motivo": "HTTP 403 (Access Denied) to our server; we use the BLS data viewer instead",
-   "provato_il": "2026-11-25"
+   "provato_il": "2026-12-04"
   },
   "bls_copyright": {
    "url": "https://www.bls.gov/opub/copyright-information.htm",
    "motivo": "HTTP 403 to our server (www.bls.gov); public-domain status of U.S. federal works per 17 U.S.C. § 105",
-   "provato_il": "2026-11-25"
+   "provato_il": "2026-12-04"
   },
   "genesis_api": {
    "url": "https://genesis.destatis.de/genesisWS/rest/2020/data/tablefile",
    "motivo": "HTTP 401: the GENESIS-Online web service needs a registered account; we use the Destatis downloads instead",
-   "provato_il": "2026-11-25"
+   "provato_il": "2026-12-04"
   },
   "irs_n_2014_70": {
    "url": "https://www.irs.gov/pub/irs-drop/n-14-70.pdf",
@@ -270,8 +270,8 @@
   "titolo": "Inflation calculator",
   "url": "https://www.bankofengland.co.uk/monetary-policy/inflation/inflation-calculator",
   "http": 200,
-  "letto_il": "2026-11-25",
-  "sha256": "362ae913606390c65c951b1d85b3ace1161b0d5adc8c74a59dc3c8bb80cc2469",
+  "letto_il": "2026-12-04",
+  "sha256": "094659928f1854f130131d85edccd86598dd46aaa66532d30913d5ace1f56131",
   "cerca": [
    "CPI estimates before 1988 are modelled based on data collected for the Retail Price Index (RPI)",
    "The price index for 1975 = 17.78",
@@ -1534,18 +1534,18 @@
   "url": "https://www.eia.gov/dnav/pet/xls/PET_PRI_WFR_A_EPD2F_PRS_DPGAL_W.xls",
   "file": "grezzi/eia/heating_oil.xls",
   "http": 200,
-  "letto_il": "2026-11-26",
-  "sha256": "8c31d4ade851071eb2a457f3c79af9d1e91c9df625ff3d138d0d4e62f441ac20",
-  "byte": 432128,
+  "letto_il": "2026-12-04",
+  "sha256": "9e7b2cd81c5c36728a8cdadce24c2d360ba99a68b47dc29da19eed65fee782ea",
+  "byte": 432640,
   "licenza": {
    "nome": "Public domain (U.S. federal government work, 17 U.S.C. § 105)",
    "url": "https://www.eia.gov/about/copyrights_reuse.php",
    "nota": "EIA: U.S. government publications are in the public domain and are not subject to copyright protection; citation requested."
   },
   "pagina": "https://www.eia.gov/dnav/pet/pet_pri_wfr_a_EPD2F_prs_dpgal_w.htm",
-  "rilascio": "2026-11-25",
-  "prossimo_rilascio": "2026-12-02",
-  "ultima_settimana": "2026-11-23"
+  "rilascio": "2026-12-02",
+  "prossimo_rilascio": "2026-12-09",
+  "ultima_settimana": "2026-11-30"
  },
  "eia_propane_xls": {
   "chi": "U.S. Energy Information Administration",
@@ -1553,18 +1553,18 @@
   "url": "https://www.eia.gov/dnav/pet/xls/PET_PRI_WFR_A_EPLLPA_PRS_DPGAL_W.xls",
   "file": "grezzi/eia/propane.xls",
   "http": 200,
-  "letto_il": "2026-11-26",
-  "sha256": "7df843e4b98b5e04928d96be58fa7387098ec73721f41477c6961db0b1819690",
-  "byte": 559616,
+  "letto_il": "2026-12-04",
+  "sha256": "9ad20a2fb375d22f90858765e84dfac3f06649bf19c8f79faa6ef50158928c27",
+  "byte": 560128,
   "licenza": {
    "nome": "Public domain (U.S. federal government work, 17 U.S.C. § 105)",
    "url": "https://www.eia.gov/about/copyrights_reuse.php",
    "nota": "EIA: U.S. government publications are in the public domain and are not subject to copyright protection; citation requested."
   },
   "pagina": "https://www.eia.gov/dnav/pet/pet_pri_wfr_a_EPLLPA_prs_dpgal_w.htm",
-  "rilascio": "2026-11-25",
-  "prossimo_rilascio": "2026-12-02",
-  "ultima_settimana": "2026-11-23"
+  "rilascio": "2026-12-02",
+  "prossimo_rilascio": "2026-12-09",
+  "ultima_settimana": "2026-11-30"
  },
  "eia_oil_tabella": {
   "chi": "U.S. Energy Information Administration",
@@ -1572,9 +1572,9 @@
   "url": "https://www.eia.gov/dnav/pet/pet_pri_wfr_a_EPD2F_prs_dpgal_w.htm",
   "file": "grezzi/eia/heating_oil.htm",
   "http": 200,
-  "letto_il": "2026-11-26",
-  "sha256": "1bc60cb5dcfb78edef0f4e04259e62e5487d5f85ceb0a62fd8cd6f2484e2be19",
-  "byte": 28780,
+  "letto_il": "2026-12-04",
+  "sha256": "5168a6f4bd44a3701508313d704eb41a15e18365300572b51bb5e0ee0c38f975",
+  "byte": 28778,
   "licenza": {
    "nome": "Public domain (U.S. federal government work, 17 U.S.C. § 105)",
    "url": "https://www.eia.gov/about/copyrights_reuse.php",
@@ -1593,9 +1593,9 @@
   "url": "https://www.eia.gov/dnav/pet/pet_pri_wfr_a_EPLLPA_prs_dpgal_w.htm",
   "file": "grezzi/eia/propane.htm",
   "http": 200,
-  "letto_il": "2026-11-26",
-  "sha256": "649c53889cfd05be7e9dfda8fc760440ff55f846f3a714ab3c9812d5794a6e19",
-  "byte": 40146,
+  "letto_il": "2026-12-04",
+  "sha256": "40848034db6a456182d7ad682b895f167e63083c32fb02bd775a35e093d98dd5",
+  "byte": 40144,
   "licenza": {
    "nome": "Public domain (U.S. federal government work, 17 U.S.C. § 105)",
    "url": "https://www.eia.gov/about/copyrights_reuse.php",
@@ -1614,9 +1614,9 @@
   "url": "https://www.eia.gov/petroleum/heatingoilpropane/",
   "file": "grezzi/eia/update.htm",
   "http": 200,
-  "letto_il": "2026-11-26",
-  "sha256": "0571c5ad9be0f0ba7ec1725d1ca4f739ae5363d253893b4f9cf1afbbc38a3314",
-  "byte": 91247,
+  "letto_il": "2026-12-04",
+  "sha256": "d3ee23fff80b7a5c2080f0b3a1cd6d3689a4f09894ed3fe84463f72130d5f2db",
+  "byte": 91260,
   "licenza": {
    "nome": "Public domain (U.S. federal government work, 17 U.S.C. § 105)",
    "url": "https://www.eia.gov/about/copyrights_reuse.php",
@@ -1635,7 +1635,7 @@
   "url": "https://www.eia.gov/dnav/pet/TblDefs/pet_pri_wfr_tbldef2.asp",
   "file": "grezzi/eia/definitions.htm",
   "http": 200,
-  "letto_il": "2026-11-26",
+  "letto_il": "2026-12-04",
   "sha256": "b1dde69ebf17a8df07918e9e1d5c5a4d432eddc40c9fcd3d648baf0d14e8b73a",
   "byte": 9305,
   "licenza": {
@@ -1668,9 +1668,9 @@
   "url": "https://www.eia.gov/about/copyrights_reuse.php",
   "file": "grezzi/eia/copyrights_reuse.htm",
   "http": 200,
-  "letto_il": "2026-11-26",
-  "sha256": "57346cef99c7de759e1099258e9d29b7aa1cbfaac75dccbd98da99acd2737c28",
-  "byte": 52531,
+  "letto_il": "2026-12-04",
+  "sha256": "ac91d0bd5be61935fddcd83b13c99bed01d8f5360abdb25384dca727fe2d79ad",
+  "byte": 52543,
   "licenza": {
    "nome": "Public domain (U.S. federal government work, 17 U.S.C. § 105)",
    "url": "https://www.eia.gov/about/copyrights_reuse.php",
