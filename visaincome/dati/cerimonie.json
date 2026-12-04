@@ -8,8 +8,8 @@
    "url": "https://immi.homeaffairs.gov.au/citizenship/citizenship-processing-times/ceremony-wait-times",
    "http": 200,
    "letto_il": "2026-12-04",
-   "byte": 1318803,
-   "sha256": "27641f278b31ca8cede4dcaf66b170d9e6b00888e503c3f5ae0dea111183f758"
+   "byte": 1317194,
+   "sha256": "68d18c72c74bca671e1861531fe49f73b5bfcad9a1559fd37484d5a038c5d7ca"
   },
   "lista": {
    "titolo": "Ceremony wait times: list data (citizenshipCeremony)",
@@ -31,7 +31,7 @@
    "http": 200,
    "letto_il": "2026-12-04",
    "byte": 1323331,
-   "sha256": "15dc792c82fe4bcacfd07cb6418995715c3d4f201b1dda4a33f23172962f4225"
+   "sha256": "1d0a06076c9f003ae5e64b0828ead213181e1e63966c6d9a395bc4d58b006735"
   },
   "licenza": {
    "titolo": "Copyright and disclaimer",
@@ -39,8 +39,8 @@
    "url": "https://www.homeaffairs.gov.au/access-and-accountability/using-our-website/copyright-and-disclaimer",
    "http": 200,
    "letto_il": "2026-12-04",
-   "byte": 1384134,
-   "sha256": "495e620cb9f24d7b231031f20da4d89588cb7f6fecea9b1c9e174900749eda19"
+   "byte": 1385719,
+   "sha256": "fc143888b8028faa12c3c20d08ee88df5bf70083f3d7dbc54cadfb094cb80fb5"
   }
  },
  "licenza": {
@@ -16901,5 +16901,5 @@
    }
   }
  },
- "impronta": "30bb5ae381dd560d3d80"
+ "impronta": "acfa1cb8c0cfe186edc0"
 }
