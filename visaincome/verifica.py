@@ -186,7 +186,8 @@ Uso (dalla radice del repository, dopo python3 visaincome/genera.py):
     (dati/visite.json dello stesso periodo, dati/pagine_con_visite.json, dati/noindex.json), né è home, pagina della radice, indice,
     pagina di Stato o pagina dell'esperimento A/B; ogni pagina uscita è debole con la misura rifatta qui (meno di 100 parole uniche o
     somiglianza ≥ 0,6 con un'altra pagina in indice della sezione); la regola intera rifatta qui dà lo stesso elenco; pagine in indice =
-    sitemap = conteggi di dati/sfoltimento.json, per sezione; nessuna sezione svuotata. Con VISA_SFOLTIMENTO=0: nessuna pagina toccata.
+    sitemap = conteggi di dati/sfoltimento.json, per sezione; nessuna sezione svuotata. Eccezioni scritte nell'elenco congelato (con
+    motivo, al massimo 10): restano in indice. Tetti: uscite ≤ 30 % delle pagine in indice prima, fuori indice in tutto ≤ 60 % del sito. Con VISA_SFOLTIMENTO=0: nessuna pagina toccata.
     I controlli delle sezioni non chiedono sitemap, canonical e riquadri alle pagine uscite (SFOLTITE_V).
 Il controllo 16 comprende dall'11/11/2026, sulle 4 pagine per livello: voto minimo = elenco ufficiale con i separatori uniformi e ripetuto
 sotto il nome del test (visibile solo sotto i 480 px, dove la colonna si nasconde), avviso con "aged 65 or over", tutti i fornitori dei test
@@ -650,7 +651,8 @@ def sitemap_completa():
 
 
 def controlla_recupero():
-    """42. Sitemap a indice, sitemap dei vecchi indirizzi, blocchi «Most used», nessun link dalla home a pagine noindex."""
+    """42. Sitemap a indice, sitemap dei vecchi indirizzi, blocchi «Most used», nessun link dalla home a pagine noindex tranne le pagine
+    uscite con lo sfoltimento del 4/12 (contate e stampate)."""
     import xml.etree.ElementTree as ET
     from datetime import date
     errori = []
@@ -764,12 +766,14 @@ def controlla_recupero():
         errori.append(f"42: {n_blocchi} blocchi «Most used», attesi {len(attese)}")
     # --- la home non linka pagine noindex
     home = leggi("index.html")
+    n_sf = 0   # link della home ammessi verso pagine uscite con lo sfoltimento (stampati nel riepilogo)
     for h in sorted(set(re.findall(r'<a\b[^>]*\bhref="([^"#?:]*)"', home))):
         d = SITO / h / "index.html" if (h.endswith("/") or h == "") else SITO / h
         # 4/12/2026: i link verso le pagine uscite con lo sfoltimento restano (regola dello sfoltimento: nessun link interno tolto)
         if d.is_file() and 'name="robots" content="noindex' in d.read_text(encoding="utf-8") and h not in SFOLTITE_V:
             errori.append(f"42: la home linka una pagina noindex: {h}")
-    return errori, n_file, len(visti), len(vecchi), n_blocchi, n_link
+        n_sf += d.is_file() and h in SFOLTITE_V
+    return errori, n_file, len(visti), len(vecchi), n_blocchi, n_link, n_sf
 
 
 def controlla_contenuti():
@@ -6840,6 +6844,7 @@ def controlla_stessa_naz_lastmod():
 # cambia i suoi, i due file non coincidono più e il controllo fallisce.
 SF_SOGLIA_PAROLE, SF_SOGLIA_SOMIGLIANZA = 100, 0.6
 SF_NON_PRIMA, SF_INIZIO_VISITE = "2026-12-04", "2026-10-17"
+SF_MAX_USCITE, SF_MAX_FUORI = 0.30, 0.60   # tetti: uscite sulle pagine in indice prima dello sfoltimento; fuori indice totale sul sito (senza la 404)
 SF_STATI_CER = ("new-south-wales", "victoria", "queensland", "western-australia", "south-australia", "tasmania", "northern-territory")
 
 
@@ -6855,7 +6860,7 @@ def controlla_sfoltimento():
     from collections import Counter
     from datetime import date
     errori = []
-    c = {"acceso": False, "elenco": 0, "uscite": 0, "in_indice": 0, "prima": 0, "per_sezione": {}, "deboli_rimaste": 0, "con_visite": 0,
+    c = {"acceso": False, "elenco": 0, "eccezioni": 0, "quota_uscite": 0.0, "quota_fuori": 0.0, "uscite": 0, "in_indice": 0, "prima": 0, "per_sezione": {}, "deboli_rimaste": 0, "con_visite": 0,
          "periodo": "", "ads": 0, "visite_ricontrollate": False}
     d = SITO.parent / "dati"
     if not (d / "sfoltimento.json").exists() or not (d / "sfoltimento_congelato.json").exists():
@@ -6864,8 +6869,14 @@ def controlla_sfoltimento():
     S = json.loads((d / "sfoltimento.json").read_text(encoding="utf-8"))
     K = json.loads((d / "sfoltimento_congelato.json").read_text(encoding="utf-8"))
     acceso = c["acceso"] = bool(S.get("acceso"))
-    elenco = K.get("pagine", {})
-    c["elenco"], c["periodo"] = len(elenco), K.get("periodo_visite", "")
+    tutte, ecc = K.get("pagine", {}), K.get("eccezioni", {})   # tutte: le pagine che la regola fa uscire; ecc: quelle che restano per decisione
+    elenco = {u: v for u, v in tutte.items() if u not in ecc}
+    c["elenco"], c["eccezioni"], c["periodo"] = len(elenco), len(ecc), K.get("periodo_visite", "")
+    for u, perche in ecc.items():
+        if u not in tutte or not str(perche).strip():
+            errori.append(f"44: eccezione {u} senza motivo scritto o non tra le pagine che la regola fa uscire")
+    if len(ecc) > 10:
+        errori.append(f"44: {len(ecc)} eccezioni: troppe per essere eccezioni (al massimo 10)")
     if acceso != G.SFOLTIMENTO:
         errori.append("44: dati/sfoltimento.json e genera.py non dicono la stessa cosa sull'interruttore (rigenerare)")
     oggi = date.today().isoformat()
@@ -6945,8 +6956,17 @@ def controlla_sfoltimento():
                       f"({len(base)} - {len(uscite)} = {len(in_indice)})")
     if acceso and K.get("pagine_in_indice_prima") == len(base) and len(uscite) != len(elenco):
         errori.append("44: stesse pagine in indice del giorno del congelamento ma non tutte le pagine dell'elenco sono uscite")
-    if len(in_indice) < 0.6 * len(base) or not {"", "about/", "contact/", "privacy.html", "how-it-works/"} <= in_indice:
-        errori.append(f"44: restano in indice solo {len(in_indice)} pagine su {len(base)}, oppure è uscita la home o una pagina di servizio")
+    for u in sorted(set(ecc) - in_indice):
+        errori.append(f"44: {u} è un'eccezione scritta nell'elenco congelato ma non è in indice")
+    # tetto esplicito: una rimisura futura non può allargare l'elenco in silenzio
+    fuori_tot = len(noindex - {"404.html"})
+    c["quota_uscite"], c["quota_fuori"] = len(uscite) / max(1, len(base)), fuori_tot / max(1, len(pagine) - 1)
+    if len(uscite) > SF_MAX_USCITE * len(base):
+        errori.append(f"44: escono {len(uscite)} pagine su {len(base)} in indice prima dello sfoltimento: oltre il tetto del {SF_MAX_USCITE:.0%}")
+    if fuori_tot > SF_MAX_FUORI * (len(pagine) - 1):
+        errori.append(f"44: {fuori_tot} pagine fuori indice su {len(pagine) - 1} (sfoltimento + pagine in scala): oltre il tetto del {SF_MAX_FUORI:.0%}")
+    if not {"", "about/", "contact/", "privacy.html", "how-it-works/"} <= in_indice:
+        errori.append("44: è uscita dall'indice la home o una pagina di servizio")
     # --- visite: nessuna pagina dell'elenco ne ha (tre letture diverse del contatore)
     f_v = d / "visite.json"
     V = json.loads(f_v.read_text(encoding="utf-8")) if f_v.exists() else {}
@@ -6993,8 +7013,8 @@ def controlla_sfoltimento():
     if c["visite_ricontrollate"] and K.get("pagine_in_indice_prima") == len(base):   # il giorno del congelamento: la regola intera, rifatta
         attese = {u for u in deboli if not V["visite"].get(u) and u.count("/") > 1 and u not in sopra
                   and not (u.startswith("australian-citizenship") and u.split("/")[1] in SF_STATI_CER)}
-        if attese != set(elenco):
-            errori.append(f"44: la regola rifatta qui dà {len(attese)} pagine, l'elenco congelato {len(elenco)}: {sorted(attese ^ set(elenco))[:5]}")
+        if attese != set(tutte):
+            errori.append(f"44: la regola rifatta qui dà {len(attese)} pagine, l'elenco congelato {len(tutte)}: {sorted(attese ^ set(tutte))[:5]}")
     sez = lambda u: u.split("/")[0] if "/" in u.rstrip("/") else "(radice)"   # noqa: E731
     esc, rest = Counter(map(sez, uscite)), Counter(map(sez, in_indice))
     c["per_sezione"] = {k: (esc[k], rest[k]) for k in sorted(set(esc) | set(rest))}
@@ -7150,18 +7170,20 @@ def main():
           f"sitemap, collegamenti, riquadro: {len(e41)} errori")
     for x in r41:
         print("    ·", x)
-    e42, f42, u42, v42, b42, l42 = controlla_recupero()
+    e42, f42, u42, v42, b42, l42, s42 = controlla_recupero()
     print(f"42. Recupero dopo il cambio di dominio (25/11/2026): indice di {f42} sitemap per sezione con {u42} URL (= pagine in indice), "
           f"{G.SITEMAP_VECCHI} con {v42} vecchi indirizzi (fuori da indice e robots.txt), {b42} blocchi «Most used» con {l42} link "
-          f"(pagine in sitemap, testo = H1, ordine delle visite, fuori dall'impronta del lastmod), home senza link a pagine noindex: {len(e42)} errori")
+          f"(pagine in sitemap, testo = H1, ordine delle visite, fuori dall'impronta del lastmod), home senza link a pagine noindex in scala o fisse, "
+          f"con {s42} link ammessi verso pagine uscite con lo sfoltimento (noindex, follow: i link interni restano): {len(e42)} errori")
     e43, r43, l43, p43, m43 = controlla_stessa_naz_lastmod()
     print(f"43. Riga «More about <Paese>» ({r43} pagine Paese, {l43} link, fuori dall'impronta) e lastmod senza le date di lettura "
           f"({p43} pagine provate cambiando le date; {m43} URL con lastmod diverso dal commit HEAD, tutti con un cambio di contenuto): {len(e43)} errori")
     e44, c44 = controlla_sfoltimento()
-    print(f"44. Sfoltimento del 4/12/2026 ({'ACCESO' if c44['acceso'] else 'spento: nessuna pagina toccata'}; elenco congelato di {c44['elenco']} pagine, "
+    print(f"44. Sfoltimento del 4/12/2026 ({'ACCESO' if c44['acceso'] else 'spento: nessuna pagina toccata'}; elenco congelato di {c44['elenco']} pagine più {c44['eccezioni']} eccezioni scritte che restano in indice, "
           f"visite {c44['periodo']}{'' if c44['visite_ricontrollate'] else ' NON ricontrollate: dati/visite.json è di un altro periodo'}): "
           f"{c44['uscite']} pagine uscite (noindex, follow; senza canonical, sitemap, AdSense e affiliazioni; ancora online e linkate), "
-          f"nessuna con visite; in indice {c44['in_indice']} su {c44['prima']} (= sitemap), {c44['con_visite']} con visite; deboli rimaste in indice "
+          f"nessuna con visite; uscite {c44['quota_uscite']:.1%} delle pagine in indice prima (tetto {SF_MAX_USCITE:.0%}), fuori indice in tutto "
+          f"{c44['quota_fuori']:.1%} del sito (tetto {SF_MAX_FUORI:.0%}); in indice {c44['in_indice']} su {c44['prima']} (= sitemap), {c44['con_visite']} con visite; deboli rimaste in indice "
           f"{c44['deboli_rimaste']}; script AdSense su {c44['ads']} pagine; per sezione (escono/restano): "
           + ", ".join(f"{k} {e}/{r}" for k, (e, r) in c44["per_sezione"].items() if e) + f": {len(e44)} errori")
     tutti = errori + e44 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43

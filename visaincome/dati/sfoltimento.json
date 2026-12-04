@@ -4,14 +4,14 @@
 "non_prima_del": "2026-12-04",
 "soglia_parole_proprie": 100,
 "soglia_somiglianza": 0.6,
-"elenco": "congelato il 2026-12-04 (dati/sfoltimento_congelato.json, 207 pagine); si ricalcola solo con VISA_RIMISURA=1",
+"elenco": "congelato il 2026-12-04 (dati/sfoltimento_congelato.json, 207 pagine di cui 3 eccezioni che restano in indice); si ricalcola solo con VISA_RIMISURA=1",
 "periodo_visite": "2026-10-17 / 2026-12-04",
 "visite_lette_il": "2026-12-04",
 "pagine_in_indice_prima": 813,
-"escono": 207,
-"restano": 606,
+"escono": 204,
+"restano": 609,
 "deboli_in_indice_prima": 357,
-"deboli_rimaste_in_indice": 150,
+"deboli_rimaste_in_indice": 153,
 "per_sezione": {
 "(radice)": {
 "prima": 48,
@@ -81,9 +81,9 @@
 },
 "pt": {
 "prima": 20,
-"escono": 1,
-"restano": 19,
-"deboli_rimaste": 1
+"escono": 0,
+"restano": 20,
+"deboli_rimaste": 2
 },
 "schengen-visa-from-dubai": {
 "prima": 8,
@@ -123,9 +123,9 @@
 },
 "uk-english-test": {
 "prima": 84,
-"escono": 26,
-"restano": 58,
-"deboli_rimaste": 49
+"escono": 24,
+"restano": 60,
+"deboli_rimaste": 51
 },
 "uk-graduate-visa": {
 "prima": 3,
@@ -151,6 +151,11 @@
 "restano": 152,
 "deboli_rimaste": 0
 }
+},
+"eccezioni": {
+"pt/quanto-dinheiro-para-entrar-na-italia/": "Revisione del 4/12/2026: debole solo per somiglianza; è la gemella portoghese di es/cuanto-dinero-para-entrar-a-italia/, che resta in indice e la indica con l'hreflang: farla uscire rompe la coppia di lingue.",
+"uk-english-test/brazil/": "Revisione del 4/12/2026: 329 parole proprie; debole solo per somiglianza, dovuta al modello della sezione e non al contenuto.",
+"uk-english-test/kuwait/": "Revisione del 4/12/2026: 322 parole proprie; debole solo per somiglianza, dovuta al modello della sezione e non al contenuto."
 },
 "elenco_non_applicate": [],
 "non_piu_deboli": [],
@@ -251,6 +256,7 @@
 "nurses-abroad/nepal/": "somiglianza",
 "nurses-abroad/pakistan/": "somiglianza",
 "pt/quanto-dinheiro-para-entrar-na-alemanha/": "parole+somiglianza",
+"pt/quanto-dinheiro-para-entrar-na-italia/": "somiglianza",
 "schengen-visa-from-dubai/switzerland/": "somiglianza",
 "top-university-visas/countries/sweden/": "parole",
 "top-university-visas/hpi-2025/": "parole+somiglianza",
@@ -261,6 +267,7 @@
 "uk-english-test/b1-english-test-citizenship/": "somiglianza",
 "uk-english-test/belfast/": "parole+somiglianza",
 "uk-english-test/birmingham/": "somiglianza",
+"uk-english-test/brazil/": "somiglianza",
 "uk-english-test/bristol/": "parole+somiglianza",
 "uk-english-test/cambridge/": "parole+somiglianza",
 "uk-english-test/chile/": "parole+somiglianza",
@@ -276,6 +283,7 @@
 "uk-english-test/iraq/": "somiglianza",
 "uk-english-test/israel/": "parole+somiglianza",
 "uk-english-test/jordan/": "somiglianza",
+"uk-english-test/kuwait/": "somiglianza",
 "uk-english-test/leeds/": "parole+somiglianza",
 "uk-english-test/liverpool/": "parole+somiglianza",
 "uk-english-test/london/": "somiglianza",
@@ -459,7 +467,6 @@
 "moved-to/nigerians/canada/": "parole",
 "moved-to/vietnamese/canada/": "parole",
 "nurses-abroad/kenya/": "somiglianza",
-"pt/quanto-dinheiro-para-entrar-na-italia/": "somiglianza",
 "schengen-visa-from-dubai/austria/": "parole+somiglianza",
 "schengen-visa-from-dubai/france/": "parole+somiglianza",
 "schengen-visa-from-dubai/germany/": "somiglianza",
@@ -489,14 +496,12 @@
 "uk-english-test/azerbaijan/": "somiglianza",
 "uk-english-test/bahrain/": "somiglianza",
 "uk-english-test/bradford/": "parole+somiglianza",
-"uk-english-test/brazil/": "somiglianza",
 "uk-english-test/cardiff/": "parole+somiglianza",
 "uk-english-test/coventry/": "parole+somiglianza",
 "uk-english-test/croydon/": "somiglianza",
 "uk-english-test/ecuador/": "parole+somiglianza",
 "uk-english-test/ghana/": "somiglianza",
 "uk-english-test/kazakhstan/": "somiglianza",
-"uk-english-test/kuwait/": "somiglianza",
 "uk-english-test/lebanon/": "somiglianza",
 "uk-english-test/leicester/": "parole+somiglianza",
 "uk-english-test/oman/": "somiglianza",

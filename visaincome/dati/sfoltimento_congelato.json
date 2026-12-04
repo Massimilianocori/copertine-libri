@@ -1,5 +1,5 @@
 {
-"_nota": "Elenco CONGELATO delle pagine uscite da Google con lo sfoltimento del 4/12/2026 (studio-business/STRATEGIA-RECUPERO.md, azione 7; regola in genera.py, SFOLTIMENTO): pagine in indice con zero visite nel periodo E deboli (meno di 100 parole proprie, oppure somiglianza di almeno 0.6 con un'altra pagina in indice della stessa sezione), esclusi home, pagine della radice e indici. Restano online e linkate: noindex, follow; fuori dalla sitemap; senza AdSense. genera.py usa questo elenco a ogni generazione al posto delle visite del giorno; si riscrive solo con VISA_RIMISURA=1 (dopo raccolta/visite_sfoltimento.py); VISA_SFOLTIMENTO=0 lo spegne. Valore = motivo (parole, somiglianza o tutti e due). Non modificare a mano.",
+"_nota": "Elenco CONGELATO delle pagine uscite da Google con lo sfoltimento del 4/12/2026 (studio-business/STRATEGIA-RECUPERO.md, azione 7; regola in genera.py, SFOLTIMENTO): pagine in indice con zero visite nel periodo E deboli (meno di 100 parole proprie, oppure somiglianza di almeno 0.6 con un'altra pagina in indice della stessa sezione), esclusi home, pagine della radice e indici. Restano online e linkate: noindex, follow; fuori dalla sitemap; senza AdSense. genera.py usa questo elenco a ogni generazione al posto delle visite del giorno; si riscrive solo con VISA_RIMISURA=1 (dopo raccolta/visite_sfoltimento.py); VISA_SFOLTIMENTO=0 lo spegne. Valore = motivo (parole, somiglianza o tutti e due). \"eccezioni\": pagine di \"pagine\" che restano in indice per decisione, con il motivo (la regola non cambia). Non modificare a mano.",
 "congelato_il": "2026-12-04",
 "periodo_visite": "2026-10-17 / 2026-12-04",
 "visite_lette_il": "2026-12-04",
@@ -8,6 +8,11 @@
 "soglia_somiglianza": 0.6,
 "pagine_in_indice_prima": 813,
 "pagine_in_indice_con_visite": 406,
+"eccezioni": {
+"pt/quanto-dinheiro-para-entrar-na-italia/": "Revisione del 4/12/2026: debole solo per somiglianza; è la gemella portoghese di es/cuanto-dinero-para-entrar-a-italia/, che resta in indice e la indica con l'hreflang: farla uscire rompe la coppia di lingue.",
+"uk-english-test/brazil/": "Revisione del 4/12/2026: 329 parole proprie; debole solo per somiglianza, dovuta al modello della sezione e non al contenuto.",
+"uk-english-test/kuwait/": "Revisione del 4/12/2026: 322 parole proprie; debole solo per somiglianza, dovuta al modello della sezione e non al contenuto."
+},
 "pagine": {
 "australian-citizenship-ceremony-wait-times/act/": "parole",
 "australian-citizenship-ceremony-wait-times/adelaide-hills/": "parole+somiglianza",

@@ -18379,8 +18379,9 @@ def fuori_indice(percorso):
 #     pagine sotto (indici di occupazione, di nazionalità, di lingua…) né una pagina di Stato delle cerimonie australiane (indice dei
 #     council dello Stato): escono solo pagine «foglia» dentro una sezione.
 # Ogni pagina con almeno 1 visita resta in indice, anche se debole. Che cosa cambia per una pagina uscita (lo fa pagina(), come per le
-# pagine in scala del 12/11): <meta name="robots" content="noindex, follow">, nessun canonical, fuori dalla sitemap (e dalla sitemap dei
-# vecchi indirizzi), senza script AdSense e senza riquadri di affiliazione. NON cambia: l'indirizzo, il contenuto, i link interni verso
+# pagine in scala del 12/11): <meta name="robots" content="noindex, follow">, nessun canonical, fuori dalla sitemap, senza script
+# AdSense e senza riquadri di affiliazione. La sitemap dei vecchi indirizzi (sitemap-vecchi-indirizzi.xml) è INVARIATA: contiene anche 173
+# delle pagine uscite (il 301 del vecchio indirizzo porta alla pagina noindex, come già per le pagine in scala). NON cambia: l'indirizzo, il contenuto, i link interni verso
 # la pagina (restano tutti: è una pagina utile per chi naviga), nessuna pagina cancellata, nessun 301, niente robots.txt.
 # ELENCO CONGELATO: dati/sfoltimento_congelato.json. Ogni generazione usa QUELLO, non le visite del giorno: una visita arrivata dopo non
 # fa rientrare una pagina e genera.py non chiama il contatore. Si ricalcola solo per decisione:
@@ -18389,7 +18390,9 @@ def fuori_indice(percorso):
 # (il sito torna com'era: tutte le pagine dell'elenco di nuovo in indice). Dall'elenco escono da sole solo le pagine che non esistono più
 # o che un'altra regola tiene già fuori indice. Una pagina dell'elenco che non è più debole (arricchita) NON rientra da sola: genera.py
 # lo scrive (dati/sfoltimento.json, "non_piu_deboli") e si decide con una rimisura. Mai pagine aggiunte senza rimisura.
-# verifica.py, controllo 44, ricontrolla tutto in modo indipendente.
+# ECCEZIONI (revisione del 4/12): chiave "eccezioni" dell'elenco congelato, {pagina: motivo}. Sono pagine che la regola fa uscire
+# ("pagine" le contiene ancora: la regola non cambia) ma che restano in indice per decisione scritta. Una rimisura le conserva.
+# verifica.py, controllo 44, ricontrolla tutto in modo indipendente (con un tetto: uscite ≤ 30 % delle pagine in indice prima).
 RIMISURA = os.environ.get("VISA_RIMISURA") == "1"
 SFOLTIMENTO = os.environ.get("VISA_SFOLTIMENTO", "1") == "1"
 SFOLTIMENTO_NON_PRIMA = "2026-12-04"
@@ -18404,7 +18407,7 @@ if SFOLTIMENTO and not RIMISURA:
         raise SystemExit("sfoltimento: manca dati/sfoltimento_congelato.json (elenco congelato delle pagine uscite). Per calcolarlo: "
                          "python3 -I visaincome/raccolta/visite_sfoltimento.py, poi VISA_RIMISURA=1 python3 visaincome/genera.py; "
                          "per generare senza sfoltimento: VISA_SFOLTIMENTO=0")
-    SFOLT_ATTIVE.update(CONGELATO["pagine"])
+    SFOLT_ATTIVE.update(u for u in CONGELATO["pagine"] if u not in CONGELATO.get("eccezioni", {}))
 
 
 def _con_pagine_sotto(urls):
@@ -18477,11 +18480,13 @@ def sfoltimento():
                      "stessa sezione), esclusi home, pagine della radice e indici. Restano online e linkate: noindex, follow; fuori dalla "
                      "sitemap; senza AdSense. genera.py usa questo elenco a ogni generazione al posto delle visite del giorno; si riscrive "
                      "solo con VISA_RIMISURA=1 (dopo raccolta/visite_sfoltimento.py); VISA_SFOLTIMENTO=0 lo spegne. Valore = motivo "
-                     "(parole, somiglianza o tutti e due). Non modificare a mano.",
+                     "(parole, somiglianza o tutti e due). \"eccezioni\": pagine di \"pagine\" che restano in "
+                     "indice per decisione, con il motivo (la regola non cambia). Non modificare a mano.",
             "congelato_il": OGGI.isoformat(), "periodo_visite": V.get("periodo", ""), "visite_lette_il": V.get("letto_il", ""),
             "fonte_visite": "GoatCounter rete-siti, stats/hits, un giorno alla volta; somma di " + " e ".join(V.get("per_host", {})),
             "soglia_parole_proprie": MIN_PAROLE_SFOLT, "soglia_somiglianza": MAX_SOMIGLIANZA_SFOLT,
             "pagine_in_indice_prima": len(base), "pagine_in_indice_con_visite": sum(1 for u in base if v.get(u)),
+            "eccezioni": (CONGELATO or {}).get("eccezioni", {}),   # decisioni scritte a mano: una rimisura le conserva
             "pagine": nuove}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
         print(f"Sfoltimento: elenco RIMISURATO e congelato ({len(nuove)} pagine su {len(base)} in indice, visite {V.get('periodo', '')}). "
               "Ora il sito si rigenera da capo con l'elenco nuovo.", flush=True)
@@ -18499,7 +18504,11 @@ def sfoltimento():
                 or 'rel="sponsored' in t):
             raise SystemExit(f"sfoltimento: {u} è uscita ma ha canonical, AdSense, un link di affiliazione o non ha il noindex")
     elenco = CONGELATO["pagine"] if CONGELATO else {}
-    non_applicate = sorted(u for u in elenco if u not in SFOLTITE) if SFOLTIMENTO else []
+    eccezioni = CONGELATO.get("eccezioni", {}) if CONGELATO else {}
+    for u in eccezioni:
+        if u not in elenco or not eccezioni[u].strip():
+            raise SystemExit(f"sfoltimento: eccezione {u} senza motivo o non tra le pagine che la regola fa uscire")
+    non_applicate = sorted(u for u in elenco if u not in SFOLTITE and u not in eccezioni) if SFOLTIMENTO else []
     non_piu_deboli = sorted(u for u in SFOLTITE if u not in motivo)
     restano_deboli = {u: motivo[u] for u in sorted(URLS) if u in motivo}
     fam_esc, fam_rest, fam_deb = Counter(map(sez, SFOLTITE)), Counter(map(sez, URLS)), Counter(map(sez, restano_deboli))
@@ -18509,14 +18518,14 @@ def sfoltimento():
                  "\"acceso\": false = nessuna pagina toccata. Non modificare a mano.",
         "acceso": SFOLTIMENTO, "non_prima_del": SFOLTIMENTO_NON_PRIMA,
         "soglia_parole_proprie": MIN_PAROLE_SFOLT, "soglia_somiglianza": MAX_SOMIGLIANZA_SFOLT,
-        "elenco": (f"congelato il {CONGELATO['congelato_il']} (dati/sfoltimento_congelato.json, {len(elenco)} pagine); si ricalcola solo con "
+        "elenco": (f"congelato il {CONGELATO['congelato_il']} (dati/sfoltimento_congelato.json, {len(elenco)} pagine di cui {len(eccezioni)} eccezioni che restano in indice); si ricalcola solo con "
                    "VISA_RIMISURA=1" if CONGELATO else "assente"),
         "periodo_visite": (CONGELATO or {}).get("periodo_visite", ""), "visite_lette_il": (CONGELATO or {}).get("visite_lette_il", ""),
         "pagine_in_indice_prima": len(base), "escono": len(SFOLTITE), "restano": len(URLS),
         "deboli_in_indice_prima": len(motivo), "deboli_rimaste_in_indice": len(restano_deboli),
         "per_sezione": {k: {"prima": fam_esc[k] + fam_rest[k], "escono": fam_esc[k], "restano": fam_rest[k], "deboli_rimaste": fam_deb[k]}
                         for k in sorted(set(fam_esc) | set(fam_rest))},
-        "elenco_non_applicate": non_applicate, "non_piu_deboli": non_piu_deboli,
+        "eccezioni": eccezioni, "elenco_non_applicate": non_applicate, "non_piu_deboli": non_piu_deboli,
         "deboli_rimaste": restano_deboli,
         "pagine": {u: elenco[u] for u in sorted(SFOLTITE)}}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     if non_applicate:
@@ -18527,7 +18536,7 @@ def sfoltimento():
               "VISA_RIMISURA=1): " + ", ".join(non_piu_deboli[:10]))
     print(f"Sfoltimento del 4/12 ({'ACCESO' if SFOLTIMENTO else 'spento: nessuna pagina toccata'}; elenco "
           + (f"congelato il {CONGELATO['congelato_il']}, visite {CONGELATO.get('periodo_visite', '')}" if CONGELATO else "assente")
-          + f"): escono {len(SFOLTITE)} pagine su {len(base)} in indice ("
+          + f"): escono {len(SFOLTITE)} pagine su {len(base)} in indice ({len(eccezioni)} eccezioni restano; "
           + ", ".join(f"{k} {n}" for k, n in sorted(fam_esc.items())) + f"); restano in indice {len(URLS)}; pagine deboli rimaste in indice "
           f"{len(restano_deboli)} su {len(URLS)} (erano {len(motivo)} su {len(base)})")
 
