@@ -1035,7 +1035,8 @@ ESEMPI_ES_REG = [("gva", "03133", 10256), ("gva", "46250", 5691), ("gva", "03031
                  ("rta", "29070", 10595), ("cat", "08019", 10651), ("cat", "43905", 7126)]
 ESEMPI_ES_TOT = {"gva": 90015, "rta": 153476, "cat": 104502}
 # 27/11/2026: gva 2026-10 = 360 (il 5/11 erano 350: iscrizioni di ottobre registrate dopo), ricontato a mano sul CSV del 26/11 (sha256 3490837f…), csv.DictReader su fecha_alta
-ESEMPI_ES_MESI = [("gva", None, "2026-08", 263), ("gva", None, "2026-09", 382), ("gva", None, "2026-10", 360), ("rta", None, "2026-10", 567),
+# 4/12/2026: il registro GVA toglie le case cancellate, quindi i mesi passati scendono: ricontato con awk (colonna fecha_alta) sul CSV del 4/12 (sha256 460d6e93…): 2026-08 = 253, 2026-09 = 383, 2026-10 = 361
+ESEMPI_ES_MESI = [("gva", None, "2026-08", 253), ("gva", None, "2026-09", 383), ("gva", None, "2026-10", 361), ("rta", None, "2026-10", 567),
                   ("rta", None, "2026-03", 984)]
 ES_DOMINI = ("https://www.boe.es/", "https://www.ine.es/", "https://servicios.ine.es/", "https://dadesobertes.gva.es/", "https://www.juntadeandalucia.es/",
              "https://analisi.transparenciacatalunya.cat/", "https://www.bocm.es/")

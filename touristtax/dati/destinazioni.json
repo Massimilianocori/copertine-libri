@@ -6077,8 +6077,8 @@
      "url": "https://www.comune.napoli.it/articolo_tematico/tributi-locali/imposta-di-soggiorno/imposta-di-soggiorno-2026/",
      "http": 200,
      "formato": "HTML (Italian)",
-     "controllato_il": "2026-11-27",
-     "impronta": "sha256:073d2f509958b11b2a183f8bb56c5eb665dd977d4417d08c45d4d1600e002058",
+     "controllato_il": "2026-12-04",
+     "impronta": "sha256:cbcf05db90c79c967e1e627adc1dd730ae9c879e157cf3b4daf1bf3ba0b69136",
      "impronta_di": "testo"
     },
     {
@@ -6127,8 +6127,8 @@
       "url": "https://www.comune.napoli.it/articolo_tematico/napoli-citta-ospitante-della-38esima-edizione-della-americas-cup/",
       "http": 200,
       "formato": "HTML (Italian)",
-      "controllato_il": "2026-11-27",
-      "impronta": "sha256:4ff6d0631e0472f7b5e8fcefc7ced6313196490892379af58163014c0a202fd5",
+      "controllato_il": "2026-12-04",
+      "impronta": "sha256:f0bb4501d50923970e1d943892f79898cee2a92b9694e6aa6b93a2dddbbb031f",
       "impronta_di": "testo"
      }
     ]
