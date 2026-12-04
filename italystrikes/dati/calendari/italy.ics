@@ -8,45 +8,8 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:mit-8597@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
-DTSTART;VALUE=DATE:20261028
-DTEND;VALUE=DATE:20261030
-SUMMARY:Called off: Emilia-Romagna: rail strike – Trenitalia
-DESCRIPTION:Hours: 24 hours: from 21:00 on 28 Oct to 21:00 on 29 Oct\nOrigi
- nal: 24 ORE: DALLE 21.00 DEL 28/10 ALLE 21.00 DEL 29/10\nWho: Trenitalia (
- PERSONALE SOC. TRENITALIA DIV. CUSTOMER OPERATIONS SEDI DI BOLOGNA\, REGGI
- O EMILIA STORICA ED AV MEDIOPADANA\, RIMINI)\nWhere: Emilia-Romagna region
- \nStrikes can be called off or changed: always check with your operator.\n
- https://italy-strikes-today.netlify.app/\nSource: MIT strike register (CC 
- BY 4.0)\, id 8597\nCalled off according to the Commissione di garanzia sci
- opero (via onData\, CC BY 4.0)\, https://www.cgsse.it/calendario-scioperi/
- dettaglio-sciopero/381669
-URL:https://italy-strikes-today.netlify.app/
-TRANSP:TRANSPARENT
-STATUS:CANCELLED
-END:VEVENT
-BEGIN:VEVENT
-UID:mit-8604@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
-DTSTART;VALUE=DATE:20261029
-DTEND;VALUE=DATE:20261030
-SUMMARY:Called off: Air transport strike
-DESCRIPTION:Hours: 4 hours: from 12:00 to 16:00\nOriginal: 4 ORE: DALLE 12.
- 00 ALLE 16.00\nWho: PERSONALE SOC. LA LUCENTE IMPIEGATO PRESSO IL SITO DEL
- L'AEROPORTO DI BOLOGNA\nWhere: Airport: Bologna Marconi\nStrikes can be ca
- lled off or changed: always check with your operator.\nhttps://italy-strik
- es-today.netlify.app/\nSource: MIT strike register (CC BY 4.0)\, id 8604\n
- Called off according to the Commissione di garanzia sciopero (via onData\,
-  CC BY 4.0)\, https://www.cgsse.it/calendario-scioperi/dettaglio-sciopero/
- 382163
-URL:https://italy-strikes-today.netlify.app/
-TRANSP:TRANSPARENT
-STATUS:CANCELLED
-END:VEVENT
-BEGIN:VEVENT
 UID:mit-8606@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 SUMMARY:Strike: National ferry and port strike
@@ -61,7 +24,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8590@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 SUMMARY:Strike: National general strike
@@ -81,7 +44,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8601@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
 SUMMARY:Strike: Air transport strike – Toscana Aeroporti and ground handl
@@ -99,7 +62,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8548@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261107
 SUMMARY:Strike: Air transport strike – ENAV (air traffic control)
@@ -114,7 +77,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382437@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Called off: National rail strike – Italo
@@ -130,7 +93,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382665@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Called off: National rail strike – Italo
@@ -146,7 +109,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382734@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Strike: Genoa: local public transport strike
@@ -161,7 +124,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382381@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Strike: Palermo: local public transport strike – AMAT (Palermo bu
@@ -178,7 +141,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8615@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Called off: Verona: rail strike – RFI (Italian rail network)
@@ -196,7 +159,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382399@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:Strike: Cosenza: local public transport strike
@@ -212,7 +175,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383053@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261110
 DTEND;VALUE=DATE:20261111
 SUMMARY:Strike: Messina: local public transport strike – ATM (Milan metro
@@ -229,7 +192,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8602@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Strike: Lombardy: local public transport strike – ATM (Milan metr
@@ -245,7 +208,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382842@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Called off: Naples: rail contractors strike (contractors: train ope
@@ -262,7 +225,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8598@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Strike: Venice: local public transport strike – ATVO (coaches in 
@@ -278,7 +241,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8605@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
 SUMMARY:Strike: Bari: local public transport strike – AMTAB (Bari city bu
@@ -294,7 +257,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8603@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:Called off: Naples: local public transport strike – ANM (Naples m
@@ -312,7 +275,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382962@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:Strike: Naples: local public transport strike – ANM (Naples metro
@@ -329,7 +292,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8610@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Strike: National general strike
@@ -344,7 +307,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382981@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:Strike: National general strike
@@ -365,7 +328,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8592@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261122
 SUMMARY:Strike: National multi-sector strike
@@ -384,7 +347,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383057@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261122
 SUMMARY:Strike: National multi-sector strike
@@ -400,7 +363,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383015@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261122
 SUMMARY:Strike: National rail strike – Trenitalia Tper (Emilia-Romagna re
@@ -418,7 +381,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8571@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:Called off: National air transport strike – ENAV (air traffic con
@@ -436,7 +399,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382755@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:Strike: Verona: rail strike – RFI (Italian rail network)
@@ -452,7 +415,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8579@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Strike: Air transport strike – ENAV (air traffic control)
@@ -468,7 +431,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-381623@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Strike: Air transport strike – ENAV (air traffic control)
@@ -484,7 +447,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8588@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Called off: Air transport strike – Sicuritalia (airport security 
@@ -503,7 +466,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382862@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Called off: Air transport strike – Toscana Aeroporti and ground h
@@ -522,7 +485,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8575@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Strike: National general strike
@@ -543,7 +506,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382773@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Strike: National general strike
@@ -559,7 +522,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383658@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Strike: Air transport strike
@@ -575,7 +538,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383505@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Strike: Air transport strike – Aeroporti di Roma (Rome airports o
@@ -592,7 +555,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8594@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Strike: Air transport strike – Aviation Services (airport ground 
@@ -609,7 +572,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383288@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Strike: Cosenza: local public transport strike
@@ -625,7 +588,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383268@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Strike: Crotone: local public transport strike
@@ -641,7 +604,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382881@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Strike: National taxi strike
@@ -657,38 +620,40 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8607@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
-SUMMARY:Strike: Air transport strike – ENAV (air traffic control)
+SUMMARY:Called off: Air transport strike – ENAV (air traffic control)
 DESCRIPTION:Hours: 24 hours: from 00:00 to 24:00\nOriginal: 24 ORE: DALLE 0
  0.00 ALLE 24.00\nWho: ENAV (air traffic control) (PERSONALE SOC. ENAV APT 
  BOLOGNA)\nWhere: Airport: Bologna Marconi\nStrikes can be called off or ch
  anged: always check with your operator.\nhttps://italy-strikes-today.netli
- fy.app/\nSource: MIT strike register (CC BY 4.0)\, id 8607
+ fy.app/\nSource: MIT strike register (CC BY 4.0)\, id 8607\nCalled off acc
+ ording to the Commissione di garanzia sciopero (via onData\, CC BY 4.0)\, 
+ https://www.cgsse.it/calendario-scioperi/dettaglio-sciopero/382185
 URL:https://italy-strikes-today.netlify.app/
 TRANSP:TRANSPARENT
-STATUS:CONFIRMED
+STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383242@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
-SUMMARY:Strike: Alessandria: local public transport strike
+SUMMARY:Called off: Alessandria: local public transport strike
 DESCRIPTION:Hours: From 09:00 to 11:30\nOriginal: DALLE ORE 9.00 ALLE ORE 1
- 1.30\nWho: AMC\nWhere: Alessandria area (Piedmont)\nStrikes can be called 
- off or changed: always check with your operator.\nhttps://italy-strikes-to
- day.netlify.app/\nSource: Commissione di garanzia sciopero (via onData\, C
- C BY 4.0)\, https://www.cgsse.it/calendario-scioperi/dettaglio-sciopero/38
- 3242
+ 1.30\nWho: AMC\nWhere: Alessandria area (Piedmont)\nRegister note: REVOCAT
+ O (CGSSE)\nStrikes can be called off or changed: always check with your op
+ erator.\nhttps://italy-strikes-today.netlify.app/\nSource: Commissione di 
+ garanzia sciopero (via onData\, CC BY 4.0)\, https://www.cgsse.it/calendar
+ io-scioperi/dettaglio-sciopero/383242
 URL:https://italy-strikes-today.netlify.app/
 TRANSP:TRANSPARENT
-STATUS:CONFIRMED
+STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383457@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261218
 SUMMARY:Strike: National rail strike – Italo
@@ -704,7 +669,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383477@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Strike: National rail strike – Italo
@@ -720,7 +685,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-382371@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Strike: Air transport strike
@@ -735,8 +700,24 @@ TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:cgsse-383677@italy-strikes-today.netlify.app
+DTSTAMP:20261204T055938Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Strike: Alessandria: local public transport strike
+DESCRIPTION:Hours: From 09:00 to 11:30\nOriginal: DALLE ORE 9.00 ALLE ORE 1
+ 1.30\nWho: AMC\nWhere: Alessandria area (Piedmont)\nStrikes can be called 
+ off or changed: always check with your operator.\nhttps://italy-strikes-to
+ day.netlify.app/\nSource: Commissione di garanzia sciopero (via onData\, C
+ C BY 4.0)\, https://www.cgsse.it/calendario-scioperi/dettaglio-sciopero/38
+ 3677
+URL:https://italy-strikes-today.netlify.app/
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:cgsse-383571@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Strike: Genoa: local public transport strike
@@ -751,7 +732,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383009@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Strike: Lecce: local public transport strike
@@ -767,7 +748,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8586@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Called off: Naples: local public transport strike – ANM (Naples m
@@ -785,7 +766,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383498@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Strike: Naples: local public transport strike – Air Campania (Cam
@@ -803,7 +784,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:cgsse-383453@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Strike: National rail contractors strike (contractors: train operat
@@ -821,7 +802,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8613@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Strike: National air transport strike – ENAV (air traffic control
@@ -836,7 +817,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:mit-8614@italy-strikes-today.netlify.app
-DTSTAMP:20261203T050524Z
+DTSTAMP:20261204T055938Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Strike: National air transport strike – Techno Sky (air traffic c
