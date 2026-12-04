@@ -10,7 +10,8 @@ Versione 2: corretta dopo la revisione indipendente (voto 7,8). Le correzioni so
 ## La risposta onesta, in breve
 
 - **Incassi veri dei siti a oggi: 0 €.** Fonte: registro del cruscotto, riga del 26/11.
-- **Maturato a oggi: circa 11 €.** Sono 2 copie del libro «Esame B1» (dato tuo del 25/11) × 5,64 € a copia. Amazon le paga circa 60 giorni dopo la fine del mese: **fine gennaio 2027**. È il primo euro vero.
+- **4/12/2026: altre 2 copie vendute (dato tuo), maturato totale circa 23 € (4 × 5,64 €); le 2 di dicembre si incassano a fine febbraio 2027.** Sul sito il 4/12: 2 clic sul libro (home e pagine).
+- **Maturato al 25/11: circa 11 €.** Sono 2 copie del libro «Esame B1» (dato tuo del 25/11) × 5,64 € a copia. Amazon le paga circa 60 giorni dopo la fine del mese: **fine gennaio 2027**. È il primo euro vero.
 - I 37.035 €/anno del cruscotto sono una **stima a 36 mesi**. Non sono incassi.
 - **Nei prossimi 12 mesi la stima è piccola: circa 215 € prudente, 725 € centrale, 985 € ottimista.** Lordi. I conti sono sotto.
 - Il centrale è circa 60 € al mese. Le tue soglie sono lontane: 400 €/mese per il piano Max, 500 €/mese per la Camera di Commercio.
@@ -36,7 +37,7 @@ Letti oggi, 26/11/2026, dall'API GoatCounter `rete-siti` (`stats/total` e `stats
 | Tutti gli altri siti insieme (20 siti) | 668 · 187 |
 | Settimana migliore (9-15/11, cruscotto) | 1.792: EsameB1 635, Visa 572, Before You Fly 414 |
 | Clic sul libro, 19-25/11 | 6 veri (più 2 di prova) |
-| Copie del libro vendute dal 15/11 | 2 (dato tuo, cruscotto 25/11) |
+| Copie del libro vendute dal 15/11 | 4 (dato tuo: 2 al 25/11, 2 il 4/12) |
 
 Tre siti fanno l'83 % delle visite (912 su 1.099). Gli altri 20 fanno il 17 %.
 
@@ -66,7 +67,7 @@ Euro maturati dal 26/11/2026: prudente / centrale / ottimista. «Maturati» non 
 |---|---|---|---|---|---|
 | 1 | Libro «Esame B1» venduto dal sito (diritti d'autore KDP) | 44 / 157 / 183 | 88 / 314 / 393 | 175 / 628 / 812 | **fine gennaio 2027** (copie di novembre) |
 | 2 | AdSense su esameb1.eu, visaincomechecker.com, before-you-fly.com | 0 / 3 / 15 | 9 / 23 / 63 | 28 / 85 / 162 | prudente: **non entro 12 mesi** · centrale: **21-26 novembre 2027**, al limite · ottimista: **21-26 luglio 2027** |
-| 3 | Già maturato: 2 copie del libro | 11 | 11 | 11 | fine gennaio 2027 |
+| 3 | Già maturato: 4 copie del libro (2 di novembre, 2 del 4/12) | 23 | 23 | 23 | fine gennaio 2027 (novembre), fine febbraio 2027 (dicembre) |
 | 4 | Affiliazioni già accese (Amazon, italki, Genki, Wise, Viator, Stay22, SafetyWing) | 0 / **manca** | 0 / **manca** | 0 / **manca** | **manca**: nessun clic o vendita scritti nel repo |
 | 5 | Secondo libro KDP «prove complete con audio» (non contato) | 0 | 0 | 0 / +105 / +140 | da decidere il 28/2 |
 | 6 | Link Kindle nel riquadro (non contato) | 0 | 0 | 0 / +145 | **ipotesi** della ricerca del 25/11 |
