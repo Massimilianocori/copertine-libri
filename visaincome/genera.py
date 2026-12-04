@@ -5704,10 +5704,16 @@ def cambi_selt(luogo, estero, percorso):
         dove = f"{r[3]}, " if estero else ""
         return f"<li><strong>{escape(r[1])}</strong> ({escape(NOMI_FORN[r[0]])}): {escape(dove)}{escape(r[-2])}</li>"
     if tolti or aggiunti:
+        parti = []
+        if tolti:
+            parti.append(f"{len(tolti)} row{'s' if len(tolti) != 1 else ''} of the older list {'are' if len(tolti) != 1 else 'is'} not in the new one")
+        if aggiunti:
+            parti.append(f"{len(aggiunti)} row{'s' if len(aggiunti) != 1 else ''} {'are' if len(aggiunti) != 1 else 'is'} new")
+        n_prima = n_qui + len(tolti) - len(aggiunti)
+        conto = (f"The new list still has {centri_n(n_qui)} in {escape(nome)}." if n_prima == n_qui
+                 else f"The new list has {centri_n(n_qui)} in {escape(nome)}, against {n_prima} before.")
         testo = (f"<p>The Home Office replaced its list of approved centres {'outside' if estero else 'in'} the UK dated {d0} with a list dated {d1}. "
-                 f"For {escape(nome)} the two lists are not the same: {len(tolti)} row{'s' if len(tolti) != 1 else ''} of the older list {'are' if len(tolti) != 1 else 'is'} "
-                 f"not in the new one and {len(aggiunti)} row{'s' if len(aggiunti) != 1 else ''} {'are' if len(aggiunti) != 1 else 'is'} new. The new list has "
-                 f"{centri_n(n_qui)} in {escape(nome)}, against {n_qui + len(tolti) - len(aggiunti)} before.</p>")
+                 f"For {escape(nome)} the two lists are not the same: {' and '.join(parti)}. {conto}</p>")
         if tolti:
             testo += f"<p>No longer in the list dated {d1}:</p><ul>{''.join(riga(r) for r in tolti)}</ul>"
         if aggiunti:
@@ -10762,8 +10768,16 @@ def andamento_cer(r, percorso):
         f3 = f"In both releases nobody had been waiting more than 3 months since approval in {escape(breve)}."
     else:
         verso = "up from" if l1 > l0 else "down from" if l1 < l0 else "the same share as"
-        f3 = (f"People waiting more than 3 months since approval are now {l1}% of the queue in {escape(breve)}, {verso} {l0}% a month earlier: about {intero(n1)} people, "
-              f"against about {intero(n0)}")
+        f3 = f"People waiting more than 3 months since approval are now {l1}% of the queue in {escape(breve)}, {verso} {l0}% a month earlier"
+        if min(a, b) >= 50:   # sotto 50 persone in coda le percentuali intere non reggono un numero di persone: solo percentuali
+            def _circa(n):   # le percentuali di Home Affairs sono intere: due cifre significative, non di più
+                if n == 0:
+                    return "none"
+                if n < 10:
+                    return "fewer than 10"
+                k = 10 ** max(1, len(str(n)) - 2)   # sotto 100 alla decina: una percentuale intera non dà di più
+                return f"about {intero(round(n / k) * k)}"
+            f3 += f": {_circa(n1)}{' people' if n1 else ''}, against {_circa(n0)}"
         f3 += f"; those waiting more than 6 months went from {v0[3]}% to {v1[3]}%." if v0[3] != v1[3] else f"; the share waiting more than 6 months did not change ({v1[3]}%)."
     TESTO_AGGIUNTO.add(percorso)
     return (f'<h2 id="changed">What changed in {escape(breve)} since the previous release</h2>\n<p>{f1}{f2}</p>\n<p>{f3} Home Affairs publishes the figures without '
