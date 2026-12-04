@@ -1,14 +1,14 @@
 {
 "_nota": "Generato da raccolta/selt.py: non modificare a mano. centri.uk: [fornitore, nome del centro, città, indirizzo, disponibilità]; centri.estero: [fornitore, nome del centro, Paese, città, indirizzo, disponibilità]; test: [livello CEFR, tipo, test, fornitore, voto minimo, in vigore dal]. Fonte: Home Office, GOV.UK (Open Government Licence v3.0).",
-"generato_il": "2026-11-27",
-"impronta": "9e363623757ce0c1864f",
+"generato_il": "2026-12-04",
+"impronta": "29885981fed30a7fff64",
 "fonti": {
 "pagina": {
 "titolo": "Prove your English language abilities with a secure English language test (SELT)",
 "editore": "Home Office (GOV.UK)",
 "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
-"aggiornata": "2026-11-23",
-"letta_il": "2026-11-27",
+"aggiornata": "2026-12-02",
+"letta_il": "2026-12-04",
 "http": 200,
 "licenza": "Open Government Licence v3.0",
 "licenza_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
@@ -18,7 +18,7 @@
 "file": "List_of_approved_Secure_English_Language_Tests_taken_in_the_UK+_5_.ods",
 "byte": 5261,
 "sha256": "e9707e9ceee31019a5041bcb77b793e76b66863c579ccfa3dee3e1ca318fc8be",
-"scaricato_il": "2026-11-27",
+"scaricato_il": "2026-12-04",
 "http": 200,
 "data_elenco": "",
 "righe": 35
@@ -28,30 +28,30 @@
 "file": "List_of_approved_Secure_English_Language_Tests_taken_outside_the_UK+_1_.ods",
 "byte": 5300,
 "sha256": "b384ef433fbfef88f661f9129cc457725dfe80504e9776fa2ddfba60ffcb5fef",
-"scaricato_il": "2026-11-27",
+"scaricato_il": "2026-12-04",
 "http": 200,
 "data_elenco": "",
 "righe": 35
 },
 "centri_uk": {
-"url": "https://assets.publishing.service.gov.uk/media/6b041dfd07e86cba56db97e5/List_of_approved_test_centres_in_the_UK_from_November_2026_20.11.2026.ods",
-"file": "List_of_approved_test_centres_in_the_UK_from_November_2026_20.11.2026.ods",
-"byte": 7960,
-"sha256": "4be0858babd21e992d093cb23eb9151b2a7d711b0e6cc868a75eb45b7d51905a",
-"scaricato_il": "2026-11-27",
+"url": "https://assets.publishing.service.gov.uk/media/6b0d45a4dd1c746a6c9dc0cb/List_of_approved_test_centres_in_the_UK_from_November_2026_27.11.2026.ods",
+"file": "List_of_approved_test_centres_in_the_UK_from_November_2026_27.11.2026.ods",
+"byte": 7959,
+"sha256": "427c3ffb86e11cf3c4f5b0ec40ed45d300654d06cc902640f87348984f355fed",
+"scaricato_il": "2026-12-04",
 "http": 200,
-"data_elenco": "2026-11-20",
+"data_elenco": "2026-11-27",
 "righe": 85
 },
 "centri_estero": {
-"url": "https://assets.publishing.service.gov.uk/media/6b041e0807e86cba56db97e6/List_of_approved_test_centres_outside_the_UK_from_November_2026_20.11.2026.ods",
-"file": "List_of_approved_test_centres_outside_the_UK_from_November_2026_20.11.2026.ods",
-"byte": 92840,
-"sha256": "f50a2c094e3b83ddc8370b06d54d8c61345b5fc26c968022608c7128009a763e",
-"scaricato_il": "2026-11-27",
+"url": "https://assets.publishing.service.gov.uk/media/6b0d45ad44b16eb36a9dc0f8/List_of_approved_test_centres_outside_the_UK_from_November_2026_27.11.2026.ods",
+"file": "List_of_approved_test_centres_outside_the_UK_from_November_2026_27.11.2026.ods",
+"byte": 92806,
+"sha256": "36636a520e89998e6c5a9d8e67d5734a08b99f09eda5b2a3a52efc3a6d712e79",
+"scaricato_il": "2026-12-04",
 "http": 200,
-"data_elenco": "2026-11-20",
-"righe": 1282
+"data_elenco": "2026-11-27",
+"righe": 1280
 },
 "hc1691": {
 "titolo": "Statement of changes to the Immigration Rules: HC 1691, 5 March 2026",
@@ -59,7 +59,7 @@
 "memorandum": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026/explanatory-memorandum-to-the-statement-of-changes-in-the-immigration-rules-hc-1691-5-march-2026-accessible",
 "testo": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026/statement-of-changes-to-the-immigration-rules-hc-1691-5-march-2026-accessible-version",
 "pubblicato": "2026-03-06",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-04",
 "http": 200,
 "in_vigore": "2027-03-26",
 "frasi_memorandum": [
@@ -77,7 +77,7 @@
 "titolo": "Immigration Rules Appendix KoLL",
 "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll",
 "aggiornata": "2026-03-26",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-04",
 "http": 200,
 "frasi": {
 "b1": "(i) where the date of application is before 26 March 2027, that the applicant has passed an English language test in speaking and listening, at a minimum level B1",
@@ -89,7 +89,7 @@
 "titolo": "Immigration Rules Appendix FM: family members",
 "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-family-members",
 "aggiornata": "2026-10-08",
-"letto_il": "2026-11-27",
+"letto_il": "2026-12-04",
 "http": 200,
 "frasi": {
 "ilr_partner": "E-ILRP.1.6. The applicant must have demonstrated sufficient knowledge of the English language and sufficient knowledge about life in the United Kingdom in accordance with the requirements of Appendix KoLL of these Rules.",
@@ -144,7 +144,7 @@
 "url": "https://www.gov.uk/uk-family-visa/knowledge-of-english",
 "titolo": "Family visas: apply, extend or switch",
 "frase": "You must pass at least level A1 on the Common European Framework of Reference for Languages ( CEFR ) scale for your first visa application.",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -152,7 +152,7 @@
 "url": "https://www.gov.uk/uk-family-visa/knowledge-of-english",
 "titolo": "Family visas: apply, extend or switch",
 "frase": "level A1, you’ll need to pass at least level A2 in speaking and listening",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -160,7 +160,7 @@
 "url": "https://www.gov.uk/uk-family-visa/knowledge-of-english",
 "titolo": "Family visas: apply, extend or switch",
 "frase": "If you pass level B1 or higher, you can use your test result again when you apply for settlement after 5 years.",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -168,7 +168,7 @@
 "url": "https://www.gov.uk/english-language",
 "titolo": "Prove your knowledge of English for citizenship and settling",
 "frase": "You can prove it by having either: an English qualification at B1, B2, C1 or C2 level",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2014-12-01"
 },
@@ -176,7 +176,7 @@
 "url": "https://www.gov.uk/skilled-worker-visa/knowledge-of-english",
 "titolo": "Skilled Worker visa",
 "frase": "You must prove you can read, write, speak and understand English to at least level B2 on the Common European Framework of Reference for Languages ( CEFR ) scale .",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -184,7 +184,7 @@
 "url": "https://www.gov.uk/skilled-worker-visa/knowledge-of-english",
 "titolo": "Skilled Worker visa",
 "frase": "If you had this visa before 8 January 2026 and you’re applying to extend or update it, you need level B1 English.",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -192,7 +192,7 @@
 "url": "https://www.gov.uk/health-care-worker-visa/knowledge-of-english",
 "titolo": "Health and Care Worker visa",
 "frase": "You must prove you can read, write, speak and understand English to at least level B2 on the Common European Framework of Reference for Languages ( CEFR ) scale .",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -200,7 +200,7 @@
 "url": "https://www.gov.uk/student-visa/knowledge-of-english",
 "titolo": "Student visa",
 "frase": "Degree level or above Equivalent to CEFR level B2 Below degree level CEFR level B1",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -208,7 +208,7 @@
 "url": "https://www.gov.uk/high-potential-individual-visa/knowledge-of-english",
 "titolo": "High Potential Individual (HPI) visa",
 "frase": "You must prove you can read, write, speak and understand English to at least level B2 on the Common European Framework of Reference for Languages (CEFR) scale .",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-21"
 },
@@ -216,7 +216,7 @@
 "url": "https://www.gov.uk/scale-up-worker-visa/knowledge-of-english",
 "titolo": "Scale-up Worker visa",
 "frase": "You must prove you can read, write, speak and understand English to at least level B2 on the Common European Framework of Reference for Languages ( CEFR ) scale .",
-"letta_il": "2026-11-27",
+"letta_il": "2026-12-04",
 "http": 200,
 "aggiornata": "2024-10-21"
 }
@@ -1095,6 +1095,74 @@
 ]
 }
 },
+"cambi_elenco": [
+{
+"da": "2026-11-20",
+"a": "2026-11-27",
+"uk": {
+"righe_prima": 85,
+"righe_dopo": 85,
+"tolti": [],
+"aggiunti": []
+},
+"estero": {
+"righe_prima": 1282,
+"righe_dopo": 1280,
+"tolti": [
+[
+"IELTS SELT Consortium",
+"AEO Islamabad",
+"Pakistan",
+"Islamabad",
+"Pakland business centre, 2nd Floor I-8 Markaz Islamabad - IELTS and Life Skills and CD",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Ankara - Limak",
+"Turkey",
+"Ankara",
+"Limak Ambassadore Bogaz sokak No:19 Kavaklıdere, Ankara, Turkey",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Takoradi - APH",
+"Ghana",
+"Takoradi",
+"Akroma Plaza Hotel, Plot 7 Ama Akroma Rd, Takoradi",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Faisalabad Pakistan",
+"Pakistan",
+"Faisalabad",
+"4-Z-J, Behind Soneri Bank, Susan Road, Faisalabad",
+"Available"
+]
+],
+"aggiunti": [
+[
+"IELTS SELT Consortium",
+"AEO ISLAMABAD- I-8 MARKAZ",
+"Pakistan",
+"Islamabad",
+"Pakland business centre, 2nd Floor I-8 Markaz Islamabad - IELTS and Life Skills and CD",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Faisalabad Pakistan",
+"Pakistan",
+"Faisalabad",
+"4-Z-J, Chenab Market, Behind Soneri Bank, Susan Road, Faisalabad, Pakistan",
+"Available"
+]
+]
+}
+}
+],
 "centri": {
 "uk": [
 [
@@ -2799,19 +2867,19 @@
 "Available"
 ],
 [
-"Pearson",
-"IMAGINE PLUS",
-"Cameroon",
-"Yaounde",
-"87 Congelcam building, Melen, 34208",
-"Available"
-],
-[
 "PSI",
 "Yaounde - AFEC Cameroun",
 "Cameroon",
 "Yaounde",
 "1008, Avenue J.F.Kennedy, Face Pharmacie Intendance, 1er Etage Immeuble Double T Creative, Porte 42 -Yaounde",
+"Available"
+],
+[
+"Pearson",
+"IMAGINE PLUS",
+"Cameroon",
+"Yaounde",
+"87 Congelcam building, Melen, 34208",
 "Available"
 ],
 [
@@ -2944,10 +3012,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Beijing – UIBE",
+"BC Beijing - RUC",
 "China",
 "Beijing",
-"5F Gaoyuan Building, University of International Business and Economics, No.10 Huixin Dongjie, Chaoyang district, Beijing (Please enter from West gate), China",
+"School of Continuing Education, Renmin University of China, 7 Qinghua Donglu, Haidian, Beijing, China",
 "Available"
 ],
 [
@@ -2968,18 +3036,18 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Beijing - RUC",
-"China",
-"Beijing",
-"School of Continuing Education, Renmin University of China, 7 Qinghua Donglu, Haidian, Beijing, China",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "BC Beijing - Branch",
 "China",
 "Beijing",
 "Landmark Tower 1, 8 East Third Ring Road North, Chaoyang District, Beijing",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Beijing – UIBE",
+"China",
+"Beijing",
+"5F Gaoyuan Building, University of International Business and Economics, No.10 Huixin Dongjie, Chaoyang district, Beijing (Please enter from West gate), China",
 "Available"
 ],
 [
@@ -3024,10 +3092,26 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Beijing - BIT IoC",
+"BC Beijing",
 "China",
 "Beijing",
-"Beijing Institute of Technology, Building 204, Zone No. 2, No. 5, South Avenue, Zhongguancun, HaiDian District, Beijing, China",
+"British Council, Landmark Building Tower 1, 8 Dongsanhuan Beilu, Beijing, China",
+"Available"
+],
+[
+"PSI",
+"Beijing - Beijing University of Technology School of Continuing Education",
+"China",
+"Beijing",
+"No.35 Chegongzhuang West Road, Haidian District, Beijing",
+"Available"
+],
+[
+"PSI",
+"Beijing - Beijing ATA International Authority Center",
+"China",
+"Beijing",
+"Building 1B, Zhongke Industry Park, No 103, Beijing Road, 100000",
 "Available"
 ],
 [
@@ -3040,34 +3124,18 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Beijing - BFSU North Campus IoC",
+"BC Beijing - BIT IoC",
 "China",
 "Beijing",
-"4F, Beijing Foreign Studies University North Campus, No. 3, West Third Ring Road North, Haidian District, Beijing, China",
+"Beijing Institute of Technology, Building 204, Zone No. 2, No. 5, South Avenue, Zhongguancun, HaiDian District, Beijing, China",
 "Available"
 ],
 [
 "IELTS SELT Consortium",
-"BC Beijing",
+"BC Beijing - BFSU North Campus IoC",
 "China",
 "Beijing",
-"British Council, Landmark Building Tower 1, 8 Dongsanhuan Beilu, Beijing, China",
-"Available"
-],
-[
-"PSI",
-"Beijing - Beijing ATA International Authority Center",
-"China",
-"Beijing",
-"Building 1B, Zhongke Industry Park, No 103, Beijing Road, 100000",
-"Available"
-],
-[
-"PSI",
-"Beijing - Beijing University of Technology School of Continuing Education",
-"China",
-"Beijing",
-"No.35 Chegongzhuang West Road, Haidian District, Beijing",
+"4F, Beijing Foreign Studies University North Campus, No. 3, West Third Ring Road North, Haidian District, Beijing, China",
 "Available"
 ],
 [
@@ -3088,6 +3156,14 @@
 ],
 [
 "IELTS SELT Consortium",
+"BC Changsha - IPC IoC",
+"China",
+"Changsha",
+"Insurance Professional College, 2th Floor, NO.1 Teaching Building, No. 196 Middle Pitang Road, Tianxin District, Changsha City, Hunan Province, China",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "BC Changsha - HOU CD",
 "China",
 "Changsha",
@@ -3103,11 +3179,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Changsha - IPC IoC",
+"LanguageCert",
+"LC - Chengdu",
 "China",
-"Changsha",
-"Insurance Professional College, 2th Floor, NO.1 Teaching Building, No. 196 Middle Pitang Road, Tianxin District, Changsha City, Hunan Province, China",
+"Chengdu",
+"Room 301,3F,Bldg 3#,Hong Xing Guo Ji, 159#, 2 Section Hongxing Road, Chengdu, 610021",
 "Available"
 ],
 [
@@ -3155,7 +3231,7 @@
 "LC - Chengdu",
 "China",
 "Chengdu",
-"Room 301,3F,Bldg 3#,Hong Xing Guo Ji, 159#, 2 Section Hongxing Road, Chengdu, 610021",
+"Building 3, 351 Honghe Avenue, Longquanyi District, Sichuan, China",
 "Available"
 ],
 [
@@ -3167,19 +3243,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Chengdu",
-"China",
-"Chengdu",
-"Building 3, 351 Honghe Avenue, Longquanyi District, Sichuan, China",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Chongqing",
+"Pearson",
+"Chongqing University of Science and Technology",
 "China",
 "Chongqing",
-"British Council Chongqing, Room 5-7, 28F Metropolitan Oriental Plaza,No. 68 Zourong Rd, Yuzhong District, 400010 Chongqing, China",
+"Shapingba District, No. 20 East Road, Huxi University Town, Room H209, Houdelou Building, 401331",
 "Available"
 ],
 [
@@ -3191,11 +3259,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Chongqing University of Science and Technology",
+"IELTS SELT Consortium",
+"BC Chongqing",
 "China",
 "Chongqing",
-"Shapingba District, No. 20 East Road, Huxi University Town, Room H209, Houdelou Building, 401331",
+"British Council Chongqing, Room 5-7, 28F Metropolitan Oriental Plaza,No. 68 Zourong Rd, Yuzhong District, 400010 Chongqing, China",
 "Available"
 ],
 [
@@ -3223,14 +3291,6 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Dalian - DUFE IoC",
-"China",
-"Dalian",
-"Dongbei University of Finance and Economics, 1/F, Zhixing Building, Yangshujie campus, No. 35 Yangshu street, Shahekou district, Dalian city, Liaoning Province, China",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Dalian",
 "China",
@@ -3252,6 +3312,14 @@
 "China",
 "Dalian",
 "West Building of Dalian Education University, 82 Wusi Road Xigang District, Dalian, Liaoning Province, China",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Dalian - DUFE IoC",
+"China",
+"Dalian",
+"Dongbei University of Finance and Economics, 1/F, Zhixing Building, Yangshujie campus, No. 35 Yangshu street, Shahekou district, Dalian city, Liaoning Province, China",
 "Available"
 ],
 [
@@ -3295,14 +3363,6 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC – Guangzhou",
-"China",
-"Guangzhou",
-"Room 403, Guangjiu Building, Self-compiled Building 4, No. 16 Keyun Road, Tianhe District, Guangzhou, 510000, China",
-"Available"
-],
-[
 "Pearson",
 "Pearson Professional Centers-Guangzhou, China",
 "China",
@@ -3311,11 +3371,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Guangzhou - SCUT IoC",
+"Pearson",
+"Guangdong Baiyun University",
 "China",
 "Guangzhou",
-"Floor 5, Building 4, South China University of Technology (Wushan Campus), Wuhan Road 381, Tianhe District, Guangzhou, Guangdong province, China",
+"Baiyun District, No. 1 Xueyuan Road, Jianggao Town, Rm 301, 3/F, Siqi Building, 510450",
 "Available"
 ],
 [
@@ -3335,6 +3395,14 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC – Guangzhou",
+"China",
+"Guangzhou",
+"Room 403, Guangjiu Building, Self-compiled Building 4, No. 16 Keyun Road, Tianhe District, Guangzhou, 510000, China",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "BC Guangzhou - GIP IoC",
 "China",
@@ -3351,11 +3419,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Guangdong Baiyun University",
+"IELTS SELT Consortium",
+"BC Guangzhou - SCUT IoC",
 "China",
 "Guangzhou",
-"Baiyun District, No. 1 Xueyuan Road, Jianggao Town, Rm 301, 3/F, Siqi Building, 510450",
+"Floor 5, Building 4, South China University of Technology (Wushan Campus), Wuhan Road 381, Tianhe District, Guangzhou, Guangdong province, China",
 "Available"
 ],
 [
@@ -3728,14 +3796,6 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Shanghai – SHU IoC",
-"China",
-"Shanghai",
-"Shanghai University, No.1 Shang Da Road, Baoshan District, Shanghai, China",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "BC Shanghai – SHUPL CD",
 "China",
 "Shanghai",
@@ -3744,10 +3804,18 @@
 ],
 [
 "IELTS SELT Consortium",
-"Shanghai Normal University IELTS On Computer Test Centre (BC Shanghai - SHNU CD)",
+"BC Shanghai – SHU IoC",
 "China",
 "Shanghai",
-"Shanghai Normal University, 4th Floor, Building 57, 81 Guilin Road, Xuhui District, Shanghai, China",
+"Shanghai University, No.1 Shang Da Road, Baoshan District, Shanghai, China",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Shanghai – SPU Pudong CD",
+"China",
+"Shanghai",
+"Shanghai Polytechnic University - Pudong Campus, 3rd Floor, Building 19, 2360 Jinhai Road, Pudong District, Shanghai, China",
 "Available"
 ],
 [
@@ -3760,26 +3828,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Shanghai – SPU Pudong CD",
+"Shanghai Normal University IELTS On Computer Test Centre (BC Shanghai - SHNU CD)",
 "China",
 "Shanghai",
-"Shanghai Polytechnic University - Pudong Campus, 3rd Floor, Building 19, 2360 Jinhai Road, Pudong District, Shanghai, China",
-"Available"
-],
-[
-"PSI",
-"Shenyang - Liaoning Information Technology Education Center",
-"China",
-"Shenyang",
-"201B, 2nd Floor, South Building, Liaoning Electronic Information Product Supervision and Inspection Institute, 110000",
-"Available"
-],
-[
-"Pearson",
-"Shenyang WTO Talent Training Center",
-"China",
-"Shenyang",
-"No 76 Xiaoxi Road, 2/F, Kexie Department, Shenhe Dist. 110013",
+"Shanghai Normal University, 4th Floor, Building 57, 81 Guilin Road, Xuhui District, Shanghai, China",
 "Available"
 ],
 [
@@ -3799,6 +3851,22 @@
 "Available"
 ],
 [
+"Pearson",
+"Shenyang WTO Talent Training Center",
+"China",
+"Shenyang",
+"No 76 Xiaoxi Road, 2/F, Kexie Department, Shenhe Dist. 110013",
+"Available"
+],
+[
+"PSI",
+"Shenyang - Liaoning Information Technology Education Center",
+"China",
+"Shenyang",
+"201B, 2nd Floor, South Building, Liaoning Electronic Information Product Supervision and Inspection Institute, 110000",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "BC Shenyang LU - IOC",
 "China",
@@ -3815,11 +3883,11 @@
 "Available"
 ],
 [
-"PSI",
-"Shenzhen - Shenzhen ATA International Authority Center",
+"IELTS SELT Consortium",
+"BC Shenzhen - SEG CD",
 "China",
 "Shenzhen",
-"4th Floor, Building 616, Bagualing, Futian District, 518000",
+"16/F, Block B, Changxing Building, 4002 Huaqiang Road North, Shenzhen, Guangdong",
 "Available"
 ],
 [
@@ -3831,27 +3899,19 @@
 "Available"
 ],
 [
+"PSI",
+"Shenzhen - Shenzhen ATA International Authority Center",
+"China",
+"Shenzhen",
+"4th Floor, Building 616, Bagualing, Futian District, 518000",
+"Available"
+],
+[
 "Pearson",
 "Wuhan University, Shenzhen Institute",
 "China",
 "Shenzhen",
 "Wuhan University, Shenzhen Institute, 202-A Yuexing 2 Road, Keyuan Nan, Nanshan District, Shenzhen, Guangdong, 518000",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Shenzhen - SEG CD",
-"China",
-"Shenzhen",
-"16/F, Block B, Changxing Building, 4002 Huaqiang Road North, Shenzhen, Guangdong",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Shijiazhuang-HVUIT CD",
-"China",
-"Shijiazhuang",
-"4F, Zonghe Building, Hebei Vocational University of Industry and Technology, No. 333 Hongqi street, Shijiazhuang, China",
 "Available"
 ],
 [
@@ -3868,6 +3928,22 @@
 "China",
 "Shijiazhuang",
 "Gaoxin Dist., 239 Xiangjiang Road, North 2nd floor, Shijiazhuang, HEB 050021, China",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Shijiazhuang-HVUIT CD",
+"China",
+"Shijiazhuang",
+"4F, Zonghe Building, Hebei Vocational University of Industry and Technology, No. 333 Hongqi street, Shijiazhuang, China",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Suzhou – XJTLU CD",
+"China",
+"Suzhou",
+"Xi’an Jiaotong-Liverpool University, 111 Ren Ai Road, Dushu Lake Higher Education Town, Suzhou Industrial Park, China",
 "Available"
 ],
 [
@@ -3888,18 +3964,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Suzhou – XJTLU CD",
-"China",
-"Suzhou",
-"Xi’an Jiaotong-Liverpool University, 111 Ren Ai Road, Dushu Lake Higher Education Town, Suzhou Industrial Park, China",
-"Available"
-],
-[
-"LanguageCert",
-"LC – Taiyuan",
+"TY_SXUFE_CD_UKVI：Shanxi University of Finance and Economics IOC Test Centre",
 "China",
 "Taiyuan",
-"Room 1608, 16F, Tower A, Wanda, International CenterWandaPlaza, No. 175, Jiefang Road, Xinghualing District, China",
+"1st floor, Yucai Building, Shanxi University of Finance and Economics，Wucheng Road, Xiaodian District, Taiyuan, Shanxi Province, China",
 "Available"
 ],
 [
@@ -3911,11 +3979,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"TY_SXUFE_CD_UKVI：Shanxi University of Finance and Economics IOC Test Centre",
+"LanguageCert",
+"LC – Taiyuan",
 "China",
 "Taiyuan",
-"1st floor, Yucai Building, Shanxi University of Finance and Economics，Wucheng Road, Xiaodian District, Taiyuan, Shanxi Province, China",
+"Room 1608, 16F, Tower A, Wanda, International CenterWandaPlaza, No. 175, Jiefang Road, Xinghualing District, China",
 "Available"
 ],
 [
@@ -3935,19 +4003,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Tianjin - TU",
-"China",
-"Tianjin",
-"Tianjin University, No.26 Building B, Weijin Road Campus of Tianjin University, China",
-"Available"
-],
-[
 "PSI",
 "Tianjin - Kuantu Education and Training Center",
 "China",
 "Tianjin",
 "4 / F, No.1 Building, Phase I, Lingao Creative Pioneer Park, Nankai District, 300000",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Tianjin - TU",
+"China",
+"Tianjin",
+"Tianjin University, No.26 Building B, Weijin Road Campus of Tianjin University, China",
 "Available"
 ],
 [
@@ -3959,14 +4027,6 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Hubei - HPDE",
-"China",
-"Wuhan",
-"Hubei Provincial Department of Education, 40/F Hanjie International, 171 Zhongbei Road, Wuchang District, Wuhan, Hubei, China",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Wuhan",
 "China",
@@ -3975,19 +4035,27 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Wuhan - NWC CD",
-"China",
-"Wuhan",
-"Wuhan New World Centre IELTS On Computer Test Centre, 16 F, Block C, New world centre, No. 634 Jiefang Avenue, Qiaokou District, Wuhan, China",
-"Available"
-],
-[
 "LanguageCert",
 "Wuhan China",
 "China",
 "Wuhan",
 "Wuhan Ruiqi Information Technology Co., Ltd, English: Room 906, Building 1, Tianhui Industrial Park, No.28 Shucheng Road, Hongshan District, Wuhan, Hubei Province, China",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Hubei - HPDE",
+"China",
+"Wuhan",
+"Hubei Provincial Department of Education, 40/F Hanjie International, 171 Zhongbei Road, Wuchang District, Wuhan, Hubei, China",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Wuhan - NWC CD",
+"China",
+"Wuhan",
+"Wuhan New World Centre IELTS On Computer Test Centre, 16 F, Block C, New world centre, No. 634 Jiefang Avenue, Qiaokou District, Wuhan, China",
 "Available"
 ],
 [
@@ -4016,6 +4084,14 @@
 ],
 [
 "IELTS SELT Consortium",
+"BC Xiamen - SJC",
+"China",
+"Xiamen",
+"1/F, Nan Guang 2-1 (School of Journalism and Communication), Xiamen University, No. 422, Si Ming Nan Road, Xiamen",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "BC Xiamen - XUT IoC",
 "China",
 "Xiamen",
@@ -4032,22 +4108,6 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Xiamen - SJC",
-"China",
-"Xiamen",
-"1/F, Nan Guang 2-1 (School of Journalism and Communication), Xiamen University, No. 422, Si Ming Nan Road, Xiamen",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Xi’an - NWPU",
-"China",
-"Xi'an",
-"2/F School of Continuing Education, Northwest Polytechnical University, 127 Youyi Road West, Beilin District, Xi’an, Shaanxi, China",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "BC Xi’an – XJTU IoC",
 "China",
 "Xi'an",
@@ -4056,10 +4116,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Xi'an-SNNU",
+"BC Xi’an - NWPU",
 "China",
 "Xi'an",
-"Chang’an Campus, Shaanxi Normal University, No. 620 Chang’an St. W, Chang’an District, Xi’an, Shaanxi, China",
+"2/F School of Continuing Education, Northwest Polytechnical University, 127 Youyi Road West, Beilin District, Xi’an, Shaanxi, China",
 "Available"
 ],
 [
@@ -4080,6 +4140,14 @@
 ],
 [
 "IELTS SELT Consortium",
+"BC Xi'an-SNNU",
+"China",
+"Xi'an",
+"Chang’an Campus, Shaanxi Normal University, No. 620 Chang’an St. W, Chang’an District, Xi’an, Shaanxi, China",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "BC Xuzhou – CUMT IoC",
 "China",
 "Xuzhou",
@@ -4095,19 +4163,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Zhengzhou - ZILI IOC",
-"China",
-"Zhengzhou",
-"4/F No.2 Teaching Building, Zhengzhou University of Light Industry, 5 Dongfeng Road, Jingshui District, Zhengzhou, China",
-"Available"
-],
-[
 "LanguageCert",
 "LC – Zhengzhou",
 "China",
 "Zhengzhou",
 "Room 4104, North Tower, Greenland Center, No. 36 Dongfeng South Road, Jinshui District, Zhengzhou, China, 450000",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Zhengzhou - ZILI IOC",
+"China",
+"Zhengzhou",
+"4/F No.2 Teaching Building, Zhengzhou University of Light Industry, 5 Dongfeng Road, Jingshui District, Zhengzhou, China",
 "Available"
 ],
 [
@@ -4120,18 +4188,18 @@
 ],
 [
 "IELTS SELT Consortium",
+"BC Bogota",
+"Colombia",
+"Bogota",
+"Carrera 11A No. 93-35 Piso 6",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "OZI International Bogota",
 "Colombia",
 "Bogota",
 "OZI International, Calle 113 No. 11 A 44 110111, Bogota, Colombia",
-"Available"
-],
-[
-"PSI",
-"Bogota - Aula Matriz",
-"Colombia",
-"Bogota",
-"Calle 63 # 15 – 18 Piso 3 Bogotá",
 "Available"
 ],
 [
@@ -4143,11 +4211,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Bogota",
+"PSI",
+"Bogota - Aula Matriz",
 "Colombia",
 "Bogota",
-"Carrera 11A No. 93-35 Piso 6",
+"Calle 63 # 15 – 18 Piso 3 Bogotá",
 "Available"
 ],
 [
@@ -4164,30 +4232,6 @@
 "Colombia",
 "Medellin",
 "Calle 65 #78-28, Bloque M1-101, Medellin",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Jantar Zagreb",
-"Croatia",
-"Zagreb",
-"Zaharova ulica 7, 10 000 Zagreb, Croatia",
-"Available"
-],
-[
-"PSI",
-"Zagreb - Algebra",
-"Croatia",
-"Zagreb",
-"Gradišćanska 24, 10000 Zagreb",
-"Available"
-],
-[
-"Pearson",
-"IDE - Institute for the Development of Education",
-"Croatia",
-"Zagreb",
-"Prilaz Gjure Dezelica 30, Zagreb, 1000",
 "Available"
 ],
 [
@@ -4208,6 +4252,30 @@
 ],
 [
 "Pearson",
+"IDE - Institute for the Development of Education",
+"Croatia",
+"Zagreb",
+"Prilaz Gjure Dezelica 30, Zagreb, 1000",
+"Available"
+],
+[
+"PSI",
+"Zagreb - Algebra",
+"Croatia",
+"Zagreb",
+"Gradišćanska 24, 10000 Zagreb",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"Jantar Zagreb",
+"Croatia",
+"Zagreb",
+"Zaharova ulica 7, 10 000 Zagreb, Croatia",
+"Available"
+],
+[
+"Pearson",
 "TUTORS PANARETOS EDUCATIONAL CENTRE",
 "Cyprus (South)",
 "Limassol",
@@ -4223,19 +4291,19 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Nicosia",
-"Cyprus (North)",
-"Nicosia",
-"Ataner Education Group, Nicosia Kemal Semiler Caddesi 40, Metehan - Lefkosa North Nicosia 99010",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "BC Nicosia North",
 "Cyprus (North)",
 "Nicosia",
 "TED College - Bulvarı, Fuar Alanı Arkası, Ortaköy-Lefkoşa, Cyprus",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Nicosia",
+"Cyprus (North)",
+"Nicosia",
+"Ataner Education Group, Nicosia Kemal Semiler Caddesi 40, Metehan - Lefkosa North Nicosia 99010",
 "Available"
 ],
 [
@@ -4256,6 +4324,14 @@
 ],
 [
 "IELTS SELT Consortium",
+"BC Nicosia South",
+"Cyprus (South)",
+"Nicosia",
+"Journalist House, 12 Rik Avenue, 2120 Aglantzia, Nicosia South, Cyprus",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "IELTS Cyprus HQ",
 "Cyprus (South)",
 "Nicosia",
@@ -4271,14 +4347,6 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Nicosia South",
-"Cyprus (South)",
-"Nicosia",
-"Journalist House, 12 Rik Avenue, 2120 Aglantzia, Nicosia South, Cyprus",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Nicosia",
 "Cyprus (South)",
@@ -4287,27 +4355,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Prague",
+"PSI",
+"Prague - EDU Trainings",
 "Czech Republic",
 "Prague",
-"British Council, Politickych veznu 13, 110 00 Prague 1, Czech Republic",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Prague - GUL",
-"Czech Republic",
-"Prague",
-"Gymnazium U Libenskeho zamku , U Libenskeho zamku 1, Prague 8, 180 00",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Prague",
-"Czech Republic",
-"Prague",
-"AAuni - Anglo-American University, Letenská 5, 118 00 Praha 1",
+"Pobřežní 370/4, Praha 8 – Karlín, 186 00, Prague, Czech Republic",
 "Available"
 ],
 [
@@ -4327,11 +4379,27 @@
 "Available"
 ],
 [
-"PSI",
-"Prague - EDU Trainings",
+"LanguageCert",
+"LC - Prague",
 "Czech Republic",
 "Prague",
-"Pobřežní 370/4, Praha 8 – Karlín, 186 00, Prague, Czech Republic",
+"AAuni - Anglo-American University, Letenská 5, 118 00 Praha 1",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Prague",
+"Czech Republic",
+"Prague",
+"British Council, Politickych veznu 13, 110 00 Prague 1, Czech Republic",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Prague - GUL",
+"Czech Republic",
+"Prague",
+"Gymnazium U Libenskeho zamku , U Libenskeho zamku 1, Prague 8, 180 00",
 "Available"
 ],
 [
@@ -4343,11 +4411,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Copenhagen",
+"PSI",
+"Copenhagen - Microworld",
 "Denmark",
 "Copenhagen",
-"Microworld International Aps, Store Regnegade 26C, Ground Floor DK-1110 Copenhagen",
+"Store Regnegade 26C, Ground Floor, DK-1110 Copenhagen K",
 "Available"
 ],
 [
@@ -4359,11 +4427,11 @@
 "Available"
 ],
 [
-"PSI",
-"Copenhagen - Microworld",
+"LanguageCert",
+"LC - Copenhagen",
 "Denmark",
 "Copenhagen",
-"Store Regnegade 26C, Ground Floor, DK-1110 Copenhagen K",
+"Microworld International Aps, Store Regnegade 26C, Ground Floor DK-1110 Copenhagen",
 "Available"
 ],
 [
@@ -4372,14 +4440,6 @@
 "Denmark",
 "Copenhagen",
 "Clavis Sprog og Kompetence, Nørre Voldgade 94, 5th floor DK-1358 Copenhagen",
-"Available"
-],
-[
-"Pearson",
-"ITLA-Instituto Tecnologico de Las Americas",
-"Dominican Republic",
-"Santo Domingo",
-"Autopista Las Americas Km. 27, Edificio numero 4, Parque Cibernético, 9999",
 "Available"
 ],
 [
@@ -4396,6 +4456,14 @@
 "Dominican Republic",
 "Santo Domingo",
 "Lea de Castro 256, Local 4B, Gazcue, 10207",
+"Available"
+],
+[
+"Pearson",
+"ITLA-Instituto Tecnologico de Las Americas",
+"Dominican Republic",
+"Santo Domingo",
+"Autopista Las Americas Km. 27, Edificio numero 4, Parque Cibernético, 9999",
 "Available"
 ],
 [
@@ -4424,10 +4492,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"New El Quds International School",
+"AASTMT-Miami",
 "Egypt",
 "Alexandria",
-"Mostafa Kamel St, Off 45 St. Miami.",
+"Miami Gamal Abd El Naser ST Alexandria, Egypt",
 "Available"
 ],
 [
@@ -4440,31 +4508,55 @@
 ],
 [
 "IELTS SELT Consortium",
-"AASTMT-Miami",
+"New El Quds International School",
 "Egypt",
 "Alexandria",
-"Miami Gamal Abd El Naser ST Alexandria, Egypt",
+"Mostafa Kamel St, Off 45 St. Miami.",
 "Available"
 ],
 [
 "IELTS SELT Consortium",
-"IDP New Cairo",
+"IDP Cairo",
 "Egypt",
 "Cairo",
-"Elite Mall, 90th Street, Fifth Settlement, New Cairo, 11865, Egypt",
+"Office #304, Second Floor Administration Building Shabab St. Sheikh Zayed District",
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Cairo",
+"IELTS SELT Consortium",
+"BC Cairo – CD",
 "Egypt",
 "Cairo",
-"Amideast, 38 Mohie El Din Abo El Ezz Street, Cairo",
+"British Council, 192 El Nil Street, Agouza, Cairo, Egypt",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Education Heliopolis",
+"Egypt",
+"Cairo",
+"31 Omar Bekeir St., off Othman Bin Affan, Behind Military Academy, Heliopolis 11361, Egypt",
+"Available"
+],
+[
+"PSI",
+"Cairo - Global Office for Students Exchange",
+"Egypt",
+"Cairo",
+"216 El Nozha street, El Hegaz Square,Level 4, Heliopolis 11361,Cairo",
+"Available"
+],
+[
+"PSI",
+"Cairo - ITShare",
+"Egypt",
+"Cairo",
+"81 Mostafa El Nahasst, 4th, Nasr City, Cairo",
 "Available"
 ],
 [
 "Pearson",
-"MUST Test Centre 1",
+"MUST Test Centre 3",
 "Egypt",
 "Cairo",
 "Misr University for Science & Technology, Al-Motamayez District, Gate 4, Central Library Building, 6th October City Cairo, 12566",
@@ -4472,7 +4564,7 @@
 ],
 [
 "Pearson",
-"MUST Test Centre 3",
+"MUST Test Centre 1",
 "Egypt",
 "Cairo",
 "Misr University for Science & Technology, Al-Motamayez District, Gate 4, Central Library Building, 6th October City Cairo, 12566",
@@ -4487,27 +4579,11 @@
 "Available"
 ],
 [
-"PSI",
-"Cairo - ITShare",
+"LanguageCert",
+"LC - Cairo",
 "Egypt",
 "Cairo",
-"81 Mostafa El Nahasst, 4th, Nasr City, Cairo",
-"Available"
-],
-[
-"PSI",
-"Cairo - Fusion VFX Academy",
-"Egypt",
-"Cairo",
-"19 Abd El-Aziz Eissa, Al Asherah, Nasr City, Block 35, Cairo Governorate 4442435",
-"Available"
-],
-[
-"PSI",
-"Cairo - Global Office for Students Exchange",
-"Egypt",
-"Cairo",
-"216 El Nozha street, El Hegaz Square,Level 4, Heliopolis 11361,Cairo",
+"Amideast, 38 Mohie El Din Abo El Ezz Street, Cairo",
 "Available"
 ],
 [
@@ -4520,26 +4596,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"IDP Cairo",
+"IDP New Cairo",
 "Egypt",
 "Cairo",
-"Office #304, Second Floor Administration Building Shabab St. Sheikh Zayed District",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Education Heliopolis",
-"Egypt",
-"Cairo",
-"31 Omar Bekeir St., off Othman Bin Affan, Behind Military Academy, Heliopolis 11361, Egypt",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Cairo – CD",
-"Egypt",
-"Cairo",
-"British Council, 192 El Nil Street, Agouza, Cairo, Egypt",
+"Elite Mall, 90th Street, Fifth Settlement, New Cairo, 11865, Egypt",
 "Available"
 ],
 [
@@ -4548,6 +4608,14 @@
 "Egypt",
 "Cairo",
 "Tolip El Galaa, El Orouba Street, Helipolis, Cairo, Egypt",
+"Available"
+],
+[
+"PSI",
+"Cairo - Fusion VFX Academy",
+"Egypt",
+"Cairo",
+"19 Abd El-Aziz Eissa, Al Asherah, Nasr City, Block 35, Cairo Governorate 4442435",
 "Available"
 ],
 [
@@ -4560,14 +4628,6 @@
 ],
 [
 "PSI",
-"Giza - Insurance Institute of Egypt (IIE)",
-"Egypt",
-"Giza",
-"No.6 Wezaret El-Zeraah St. - Dokki - Giza",
-"Available"
-],
-[
-"PSI",
 "Giza - NEN For Information and Communication Technology",
 "Egypt",
 "Giza",
@@ -4575,11 +4635,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"Tallinn University Centre for International Examinations",
-"Estonia",
-"Tallinn",
-"Narva mnt 29, 10120 Tallinn, Estonia",
+"PSI",
+"Giza - Insurance Institute of Egypt (IIE)",
+"Egypt",
+"Giza",
+"No.6 Wezaret El-Zeraah St. - Dokki - Giza",
 "Available"
 ],
 [
@@ -4591,6 +4651,14 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"Tallinn University Centre for International Examinations",
+"Estonia",
+"Tallinn",
+"Narva mnt 29, 10120 Tallinn, Estonia",
+"Available"
+],
+[
 "LanguageCert",
 "LC - Addis Ababa",
 "Ethiopia",
@@ -4599,27 +4667,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Neuronet Plc",
-"Ethiopia",
-"Addis Ababa",
-"Lancia Gotera Zefco Bldg 3rd Floor, P.O.Box. 18971, 18971",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "ADDIS ABABA UNIVERSITY",
 "Ethiopia",
 "Addis Ababa",
 "AddisAbaba University, Sidist Killo Campus – -IER, Forum Building Block C, 4th floor, Ethiopia",
-"Available"
-],
-[
-"PSI",
-"Addis Ababa - NeuroNet PLC",
-"Ethiopia",
-"Addis Ababa",
-"Zefco Blds, 4th Floor, Serallion St. Addis Ababa",
 "Available"
 ],
 [
@@ -4632,18 +4684,26 @@
 ],
 [
 "Pearson",
-"Fiji National University",
-"Fiji",
-"Nadi",
-"Queens Road, Namaka City, Nadi, FJI-679, Fiji",
+"Neuronet Plc",
+"Ethiopia",
+"Addis Ababa",
+"Lancia Gotera Zefco Bldg 3rd Floor, P.O.Box. 18971, 18971",
 "Available"
 ],
 [
 "PSI",
-"Suva - Datec Fiji Ltd",
+"Addis Ababa - NeuroNet PLC",
+"Ethiopia",
+"Addis Ababa",
+"Zefco Blds, 4th Floor, Serallion St. Addis Ababa",
+"Available"
+],
+[
+"Pearson",
+"Fiji National University",
 "Fiji",
-"Suva",
-"Garden City Complex, Level 1, Grantham Rd, Raiwai, Suva, 12577",
+"Nadi",
+"Queens Road, Namaka City, Nadi, FJI-679, Fiji",
 "Available"
 ],
 [
@@ -4655,11 +4715,11 @@
 "Available"
 ],
 [
-"Pearson",
-"CertyHub",
-"Finland",
-"Espoo",
-"CertyHub, Espoo, Spektri Business Park, Kvintti-building, ground floor, Metsanneidonkuja 12, Espoo, 02130.",
+"PSI",
+"Suva - Datec Fiji Ltd",
+"Fiji",
+"Suva",
+"Garden City Complex, Level 1, Grantham Rd, Raiwai, Suva, 12577",
 "Available"
 ],
 [
@@ -4671,11 +4731,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Helsinki",
+"Pearson",
+"CertyHub",
 "Finland",
-"Helsinki",
-"Finnbrit Language Centre, Fredrikinkatu 20 A 9, 00120",
+"Espoo",
+"CertyHub, Espoo, Spektri Business Park, Kvintti-building, ground floor, Metsanneidonkuja 12, Espoo, 02130.",
 "Available"
 ],
 [
@@ -4684,6 +4744,14 @@
 "Finland",
 "Helsinki",
 "Arabiankatu 12, Helsinki, 00560",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Helsinki",
+"Finland",
+"Helsinki",
+"Finnbrit Language Centre, Fredrikinkatu 20 A 9, 00120",
 "Available"
 ],
 [
@@ -4700,14 +4768,6 @@
 "France",
 "Marseille",
 "7 RUE GASTON DE FLOTTE 13012, Marseille",
-"Available"
-],
-[
-"PSI",
-"Paris - IBS Global Services",
-"France",
-"Paris",
-"233 RUE DU FAUBOURG SAINT MARTIN 75010 PARIS",
 "Available"
 ],
 [
@@ -4732,6 +4792,14 @@
 "France",
 "Paris",
 "130 rue de Clignancourt 75018 Paris",
+"Available"
+],
+[
+"PSI",
+"Paris - IBS Global Services",
+"France",
+"Paris",
+"233 RUE DU FAUBOURG SAINT MARTIN 75010 PARIS",
 "Available"
 ],
 [
@@ -4775,14 +4843,6 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Tblisi",
-"Georgia",
-"Tbilisi",
-"American Councils For International Education, Chavchavadze Ave. Lane I, Building 6, Tbilisi, 0162",
-"Available"
-],
-[
 "PSI",
 "Tbilisi - Center For International Education",
 "Georgia",
@@ -4791,11 +4851,27 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - Tblisi",
+"Georgia",
+"Tbilisi",
+"American Councils For International Education, Chavchavadze Ave. Lane I, Building 6, Tbilisi, 0162",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "BC Tbilisi",
 "Georgia",
 "Tbilisi",
 "Training Centre of Justice of Georgia, 1 Ana Politkovskaia Street, Tbilisi 0186, Georgia",
+"Available"
+],
+[
+"Pearson",
+"Center for International Education",
+"Georgia",
+"Tbilisi",
+"4a Chovelidze Street, Tbilisi 108",
 "Available"
 ],
 [
@@ -4808,10 +4884,10 @@
 ],
 [
 "Pearson",
-"Center for International Education",
-"Georgia",
-"Tbilisi",
-"4a Chovelidze Street, Tbilisi 108",
+"ITTS c/o Zöldi Center Berlin",
+"Germany",
+"Berlin",
+"Rhinstrasse 137 A, Berlin, 10315, DEU, Germany",
 "Available"
 ],
 [
@@ -4820,14 +4896,6 @@
 "Germany",
 "Berlin",
 "Rhin-Center Rhinstraße 137A, 10315 Berlin, Germany",
-"Available"
-],
-[
-"Pearson",
-"ITTS c/o Zöldi Center Berlin",
-"Germany",
-"Berlin",
-"Rhinstrasse 137 A, Berlin, 10315, DEU, Germany",
 "Available"
 ],
 [
@@ -4903,35 +4971,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Accra",
-"Ghana",
-"Accra",
-"Nii Adams Street, Bogiant Building, Achimota, Accra, Ghana, 233",
-"Available"
-],
-[
-"Pearson",
-"Linear Assessment Services Ltd",
-"Ghana",
-"Accra",
-"P.O.BOX AN 12196, 4th Floor Total House Liberia Road,, Near the National Theatre",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "IDP GHANA",
 "Ghana",
 "Accra",
 "The Orangery, 11 Otswe Street, Osu Ako-Adjei, Accra, GL-016-5312, Ghana",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Accra",
-"Ghana",
-"Accra",
-"Linear Assessment Services, 1St Floor Total House, Accra",
 "Available"
 ],
 [
@@ -4948,6 +4992,30 @@
 "Ghana",
 "Accra",
 "British Council, 11 Liberia Road, Accra, Ghana",
+"Available"
+],
+[
+"Pearson",
+"Linear Assessment Services Ltd",
+"Ghana",
+"Accra",
+"P.O.BOX AN 12196, 4th Floor Total House Liberia Road,, Near the National Theatre",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Accra",
+"Ghana",
+"Accra",
+"Nii Adams Street, Bogiant Building, Achimota, Accra, Ghana, 233",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Accra",
+"Ghana",
+"Accra",
+"Linear Assessment Services, 1St Floor Total House, Accra",
 "Available"
 ],
 [
@@ -4976,14 +5044,6 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Takoradi - APH",
-"Ghana",
-"Takoradi",
-"Akroma Plaza Hotel, Plot 7 Ama Akroma Rd, Takoradi",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "Radach Lodge abd Conference Centre",
 "Ghana",
 "Tamale",
@@ -4999,19 +5059,19 @@
 "Available"
 ],
 [
-"PSI",
-"Athens - Hellenic English Council",
-"Greece",
-"Athens",
-"2nd floor CHARILAOU TRIKOUPI 18 & ACADEMIAS Str., 10679, Athens",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Athens",
 "Greece",
 "Athens",
 "Prof Services Ctre, 5Th Fl, Computer Lab, 24 Lagoumitzi Street, Kallithea, Athens, 17671",
+"Available"
+],
+[
+"PSI",
+"Athens - Hellenic English Council",
+"Greece",
+"Athens",
+"2nd floor CHARILAOU TRIKOUPI 18 & ACADEMIAS Str., 10679, Athens",
 "Available"
 ],
 [
@@ -5039,6 +5099,14 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - St Peter Port",
+"Guernsey",
+"St Peter Port",
+"GTA University Centre, St Peter Port, Union Street, St. Peter Port, GY1 2PT",
+"Available"
+],
+[
 "Pearson",
 "First Intuition Guernsey",
 "Guernsey",
@@ -5060,14 +5128,6 @@
 "Guernsey",
 "St Peter Port",
 "Suite D, St Peter Port House, Sausmarez Street, St Peter Port, GY1 2PT",
-"Available"
-],
-[
-"LanguageCert",
-"LC - St Peter Port",
-"Guernsey",
-"St Peter Port",
-"GTA University Centre, St Peter Port, Union Street, St. Peter Port, GY1 2PT",
 "Available"
 ],
 [
@@ -5103,19 +5163,19 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Kowloon",
-"Hong Kong",
-"Kowloon",
-"Rm 501 Hkea San Po Kong Sub-Office, #17 Tsuek Luk Street, San Po Kong, Kowloon",
-"Available"
-],
-[
 "PSI",
 "Kowloon - Infocan Training Limited",
 "Hong Kong",
 "Kowloon",
 "8/F, Yen Sheng Centre 64 Hoi Yuen Road, Kwun Tong, Kowloon",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Kowloon",
+"Hong Kong",
+"Kowloon",
+"Rm 501 Hkea San Po Kong Sub-Office, #17 Tsuek Luk Street, San Po Kong, Kowloon",
 "Available"
 ],
 [
@@ -5127,27 +5187,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Budapest",
-"Hungary",
-"Budapest",
-"British Council,Madach ut 13-14 Building B.4. floor,1075 Budapest,Hungary",
-"Available"
-],
-[
-"PSI",
-"Budapest - WSH Ltd",
-"Hungary",
-"Budapest",
-"97 Budafoki street Budapest 1117",
-"Available"
-],
-[
 "PSI",
 "Budapest - Converzum Tudány Nyelviskola Zrt. C/O ITTS",
 "Hungary",
 "Budapest",
 "Lajos utca 11-15 Budapest 1023",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Budapest",
+"Hungary",
+"Budapest",
+"British Council,Madach ut 13-14 Building B.4. floor,1075 Budapest,Hungary",
 "Available"
 ],
 [
@@ -5160,26 +5212,18 @@
 ],
 [
 "PSI",
-"Reykjavik - Promennt",
-"Iceland",
-"Kópavogur",
-"Hlíðarsmári 9, 201 Kópavogur, Iceland",
+"Budapest - WSH Ltd",
+"Hungary",
+"Budapest",
+"97 Budafoki street Budapest 1117",
 "Available"
 ],
 [
 "PSI",
-"Ahmedabad- The English Advantage",
-"India",
-"Ahmedabad",
-"1109 11th Floor, Adore Aspire, Near Gulbai Tekra Bus Stand, University Road, Ahemdabad - 380015",
-"Available"
-],
-[
-"Pearson",
-"Pearson Professional Centers-Ahmedabad GUJ",
-"India",
-"Ahmedabad",
-"301, 3rd Floor, Block A, WESTGATE, Near YMCA Club, S.G.Road, Ahmedabad, Gujarat Ahmedabad, 380054",
+"Reykjavik - Promennt",
+"Iceland",
+"Kópavogur",
+"Hlíðarsmári 9, 201 Kópavogur, Iceland",
 "Available"
 ],
 [
@@ -5207,14 +5251,6 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Ahmedabad",
-"India",
-"Ahmedabad",
-"Prometric Testing Pvt Ltd, 5Th Floor, Unit 501, Parshwanath Esquare, Ahmedabad, 3800051",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "IDP Ahmedabad",
 "India",
@@ -5224,18 +5260,34 @@
 ],
 [
 "Pearson",
-"HCL Tech - Ambala",
+"Pearson Professional Centers-Ahmedabad GUJ",
 "India",
-"Ambala Cantt",
-"2nd floor, Minerva Complex, Rai Market Rd, Palledar Mohalla, Football Chowk, Ambala Cantt., Haryana - 133001, India",
+"Ahmedabad",
+"301, 3rd Floor, Block A, WESTGATE, Near YMCA Club, S.G.Road, Ahmedabad, Gujarat Ahmedabad, 380054",
+"Available"
+],
+[
+"PSI",
+"Ahmedabad- The English Advantage",
+"India",
+"Ahmedabad",
+"1109 11th Floor, Adore Aspire, Near Gulbai Tekra Bus Stand, University Road, Ahemdabad - 380015",
 "Available"
 ],
 [
 "LanguageCert",
-"LC – Amritsar",
+"LC - Ahmedabad",
 "India",
-"Amritsar",
-"Visa House Immigration and IELTS Experts, Jaspal tower, mezzanine floor, Ranjit Avenue B – block, Amritsar, 143001, India",
+"Ahmedabad",
+"Prometric Testing Pvt Ltd, 5Th Floor, Unit 501, Parshwanath Esquare, Ahmedabad, 3800051",
+"Available"
+],
+[
+"Pearson",
+"HCL Tech - Ambala",
+"India",
+"Ambala Cantt",
+"2nd floor, Minerva Complex, Rai Market Rd, Palledar Mohalla, Football Chowk, Ambala Cantt., Haryana - 133001, India",
 "Available"
 ],
 [
@@ -5264,10 +5316,10 @@
 ],
 [
 "LanguageCert",
-"LC - Anand",
+"LC – Amritsar",
 "India",
-"Anand",
-"207, Narayan Empire, Vidyanagar Rd, Anand, Gujarat, India, 388120",
+"Amritsar",
+"Visa House Immigration and IELTS Experts, Jaspal tower, mezzanine floor, Ranjit Avenue B – block, Amritsar, 143001, India",
 "Available"
 ],
 [
@@ -5279,6 +5331,14 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - Anand",
+"India",
+"Anand",
+"207, Narayan Empire, Vidyanagar Rd, Anand, Gujarat, India, 388120",
+"Available"
+],
+[
 "Pearson",
 "Pearson Professional Centers-Bangalore",
 "India",
@@ -5287,11 +5347,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Pearson Professional Centers-Bangalore 2 KAR",
+"IELTS SELT Consortium",
+"IDP Bangalore",
 "India",
 "Bangalore",
-"Prestige Atrium, Unit 101, Ground Floor, Central Street, Shivajinagar, Bangalore, Karnataka Bangalore, 560001",
+"8, EXCELLENCY BUILDING, unit no. 206, second floor, PAPANNA STREET, Off St. Mark's Road, Bangalore, Karnataka, India - 560001",
 "Available"
 ],
 [
@@ -5303,11 +5363,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP Bangalore",
+"Pearson",
+"Pearson Professional Centers-Bangalore 2 KAR",
 "India",
 "Bangalore",
-"8, EXCELLENCY BUILDING, unit no. 206, second floor, PAPANNA STREET, Off St. Mark's Road, Bangalore, Karnataka, India - 560001",
+"Prestige Atrium, Unit 101, Ground Floor, Central Street, Shivajinagar, Bangalore, Karnataka Bangalore, 560001",
 "Available"
 ],
 [
@@ -5327,19 +5387,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP Bengaluru - Whitefield",
-"India",
-"Bengaluru",
-"IDP CD IELTS Test Centre 1st Floor, Above Axis Bank, No. 30, Doddanekkundi, Graphite India Main Road, KEB Colony, Hoodi Bangalore - 560048, India",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Bengaluru",
 "India",
 "Bengaluru",
 "Prometric Testing Pvt Ltd, 3Rd Floor Tower B Prestige Shantiniketan, Bengaluru, 560048",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Bengaluru - Whitefield",
+"India",
+"Bengaluru",
+"IDP CD IELTS Test Centre 1st Floor, Above Axis Bank, No. 30, Doddanekkundi, Graphite India Main Road, KEB Colony, Hoodi Bangalore - 560048, India",
 "Available"
 ],
 [
@@ -5367,11 +5427,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Pearson Professional Centers-Chandigarh PUN",
+"IELTS SELT Consortium",
+"BC Chandigarh",
 "India",
 "Chandigarh",
-"A-401, 4th floor, Elante Offices Block, Industrial Area, Phase 1, Chandigarh, Punjab Chandigarh, 160002",
+"Hotel Hometel. Plot No 147-148, Industrial Area Phase 1, Chandigarh - 160002, India",
 "Available"
 ],
 [
@@ -5387,23 +5447,15 @@
 "IDP Chandigarh",
 "India",
 "Chandigarh",
-"SCO-40 & 41, 1st floor, Near Fab India, Sector 17A, Chandigarh-160017",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Chandigarh",
-"India",
-"Chandigarh",
-"Hotel Hometel. Plot No 147-148, Industrial Area Phase 1, Chandigarh - 160002, India",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Chandigarh",
-"India",
-"Chandigarh",
 "Hotel KLG Starlite, Plot No.51, Industrial & Business Park, Phase-2, Tribune Chowk, Chandigarh - 160002, India",
+"Available"
+],
+[
+"Pearson",
+"Pearson Professional Centers-Chandigarh PUN",
+"India",
+"Chandigarh",
+"A-401, 4th floor, Elante Offices Block, Industrial Area, Phase 1, Chandigarh, Punjab Chandigarh, 160002",
 "Available"
 ],
 [
@@ -5424,10 +5476,18 @@
 ],
 [
 "IELTS SELT Consortium",
-"IDP Chennai - Adyar",
+"IDP Chandigarh",
+"India",
+"Chandigarh",
+"SCO-40 & 41, 1st floor, Near Fab India, Sector 17A, Chandigarh-160017",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Chennai",
 "India",
 "Chennai",
-"IDP CD IELTS Test Centre 8th Floor, Arihant e Park, Old Door No.53, New Door No.117/1, L.B.Road, Adyar, Chennai - 600020, India",
+"Prometric Testing Pvt Ltd, Unit #8,3Rd Floor, Centennial Square, Chennai, 600024",
 "Available"
 ],
 [
@@ -5439,11 +5499,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Chennai",
+"Pearson",
+"Pearson Professional Centers-Chennai",
 "India",
 "Chennai",
-"Prometric Testing Pvt Ltd, Unit #8,3Rd Floor, Centennial Square, Chennai, 600024",
+"6th Floor, Calavalas Centenary Centre, Plot-9, Club House Road, off Anna Salai, opposite to Taj Club House, Chennai, Tamil Nadu – 600002, India",
 "Available"
 ],
 [
@@ -5463,11 +5523,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Pearson Professional Centers-Chennai",
+"IELTS SELT Consortium",
+"IDP Chennai - Adyar",
 "India",
 "Chennai",
-"6th Floor, Calavalas Centenary Centre, Plot-9, Club House Road, off Anna Salai, opposite to Taj Club House, Chennai, Tamil Nadu – 600002, India",
+"IDP CD IELTS Test Centre 8th Floor, Arihant e Park, Old Door No.53, New Door No.117/1, L.B.Road, Adyar, Chennai - 600020, India",
 "Available"
 ],
 [
@@ -5551,6 +5611,14 @@
 "Available"
 ],
 [
+"PSI",
+"Gurgaon - CPS Global",
+"India",
+"Gurgaon",
+"Sushant Shopping Arcade G 308 Floor 3rd Sushant Lok Phase I Gurugram Haryana",
+"Available"
+],
+[
 "Pearson",
 "Pearson Professional Centers-Gurugram HAR",
 "India",
@@ -5564,14 +5632,6 @@
 "India",
 "Gurgaon",
 "Prometric Testing Pvt Ltd, Iris Tech Park, 2Nd Floor Tower A, Sector 48, Gurgaon, 122018",
-"Available"
-],
-[
-"PSI",
-"Gurgaon - CPS Global",
-"India",
-"Gurgaon",
-"Sushant Shopping Arcade G 308 Floor 3rd Sushant Lok Phase I Gurugram Haryana",
 "Available"
 ],
 [
@@ -5591,14 +5651,6 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Guwahati",
-"India",
-"Guwahati",
-"GMC Hostel Road, Ananda Nagar GMC, Opp St John's Hosptial, Christian Bassi Assam, Guwahati, 0000",
-"Available"
-],
-[
 "PSI",
 "Guwahati - Tech Booster Institute of Professional Studies",
 "India",
@@ -5607,11 +5659,43 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - Guwahati",
+"India",
+"Guwahati",
+"GMC Hostel Road, Ananda Nagar GMC, Opp St John's Hosptial, Christian Bassi Assam, Guwahati, 0000",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "IDP Karnal - Shyam Nagar",
 "India",
 "Haryana",
 "IDP CD IELTS Test Centre 1st floor, Vrinda Tower, Old GT Road, Namaste Chowk, Opposite Nexa Showroom, Shyam Nagar, Karnal 132001, Haryana",
+"Available"
+],
+[
+"LanguageCert",
+"LC – Hyderabad",
+"India",
+"Hyderabad",
+"Dollar Dreams House, 6-3-541/B, SBI lane, Besides NIMS Hospital, Punjagutta, India",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Hyderabad",
+"India",
+"Hyderabad",
+"Gowra Trinity, 1-8-368 to 382, Ground Floor, SP road, Begumpet Secunderabad, Hyderabad - 500003, Chiran Fort Club lane, opposite US Consulate",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Hyderabad",
+"India",
+"Hyderabad",
+"5 th floor, Plot No: 14&15, B.S. Towers, Mansoorabad, LB Nagar, Telangana, Hyderabad 500068",
 "Available"
 ],
 [
@@ -5624,50 +5708,18 @@
 ],
 [
 "PSI",
+"Hyderabad - Purplenow Technologies",
+"India",
+"Hyderabad",
+"Flat No 402, Plot No 169, Gnana Towers, Near Bon Fire Drive Inn, Kavuri Hills -2 ,Madhapur, Hyderabad, Telangana - 500081.",
+"Available"
+],
+[
+"PSI",
 "Hyderabad - Career Abroad",
 "India",
 "Hyderabad",
 "Plot No: 14&15, 5th Floor, B.S Towers, Beside Karur Vysya Bank,Mansoorabad, Hyderabad, Telangana, 500068",
-"Available"
-],
-[
-"LanguageCert",
-"LC – Hyderabad",
-"India",
-"Hyderabad",
-"Dollar Dreams House, 6-3-541/B, SBI lane, Besides NIMS Hospital, Punjagutta, India",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Hyderabad",
-"India",
-"Hyderabad",
-"Prometric Testing Pvt Ltd, 9Th Floor, Unit - 2,Kapil Towers It Block, Hyderabad, 500032",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Hyderabad",
-"India",
-"Hyderabad",
-"5 th floor, Plot No: 14&15, B.S. Towers, Mansoorabad, LB Nagar, Telangana, Hyderabad 500068",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Hyderabad Kukatpally",
-"India",
-"Hyderabad",
-"IDP CD IELTS Test Centre 205-207 2nd floor, Vijay Sai Towers, Opp BJP office, above Reliance digital, Vivek Nagar, Kukatpally, Hyderabad-500072, India",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Hyderabad",
-"India",
-"Hyderabad",
-"Gowra Trinity, 1-8-368 to 382, Ground Floor, SP road, Begumpet Secunderabad, Hyderabad - 500003, Chiran Fort Club lane, opposite US Consulate",
 "Available"
 ],
 [
@@ -5676,6 +5728,14 @@
 "India",
 "Hyderabad",
 "Vamsiram Jyothi Valencia, Road no 2, Banjara Hills, Hyderabad - GHMC, Telangana 500034, India",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Hyderabad",
+"India",
+"Hyderabad",
+"Prometric Testing Pvt Ltd, 9Th Floor, Unit - 2,Kapil Towers It Block, Hyderabad, 500032",
 "Available"
 ],
 [
@@ -5688,18 +5748,18 @@
 ],
 [
 "IELTS SELT Consortium",
+"IDP Hyderabad Kukatpally",
+"India",
+"Hyderabad",
+"IDP CD IELTS Test Centre 205-207 2nd floor, Vijay Sai Towers, Opp BJP office, above Reliance digital, Vivek Nagar, Kukatpally, Hyderabad-500072, India",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "BC Hyderabad",
 "India",
 "Hyderabad",
 "Hotel Taj Deccan, Rd Number 1, Balapur Basthi, Banjara Hills, Hyderabad, Telangana 500034",
-"Available"
-],
-[
-"PSI",
-"Hyderabad - Purplenow Technologies",
-"India",
-"Hyderabad",
-"Flat No 402, Plot No 169, Gnana Towers, Near Bon Fire Drive Inn, Kavuri Hills -2 ,Madhapur, Hyderabad, Telangana - 500081.",
 "Available"
 ],
 [
@@ -5719,27 +5779,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP Jalandhar",
-"India",
-"Jalandhar",
-"IDP CD IELTS Test Centre SCS: 66-67, Chotti Baradari, Part-2 Opposite PIMS hospital, Jalandhar-144001. India",
-"Available"
-],
-[
 "Pearson",
-"Pearson Professional Centers-Jalandhar 2 PUN",
+"Pearson Professional Centers-Jalandhar PUN",
 "India",
 "Jalandhar",
-"VCN Building, First floor, Cool Road 37/2, VCN Tower, Near State Bank of India, Jalandhar, Punjab 144001, India",
-"Available"
-],
-[
-"PSI",
-"Jalandhar - Northwest Immigrations and Education Consultancy",
-"India",
-"Jalandhar",
-"1st floor Vasal Tower Magnum Mall Police Lines Road Jalandhar Punjab Pin 144001",
+"3rd Floor, Unit-8, Eminent Mall Complex, Guru Nanak Mission Chowk, Lajpat Nagar, Jalandhar, Punjab Jalandhar, 144001",
 "Available"
 ],
 [
@@ -5751,11 +5795,27 @@
 "Available"
 ],
 [
-"Pearson",
-"Pearson Professional Centers-Jalandhar PUN",
+"IELTS SELT Consortium",
+"IDP Jalandhar",
 "India",
 "Jalandhar",
-"3rd Floor, Unit-8, Eminent Mall Complex, Guru Nanak Mission Chowk, Lajpat Nagar, Jalandhar, Punjab Jalandhar, 144001",
+"IDP CD IELTS Test Centre SCS: 66-67, Chotti Baradari, Part-2 Opposite PIMS hospital, Jalandhar-144001. India",
+"Available"
+],
+[
+"PSI",
+"Jalandhar - Northwest Immigrations and Education Consultancy",
+"India",
+"Jalandhar",
+"1st floor Vasal Tower Magnum Mall Police Lines Road Jalandhar Punjab Pin 144001",
+"Available"
+],
+[
+"Pearson",
+"Pearson Professional Centers-Jalandhar 2 PUN",
+"India",
+"Jalandhar",
+"VCN Building, First floor, Cool Road 37/2, VCN Tower, Near State Bank of India, Jalandhar, Punjab 144001, India",
 "Available"
 ],
 [
@@ -5847,6 +5907,14 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"IDP LUCKNOW - ALIGANJ",
+"India",
+"Lucknow",
+"IDP CD IELTS Test Centre 2nd floor, Plot No.5, opposite Kendriya Bhawan, near Purania Chauraha, Sector H, Sector-A, Sector E, Aliganj, Lucknow, Uttar Pradesh 226024, India",
+"Available"
+],
+[
 "LanguageCert",
 "LC - Lucknow",
 "India",
@@ -5856,10 +5924,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"IDP LUCKNOW - ALIGANJ",
+"IDP Ludhiana",
 "India",
-"Lucknow",
-"IDP CD IELTS Test Centre 2nd floor, Plot No.5, opposite Kendriya Bhawan, near Purania Chauraha, Sector H, Sector-A, Sector E, Aliganj, Lucknow, Uttar Pradesh 226024, India",
+"Ludhiana",
+"IDP CD IELTS Test Centre Tej Complex, 984/2, Opp. Passport Office, Link Road, Ludhiana",
 "Available"
 ],
 [
@@ -5868,14 +5936,6 @@
 "India",
 "Ludhiana",
 "Unit no 7 and 8, 2nd Floor, Grand Walk Mall, Ferozepur Road, Ludhiana, Punjab, 141012, India",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Ludhiana",
-"India",
-"Ludhiana",
-"IDP CD IELTS Test Centre Tej Complex, 984/2, Opp. Passport Office, Link Road, Ludhiana",
 "Available"
 ],
 [
@@ -5911,59 +5971,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP Mumbai (Lower Parel)",
-"India",
-"Mumbai",
-"IDP CD IELTS Test Centre The Learning Galaxy, 8th Floor, Urmi Estate Lower Parel, Mumbai 400013, India",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Mumbai",
-"India",
-"Mumbai",
-"Prometric Testing Pvt Ltd, 6Th Floor,Techniplex1 (Gate No.2),Goregaon(W), Mumbai,",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Mumbai",
-"India",
-"Mumbai",
-"Kanakia Wall Street , A wing ,Unit No 003 , ground floor , Next to western express Highway, Chakala Andheri-kurla road , Hanuman Nagar , Andheri East Mumbai Maharashtra 400093",
-"Available"
-],
-[
-"PSI",
-"Mumbai - The English Advantage Mumbai",
-"India",
-"Mumbai",
-"503 Synergy Kachpada Nr Hotel Khwaishh Presidency, Malad, W Mumbai",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Mumbai - Learning Galaxy",
-"India",
-"Mumbai",
-"The Learning Galaxy, 8th Floor, Urmi Estate, Lower Parel, Mumbai, 400013",
-"Available"
-],
-[
 "Pearson",
 "Pearson Professional Centers-Mumbai",
 "India",
 "Mumbai",
 "Building No.9, 1st Floor, Solitaire Corporate Park,167 Andheri, J B Nagar Link Rd,Chakala,Andheri(East) Mumbai, 400093",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Mumbai - West End",
-"India",
-"Mumbai",
-"West End, Opp Bombay hospital, 45 New Marine Lines, Mumbai - 400020",
 "Available"
 ],
 [
@@ -5975,11 +5987,59 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"IDP Mumbai (Lower Parel)",
+"India",
+"Mumbai",
+"IDP CD IELTS Test Centre The Learning Galaxy, 8th Floor, Urmi Estate Lower Parel, Mumbai 400013, India",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Mumbai",
+"India",
+"Mumbai",
+"Kanakia Wall Street , A wing ,Unit No 003 , ground floor , Next to western express Highway, Chakala Andheri-kurla road , Hanuman Nagar , Andheri East Mumbai Maharashtra 400093",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Mumbai - Learning Galaxy",
+"India",
+"Mumbai",
+"The Learning Galaxy, 8th Floor, Urmi Estate, Lower Parel, Mumbai, 400013",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Mumbai - West End",
+"India",
+"Mumbai",
+"West End, Opp Bombay hospital, 45 New Marine Lines, Mumbai - 400020",
+"Available"
+],
+[
 "PSI",
 "Mumbai - Span Labs",
 "India",
 "Mumbai",
 "B209-210, Sagar Tech Plaza, Opp. Hotel Chakra, Sakinaka, Andheri East, 400072",
+"Available"
+],
+[
+"PSI",
+"Mumbai - The English Advantage Mumbai",
+"India",
+"Mumbai",
+"503 Synergy Kachpada Nr Hotel Khwaishh Presidency, Malad, W Mumbai",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Mumbai",
+"India",
+"Mumbai",
+"Prometric Testing Pvt Ltd, 6Th Floor,Techniplex1 (Gate No.2),Goregaon(W), Mumbai,",
 "Available"
 ],
 [
@@ -6015,11 +6075,27 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC New Delhi - Regus",
+"LanguageCert",
+"LC – New Delhi",
 "India",
 "New Delhi",
-"British Council, Regus , Level S-2 American Plaza (near EROS Hotel),Nehru Place , New Delhi ,110019",
+"2nd Floor, 94/2, Block A, Wazirpur Industrial Area, Ashok Viha, New Delhi, India",
+"Available"
+],
+[
+"Pearson",
+"Pearson Professional Centers-New Delhi,",
+"India",
+"New Delhi",
+"302/305, Ashoko Estate, 24, Barakhamba Road New Delhi, 110001",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP New Delhi",
+"India",
+"New Delhi",
+"International Trade Tower, Unit No. 313, 3rd Floor, F-Block Nehru Place, New Delhi - 110019",
 "Available"
 ],
 [
@@ -6028,6 +6104,22 @@
 "India",
 "New Delhi",
 "Westend Mall Office No 502 Floor 6th Jananakpuri, New Delhi, India 110058",
+"Available"
+],
+[
+"PSI",
+"New Delhi - Trainotrack Solution Private Limited",
+"India",
+"New Delhi",
+"A-48, Phase-2, Mangol Puri Industrial Area, Pitampura New Delhi - 110034, India",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC New Delhi - Regus",
+"India",
+"New Delhi",
+"British Council, Regus , Level S-2 American Plaza (near EROS Hotel),Nehru Place , New Delhi ,110019",
 "Available"
 ],
 [
@@ -6040,10 +6132,18 @@
 ],
 [
 "PSI",
-"New Delhi - Trainotrack Solution Private Limited",
+"New Delhi - Signature Visas",
 "India",
 "New Delhi",
-"A-48, Phase-2, Mangol Puri Industrial Area, Pitampura New Delhi - 110034, India",
+"E-249, 3rd Floor, Subedar Bhawan, Nelson Mandela Road, Munirka, New Delhi – 110067",
+"Available"
+],
+[
+"PSI",
+"New Delhi - OSS Education (OPC) PVT LTD.",
+"India",
+"New Delhi",
+"2nd Floor, 94/2, Block A, Wazirpur Industrial Area, Ashok Vihar, Delhi, 110052",
 "Available"
 ],
 [
@@ -6064,58 +6164,10 @@
 ],
 [
 "PSI",
-"New Delhi - OSS Education (OPC) PVT LTD.",
-"India",
-"New Delhi",
-"2nd Floor, 94/2, Block A, Wazirpur Industrial Area, Ashok Vihar, Delhi, 110052",
-"Available"
-],
-[
-"LanguageCert",
-"LC – New Delhi",
-"India",
-"New Delhi",
-"2nd Floor, 94/2, Block A, Wazirpur Industrial Area, Ashok Viha, New Delhi, India",
-"Available"
-],
-[
-"Pearson",
-"Pearson Professional Centers-New Delhi,",
-"India",
-"New Delhi",
-"302/305, Ashoko Estate, 24, Barakhamba Road New Delhi, 110001",
-"Available"
-],
-[
-"PSI",
-"New Delhi - Signature Visas",
-"India",
-"New Delhi",
-"E-249, 3rd Floor, Subedar Bhawan, Nelson Mandela Road, Munirka, New Delhi – 110067",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP New Delhi",
-"India",
-"New Delhi",
-"International Trade Tower, Unit No. 313, 3rd Floor, F-Block Nehru Place, New Delhi - 110019",
-"Available"
-],
-[
-"PSI",
 "Noida - Softcrayons Tech Solution PVT. LTD.",
 "India",
 "Noida",
 "C-6 (First Floor) Sector 2 near Sector 15 Metro Station Noida, Uttar Pradesh, 201301, India",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP NOIDA",
-"India",
-"Noida",
-"IDP CD IELTS Test Centre Som Datt Tower, 602 (Right Side),K-2, Sector 18, Noida, UP - 201303, India",
 "Available"
 ],
 [
@@ -6124,6 +6176,14 @@
 "India",
 "Noida",
 "Ground floor, 1A/1,, S.B. Towers,, Sector 16A, Noida, 201301",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP NOIDA",
+"India",
+"Noida",
+"IDP CD IELTS Test Centre Som Datt Tower, 602 (Right Side),K-2, Sector 18, Noida, UP - 201303, India",
 "Available"
 ],
 [
@@ -6151,19 +6211,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP Pune",
-"India",
-"Pune",
-"City Point Building 5th Floor, Above Mainland China Dhole Patil Road Near Boat Club Pune - 411001",
-"Available"
-],
-[
 "PSI",
 "Pune - Certview Technologies Pvt Ltd",
 "India",
 "Pune",
 "Shoppers Orbit, Wing A, 2nd Floor, Office No 203,Above LG Showroom,Near Domino Pizza, Vishrantwadi, 411015",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Pune",
+"India",
+"Pune",
+"City Point Building 5th Floor, Above Mainland China Dhole Patil Road Near Boat Club Pune - 411001",
 "Available"
 ],
 [
@@ -6175,19 +6235,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP Rajkot-Nana Mauva Circle",
-"India",
-"Rajkot",
-"IDP CD IELTS Test Centre 103-104, Block A, M-Floor, Om Decora 9 Square, Nana Mauva Main Road, Opp Silver Heights, Nr Nana Mauva Circle, Rajkot - 360005",
-"Available"
-],
-[
 "PSI",
 "Rajkot - Foreign English Tests Capital",
 "India",
 "Rajkot",
 "10, Dhanrajni Complex, Dr. Yagnik Road, near Imperial Palace, Rajkot",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Rajkot-Nana Mauva Circle",
+"India",
+"Rajkot",
+"IDP CD IELTS Test Centre 103-104, Block A, M-Floor, Om Decora 9 Square, Nana Mauva Main Road, Opp Silver Heights, Nr Nana Mauva Circle, Rajkot - 360005",
 "Available"
 ],
 [
@@ -6247,11 +6307,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP Vadodara",
+"PSI",
+"Vadodara - Think Overseas",
 "India",
 "Vadodara",
-"IDP CD IELTS Test Centre 304, 3rd Floor, Golden Icon, Chakli Circle, Vadodara-390007 Landmark - Opp. Income Tax office, India",
+"301 ANNAPURNA COMPLEX, OPP MAKARAPURA POLICE STATION, B/S AANGAN TOWER, MANJALPUR, VADODARA, GUJARAT, 390 004.",
 "Available"
 ],
 [
@@ -6271,11 +6331,11 @@
 "Available"
 ],
 [
-"PSI",
-"Vadodara - Think Overseas",
+"IELTS SELT Consortium",
+"IDP Vadodara",
 "India",
 "Vadodara",
-"301 ANNAPURNA COMPLEX, OPP MAKARAPURA POLICE STATION, B/S AANGAN TOWER, MANJALPUR, VADODARA, GUJARAT, 390 004.",
+"IDP CD IELTS Test Centre 304, 3rd Floor, Golden Icon, Chakli Circle, Vadodara-390007 Landmark - Opp. Income Tax office, India",
 "Available"
 ],
 [
@@ -6307,7 +6367,7 @@
 "Visakhapatnam - EranKEY IT Services",
 "India",
 "Visakhapatnam",
-"47-3-36/8, 5F- 501, Tribhuvanam, Nehru Bazar Road, Dwarakanagar, Behind Hotel Diamond Pearl, Visakhapatnam - 530016, Andhra Pradesh, India",
+"D.No: 45-40-43/1, G4, Abid Nagar, Akkayyapalem Main Rd, Akkayyapalem, Visakhapatnam, Andhra Pradesh 530016",
 "Available"
 ],
 [
@@ -6315,7 +6375,7 @@
 "Visakhapatnam - EranKEY IT Services",
 "India",
 "Visakhapatnam",
-"D.No: 45-40-43/1, G4, Abid Nagar, Akkayyapalem Main Rd, Akkayyapalem, Visakhapatnam, Andhra Pradesh 530016",
+"47-3-36/8, 5F- 501, Tribhuvanam, Nehru Bazar Road, Dwarakanagar, Behind Hotel Diamond Pearl, Visakhapatnam - 530016, Andhra Pradesh, India",
 "Available"
 ],
 [
@@ -6328,10 +6388,26 @@
 ],
 [
 "IELTS SELT Consortium",
+"BC Jakarta - Office",
+"Indonesia",
+"Jakarta",
+"British Council Office 8 Building, Ninth Floor Sudirman Central Business District (SCBD), Lot. 28 Jl. Jend. Sudirman Kav. 52 – 53 (Jl. Senopati Raya No.8B) Jakarta 12190 Indonesia",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "IDP South Jakarta",
 "Indonesia",
 "Jakarta",
 "Jl. Arteri Pondok Indah No.17B 12, RT.12/RW. 9, Kebayoran Lama Selatan, Kec. Kebayoran Lama, Jakarta Selatan, Jakarta",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Jakarta",
+"Indonesia",
+"Jakarta",
+"The Indonesia Int'L Educ.Foundation, Menara Imperium 28Th Floor Suite B, Jakarta, 12980",
 "Available"
 ],
 [
@@ -6351,22 +6427,6 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Jakarta",
-"Indonesia",
-"Jakarta",
-"The Indonesia Int'L Educ.Foundation, Menara Imperium 28Th Floor Suite B, Jakarta, 12980",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Jakarta - Office",
-"Indonesia",
-"Jakarta",
-"British Council Office 8 Building, Ninth Floor Sudirman Central Business District (SCBD), Lot. 28 Jl. Jend. Sudirman Kav. 52 – 53 (Jl. Senopati Raya No.8B) Jakarta 12190 Indonesia",
-"Available"
-],
-[
 "Pearson",
 "IALF",
 "Indonesia",
@@ -6379,7 +6439,7 @@
 "Irsafam",
 "Iran",
 "Tehran",
-"Unit 2, No 17, Next to Soheil shopping center, Mirzapoor St, Shariati St, Tehran",
+"No 4 37 East Alley, Alvand St, Argentina Sq, Tehran",
 "Available"
 ],
 [
@@ -6387,15 +6447,7 @@
 "Irsafam",
 "Iran",
 "Tehran",
-"No 4 37 East Alley, Alvand St, Argentina Sq, Tehran",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Imam Jaafar Alsadiq University - IJSU",
-"Iraq",
-"Baghdad",
-"Baghdad-AlQahira- infront of the Ministry Labour and Social Affairs, Iraq",
+"Unit 2, No 17, Next to Soheil shopping center, Mirzapoor St, Shariati St, Tehran",
 "Available"
 ],
 [
@@ -6404,6 +6456,14 @@
 "Iraq",
 "Baghdad",
 "No. 203, 2ND Floor, Al Mahata Building, Outer Al Karrada, Baghdad, Iraq",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"Imam Jaafar Alsadiq University - IJSU",
+"Iraq",
+"Baghdad",
+"Baghdad-AlQahira- infront of the Ministry Labour and Social Affairs, Iraq",
 "Available"
 ],
 [
@@ -6439,14 +6499,6 @@
 "Available"
 ],
 [
-"PSI",
-"Sulaimani - Interchange Institute",
-"Iraq",
-"Sulaymaniyah",
-"Interchange institute, Twi Malik Street, Sulaimani, Iraqi Kurdistan region, Iraq. 46001",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Sulaymaniyah",
 "Iraq",
@@ -6455,11 +6507,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Dublin",
-"Ireland",
-"Dublin",
-"Centre of English Studies, Dame Court 15/16, Dublin 2",
+"PSI",
+"Sulaimani - Interchange Institute",
+"Iraq",
+"Sulaymaniyah",
+"Interchange institute, Twi Malik Street, Sulaimani, Iraqi Kurdistan region, Iraq. 46001",
 "Available"
 ],
 [
@@ -6471,11 +6523,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"Dublin, Ireland",
+"IELTS SELT Consortium",
+"BC Dublin",
 "Ireland",
 "Dublin",
-"Suite 1A, Level One, One Custom House Plaza, IFSC, Dublin CO Dublin D01 C2C5, Ireland",
+"Centre of English Studies, Dame Court 15/16, Dublin 2",
 "Available"
 ],
 [
@@ -6484,6 +6536,22 @@
 "Ireland",
 "Dublin",
 "31 Marlborough St, North City, Dublin 1, Ireland, D01 FR90",
+"Available"
+],
+[
+"LanguageCert",
+"Dublin, Ireland",
+"Ireland",
+"Dublin",
+"Suite 1A, Level One, One Custom House Plaza, IFSC, Dublin CO Dublin D01 C2C5, Ireland",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"British Council Isle of Man",
+"Isle of Man",
+"Douglas",
+"MPES (Manx Professional & Educational Services Limited), 41-45 Duke St, Douglas, Isle of Man, IM1 2SE",
 "Available"
 ],
 [
@@ -6503,11 +6571,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"British Council Isle of Man",
-"Isle of Man",
-"Douglas",
-"MPES (Manx Professional & Educational Services Limited), 41-45 Duke St, Douglas, Isle of Man, IM1 2SE",
+"PSI",
+"Tel Aviv - Unitraining",
+"Israel",
+"Tel Aviv",
+"3rd Floor , 9, Ahad Ha'Am Street, Tel Aviv Migdal shalom, 6525101",
 "Available"
 ],
 [
@@ -6516,14 +6584,6 @@
 "Israel",
 "Tel Aviv",
 "Ramat Gan College, 87 Pinchas Ruttenberg Street, Tel Aviv, 52175",
-"Available"
-],
-[
-"PSI",
-"Tel Aviv - Unitraining",
-"Israel",
-"Tel Aviv",
-"3rd Floor , 9, Ahad Ha'Am Street, Tel Aviv Migdal shalom, 6525101",
 "Available"
 ],
 [
@@ -6559,6 +6619,14 @@
 "Available"
 ],
 [
+"PSI",
+"Milano - BLC Exams Center",
+"Italy",
+"Milan",
+"Via Policarpo Petrocchi, 44 Laboratorio 1 (piano terra) Milano, CAP 20127",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "BC Milan",
 "Italy",
@@ -6576,18 +6644,10 @@
 ],
 [
 "PSI",
-"Milano - BLC Exams Center",
-"Italy",
-"Milan",
-"Via Policarpo Petrocchi, 44 Laboratorio 1 (piano terra) Milano, CAP 20127",
-"Available"
-],
-[
-"LanguageCert",
-"Rome",
+"Rome - Security Solutions Consultants Srl",
 "Italy",
 "Rome",
-"Edubp Srl., Via Mosca, 45 Rome, 00142 ITALY",
+"Via Luigi Lilio, 62, Rome 00142",
 "Available"
 ],
 [
@@ -6599,11 +6659,11 @@
 "Available"
 ],
 [
-"PSI",
-"Rome - Security Solutions Consultants Srl",
+"LanguageCert",
+"Rome",
 "Italy",
 "Rome",
-"Via Luigi Lilio, 62, Rome 00142",
+"Edubp Srl., Via Mosca, 45 Rome, 00142 ITALY",
 "Available"
 ],
 [
@@ -6631,14 +6691,6 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"Graduate School of Management",
-"Ivory Coast",
-"Abidjian",
-"Cocody, Riviera Palmeraie, Rue I 222, Pharmacie Marie-Esther, 26 BP 755 Abidjan 26, Ivory Coast",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Abidjan",
 "Ivory Coast",
@@ -6647,19 +6699,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Kingston",
-"Jamaica",
-"Kingston",
-"Overseas Examination Commission, Classroom 3, 6 Manhattan Road",
-"Available"
-],
-[
-"Pearson",
-"Overseas Examinations Commission",
-"Jamaica",
-"Kingston",
-"2A PICCADILLY ROAD, Kingston,",
+"IELTS SELT Consortium",
+"Graduate School of Management",
+"Ivory Coast",
+"Abidjian",
+"Cocody, Riviera Palmeraie, Rue I 222, Pharmacie Marie-Esther, 26 BP 755 Abidjan 26, Ivory Coast",
 "Available"
 ],
 [
@@ -6671,11 +6715,27 @@
 "Available"
 ],
 [
+"Pearson",
+"Overseas Examinations Commission",
+"Jamaica",
+"Kingston",
+"2A PICCADILLY ROAD, Kingston,",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "Kingston - Overseas Exams Commission",
 "Jamaica",
 "Kingston",
 "6, 5 Manhattan Rd, Kingston, Jamaica",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Kingston",
+"Jamaica",
+"Kingston",
+"Overseas Examination Commission, Classroom 3, 6 Manhattan Road",
 "Available"
 ],
 [
@@ -6695,14 +6755,6 @@
 "Available"
 ],
 [
-"Pearson",
-"Pearson Professional Centers-Osaka, Japan",
-"Japan",
-"Osaka",
-"12F Osaka Dai-Ichi Seimei Bldg,, 1-8-17 Umeda, Kita-ku Osaka, 530-0001",
-"Available"
-],
-[
 "PSI",
 "Osaka - Osaka Ekimae Test Center",
 "Japan",
@@ -6711,11 +6763,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC - Eiken Osaka",
+"Pearson",
+"Pearson Professional Centers-Osaka, Japan",
 "Japan",
 "Osaka",
-"4th Floor of Dojima Avanza, 1-6-20 Dojima, Kita-ku, Osaka-shi, Osaka-fu, Zip Code: 530-0003, Japan",
+"12F Osaka Dai-Ichi Seimei Bldg,, 1-8-17 Umeda, Kita-ku Osaka, 530-0001",
 "Available"
 ],
 [
@@ -6727,11 +6779,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Tokyo",
+"IELTS SELT Consortium",
+"BC - Eiken Osaka",
 "Japan",
-"Tokyo",
-"Ochanomizu Sola City Academia 5F, 4-6 Kanda Surugadai Chiyoda-Ku, Tokyo, 101-0062",
+"Osaka",
+"4th Floor of Dojima Avanza, 1-6-20 Dojima, Kita-ku, Osaka-shi, Osaka-fu, Zip Code: 530-0003, Japan",
 "Available"
 ],
 [
@@ -6751,6 +6803,14 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - Tokyo",
+"Japan",
+"Tokyo",
+"Ochanomizu Sola City Academia 5F, 4-6 Kanda Surugadai Chiyoda-Ku, Tokyo, 101-0062",
+"Available"
+],
+[
 "Pearson",
 "Pearson Professional Centers-Shinjuku, Japan",
 "Japan",
@@ -6767,14 +6827,6 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Jersey",
-"Jersey",
-"St Saviour",
-"Highlands College, Highlands Lane, St Saviour, Jersey JE1 1HL",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Jersey",
 "Jersey",
@@ -6783,19 +6835,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Amman",
-"Jordan",
-"Amman",
-"Amideast, 1St Floor ,Building No. C8, Princess Basma Street, Wadi Abdoon, Amman",
-"Available"
-],
-[
-"PSI",
-"Amman - TLScontact Visa Application Centre",
-"Jordan",
-"Amman",
-"Husseini Building, Zahran Street between 7th and 8th Circle Eigth Floor, Amman 11821",
+"IELTS SELT Consortium",
+"BC Jersey",
+"Jersey",
+"St Saviour",
+"Highlands College, Highlands Lane, St Saviour, Jersey JE1 1HL",
 "Available"
 ],
 [
@@ -6807,11 +6851,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Amman",
+"PSI",
+"Amman - Talal Abu Ghazaleh Proctored Testing Centers (TAGIMETRIC)",
 "Jordan",
 "Amman",
-"British Council, Building 39B Rainbow Street, off First Circle, Amman, Jordan",
+"Mecca Street Building No. 104, Um Uthaina, Amman",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Amman",
+"Jordan",
+"Amman",
+"Amideast, 1St Floor ,Building No. C8, Princess Basma Street, Wadi Abdoon, Amman",
 "Available"
 ],
 [
@@ -6824,18 +6876,10 @@
 ],
 [
 "PSI",
-"Amman - OmniPlan",
+"Amman - TLScontact Visa Application Centre",
 "Jordan",
 "Amman",
-"Daheyat al rasheed, Wifak street 94, Amman",
-"Available"
-],
-[
-"PSI",
-"Amman - The Oval International Academy",
-"Jordan",
-"Amman",
-"2nd Floor, Kokash Center, Kiswa street, Al-Rabieh, Amman",
+"Husseini Building, Zahran Street between 7th and 8th Circle Eigth Floor, Amman 11821",
 "Available"
 ],
 [
@@ -6848,10 +6892,26 @@
 ],
 [
 "PSI",
-"Amman - Talal Abu Ghazaleh Proctored Testing Centers (TAGIMETRIC)",
+"Amman - The Oval International Academy",
 "Jordan",
 "Amman",
-"Mecca Street Building No. 104, Um Uthaina, Amman",
+"2nd Floor, Kokash Center, Kiswa street, Al-Rabieh, Amman",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Amman",
+"Jordan",
+"Amman",
+"British Council, Building 39B Rainbow Street, off First Circle, Amman, Jordan",
+"Available"
+],
+[
+"PSI",
+"Amman - OmniPlan",
+"Jordan",
+"Amman",
+"Daheyat al rasheed, Wifak street 94, Amman",
 "Available"
 ],
 [
@@ -6864,14 +6924,6 @@
 ],
 [
 "PSI",
-"Irbid - American British Training Center Academy Company",
-"Jordan",
-"Irbid",
-"Irbid - University Street-Beside Housing Bank, -Alsharairy building, floor 2, 21110",
-"Available"
-],
-[
-"PSI",
 "Irbid - Oval International Academy",
 "Jordan",
 "Irbid",
@@ -6879,19 +6931,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Almaty",
-"Kazakhstan",
-"Almaty",
-"Block A-2, Samal Towers, 97 Zholdasbekov Street, Almaty, Kazakhstan",
+"PSI",
+"Irbid - American British Training Center Academy Company",
+"Jordan",
+"Irbid",
+"Irbid - University Street-Beside Housing Bank, -Alsharairy building, floor 2, 21110",
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP IELTS Kazakhstan",
+"Pearson",
+"M&K Study Centre",
 "Kazakhstan",
 "Almaty",
-"46 Mynbayeva Street, 3rd floor, Almaty, 050057, Kazakhstan",
+"40/1 Baiseitov Street, Almaty, 050013",
 "Available"
 ],
 [
@@ -6903,11 +6955,19 @@
 "Available"
 ],
 [
-"Pearson",
-"M&K Study Centre",
+"IELTS SELT Consortium",
+"IDP IELTS Kazakhstan",
 "Kazakhstan",
 "Almaty",
-"40/1 Baiseitov Street, Almaty, 050013",
+"46 Mynbayeva Street, 3rd floor, Almaty, 050057, Kazakhstan",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Almaty",
+"Kazakhstan",
+"Almaty",
+"Block A-2, Samal Towers, 97 Zholdasbekov Street, Almaty, Kazakhstan",
 "Available"
 ],
 [
@@ -6940,6 +7000,22 @@
 "Kenya",
 "Mombasa",
 "Jaffery Institute of Professional Studies, Vanga Road, Mombasa",
+"Available"
+],
+[
+"Pearson",
+"UNISERV LTD.",
+"Kenya",
+"Nairobi",
+"9th Floor Fortis Tower,Woodvale Grove, Westlands, P.O. Box 56386, Nairobi",
+"Available"
+],
+[
+"PSI",
+"Nairobi - Educare International Limited",
+"Kenya",
+"Nairobi",
+"Ground floor, Madonna House, Westlands rd, Westlands, Nairobi 12830-00400",
 "Available"
 ],
 [
@@ -6991,22 +7067,6 @@
 "Available"
 ],
 [
-"Pearson",
-"UNISERV LTD.",
-"Kenya",
-"Nairobi",
-"9th Floor Fortis Tower,Woodvale Grove, Westlands, P.O. Box 56386, Nairobi",
-"Available"
-],
-[
-"PSI",
-"Nairobi - Educare International Limited",
-"Kenya",
-"Nairobi",
-"Ground floor, Madonna House, Westlands rd, Westlands, Nairobi 12830-00400",
-"Available"
-],
-[
 "PSI",
 "Nairobi - TLScontact Visa Application Centre",
 "Kenya",
@@ -7031,19 +7091,19 @@
 "Available"
 ],
 [
-"PSI",
-"Pristina - UBT Education Center",
-"Kosovo",
-"Pristina",
-"UBT Innovation Campus Lipjan, Pristina, 10000",
-"Available"
-],
-[
 "LanguageCert",
 "LC- Pristina",
 "Kosovo",
 "Pristina",
 "UBT - Higher Education Institution, Ground Level, Lagjja Kalabria, 10000 Pristina,",
+"Available"
+],
+[
+"PSI",
+"Pristina - UBT Education Center",
+"Kosovo",
+"Pristina",
+"UBT Innovation Campus Lipjan, Pristina, 10000",
 "Available"
 ],
 [
@@ -7060,38 +7120,6 @@
 "Kuwait",
 "Hawally",
 "Floor 5 Office 508 Al Rehab Complex, Tunis Street, Hawally, Kuwait",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Kuwait",
-"Kuwait",
-"Kuwait City",
-"AMIDEAST, Dalal Complex 8th Floor, Al Dimna St, 7Ln, Samiya, Entrance through Dalal City Hotel",
-"Available"
-],
-[
-"PSI",
-"Kuwait City - Al-Nahda Modern Institute C/O ITTS",
-"Kuwait",
-"Kuwait City",
-"Farwaniyah-Habib Mnawer Street, Al Doloum Complex, P.O. Box 19048, Code No. 3801",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Kuwait – UKI",
-"Kuwait",
-"Kuwait City",
-"UK International, The View Mall, Mezzanine 1, Salem Al Mubarak Street, Salmiya Block 2, Kuwait",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"ULA EDUCATION SERVICES",
-"Kuwait",
-"Kuwait City",
-"ULA EDUCATION SERVICES, ALSANABEL TOWER-M2-UNIT 61-KUWAIT CITY, Kuwait",
 "Available"
 ],
 [
@@ -7112,10 +7140,42 @@
 ],
 [
 "IELTS SELT Consortium",
+"ULA EDUCATION SERVICES",
+"Kuwait",
+"Kuwait City",
+"ULA EDUCATION SERVICES, ALSANABEL TOWER-M2-UNIT 61-KUWAIT CITY, Kuwait",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Kuwait – UKI",
+"Kuwait",
+"Kuwait City",
+"UK International, The View Mall, Mezzanine 1, Salem Al Mubarak Street, Salmiya Block 2, Kuwait",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "Prime Student Services",
 "Kuwait",
 "Kuwait City",
 "Prime Student Services - 16th Floor at Ahmad Tower, Arabian Gulf Street, Kuwait City, Kuwait",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Kuwait",
+"Kuwait",
+"Kuwait City",
+"AMIDEAST, Dalal Complex 8th Floor, Al Dimna St, 7Ln, Samiya, Entrance through Dalal City Hotel",
+"Available"
+],
+[
+"PSI",
+"Kuwait City - Al-Nahda Modern Institute C/O ITTS",
+"Kuwait",
+"Kuwait City",
+"Farwaniyah-Habib Mnawer Street, Al Doloum Complex, P.O. Box 19048, Code No. 3801",
 "Available"
 ],
 [
@@ -7127,19 +7187,19 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"Ghars Bilingual School",
+"Kuwait",
+"Salmiya",
+"102 Abdullah Bn Masood- Salmiya, Kuwait",
+"Available"
+],
+[
 "PSI",
 "Salmiya - Britain International Academy",
 "Kuwait",
 "Salmiya",
 "Issa Al Qatami Street, Building 34, First floor, Block 10, Salmiya",
-"Available"
-],
-[
-"Pearson",
-"UK International (JnS Education Consultant)",
-"Kuwait",
-"Salmiya",
-"Mezzanine 1, The View Tower, Salem Al Mubarak Street, Block 2, Opposite American University of Kuwait",
 "Available"
 ],
 [
@@ -7151,35 +7211,19 @@
 "Available"
 ],
 [
+"Pearson",
+"UK International (JnS Education Consultant)",
+"Kuwait",
+"Salmiya",
+"Mezzanine 1, The View Tower, Salem Al Mubarak Street, Block 2, Opposite American University of Kuwait",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "Oracle Consultancy Co T/A IDP IELTS Kuwait",
 "Kuwait",
 "Salmiya",
 "Floor 9, LAB B,C & D, Dalal Complex, Salem Mubarak Street, Salmiya, Kuwait",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Ghars Bilingual School",
-"Kuwait",
-"Salmiya",
-"102 Abdullah Bn Masood- Salmiya, Kuwait",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Academia Education Center",
-"Kyrgyzstan",
-"Bishkek",
-"11 Tabyshaliev Street, Bishkek 720005, Kyrgyzstan",
-"Available"
-],
-[
-"Pearson",
-"Learning World Ltd.",
-"Kyrgyzstan",
-"Bishkek",
-"204 Abdrakhmanov Street, 3rd floor, Bishkek, 720040, Kyrgyzstan",
 "Available"
 ],
 [
@@ -7191,19 +7235,27 @@
 "Available"
 ],
 [
+"Pearson",
+"Learning World Ltd.",
+"Kyrgyzstan",
+"Bishkek",
+"204 Abdrakhmanov Street, 3rd floor, Bishkek, 720040, Kyrgyzstan",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"Academia Education Center",
+"Kyrgyzstan",
+"Bishkek",
+"11 Tabyshaliev Street, Bishkek 720005, Kyrgyzstan",
+"Available"
+],
+[
 "PSI",
 "Bishkek - National Information Technology Center",
 "Kyrgyzstan",
 "Bishkek",
 "265a, Chuy Avenue, Bishkek, Kyrgyz Republic, zip code: 720071",
-"Available"
-],
-[
-"Pearson",
-"Duc Anh Overseas - Laos",
-"Laos",
-"Vientiane",
-"4th Floor, lconic Building, Phonxay Village, Saysettha District, Vientiane Capital, 01000, Laos",
 "Available"
 ],
 [
@@ -7215,11 +7267,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Riga",
+"Pearson",
+"Duc Anh Overseas - Laos",
+"Laos",
+"Vientiane",
+"4th Floor, lconic Building, Phonxay Village, Saysettha District, Vientiane Capital, 01000, Laos",
+"Available"
+],
+[
+"LanguageCert",
+"LC – Riga",
 "Latvia",
 "Riga",
-"Baltic Council for International Education, 33/35 Gertrudes str., Riga LV1011, Latvia",
+"Audēju iela 15, Centra rajons, Riga, Latvia, LV 1050",
 "Available"
 ],
 [
@@ -7231,11 +7291,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC – Riga",
+"IELTS SELT Consortium",
+"BC Riga",
 "Latvia",
 "Riga",
-"Audēju iela 15, Centra rajons, Riga, Latvia, LV 1050",
+"Baltic Council for International Education, 33/35 Gertrudes str., Riga LV1011, Latvia",
 "Available"
 ],
 [
@@ -7248,10 +7308,18 @@
 ],
 [
 "PSI",
-"Beirut - British Languages and Cultures",
+"Beirut - Australian Educational Services",
 "Lebanon",
 "Beirut",
-"El Ikhlas Street, Habor Bulding,From Marmikheal Church Go To I, Facing Police Station 1st Floor Habor Bulding, Beirut",
+"1st Floor, IDP Education Building, Sadat Street, Hamra Beirut",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Lebanon - ALLC",
+"Lebanon",
+"Beirut",
+"ALLC International House Beirut, Sin El Fil, Confidence Center, 7th floor Dimitri Hayeck Street, Beirut",
 "Available"
 ],
 [
@@ -7264,10 +7332,10 @@
 ],
 [
 "PSI",
-"Beirut - Australian Educational Services",
+"Beirut - British Languages and Cultures",
 "Lebanon",
 "Beirut",
-"1st Floor, IDP Education Building, Sadat Street, Hamra Beirut",
+"El Ikhlas Street, Habor Bulding,From Marmikheal Church Go To I, Facing Police Station 1st Floor Habor Bulding, Beirut",
 "Available"
 ],
 [
@@ -7292,14 +7360,6 @@
 "Lebanon",
 "Beirut",
 "IDP EDUCATION BUILDING, SADAT STREET, HAMRA, BEIRUT",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Lebanon - ALLC",
-"Lebanon",
-"Beirut",
-"ALLC International House Beirut, Sin El Fil, Confidence Center, 7th floor Dimitri Hayeck Street, Beirut",
 "Available"
 ],
 [
@@ -7335,19 +7395,19 @@
 "Available"
 ],
 [
-"Pearson",
-"Ames Education",
-"Lithuania",
-"Vilnius",
-"Naugarduko str. 3 Vilnius, LT-01309, Lithuania",
-"Available"
-],
-[
 "PSI",
 "Vilnius - AMES Education Ltd.",
 "Lithuania",
 "Vilnius",
 "Naugarduko street 3, LT-01309, Vilnius",
+"Available"
+],
+[
+"Pearson",
+"Ames Education",
+"Lithuania",
+"Vilnius",
+"Naugarduko str. 3 Vilnius, LT-01309, Lithuania",
 "Available"
 ],
 [
@@ -7383,19 +7443,19 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - Antananarivo",
+"Madagascar",
+"Antananarivo",
+"Madagascar Professional Training Centre, Lot C, 117 BIS Andranomena, 101",
+"Available"
+],
+[
 "PSI",
 "Antananarivo - Madagascar Professional Training Centre",
 "Madagascar",
 "Antananarivo",
 "LOT C 117 BIS ANDRANOMENA, 101 ANTANANARIVO",
-"Available"
-],
-[
-"PSI",
-"Antananarivo - ECCS",
-"Madagascar",
-"Antananarivo",
-"20 Immeuble IBC (Ivandry Business Center), Antananarivo",
 "Available"
 ],
 [
@@ -7407,11 +7467,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Antananarivo",
+"PSI",
+"Antananarivo - ECCS",
 "Madagascar",
 "Antananarivo",
-"Madagascar Professional Training Centre, Lot C, 117 BIS Andranomena, 101",
+"20 Immeuble IBC (Ivandry Business Center), Antananarivo",
 "Available"
 ],
 [
@@ -7423,6 +7483,14 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - Blantyre",
+"Malawi",
+"Blantyre",
+"Plot No BW790, Off Presidential Drive, Namiwawa, Blantyre, 312213",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "BC Blantyre",
 "Malawi",
@@ -7431,11 +7499,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Blantyre",
+"PSI",
+"Lilongwe - Sparc Systems",
 "Malawi",
-"Blantyre",
-"Plot No BW790, Off Presidential Drive, Namiwawa, Blantyre, 312213",
+"Lilongwe",
+"Sparc Complex ,Plot No 13/133,City Center, P.O. BOX 30834, Lilongwe",
 "Available"
 ],
 [
@@ -7463,14 +7531,6 @@
 "Available"
 ],
 [
-"PSI",
-"Lilongwe - Sparc Systems",
-"Malawi",
-"Lilongwe",
-"Sparc Complex ,Plot No 13/133,City Center, P.O. BOX 30834, Lilongwe",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Jakarta",
 "Malaysia",
@@ -7488,34 +7548,18 @@
 ],
 [
 "IELTS SELT Consortium",
+"BC Kuala Lumpur - Classroom",
+"Malaysia",
+"Kuala Lumpur",
+"Classroom 1-20, West Block, Wisma Golden Eagle Realty, Jalan Ampang, 50450 Kuala Lumpur, Malaysia",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "BC Kuala Lumpur - Exam Hall",
 "Malaysia",
 "Kuala Lumpur",
 "2nd Floor, South Block Wisma Golden Eagle Realty, 142C Jalan Ampang, 50450 Kuala Lumpur, Malaysia",
-"Available"
-],
-[
-"Pearson",
-"AUG Student Services",
-"Malaysia",
-"Kuala Lumpur",
-"8, Jalan SS15/8, Kuala Lumpur",
-"Available"
-],
-[
-"Pearson",
-"Pearson Professional Centers-Kuala Lumpur",
-"Malaysia",
-"Kuala Lumpur",
-"Level 2 (Room 2.09 & 2.10), Bangunan AICB, No. 10, Jalan Dato 'Onn, Kuala Lumpur, 50480, Malaysia",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Kuala Lumpur",
-"Malaysia",
-"Kuala Lumpur",
-"Prometric Testing Center, Suite 2-1-04, Level 1, Wisma E&C, Kuala Lumpur, 50490",
 "Available"
 ],
 [
@@ -7527,11 +7571,27 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Kuala Lumpur - Classroom",
+"LanguageCert",
+"LC - Kuala Lumpur",
 "Malaysia",
 "Kuala Lumpur",
-"Classroom 1-20, West Block, Wisma Golden Eagle Realty, Jalan Ampang, 50450 Kuala Lumpur, Malaysia",
+"Prometric Testing Center, Suite 2-1-04, Level 1, Wisma E&C, Kuala Lumpur, 50490",
+"Available"
+],
+[
+"Pearson",
+"Pearson Professional Centers-Kuala Lumpur",
+"Malaysia",
+"Kuala Lumpur",
+"Level 2 (Room 2.09 & 2.10), Bangunan AICB, No. 10, Jalan Dato 'Onn, Kuala Lumpur, 50480, Malaysia",
+"Available"
+],
+[
+"Pearson",
+"AUG Student Services",
+"Malaysia",
+"Kuala Lumpur",
+"8, Jalan SS15/8, Kuala Lumpur",
 "Available"
 ],
 [
@@ -7575,6 +7635,14 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"Inter Education Consult (IEC)",
+"Malaysia",
+"Sabah",
+"987, Lrg Jering 2, Sunny Garden, 88300 Kota Kinabalu, Sabah, Malaysia",
+"Available"
+],
+[
 "LanguageCert",
 "LC – Sabah",
 "Malaysia",
@@ -7588,14 +7656,6 @@
 "Malaysia",
 "Sabah",
 "987, Lorong Jering 2, Sunny Garden, Mile 1.5 Jalan Tuaran, 88300, Kota Kinabalu, Sabah, Malaysia",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Inter Education Consult (IEC)",
-"Malaysia",
-"Sabah",
-"987, Lrg Jering 2, Sunny Garden, 88300 Kota Kinabalu, Sabah, Malaysia",
 "Available"
 ],
 [
@@ -7672,18 +7732,18 @@
 ],
 [
 "IELTS SELT Consortium",
-"IDP Education Port Louis",
-"Mauritius",
-"Port Louis",
-"1st Floor Ken Lee Building, 20 Edith Cavell Street, Port Louis",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "British Council Mauritius",
 "Mauritius",
 "Port Louis",
 "Lexcorp Training Institute, 3rd Floor, IKS Building, Cnr. Seeneevassen & Farquhar, Port Louis, Mauritius",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Education Port Louis",
+"Mauritius",
+"Port Louis",
+"1st Floor Ken Lee Building, 20 Edith Cavell Street, Port Louis",
 "Available"
 ],
 [
@@ -7711,6 +7771,22 @@
 "Available"
 ],
 [
+"PSI",
+"Miguel Hildaldo - Soluciones Integrales en Capacitacion S.A. de C.V.",
+"Mexico",
+"Mexico City",
+"Bosque de Duraznos 65 Int. 601A, Bosques de las Lomas, Miguel Hadalgo, 11700",
+"Available"
+],
+[
+"PSI",
+"Mexico - ZoeIT Training Center",
+"Mexico",
+"Mexico City",
+"World Trade Center Mexico, Montecito 38 piso 37 of. 32, Col Napoles, Alcaldia Benito Juarez, Mexico CDMX CP 03810",
+"Available"
+],
+[
 "Pearson",
 "Pearson Professional Centers-Mexico City, Mexico",
 "Mexico",
@@ -7727,11 +7803,11 @@
 "Available"
 ],
 [
-"PSI",
-"Miguel Hildaldo - Soluciones Integrales en Capacitacion S.A. de C.V.",
+"IELTS SELT Consortium",
+"International House Mexico City",
 "Mexico",
 "Mexico City",
-"Bosque de Duraznos 65 Int. 601A, Bosques de las Lomas, Miguel Hadalgo, 11700",
+"Ometusco 35, 201 Col. Hipodromo Condesa, Mexico City, Mexico(RWL + Sp+LS)",
 "Available"
 ],
 [
@@ -7748,22 +7824,6 @@
 "Mexico",
 "Mexico City",
 "British Council Mexico, Lope de Vega 316, Col. Chapultepec Morales, Miguel Hidalgo, 11560, CDMX",
-"Available"
-],
-[
-"PSI",
-"Mexico - ZoeIT Training Center",
-"Mexico",
-"Mexico City",
-"World Trade Center Mexico, Montecito 38 piso 37 of. 32, Col Napoles, Alcaldia Benito Juarez, Mexico CDMX CP 03810",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"International House Mexico City",
-"Mexico",
-"Mexico City",
-"Ometusco 35, 201 Col. Hipodromo Condesa, Mexico City, Mexico(RWL + Sp+LS)",
 "Available"
 ],
 [
@@ -7807,19 +7867,19 @@
 "Available"
 ],
 [
-"PSI",
-"Podgorica - ZOPT",
-"Montenegro",
-"Podgorica",
-"Dr.Vukašina Markovića 122, Podgorica",
-"Available"
-],
-[
 "Pearson",
 "Interactive d.o.o",
 "Montenegro",
 "Podgorica",
 "Djoka Mirasevica 82, Blok 9, Podgorica, 81000",
+"Available"
+],
+[
+"PSI",
+"Podgorica - ZOPT",
+"Montenegro",
+"Podgorica",
+"Dr.Vukašina Markovića 122, Podgorica",
 "Available"
 ],
 [
@@ -7847,14 +7907,6 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"Takwin Ennajah Arribat",
-"Morocco",
-"Rabat",
-"1,Angle Rue Benzert et Rue , place piétrie, 3eme etage, plateau 12 et 13, Hassan Rabat, Morocco",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Rabat",
 "Morocco",
@@ -7868,6 +7920,14 @@
 "Morocco",
 "Rabat",
 "Porte Verte, Imm N, 1st Floor, Mahaj Ryad, Hay Ryad, Rabat, 10100",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"Takwin Ennajah Arribat",
+"Morocco",
+"Rabat",
+"1,Angle Rue Benzert et Rue , place piétrie, 3eme etage, plateau 12 et 13, Hassan Rabat, Morocco",
 "Available"
 ],
 [
@@ -7887,19 +7947,19 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC – Maputo",
-"Mozambique",
-"Maputo",
-"International Testing & Training Services Ltd / Centro de Informática da Universidade Eduardo Mondlane, Av. Julius Nyerere 3453, Campus Principal, Maputo, Mozambique",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "BC Mozambique",
 "Mozambique",
 "Maputo",
 "Av. Sociedade de Geografia N.269 ,1st Floor, Hollard Building, Maputo, Mozambique",
+"Available"
+],
+[
+"LanguageCert",
+"LC – Maputo",
+"Mozambique",
+"Maputo",
+"International Testing & Training Services Ltd / Centro de Informática da Universidade Eduardo Mondlane, Av. Julius Nyerere 3453, Campus Principal, Maputo, Mozambique",
 "Available"
 ],
 [
@@ -7920,42 +7980,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"British Council Office Myanmar",
-"Myanmar",
-"Yangon",
-"78 Kannar Rd, Kyauktada, Yangon, 11182, Myanmar",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "BC Yangon",
 "Myanmar",
 "Yangon",
 "Prime Hill Business Centre, 60, Shwedagon Pagoda Road, Dagon Township, Yangon",
-"Available"
-],
-[
-"PSI",
-"Yangon - Linux Lab Company Limited",
-"Myanmar",
-"Yangon",
-"224(A),2nd floor,Salomon Business Center,U Wisara Road,Bahan Township,Yangon",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Yangon",
-"Myanmar",
-"Yangon",
-"RITZ Public Co. LTD, 252/262 Strand Rd, 12th Floor, Classic Strand Condo, Pabedan Township",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Yangon – Junction City",
-"Myanmar",
-"Yangon",
-"Junction City Office Tower, Corner of 27th and Bogyoke Aung San Road, Pabaedan Township, Yangon, Myanmar",
 "Available"
 ],
 [
@@ -7967,11 +7995,35 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - Yangon",
+"Myanmar",
+"Yangon",
+"RITZ Public Co. LTD, 252/262 Strand Rd, 12th Floor, Classic Strand Condo, Pabedan Township",
+"Available"
+],
+[
 "PSI",
-"Windhoek - TLScontact Visa Application Centre",
-"Namibia",
-"Windhoek",
-"Unit 3, Mozart Square Jackson Kaujeua Street, Windhoek",
+"Yangon - Linux Lab Company Limited",
+"Myanmar",
+"Yangon",
+"224(A),2nd floor,Salomon Business Center,U Wisara Road,Bahan Township,Yangon",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Yangon – Junction City",
+"Myanmar",
+"Yangon",
+"Junction City Office Tower, Corner of 27th and Bogyoke Aung San Road, Pabaedan Township, Yangon, Myanmar",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"British Council Office Myanmar",
+"Myanmar",
+"Yangon",
+"78 Kannar Rd, Kyauktada, Yangon, 11182, Myanmar",
 "Available"
 ],
 [
@@ -7983,6 +8035,14 @@
 "Available"
 ],
 [
+"Pearson",
+"Paradise Computer Consultancy Services",
+"Namibia",
+"Windhoek",
+"P O Box 4118, 26 Salk Street, Windhoek West, 9000",
+"Available"
+],
+[
 "PSI",
 "Windhoek - Exedin Training Academy",
 "Namibia",
@@ -7991,11 +8051,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Paradise Computer Consultancy Services",
+"PSI",
+"Windhoek - TLScontact Visa Application Centre",
 "Namibia",
 "Windhoek",
-"P O Box 4118, 26 Salk Street, Windhoek West, 9000",
+"Unit 3, Mozart Square Jackson Kaujeua Street, Windhoek",
 "Available"
 ],
 [
@@ -8031,11 +8091,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Kathmandu",
+"IELTS SELT Consortium",
+"UKVI_CD_Kathmandu",
 "Nepal",
 "Kathmandu",
-"Alfa Beta, 3rd Floor, Alfa Beta Complex, New, Baneshwor, Madan Bhandari Road, Kathmandu, 44600, Nepal",
+"Pashupati Vision Complex, 6th floor, Pinglasthan, Gaushala, Kathmandu",
 "Available"
 ],
 [
@@ -8047,59 +8107,11 @@
 "Available"
 ],
 [
-"PSI",
-"Kathmandu - Real Dreams Educational Consultancy",
-"Nepal",
-"Kathmandu",
-"Simkhada complex (Near New Plaza) - 3rd floor, Putalisadak, Kathmandu, 44600",
-"Available"
-],
-[
-"PSI",
-"Kathmandu - Computer Point",
-"Nepal",
-"Kathmandu",
-"2nd Floor, Jame Market, Ghantaghar, Opposite to Metropolitan Police Office, 44600",
-"Available"
-],
-[
-"Pearson",
-"British Professional College",
-"Nepal",
-"Kathmandu",
-"Trade Tower, Thapathali,, Kathmandu, 44600",
-"Available"
-],
-[
-"Pearson",
-"Alfa Beta Institute Pvt. Ltd",
-"Nepal",
-"Kathmandu",
-"Alfa Beta Complex,1st floor, New Baneshwor, Kathmandu, Bagmati",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Kathmandu",
 "Nepal",
 "Kathmandu",
-"Ground Floor, Dillibazar, height Marg, Kathmandu 44600",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"UKVI_CD_Kathmandu",
-"Nepal",
-"Kathmandu",
-"Pashupati Vision Complex, 6th floor, Pinglasthan, Gaushala, Kathmandu",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Education Nepal Pvt. Ltd.",
-"Nepal",
-"Kathmandu",
-"Metropark Mall, Uttardhoka, Lazimpat, Kathmandu, Nepal",
+"Alfa Beta, 3rd Floor, Alfa Beta Complex, New, Baneshwor, Madan Bhandari Road, Kathmandu, 44600, Nepal",
 "Available"
 ],
 [
@@ -8111,19 +8123,59 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC - Kathmandu",
+"Nepal",
+"Kathmandu",
+"Ground Floor, Dillibazar, height Marg, Kathmandu 44600",
+"Available"
+],
+[
+"PSI",
+"Kathmandu - Real Dreams Educational Consultancy",
+"Nepal",
+"Kathmandu",
+"Simkhada complex (Near New Plaza) - 3rd floor, Putalisadak, Kathmandu, 44600",
+"Available"
+],
+[
+"Pearson",
+"Alfa Beta Institute Pvt. Ltd",
+"Nepal",
+"Kathmandu",
+"Alfa Beta Complex,1st floor, New Baneshwor, Kathmandu, Bagmati",
+"Available"
+],
+[
+"Pearson",
+"British Professional College",
+"Nepal",
+"Kathmandu",
+"Trade Tower, Thapathali,, Kathmandu, 44600",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Education Nepal Pvt. Ltd.",
+"Nepal",
+"Kathmandu",
+"Metropark Mall, Uttardhoka, Lazimpat, Kathmandu, Nepal",
+"Available"
+],
+[
+"PSI",
+"Kathmandu - Computer Point",
+"Nepal",
+"Kathmandu",
+"2nd Floor, Jame Market, Ghantaghar, Opposite to Metropolitan Police Office, 44600",
+"Available"
+],
+[
 "PSI",
 "Kathmandu - Universal Language and Computer Institute",
 "Nepal",
 "Kathmandu",
 "415, 419 DILLIBAZAR HEIGHT MARGA, Kathmandu",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Education Nepal Private Limited - Pokhara, Nepal",
-"Nepal",
-"Pokhara",
-"Mediplus Hospital and Trauma Center Private Limited, Ward 09, Ranipauwa, Pokhara, Gandaki 33700",
 "Available"
 ],
 [
@@ -8148,6 +8200,14 @@
 "Nepal",
 "Pokhara",
 "Simalchaur-8, Ratnachowk, Pokhara, 33700, Nepal",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Education Nepal Private Limited - Pokhara, Nepal",
+"Nepal",
+"Pokhara",
+"Mediplus Hospital and Trauma Center Private Limited, Ward 09, Ranipauwa, Pokhara, Gandaki 33700",
 "Available"
 ],
 [
@@ -8579,7 +8639,7 @@
 "LC - Faisalabad Pakistan",
 "Pakistan",
 "Faisalabad",
-"4-Z-J, Behind Soneri Bank, Susan Road, Faisalabad",
+"4-Z-J, Chenab Market, Behind Soneri Bank, Susan Road, Faisalabad, Pakistan",
 "Available"
 ],
 [
@@ -8704,7 +8764,7 @@
 ],
 [
 "IELTS SELT Consortium",
-"AEO Islamabad",
+"AEO ISLAMABAD- I-8 MARKAZ",
 "Pakistan",
 "Islamabad",
 "Pakland business centre, 2nd Floor I-8 Markaz Islamabad - IELTS and Life Skills and CD",
@@ -9408,14 +9468,6 @@
 ],
 [
 "IELTS SELT Consortium",
-"Access Point Learning Solutions",
-"Philippines",
-"Tagum City",
-"4F CMS Prime Building, Magugpo East, Tagum City, Davao Del Norte, Philippines",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "Top Star Hotel Corporation",
 "Philippines",
 "Tagum City",
@@ -9424,10 +9476,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"Tuguegarao",
+"Access Point Learning Solutions",
 "Philippines",
-"Tuguegarao",
-"Go Hotel - 12 Pan-Philippine Hwy, Tuguegarao, 3500 Cagayan",
+"Tagum City",
+"4F CMS Prime Building, Magugpo East, Tagum City, Davao Del Norte, Philippines",
 "Available"
 ],
 [
@@ -9436,6 +9488,14 @@
 "Philippines",
 "Tuguegarao",
 "2nd Floor SR Square Bldg., Taft St, corner College Ave, Tuguegarao City, 3500 Cagayan, Philippines",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"Tuguegarao",
+"Philippines",
+"Tuguegarao",
+"Go Hotel - 12 Pan-Philippine Hwy, Tuguegarao, 3500 Cagayan",
 "Available"
 ],
 [
@@ -9463,14 +9523,6 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Warsaw",
-"Poland",
-"Warsaw",
-"Vistula University, Stoklosy 3, Warsaw, 02-787",
-"Available"
-],
-[
 "PSI",
 "Warsaw – Kids Coder Lab C/O ITTS",
 "Poland",
@@ -9479,11 +9531,11 @@
 "Available"
 ],
 [
-"PSI",
-"Warsaw - Softronic Warsaw",
+"LanguageCert",
+"LC - Warsaw",
 "Poland",
 "Warsaw",
-"Jana Pawła 25, 00-854 Warszawa",
+"Vistula University, Stoklosy 3, Warsaw, 02-787",
 "Available"
 ],
 [
@@ -9496,18 +9548,18 @@
 ],
 [
 "PSI",
+"Warsaw - Softronic Warsaw",
+"Poland",
+"Warsaw",
+"Jana Pawła 25, 00-854 Warszawa",
+"Available"
+],
+[
+"PSI",
 "Warsaw - BizTech Konsulting SA",
 "Poland",
 "Warsaw",
 "ul. Mołdawska 9; 02-127 Warszawa",
-"Available"
-],
-[
-"Pearson",
-"Rumos",
-"Portugal",
-"Lisbon",
-"Edifício Mirage-Entrecampos, Rua Dr. Eduardo Neves, 3, 1050-077",
 "Available"
 ],
 [
@@ -9543,6 +9595,14 @@
 "Available"
 ],
 [
+"Pearson",
+"Rumos",
+"Portugal",
+"Lisbon",
+"Edifício Mirage-Entrecampos, Rua Dr. Eduardo Neves, 3, 1050-077",
+"Available"
+],
+[
 "LanguageCert",
 "LC - San Juan - Guaynabo",
 "Puerto Rico",
@@ -9552,26 +9612,18 @@
 ],
 [
 "PSI",
-"Doha - Green International",
-"Qatar",
-"Doha",
-"146, IBN SEENA STREET, AL-MUNTAZHA, PAPA JOHN BUILDING, MEZZ. FLOOR, UNIT NO.3",
-"Available"
-],
-[
-"PSI",
-"Doha - Leaders Training Centre",
-"Qatar",
-"Doha",
-"Villa 56, Street 922, Zone 44 Nuaija, Doha",
-"Available"
-],
-[
-"PSI",
 "Doha - Family Computers",
 "Qatar",
 "Doha",
 "Rayyan Complex, Rayyan Road, Doha",
+"Available"
+],
+[
+"PSI",
+"Doha - Green International",
+"Qatar",
+"Doha",
+"146, IBN SEENA STREET, AL-MUNTAZHA, PAPA JOHN BUILDING, MEZZ. FLOOR, UNIT NO.3",
 "Available"
 ],
 [
@@ -9599,6 +9651,14 @@
 "Available"
 ],
 [
+"PSI",
+"Doha - Leaders Training Centre",
+"Qatar",
+"Doha",
+"Villa 56, Street 922, Zone 44 Nuaija, Doha",
+"Available"
+],
+[
 "LanguageCert",
 "LC – Doha",
 "Qatar",
@@ -9623,11 +9683,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Computerland Romania",
+"IELTS SELT Consortium",
+"BC Bucharest - TA",
 "Romania",
 "Bucharest",
-"15, Fabrica de Glucoza Street, Sector 2, Bucharest 20331",
+"Telecom Academy, Iuliu Maniu 7, building A, floor 2, Bucharest 061095, Romania",
 "Available"
 ],
 [
@@ -9639,14 +9699,6 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Bucharest - TA",
-"Romania",
-"Bucharest",
-"Telecom Academy, Iuliu Maniu 7, building A, floor 2, Bucharest 061095, Romania",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Bucharest",
 "Romania",
@@ -9655,11 +9707,11 @@
 "Available"
 ],
 [
-"PSI",
-"Kigali - Sharpen Skills",
-"Rwanda",
-"Kigali",
-"Downtown Building, 3rd Floor Building B (F3 12,13,14,15 & 20),Plot 1017, KN 55 St., Nyarugenge District – Kigali City",
+"Pearson",
+"Computerland Romania",
+"Romania",
+"Bucharest",
+"15, Fabrica de Glucoza Street, Sector 2, Bucharest 20331",
 "Available"
 ],
 [
@@ -9668,6 +9720,14 @@
 "Rwanda",
 "Kigali",
 "Bajaj Moto House, KuCyaMitsing, KN 5 Road, Remera Kanombe, Kigali",
+"Available"
+],
+[
+"PSI",
+"Kigali - Sharpen Skills",
+"Rwanda",
+"Kigali",
+"Downtown Building, 3rd Floor Building B (F3 12,13,14,15 & 20),Plot 1017, KN 55 St., Nyarugenge District – Kigali City",
 "Available"
 ],
 [
@@ -9687,19 +9747,19 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"MAT ABACUS BUSINESS SCHOOL RWANDA",
-"Rwanda",
-"Kigali",
-"KG 175, House 18 (Opp. Remera Sector Off) Rwanda",
-"Available"
-],
-[
 "PSI",
 "Kigali - Worldwide E-Learning Campus",
 "Rwanda",
 "Kigali",
 "KN 4 Ave, M. Peace Plaza Building, 8 Floor, Tower/Block B, Kigali",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"MAT ABACUS BUSINESS SCHOOL RWANDA",
+"Rwanda",
+"Kigali",
+"KG 175, House 18 (Opp. Remera Sector Off) Rwanda",
 "Available"
 ],
 [
@@ -9720,14 +9780,6 @@
 ],
 [
 "IELTS SELT Consortium",
-"IDP NEFT Energies (Male & Female) - CD SELT",
-"Saudi Arabia",
-"Alkhobar",
-"NEFT Energies, King Fahad Bin Abdulaziz Road, Behind Alkifah Tower, Al Qashlah Dist. Alkhobar",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "Saudi British Centre Alkhobar",
 "Saudi Arabia",
 "Alkhobar",
@@ -9736,7 +9788,15 @@
 ],
 [
 "IELTS SELT Consortium",
-"Saudi Institute of Training - Buraidah Male",
+"IDP NEFT Energies (Male & Female) - CD SELT",
+"Saudi Arabia",
+"Alkhobar",
+"NEFT Energies, King Fahad Bin Abdulaziz Road, Behind Alkifah Tower, Al Qashlah Dist. Alkhobar",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"Saudi Institute of Training - Buraidah Female",
 "Saudi Arabia",
 "Buraydah",
 "As-Safra District, Buraydah 52381, Saudi Arabia",
@@ -9744,7 +9804,7 @@
 ],
 [
 "IELTS SELT Consortium",
-"Saudi Institute of Training - Buraidah Female",
+"Saudi Institute of Training - Buraidah Male",
 "Saudi Arabia",
 "Buraydah",
 "As-Safra District, Buraydah 52381, Saudi Arabia",
@@ -9767,6 +9827,14 @@
 "Available"
 ],
 [
+"Pearson",
+"Topsys (Jeddah - M/F Candidates)",
+"Saudi Arabia",
+"Jeddah",
+"Topsys (Jeddah - M/F Candidates), Al Murjan District, King Abdul Aziz Road, Al-Harbi Building Ground Floor Office #4, 7564 Mohammed Al Azdi Street, Jeddah, 23715-3851",
+"Available"
+],
+[
 "PSI",
 "Jeddah - Prudle Institute (SfE)",
 "Saudi Arabia",
@@ -9784,10 +9852,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Jeddah - Effat University",
+"IDP Jeddah Male",
 "Saudi Arabia",
 "Jeddah",
-"Effat University, , Gate 3, College of Engineering, Lab - COE 210, 8482 Qasr Khuzam, Al-Nazlah Al-Yamaniyah, Jeddah 22332, Saudi Arabia",
+"Bin Sulaiman Centre, 3rd Floor, Office #306, Prince Sultan Road, AlKhalidiyyah, Jeddah – PO Box 23431, Kingdom of Saudi Arabia",
 "Available"
 ],
 [
@@ -9800,10 +9868,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Jeddah - British International Centre",
+"BC Jeddah - Effat University",
 "Saudi Arabia",
 "Jeddah",
-"Jeddah City - Al Ruwais District - Palestine Street",
+"Effat University, , Gate 3, College of Engineering, Lab - COE 210, 8482 Qasr Khuzam, Al-Nazlah Al-Yamaniyah, Jeddah 22332, Saudi Arabia",
 "Available"
 ],
 [
@@ -9815,75 +9883,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Topsys (Jeddah - M/F Candidates)",
+"IELTS SELT Consortium",
+"BC Jeddah - British International Centre",
 "Saudi Arabia",
 "Jeddah",
-"Topsys (Jeddah - M/F Candidates), Al Murjan District, King Abdul Aziz Road, Al-Harbi Building Ground Floor Office #4, 7564 Mohammed Al Azdi Street, Jeddah, 23715-3851",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Jeddah Male",
-"Saudi Arabia",
-"Jeddah",
-"Bin Sulaiman Centre, 3rd Floor, Office #306, Prince Sultan Road, AlKhalidiyyah, Jeddah – PO Box 23431, Kingdom of Saudi Arabia",
-"Available"
-],
-[
-"Pearson",
-"Topsys (Riyadh M/F)",
-"Saudi Arabia",
-"Riyadh",
-"7252 Uthman Ibn Affan Rd - An Nada Dist., Al-Ajlan Center, 2nd Fl.,Office 16 & 17, P.O. Box 12579, Riyadh, 13317",
-"Available"
-],
-[
-"PSI",
-"Riyadh - National Academy of Higher Training",
-"Saudi Arabia",
-"Riyadh",
-"As Salam District, Al Shabab Street, Abdul Rahman ibn Awf Road, PO Box 125599, Riyadh 11791",
-"Available"
-],
-[
-"PSI",
-"Riyadh - Top systems",
-"Saudi Arabia",
-"Riyadh",
-"Al-Ajlan Commercial Building, 7280 Uthman Ibn Affan Rd, An- Nada District, Offices 16-17, RIYADH 13317 - 4376, Saudi Arabia",
-"Available"
-],
-[
-"Pearson",
-"Topsys (Riyadh - Female Only Candidates)",
-"Saudi Arabia",
-"Riyadh",
-"7252 Uthman Ibn Affan Rd - An Nada Dist., Al-Ajlan Center, 2nd Fl.,Office 16 & 17, P.O. Box 12579, Riyadh, 13317",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Institute of Public Administration",
-"Saudi Arabia",
-"Riyadh",
-"Uthman Ibn Affan Road, An Narjis District, Riyadh 13324, Saudi Arabia",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Saudi British Centre - Riyadh",
-"Saudi Arabia",
-"Riyadh",
-"2555 AL ABBAS IBN ABDULMUTALIB, AT TAAWUN 12475, Riyadh, Saudi Arabia",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Riyadh",
-"Saudi Arabia",
-"Riyadh",
-"AMIDEAST Saudi Arabia, King Fahad Branch Rd, 2nd Floor Al Murabba, Above Artis Medical Clini Riyadh 12",
+"Jeddah City - Al Ruwais District - Palestine Street",
 "Available"
 ],
 [
@@ -9896,26 +9900,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Riyadh",
+"IDP Riyadh Male",
 "Saudi Arabia",
 "Riyadh",
-"C-13, Al-Fazary Square, Diplomatic Quarter, P.O.Box: 58012, Riyadh 11594, Saudi Arabia (Male & Female Testing Centre)",
-"Available"
-],
-[
-"PSI",
-"Saihat City - Riyada Academy",
-"Saudi Arabia",
-"Riyadh",
-"Almadlouh Business Center, 5th floor Khaleej Rd, Ghirnatah district, Saihat city ,Eastern Province 32434",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"JNS Education",
-"Saudi Arabia",
-"Riyadh",
-"Gate 6, Floor, Andalus Mall, King Fahad Road, Riyadh, Saudi Arabia",
+"IDP IELTS Test Centre & Office, Romaizan Building- 2nd Floor, Suite # 301 & 302., Tahlia Street, Prince Muhammad Ibn Abdulaziz Road, Riyadh, 11543",
 "Available"
 ],
 [
@@ -9928,18 +9916,82 @@
 ],
 [
 "IELTS SELT Consortium",
-"IDP Riyadh Male",
+"Saudi British Centre - Riyadh",
 "Saudi Arabia",
 "Riyadh",
-"IDP IELTS Test Centre & Office, Romaizan Building- 2nd Floor, Suite # 301 & 302., Tahlia Street, Prince Muhammad Ibn Abdulaziz Road, Riyadh, 11543",
+"2555 AL ABBAS IBN ABDULMUTALIB, AT TAAWUN 12475, Riyadh, Saudi Arabia",
 "Available"
 ],
 [
 "PSI",
-"Dakar - Oo2 Formations",
-"Senegal",
-"Dakar",
-"Point-E, Immeuble 713 4313 Allees Seydou Nourou Tall BP 45617 Dakar",
+"Saihat City - Riyada Academy",
+"Saudi Arabia",
+"Riyadh",
+"Almadlouh Business Center, 5th floor Khaleej Rd, Ghirnatah district, Saihat city ,Eastern Province 32434",
+"Available"
+],
+[
+"PSI",
+"Riyadh - National Academy of Higher Training",
+"Saudi Arabia",
+"Riyadh",
+"As Salam District, Al Shabab Street, Abdul Rahman ibn Awf Road, PO Box 125599, Riyadh 11791",
+"Available"
+],
+[
+"Pearson",
+"Topsys (Riyadh - Female Only Candidates)",
+"Saudi Arabia",
+"Riyadh",
+"7252 Uthman Ibn Affan Rd - An Nada Dist., Al-Ajlan Center, 2nd Fl.,Office 16 & 17, P.O. Box 12579, Riyadh, 13317",
+"Available"
+],
+[
+"Pearson",
+"Topsys (Riyadh M/F)",
+"Saudi Arabia",
+"Riyadh",
+"7252 Uthman Ibn Affan Rd - An Nada Dist., Al-Ajlan Center, 2nd Fl.,Office 16 & 17, P.O. Box 12579, Riyadh, 13317",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Riyadh",
+"Saudi Arabia",
+"Riyadh",
+"C-13, Al-Fazary Square, Diplomatic Quarter, P.O.Box: 58012, Riyadh 11594, Saudi Arabia (Male & Female Testing Centre)",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"JNS Education",
+"Saudi Arabia",
+"Riyadh",
+"Gate 6, Floor, Andalus Mall, King Fahad Road, Riyadh, Saudi Arabia",
+"Available"
+],
+[
+"PSI",
+"Riyadh - Top systems",
+"Saudi Arabia",
+"Riyadh",
+"Al-Ajlan Commercial Building, 7280 Uthman Ibn Affan Rd, An- Nada District, Offices 16-17, RIYADH 13317 - 4376, Saudi Arabia",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"Institute of Public Administration",
+"Saudi Arabia",
+"Riyadh",
+"Uthman Ibn Affan Road, An Narjis District, Riyadh 13324, Saudi Arabia",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Riyadh",
+"Saudi Arabia",
+"Riyadh",
+"AMIDEAST Saudi Arabia, King Fahad Branch Rd, 2nd Floor Al Murabba, Above Artis Medical Clini Riyadh 12",
 "Available"
 ],
 [
@@ -9951,11 +10003,35 @@
 "Available"
 ],
 [
+"PSI",
+"Dakar - Oo2 Formations",
+"Senegal",
+"Dakar",
+"Point-E, Immeuble 713 4313 Allees Seydou Nourou Tall BP 45617 Dakar",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "BC Dakar",
 "Senegal",
 "Dakar",
 "British Council, Rue AAB-68, Zone B, (BP 6232) Dakar, Senegal",
+"Available"
+],
+[
+"Pearson",
+"E-Smart Systems",
+"Serbia",
+"Belgrade",
+"Kneza Višeslava 70A, 11030",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Belgrade",
+"Serbia",
+"Belgrade",
+"Terazije 45/9, Fourth floor, Belgrade 11103, Serbia (PAK 107003)",
 "Available"
 ],
 [
@@ -9975,19 +10051,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Belgrade",
-"Serbia",
-"Belgrade",
-"Terazije 45/9, Fourth floor, Belgrade 11103, Serbia (PAK 107003)",
-"Available"
-],
-[
-"Pearson",
-"E-Smart Systems",
-"Serbia",
-"Belgrade",
-"Kneza Višeslava 70A, 11030",
+"IELTS SELT Consortium",
+"College of Digital Excellence",
+"Sierra Leone",
+"Freetown",
+"Main Motor Road, Above Westpoint (Raju's Electricals), Congo Cross, Freetown, Sierra Leone",
 "Available"
 ],
 [
@@ -9996,6 +10064,14 @@
 "Sierra Leone",
 "Freetown",
 "77 Wilkinson Road, Freetown, Sierra Leone",
+"Available"
+],
+[
+"PSI",
+"Freetown - Knowledge Network Solutions",
+"Sierra Leone",
+"Freetown",
+"29A Charles Street, Freetown, Sierra Leone",
 "Available"
 ],
 [
@@ -10008,18 +10084,18 @@
 ],
 [
 "IELTS SELT Consortium",
-"College of Digital Excellence",
-"Sierra Leone",
-"Freetown",
-"Main Motor Road, Above Westpoint (Raju's Electricals), Congo Cross, Freetown, Sierra Leone",
+"BC Napier",
+"Singapore",
+"Singapore",
+"30 Napier Road, Singapore 258509",
 "Available"
 ],
 [
-"PSI",
-"Freetown - Knowledge Network Solutions",
-"Sierra Leone",
-"Freetown",
-"29A Charles Street, Freetown, Sierra Leone",
+"IELTS SELT Consortium",
+"IDP Education Singapore",
+"Singapore",
+"Singapore",
+"One Raffles Place, 05-07, 048616, Singapore",
 "Available"
 ],
 [
@@ -10047,35 +10123,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Napier",
-"Singapore",
-"Singapore",
-"30 Napier Road, Singapore 258509",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Education Singapore",
-"Singapore",
-"Singapore",
-"One Raffles Place, 05-07, 048616, Singapore",
-"Available"
-],
-[
 "LanguageCert",
 "LC Bratislava",
 "Slovakia",
 "Bratislava",
 "Macrosoft Training Center, Stefanikova 47, Bratislava 811 04, Slovakia Reg No: 36791598, IČDPH: SK2022400985, Slovakia",
-"Available"
-],
-[
-"PSI",
-"Ljubljana - Kompas Xnet D.O.O.",
-"Slovenia",
-"Ljubljana",
-"Stegne 7, Ljubjlana, 1000",
 "Available"
 ],
 [
@@ -10087,6 +10139,14 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"Jantar Ljubljana",
+"Slovenia",
+"Ljubljana",
+"Tehnološki park 19, 1000 Ljubljana, Slovenia",
+"Available"
+],
+[
 "Pearson",
 "Flane Svetovanje in izobrazevanje d.o.o.",
 "Slovenia",
@@ -10095,11 +10155,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"Jantar Ljubljana",
+"PSI",
+"Ljubljana - Kompas Xnet D.O.O.",
 "Slovenia",
 "Ljubljana",
-"Tehnološki park 19, 1000 Ljubljana, Slovenia",
+"Stegne 7, Ljubjlana, 1000",
 "Available"
 ],
 [
@@ -10159,6 +10219,30 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"BC Johannesburg - Readam SA",
+"South Africa",
+"Johannesburg",
+"145 Second Avenue, Parkmore, Sandton 2196, Johannesburg, South Africa",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Johannesburg",
+"South Africa",
+"Johannesburg",
+"Building 1 & 3 Boskruin Village Office Park CNR Hawken and, President Fouche Dr, Boskruin, Randburg, 2188 Johannesburg, S Africa",
+"Available"
+],
+[
+"Pearson",
+"Language Testing Centre",
+"South Africa",
+"Johannesburg",
+"47 Linksfield Road, Dowerglen, Gauteng, Johannesburg, 1609, South Africa",
+"Available"
+],
+[
 "Pearson",
 "Pearson Professional Centers-Johannesburg",
 "South Africa",
@@ -10191,35 +10275,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Johannesburg",
-"South Africa",
-"Johannesburg",
-"Building 1 & 3 Boskruin Village Office Park CNR Hawken and, President Fouche Dr, Boskruin, Randburg, 2188 Johannesburg, S Africa",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "BC Johannesburg - DLOGAN House",
 "South Africa",
 "Johannesburg",
 "8A Wessels Road, Edenburg, Rivonia 2196",
-"Available"
-],
-[
-"Pearson",
-"Language Testing Centre",
-"South Africa",
-"Johannesburg",
-"47 Linksfield Road, Dowerglen, Gauteng, Johannesburg, 1609, South Africa",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Johannesburg - Readam SA",
-"South Africa",
-"Johannesburg",
-"145 Second Avenue, Parkmore, Sandton 2196, Johannesburg, South Africa",
 "Available"
 ],
 [
@@ -10239,59 +10299,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Digital Herald Inc.",
-"South Korea",
-"Seoul",
-"4th floor, 833, Nonheyon-ro, Gangnam-gu, Seoul",
-"Available"
-],
-[
-"PSI",
-"Seoul - Sequoia Group Co., Ltd",
-"South Korea",
-"Seoul",
-"703, 96, Beobwon-ro, Songpa-gu, Seoul, Republic of Korea",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Seoul",
-"South Korea",
-"Seoul",
-"6th floor Bibong building, 147 Dogok-ro, Gangnam-gu, Seoul, 06255, KOR",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP IELTS Seoul Gangbook",
-"South Korea",
-"Seoul",
-"3F Joyang Bldg, 308 Samildaero, Joong-Gu, Seoul, South Korea",
-"Available"
-],
-[
-"Pearson",
-"Pearson Professional Centers-Seoul, South Korea",
-"South Korea",
-"Seoul",
-"6F The Exchange Seoul,, 21 Mugyo-ro, Jung-gu, Seoul, 04520",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "IDP Seoul",
 "South Korea",
 "Seoul",
 "Lexis Korea, 14F 7 Gangnamdaero 53 Gil, Seocho-Gu, Seoul",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"City Hall British Council",
-"South Korea",
-"Seoul",
-"British Council Korea, 2F, 19 Seosomun-ro 11-gil, Junggu, Seoul, South Korea",
 "Available"
 ],
 [
@@ -10311,6 +10323,54 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"City Hall British Council",
+"South Korea",
+"Seoul",
+"British Council Korea, 2F, 19 Seosomun-ro 11-gil, Junggu, Seoul, South Korea",
+"Available"
+],
+[
+"PSI",
+"Seoul - Sequoia Group Co., Ltd",
+"South Korea",
+"Seoul",
+"703, 96, Beobwon-ro, Songpa-gu, Seoul, Republic of Korea",
+"Available"
+],
+[
+"Pearson",
+"Digital Herald Inc.",
+"South Korea",
+"Seoul",
+"4th floor, 833, Nonheyon-ro, Gangnam-gu, Seoul",
+"Available"
+],
+[
+"Pearson",
+"Pearson Professional Centers-Seoul, South Korea",
+"South Korea",
+"Seoul",
+"6F The Exchange Seoul,, 21 Mugyo-ro, Jung-gu, Seoul, 04520",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP IELTS Seoul Gangbook",
+"South Korea",
+"Seoul",
+"3F Joyang Bldg, 308 Samildaero, Joong-Gu, Seoul, South Korea",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Seoul",
+"South Korea",
+"Seoul",
+"6th floor Bibong building, 147 Dogok-ro, Gangnam-gu, Seoul, 06255, KOR",
+"Available"
+],
+[
 "PSI",
 "Alicante - Alicante Centro de Ingles",
 "Spain",
@@ -10327,14 +10387,6 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Barcelona",
-"Spain",
-"Barcelona",
-"Lingua Connect S.L. (RTS), Calle Madrazo, 27-29, Planta 4, Barcelona 08006",
-"Available"
-],
-[
 "Pearson",
 "Profesional Online",
 "Spain",
@@ -10343,11 +10395,11 @@
 "Available"
 ],
 [
-"Pearson",
-"Pearson Professional Centers-Madrid, Spain",
+"LanguageCert",
+"LC - Barcelona",
 "Spain",
-"Madrid",
-"Calle Castelló 128, planta 8, 28006, Madrid, Spain",
+"Barcelona",
+"Lingua Connect S.L. (RTS), Calle Madrazo, 27-29, Planta 4, Barcelona 08006",
 "Available"
 ],
 [
@@ -10359,6 +10411,14 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"BC Madrid",
+"Spain",
+"Madrid",
+"Paseo General Martinez Campos 31, 28010 Madrid, Spain",
+"Available"
+],
+[
 "PSI",
 "Madrid - Capman Testing Solutions",
 "Spain",
@@ -10367,11 +10427,35 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Madrid",
+"Pearson",
+"Pearson Professional Centers-Madrid, Spain",
 "Spain",
 "Madrid",
-"Paseo General Martinez Campos 31, 28010 Madrid, Spain",
+"Calle Castelló 128, planta 8, 28006, Madrid, Spain",
+"Available"
+],
+[
+"PSI",
+"Colombo - Eton Campus",
+"Sri Lanka",
+"Colombo",
+"35, Palmyrah Avenue, Colombo 03",
+"Available"
+],
+[
+"Pearson",
+"Knowledge Merchandising (PVT) (LTD)",
+"Sri Lanka",
+"Colombo",
+"No.36B, 2/1, S.De S Jayasinghe Mawatha, Kalubowila, Colombo, Sri Lanka- 10350.",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Colombo",
+"Sri Lanka",
+"Colombo",
+"Open Arc Campus, Ground Floor, 87 Nawala Road, Nugegoda, Colombo",
 "Available"
 ],
 [
@@ -10391,19 +10475,11 @@
 "Available"
 ],
 [
-"PSI",
-"Colombo - Eton Campus",
-"Sri Lanka",
-"Colombo",
-"35, Palmyrah Avenue, Colombo 03",
-"Available"
-],
-[
 "IELTS SELT Consortium",
-"BC Colombo - AHG",
+"BC Colombo- BMICH",
 "Sri Lanka",
 "Colombo",
-"British Council Colombo, 49 Alfred House Gardens, Colombo 03, Sri Lanka",
+"Bandaranayaike Memorial International Conference Hall, Bauddhaloka Mawatha, Colombo 00700, Sri Lanka",
 "Available"
 ],
 [
@@ -10431,27 +10507,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC - Colombo",
-"Sri Lanka",
-"Colombo",
-"Open Arc Campus, Ground Floor, 87 Nawala Road, Nugegoda, Colombo",
-"Available"
-],
-[
 "IELTS SELT Consortium",
-"BC Colombo- BMICH",
+"BC Colombo - AHG",
 "Sri Lanka",
 "Colombo",
-"Bandaranayaike Memorial International Conference Hall, Bauddhaloka Mawatha, Colombo 00700, Sri Lanka",
-"Available"
-],
-[
-"Pearson",
-"Knowledge Merchandising (PVT) (LTD)",
-"Sri Lanka",
-"Colombo",
-"No.36B, 2/1, S.De S Jayasinghe Mawatha, Kalubowila, Colombo, Sri Lanka- 10350.",
+"British Council Colombo, 49 Alfred House Gardens, Colombo 03, Sri Lanka",
 "Available"
 ],
 [
@@ -10464,14 +10524,6 @@
 ],
 [
 "IELTS SELT Consortium",
-"British Council Jaffna",
-"Sri Lanka",
-"Jaffna",
-"70, Rakka Road, Chundikuli, Jaffna, Sri Lanka",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "IDP IELTS Sri Lanka - British College of Education Jaffna",
 "Sri Lanka",
 "Jaffna",
@@ -10480,10 +10532,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"Kandy Language Center",
+"British Council Jaffna",
 "Sri Lanka",
-"Kandy",
-"321 1/1 Peradeniya Rd, Kandy, Sri Lanka",
+"Jaffna",
+"70, Rakka Road, Chundikuli, Jaffna, Sri Lanka",
 "Available"
 ],
 [
@@ -10492,6 +10544,14 @@
 "Sri Lanka",
 "Kandy",
 "670/5 Peradeniya Rd, Kandy 20000, Sri Lanka",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"Kandy Language Center",
+"Sri Lanka",
+"Kandy",
+"321 1/1 Peradeniya Rd, Kandy, Sri Lanka",
 "Available"
 ],
 [
@@ -10527,6 +10587,14 @@
 "Available"
 ],
 [
+"LanguageCert",
+"LC – Stockholm",
+"Sweden",
+"Stockholm",
+"Malmskillnadsgatan 29, Stockholm, Sweden, 111 38",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "BC Stockholm",
 "Sweden",
@@ -10535,11 +10603,11 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC – Stockholm",
-"Sweden",
-"Stockholm",
-"Malmskillnadsgatan 29, Stockholm, Sweden, 111 38",
+"IELTS SELT Consortium",
+"Cambridge English Languages (Bern)",
+"Switzerland",
+"Bern",
+"1st floor Worbstrasse 223, CH-3073 Gümligen, Bern, Switzerland",
 "Available"
 ],
 [
@@ -10556,14 +10624,6 @@
 "Switzerland",
 "Bern",
 "Hildanusstrasse 3, 3013, Bern, Switzerland",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Cambridge English Languages (Bern)",
-"Switzerland",
-"Bern",
-"1st floor Worbstrasse 223, CH-3073 Gümligen, Bern, Switzerland",
 "Available"
 ],
 [
@@ -10623,6 +10683,14 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"BC Taipei - TAS",
+"Taiwan",
+"Taipei",
+"Xinyi Building, Taipei Agricultural Association 9F-1, No. 149, Sec. 3, XinYi Rd., Taipei City",
+"Available"
+],
+[
 "Pearson",
 "Pearson Professional Centers-Taipei, Taiwan",
 "Taiwan",
@@ -10636,38 +10704,6 @@
 "Taiwan",
 "Taipei",
 "Office 3, 9F, No. 51 Heng Yang Rd, Zhong Zheng District,Taipei 10045, Taiwan",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Taipei - TAS",
-"Taiwan",
-"Taipei",
-"Xinyi Building, Taipei Agricultural Association 9F-1, No. 149, Sec. 3, XinYi Rd., Taipei City",
-"Available"
-],
-[
-"Pearson",
-"ITTS C/O University of Central Asia",
-"Tajikistan",
-"Dushanbe",
-"61/2 Nisor Muhammad Street, Dunshanbe",
-"Available"
-],
-[
-"PSI",
-"Dushanbe - International Testing & Training Services C/O ITTS",
-"Tajikistan",
-"Dushanbe",
-"61/2 Nisor Muhammad Street, Dushanbe",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"University of Central Asia",
-"Tajikistan",
-"Dushanbe",
-"61/2 Nisor Muhammad Street, 734000, Dushanbe, Tajikistan",
 "Available"
 ],
 [
@@ -10687,6 +10723,14 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"University of Central Asia",
+"Tajikistan",
+"Dushanbe",
+"61/2 Nisor Muhammad Street, 734000, Dushanbe, Tajikistan",
+"Available"
+],
+[
 "LanguageCert",
 "LC – Dushanbe",
 "Tajikistan",
@@ -10696,26 +10740,18 @@
 ],
 [
 "PSI",
-"Dar Es Salam - TLScontact Visa Application Centre",
-"Tanzania",
-"Dar Es Salaam",
-"Viva Towers, 294-295 Ali Hassan Mwinyi Road, Upanga",
+"Dushanbe - International Testing & Training Services C/O ITTS",
+"Tajikistan",
+"Dushanbe",
+"61/2 Nisor Muhammad Street, Dushanbe",
 "Available"
 ],
 [
 "Pearson",
-"Softnet",
-"Tanzania",
-"Dar Es Salaam",
-"Plot No 144, Mikocheni, Migombani Road, Dar Es Salaam, Tanzania",
-"Available"
-],
-[
-"PSI",
-"Dar es Salaam - Softnet",
-"Tanzania",
-"Dar es Salaam",
-"Plot No 144, P.O. Box 31918, Dar es Salaam, Migombani Road/ Mikocheni",
+"ITTS C/O University of Central Asia",
+"Tajikistan",
+"Dushanbe",
+"61/2 Nisor Muhammad Street, Dunshanbe",
 "Available"
 ],
 [
@@ -10727,6 +10763,22 @@
 "Available"
 ],
 [
+"PSI",
+"Dar es Salaam - Softnet",
+"Tanzania",
+"Dar es Salaam",
+"Plot No 144, P.O. Box 31918, Dar es Salaam, Migombani Road/ Mikocheni",
+"Available"
+],
+[
+"PSI",
+"Dar Es Salam - TLScontact Visa Application Centre",
+"Tanzania",
+"Dar Es Salaam",
+"Viva Towers, 294-295 Ali Hassan Mwinyi Road, Upanga",
+"Available"
+],
+[
 "IELTS SELT Consortium",
 "BC Tanzania",
 "Tanzania",
@@ -10735,11 +10787,35 @@
 "Available"
 ],
 [
+"Pearson",
+"Softnet",
+"Tanzania",
+"Dar Es Salaam",
+"Plot No 144, Mikocheni, Migombani Road, Dar Es Salaam, Tanzania",
+"Available"
+],
+[
 "IELTS SELT Consortium",
-"Westminster Silom",
+"Westminster Asoke",
 "Thailand",
 "Bangkok",
-"2 Si Lom Rd, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
+"Jasmin city Building, 3rd floor Soi Sukhumvit 23, Bangkok, Thailand",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Bangkok",
+"Thailand",
+"Bangkok",
+"Kbu Prometric Testing Center, Kasem Bundit University, Romklao Campus, Bangkok, 10510",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Bangkok - Ladprao",
+"Thailand",
+"Bangkok",
+"Westminster International Ladprao, 9th Floor Central Plaza Ladprao, 1693 Phahonyothin Rd. Chatuchak, Bangkok 10900, Thailand",
 "Available"
 ],
 [
@@ -10751,11 +10827,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Bangkok - Landmark Hotel",
+"Pearson",
+"Pearson Professional Centers-Bangkok, Thailand",
 "Thailand",
 "Bangkok",
-"The Landmark Bangkok Hotel, 138 Sukhumvit Road, Bangkok 10110, Thailand",
+"Bangkok Business Building, Level 10 Unit 10-10, 54 Sukhumvit 21 Bangkok, 10110",
 "Available"
 ],
 [
@@ -10775,67 +10851,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Bangkok - Ladprao",
+"PSI",
+"Bangkok - IVT Solutions",
 "Thailand",
 "Bangkok",
-"Westminster International Ladprao, 9th Floor Central Plaza Ladprao, 1693 Phahonyothin Rd. Chatuchak, Bangkok 10900, Thailand",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"Newton Prep School",
-"Thailand",
-"Bangkok",
-"Newton Prep School, 215 Siamscape Bldg. 11th FL, Pathumwan, Bangkok 10330, Thailand",
-"Available"
-],
-[
-"Pearson",
-"Pearson Professional Centers-Bangkok, Thailand",
-"Thailand",
-"Bangkok",
-"Bangkok Business Building, Level 10 Unit 10-10, 54 Sukhumvit 21 Bangkok, 10110",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Bangkok",
-"Thailand",
-"Bangkok",
-"Kbu Prometric Testing Center, Kasem Bundit University, Romklao Campus, Bangkok, 10510",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP IELTS Asoke - International House",
-"Thailand",
-"Bangkok",
-"Trendy Building 10/113-10/114 Sukhumvit Soi 13 Khlongtoey-Nua Wattana Bangkok 10110, Thailand",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Bangkok",
-"Thailand",
-"Bangkok",
-"AMBASSADOR HOTEL BANGKOK 171 Sukhumvit 11 Bangkok 10110",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"InterPass Institute",
-"Thailand",
-"Bangkok",
-"Siam Square, Soi 10, Pathum Wan, Pathum Wan District, Bangkok 10330, Thailand",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Bangkok – Siam Sq",
-"Thailand",
-"Bangkok",
-"British Council Bangkok, 254 Witthayakitti Building, Chulalongkorn Soi 64, Siam Square, Phayathai Road, Wangmai, Pathumwan, Bangkok 10330, Thailand",
+"128/192 Phayathai Plaza Tower, 18th floor, Phayathai Road, Tungphayathai, Ratchathevee, Bangkok 10400",
 "Available"
 ],
 [
@@ -10848,6 +10868,22 @@
 ],
 [
 "IELTS SELT Consortium",
+"Westminster Silom",
+"Thailand",
+"Bangkok",
+"2 Si Lom Rd, Suriya Wong, Bang Rak, Bangkok 10500, Thailand",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP Bangkok",
+"Thailand",
+"Bangkok",
+"AMBASSADOR HOTEL BANGKOK 171 Sukhumvit 11 Bangkok 10110",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "NOVOTEL Bangkok on Siam Square",
 "Thailand",
 "Bangkok",
@@ -10856,26 +10892,42 @@
 ],
 [
 "IELTS SELT Consortium",
-"Westminster Asoke",
+"Newton Prep School",
 "Thailand",
 "Bangkok",
-"Jasmin city Building, 3rd floor Soi Sukhumvit 23, Bangkok, Thailand",
-"Available"
-],
-[
-"PSI",
-"Bangkok - IVT Solutions",
-"Thailand",
-"Bangkok",
-"128/192 Phayathai Plaza Tower, 18th floor, Phayathai Road, Tungphayathai, Ratchathevee, Bangkok 10400",
+"Newton Prep School, 215 Siamscape Bldg. 11th FL, Pathumwan, Bangkok 10330, Thailand",
 "Available"
 ],
 [
 "IELTS SELT Consortium",
-"I-Genius Language Institute Chiang Mai",
+"InterPass Institute",
 "Thailand",
-"Chiang Mai",
-"Central Festival Chiang Mai 99/1-2 Room no. 333/6-7 M.4 T.Fahham A.Muang Chiang Mai 50000, Thailand",
+"Bangkok",
+"Siam Square, Soi 10, Pathum Wan, Pathum Wan District, Bangkok 10330, Thailand",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP IELTS Asoke - International House",
+"Thailand",
+"Bangkok",
+"Trendy Building 10/113-10/114 Sukhumvit Soi 13 Khlongtoey-Nua Wattana Bangkok 10110, Thailand",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Bangkok - Landmark Hotel",
+"Thailand",
+"Bangkok",
+"The Landmark Bangkok Hotel, 138 Sukhumvit Road, Bangkok 10110, Thailand",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Bangkok – Siam Sq",
+"Thailand",
+"Bangkok",
+"British Council Bangkok, 254 Witthayakitti Building, Chulalongkorn Soi 64, Siam Square, Phayathai Road, Wangmai, Pathumwan, Bangkok 10330, Thailand",
 "Available"
 ],
 [
@@ -10884,6 +10936,14 @@
 "Thailand",
 "Chiang Mai",
 "169 Moo 3 Nong Kaeo, Hang Dong District, Chiang Mai 50230, Thailand",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"I-Genius Language Institute Chiang Mai",
+"Thailand",
+"Chiang Mai",
+"Central Festival Chiang Mai 99/1-2 Room no. 333/6-7 M.4 T.Fahham A.Muang Chiang Mai 50000, Thailand",
 "Available"
 ],
 [
@@ -10983,22 +11043,6 @@
 "Available"
 ],
 [
-"PSI",
-"Tunis- TLSContact Visa Application Centre",
-"Tunisia",
-"Tunis",
-"Immeuble Majda, rue de la Feuille d'Erable, 1053, Lac 2, Tunis",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Tunisia",
-"Tunisia",
-"Tunis",
-"British Council Tunisia: 87 Avenue Mohamed V, BP 96 Le Belvédère 1002 Tunis, Tunisia",
-"Available"
-],
-[
 "Pearson",
 "Université Centrale",
 "Tunisia",
@@ -11012,6 +11056,22 @@
 "Tunisia",
 "Tunis",
 "2 Rue Lac Lochness, Rue Les Berges Du Lac, Berges du Lac 1, 1053",
+"Available"
+],
+[
+"PSI",
+"Tunis- TLSContact Visa Application Centre",
+"Tunisia",
+"Tunis",
+"Immeuble Majda, rue de la Feuille d'Erable, 1053, Lac 2, Tunis",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Tunisia",
+"Tunisia",
+"Tunis",
+"British Council Tunisia: 87 Avenue Mohamed V, BP 96 Le Belvédère 1002 Tunis, Tunisia",
 "Available"
 ],
 [
@@ -11040,6 +11100,14 @@
 ],
 [
 "IELTS SELT Consortium",
+"Ankara Life Skills",
+"Turkey",
+"Ankara",
+"Evin İşhanı, Kültür Mahallesi Ziya Gökalp Caddesi, Ataç-2 Sk. 43/1 Kızılay Çankaya Ankara 06420, Turkey",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "CD IELTS Ankara",
 "Turkey",
 "Ankara",
@@ -11055,19 +11123,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Ankara - Limak",
+"Pearson",
+"British Side English Language School (Ankara)",
 "Turkey",
 "Ankara",
-"Limak Ambassadore Bogaz sokak No:19 Kavaklıdere, Ankara, Turkey",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Ankara",
-"Turkey",
-"Ankara",
-"Akademin, 35. Cadde no:10/B Bahçelievler ANKARA",
+"Remzi Oguz Arik Mahallesi,Kavaklidere Tunus Caddesi Number 48/8, Cankaya, Ankara, 06680, Turkey",
 "Available"
 ],
 [
@@ -11079,19 +11139,11 @@
 "Available"
 ],
 [
-"Pearson",
-"British Side English Language School (Ankara)",
-"Turkey",
-"Ankara",
-"Remzi Oguz Arik Mahallesi,Kavaklidere Tunus Caddesi Number 48/8, Cankaya, Ankara, 06680, Turkey",
-"Available"
-],
-[
 "IELTS SELT Consortium",
-"Ankara Life Skills",
+"BC Ankara",
 "Turkey",
 "Ankara",
-"Evin İşhanı, Kültür Mahallesi Ziya Gökalp Caddesi, Ataç-2 Sk. 43/1 Kızılay Çankaya Ankara 06420, Turkey",
+"Akademin, 35. Cadde no:10/B Bahçelievler ANKARA",
 "Available"
 ],
 [
@@ -11119,6 +11171,30 @@
 "Available"
 ],
 [
+"PSI",
+"Istanbul - Pasifik Turkey SELT Centre",
+"Turkey",
+"Istanbul",
+"Rasimpasa Mahallesi Yavuzturk Sok No.4 Kat.3 Kadikoy Istanbul 34714",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Istanbul – DoubleTree by Hilton Hotel Istanbul - Moda",
+"Turkey",
+"Istanbul",
+"Caferağa, Albay Faik Sözdener Cd. No:31, 34710 Kadıköy",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Istanbul",
+"Turkey",
+"Istanbul",
+"Akşemsettin Mah. Akdeniz Cad. NO: 107, 34080, Istanbul, Turkey",
+"Available"
+],
+[
 "Pearson",
 "Istanbul University Cerrahpasa",
 "Turkey",
@@ -11136,22 +11212,6 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Istanbul – DoubleTree by Hilton Hotel Istanbul - Moda",
-"Turkey",
-"Istanbul",
-"Caferağa, Albay Faik Sözdener Cd. No:31, 34710 Kadıköy",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Istanbul",
-"Turkey",
-"Istanbul",
-"International Quality Guidance Training Service, Onur Is Hani No:118 K:10, Esentepe Mah, Buyukdere Cad, Sisli,Istanbul 34394",
-"Available"
-],
-[
-"IELTS SELT Consortium",
 "Study Global",
 "Turkey",
 "Istanbul",
@@ -11163,15 +11223,7 @@
 "LC - Istanbul",
 "Turkey",
 "Istanbul",
-"Akşemsettin Mah. Akdeniz Cad. NO: 107, 34080, Istanbul, Turkey",
-"Available"
-],
-[
-"PSI",
-"Istanbul - Pasifik Turkey SELT Centre",
-"Turkey",
-"Istanbul",
-"Rasimpasa Mahallesi Yavuzturk Sok No.4 Kat.3 Kadikoy Istanbul 34714",
+"International Quality Guidance Training Service, Onur Is Hani No:118 K:10, Esentepe Mah, Buyukdere Cad, Sisli,Istanbul 34394",
 "Available"
 ],
 [
@@ -11191,19 +11243,19 @@
 "Available"
 ],
 [
-"Pearson",
-"Dokuz Eylul University",
-"Turkey",
-"Izmir",
-"Dokuz Eylül Üniversitesi, Yabancı Diller Yüksekokulu Adatepe Mah. Doğuş Cad. No: 207-AB , Tınaztepe Kampüsü 35390 Buca-İZMİR, Turkey",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "BC Izmir",
 "Turkey",
 "Izmir",
 "The Address Education Centre Çankaya, Gazi Bulvarı no:59 Zeytinoğlu İş. Mrk. K. 6-7 35210 Çankaya-İzmir, Turkey",
+"Available"
+],
+[
+"Pearson",
+"Dokuz Eylul University",
+"Turkey",
+"Izmir",
+"Dokuz Eylül Üniversitesi, Yabancı Diller Yüksekokulu Adatepe Mah. Doğuş Cad. No: 207-AB , Tınaztepe Kampüsü 35390 Buca-İZMİR, Turkey",
 "Available"
 ],
 [
@@ -11247,6 +11299,46 @@
 "Available"
 ],
 [
+"IELTS SELT Consortium",
+"BC Kampala - MAT",
+"Uganda",
+"Kampala",
+"MAT Abacus, 1 Second Street, Industrial Area Kampala",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Kampala",
+"Uganda",
+"Kampala",
+"Isbat University 2Nd Floor, Plot 11 A, Rotary, Avenue, Opp. Lugogo House, Lugogo Bypass, Kampala,",
+"Available"
+],
+[
+"Pearson",
+"Mat Abacus Business School",
+"Uganda",
+"Kampala",
+"PO Box 27800, PLOT 1 SECOND STREET INDUSTRIAL AREA, Kampala, 10115, Uganda",
+"Available"
+],
+[
+"PSI",
+"Kampala - TLScontact Visa Application Centre",
+"Uganda",
+"Kampala",
+"Ground Floor,Block A Victoria Courts,Old Kira Road, Bukoto, Kampala",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"British Council,Kampala",
+"Uganda",
+"Kampala",
+"Student Liaison Group, Plot 8 Vubyabirengye Road, Ntinda, P. O. Box 28124, Kampala, Uganda, +(256) 393 286 955",
+"Available"
+],
+[
 "PSI",
 "Kampala - Student Liaison Group",
 "Uganda",
@@ -11263,51 +11355,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Kampala - MAT",
-"Uganda",
-"Kampala",
-"MAT Abacus, 1 Second Street, Industrial Area Kampala",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"British Council,Kampala",
-"Uganda",
-"Kampala",
-"Student Liaison Group, Plot 8 Vubyabirengye Road, Ntinda, P. O. Box 28124, Kampala, Uganda, +(256) 393 286 955",
-"Available"
-],
-[
-"PSI",
-"Kampala - TLScontact Visa Application Centre",
-"Uganda",
-"Kampala",
-"Ground Floor,Block A Victoria Courts,Old Kira Road, Bukoto, Kampala",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Kampala",
-"Uganda",
-"Kampala",
-"Isbat University 2Nd Floor, Plot 11 A, Rotary, Avenue, Opp. Lugogo House, Lugogo Bypass, Kampala,",
-"Available"
-],
-[
 "Pearson",
 "Uniserv Ltd",
 "Uganda",
 "Kampala",
 "SM Chambers, Plot 14, Hannington Road, Opposite Kampala Serena Staff Gate",
-"Available"
-],
-[
-"Pearson",
-"Mat Abacus Business School",
-"Uganda",
-"Kampala",
-"PO Box 27800, PLOT 1 SECOND STREET INDUSTRIAL AREA, Kampala, 10115, Uganda",
 "Available"
 ],
 [
@@ -11327,11 +11379,11 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"IDP IELTS Abu Dhabi - CD SELT",
+"LanguageCert",
+"LC - Sharjah",
 "United Arab Emirates",
 "Abu Dhabi",
-"Office No. 401 Syscoms College Bldg Airport Road near Corniche, Abu Dhabi, United Arab Emirates",
+"Amideast, Ground Floor Villa 100 And 102, Al Nahyan Commercial Complex, Abu Dhabi",
 "Available"
 ],
 [
@@ -11340,6 +11392,22 @@
 "United Arab Emirates",
 "Abu Dhabi",
 "British Council,Villa 16, Al Kasbha Steet, Near Al Bateen Healthcare centre, Al Bateen, Abu Dhabi",
+"Available"
+],
+[
+"PSI",
+"Abu Dhabi - MGD Concept",
+"United Arab Emirates",
+"Abu Dhabi",
+"1402, Abdullah Darwish Building, Al Slam Street, Abu Dhabi",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"IDP IELTS Abu Dhabi - CD SELT",
+"United Arab Emirates",
+"Abu Dhabi",
+"Office No. 401 Syscoms College Bldg Airport Road near Corniche, Abu Dhabi, United Arab Emirates",
 "Available"
 ],
 [
@@ -11356,22 +11424,6 @@
 "United Arab Emirates",
 "Abu Dhabi",
 "#603, MADINAT ZAYED TOWER, OPPOSITE TO MADINAT ZAYED SHOPPING CENTER MURROR ROAD, ABUDHABI",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Sharjah",
-"United Arab Emirates",
-"Abu Dhabi",
-"Amideast, Ground Floor Villa 100 And 102, Al Nahyan Commercial Complex, Abu Dhabi",
-"Available"
-],
-[
-"PSI",
-"Abu Dhabi - MGD Concept",
-"United Arab Emirates",
-"Abu Dhabi",
-"1402, Abdullah Darwish Building, Al Slam Street, Abu Dhabi",
 "Available"
 ],
 [
@@ -11392,18 +11444,50 @@
 ],
 [
 "PSI",
-"Dubai - The Exam Preparation & Testing House",
+"Dubai - Meccademia Education Institute",
 "United Arab Emirates",
 "Dubai",
-"Suite 308 & 703, Apricot Tower, Dubai Silicon Oasis, Dubai",
+"GS2, Shk Hamad Bin Majed Al Qassimi Building, Behind Sara Showroom, Salahuddin Street, Al Khabaisi - Deira",
+"Available"
+],
+[
+"Pearson",
+"The Exam Preparation & Testing House FZCO",
+"United Arab Emirates",
+"Dubai",
+"Suite 703,7th Floor, Apricot Tower, Silcon Oasis, Dubai",
+"Available"
+],
+[
+"LanguageCert",
+"LC - Dubai",
+"United Arab Emirates",
+"Dubai",
+"307, EGGT Building, Al Quoz, Dubai",
+"Available"
+],
+[
+"Pearson",
+"JNS Training and Testing Centre L.L.C.",
+"United Arab Emirates",
+"Dubai",
+"Office 1903, Grosvenor Business Tower, Business Bay, Dubai, United Arab Emirates",
 "Available"
 ],
 [
 "PSI",
-"Dubai - Future Target Institute",
+"Dubai - Vinsys Information Technology Consultancy",
 "United Arab Emirates",
 "Dubai",
-"Suite 107, Platinum Business Centre, Near NMC Hospital Dubai",
+"#306 City Tower 2, Sheikh Zayed Road next to Crowne Plaza Hotel",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Dubai - BUID",
+"United Arab Emirates",
+"Dubai",
+"The British University in Dubai, Block 10 & 11, 1st and 2nd Floor, Dubai International Academic City, Dubai",
 "Available"
 ],
 [
@@ -11416,18 +11500,26 @@
 ],
 [
 "PSI",
-"Dubai - Vinsys Information Technology Consultancy",
+"Dubai - Future Target Institute",
 "United Arab Emirates",
 "Dubai",
-"#306 City Tower 2, Sheikh Zayed Road next to Crowne Plaza Hotel",
+"Suite 107, Platinum Business Centre, Near NMC Hospital Dubai",
 "Available"
 ],
 [
-"Pearson",
-"The Exam Preparation & Testing House FZCO",
+"PSI",
+"Dubai - E2E HRC",
 "United Arab Emirates",
 "Dubai",
-"Suite 703,7th Floor, Apricot Tower, Silcon Oasis, Dubai",
+"Office 307, 3rd Floor, Al Moosa Tower 1, Sheikh Zayed Road, Dubai",
+"Available"
+],
+[
+"LanguageCert",
+"LC – Dubai",
+"United Arab Emirates",
+"Dubai",
+"Office 129, Block 13, Dubai Knowledge Park, 500051, United Arab Emirates",
 "Available"
 ],
 [
@@ -11440,50 +11532,10 @@
 ],
 [
 "PSI",
-"Dubai - Meccademia Education Institute",
+"Dubai - The Exam Preparation & Testing House",
 "United Arab Emirates",
 "Dubai",
-"GS2, Shk Hamad Bin Majed Al Qassimi Building, Behind Sara Showroom, Salahuddin Street, Al Khabaisi - Deira",
-"Available"
-],
-[
-"PSI",
-"Dubai - E2E HRC",
-"United Arab Emirates",
-"Dubai",
-"Office 307, 3rd Floor, Al Moosa Tower 1, Sheikh Zayed Road, Dubai",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Dubai - BUID",
-"United Arab Emirates",
-"Dubai",
-"The British University in Dubai, Block 10 & 11, 1st and 2nd Floor, Dubai International Academic City, Dubai",
-"Available"
-],
-[
-"Pearson",
-"JNS Training and Testing Centre L.L.C.",
-"United Arab Emirates",
-"Dubai",
-"Office 1903, Grosvenor Business Tower, Business Bay, Dubai, United Arab Emirates",
-"Available"
-],
-[
-"LanguageCert",
-"LC – Dubai",
-"United Arab Emirates",
-"Dubai",
-"Office 129, Block 13, Dubai Knowledge Park, 500051, United Arab Emirates",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Dubai",
-"United Arab Emirates",
-"Dubai",
-"307, EGGT Building, Al Quoz, Dubai",
+"Suite 308 & 703, Apricot Tower, Dubai Silicon Oasis, Dubai",
 "Available"
 ],
 [
@@ -11663,14 +11715,6 @@
 "Available"
 ],
 [
-"PSI",
-"Tashkent - NEN | National Education Network",
-"Uzbekistan",
-"Tashkent",
-"Tashkent, 7 Turtarik street, 5th floor Parkent business center, Uzbekistan",
-"Available"
-],
-[
 "IELTS SELT Consortium",
 "American University of Technology",
 "Uzbekistan",
@@ -11679,11 +11723,35 @@
 "Available"
 ],
 [
+"PSI",
+"Tashkent - NEN | National Education Network",
+"Uzbekistan",
+"Tashkent",
+"Tashkent, 7 Turtarik street, 5th floor Parkent business center, Uzbekistan",
+"Available"
+],
+[
+"PSI",
+"Tashkent - NEN - National Education Network",
+"Uzbekistan",
+"Tashkent",
+"Tashkent, Chilonzor district, Qatortol ko'chasi 1/1, 100097",
+"Available"
+],
+[
 "Pearson",
 "BePro - Education Center",
 "Uzbekistan",
 "Tashkent",
 "Qirq qiz street, 10, Apt 209, 100115",
+"Available"
+],
+[
+"IELTS SELT Consortium",
+"BC Tashkent -TIIAME",
+"Uzbekistan",
+"Tashkent",
+"Tashkent Institute of Irrigation and Agricultural Mechanization Engineers, 39, Kary Niyazov Str., Tashkent, 100000, Uzbekistan",
 "Available"
 ],
 [
@@ -11696,18 +11764,10 @@
 ],
 [
 "IELTS SELT Consortium",
-"BC Tashkent -TIIAME",
-"Uzbekistan",
-"Tashkent",
-"Tashkent Institute of Irrigation and Agricultural Mechanization Engineers, 39, Kary Niyazov Str., Tashkent, 100000, Uzbekistan",
-"Available"
-],
-[
-"PSI",
-"Tashkent - NEN - National Education Network",
-"Uzbekistan",
-"Tashkent",
-"Tashkent, Chilonzor district, Qatortol ko'chasi 1/1, 100097",
+"BC Caracas",
+"Venezuela",
+"Caracas",
+"British Council, Av Ppal El Bosque, Torre Credicard, Piso 3, Chacaito, Caracas 1060, Venezuela",
 "Available"
 ],
 [
@@ -11716,14 +11776,6 @@
 "Venezuela",
 "Caracas",
 "Av. Libertador con calle Alameda,TorreEXA, piso 2.El Rosal, Caracas",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"BC Caracas",
-"Venezuela",
-"Caracas",
-"British Council, Av Ppal El Bosque, Torre Credicard, Piso 3, Chacaito, Caracas 1060, Venezuela",
 "Available"
 ],
 [
@@ -11740,14 +11792,6 @@
 "Vietnam",
 "Danang",
 "10 Ngo Gia Tu, Hai Chau District, Danang City",
-"Available"
-],
-[
-"IELTS SELT Consortium",
-"IDP Hanoi",
-"Vietnam",
-"Hanoi",
-"15-17 Ngoc Khanh, Ba Dinh District, Hanoi, Vietnam",
 "Available"
 ],
 [
@@ -11768,6 +11812,14 @@
 ],
 [
 "IELTS SELT Consortium",
+"IDP Hanoi",
+"Vietnam",
+"Hanoi",
+"15-17 Ngoc Khanh, Ba Dinh District, Hanoi, Vietnam",
+"Available"
+],
+[
+"IELTS SELT Consortium",
 "BC Hanoi - LANCASTER",
 "Vietnam",
 "Hanoi",
@@ -11783,27 +11835,19 @@
 "Available"
 ],
 [
-"LanguageCert",
-"LC – Ho Chi Minh City",
-"Vietnam",
-"Ho Chi Minh City",
-"275 Dien Bien Phu, Gia Dinh Ward, 717060, Ho Chi Minh City, Vietnam",
-"Available"
-],
-[
-"Pearson",
-"EMG Education",
-"Vietnam",
-"Ho Chi Minh City",
-"Ground floor,19 Vo Van Tan Street, Ward 6, District 3, Ho Chi Minh City",
-"Available"
-],
-[
 "Pearson",
 "DUC ANH Overseas Study Adv & Translation Co. Ltd.",
 "Vietnam",
 "Ho Chi Minh City",
 "172 Bui Thi Xuan Street, Pham Ngu Lao Ward , District 1 Ho Chi Minh City, 10000",
+"Available"
+],
+[
+"LanguageCert",
+"LC – Ho Chi Minh City",
+"Vietnam",
+"Ho Chi Minh City",
+"275 Dien Bien Phu, Gia Dinh Ward, 717060, Ho Chi Minh City, Vietnam",
 "Available"
 ],
 [
@@ -11820,6 +11864,14 @@
 "Vietnam",
 "Ho Chi Minh City",
 "161-161A, Hai Ba Trung Street, District 3, Ho Chi Minh City, Vietnam",
+"Available"
+],
+[
+"Pearson",
+"EMG Education",
+"Vietnam",
+"Ho Chi Minh City",
+"Ground floor,19 Vo Van Tan Street, Ward 6, District 3, Ho Chi Minh City",
 "Available"
 ],
 [
@@ -11847,14 +11899,6 @@
 "Available"
 ],
 [
-"PSI",
-"Lusaka - Jasper Consultancy Limited",
-"Zambia",
-"Lusaka",
-"Room 215 Woodgate House Cairo Road Lusaka",
-"Available"
-],
-[
 "LanguageCert",
 "LC - Lusaka",
 "Zambia",
@@ -11868,6 +11912,14 @@
 "Zambia",
 "Lusaka",
 "Garden View Properties, 1st Floor, Plot No. LUS/1146, 15 Lagos Road, Rhodespark, Lusaka, Zambia",
+"Available"
+],
+[
+"PSI",
+"Lusaka - Jasper Consultancy Limited",
+"Zambia",
+"Lusaka",
+"Room 215 Woodgate House Cairo Road Lusaka",
 "Available"
 ],
 [
@@ -11895,35 +11947,11 @@
 "Available"
 ],
 [
-"PSI",
-"Harare - Tawchapps Media Centre",
+"IELTS SELT Consortium",
+"BC Harare - CD",
 "Zimbabwe",
 "Harare",
-"3rd Floor, Memorial Building, Samora Machel, Harare",
-"Available"
-],
-[
-"PSI",
-"Harare - Ruothy College Private Limited",
-"Zimbabwe",
-"Harare",
-"1st Floor, GB House, 83 Sam Nujoma Street, Harare",
-"Available"
-],
-[
-"Pearson",
-"Arrupe Jesuit University",
-"Zimbabwe",
-"Harare",
-"16 Link Road, Arrupe Jesuit University Mount Pleasant, Harare, 320, Zimbabwe",
-"Available"
-],
-[
-"LanguageCert",
-"LC - Harare",
-"Zimbabwe",
-"Harare",
-"Ruothy Global Testing Centre, Gollop & Blank Building, 83 Sam Nujoma Street, 00263",
+"Africa International Education Centre, 30 The Chase Emerald Hill, Harare, Zimbabwe",
 "Available"
 ],
 [
@@ -11935,11 +11963,35 @@
 "Available"
 ],
 [
-"IELTS SELT Consortium",
-"BC Harare - CD",
+"LanguageCert",
+"LC - Harare",
 "Zimbabwe",
 "Harare",
-"Africa International Education Centre, 30 The Chase Emerald Hill, Harare, Zimbabwe",
+"Ruothy Global Testing Centre, Gollop & Blank Building, 83 Sam Nujoma Street, 00263",
+"Available"
+],
+[
+"Pearson",
+"Arrupe Jesuit University",
+"Zimbabwe",
+"Harare",
+"16 Link Road, Arrupe Jesuit University Mount Pleasant, Harare, 320, Zimbabwe",
+"Available"
+],
+[
+"PSI",
+"Harare - Ruothy College Private Limited",
+"Zimbabwe",
+"Harare",
+"1st Floor, GB House, 83 Sam Nujoma Street, Harare",
+"Available"
+],
+[
+"PSI",
+"Harare - Tawchapps Media Centre",
+"Zimbabwe",
+"Harare",
+"3rd Floor, Memorial Building, Samora Machel, Harare",
 "Available"
 ],
 [

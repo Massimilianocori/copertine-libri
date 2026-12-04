@@ -40,7 +40,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 USCITA = RADICE / "dati" / "visados.json"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 EXT = "https://www.exteriores.gob.es"
 BA = EXT + "/Consulados/buenosaires/es/ServiciosConsulares/Paginas/index.aspx?scca=Visados&scco=Argentina&scd=40&scs=Visados+Nacionales+-+"
 MNE = "https://vistos.mne.gov.pt/pt/vistos-nacionais/"

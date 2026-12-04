@@ -48,7 +48,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 USCITA = RADICE / "dati" / "flat7.json"
 GREZZI = RADICE / "raccolta" / "_grezzi" / "flat7"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 
 N = "https://www.normattiva.it/uri-res/N2Ls?"
 ATTO_117 = N + "urn:nir:stato:decreto.legislativo:2026-06-19;117"

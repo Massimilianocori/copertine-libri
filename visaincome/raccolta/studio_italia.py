@@ -43,7 +43,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 USCITA = RADICE / "dati" / "studio_italia.json"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 
 URL_DPCM = "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.consiglio.ministri:decreto:2013-12-05;159"
 URL_ALL1 = ("https://www.normattiva.it/atto/caricaArticolo?art.versione=3&art.idGruppo=0&art.flagTipoArticolo=1&art.codiceRedazionale=14G00009"

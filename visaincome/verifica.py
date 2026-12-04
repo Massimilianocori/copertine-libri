@@ -947,7 +947,7 @@ def controlla_rifiuti(online=True):
             u2 = u.replace("&amp;", "&")
             for _tentativo in range(4):  # ircc.canada.ca e immigration.govt.nz a volte chiudono la connessione: si riprova
                 try:
-                    req = urllib.request.Request(u2, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-2047"})
+                    req = urllib.request.Request(u2, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)", "Range": "bytes=0-2047"})
                     with urllib.request.urlopen(req, timeout=60) as r:
                         st = r.status
                 except Exception as e:  # noqa: BLE001
@@ -1718,7 +1718,7 @@ def _sorgente(url, nome_locale):
     if "--offline" in sys.argv:
         return None
     try:
-        return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
+        return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}), timeout=60).read()
     except Exception:  # noqa: BLE001
         return None
 
@@ -3564,7 +3564,7 @@ def controlla_cer():
     elif "--offline" not in sys.argv:
         try:
             req = urllib.request.Request(D["fonti"]["lista"]["url"], data=json.dumps({"webUrl": "/", "listName": "citizenshipCeremony"}).encode(),
-                                         headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "Mozilla/5.0"})
+                                         headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "Python-urllib/3 (client semplice, nessun browser)"})
             raw = urllib.request.urlopen(req, timeout=90).read()
         except Exception:  # noqa: BLE001
             raw = None
@@ -5262,7 +5262,7 @@ def controlla_h1b(online=True):
         for k, (tipo, cit, data_) in attesi.items():
             try:
                 d = json.loads(urllib.request.urlopen(urllib.request.Request(f"https://www.federalregister.gov/api/v1/documents/{FR[k]['document_number']}.json",
-                                                                             headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read())
+                                                                             headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}), timeout=60).read())
                 if (d.get("type"), d.get("citation"), d.get("publication_date")) != (tipo, cit, data_):
                     errori.append(f"31: Federal Register {k} cambiato online")
                 else:
@@ -5772,7 +5772,7 @@ def controlla_al(online=True):
         for nome, u_, fr in (("Agenzia delle Entrate", G.F_AL["url"], G.F_AL["frammenti"]),
                              ("AnchorLess", url.split("?")[0], al.get("frammenti_anchorless", []))):
             try:
-                raw = urllib.request.urlopen(urllib.request.Request(u_, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode("utf-8", "replace")
+                raw = urllib.request.urlopen(urllib.request.Request(u_, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}), timeout=60).read().decode("utf-8", "replace")
             except Exception as e:  # noqa: BLE001
                 avviso(35, f"{nome}: {u_} non letto ({e}); ultima lettura buona {al.get('letto_il')}")
                 continue
@@ -5918,7 +5918,7 @@ def controlla_wise(online=True):
             def redirect_request(self, *a, **k):
                 return None
         try:
-            r = urllib.request.build_opener(_NoRedirect).open(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60)
+            r = urllib.request.build_opener(_NoRedirect).open(urllib.request.Request(url, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}), timeout=60)
             codice, dove = r.status, r.headers.get("Location", "")
         except urllib.error.HTTPError as e:
             codice, dove = e.code, e.headers.get("Location", "")
@@ -5997,12 +5997,12 @@ def controlla_grow(online=True):
         errori.append("37: privacy cita Grow/Mediavine con GROW_ATTIVO spento")
     if attivo and online:
         try:
-            req = urllib.request.Request("https://faves.grow.me/main.js", headers={"User-Agent": "Mozilla/5.0 (verifica sito)"})
+            req = urllib.request.Request("https://faves.grow.me/main.js", headers={"User-Agent": "Python-urllib/3 (verifica sito)"})
             with urllib.request.urlopen(req, timeout=30) as risp:
                 js = risp.read().decode("utf-8", "replace")
             if "data-grow-faves-site-id" not in js:
                 errori.append("37: faves.grow.me/main.js non legge più data-grow-faves-site-id")
-            req = urllib.request.Request(f"https://api.grow.me/sites/{GROW_ID_ATTESO}/config", headers={"User-Agent": "Mozilla/5.0 (verifica sito)"})
+            req = urllib.request.Request(f"https://api.grow.me/sites/{GROW_ID_ATTESO}/config", headers={"User-Agent": "Python-urllib/3 (verifica sito)"})
             with urllib.request.urlopen(req, timeout=30) as risp:
                 cfg = json.loads(risp.read().decode("utf-8"))
             dom = [d.get("domain") for d in cfg.get("domainObjects") or []]

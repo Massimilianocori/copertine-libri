@@ -1,15 +1,15 @@
 {
  "_nota": "Generato da raccolta/cerimonie.py: non modificare a mano. Righe: [council, Stato, persone approvate in attesa (null = '<5'), % in attesa da meno di 3 mesi, % da 3 a 6 mesi, % da oltre 6 mesi].",
- "letto_il": "2026-12-03",
+ "letto_il": "2026-12-04",
  "fonti": {
   "attese": {
    "titolo": "Ceremony wait times",
    "editore": "Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/citizenship/citizenship-processing-times/ceremony-wait-times",
    "http": 200,
-   "letto_il": "2026-12-03",
+   "letto_il": "2026-12-04",
    "byte": 1318803,
-   "sha256": "7526fa0eecdd83002b2e42fc656805b3b529263975c3c3060b8870710b251762"
+   "sha256": "27641f278b31ca8cede4dcaf66b170d9e6b00888e503c3f5ae0dea111183f758"
   },
   "lista": {
    "titolo": "Ceremony wait times: list data (citizenshipCeremony)",
@@ -20,7 +20,7 @@
     "listName": "citizenshipCeremony"
    },
    "http": 200,
-   "letto_il": "2026-12-03",
+   "letto_il": "2026-12-04",
    "byte": 147777,
    "sha256": "2f36f3c24f645faab00f216d1e0f524f0a1253449df7de722b1350d51d9b262b"
   },
@@ -29,18 +29,18 @@
    "editore": "Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/citizenship/citizenship-processing-times/citizenship-processing-times",
    "http": 200,
-   "letto_il": "2026-12-03",
-   "byte": 1324940,
-   "sha256": "784346ab57b1723cd6a555cd5ff98594bb0f211f1cde47ade0fefff511bcaf24"
+   "letto_il": "2026-12-04",
+   "byte": 1323331,
+   "sha256": "15dc792c82fe4bcacfd07cb6418995715c3d4f201b1dda4a33f23172962f4225"
   },
   "licenza": {
    "titolo": "Copyright and disclaimer",
    "editore": "Department of Home Affairs",
    "url": "https://www.homeaffairs.gov.au/access-and-accountability/using-our-website/copyright-and-disclaimer",
    "http": 200,
-   "letto_il": "2026-12-03",
-   "byte": 1385703,
-   "sha256": "7e172e0be7d6fe69d1612b497f956f406f386ce5539c74fd77755a09771cd4e6"
+   "letto_il": "2026-12-04",
+   "byte": 1384134,
+   "sha256": "495e620cb9f24d7b231031f20da4d89588cb7f6fecea9b1c9e174900749eda19"
   }
  },
  "licenza": {
@@ -15507,33 +15507,6 @@
    ]
   },
   "council": {
-   "Brisbane City Council": [
-    "citizenship ceremony wait times brisbane",
-    "citizenship ceremony wait times brisbane city council",
-    "australian citizenship ceremony dates 2026 brisbane",
-    "citizenship ceremony dates 2026 brisbane",
-    "citizenship ceremony dates brisbane city council",
-    "citizenship ceremony dates brisbane",
-    "brisbane citizenship ceremony dates 2026",
-    "brisbane citizenship ceremony",
-    "brisbane citizenship ceremony dates",
-    "brisbane citizenship ceremony waiting time",
-    "brisbane citizenship ceremony dates 2027",
-    "brisbane citizenship ceremony 2026",
-    "brisbane citizenship ceremony photos",
-    "brisbane citizenship ceremony backlog",
-    "brisbane citizenship ceremony 2025",
-    "brisbane citizenship ceremony dates 2025",
-    "citizenship ceremony wait time brisbane",
-    "brisbane city council citizenship ceremony wait time",
-    "citizenship ceremony brisbane dates",
-    "brisbane council citizenship ceremony dates 2026",
-    "brisbane council citizenship ceremony dates 2025",
-    "brisbane council citizenship ceremony dates",
-    "brisbane council citizenship ceremony dates 2027",
-    "brisbane city council citizenship ceremony dates 2025",
-    "australian citizenship ceremony dates brisbane"
-   ],
    "City of Casey": [
     "citizenship ceremony waiting time casey council",
     "casey citizenship ceremony",
@@ -15561,19 +15534,39 @@
     "blacktown council citizenship ceremony dates",
     "blacktown council citizenship ceremony"
    ],
-   "City of Gold Coast": [
-    "citizenship ceremony wait times gold coast",
-    "gold coast citizenship ceremony dates 2026",
-    "gold coast citizenship ceremony dates 2027",
-    "gold coast citizenship ceremony",
-    "gold coast citizenship ceremony dates 2025",
-    "gold coast citizenship ceremony dates",
-    "gold coast citizenship ceremony wait times",
-    "gold coast citizenship ceremony 2026",
-    "gold coast citizenship ceremony 2025",
-    "gold coast council citizenship ceremony",
-    "gold coast australian citizenship ceremony",
-    "gold coast city council citizenship ceremony dates"
+   "Brisbane City Council": [
+    "citizenship ceremony wait times brisbane",
+    "citizenship ceremony wait times brisbane city council",
+    "australian citizenship ceremony dates 2026 brisbane",
+    "citizenship ceremony dates 2026 brisbane",
+    "citizenship ceremony dates brisbane city council",
+    "citizenship ceremony dates brisbane",
+    "brisbane citizenship ceremony dates 2026",
+    "brisbane citizenship ceremony",
+    "brisbane citizenship ceremony dates",
+    "brisbane citizenship ceremony waiting time",
+    "brisbane citizenship ceremony dates 2027",
+    "brisbane citizenship ceremony 2026",
+    "brisbane citizenship ceremony photos",
+    "brisbane citizenship ceremony backlog",
+    "brisbane citizenship ceremony 2025",
+    "brisbane citizenship ceremony dates 2025",
+    "citizenship ceremony wait time brisbane",
+    "brisbane city council citizenship ceremony wait time",
+    "citizenship ceremony brisbane dates",
+    "brisbane council citizenship ceremony dates 2026",
+    "brisbane council citizenship ceremony dates 2025",
+    "brisbane council citizenship ceremony dates",
+    "brisbane council citizenship ceremony dates 2027",
+    "brisbane city council citizenship ceremony dates 2025",
+    "australian citizenship ceremony dates brisbane"
+   ],
+   "City of Canterbury-Bankstown": [
+    "canterbury bankstown citizenship ceremony",
+    "canterbury bankstown citizenship ceremony dates",
+    "canterbury bankstown citizenship ceremony 2026",
+    "canterbury bankstown council citizenship ceremony",
+    "citizenship ceremony canterbury bankstown 2025"
    ],
    "Moreton Bay Regional Council": [
     "moreton bay citizenship ceremony",
@@ -15599,30 +15592,31 @@
     "parramatta citizenship ceremony schedule",
     "parramatta council citizenship ceremony"
    ],
-   "Logan City Council": [
-    "logan citizenship ceremony 2026",
-    "logan citizenship ceremony dates",
-    "logan citizenship ceremony",
-    "logan citizenship ceremony 2025",
-    "logan citizenship ceremony dates 2026",
-    "logan council citizenship ceremony dates",
-    "logan council citizenship ceremony",
-    "logan city citizenship ceremony",
-    "logan central citizenship ceremony",
-    "logan city council citizenship ceremony dates 2025"
+   "City of Gold Coast": [
+    "citizenship ceremony wait times gold coast",
+    "gold coast citizenship ceremony dates 2026",
+    "gold coast citizenship ceremony dates 2027",
+    "gold coast citizenship ceremony",
+    "gold coast citizenship ceremony dates 2025",
+    "gold coast citizenship ceremony dates",
+    "gold coast citizenship ceremony wait times",
+    "gold coast citizenship ceremony 2026",
+    "gold coast citizenship ceremony 2025",
+    "gold coast council citizenship ceremony",
+    "gold coast australian citizenship ceremony",
+    "gold coast city council citizenship ceremony dates"
    ],
-   "Melton City Council": [
-    "citizenship ceremony wait times melton council",
-    "melton citizenship ceremony",
-    "melton citizenship ceremony dates",
-    "melton citizenship ceremony 2026",
-    "melton citizenship ceremony dates 2026",
-    "melton council citizenship ceremony",
-    "melton council citizenship ceremony dates 2025",
-    "melton council citizenship ceremony wait times",
-    "melton council citizenship ceremony dates",
-    "melton council citizenship ceremony 2026",
-    "melton city citizenship ceremony"
+   "Hume City Council": [
+    "citizenship ceremony waiting time hume city council",
+    "hume citizenship ceremony dates",
+    "hume citizenship ceremony",
+    "hume council citizenship ceremony dates 2026",
+    "hume council citizenship ceremony dates",
+    "hume council citizenship ceremony",
+    "hume city citizenship ceremony",
+    "hume council citizenship ceremony dates 2025",
+    "hume city council citizenship ceremony",
+    "hume city council citizenship ceremony 2026"
    ],
    "Brimbank City Council": [
     "brimbank citizenship ceremony",
@@ -15635,6 +15629,18 @@
     "brimbank council citizenship ceremony",
     "brimbank council citizenship ceremony dates 2025",
     "brimbank council citizenship ceremony dates"
+   ],
+   "Ipswich City Council": [
+    "ipswich citizenship ceremony",
+    "ipswich citizenship ceremony 2026",
+    "ipswich citizenship ceremony dates",
+    "ipswich citizenship ceremony dates 2026",
+    "ipswich citizenship ceremony 2025",
+    "ipswich council citizenship ceremony dates",
+    "ipswich council citizenship ceremony",
+    "ipswich next citizenship ceremony",
+    "ipswich city council citizenship ceremony dates 2026",
+    "ipswich city council citizenship ceremony dates 2025"
    ],
    "City of Stirling": [
     "stirling citizenship ceremony",
@@ -15657,38 +15663,6 @@
     "city of wanneroo citizenship ceremony 2025",
     "city of wanneroo citizenship ceremony wait times"
    ],
-   "Whittlesea City Council": [
-    "citizenship ceremony waiting time whittlesea council",
-    "whittlesea citizenship ceremony",
-    "whittlesea citizenship ceremony dates",
-    "whittlesea citizenship ceremony dates 2026",
-    "whittlesea council citizenship ceremony",
-    "whittlesea council citizenship ceremony 2026",
-    "whittlesea council citizenship ceremony 2025",
-    "city of whittlesea citizenship ceremony",
-    "whittlesea council next citizenship ceremony",
-    "whittlesea council citizenship ceremony dates"
-   ],
-   "Hume City Council": [
-    "citizenship ceremony waiting time hume city council",
-    "hume citizenship ceremony dates",
-    "hume citizenship ceremony",
-    "hume council citizenship ceremony dates 2026",
-    "hume council citizenship ceremony dates",
-    "hume council citizenship ceremony",
-    "hume city citizenship ceremony",
-    "hume council citizenship ceremony dates 2025",
-    "hume city council citizenship ceremony",
-    "hume city council citizenship ceremony 2026"
-   ],
-   "City of Swan": [
-    "swan council citizenship ceremony",
-    "city of swan citizenship ceremony dates",
-    "city of swan citizenship ceremony",
-    "city of swan citizenship ceremony wait times",
-    "city of swan citizenship ceremony dates 2026",
-    "city of swan citizenship ceremony 2026"
-   ],
    "Liverpool City Council": [
     "liverpool citizenship ceremony",
     "liverpool citizenship ceremony dates 2026",
@@ -15700,6 +15674,30 @@
     "liverpool council citizenship ceremony dates 2025",
     "liverpool council citizenship ceremony 2025",
     "liverpool council citizenship ceremony dates"
+   ],
+   "Logan City Council": [
+    "logan citizenship ceremony 2026",
+    "logan citizenship ceremony dates",
+    "logan citizenship ceremony",
+    "logan citizenship ceremony 2025",
+    "logan citizenship ceremony dates 2026",
+    "logan council citizenship ceremony dates",
+    "logan council citizenship ceremony",
+    "logan city citizenship ceremony",
+    "logan central citizenship ceremony",
+    "logan city council citizenship ceremony dates 2025"
+   ],
+   "Whittlesea City Council": [
+    "citizenship ceremony waiting time whittlesea council",
+    "whittlesea citizenship ceremony",
+    "whittlesea citizenship ceremony dates",
+    "whittlesea citizenship ceremony dates 2026",
+    "whittlesea council citizenship ceremony",
+    "whittlesea council citizenship ceremony 2026",
+    "whittlesea council citizenship ceremony 2025",
+    "city of whittlesea citizenship ceremony",
+    "whittlesea council next citizenship ceremony",
+    "whittlesea council citizenship ceremony dates"
    ],
    "Wyndham City Council": [
     "citizenship ceremony wait times wyndham council",
@@ -15715,39 +15713,42 @@
     "wyndham council citizenship ceremony waiting time",
     "wyndham council citizenship ceremony dates"
    ],
-   "Fairfield City Council": [
-    "fairfield citizenship ceremony",
-    "fairfield council citizenship ceremony dates 2026",
-    "fairfield council citizenship ceremony dates 2025",
-    "fairfield showground citizenship ceremony",
-    "fairfield council citizenship ceremony dates",
-    "fairfield council citizenship ceremony"
+   "Melton City Council": [
+    "citizenship ceremony wait times melton council",
+    "melton citizenship ceremony",
+    "melton citizenship ceremony dates",
+    "melton citizenship ceremony 2026",
+    "melton citizenship ceremony dates 2026",
+    "melton council citizenship ceremony",
+    "melton council citizenship ceremony dates 2025",
+    "melton council citizenship ceremony wait times",
+    "melton council citizenship ceremony dates",
+    "melton council citizenship ceremony 2026",
+    "melton city citizenship ceremony"
    ],
-   "Ipswich City Council": [
-    "ipswich citizenship ceremony",
-    "ipswich citizenship ceremony 2026",
-    "ipswich citizenship ceremony dates",
-    "ipswich citizenship ceremony dates 2026",
-    "ipswich citizenship ceremony 2025",
-    "ipswich council citizenship ceremony dates",
-    "ipswich council citizenship ceremony",
-    "ipswich next citizenship ceremony",
-    "ipswich city council citizenship ceremony dates 2026",
-    "ipswich city council citizenship ceremony dates 2025"
+   "City of Swan": [
+    "swan council citizenship ceremony",
+    "city of swan citizenship ceremony dates",
+    "city of swan citizenship ceremony",
+    "city of swan citizenship ceremony wait times",
+    "city of swan citizenship ceremony dates 2026",
+    "city of swan citizenship ceremony 2026"
    ],
-   "City of Canterbury-Bankstown": [
-    "canterbury bankstown citizenship ceremony",
-    "canterbury bankstown citizenship ceremony dates",
-    "canterbury bankstown citizenship ceremony 2026",
-    "canterbury bankstown council citizenship ceremony",
-    "citizenship ceremony canterbury bankstown 2025"
+   "Whitehorse City Council": [
+    "whitehorse citizenship ceremony",
+    "whitehorse citizenship ceremony dates",
+    "whitehorse citizenship ceremony 2025",
+    "whitehorse council citizenship ceremony",
+    "whitehorse council citizenship ceremony dates",
+    "whitehorse city council citizenship ceremony",
+    "city of whitehorse citizenship ceremony",
+    "whitehorse city council citizenship ceremony dates"
    ],
-   "City of Gosnells": [
-    "gosnells citizenship ceremony",
-    "gosnells citizenship ceremony dates",
-    "gosnells ceremony citizenship next date",
-    "gosnells council citizenship ceremony",
-    "city of gosnells citizenship ceremony"
+   "The Hills Shire Council": [
+    "the hills citizenship ceremony",
+    "the hills council citizenship ceremony",
+    "the hills shire citizenship ceremony",
+    "the hills shire council citizenship ceremony"
    ],
    "City of Sydney": [
     "sydney citizenship ceremony dates",
@@ -15766,22 +15767,6 @@
     "australian citizenship ceremony dates 2026 sydney",
     "australian citizenship ceremony dates 2025 sydney"
    ],
-   "City of Greater Geelong": [
-    "geelong citizenship ceremony",
-    "geelong citizenship ceremony dates 2026",
-    "geelong citizenship ceremony dates",
-    "geelong council citizenship ceremony",
-    "geelong city council citizenship ceremony dates",
-    "city of greater geelong citizenship ceremony",
-    "citizenship ceremony waiting time geelong"
-   ],
-   "City of Canning": [
-    "canning citizenship.ceremony",
-    "canning council citizenship ceremony",
-    "city of canning citizenship ceremony dates",
-    "city of canning citizenship ceremony",
-    "city of canning citizenship ceremony dates 2026"
-   ],
    "City of Salisbury": [
     "salisbury citizenship ceremony dates",
     "salisbury citizenship ceremony",
@@ -15789,6 +15774,36 @@
     "salisbury council citizenship ceremony dates 2026",
     "salisbury council citizenship ceremony",
     "city of salisbury citizenship ceremony"
+   ],
+   "City of Ryde": [
+    "ryde citizenship ceremony",
+    "ryde council citizenship ceremony waiting list"
+   ],
+   "Bayside Council": [
+    "bayside citizenship ceremony dates",
+    "bayside citizenship ceremony",
+    "bayside citizenship ceremony 2025",
+    "bayside council citizenship ceremony",
+    "bayside council citizenship ceremony dates 2026",
+    "bayside council citizenship ceremony dates 2025",
+    "bayside council citizenship ceremony 2026",
+    "bayside council citizenship ceremony dates",
+    "bayside council citizenship ceremony 2025",
+    "bayside council citizenship ceremony wait times"
+   ],
+   "City of Gosnells": [
+    "gosnells citizenship ceremony",
+    "gosnells citizenship ceremony dates",
+    "gosnells ceremony citizenship next date",
+    "gosnells council citizenship ceremony",
+    "city of gosnells citizenship ceremony"
+   ],
+   "City of Canning": [
+    "canning citizenship.ceremony",
+    "canning council citizenship ceremony",
+    "city of canning citizenship ceremony dates",
+    "city of canning citizenship ceremony",
+    "city of canning citizenship ceremony dates 2026"
    ],
    "Cumberland Council": [
     "citizenship ceremony wait times cumberland council",
@@ -15803,11 +15818,69 @@
     "cumberland council citizenship ceremony dates",
     "cumberland council citizenship ceremony schedule"
    ],
-   "The Hills Shire Council": [
-    "the hills citizenship ceremony",
-    "the hills council citizenship ceremony",
-    "the hills shire citizenship ceremony",
-    "the hills shire council citizenship ceremony"
+   "City of Cockburn": [
+    "cockburn citizenship ceremony",
+    "cockburn council citizenship ceremony",
+    "cockburn council citizenship ceremony dates",
+    "city of cockburn citizenship ceremony"
+   ],
+   "Fairfield City Council": [
+    "fairfield citizenship ceremony",
+    "fairfield council citizenship ceremony dates 2026",
+    "fairfield council citizenship ceremony dates 2025",
+    "fairfield showground citizenship ceremony",
+    "fairfield council citizenship ceremony dates",
+    "fairfield council citizenship ceremony"
+   ],
+   "City of Rockingham": [
+    "rockingham citizenship ceremony",
+    "rockingham citizenship ceremony dates",
+    "rockingham citizenship ceremony 2025",
+    "rockingham citizenship ceremony 2026",
+    "rockingham council citizenship ceremony",
+    "city of rockingham citizenship ceremony",
+    "rockingham city council citizenship ceremony dates"
+   ],
+   "City of Playford": [
+    "playford council citizenship ceremony dates",
+    "playford council citizenship ceremony",
+    "playford council citizenship ceremony times",
+    "city of playford citizenship ceremony",
+    "playford council next citizenship ceremony"
+   ],
+   "City of Greater Dandenong": [
+    "dandenong citizenship ceremony",
+    "dandenong citizenship ceremony 2026",
+    "dandenong citizenship ceremony dates",
+    "dandenong citizenship ceremony 2025",
+    "dandenong council citizenship ceremony dates 2026",
+    "dandenong council citizenship ceremony 2026",
+    "dandenong council citizenship ceremony",
+    "greater dandenong citizenship ceremony",
+    "dandenong council citizenship ceremony dates",
+    "dandenong city council citizenship ceremony dates"
+   ],
+   "City of Joondalup": [
+    "joondalup citizenship ceremony",
+    "joondalup citizenship ceremony 2026",
+    "joondalup citizenship ceremony dates",
+    "joondalup citizenship ceremony 2025",
+    "joondalup council citizenship ceremony",
+    "city of joondalup citizenship ceremony"
+   ],
+   "Randwick City Council": [
+    "randwick citizenship ceremony",
+    "randwick citizenship ceremony dates",
+    "randwick council citizenship ceremony",
+    "randwick council citizenship ceremony dates",
+    "randwick city council citizenship ceremony"
+   ],
+   "Manningham City Council": [
+    "manningham citizenship ceremony",
+    "manningham citizenship ceremony dates",
+    "manningham council citizenship ceremony dates",
+    "manningham council citizenship ceremony",
+    "city of manningham citizenship ceremony"
    ],
    "Northern Beaches Council": [
     "northern beaches citizenship ceremony dates 2026",
@@ -15835,64 +15908,14 @@
     "australian citizenship ceremony dates 2025 melbourne",
     "how often are citizenship ceremonies held in melbourne"
    ],
-   "Whitehorse City Council": [
-    "whitehorse citizenship ceremony",
-    "whitehorse citizenship ceremony dates",
-    "whitehorse citizenship ceremony 2025",
-    "whitehorse council citizenship ceremony",
-    "whitehorse council citizenship ceremony dates",
-    "whitehorse city council citizenship ceremony",
-    "city of whitehorse citizenship ceremony",
-    "whitehorse city council citizenship ceremony dates"
-   ],
-   "City of Ryde": [
-    "ryde citizenship ceremony",
-    "ryde council citizenship ceremony waiting list"
-   ],
-   "Bayside Council": [
-    "bayside citizenship ceremony dates",
-    "bayside citizenship ceremony",
-    "bayside citizenship ceremony 2025",
-    "bayside council citizenship ceremony",
-    "bayside council citizenship ceremony dates 2026",
-    "bayside council citizenship ceremony dates 2025",
-    "bayside council citizenship ceremony 2026",
-    "bayside council citizenship ceremony dates",
-    "bayside council citizenship ceremony 2025",
-    "bayside council citizenship ceremony wait times"
-   ],
-   "Monash City Council": [
-    "monash citizenship ceremony",
-    "monash citizenship ceremony dates",
-    "monash citizenship ceremony dates 2026",
-    "monash citizenship ceremony dates 2025",
-    "monash council citizenship ceremony",
-    "monash council citizenship ceremony dates",
-    "monash council citizenship ceremony dates 2027",
-    "monash council citizenship ceremony wait times",
-    "city of monash citizenship ceremony",
-    "monash city council citizenship ceremony"
-   ],
-   "City of Port Adelaide Enfield": [
-    "port adelaide enfield citizenship ceremony",
-    "port adelaide council citizenship ceremony",
-    "port adelaide enfield council citizenship ceremony",
-    "port adelaide enfield council citizenship ceremony dates 2026",
-    "port adelaide enfield council citizenship ceremony dates",
-    "port adelaide citizenship ceremony"
-   ],
-   "City of Cockburn": [
-    "cockburn citizenship ceremony",
-    "cockburn council citizenship ceremony",
-    "cockburn council citizenship ceremony dates",
-    "city of cockburn citizenship ceremony"
-   ],
-   "Manningham City Council": [
-    "manningham citizenship ceremony",
-    "manningham citizenship ceremony dates",
-    "manningham council citizenship ceremony dates",
-    "manningham council citizenship ceremony",
-    "city of manningham citizenship ceremony"
+   "City of Greater Geelong": [
+    "geelong citizenship ceremony",
+    "geelong citizenship ceremony dates 2026",
+    "geelong citizenship ceremony dates",
+    "geelong council citizenship ceremony",
+    "geelong city council citizenship ceremony dates",
+    "city of greater geelong citizenship ceremony",
+    "citizenship ceremony waiting time geelong"
    ],
    "Office For Multicultural Affairs, ACT Government": [
     "citizenship ceremony wait times canberra",
@@ -15909,17 +15932,62 @@
     "australian citizenship ceremony dates 2025 canberra",
     "australian citizenship ceremony dates 2026 canberra"
    ],
-   "City of Greater Dandenong": [
-    "dandenong citizenship ceremony",
-    "dandenong citizenship ceremony 2026",
-    "dandenong citizenship ceremony dates",
-    "dandenong citizenship ceremony 2025",
-    "dandenong council citizenship ceremony dates 2026",
-    "dandenong council citizenship ceremony 2026",
-    "dandenong council citizenship ceremony",
-    "greater dandenong citizenship ceremony",
-    "dandenong council citizenship ceremony dates",
-    "dandenong city council citizenship ceremony dates"
+   "Monash City Council": [
+    "monash citizenship ceremony",
+    "monash citizenship ceremony dates",
+    "monash citizenship ceremony dates 2026",
+    "monash citizenship ceremony dates 2025",
+    "monash council citizenship ceremony",
+    "monash council citizenship ceremony dates",
+    "monash council citizenship ceremony dates 2027",
+    "monash council citizenship ceremony wait times",
+    "city of monash citizenship ceremony",
+    "monash city council citizenship ceremony"
+   ],
+   "Boroondara City Council": [
+    "boroondara citizenship ceremony",
+    "boroondara citizenship ceremony dates",
+    "boroondara citizenship ceremony 2026",
+    "boroondara citizenship ceremony 2025",
+    "boroondara council citizenship ceremony",
+    "city of boroondara citizenship ceremony",
+    "boroondara council citizenship ceremony dates"
+   ],
+   "City of Port Adelaide Enfield": [
+    "port adelaide enfield citizenship ceremony",
+    "port adelaide council citizenship ceremony",
+    "port adelaide enfield council citizenship ceremony",
+    "port adelaide enfield council citizenship ceremony dates 2026",
+    "port adelaide enfield council citizenship ceremony dates",
+    "port adelaide citizenship ceremony"
+   ],
+   "Cardinia Shire Council": [
+    "cardinia citizenship ceremony dates",
+    "cardinia citizenship ceremony",
+    "cardinia council citizenship ceremony dates",
+    "cardinia council citizenship ceremony",
+    "cardinia shire citizenship ceremony",
+    "cardinia cultural centre citizenship ceremony"
+   ],
+   "Hobsons Bay City Council": [
+    "hobsons bay citizenship ceremony",
+    "hobsons bay citizenship ceremony dates 2026",
+    "hobsons bay citizenship ceremony dates"
+   ],
+   "Stonnington City Council": [
+    "stonnington citizenship ceremony",
+    "stonnington council citizenship ceremony",
+    "city of stonnington citizenship ceremony",
+    "stonnington city council citizenship ceremony dates",
+    "stonnington citizenship ceremony dates"
+   ],
+   "City of Marion": [
+    "marion citizenship ceremony",
+    "marion citizenship ceremony dates",
+    "marion council citizenship ceremony dates",
+    "marion council citizenship ceremony",
+    "city of marion citizenship ceremony",
+    "marion city council citizenship ceremony"
    ],
    "City of Armadale": [
     "armadale citizenship ceremony",
@@ -15928,29 +15996,20 @@
     "armadale council citizenship ceremony dates",
     "city of armadale citizenship ceremony"
    ],
-   "City of Rockingham": [
-    "rockingham citizenship ceremony",
-    "rockingham citizenship ceremony dates",
-    "rockingham citizenship ceremony 2025",
-    "rockingham citizenship ceremony 2026",
-    "rockingham council citizenship ceremony",
-    "city of rockingham citizenship ceremony",
-    "rockingham city council citizenship ceremony dates"
+   "Inner West Council": [
+    "inner west citizenship ceremony",
+    "inner west citizenship ceremony wait times",
+    "inner west citizenship ceremony photos",
+    "inner west council citizenship ceremony",
+    "inner west council citizenship ceremony dates",
+    "inner west council citizenship ceremony photos",
+    "inner west council citizenship ceremony wait times"
    ],
-   "City of Joondalup": [
-    "joondalup citizenship ceremony",
-    "joondalup citizenship ceremony 2026",
-    "joondalup citizenship ceremony dates",
-    "joondalup citizenship ceremony 2025",
-    "joondalup council citizenship ceremony",
-    "city of joondalup citizenship ceremony"
-   ],
-   "Randwick City Council": [
-    "randwick citizenship ceremony",
-    "randwick citizenship ceremony dates",
-    "randwick council citizenship ceremony",
-    "randwick council citizenship ceremony dates",
-    "randwick city council citizenship ceremony"
+   "Sutherland Shire Council": [
+    "sutherland citizenship ceremony",
+    "sutherland shire citizenship ceremony",
+    "sutherland shire citizenship ceremony dates",
+    "sutherland council citizenship ceremony"
    ],
    "Penrith City Council": [
     "penrith citizenship ceremony",
@@ -15961,12 +16020,20 @@
     "penrith council citizenship ceremony dates 2025",
     "penrith council next citizenship ceremony"
    ],
-   "City of Playford": [
-    "playford council citizenship ceremony dates",
-    "playford council citizenship ceremony",
-    "playford council citizenship ceremony times",
-    "city of playford citizenship ceremony",
-    "playford council next citizenship ceremony"
+   "City of Bayswater": [
+    "bayswater citizenship ceremony",
+    "city of bayswater citizenship ceremony dates"
+   ],
+   "Waverley Council": [
+    "waverley citizenship ceremony",
+    "waverley citizenship ceremony dates",
+    "waverley council citizenship ceremony",
+    "waverley council citizenship ceremony dates"
+   ],
+   "Ku-ring-gai Council": [
+    "ku ring gai citizenship ceremony",
+    "ku ring gai council citizenship ceremony",
+    "ku ring gai council citizenship ceremony dates"
    ],
    "Sunshine Coast Regional Council": [
     "sunshine coast citizenship ceremony dates",
@@ -15978,12 +16045,20 @@
     "sunshine coast council citizenship ceremony",
     "sunshine coast regional council citizenship ceremony"
    ],
-   "Port Phillip City Council": [
-    "port phillip citizenship ceremony dates",
-    "port phillip citizenship ceremony",
-    "port phillip citizenship ceremony 2026",
-    "port phillip citizenship ceremony wait times",
-    "port phillip council citizenship ceremony"
+   "Glen Eira City Council": [
+    "glen eira citizenship ceremony",
+    "glen eira citizenship ceremony wait times",
+    "glen eira citizenship ceremony dates",
+    "glen eira citizenship ceremony 2026",
+    "glen eira citizenship ceremony 2025",
+    "glen eira council citizenship ceremony",
+    "glen eira council citizenship ceremony dates"
+   ],
+   "Hornsby Shire Council": [
+    "hornsby council citizenship ceremony dates",
+    "hornsby citizenship ceremony",
+    "hornsby citizenship ceremony dates",
+    "hornsby council citizenship ceremony"
    ],
    "City of Charles Sturt": [
     "charles sturt citizenship ceremony",
@@ -15991,44 +16066,34 @@
     "charles sturt council citizenship ceremony dates",
     "city of charles sturt citizenship ceremony"
    ],
-   "Inner West Council": [
-    "inner west citizenship ceremony",
-    "inner west citizenship ceremony wait times",
-    "inner west citizenship ceremony photos",
-    "inner west council citizenship ceremony",
-    "inner west council citizenship ceremony dates",
-    "inner west council citizenship ceremony photos",
-    "inner west council citizenship ceremony wait times"
+   "Port Phillip City Council": [
+    "port phillip citizenship ceremony dates",
+    "port phillip citizenship ceremony",
+    "port phillip citizenship ceremony 2026",
+    "port phillip citizenship ceremony wait times",
+    "port phillip council citizenship ceremony"
    ],
-   "City of Kingston": [
-    "kingston citizenship ceremony",
-    "kingston citizenship ceremony dates 2026",
-    "kingston citizenship ceremony dates",
-    "kingston council citizenship ceremony",
-    "kingston council citizenship ceremony contact number",
-    "city of kingston citizenship ceremony",
-    "city of kingston citizenship ceremony 2026",
-    "kingston city council citizenship ceremony"
+   "City of Melville": [
+    "melville citizenship ceremony",
+    "melville citizenship ceremony dates",
+    "melville council citizenship ceremony",
+    "city of melville citizenship ceremony",
+    "city of melville citizenship ceremony dates"
    ],
-   "Knox City Council": [
-    "knox citizenship ceremony dates",
-    "knox citizenship ceremony",
-    "knox council citizenship ceremony",
-    "knox council citizenship ceremony dates",
-    "knox city citizenship ceremony",
-    "knox city council citizenship ceremony dates"
+   "City of Onkaparinga": [
+    "onkaparinga citizenship ceremony",
+    "onkaparinga council citizenship ceremony"
    ],
-   "Stonnington City Council": [
-    "stonnington citizenship ceremony",
-    "stonnington council citizenship ceremony",
-    "city of stonnington citizenship ceremony",
-    "stonnington city council citizenship ceremony dates",
-    "stonnington citizenship ceremony dates"
+   "Maroondah City Council": [
+    "maroondah citizenship ceremony",
+    "maroondah council citizenship ceremony",
+    "maroondah council citizenship ceremony dates"
    ],
-   "Hobsons Bay City Council": [
-    "hobsons bay citizenship ceremony",
-    "hobsons bay citizenship ceremony dates 2026",
-    "hobsons bay citizenship ceremony dates"
+   "Willoughby City Council": [
+    "willoughby citizenship ceremony",
+    "willoughby council citizenship ceremony",
+    "willoughby council citizenship ceremony dates",
+    "willoughby council citizenship ceremony dates 2026"
    ],
    "City of Mandurah": [
     "mandurah citizenship ceremony 2026",
@@ -16041,28 +16106,12 @@
     "city of mandurah citizenship ceremony",
     "city of mandurah citizenship ceremony schedule"
    ],
-   "Ku-ring-gai Council": [
-    "ku ring gai citizenship ceremony",
-    "ku ring gai council citizenship ceremony",
-    "ku ring gai council citizenship ceremony dates"
-   ],
-   "City of Bayswater": [
-    "bayswater citizenship ceremony",
-    "city of bayswater citizenship ceremony dates"
-   ],
-   "City of Marion": [
-    "marion citizenship ceremony",
-    "marion citizenship ceremony dates",
-    "marion council citizenship ceremony dates",
-    "marion council citizenship ceremony",
-    "city of marion citizenship ceremony",
-    "marion city council citizenship ceremony"
-   ],
-   "Hornsby Shire Council": [
-    "hornsby council citizenship ceremony dates",
-    "hornsby citizenship ceremony",
-    "hornsby citizenship ceremony dates",
-    "hornsby council citizenship ceremony"
+   "Merri-bek City Council": [
+    "merri bek citizenship ceremony",
+    "merri bek citizenship ceremony dates",
+    "merri bek citizenship ceremony wait times",
+    "merri bek council citizenship ceremony",
+    "merri bek council citizenship ceremony dates"
    ],
    "City of Belmont": [
     "belmont citizenship ceremony dates",
@@ -16070,30 +16119,24 @@
     "belmont council citizenship ceremony",
     "city of belmont citizenship ceremony"
    ],
-   "Camden Council": [
-    "camden citizenship ceremony",
-    "camden citizenship ceremony dates",
-    "camden citizenship ceremony booking",
-    "camden citizenship ceremony location",
-    "camden council citizenship ceremony",
-    "camden council citizenship ceremony dates 2026",
-    "camden council citizenship ceremony dates 2025",
-    "camden council citizenship ceremony contact number"
+   "Maribyrnong City Council": [
+    "maribyrnong citizenship ceremony",
+    "maribyrnong citizenship ceremony 2026",
+    "maribyrnong citizenship ceremony 2025",
+    "maribyrnong citizenship ceremony dates",
+    "maribyrnong council citizenship ceremony dates 2026",
+    "maribyrnong council citizenship ceremony",
+    "maribyrnong city council citizenship ceremony dates"
    ],
-   "Glen Eira City Council": [
-    "glen eira citizenship ceremony",
-    "glen eira citizenship ceremony wait times",
-    "glen eira citizenship ceremony dates",
-    "glen eira citizenship ceremony 2026",
-    "glen eira citizenship ceremony 2025",
-    "glen eira council citizenship ceremony",
-    "glen eira council citizenship ceremony dates"
-   ],
-   "City of Kwinana": [
-    "kwinana citizenship ceremony",
-    "kwinana citizenship ceremony dates",
-    "kwinana council citizenship ceremony",
-    "city of kwinana citizenship ceremony"
+   "City of Kingston": [
+    "kingston citizenship ceremony",
+    "kingston citizenship ceremony dates 2026",
+    "kingston citizenship ceremony dates",
+    "kingston council citizenship ceremony",
+    "kingston council citizenship ceremony contact number",
+    "city of kingston citizenship ceremony",
+    "city of kingston citizenship ceremony 2026",
+    "kingston city council citizenship ceremony"
    ],
    "Yarra City Council": [
     "yarra citizenship ceremony",
@@ -16101,31 +16144,13 @@
     "yarra city citizenship ceremony",
     "yarra council citizenship ceremony dates"
    ],
-   "Cardinia Shire Council": [
-    "cardinia citizenship ceremony dates",
-    "cardinia citizenship ceremony",
-    "cardinia council citizenship ceremony dates",
-    "cardinia council citizenship ceremony",
-    "cardinia shire citizenship ceremony",
-    "cardinia cultural centre citizenship ceremony"
+   "City of Canada Bay Council": [
+    "canada bay citizenship ceremony",
+    "canada bay citizenship ceremony dates",
+    "canada bay council citizenship ceremony",
+    "city of canada bay citizenship ceremony"
    ],
-   "Central Coast Council": [
-    "central coast citizenship ceremony",
-    "central coast citizenship ceremony dates",
-    "central coast citizenship ceremony 2026",
-    "central coast council citizenship ceremony 2026",
-    "central coast council citizenship ceremony",
-    "central coast council citizenship ceremony dates",
-    "central coast council citizenship ceremonies 2025"
-   ],
-   "City of Melville": [
-    "melville citizenship ceremony",
-    "melville citizenship ceremony dates",
-    "melville council citizenship ceremony",
-    "city of melville citizenship ceremony",
-    "city of melville citizenship ceremony dates"
-   ],
-   "Campbelltown City Council": [
+   "Campbelltown City Council - SA": [
     "campbelltown citizenship ceremony dates",
     "campbelltown citizenship ceremony",
     "campbelltown council citizenship ceremony dates 2026",
@@ -16137,55 +16162,59 @@
     "campbelltown civic hall citizenship ceremony",
     "citizenship ceremony campbelltown nsw"
    ],
-   "Georges River Council": [
-    "georges river citizenship ceremony",
-    "georges river citizenship ceremony dates",
-    "georges river council citizenship ceremony dates",
-    "georges river council citizenship ceremony"
+   "Newcastle City Council": [
+    "newcastle citizenship ceremony 2026",
+    "newcastle citizenship ceremony",
+    "newcastle citizenship ceremony dates",
+    "newcastle citizenship ceremony dates 2025",
+    "newcastle citizenship ceremony contact number",
+    "newcastle nsw citizenship ceremony",
+    "newcastle council.citizenship ceremony",
+    "city of newcastle citizenship ceremony",
+    "newcastle city council citizenship ceremony dates"
    ],
-   "Boroondara City Council": [
-    "boroondara citizenship ceremony",
-    "boroondara citizenship ceremony dates",
-    "boroondara citizenship ceremony 2026",
-    "boroondara citizenship ceremony 2025",
-    "boroondara council citizenship ceremony",
-    "city of boroondara citizenship ceremony",
-    "boroondara council citizenship ceremony dates"
+   "Camden Council": [
+    "camden citizenship ceremony",
+    "camden citizenship ceremony dates",
+    "camden citizenship ceremony booking",
+    "camden citizenship ceremony location",
+    "camden council citizenship ceremony",
+    "camden council citizenship ceremony dates 2026",
+    "camden council citizenship ceremony dates 2025",
+    "camden council citizenship ceremony contact number"
    ],
-   "Sutherland Shire Council": [
-    "sutherland citizenship ceremony",
-    "sutherland shire citizenship ceremony",
-    "sutherland shire citizenship ceremony dates",
-    "sutherland council citizenship ceremony"
+   "Knox City Council": [
+    "knox citizenship ceremony dates",
+    "knox citizenship ceremony",
+    "knox council citizenship ceremony",
+    "knox council citizenship ceremony dates",
+    "knox city citizenship ceremony",
+    "knox city council citizenship ceremony dates"
    ],
-   "Moonee Valley City Council": [
-    "moonee valley citizenship ceremony",
-    "moonee valley citizenship ceremony dates",
-    "moonee valley citizenship ceremony 2026",
-    "moonee valley council citizenship ceremony"
+   "Toowoomba Regional Council": [
+    "toowoomba citizenship ceremony 2026",
+    "toowoomba citizenship ceremony 2025",
+    "toowoomba citizenship ceremony",
+    "toowoomba council citizenship ceremony"
    ],
-   "Maroondah City Council": [
-    "maroondah citizenship ceremony",
-    "maroondah council citizenship ceremony",
-    "maroondah council citizenship ceremony dates"
+   "City of Kwinana": [
+    "kwinana citizenship ceremony",
+    "kwinana citizenship ceremony dates",
+    "kwinana council citizenship ceremony",
+    "city of kwinana citizenship ceremony"
    ],
-   "City of Canada Bay Council": [
-    "canada bay citizenship ceremony",
-    "canada bay citizenship ceremony dates",
-    "canada bay council citizenship ceremony",
-    "city of canada bay citizenship ceremony"
+   "Banyule City Council": [
+    "banyule citizenship ceremony",
+    "banyule council citizenship ceremony",
+    "banyule council citizenship ceremony dates"
    ],
-   "Willoughby City Council": [
-    "willoughby citizenship ceremony",
-    "willoughby council citizenship ceremony",
-    "willoughby council citizenship ceremony dates",
-    "willoughby council citizenship ceremony dates 2026"
-   ],
-   "Waverley Council": [
-    "waverley citizenship ceremony",
-    "waverley citizenship ceremony dates",
-    "waverley council citizenship ceremony",
-    "waverley council citizenship ceremony dates"
+   "Darebin City Council": [
+    "darebin citizenship ceremony",
+    "darebin citizenship ceremony dates",
+    "darebin council citizenship ceremony",
+    "darebin council citizenship ceremony dates 2026",
+    "city of darebin citizenship ceremony",
+    "darebin city council citizenship ceremony dates"
    ],
    "City of Tea Tree Gully": [
     "tea tree gully citizenship ceremony dates",
@@ -16194,20 +16223,14 @@
     "tea tree gully council citizenship ceremony dates 2026",
     "next citizenship ceremony tea tree gully"
    ],
-   "Strathfield Council": [
-    "strathfield citizenship ceremony",
-    "strathfield council citizenship ceremony",
-    "strathfield council citizenship ceremony dates"
-   ],
-   "Toowoomba Regional Council": [
-    "toowoomba citizenship ceremony 2026",
-    "toowoomba citizenship ceremony 2025",
-    "toowoomba citizenship ceremony",
-    "toowoomba council citizenship ceremony"
-   ],
-   "City of Onkaparinga": [
-    "onkaparinga citizenship ceremony",
-    "onkaparinga council citizenship ceremony"
+   "Central Coast Council": [
+    "central coast citizenship ceremony",
+    "central coast citizenship ceremony dates",
+    "central coast citizenship ceremony 2026",
+    "central coast council citizenship ceremony 2026",
+    "central coast council citizenship ceremony",
+    "central coast council citizenship ceremony dates",
+    "central coast council citizenship ceremonies 2025"
    ],
    "City of West Torrens": [
     "west torrens citizenship ceremony",
@@ -16215,26 +16238,22 @@
     "city of west torrens citizenship ceremony 20th feb 2026",
     "city of west torrens citizenship ceremony"
    ],
-   "North Sydney Council": [
-    "north sydney citizenship ceremony",
-    "north sydney citizenship ceremony dates",
-    "north sydney council citizenship ceremony",
-    "north sydney council citizenship ceremony dates 2026",
-    "north sydney council citizenship ceremony dates 2025"
+   "Strathfield Council": [
+    "strathfield citizenship ceremony",
+    "strathfield council citizenship ceremony",
+    "strathfield council citizenship ceremony dates"
    ],
-   "Redland City Council": [
-    "redlands citizenship ceremony",
-    "redlands citizenship ceremony dates",
-    "redland city citizenship ceremony",
-    "redlands council citizenship ceremony",
-    "redland city council citizenship ceremony dates",
-    "redland city council citizenship ceremony"
+   "Moonee Valley City Council": [
+    "moonee valley citizenship ceremony",
+    "moonee valley citizenship ceremony dates",
+    "moonee valley citizenship ceremony 2026",
+    "moonee valley council citizenship ceremony"
    ],
-   "City of Burnside": [
-    "burnside citizenship ceremony",
-    "burnside council citizenship ceremony",
-    "burnside council citizenship ceremony dates",
-    "city of burnside citizenship ceremony"
+   "Wollongong City Council": [
+    "wollongong citizenship ceremony dates",
+    "wollongong citizenship ceremony",
+    "wollongong council citizenship ceremony",
+    "wollongong council citizenship ceremony dates"
    ],
    "City of Perth": [
     "citizenship ceremony dates 2026 perth",
@@ -16249,58 +16268,6 @@
     "citizenship ceremony dates 2025 perth",
     "australian citizenship ceremony dates 2026 perth"
    ],
-   "Frankston City Council": [
-    "frankston citizenship ceremony",
-    "frankston citizenship ceremony dates",
-    "frankston council citizenship ceremony",
-    "frankston council citizenship ceremony dates",
-    "frankston rsl citizenship ceremony"
-   ],
-   "Cairns Regional Council": [
-    "cairns regional council citizenship ceremony dates",
-    "cairns citizenship ceremony dates 2026",
-    "cairns citizenship ceremony",
-    "cairns citizenship ceremony dates",
-    "cairns citizenship ceremony 2025",
-    "cairns citizenship ceremony 2026",
-    "cairns council citizenship ceremony",
-    "cairns australian citizenship ceremony",
-    "cairns regional council citizenship ceremony"
-   ],
-   "Merri-bek City Council": [
-    "merri bek citizenship ceremony",
-    "merri bek citizenship ceremony dates",
-    "merri bek citizenship ceremony wait times",
-    "merri bek council citizenship ceremony",
-    "merri bek council citizenship ceremony dates"
-   ],
-   "Darebin City Council": [
-    "darebin citizenship ceremony",
-    "darebin citizenship ceremony dates",
-    "darebin council citizenship ceremony",
-    "darebin council citizenship ceremony dates 2026",
-    "city of darebin citizenship ceremony",
-    "darebin city council citizenship ceremony dates"
-   ],
-   "Maribyrnong City Council": [
-    "maribyrnong citizenship ceremony",
-    "maribyrnong citizenship ceremony 2026",
-    "maribyrnong citizenship ceremony 2025",
-    "maribyrnong citizenship ceremony dates",
-    "maribyrnong council citizenship ceremony dates 2026",
-    "maribyrnong council citizenship ceremony",
-    "maribyrnong city council citizenship ceremony dates"
-   ],
-   "Greater Shepparton City Council": [
-    "shepparton citizenship ceremony",
-    "shepparton council citizenship ceremony",
-    "greater shepparton citizenship ceremony",
-    "shepparton council citizenship ceremony dates"
-   ],
-   "Town of Victoria Park": [
-    "victoria park citizenship ceremony",
-    "town of victoria park citizenship ceremony"
-   ],
    "City of Darwin": [
     "darwin citizenship ceremony 2026",
     "darwin citizenship ceremony",
@@ -16314,20 +16281,89 @@
     "citizenship ceremony darwin nt",
     "darwin city council citizenship ceremony dates"
    ],
+   "Greater Shepparton City Council": [
+    "shepparton citizenship ceremony",
+    "shepparton council citizenship ceremony",
+    "greater shepparton citizenship ceremony",
+    "shepparton council citizenship ceremony dates"
+   ],
+   "Shire of Serpentine Jarrahdale": [
+    "serpentine jarrahdale citizenship ceremony",
+    "shire of serpentine jarrahdale citizenship ceremony"
+   ],
+   "City of Burnside": [
+    "burnside citizenship ceremony",
+    "burnside council citizenship ceremony",
+    "burnside council citizenship ceremony dates",
+    "city of burnside citizenship ceremony"
+   ],
+   "Town of Victoria Park": [
+    "victoria park citizenship ceremony",
+    "town of victoria park citizenship ceremony"
+   ],
+   "City of Vincent": [
+    "city of vincent citizenship ceremony",
+    "city of vincent citizenship ceremony dates"
+   ],
+   "Mornington Peninsula Shire Council": [
+    "mornington peninsula citizenship ceremonies",
+    "mornington peninsula shire citizenship ceremony"
+   ],
+   "Georges River Council": [
+    "georges river citizenship ceremony",
+    "georges river citizenship ceremony dates",
+    "georges river council citizenship ceremony dates",
+    "georges river council citizenship ceremony"
+   ],
    "City of South Perth": [
     "south perth citizenship ceremony",
     "south perth citizenship ceremony dates",
     "city of south perth citizenship ceremony",
     "south perth council citizenship ceremony"
    ],
-   "Shire of Serpentine Jarrahdale": [
-    "serpentine jarrahdale citizenship ceremony",
-    "shire of serpentine jarrahdale citizenship ceremony"
+   "Frankston City Council": [
+    "frankston citizenship ceremony",
+    "frankston citizenship ceremony dates",
+    "frankston council citizenship ceremony",
+    "frankston council citizenship ceremony dates",
+    "frankston rsl citizenship ceremony"
    ],
-   "City of Vincent": [
-    "city of vincent citizenship ceremony",
-    "city of vincent citizenship ceremony dates"
+   "Redland City Council": [
+    "redlands citizenship ceremony",
+    "redlands citizenship ceremony dates",
+    "redland city citizenship ceremony",
+    "redlands council citizenship ceremony",
+    "redland city council citizenship ceremony dates",
+    "redland city council citizenship ceremony"
    ],
+   "City of Coffs Harbour": [
+    "coffs harbour citizenship ceremony"
+   ],
+   "North Sydney Council": [
+    "north sydney citizenship ceremony",
+    "north sydney citizenship ceremony dates",
+    "north sydney council citizenship ceremony",
+    "north sydney council citizenship ceremony dates 2026",
+    "north sydney council citizenship ceremony dates 2025"
+   ],
+   "Yarra Ranges Shire Council": [
+    "yarra ranges citizenship ceremony",
+    "yarra ranges citizenship ceremony dates",
+    "yarra ranges citizenship ceremony 2025",
+    "yarra ranges council citizenship ceremony"
+   ],
+   "Cairns Regional Council": [
+    "cairns regional council citizenship ceremony dates",
+    "cairns citizenship ceremony dates 2026",
+    "cairns citizenship ceremony",
+    "cairns citizenship ceremony dates",
+    "cairns citizenship ceremony 2025",
+    "cairns citizenship ceremony 2026",
+    "cairns council citizenship ceremony",
+    "cairns australian citizenship ceremony",
+    "cairns regional council citizenship ceremony"
+   ],
+   "City of Norwood Payneham and St Peters": [],
    "City of Ballarat": [
     "ballarat citizenship ceremony 2026",
     "ballarat citizenship ceremony",
@@ -16336,35 +16372,32 @@
     "ballarat council citizenship ceremony",
     "city of ballarat citizenship ceremony"
    ],
-   "Banyule City Council": [
-    "banyule citizenship ceremony",
-    "banyule council citizenship ceremony",
-    "banyule council citizenship ceremony dates"
+   "City of Kalamunda": [
+    "kalamunda citizenship ceremony",
+    "kalamunda shire citizenship ceremony",
+    "city of kalamunda citizenship ceremony",
+    "city of kalamunda citizenship ceremony dates"
    ],
-   "Yarra Ranges Shire Council": [
-    "yarra ranges citizenship ceremony",
-    "yarra ranges citizenship ceremony dates",
-    "yarra ranges citizenship ceremony 2025",
-    "yarra ranges council citizenship ceremony"
-   ],
-   "Mitchell Shire Council": [
-    "mitchell shire citizenship ceremony dates",
-    "mitchell shire citizenship ceremony",
-    "mitchell shire council citizenship ceremony"
-   ],
-   "Tweed Shire Council": [
-    "tweed citizenship ceremony",
-    "tweed heads citizenship ceremony",
-    "tweed shire council citizenship ceremony"
-   ],
-   "Mornington Peninsula Shire Council": [
-    "mornington peninsula citizenship ceremonies",
-    "mornington peninsula shire citizenship ceremony"
+   "Lane Cove Council": [
+    "lane cove citizenship ceremony",
+    "lane cove citizenship ceremony dates",
+    "lane cove council citizenship ceremony"
    ],
    "Mildura Rural City Council": [
     "mildura citizenship ceremony",
     "mildura council citizenship ceremony",
     "mildura council citizenship ceremony dates"
+   ],
+   "Townsville City Council": [
+    "townsville citizenship ceremony",
+    "townsville citizenship ceremony dates",
+    "townsville city council citizenship ceremony",
+    "townsville city council citizenship ceremony dates"
+   ],
+   "Tweed Shire Council": [
+    "tweed citizenship ceremony",
+    "tweed heads citizenship ceremony",
+    "tweed shire council citizenship ceremony"
    ],
    "City of Mitcham": [
     "mitcham citizenship ceremony",
@@ -16372,10 +16405,53 @@
     "mitcham council citizenship ceremony dates",
     "city of mitcham citizenship ceremony"
    ],
-   "Lane Cove Council": [
-    "lane cove citizenship ceremony",
-    "lane cove citizenship ceremony dates",
-    "lane cove council citizenship ceremony"
+   "Mitchell Shire Council": [
+    "mitchell shire citizenship ceremony dates",
+    "mitchell shire citizenship ceremony",
+    "mitchell shire council citizenship ceremony"
+   ],
+   "Mosman Council": [
+    "mosman citizenship ceremony",
+    "mosman council citizenship ceremony",
+    "mosman council citizenship ceremony dates"
+   ],
+   "City of Unley": [
+    "unley citizenship ceremony",
+    "unley council citizenship ceremony",
+    "city of unley citizenship ceremony"
+   ],
+   "Gladstone Regional Council": [
+    "gladstone citizenship ceremony 2026",
+    "gladstone citizenship ceremony",
+    "gladstone regional council citizenship ceremony"
+   ],
+   "Byron Shire Council": [
+    "citizenship ceremony byron bay",
+    "byron shire citizenship ceremony",
+    "byron shire council citizenship ceremony"
+   ],
+   "Queanbeyan-Palerang Regional Council": [],
+   "Blue Mountains City Council": [
+    "blue mountains citizenship ceremony",
+    "blue mountains council citizenship ceremony"
+   ],
+   "City of Karratha": [
+    "karratha citizenship ceremony",
+    "city of karratha citizenship ceremony"
+   ],
+   "City of Kalgoorlie-Boulder": [],
+   "Alice Springs Town Council": [
+    "alice springs citizenship ceremony",
+    "alice springs citizenship ceremony date",
+    "alice springs town council citizenship ceremony",
+    "alice springs town council citizenship ceremony dates"
+   ],
+   "City of Fremantle": [
+    "fremantle citizenship ceremony"
+   ],
+   "City of Wagga Wagga": [
+    "wagga wagga citizenship ceremony",
+    "wagga wagga citizenship ceremony dates"
    ],
    "Lake Macquarie City Council": [
     "lake macquarie citizenship ceremony 2026",
@@ -16384,64 +16460,34 @@
     "lake macquarie council citizenship ceremony",
     "lake macquarie city council citizenship ceremony dates"
    ],
-   "Newcastle City Council": [
-    "newcastle citizenship ceremony 2026",
-    "newcastle citizenship ceremony",
-    "newcastle citizenship ceremony dates",
-    "newcastle citizenship ceremony dates 2025",
-    "newcastle citizenship ceremony contact number",
-    "newcastle nsw citizenship ceremony",
-    "newcastle council.citizenship ceremony",
-    "city of newcastle citizenship ceremony",
-    "newcastle city council citizenship ceremony dates"
+   "Moorabool Shire Council": [
+    "moorabool shire citizenship ceremony"
    ],
-   "City of Norwood Payneham and St Peters": [],
-   "Townsville City Council": [
-    "townsville citizenship ceremony",
-    "townsville citizenship ceremony dates",
-    "townsville city council citizenship ceremony",
-    "townsville city council citizenship ceremony dates"
+   "Town of Cambridge": [
+    "cambridge citizenship ceremony",
+    "cambridge council citizenship ceremony",
+    "town of cambridge citizenship ceremony",
+    "city of cambridge citizenship ceremony"
    ],
-   "City of Kalamunda": [
-    "kalamunda citizenship ceremony",
-    "kalamunda shire citizenship ceremony",
-    "city of kalamunda citizenship ceremony",
-    "city of kalamunda citizenship ceremony dates"
-   ],
-   "Wollongong City Council": [
-    "wollongong citizenship ceremony dates",
-    "wollongong citizenship ceremony",
-    "wollongong council citizenship ceremony",
-    "wollongong council citizenship ceremony dates"
-   ],
-   "Mackay Regional Council": [
-    "mackay citizenship ceremony dates",
-    "mackay citizenship ceremony",
-    "mackay council citizenship ceremony",
-    "mackay regional council citizenship ceremony"
-   ],
-   "Woollahra Municipal Council": [
-    "woollahra citizenship ceremony",
-    "woollahra citizenship ceremony dates",
-    "woollahra council citizenship ceremony"
-   ],
-   "Queanbeyan-Palerang Regional Council": [],
-   "City of Unley": [
-    "unley citizenship ceremony",
-    "unley council citizenship ceremony",
-    "city of unley citizenship ceremony"
-   ],
-   "Alice Springs Town Council": [
-    "alice springs citizenship ceremony",
-    "alice springs citizenship ceremony date",
-    "alice springs town council citizenship ceremony",
-    "alice springs town council citizenship ceremony dates"
+   "Latrobe City Council": [
+    "latrobe city council citizenship ceremony",
+    "latrobe city council citizenship ceremony dates"
    ],
    "Noosa Council": [
     "noosa citizenship ceremony dates",
     "noosa citizenship ceremony",
     "noosa council citizenship ceremony",
     "noosa council citizenship ceremony dates"
+   ],
+   "City of Subiaco": [
+    "subiaco citizenship ceremony",
+    "subiaco council citizenship ceremony"
+   ],
+   "Mackay Regional Council": [
+    "mackay citizenship ceremony dates",
+    "mackay citizenship ceremony",
+    "mackay council citizenship ceremony",
+    "mackay regional council citizenship ceremony"
    ],
    "City of Hobart": [
     "hobart citizenship ceremony 2026",
@@ -16453,12 +16499,27 @@
     "hobart city council citizenship ceremony dates",
     "city of hobart citizenship ceremony"
    ],
+   "Clarence City Council": [
+    "clarence city council citizenship ceremony dates",
+    "clarence city council citizenship ceremony",
+    "city of clarence citizenship ceremony"
+   ],
+   "Shire of Mundaring": [
+    "mundaring citizenship ceremony",
+    "mundaring shire citizenship ceremony"
+   ],
+   "Shellharbour City Council": [
+    "shellharbour citizenship ceremony",
+    "shellharbour council citizenship ceremony"
+   ],
+   "Woollahra Municipal Council": [
+    "woollahra citizenship ceremony",
+    "woollahra citizenship ceremony dates",
+    "woollahra council citizenship ceremony"
+   ],
    "Hawkesbury City Council": [
     "hawkesbury citizenship ceremony",
     "hawkesbury council citizenship ceremony"
-   ],
-   "City of Fremantle": [
-    "fremantle citizenship ceremony"
    ],
    "City of Adelaide": [
     "adelaide citizenship ceremony dates",
@@ -16472,50 +16533,20 @@
     "australian citizenship ceremony dates 2026 adelaide",
     "australian citizenship ceremony dates 2025 adelaide"
    ],
-   "Gladstone Regional Council": [
-    "gladstone citizenship ceremony 2026",
-    "gladstone citizenship ceremony",
-    "gladstone regional council citizenship ceremony"
-   ],
-   "Clarence City Council": [
-    "clarence city council citizenship ceremony dates",
-    "clarence city council citizenship ceremony",
-    "city of clarence citizenship ceremony"
-   ],
    "Fraser Coast Regional Council": [
     "fraser coast citizenship ceremony"
+   ],
+   "Warrnambool City Council": [
+    "warrnambool citizenship ceremony",
+    "warrnambool citizenship ceremony dates",
+    "warrnambool city council citizenship ceremony"
    ],
    "Maitland City Council": [
     "maitland citizenship ceremony"
    ],
-   "Bundaberg Regional Council": [
-    "bundaberg citizenship ceremony",
-    "bundaberg citizenship ceremony 2026",
-    "bundaberg citizenship ceremony 2025",
-    "bundaberg council citizenship ceremony"
-   ],
-   "City of Subiaco": [
-    "subiaco citizenship ceremony",
-    "subiaco council citizenship ceremony"
-   ],
-   "Latrobe City Council": [
-    "latrobe city council citizenship ceremony",
-    "latrobe city council citizenship ceremony dates"
-   ],
-   "Town of Cambridge": [
-    "cambridge citizenship ceremony",
-    "cambridge council citizenship ceremony",
-    "town of cambridge citizenship ceremony",
-    "city of cambridge citizenship ceremony"
-   ],
-   "Burwood Council": [
-    "burwood citizenship ceremony",
-    "burwood council citizenship ceremony",
-    "burwood council citizenship ceremony dates"
-   ],
-   "City of Karratha": [
-    "karratha citizenship ceremony",
-    "city of karratha citizenship ceremony"
+   "Mount Barker District Council": [
+    "mount barker citizenship ceremony",
+    "mount barker council citizenship ceremony"
    ],
    "City of Greater Bendigo": [
     "bendigo citizenship ceremony 2026 dates",
@@ -16525,243 +16556,40 @@
     "bendigo council citizenship ceremony",
     "city of greater bendigo citizenship ceremony"
    ],
-   "Rockhampton Regional Council": [
-    "rockhampton citizenship ceremony",
-    "rockhampton regional council citizenship ceremony"
-   ],
-   "City of Coffs Harbour": [
-    "coffs harbour citizenship ceremony"
-   ],
-   "Glenorchy City Council": [
-    "glenorchy citizenship ceremony",
-    "glenorchy council citizenship ceremony",
-    "glenorchy council citizenship ceremony dates"
-   ],
-   "Byron Shire Council": [
-    "citizenship ceremony byron bay",
-    "byron shire citizenship ceremony",
-    "byron shire council citizenship ceremony"
-   ],
-   "Lockyer Valley Regional Council": [
-    "lockyer valley citizenship ceremony"
-   ],
-   "Shoalhaven City Council": [
-    "shoalhaven citizenship ceremony",
-    "shoalhaven council citizenship ceremony dates",
-    "shoalhaven council citizenship ceremony"
-   ],
    "Wollondilly Shire Council": [
     "wollondilly citizenship ceremony",
     "wollondilly council citizenship ceremony"
-   ],
-   "City of Wagga Wagga": [
-    "wagga wagga citizenship ceremony",
-    "wagga wagga citizenship ceremony dates"
-   ],
-   "Port Stephens Council": [
-    "port stephens citizenship ceremony",
-    "port stephens council citizenship ceremony"
-   ],
-   "City Of Palmerston": [
-    "palmerston citizenship ceremony",
-    "palmerston citizenship ceremony dates",
-    "city of palmerston citizenship ceremony",
-    "palmerston city council citizenship ceremony",
-    "citizenship ceremony palmerston nt"
-   ],
-   "Kingborough Council": [],
-   "Baw Baw Shire Council": [
-    "baw baw shire citizenship ceremony"
-   ],
-   "Port Macquarie-Hastings Council": [],
-   "City of Holdfast Bay": [
-    "holdfast bay citizenship ceremony",
-    "holdfast bay council citizenship ceremony dates"
-   ],
-   "Shire of Harvey": [
-    "shire of harvey citizenship ceremony"
-   ],
-   "Wingecarribee Shire Council": [
-    "wingecarribee citizenship ceremony",
-    "wingecarribee council citizenship ceremony"
-   ],
-   "City of Nedlands": [
-    "nedlands citizenship ceremony",
-    "city of nedlands citizenship ceremony"
-   ],
-   "Blue Mountains City Council": [
-    "blue mountains citizenship ceremony",
-    "blue mountains council citizenship ceremony"
-   ],
-   "City of Launceston": [
-    "launceston citizenship ceremony 2026",
-    "launceston citizenship ceremony",
-    "launceston citizenship ceremony 2025",
-    "launceston council citizenship ceremony",
-    "city of launceston citizenship ceremony",
-    "city of launceston citizenship ceremony dates"
-   ],
-   "Town of Bassendean": [],
-   "Mount Barker District Council": [
-    "mount barker citizenship ceremony",
-    "mount barker council citizenship ceremony"
-   ],
-   "Mid Coast Council": [],
-   "Orange City Council": [
-    "orange citizenship ceremony",
-    "orange council citizenship ceremony",
-    "orange nsw citizenship ceremony",
-    "orange city council citizenship ceremony dates"
-   ],
-   "East Gippsland Shire Council": [
-    "east gippsland citizenship ceremony"
-   ],
-   "Ballina Shire Council": [
-    "ballina citizenship ceremony",
-    "ballina council citizenship ceremony"
-   ],
-   "Shellharbour City Council": [
-    "shellharbour citizenship ceremony",
-    "shellharbour council citizenship ceremony"
-   ],
-   "Nillumbik Shire Council": [
-    "nillumbik citizenship ceremony"
-   ],
-   "City of Greater Geraldton": [
-    "geraldton citizenship ceremony"
-   ],
-   "Surf Coast Shire Council": [
-    "surf coast shire citizenship ceremony"
-   ],
-   "Albury City Council": [
-    "albury citizenship ceremony",
-    "albury citizenship ceremony dates",
-    "albury council citizenship ceremony",
-    "albury council citizenship ceremony dates"
    ],
    "City of Bunbury": [
     "bunbury citizenship ceremony",
     "city of bunbury citizenship ceremony"
    ],
-   "City of Prospect": [
-    "prospect citizenship ceremony",
-    "prospect council citizenship ceremony",
-    "city of prospect citizenship ceremony"
-   ],
-   "Whitsunday Regional Council": [
-    "whitsunday regional council citizenship ceremony"
-   ],
-   "City of Kalgoorlie-Boulder": [],
-   "City of Busselton": [
-    "busselton citizenship ceremony",
-    "city of busselton citizenship ceremony"
-   ],
-   "Moorabool Shire Council": [
-    "moorabool shire citizenship ceremony"
-   ],
-   "Mosman Council": [
-    "mosman citizenship ceremony",
-    "mosman council citizenship ceremony",
-    "mosman council citizenship ceremony dates"
-   ],
-   "Shire of Mundaring": [
-    "mundaring citizenship ceremony",
-    "mundaring shire citizenship ceremony"
-   ],
-   "Town of Port Hedland": [
-    "port hedland citizenship ceremony",
-    "town of port hedland citizenship ceremony"
-   ],
-   "Shire of Augusta-Margaret River": [],
-   "Bass Coast Shire Council": [
-    "bass coast citizenship ceremony",
-    "bass coast shire citizenship ceremony"
-   ],
-   "West Tamar Council": [
-    "west tamar council citizenship ceremony"
-   ],
-   "Mount Isa City Council": [
-    "mount isa citizenship ceremony",
-    "mount isa citizenship ceremony 2026",
-    "mount isa city council citizenship ceremony"
-   ],
-   "Dubbo Regional Council": [
-    "dubbo citizenship ceremony",
-    "dubbo council citizenship ceremony",
-    "dubbo regional council citizenship ceremony"
-   ],
-   "Griffith City Council": [
-    "griffith citizenship ceremony",
-    "griffith nsw citizenship ceremony",
-    "griffith city council citizenship ceremony"
-   ],
-   "Moira Shire Council": [],
-   "Tamworth Regional Council": [
-    "tamworth citizenship ceremony",
-    "tamworth citizenship ceremony 2026",
-    "tamworth council citizenship ceremony"
-   ],
-   "Cessnock City Council": [
-    "cessnock citizenship ceremony",
-    "cessnock council citizenship ceremony dates",
-    "cessnock city council citizenship ceremony"
-   ],
-   "Scenic Rim Regional Council": [
-    "scenic rim citizenship ceremony"
-   ],
-   "Western Downs Regional Council": [],
-   "Wodonga City Council": [
-    "wodonga citizenship ceremony 2026",
-    "wodonga citizenship ceremony",
-    "wodonga council citizenship ceremony"
-   ],
-   "Adelaide Hills Council": [
-    "adelaide hills citizenship ceremony",
-    "adelaide hills council citizenship ceremony"
-   ],
-   "City of Mount Gambier": [
-    "mount gambier citizenship ceremony"
-   ],
-   "Shire of Capel": [
-    "shire of capel citizenship ceremony"
-   ],
-   "Town of Claremont": [
-    "town of claremont citizenship ceremony",
-    "citizenship ceremony claremont"
-   ],
-   "City of Albany": [
-    "albany citizenship ceremony",
-    "city of albany citizenship ceremony",
-    "citizenship ceremony albany wa"
-   ],
-   "Goulburn Mulwaree Council": [],
-   "Lismore City Council": [
-    "lismore citizenship ceremony",
-    "lismore city council citizenship ceremony"
-   ],
-   "South Burnett Regional Council": [],
-   "Warrnambool City Council": [
-    "warrnambool citizenship ceremony",
-    "warrnambool citizenship ceremony dates",
-    "warrnambool city council citizenship ceremony"
-   ],
-   "Colac Otway Shire Council": [],
-   "Southern Downs Regional Council": [],
-   "Gympie Regional Council": [
-    "gympie citizenship ceremony",
-    "gympie council citizenship ceremony"
-   ],
-   "Town of Mosman Park": [
-    "mosman park citizenship ceremony"
-   ],
-   "Benalla Rural City Council": [],
-   "Armidale Regional Council": [
-    "armidale citizenship ceremony",
-    "armidale regional council citizenship ceremony"
-   ],
    "Somerset Regional Council": [
     "somerset citizenship ceremony",
     "somerset council citizenship ceremony"
+   ],
+   "City of Holdfast Bay": [
+    "holdfast bay citizenship ceremony",
+    "holdfast bay council citizenship ceremony dates"
+   ],
+   "Baw Baw Shire Council": [
+    "baw baw shire citizenship ceremony"
+   ],
+   "Burwood Council": [
+    "burwood citizenship ceremony",
+    "burwood council citizenship ceremony",
+    "burwood council citizenship ceremony dates"
+   ],
+   "City of Greater Geraldton": [
+    "geraldton citizenship ceremony"
+   ],
+   "Port Macquarie-Hastings Council": [],
+   "City of Nedlands": [
+    "nedlands citizenship ceremony",
+    "city of nedlands citizenship ceremony"
+   ],
+   "Macedon Ranges Shire Council": [
+    "macedon ranges citizenship ceremony"
    ],
    "Wellington Shire Council": [
     "wellington citizenship ceremony",
@@ -16771,27 +16599,212 @@
     "citizenship ceremony wellington 2026",
     "citizenship ceremony wellington 2025"
    ],
-   "Shire of Murray": [],
-   "Alexandrina Council": [],
-   "Bathurst Regional Council": [],
-   "Corangamite Shire Council": [],
-   "Maranoa Regional Council": [],
-   "Eurobodalla Shire Council": [],
-   "Burnie City Council": [],
-   "Cassowary Coast Regional Council": [],
-   "Goondiwindi Regional Council": [],
-   "Shire of East Pilbara": [],
-   "Campaspe Shire Council": [
-    "campaspe citizenship ceremony"
+   "Port Stephens Council": [
+    "port stephens citizenship ceremony",
+    "port stephens council citizenship ceremony"
    ],
-   "Douglas Shire Council": [],
-   "Mareeba Shire Council": [],
+   "Kingborough Council": [],
+   "Tamworth Regional Council": [
+    "tamworth citizenship ceremony",
+    "tamworth citizenship ceremony 2026",
+    "tamworth council citizenship ceremony"
+   ],
+   "Shire of Capel": [
+    "shire of capel citizenship ceremony"
+   ],
+   "Lockyer Valley Regional Council": [
+    "lockyer valley citizenship ceremony"
+   ],
+   "City Of Palmerston": [
+    "palmerston citizenship ceremony",
+    "palmerston citizenship ceremony dates",
+    "city of palmerston citizenship ceremony",
+    "palmerston city council citizenship ceremony",
+    "citizenship ceremony palmerston nt"
+   ],
+   "Shire of Harvey": [
+    "shire of harvey citizenship ceremony"
+   ],
+   "Shoalhaven City Council": [
+    "shoalhaven citizenship ceremony",
+    "shoalhaven council citizenship ceremony dates",
+    "shoalhaven council citizenship ceremony"
+   ],
+   "Town of Bassendean": [],
+   "Wingecarribee Shire Council": [
+    "wingecarribee citizenship ceremony",
+    "wingecarribee council citizenship ceremony"
+   ],
+   "Goulburn Mulwaree Council": [],
+   "Surf Coast Shire Council": [
+    "surf coast shire citizenship ceremony"
+   ],
+   "Armidale Regional Council": [
+    "armidale citizenship ceremony",
+    "armidale regional council citizenship ceremony"
+   ],
+   "City of Launceston": [
+    "launceston citizenship ceremony 2026",
+    "launceston citizenship ceremony",
+    "launceston citizenship ceremony 2025",
+    "launceston council citizenship ceremony",
+    "city of launceston citizenship ceremony",
+    "city of launceston citizenship ceremony dates"
+   ],
+   "Swan Hill Rural City Council": [
+    "swan hill citizenship ceremony",
+    "swan hill council citizenship ceremony"
+   ],
+   "Bundaberg Regional Council": [
+    "bundaberg citizenship ceremony",
+    "bundaberg citizenship ceremony 2026",
+    "bundaberg citizenship ceremony 2025",
+    "bundaberg council citizenship ceremony"
+   ],
+   "Mid Coast Council": [],
+   "Glenorchy City Council": [
+    "glenorchy citizenship ceremony",
+    "glenorchy council citizenship ceremony",
+    "glenorchy council citizenship ceremony dates"
+   ],
+   "Livingstone Shire Council": [
+    "livingstone shire council citizenship ceremony"
+   ],
    "Shire of Broome": [
     "broome citizenship ceremony"
    ],
-   "Wangaratta Rural City Council": [],
-   "Devonport City Council": [],
-   "Shire of Chittering": []
+   "Snowy Monaro Regional Council": [],
+   "Rockhampton Regional Council": [
+    "rockhampton citizenship ceremony",
+    "rockhampton regional council citizenship ceremony"
+   ],
+   "Campaspe Shire Council": [
+    "campaspe citizenship ceremony"
+   ],
+   "Orange City Council": [
+    "orange citizenship ceremony",
+    "orange council citizenship ceremony",
+    "orange nsw citizenship ceremony",
+    "orange city council citizenship ceremony dates"
+   ],
+   "Town of Claremont": [
+    "town of claremont citizenship ceremony",
+    "citizenship ceremony claremont"
+   ],
+   "East Gippsland Shire Council": [
+    "east gippsland citizenship ceremony"
+   ],
+   "Ballina Shire Council": [
+    "ballina citizenship ceremony",
+    "ballina council citizenship ceremony"
+   ],
+   "Shire of Augusta-Margaret River": [],
+   "Whitsunday Regional Council": [
+    "whitsunday regional council citizenship ceremony"
+   ],
+   "Bass Coast Shire Council": [
+    "bass coast citizenship ceremony",
+    "bass coast shire citizenship ceremony"
+   ],
+   "Shire of Northam": [
+    "northam citizenship ceremony",
+    "shire of northam citizenship ceremony"
+   ],
+   "City of Busselton": [
+    "busselton citizenship ceremony",
+    "city of busselton citizenship ceremony"
+   ],
+   "Mount Isa City Council": [
+    "mount isa citizenship ceremony",
+    "mount isa citizenship ceremony 2026",
+    "mount isa city council citizenship ceremony"
+   ],
+   "Nillumbik Shire Council": [
+    "nillumbik citizenship ceremony"
+   ],
+   "City of Mount Gambier": [
+    "mount gambier citizenship ceremony"
+   ],
+   "Town of East Fremantle": [
+    "east fremantle citizenship ceremony"
+   ],
+   "Western Downs Regional Council": [],
+   "Wodonga City Council": [
+    "wodonga citizenship ceremony 2026",
+    "wodonga citizenship ceremony",
+    "wodonga council citizenship ceremony"
+   ],
+   "City of Prospect": [
+    "prospect citizenship ceremony",
+    "prospect council citizenship ceremony",
+    "city of prospect citizenship ceremony"
+   ],
+   "Scenic Rim Regional Council": [
+    "scenic rim citizenship ceremony"
+   ],
+   "Shire of Murray": [],
+   "Adelaide Hills Council": [
+    "adelaide hills citizenship ceremony",
+    "adelaide hills council citizenship ceremony"
+   ],
+   "Lismore City Council": [
+    "lismore citizenship ceremony",
+    "lismore city council citizenship ceremony"
+   ],
+   "Albury City Council": [
+    "albury citizenship ceremony",
+    "albury citizenship ceremony dates",
+    "albury council citizenship ceremony",
+    "albury council citizenship ceremony dates"
+   ],
+   "Benalla Rural City Council": [],
+   "City of Albany": [
+    "albany citizenship ceremony",
+    "city of albany citizenship ceremony",
+    "citizenship ceremony albany wa"
+   ],
+   "Clarence Valley Council": [
+    "clarence valley council citizenship ceremony"
+   ],
+   "Griffith City Council": [
+    "griffith citizenship ceremony",
+    "griffith nsw citizenship ceremony",
+    "griffith city council citizenship ceremony"
+   ],
+   "Town of Port Hedland": [
+    "port hedland citizenship ceremony",
+    "town of port hedland citizenship ceremony"
+   ],
+   "South Gippsland Shire Council": [
+    "south gippsland citizenship ceremony"
+   ],
+   "Dubbo Regional Council": [
+    "dubbo citizenship ceremony",
+    "dubbo council citizenship ceremony",
+    "dubbo regional council citizenship ceremony"
+   ],
+   "Colac Otway Shire Council": [],
+   "Gympie Regional Council": [
+    "gympie citizenship ceremony",
+    "gympie council citizenship ceremony"
+   ],
+   "Hepburn Shire Council": [
+    "hepburn shire citizenship ceremony"
+   ],
+   "Maranoa Regional Council": [],
+   "Cessnock City Council": [
+    "cessnock citizenship ceremony",
+    "cessnock council citizenship ceremony dates",
+    "cessnock city council citizenship ceremony"
+   ],
+   "Isaac Regional Council": [
+    "isaac regional council citizenship ceremony"
+   ],
+   "Cassowary Coast Regional Council": [],
+   "South Burnett Regional Council": [],
+   "West Tamar Council": [
+    "west tamar council citizenship ceremony"
+   ]
   },
   "citta": {
    "sydney": {
@@ -16888,5 +16901,5 @@
    }
   }
  },
- "impronta": "9cc27c9be5f9fb673649"
+ "impronta": "30bb5ae381dd560d3d80"
 }

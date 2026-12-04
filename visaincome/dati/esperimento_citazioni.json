@@ -814,148 +814,148 @@
  ],
  "impronte_controllo": {
   "angola": {
-   "contenuto": "e212701e503038db824f",
-   "file_sha256": "92c14e32b4b7d1ac0318a3b66d8b1eb2409dfe7fc67557a224f9141f25f345c0"
+   "contenuto": "7f66c236c6e72ff4bc0f",
+   "file_sha256": "30565a2555f3bd2b2cadfc7ded2df6b0e0cad28a418f1fab3e02c7b34702d3c5"
   },
   "azerbaijan": {
-   "contenuto": "bc797d69f3f22153bf3a",
-   "file_sha256": "b5cbfbe2edd61836d5144db3baf46468127e9456941847ea49a423dae108358e"
+   "contenuto": "00beb8e03ffb283f86b2",
+   "file_sha256": "471f447ae7211e7c3964c1ec613a77b909149e4e07cd99ecfe8bfb49bf1b712d"
   },
   "bahrain": {
-   "contenuto": "c3e53d21d6c481c42bab",
-   "file_sha256": "56c28edc03f8a3bd9c15e4a5092a53208d4da4622f23cc3bef4539f037a4cc57"
+   "contenuto": "7c9f6bbed4f13d38e841",
+   "file_sha256": "9dae78ad7d39d8e4e2a21caa1f48130ff51e6b1b15c9a9b9895c1862a8df6314"
   },
   "bolivia": {
-   "contenuto": "1afcabdc182e16c0234f",
-   "file_sha256": "53f40b9fa900b699aea515c8874d416a847d452702a7c158ccf3d69c30e4d541"
+   "contenuto": "a440a3d28a39b73106d0",
+   "file_sha256": "4c31c71837fe28734c2fe113e4de70e1f0b111168491fe7f45985faf4890896c"
   },
   "cambodia": {
-   "contenuto": "828cd66a9c17cca0db5a",
-   "file_sha256": "393718b426d8ba9432c57a4ae2a0ec6f63adb8f1714d9ed604c51d0da7b24705"
+   "contenuto": "c6168eb5c04034ccebb2",
+   "file_sha256": "b3f4ae5f58082b1dba7a775d7aa0c39aa6321b8cd01d67e5d355ffa60e084902"
   },
   "cameroon": {
-   "contenuto": "0b81efa5606d997341a8",
-   "file_sha256": "75eabc4352776d69ef19224507439ee2a9ccd16d29a0dc955d5b23a81377b904"
+   "contenuto": "bee5e41bc037b6c09782",
+   "file_sha256": "2692cc290223b26a70577819e790e1555138339b6c727f723224ff6a797af919"
   },
   "cuba": {
-   "contenuto": "196de202b42c6db56c52",
-   "file_sha256": "577d78d8fb51850fa30361d9c5466660f44362dd0805e434b671140b1a9500a5"
+   "contenuto": "815feb9711fc82ff4377",
+   "file_sha256": "dad67ef3e7e700b2627caaa3bc506ef78227345f4b3cbe9f9ebe58b0c0cd7985"
   },
   "dominican-republic": {
-   "contenuto": "9f52704dd4127220fc87",
-   "file_sha256": "f1804dfb5acaf390f7830b8c2fa96646ac8e6cb791b0f8166e86c874e79157fa"
+   "contenuto": "692e525b3a78eb8b54af",
+   "file_sha256": "9477c3aa3f4f138cc03455d38177806e14aff0aaee031093deea2ddabd131720"
   },
   "dr-congo": {
-   "contenuto": "b4c885180be3e184016f",
-   "file_sha256": "87b9cf11c988cee18d5a6bd5ddde5591695cc658da30d2cd23822a179d87aba1"
+   "contenuto": "bf9baa310f6a03622d01",
+   "file_sha256": "830b960cb594b96ec14f199271a19157cc95bf351b91a82306c3a245d1d00fa3"
   },
   "ecuador": {
-   "contenuto": "0ac1ea840e3e961426ad",
-   "file_sha256": "c66bcdfe021f949ec9d34c20c4267ca3a35018ee821d8affd922fe3982ae322c"
+   "contenuto": "12e0be041e11a293e0d9",
+   "file_sha256": "705d583b00d635fd894a738a2b28aaa736549b1d146e092af8ffae1b14f66f6f"
   },
   "equatorial-guinea": {
    "contenuto": "8ff81c8b7122fcd30937",
-   "file_sha256": "ef8b84b1241f166285065ffb3afde275b850a64bda89d73e43d6b71b7f0002b8"
+   "file_sha256": "1162eb790da20e48ac421a6bb50201e9d2715615ef55e185b136d9c959cd9de7"
   },
   "ethiopia": {
-   "contenuto": "8976ab28ca758a8fce4b",
-   "file_sha256": "1d0623135e046a9a3abc74dbe7ab98a4c4776b2ce28f6789f3ba206b6e137273"
+   "contenuto": "a3d8197199e387cb7f77",
+   "file_sha256": "72cd9c8229624eaa5acd846e5c8bce0e02d87b4e175a0c5829dddc7d2b3ea297"
   },
   "hong-kong": {
-   "contenuto": "86441529b85d2165161b",
-   "file_sha256": "47d626479c3d87848ada3458dc6a3724b2ba520995fa2745d64f89570c6742ae"
+   "contenuto": "cfdcee4b76cb7eb0e01f",
+   "file_sha256": "ed438655731d2f3c3ff9031bc53272a15880a81fb612070d04edd1e3cb35d864"
   },
   "indonesia": {
-   "contenuto": "d72d40fdd72368747368",
-   "file_sha256": "905c111bf795b50bb720aa2b72255b6b0892710ecf2f3c9a258e59c0444f2230"
+   "contenuto": "425a3799549cc0f7576b",
+   "file_sha256": "26ea28c307424630504237b25567a7a0db6e864c0c7f9154a9f6884826f26743"
   },
   "iran": {
-   "contenuto": "f3d7a699d8941192fb4a",
-   "file_sha256": "908e9c09bede61ad8a543c89dc47037e1275310edf9000d7e72f9d2a6e0ea019"
+   "contenuto": "e8316f632a681e6e5e61",
+   "file_sha256": "994f269c1addadb1d69a939583bb57d6b2fda7580a817850add5daeff0e7bd96"
   },
   "iraq": {
-   "contenuto": "3d0c25027aafcf4bf350",
-   "file_sha256": "21de2f542dbe12420c5397013cd1815b07b718d3928ede133b3d62bcaea8b003"
+   "contenuto": "82fa1935c68e62e38a93",
+   "file_sha256": "18bc96361810ecd3e4312c5142025a947fdbdfe77deae3304c171b6806dcb4c5"
   },
   "ireland": {
-   "contenuto": "544565d3561370e9cecb",
-   "file_sha256": "99e63c9ef4ada28e8afe2fe27f9044695e2f45c3db9b457f2caea04f8b01c161"
+   "contenuto": "a760842c9186e6c6d1a3",
+   "file_sha256": "fdda8952d2609ffed64af43b82bd714d7b600a5ede9643c46b9cc51b0e6fc078"
   },
   "israel": {
-   "contenuto": "917db466fcc58e337451",
-   "file_sha256": "cbeb073973cc6b51376835c88ee8a51d807dbcec6aae528cb3498abd98a22846"
+   "contenuto": "cc5974ef4b72b14f74d8",
+   "file_sha256": "01ee14781265c8d2e8f31e454754359dbfc236dddfd053c940425cb96ab025aa"
   },
   "kazakhstan": {
-   "contenuto": "1e8d5c91578bd7305ab9",
-   "file_sha256": "be9da0e83e66ea8ceca7e3d93971712543b452a085c5738bb923b04ff155545c"
+   "contenuto": "9b3b7e4bed8ba0cd250b",
+   "file_sha256": "c99810fa9b4a6f2446b340ccff2e109e627a5b8d070644f84a4dcfc40876e526"
   },
   "lebanon": {
-   "contenuto": "d2a3864ccfd97095906f",
-   "file_sha256": "2bc6c5dea53c2ad19a5aa1a5ce49f3f6b4c80592935b9ba6d4c1e89f836ce10e"
+   "contenuto": "506ef1e2b4e698bc2e22",
+   "file_sha256": "b4afb75db26f57e66c9301993258b45b1152d3418aff269657ebf49d4af3627c"
   },
   "madagascar": {
-   "contenuto": "ddd7d631cc37f7abc3dd",
-   "file_sha256": "10cf2fc6d11c17feb7713a6e8976ab77a32f334c7063d739a766f5dfe0919f3a"
+   "contenuto": "3589fc605db724df7720",
+   "file_sha256": "cfefc430137d4afd6d7f8822f827e0b2790c38bee24fdd3c2b2a8c007cf5bf4c"
   },
   "mali": {
-   "contenuto": "472322fd182556c58b22",
-   "file_sha256": "67304e808c96cc1ba6edeca2f3b22e365f2e16f03717a85cc87ed792e0f1c93c"
+   "contenuto": "4412eb42613320e7ec4b",
+   "file_sha256": "c265cd9daf7d08d5518baa6893da0d6094a1d8b3c4df6e2c18a001cdda112352"
   },
   "mauritania": {
-   "contenuto": "57560b55ae6cd4f82d7d",
-   "file_sha256": "24455b9758c1fcb2f0ce958fd59b57b80750d98728c3ae02ba0bf30f9db00248"
+   "contenuto": "b54f7a9beee55fb0187a",
+   "file_sha256": "24976f0532c496844466eade0ce5e3755947fb8068ec6686155a7e5d8fff04b7"
   },
   "morocco": {
-   "contenuto": "cc76cbddaae254192d84",
-   "file_sha256": "48155fe5c45a59e10639dd778a2a8d1eb0dab4810be2f8de9c8232f47487e20e"
+   "contenuto": "92e59bc4f18b0060069a",
+   "file_sha256": "5ea09bd947d5f2f62e2b8bf942e95348b7392a97cd33a49cb5431580ac835277"
   },
   "mozambique": {
-   "contenuto": "5daa5260a5bb8d366df0",
-   "file_sha256": "037a4e72611307243a804e97a325d10b06d132a657e76f903235c58dbb718fc0"
+   "contenuto": "ed70e138e8858caf5437",
+   "file_sha256": "6d0d78e3606094e93c344ff12d9979e6839ccd11f1d9d5b8dc85d164b8f6e5e5"
   },
   "nigeria": {
-   "contenuto": "77fc443b9285b249cb77",
-   "file_sha256": "ea101eaa05b5f555026066f12e6c9b46ef00aee18f5b7a72b79426896eeddd06"
+   "contenuto": "bcd870083afa401fd332",
+   "file_sha256": "cc5023c66c88fde0b790f0a9c3450e368af0ea45e49ad9208d4a8790f0bfcd2b"
   },
   "qatar": {
-   "contenuto": "8f8a2e9d3ac36158dff2",
-   "file_sha256": "1cec1683dc673a591d80e55b528c8bbd09e949904b740906d0d79490f0e921fa"
+   "contenuto": "167cdd0485fca22459d7",
+   "file_sha256": "0ac5f36b5c01c61714c2ffa1dbd6ceb7c2fb6dcd78693e22772982cfa646361a"
   },
   "russia": {
-   "contenuto": "4e4dd11119c94f8433e7",
-   "file_sha256": "57678cdeca313c5b1d886d952eef1daf96c14442eea41aee5b0a48e3b25faf49"
+   "contenuto": "d62d82710b1a5f9e3e9c",
+   "file_sha256": "84eb997d3f7049f4e30b9bc6c40feabd6e53403c886dd0720fc4c903c7eeb256"
   },
   "senegal": {
-   "contenuto": "b3c46451173c19e429b8",
-   "file_sha256": "9400be769b47622c88d86b82d86d9e72e467cdb6f780ca2e72dafa4c9dfd89cf"
+   "contenuto": "fbe642d51c62a5983d13",
+   "file_sha256": "61daf6ecfbf2bc703763e03531dbe83a5a5b031bb69b252add54d7c23bf3ab3a"
   },
   "serbia": {
-   "contenuto": "9c445f1bcba7e5eb2045",
-   "file_sha256": "5da45c40c7761416b295a579c9d1ee83a1c0a302b9de71e239c1930168ba793a"
+   "contenuto": "5ebcb4e0311ea7a3d752",
+   "file_sha256": "0cdcf0e21ada66a27447d4ed91d22154346e8e3bb2a264e3ae9a1ce4a8ab171a"
   },
   "south-africa": {
-   "contenuto": "74305bea04ee274d1eae",
-   "file_sha256": "ce3bb23c99227cca39effe16fc502feb3402c7bf40bdda5049134e582f1db72e"
+   "contenuto": "28f2bb3863f39904fbfe",
+   "file_sha256": "a163a303d6c1b50277943b3f47fcfce8cb2c4652db54bf41de8d8d7bd7d8c65d"
   },
   "suriname": {
    "contenuto": "87d3cd2ef26df52177a6",
-   "file_sha256": "f193a311e32d6cc72a5d7345242bcc35f434f6781769a42c4f30f8b754397a26"
+   "file_sha256": "e4a0b99b2e6d3589a1fc7ec4f88b01e46e9fa9ad52b18f63f0ed741d3f4c4907"
   },
   "thailand": {
-   "contenuto": "5aa1f3e42576d9b8eaff",
-   "file_sha256": "d15b8e0f8da95a1cf5b827b90f2f353f6ed06e38864bfa6cad95dce92cb5e93c"
+   "contenuto": "590ce90ef7c3d1682c72",
+   "file_sha256": "38f8250cbc958c0f9be4b053ad374982cf3bb03b18d749b1d92d34fffda28f61"
   },
   "tunisia": {
-   "contenuto": "c21bc14ddb9e5b8cb13b",
-   "file_sha256": "374a0ec12ad5f94182b07c4a09d14a85c1a418e31a98d5acec1959aed8c9feb1"
+   "contenuto": "655a8740ce2c07dac961",
+   "file_sha256": "7ea383cb4e927d0611db997a2aed4630bcdca4588b7ea67b85870dad48093acb"
   },
   "united-states": {
-   "contenuto": "8888373fa49836b5de5d",
-   "file_sha256": "200f031d9fffce21c0d1d30ffb6fbbd297c1e89a864612a0a20778f380f7182e"
+   "contenuto": "f4bd78f4b8ae4da66b2d",
+   "file_sha256": "1db79dd9ee27c0193c3b62f508a9ae60e847405a31fb81b46fa62a42c0775bc0"
   },
   "vietnam": {
-   "contenuto": "c9247f75a10ac72c9564",
-   "file_sha256": "893f494db001052d7dedcfeae2022670861610a06999a26a477352c9b0592c99"
+   "contenuto": "f944613095280ab055c5",
+   "file_sha256": "2808c4e1f5c758fc70cec6e0902f0cb2fdbc7c1a1ef4897755203fa52c4f24d2"
   }
  },
  "impronte_aggiornate": [
@@ -966,6 +966,10 @@
   {
    "il": "2026-11-27",
    "motivo": "27/11/2026: Home Office, anno fino a settembre 2026; riga «More about <Paese>» fuori dall'impronta del lastmod; nota dell'asterisco sotto la tabella UK; stessa regola; riga su 21 trattate e 16 di controllo"
+  },
+  {
+   "il": "2026-12-04",
+   "motivo": "Rigenerazione del 4/12/2026 con i file statistici riletti il 3/12 (Home Office, Eurostat, Australia, Nuova Zelanda: uguali per i due gruppi); nessun cambio al trattamento"
   }
  ]
 }

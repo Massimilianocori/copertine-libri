@@ -44,7 +44,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 GREZZI = Path(__file__).resolve().parent / "_grezzi" / "cerimonie"
 USCITA = RADICE / "dati" / "cerimonie.json"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 
 FONTI = {
     "attese": {"titolo": "Ceremony wait times", "editore": "Department of Home Affairs",
@@ -350,7 +350,12 @@ def attribuisci(query, righe):
     nomi = per_nome_ricerca(righe)
     nomi.update({a: t for a, t in ALIAS_RICERCA.items() if a not in nomi})
     rx = {n: re.compile(r"(?<![a-z])" + re.escape(n) + r"(?![a-z])") for n in nomi}
+    # Council con domanda: quelli oggi sopra il minimo E quelli per cui la domanda è già stata misurata (la ricerca
+    # "<nome> citizenship ceremony" è tra quelle salvate). Senza la seconda parte un council che scende sotto il minimo
+    # in un mese (Northam da 32 a 5, Swan Hill da 48 a 13 tra settembre e ottobre 2026) perdeva i suggerimenti già
+    # misurati e quindi la pagina, senza che la domanda fosse cambiata (4/12/2026).
     council = {t: [] for t in per_nome_ricerca(righe, MIN_DOMANDA).values()}
+    council.update({t: [] for n, t in per_nome_ricerca(righe).items() if f"{n} citizenship ceremony" in query and t not in council})
     for q, sugg in query.items():
         for x in sugg or []:
             px = pulisci(x)
@@ -424,7 +429,16 @@ def main():
     if not domanda:
         sys.exit("ERRORE: nessuna domanda salvata: lanciare con --domanda")
     domanda = {k: domanda[k] for k in ("data", "metodo", "minimo_attesa", "query")}
-    domanda["council"], domanda["citta"] = attribuisci(domanda["query"], righe)
+    # I suggerimenti si attribuiscono con i numeri dell'uscita in vigore QUANDO la domanda è stata misurata (ultima uscita dello storico
+    # pubblicata entro quella data), non con quelli di oggi: così l'elenco delle pagine (e i loro indirizzi) non cambia a ogni mese.
+    # Con i numeri di ottobre 2026 «campbelltown» passava dal council del South Australia (312 a settembre) a quello del NSW (358 a
+    # ottobre) e la pagina cambiava indirizzo; Northam e Swan Hill, scesi sotto il minimo, la perdevano (4/12/2026).
+    in_vigore = [k for k, v in sorted(storico.items()) if v["pubblicato"] <= domanda["data"]]
+    righe_dom = righe
+    if in_vigore:
+        R0 = storico[in_vigore[-1]]["righe"]
+        righe_dom = [[r[0], r[1]] + list(R0[r[0]]) for r in righe if r[0] in R0]
+    domanda["council"], domanda["citta"] = attribuisci(domanda["query"], righe_dom)
     dati = {
         "_nota": "Generato da raccolta/cerimonie.py: non modificare a mano. Righe: [council, Stato, persone approvate in attesa (null = '<5'), "
                  "% in attesa da meno di 3 mesi, % da 3 a 6 mesi, % da oltre 6 mesi].",

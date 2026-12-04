@@ -5683,6 +5683,58 @@ def titoli_selt_citta(c, qui):
             f"B1 English Test in {c}: {n} Centres incl. Trinity SELT", f"B1 English Test in {c}: {n} Centres incl. Trinity"] + fine
 
 
+# ---- Testo aggiunto del 4/12/2026 (audit AdSense del 26/11/2026, sezione 4.3 punto 2): sulle pagine di città e Paese CON VISITE
+# (PAG_CON_VISITE) il confronto tra gli ultimi due elenchi del Home Office salvati da raccolta/selt.py ("cambi_elenco"): le righe
+# uscite ed entrate per quel luogo, parola per parola dall'elenco, e il conto complessivo. Nessuna causa ipotizzata.
+CAMBI_SELT = SELT.get("cambi_elenco", [])
+
+
+def cambi_selt(luogo, estero, percorso):
+    if percorso not in PAG_CON_VISITE or not CAMBI_SELT or CAMBI_SELT[-1]["a"] != DATA_ELENCO:
+        return ""
+    C = CAMBI_SELT[-1]
+    z = C["estero" if estero else "uk"]
+    col = 2   # colonna del luogo: Paese (estero) o città (Regno Unito)
+    tolti, aggiunti = [r for r in z["tolti"] if r[col] == luogo], [r for r in z["aggiunti"] if r[col] == luogo]
+    nome = nome_p_selt(luogo) if estero else luogo
+    n_qui = sum(1 for r in (CENTRI_EST if estero else CENTRI_UK) if r[col] == luogo)
+    d0, d1 = data_lunga(C["da"]), data_lunga(C["a"])
+
+    def riga(r):
+        dove = f"{r[3]}, " if estero else ""
+        return f"<li><strong>{escape(r[1])}</strong> ({escape(NOMI_FORN[r[0]])}): {escape(dove)}{escape(r[-2])}</li>"
+    if tolti or aggiunti:
+        testo = (f"<p>The Home Office replaced its list of approved centres {'outside' if estero else 'in'} the UK dated {d0} with a list dated {d1}. "
+                 f"For {escape(nome)} the two lists are not the same: {len(tolti)} row{'s' if len(tolti) != 1 else ''} of the older list {'are' if len(tolti) != 1 else 'is'} "
+                 f"not in the new one and {len(aggiunti)} row{'s' if len(aggiunti) != 1 else ''} {'are' if len(aggiunti) != 1 else 'is'} new. The new list has "
+                 f"{centri_n(n_qui)} in {escape(nome)}, against {n_qui + len(tolti) - len(aggiunti)} before.</p>")
+        if tolti:
+            testo += f"<p>No longer in the list dated {d1}:</p><ul>{''.join(riga(r) for r in tolti)}</ul>"
+        if aggiunti:
+            testo += f"<p>New in the list dated {d1}:</p><ul>{''.join(riga(r) for r in aggiunti)}</ul>"
+        stesse = [(t, g) for t in tolti for g in aggiunti if t[0] == g[0] and t[3 if estero else 2] == g[3 if estero else 2]]
+        if stesse:
+            testo += ("<p>Where a row left and a row from the same provider in the same city came in, the Home Office may have rewritten the name or the address of "
+                      "the same centre: the list does not say. If you have a booking at a centre that is no longer listed, ask the provider before you travel: "
+                      "your test must be taken at an approved location.</p>")
+        else:
+            testo += ("<p>The list does not say why a centre left. If you have a booking at a centre that is no longer listed, ask the provider before you travel: "
+                      "your test must be taken at an approved location.</p>")
+    else:
+        testo = (f"<p>The Home Office replaced its list of approved centres {'outside' if estero else 'in'} the UK dated {d0} with a list dated {d1}. "
+                 f"For {escape(nome)} nothing changed: the {centri_n(n_qui)} above {'are' if n_qui != 1 else 'is'} in both lists with the same provider, name and address.</p>")
+    paesi = sorted({r[col] for r in z["tolti"] + z["aggiunti"]})
+    if paesi:
+        testo += (f"<p class=\"small\">Across the whole list of centres {'outside' if estero else 'in'} the UK: {z['righe_prima']:,} rows on {d0}, {z['righe_dopo']:,} on {d1}; "
+                  f"{len(z['tolti'])} rows left and {len(z['aggiunti'])} came in, all in {escape(elenco_e(nome_p_selt(x) if estero else x for x in paesi))}. "
+                  f"Our comparison of the two Home Office files, row by row.</p>")
+    else:
+        testo += (f"<p class=\"small\">Across the whole list of centres {'outside' if estero else 'in'} the UK no row changed between {d0} and {d1} "
+                  f"({z['righe_dopo']:,} rows). Our comparison of the two Home Office files, row by row.</p>")
+    TESTO_AGGIUNTO.add(percorso)
+    return f'<h2 id="list-changes">Changes in the latest Home Office list</h2>\n{testo}'
+
+
 def pagina_selt_citta(c):
     rel = "../../"
     percorso = f"{SEZ_SELT}{SLUG_SELT[c]}/"
@@ -5735,6 +5787,7 @@ def pagina_selt_citta(c):
 <p class="small">The test names to book for each provider are under <a href="#how-to-book">How to book</a>.</p>
 {london}
 {f'<h3>Listed under another town, with {escape(chiave)} in the centre name</h3><div class="tab compatta"><table><thead><tr><th scope="col">Provider</th><th scope="col">Centre</th><th scope="col">Address</th></tr></thead><tbody>{righe_altri}</tbody></table></div>' if altri else ""}
+{cambi_selt(c, False, percorso)}
 <h2>Which level for which visa</h2>
 {tabella_livelli(rel)}
 {sezione_b2(rel, breve=True)}
@@ -5801,6 +5854,7 @@ def pagina_selt_paese(p):
 {filtro}
 <div class="tab compatta"><table id="t-centri"><thead><tr><th scope="col">City</th><th scope="col">Provider</th><th scope="col">Centre</th><th scope="col">Address</th></tr></thead><tbody>{righe}</tbody></table></div>
 {fonte_selt_p(estero=True)}
+{cambi_selt(p, True, percorso)}
 <h2>Which level for which visa</h2>
 {tabella_livelli(rel)}
 {sezione_b2(rel, breve=True)}
@@ -10636,6 +10690,89 @@ def nota_omonimi_cer(r):
     return (f'<p class="small">This page is about {art}{escape(r[0])} {escape(dove)}. {altri}: these are Australian figures from the Department of Home Affairs.</p>')
 
 
+# ---- Testo aggiunto del 4/12/2026 (audit AdSense del 26/11/2026, sezione 4.3 punto 2): sulle pagine dei council CON VISITE
+# (dati/pagine_con_visite.json, elenco congelato di raccolta/visite.py) un blocco «What changed» con il confronto tra le ultime due
+# uscite di Home Affairs salvate nello storico. Solo cifre ufficiali e differenze calcolate da noi (dichiarate); nessuna causa
+# ipotizzata, nessuna data di cerimonia. Le frasi cambiano con i dati (salita, discesa, posto nello Stato, attese lunghe).
+VISITE_PAG = json.loads((DATI / "pagine_con_visite.json").read_text(encoding="utf-8")) if (DATI / "pagine_con_visite.json").exists() else {"pagine": {}}
+PAG_CON_VISITE = frozenset(VISITE_PAG["pagine"])
+TESTO_AGGIUNTO = set()   # pagine che hanno ricevuto un blocco di testo aggiunto (riepilogo a fine generazione e verifica.py)
+
+
+def _var_pc(a, b):
+    """Variazione percentuale da a a b, come testo ('+12%', '−8%', 'no change')."""
+    if not a:
+        return ""
+    v = (b - a) / a * 100
+    if round(v) == 0:
+        return "less than 1%" if b != a else "no change"
+    return f"{'+' if v > 0 else '−'}{abs(v):.0f}%"
+
+
+def andamento_cer(r, percorso):
+    """Blocco «What changed» della pagina di un council: '' se la pagina non è tra quelle con visite o manca un confronto."""
+    date_st = sorted(CER["storico"])
+    if percorso not in PAG_CON_VISITE or len(date_st) < 2 or date_st[-1] != AL_CER:
+        return ""
+    prima_al, S0, S1 = date_st[-2], CER["storico"][date_st[-2]], CER["storico"][date_st[-1]]
+    v0, v1 = S0["righe"].get(r[0]), S1["righe"].get(r[0])
+    if not v0 or not v1 or v0[0] is None or v1[0] is None:
+        return ""
+    breve, pieno, stato = nome_cer(r, True), nome_cer(r), STATI_CER[r[1]]
+    a, b = v0[0], v1[0]
+    d0, d1 = data_lunga(prima_al), data_lunga(AL_CER)
+    nomi_st = {x[0] for x in stato_cer(r)}
+    st0 = sum(v[0] or 0 for k, v in S0["righe"].items() if k in nomi_st)
+    st1 = sum(v[0] or 0 for k, v in S1["righe"].items() if k in nomi_st)
+    au0, au1 = sum(v[0] or 0 for v in S0["righe"].values()), sum(v[0] or 0 for v in S1["righe"].values())
+    if b < a:
+        f1 = (f"The number of approved people waiting for a ceremony with {escape(pieno)} <strong>fell from {intero(a)} to {intero(b)}</strong> "
+              f"between {d0} and {d1}: {intero(a - b)} fewer ({_var_pc(a, b)}).")
+    elif b > a:
+        f1 = (f"The number of approved people waiting for a ceremony with {escape(pieno)} <strong>rose from {intero(a)} to {intero(b)}</strong> "
+              f"between {d0} and {d1}: {intero(b - a)} more ({_var_pc(a, b)}).")
+    else:
+        f1 = f"The number of approved people waiting for a ceremony with {escape(pieno)} <strong>stayed at {intero(a)}</strong> between {d0} and {d1}."
+    f2 = ""
+    if r[1] != "ACT":
+        vc, vs = (b - a) / a * 100, (st1 - st0) / st0 * 100
+        if abs(vc - vs) < 3:
+            giudizio = f"so {escape(breve)} moved roughly in line with its state"
+        elif vc > 0 and vs > 0:
+            giudizio = f"so the queue in {escape(breve)} grew {'faster' if vc > vs else 'more slowly'} than {escape(stato)} as a whole"
+        elif vc < 0 and vs < 0:
+            giudizio = f"so the queue in {escape(breve)} shrank {'faster' if vc < vs else 'more slowly'} than {escape(stato)} as a whole"
+        else:
+            giudizio = (f"so the queue in {escape(breve)} {'grew' if vc > 0 else 'shrank' if vc < 0 else 'did not move'} while the total for its state "
+                        f"{'grew' if vs > 0 else 'shrank' if vs < 0 else 'did not move'}")
+        f2 = (f" In the same month the total for {escape(stato)} went from {intero(st0)} to {intero(st1)} ({_var_pc(st0, st1)}) and the total for Australia "
+              f"from {intero(au0)} to {intero(au1)} ({_var_pc(au0, au1)}), {giudizio}.")
+        cl0 = sorted([(k, v[0]) for k, v in S0["righe"].items() if k in nomi_st and v[0]], key=lambda x: (-x[1], x[0]))
+        p0 = next((i for i, x in enumerate(cl0, 1) if x[0] == r[0]), None)
+        p1, n_st = posto_cer(r)
+        q0, q1 = a / st0 * 100, b / st1 * 100
+        if p0 == p1:
+            f2 += f" It is still {ordinale(p1)} of {n_st} councils in {escape(stato)} by number of people waiting"
+        elif p0:
+            f2 += f" By number of people waiting it went from {ordinale(p0)} to {ordinale(p1)} of {n_st} councils in {escape(stato)}"
+        f2 += (f", with {q1:.1f}% of everyone waiting in the state ({q0:.1f}% a month earlier)." if p0 else "")
+    l0, l1 = v0[2] + v0[3], v1[2] + v1[3]
+    n0, n1 = round(a * l0 / 100), round(b * l1 / 100)
+    if l0 == l1 == 0:
+        f3 = f"In both releases nobody had been waiting more than 3 months since approval in {escape(breve)}."
+    else:
+        verso = "up from" if l1 > l0 else "down from" if l1 < l0 else "the same share as"
+        f3 = (f"People waiting more than 3 months since approval are now {l1}% of the queue in {escape(breve)}, {verso} {l0}% a month earlier: about {intero(n1)} people, "
+              f"against about {intero(n0)}")
+        f3 += f"; those waiting more than 6 months went from {v0[3]}% to {v1[3]}%." if v0[3] != v1[3] else f"; the share waiting more than 6 months did not change ({v1[3]}%)."
+    TESTO_AGGIUNTO.add(percorso)
+    return (f'<h2 id="changed">What changed in {escape(breve)} since the previous release</h2>\n<p>{f1}{f2}</p>\n<p>{f3} Home Affairs publishes the figures without '
+            f'saying why a number moved, and a shorter queue is not a date for your own ceremony.</p>\n'
+            f'<p class="small">Source: Department of Home Affairs, Ceremony wait times, figures to {d0} (published {data_lunga(S0["pubblicato"])}) and to {d1} '
+            f'(published {data_lunga(S1["pubblicato"])}). Differences, percentages of change, state totals and the approximate numbers of people are our calculation '
+            f'from those figures (councils shown as "&lt;5" count as zero in the totals).</p>')
+
+
 def pagina_cer_council(r):
     rel = "../../"
     percorso = f"{SEZ_CER}{SLUG_CER[r[0]]}/"
@@ -10688,6 +10825,7 @@ def pagina_cer_council(r):
 <tr><td>Australia</td>{"".join(f'<td class="n">{pc_cer(med_au[i])}</td>' for i in range(3))}</tr></tbody></table></div>
 <p class="small">State and national shares: our calculation from the council figures, weighted by the number of people waiting (councils shown as "&lt;5" left out).</p>
 {nota_citta}
+{andamento_cer(r, percorso)}
 <h2>What the numbers mean</h2>
 <p>{COSA_CER}</p>
 <h2>Ceremony dates and invitations</h2>
@@ -15996,7 +16134,7 @@ BREVE_GK = {
     "portugal-d8-digital-nomad-visa": ("pt_d8", "Genki Traveler covers the 12 month temporary stay track exactly. For the residence route, Genki Native runs with no end date", " […]"),
     "italy-digital-nomad-visa": ("it_dn", "Genki Traveler is a travel health insurance in the medical sense: €1,000,000 cover for inpatient and outpatient treatment, matching the 12 month visa exactly.", ""),
     "croatia-digital-nomad-visa": ("hr_dn", "Genki Traveler caps at 12 months, so for the full 18 month permit Genki Native is the fit", " […]"),
-    "hungary-white-card": ("hu_wc", "Genki Traveler covers the initial 12-month card exactly", " […] Genki also writes of a €30,000 minimum: the official page we read names no amount."),
+    "hungary-white-card": ("hu_wc", "Genki Traveler covers the initial 12-month card, with €1,000,000 medical cover.", " […]"),   # frase riletta il 4/12/2026: Genki ha tolto «exactly» e il minimo di €30,000
     "spain-digital-nomad-visa": ("es_dn", "Spain's rules require an insurer authorised to operate in Spain, checked against the official DGSFP register, so many international health plans are rejected on that basis", "."),
 }
 
@@ -16040,8 +16178,9 @@ def _nota_gk(visto):
         return ("Note the difference: the official page accepts “travel or private health insurance” for the time you plan to be in Croatia; it is Genki that "
                 "says its travel product stops at 12 months and points to its long-term product for a longer permit.")
     if visto == "hungary-white-card":
-        return (f'In the same guide Genki writes: {cita_gk("hu_wc_cifra")} That figure is Genki\'s: the official page we read names no amount and asks for '
-                'cover for the full range of health services. Ask the immigration office whether the policy you choose meets that wording.')
+        return (f'Just before that sentence Genki sums up the rule as: {cita_gk("hu_wc_regola")} Like the official page we read, Genki names no minimum '
+                'amount, and the cover figure in the quote is Genki\'s description of its own product. The official page asks for cover for the full range of '
+                'health services: ask the immigration office whether the policy you choose meets that wording.')
     raise KeyError(visto)
 
 

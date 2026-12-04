@@ -35,7 +35,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 USCITA = RADICE / "dati" / "entrar_europa.json"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 CELLAR = "https://publications.europa.eu/resource/celex/"
 EURLEX = "https://eur-lex.europa.eu/legal-content/{L}/TXT/?uri=CELEX:{c}"
 LINGUE_UE = {"es": ("spa", "ES"), "pt": ("por", "PT"), "en": ("eng", "EN")}

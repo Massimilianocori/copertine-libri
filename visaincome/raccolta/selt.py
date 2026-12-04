@@ -44,7 +44,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 GREZZI = Path(__file__).resolve().parent / "_grezzi" / "selt"
 USCITA = RADICE / "dati" / "selt.json"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 
 PAGINA = "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt"
 API = "https://www.gov.uk/api/content/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt"
@@ -76,8 +76,8 @@ TEST_FORNITORE = {
 FRASI_SELT = [
     "you will need to take a test that assesses your speaking and listening abilities: citizenship International Sportsperson parent partner Representative of an Overseas Business settlement (also known as indefinite leave to remain)",
     "you will need to take a test that assesses your reading, writing, speaking and listening abilities",
-    "If you are in the UK You can only take a SELT with one of the following providers: Trinity College London IELTS SELT Consortium LANGUAGECERT Pearson",
-    "If you are outside of the UK You can only take a SELT with one of the following providers: PSI Services (UK) Ltd IELTS SELT Consortium LANGUAGECERT Pearson",
+    "If you are in the UK You can only take a SELT with one of the following providers: IELTS SELT Consortium LANGUAGECERT Pearson Trinity College London",   # pagina aggiornata il 2/12/2026: stessi 4 fornitori, ordine alfabetico
+    "If you are outside of the UK You can only take a SELT with one of the following providers: IELTS SELT Consortium LANGUAGECERT Pearson PSI Services (UK) Ltd",   # idem
     "You should be able to take a test within 28 days of booking, but it may not always be at the location nearest to you.",
     "Check the SELT provider’s website to find out when tests are available and to make sure the test centre is open.",
     "Do not contact the test centre directly.",
@@ -211,7 +211,7 @@ def leggi_ods(dati):
 def suggerimenti(q, gl="uk"):
     u = (f"https://suggestqueries.google.com/complete/search?client=firefox&gl={gl}&hl=en&q=" + urllib.parse.quote(q))
     try:
-        d = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
+        d = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}), timeout=20).read()
         return json.loads(d.decode("utf-8", "replace"))[1]
     except Exception:  # noqa: BLE001
         return None
@@ -409,12 +409,25 @@ def main():
             print(" -", x)
         sys.exit(1)
     contenuto = {"centri": centri, "test": test}
+    # Cambi tra un elenco e il successivo (dal 4/12/2026): GOV.UK tiene solo l'ultimo elenco, noi salviamo le righe uscite ed entrate
+    # a ogni nuovo elenco (una riga = fornitore, nome, [Paese,] città, indirizzo, disponibilità; un nome o un indirizzo riscritto
+    # risulta come una riga uscita e una entrata). Serve al blocco «Changes in the latest Home Office list» delle pagine.
+    cambi = vecchio.get("cambi_elenco", [])
+    d0 = vecchio.get("fonti", {}).get("centri_uk", {}).get("data_elenco")
+    d1 = fonti["centri_uk"]["data_elenco"]
+    if vecchio.get("centri") and d0 and d1 and d0 < d1 and not any(c["a"] == d1 for c in cambi):
+        voce = {"da": d0, "a": d1}
+        for z in ("uk", "estero"):
+            A, B = {tuple(x) for x in vecchio["centri"][z]}, {tuple(x) for x in centri[z]}
+            voce[z] = {"righe_prima": len(vecchio["centri"][z]), "righe_dopo": len(centri[z]),
+                       "tolti": sorted(list(x) for x in A - B), "aggiunti": sorted(list(x) for x in B - A)}
+        cambi.append(voce)
     uscita = {"_nota": "Generato da raccolta/selt.py: non modificare a mano. centri.uk: [fornitore, nome del centro, città, indirizzo, disponibilità]; "
                        "centri.estero: [fornitore, nome del centro, Paese, città, indirizzo, disponibilità]; test: [livello CEFR, tipo, test, fornitore, "
                        "voto minimo, in vigore dal]. Fonte: Home Office, GOV.UK (Open Government Licence v3.0).",
               "generato_il": oggi, "impronta": hashlib.sha256(json.dumps(contenuto, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20],
               "fonti": fonti, "fornitori": {k: {"nome_ufficiale": FORNITORI[k], "test": test_fornitore[k], "url": link_fornitori.get(k, "")} for k in FORNITORI},
-              "livelli": livelli, "normalizzazioni": norm, "domanda": dom, **contenuto}
+              "livelli": livelli, "normalizzazioni": norm, "domanda": dom, "cambi_elenco": cambi, **contenuto}
     USCITA.write_text(json.dumps(uscita, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     con = [c for c in citta_uk if len(dom.get("citta", {}).get(c, [])) >= SOGLIA_DOMANDA]
     conp = [p for p in paesi if len(dom.get("paesi", {}).get(p, [])) >= SOGLIA_DOMANDA]

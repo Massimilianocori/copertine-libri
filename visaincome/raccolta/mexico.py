@@ -45,7 +45,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 USCITA = RADICE / "dati" / "mexico.json"
 GREZZI = RADICE / "raccolta" / "_grezzi" / "mexico"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 
 FONTI = {
     "lfd": {"url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFD.pdf", "tipo": "pdf", "editore": "Cámara de Diputados",
@@ -64,7 +64,8 @@ PAGINA_INEGI = "https://www.inegi.org.mx/temas/uma/"   # tabella UMA (pagina con
 
 # valore + fonte + frammento (testo normalizzato: spazi compattati, puntini di riempimento tolti)
 LETTURE = {
-    "nota_2026": {"valore": "2025-12-28", "fonte": "lfd", "frammento": "Cantidades actualizadas por Resolución Miscelánea Fiscal DOF 28-12-2025"},
+    # 4/12/2026: il PDF della LFD è cambiato (Última reforma DOF 13-11-2026). La nota in testa ora cita l'Anexo 4 con queste parole.
+    "nota_2026": {"valore": "2025-12-28", "fonte": "lfd", "frammento": "publicados en el DOF 28-12-2025"},
     "rt_1": {"valore": 11140.74, "fonte": "lfd", "frammento": "a). Hasta un año $11,140.74"},
     "rt_2": {"valore": 16693.36, "fonte": "lfd", "frammento": "b). Dos años $16,693.36"},
     "rt_3": {"valore": 21142.58, "fonte": "lfd", "frammento": "c). Tres años $21,142.58"},
@@ -76,7 +77,13 @@ LETTURE = {
     "mitad": {"valore": True, "fonte": "lfd",
               "frammento": "pagarán el 50% de las cuotas que les correspondan conforme a las citadas disposiciones, siempre que acrediten ante el Instituto Nacional de Migración "
                            "que su estancia en el país obedece a la preservación de la unidad familiar, oferta de empleo"},
-    "visa": {"valore": 990.79, "fonte": "lfd", "frammento": "expedición de las visas ordinarias en pasaportes extranjeros $990.79"},
+    # Visto consolare (art. 22, III d): il testo della LFD riporta già la cuota riformata dal decreto DOF 13-11-2026 ($1,639.80), che entra in
+    # vigore l'1/1/2027 (transitorio Primero). Per il 2026 vale la cuota dell'Anexo 4 (DOF 28-12-2025): $990.79, da pagare $990.
+    "visa": {"valore": 990.79, "fonte": "anexo4", "frammento": "III d) $990.79 $990"},
+    "visa_2027": {"valore": 1639.80, "fonte": "lfd", "frammento": "visas ordinarias en pasaportes extranjeros $1,639.80"},
+    "visa_2027_riforma": {"valore": "2026-11-13", "fonte": "lfd", "frammento": "Inciso reformado DOF 01-12-2004, 07-12-2016, 14-11-2022, 13-11-2026"},
+    "visa_2027_vigore": {"valore": "2027-01-01", "fonte": "lfd", "frammento": "El presente Decreto entrará en vigor a partir del 1 de enero de 2027"},
+    "visa_2027_decreto": {"valore": "2026-11-13", "fonte": "lfd", "frammento": "Publicado en el Diario Oficial de la Federación el 13 de noviembre de 2026"},
     "dec_rt_1": {"valore": 11140.74, "fonte": "decreto", "frammento": "a). Hasta un año $11,140.74"},
     "dec_rt_4": {"valore": 25057.82, "fonte": "decreto", "frammento": "d). Cuatro años $25,057.82"},
     "dec_rp": {"valore": 13578.96, "fonte": "decreto", "frammento": "VII. Residente Permanente $13,578.96"},

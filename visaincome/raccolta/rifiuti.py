@@ -38,7 +38,7 @@ import openpyxl
 RADICE = Path(__file__).resolve().parent.parent
 GREZZI = Path(__file__).resolve().parent / "_grezzi"
 USCITA = RADICE / "dati" / "rifiuti.json"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 
 PAGINA_UE = "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/short-stay-visas-issued-schengen-countries_en"
 METADATI_UE = ("https://home-affairs.ec.europa.eu/document/download/b4626219-fa37-4650-8216-0c2bda466c74_en"

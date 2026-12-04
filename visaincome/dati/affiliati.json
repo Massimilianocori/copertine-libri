@@ -161,7 +161,7 @@
         "titolo": "Digital nomad visas: all countries compared & how to apply",
         "editore": "Genki",
         "http": 200,
-        "letto_il": "2026-11-25"
+        "letto_il": "2026-12-04"
       },
       "native": {
         "url": "https://genki.world/products/native",
@@ -198,11 +198,11 @@
       },
       "hu_wc": {
         "fonte": "guida",
-        "frammento": "Genki Traveler covers the initial 12-month card exactly, with €1,000,000 medical cover far above the requirement. If you renew for the second year, Genki Native continues indefinitely."
+        "frammento": "Genki Traveler covers the initial 12-month card, with €1,000,000 medical cover. Genki can’t guarantee that a policy meets the requirement, so confirm with the immigration office. If you renew for the second year, Genki Native continues indefinitely."
       },
-      "hu_wc_cifra": {
+      "hu_wc_regola": {
         "fonte": "guida",
-        "frammento": "Hungary requires health insurance valid for the whole stay with at least €30,000 coverage."
+        "frammento": "Hungary requires comprehensive health insurance valid for the whole stay."
       },
       "es_dn": {
         "fonte": "guida",

@@ -1,8 +1,8 @@
 {
 "_nota":"Generato da raccolta/flat7.py: non modificare a mano (le regole lette a mano stanno in LETTURE dentro lo script). Fonti: Normattiva, Agenzia delle Entrate, Regione Abruzzo, ISTAT. Righe di 'comuni': codice, nome, altro nome, sigla, regione, popolazione al 1/1/2025, popolazione al 1/1/2026 (stima).",
-"generato_il":"2026-10-31",
-"letto_il":"2026-10-31",
-"impronta":"222a4e520fb3c19cf493",
+"generato_il":"2026-12-04",
+"letto_il":"2026-12-04",
+"impronta":"321787bbcb6285995ae8",
 "domanda":{
 "data":"2026-10-31",
 "metodo":"https://suggestqueries.google.com/complete/search?client=firefox&gl={us,gb}&hl=en&q=…",
@@ -459,12 +459,12 @@
 "url":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art24ter!vig=",
 "http":200,
 "last_modified":"",
-"sha256":"7d58158d3d5239bfe143c978d9a09dc2c435b93e2f8e6da35f89b0ff6b3a432c",
+"sha256":"5d335b2ca2cd887d866357af4f174a33e115eb71d99db710afc4ea9e6dd326a6",
 "byte":175143,
 "formato":"html",
 "editore":"Normattiva",
 "titolo":"Income Tax Code (TUIR, Presidential Decree 917/1986), article 24-ter, text in force",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "art24ter_2027":{
 "url":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art24ter!vig=2027-01-01",
@@ -475,7 +475,7 @@
 "formato":"html",
 "editore":"Normattiva",
 "titolo":"TUIR article 24-ter, text at 1 January 2027 (repealed by Legislative Decree 117/2026)",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "l34":{
 "url":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2026-03-11;34~art26",
@@ -486,7 +486,7 @@
 "formato":"html",
 "editore":"Normattiva",
 "titolo":"Law no. 34 of 11 March 2026, article 26 (limit raised from 20,000 to 30,000 inhabitants)",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "art247":{
 "url":"https://www.normattiva.it/atto/caricaArticolo?art.versione=2&art.idGruppo=46&art.flagTipoArticolo=1&art.codiceRedazionale=26G00131&art.idArticolo=247&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2026-07-03&art.progressivo=0&",
@@ -498,7 +498,7 @@
 "editore":"Normattiva",
 "titolo":"Legislative Decree no. 117 of 19 June 2026 (new income tax code), article 247",
 "link":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "art377":{
 "url":"https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=74&art.flagTipoArticolo=1&art.codiceRedazionale=26G00131&art.idArticolo=377&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2026-07-03&art.progressivo=0&",
@@ -510,7 +510,7 @@
 "editore":"Normattiva",
 "titolo":"Legislative Decree no. 117 of 19 June 2026, article 377 (in force from 1 January 2027)",
 "link":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "all1":{
 "url":"https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=15&art.flagTipoArticolo=1&art.codiceRedazionale=16G00205&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2016-10-18&art.progressivo=0&",
@@ -522,7 +522,7 @@
 "editore":"Normattiva",
 "titolo":"Decree-Law 189/2016, Annex 1 (towns hit by the earthquake of 24 August 2016)",
 "link":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2016-10-17;189",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "all2":{
 "url":"https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=15&art.flagTipoArticolo=2&art.codiceRedazionale=16G00205&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2016-10-18&art.progressivo=0&",
@@ -534,7 +534,7 @@
 "editore":"Normattiva",
 "titolo":"Decree-Law 189/2016, Annex 2 (earthquakes of 26 and 30 October 2016)",
 "link":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2016-10-17;189",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "all2bis":{
 "url":"https://www.normattiva.it/atto/caricaArticolo?art.versione=1&art.idGruppo=15&art.flagTipoArticolo=3&art.codiceRedazionale=16G00205&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2016-10-18&art.progressivo=0&",
@@ -546,19 +546,19 @@
 "editore":"Normattiva",
 "titolo":"Decree-Law 189/2016, Annex 2-bis (earthquake of 18 January 2017)",
 "link":"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2016-10-17;189",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "ade":{
 "url":"https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/regime-opzionale-per-i-pensionati-esteri-che-cose-cittadini",
 "http":200,
 "last_modified":"",
-"sha256":"691325fcf7e293be0d21422e179062b087a76e32aaefe8788eb85e8fa3ec3513",
-"byte":113063,
+"sha256":"b2e3197a13a9a0bec11e562ce3effcf8f97ecdf9c8cddcbc43409fda3c397137",
+"byte":110918,
 "formato":"html",
 "editore":"Agenzia delle Entrate",
 "titolo":"Regime opzionale per i pensionati esteri: che cos'è (updated 8 May 2026)",
 "data":"2026-05-08",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "circ21e":{
 "url":"https://www.agenziaentrate.gov.it/portale/documents/20143/0/Circolare+n.+21E+del+17.07.2020.pdf/96191701-87ef-ce63-e163-a8a6e37e64ad",
@@ -570,7 +570,7 @@
 "editore":"Agenzia delle Entrate",
 "titolo":"Circular 21/E of 17 July 2020",
 "data":"2020-07-17",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "bura2009":{
 "url":"https://bura.regione.abruzzo.it/sites/bura.regione.abruzzo.it/archivio_bura/2017/Allegati/Spe_50_Doc0_3.pdf",
@@ -581,7 +581,7 @@
 "formato":"pdf",
 "editore":"Regione Abruzzo (BURA)",
 "titolo":"Annex B1: towns in the crater of the 6 April 2009 earthquake",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "istat2025":{
 "url":"https://demo.istat.it/data/posas/POSAS_2025_it_Comuni.zip",
@@ -591,7 +591,7 @@
 "byte":8522158,
 "editore":"ISTAT",
 "titolo":"Resident population by municipality on 1 January 2025",
-"letto_il":"2026-10-31",
+"letto_il":"2026-12-04",
 "intestazione":"Popolazione residente per età, sesso e stato civile al 1° gennaio 2025"
 },
 "istat2026":{
@@ -602,18 +602,18 @@
 "byte":4579670,
 "editore":"ISTAT",
 "titolo":"Resident population by municipality on 1 January 2026 (estimate)",
-"letto_il":"2026-10-31",
+"letto_il":"2026-12-04",
 "intestazione":"Popolazione residente per età e sesso al 1° gennaio 2026 (stima)"
 },
 "elenco":{
 "url":"https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv",
 "http":200,
-"last_modified":"Fri, 26 Jan 2024 10:33:36 GMT",
+"last_modified":"Fri, 26 Jan 2024 10:33:38 GMT",
 "sha256":"57eaf945182fc64fa05f80f1a5fb2a84cff55ebde2af6e3947a731776e7809e0",
 "byte":1126843,
 "editore":"ISTAT",
 "titolo":"List of Italian municipalities (codes, regions, provinces)",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 },
 "soppressi":{
 "url":"https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-soppressi.zip",
@@ -623,7 +623,7 @@
 "byte":198126,
 "editore":"ISTAT",
 "titolo":"List of suppressed municipalities (mergers)",
-"letto_il":"2026-10-31"
+"letto_il":"2026-12-04"
 }
 },
 "sisma2016":[
