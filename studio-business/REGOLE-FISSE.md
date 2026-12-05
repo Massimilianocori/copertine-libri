@@ -328,3 +328,6 @@ Ciclo dei crediti Netlify (email Netlify del 5/12/2026): **dal 19 del mese al 18
 Trovati 30+ lettori (Before You Fly, Tourist Tax, Aste, Inflation, NAICS, CCNL e altri) che si presentavano come un browser Chrome/Firefox. Contro la regola: tutti portati a `Python-urllib/3 (client semplice, nessun browser)` (o al loro nome di robot). Una fonte che ora risponde 403 o con una pagina anti-robot diventa «fonte non raggiungibile»: dati tenuti con la loro data, avviso, lettura a mano. Mai rimettere un User-Agent da browser.
 
 Pagina «Chi siamo» dei siti (5/12/2026): Massimiliano dice NO al suo nome. Niente nome di persona nelle pagine «About/Chi siamo»; la fiducia si costruisce con fonti, metodo, date e contatti già presenti. Non chiederlo di nuovo.
+
+## NON ASPETTARE CHE MASSIMILIANO CHIEDA (5/12/2026)
+Massimiliano: «perché te lo devo chiedere». Finito un lavoro, si parte subito con il successivo dell'elenco (STUDIO-ADSENSE-RECUPERO, DA-PUBBLICARE) senza aspettare domande. Ogni messaggio finisce con una riga «Prossimo: …, in corso» e una data. Mai chiudere un messaggio con lavoro ancora da fare e nessuno che lo sta facendo.
