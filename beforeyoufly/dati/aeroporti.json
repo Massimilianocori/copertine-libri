@@ -638,7 +638,7 @@
     "Each passenger may carry only one such bag (including children).",
     "Bags must be placed in security checkpoint trays, separate from luggage."
    ],
-   "nota": "Source: Aena's general hand-luggage page (Aena runs Spain's public airports). It does not list airport- or lane-specific exceptions; we found no airport-specific liquids page. Madrid-Barajas is one of the airports Aena lists on its own website (aena.es/en/adolfo-suarez-madrid-barajas.html); the hand-luggage page quoted here is Aena's general page, not a page for this airport.",
+   "nota": "Source: Aena's general hand-luggage page (Aena runs Spain's public airports). It does not list airport- or lane-specific exceptions; we found no liquids page for this airport alone. Two other Aena pages for Madrid-Barajas, on the departures area and on Fast Track (read on 5 December 2026), say how the security check works there and where liquids can stay in the bag: both are quoted on this page. Madrid-Barajas is one of the airports Aena lists on its own website (aena.es/en/adolfo-suarez-madrid-barajas.html); the hand-luggage page quoted here is Aena's general page, not a page for this airport.",
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
@@ -646,7 +646,31 @@
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/adolfo-suarez-madrid-barajas.html",
    "http": 200,
-   "impronta": "42fab2661f44bd97"
+   "impronta": "42fab2661f44bd97",
+   "fonte2": {
+    "url": "https://www.aena.es/en/adolfo-suarez-madrid-barajas/airport-services/categories-and-terminals/departures-area.html",
+    "titolo": "Aena – Adolfo Suárez Madrid-Barajas Airport: Departures area, “Security checks”",
+    "letto_il": "2026-12-05",
+    "citazioni": [
+     "Passengers accessing boarding areas must pass through a metal-detector arch at a security checkpoint and their hand luggage and any other objects that they are carrying (coats, jackets, mobile phones, keys) must undergo an x-ray inspection.",
+     "To ensure items and small articles in particular pass through the scan, passengers must place them in the special trays put at their disposal.",
+     "All terminals have priority access (Fast Track) for first class and business passengers travelling with certain airlines and companies.",
+     "The airport has installed information screens at the Terminal T1, T2 and T4 security checkpoint so passengers can see the estimated time this process takes."
+    ],
+    "impronta": "501bba13340bca09"
+   },
+   "contrasto": {
+    "citazione": "You can now leave your electronic devices and LAGs (liquids, aerosols and gels) in your baggage at the Fast Track in Terminal T4 and Terminal T2.",
+    "url": "https://www.aena.es/en/adolfo-suarez-madrid-barajas/vip-services/fast-track.html",
+    "titolo": "Aena – Fast Track at Adolfo Suárez Madrid-Barajas Airport",
+    "letto_il": "2026-12-05",
+    "intestazione": "Fast Track lanes in T4 and T2 at Madrid-Barajas: Aena says liquids can stay in your bag",
+    "faq": [
+     "terminal",
+     "scanner"
+    ],
+    "commento": "This sentence is on Aena's page for Fast Track at Madrid-Barajas, which the page describes as separate access to the security checkpoint; Aena's departures-area page, quoted above, says it is for first class and business passengers of certain airlines, and the Fast Track page also sells it. The page lists three Fast Track points: Terminal T1 (floor 1, check-in area, 6:00 to 0:00), Terminal T2 (floor 1, departures area, 5:00 to 21:00) and Terminal T4 (floor 2, check-in area, 5:00 to 0:00). The sentence names only T4 and T2, not T1, and says nothing about the ordinary lanes. It is only about leaving liquids and electronics inside the bag: it gives no new size limit, and Aena's hand-luggage page quoted above still says 100 ml containers in one 1-litre bag, placed in the tray separate from luggage. Aena's departures-area page for Madrid-Barajas does not mention liquids. So keep to 100 ml containers in the 1-litre bag in every lane and every terminal, and expect to take the bag out unless you go through Fast Track in T4 or T2."
+   }
   },
   {
    "slug": "barcelona",

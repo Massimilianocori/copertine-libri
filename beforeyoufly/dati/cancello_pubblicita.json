@@ -4,8 +4,8 @@
 "gruppo_parole": 5,
 "pagine_per_gruppo_comune": 3,
 "pagine_in_indice": 899,
-"con_script": 351,
-"senza_script_per_il_cancello": 892,
+"con_script": 354,
+"senza_script_per_il_cancello": 887,
 "fuori_indice_senza_affiliati": [
 "available-in/google-fi/australia/",
 "available-in/google-fi/canada/",
@@ -27,13 +27,13 @@
 ],
 "per_sezione": {
 "australian-passport": 34,
-"available-in": 443,
+"available-in": 439,
 "blue-badge-abroad": 12,
 "cabin-bags": 10,
 "canadian-passport": 133,
 "driving-abroad": 89,
 "india-e-visa-fee": 21,
-"liquids": 45,
+"liquids": 44,
 "passport-validity": 92,
 "pets": 13
 },
@@ -1503,8 +1503,16 @@
 }
 },
 "senza_script_per_somiglianza": {
+"available-in/apple-tv/": {
+"somiglianza": 0.779,
+"con": "available-in/apple-music/"
+},
+"available-in/bolt/": {
+"somiglianza": 0.645,
+"con": "available-in/stripe/"
+},
 "available-in/stripe/": {
-"somiglianza": 0.667,
+"somiglianza": 0.645,
 "con": "available-in/bolt/"
 },
 "blue-badge-abroad/malta/": {
@@ -1520,11 +1528,11 @@
 "con": "blue-badge-abroad/cyprus/"
 },
 "india-e-visa-fee/bangladesh/": {
-"somiglianza": 0.685,
-"con": "india-e-visa-fee/ireland/"
+"somiglianza": 0.683,
+"con": "india-e-visa-fee/italy/"
 },
 "india-e-visa-fee/united-kingdom/": {
-"somiglianza": 0.734,
+"somiglianza": 0.662,
 "con": "india-e-visa-fee/australia/"
 },
 "liquids/aberdeen/": {
@@ -1646,11 +1654,9 @@
 "available-in/apple-pay/united-states/": 2,
 "available-in/apple-pay/vietnam/": 3,
 "available-in/apple-pay/zimbabwe/": 4,
-"available-in/apple-tv/": 93,
 "available-in/apple-tv/china/": 76,
 "available-in/apple-tv/mexico/": 4,
 "available-in/apple-tv/spain/": 5,
-"available-in/bolt/": 78,
 "available-in/bolt/australia/": 8,
 "available-in/bolt/canada/": 8,
 "available-in/bolt/france/": 97,
@@ -1708,7 +1714,6 @@
 "available-in/google-wallet/united-kingdom/": 4,
 "available-in/google-wallet/united-states/": 4,
 "available-in/google-wallet/vietnam/": 7,
-"available-in/spotify/": 74,
 "available-in/starlink/afghanistan/": 26,
 "available-in/starlink/albania/": 8,
 "available-in/starlink/algeria/": 30,
@@ -2020,7 +2025,6 @@
 "available-in/wise/united-states/": 2,
 "available-in/wise/vietnam/": 20,
 "available-in/wise/zimbabwe/": 3,
-"available-in/youtube-premium/": 47,
 "available-in/youtube-premium/albania/": 10,
 "available-in/youtube-premium/armenia/": 25,
 "available-in/youtube-premium/bahamas/": 4,
@@ -2294,26 +2298,26 @@
 "driving-abroad/uk-licence/united-arab-emirates/": 31,
 "driving-abroad/uk-licence/vietnam/": 65,
 "driving-abroad/uk-licence/zambia/": 29,
-"india-e-visa-fee/australia/": 23,
-"india-e-visa-fee/canada/": 52,
+"india-e-visa-fee/australia/": 48,
+"india-e-visa-fee/canada/": 47,
 "india-e-visa-fee/germany/": 11,
 "india-e-visa-fee/ghana/": 10,
 "india-e-visa-fee/indonesia/": 40,
-"india-e-visa-fee/ireland/": 15,
+"india-e-visa-fee/ireland/": 22,
 "india-e-visa-fee/italy/": 10,
-"india-e-visa-fee/japan/": 41,
+"india-e-visa-fee/japan/": 57,
 "india-e-visa-fee/kenya/": 21,
-"india-e-visa-fee/malaysia/": 19,
+"india-e-visa-fee/malaysia/": 25,
 "india-e-visa-fee/myanmar/": 39,
-"india-e-visa-fee/new-zealand/": 25,
-"india-e-visa-fee/philippines/": 16,
-"india-e-visa-fee/russia/": 28,
-"india-e-visa-fee/singapore/": 17,
-"india-e-visa-fee/south-africa/": 22,
-"india-e-visa-fee/sri-lanka/": 54,
-"india-e-visa-fee/thailand/": 16,
-"india-e-visa-fee/united-arab-emirates/": 74,
-"india-e-visa-fee/united-states/": 60,
+"india-e-visa-fee/new-zealand/": 34,
+"india-e-visa-fee/philippines/": 28,
+"india-e-visa-fee/russia/": 41,
+"india-e-visa-fee/singapore/": 26,
+"india-e-visa-fee/south-africa/": 40,
+"india-e-visa-fee/sri-lanka/": 70,
+"india-e-visa-fee/thailand/": 30,
+"india-e-visa-fee/united-arab-emirates/": 85,
+"india-e-visa-fee/united-states/": 94,
 "india-e-visa-fee/vietnam/": 11,
 "liquids/alicante/": 44,
 "liquids/almeria/": 28,
@@ -2337,7 +2341,6 @@
 "liquids/lanzarote/": 56,
 "liquids/lisbon/": 28,
 "liquids/madeira/": 39,
-"liquids/madrid/": 44,
 "liquids/malaga/": 30,
 "liquids/manchester/": 63,
 "liquids/menorca/": 28,

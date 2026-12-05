@@ -2626,7 +2626,7 @@ def prefisso_contesto(C):
     return f"Quoted from {C['titolo']} (checked on {data_lunga(C['controllato_il'])}): "
 
 
-RX_FUORI_TEMA = re.compile(r"body scanner|walk through|security scanner that|non-invasive", re.I)  # frasi sui portali per le persone, non sui liquidi
+RX_FUORI_TEMA = re.compile(r"body scanner|walk through|security scanner that|non-invasive|information screens", re.I)  # frasi sui portali per le persone (o sugli schermi dei tempi di attesa: Madrid), non sui liquidi
 FAQ_LIQ = [  # (chiave, domanda, filtro sulle frasi ufficiali): la frase deve parlare proprio di quello che chiede la domanda; None = citazioni principali
     ("limite", "Can I take liquids over 100ml through security at {d}?", None),
     ("terminal", "Are the liquids rules different by terminal or checkpoint at {d}?",
@@ -4546,6 +4546,98 @@ def riassunto_srv(S):
                       f'{cit_srv(["stripe_atlas"])}'
                       '<p>That means owning a company in the United States, with the legal and tax duties of one. The availability page gives no price and '
                       'no conditions for it, so read Stripe\'s own Atlas pages and take advice before you rely on it. This is information, not advice.</p>')
+        return h
+    # 5/12/2026 (piano di rilancio, P7: testo vero sulle pagine con visite): Spotify, Apple TV, YouTube Premium e Bolt. Solo conti e nomi
+    # presi da dati/servizi.json (liste e frasi già lette dalle pagine ufficiali); nessun fatto che non stia nei dati. '' se il dato manca.
+    tutti = sorted(PAESI_ISO, key=ordine_srv)
+    fuori = [c for c in tutti if c not in S["paesi"]]
+    if S["slug"] == "spotify":
+        con = [c for c in tutti if stato_srv(S, c)[0] == "si"]
+        h = ""
+        if fuori:
+            h += ('<h2 id="not-on-the-list">Countries and territories that are not on Spotify\'s list</h2>'
+                  f'<p>Spotify\'s page names {len(con)} of the {len(tutti)} countries and territories in our table. The other {len(fuori)} are not named on it: '
+                  f'{escape(_elenco_e([nome_srv(c) for c in fuori]))}. The page gives no reason for any of them, '
+                  f'so we give none ({escape(T["fonte"])}, checked on {d}).</p>')
+        regioni = (S.get("extra") or {}).get("regioni") or []
+        if regioni:
+            h += ('<h2 id="regions">Places on Spotify\'s list that are not countries</h2>'
+                  f'<p>Spotify\'s list also has {len(regioni)} names that have no country code of their own: {escape(_elenco_e(regioni))}. '
+                  f'They are not among the {len(con)} entries we count, and they have no row in the table below, which has one row per country code.</p>')
+        if "spotify_paese" in SRV["frasi"] and "spotify_trasloco" in SRV["frasi"]:
+            h += ('<h2 id="sign-up-or-travel">Signing up is one thing, listening abroad another</h2>'
+                  '<p>The list is about where you can sign up. It does not say where an account you already have will play. On that, another Spotify '
+                  'Support page (“Can’t play abroad”) says:</p>'
+                  f'{cit_srv(["spotify_paese", "spotify_trasloco"])}'
+                  '<p>So an account belongs to the country where it was opened, not to the country you are visiting, and Spotify asks you to change '
+                  'the account country and the payment method if you have moved. The two sentences give no number of days and do not say what '
+                  'happens in a country that is not on the list.</p>')
+        return h
+    if S["slug"] == "apple-tv":
+        con = [c for c in tutti if stato_srv(S, c)[0] == "si"]
+        senza = [c for c in tutti if stato_srv(S, c)[0] == "no"]
+        if not senza:
+            return ""
+        def voce_tv(c):
+            v = S["paesi"][c]
+            if not v.get("app_tv"):
+                return f"{nome_srv(c)}: Apple lists no Apple TV app there"
+            return f"{nome_srv(c)}: Apple lists the Apple TV app" + (f" with “{v['nota']}”" if v.get("nota") else "") + ", without the subscription"
+        h = ('<h2 id="listed-without">Countries on Apple\'s page without the Apple TV subscription</h2>'
+             f'<p>Apple\'s page has an entry for {len(con) + len(senza)} of the {len(tutti)} countries and territories in our table. In each entry Apple '
+             f'lists the services available there; we answer “Yes” only when the entry shows “Apple TV subscription” under “Apple TV app”. That is so '
+             f'in {len(con)} entries. In the other {len(senza)} it is not ({escape(T["fonte"])}, checked on {d}):</p>'
+             '<ul>' + "".join(f"<li>{escape(voce_tv(c))}</li>" for c in senza) + '</ul>')
+        M = next((x for x in SERVIZI_SRV if x["slug"] == "apple-music"), None)
+        if M:
+            solo_musica = [c for c in senza if stato_srv(M, c)[0] == "si"]
+            senza_due = [c for c in senza if stato_srv(M, c)[0] != "si"]
+            if solo_musica:
+                h += (f'<p>The same page lists Apple Music in {len(solo_musica)} of those {len(senza)}: '
+                      f'{escape(_elenco_e([nome_srv(c) for c in solo_musica]))}.'
+                      + (f' In {escape(_elenco_e([nome_srv(c) for c in senza_due]))} it lists neither Apple Music nor the Apple TV subscription.' if senza_due else "")
+                      + '</p>')
+        h += (f'<p>The remaining {len(fuori)} countries and territories in our table have no entry on Apple\'s page: they show as “Not listed” in the table below.</p>')
+        if "apple_media_varia" in SRV["frasi"]:
+            h += ('<h2 id="what-the-page-covers">What Apple\'s page covers</h2>'
+                  '<p>The page is about what you can buy, download or subscribe to in each country or region. In Apple\'s words:</p>'
+                  f'{cit_srv(["apple_media_varia"])}'
+                  '<p>It is not a list of the countries where a subscription bought elsewhere keeps playing while you travel: the page does not mention travelling.</p>')
+        return h
+    if S["slug"] == "youtube-premium":
+        con = [c for c in tutti if stato_srv(S, c)[0] == "si"]
+        note = [(c, S["paesi"][c]) for c in tutti if c in S["paesi"] and S["paesi"][c].get("nota")]
+        h = ('<h2 id="notes">Entries with a note, and countries that are not on the list</h2>'
+             f'<p>YouTube\'s list has an entry for {len(S["paesi"])} of the {len(tutti)} countries and territories in our table.'
+             + (" " + " ".join(f'{escape(frase_srv(c, True))} is on it with the words “{escape(v["nota"])}”'
+                               + (", so we do not count it as available." if v["stato"] != "si" else ", and we count it as available.") for c, v in note) if note else "")
+             + f' That leaves {len(con)} places where the list shows Premium memberships as available, and {len(fuori)} that the page does not name '
+             f'({escape(T["fonte"])}, checked on {d}).</p>')
+        ultima = max(x["letto_il"] for x in SERVIZI_SRV)
+        if S["letto_il"] < ultima:
+            h += (f'<p>We last read YouTube\'s page on {d}. Our later tries did not get the page (YouTube answered our program with a check for automated traffic), so the list and the sentences quoted here are '
+                  f'those of {d}. For anything newer, open the official page.</p>')
+        viaggio = [k for k in CIT_SRV[S["slug"]][1] if k in SRV["frasi"]]
+        if len(viaggio) == 4:
+            h += ('<h2 id="travel">Travelling with YouTube Premium: what the same page says</h2>'
+                  f'{cit_srv(viaggio)}'
+                  '<p>Read together: the membership belongs to the country where you signed up; in a country that is not on the list the benefits stop; '
+                  'videos downloaded before the trip stay available offline for 30 days; and after more than 30 days abroad, or after a move, YouTube '
+                  'says it may act on the subscription, for example by cancelling it. So for a short trip to a country in the table below with “Not on the list”, '
+                  'download before you leave.</p>')
+        return h
+    if S["slug"] == "bolt":
+        posti = {c: len(S["paesi"][c].get("citta") or []) for c in tutti if stato_srv(S, c)[0] == "si"}
+        if not posti or not all(posti.values()):
+            return ""
+        per_n = sorted(posti, key=lambda c: (-posti[c], ordine_srv(c)))
+        uno = [c for c in sorted(posti, key=ordine_srv) if posti[c] == 1]
+        h = ('<h2 id="places-by-country">How many places Bolt\'s page names in each country</h2>'
+             f'<p>We count {sum(posti.values())} place names on Bolt\'s cities page, in {len(posti)} countries ({escape(T["fonte"])}, checked on {d}). '
+             f'The countries with the most names are {escape(_elenco_e([f"{nome_srv(c)} ({posti[c]})" for c in per_n[:6]]))}.'
+             + (f' In {len(uno)} countries the page names one place only: {escape(_elenco_e([nome_srv(c) + " (" + S["paesi"][c]["citta"][0] + ")" for c in uno]))}.' if uno else "")
+             + ' A country in the table below with “Yes” can therefore mean one city or dozens, and the '
+             'city you need has to be checked on Bolt\'s own page.</p>')
         return h
     return ""
 
@@ -9313,6 +9405,69 @@ def confronto_in(p, chi):
     return f"Fees for {chi} that differ from the most common fee in the official tables: " + "; ".join(diverse) + "."
 
 
+def paragone_in(p, chi):
+    """Sezione «How the fees compare» delle pagine per nazionalità (5/12/2026, piano di rilancio, P7: testo vero sulle pagine con visite).
+    Solo conti sulle due tabelle ufficiali già lette (dati/india_evisa.json). Revisione indipendente del 5/12: la sezione c'è SOLO dove ha
+    qualcosa di proprio. Niente sezione se più di 8 altre nazionalità hanno la stessa riga (la riga più comune e quella a zero: il testo
+    sarebbe uguale su tutte quelle pagine); le frasi sulle tariffe e-Tourist solo se le quattro tariffe non sono le più comuni; il posto
+    nelle colonne «5 years» ed «e-Business» solo se al massimo 6 altre nazionalità pagano la stessa cifra. Nessuna cifra fuori dalle tabelle."""
+    if p["tv"] is None:
+        return ""
+    a, b, y, f5 = (val_in(p, k) for k, _ in COL_TV)
+    if None in (a, b, y, f5):
+        return ""
+    riga = lambda q: tuple(grezzo_in(q, k) for k, _ in COL_IN)  # noqa: E731
+    uguali = sorted(q["nome"] for q in IN_PAESI if q["iso2"] != p["iso2"] and riga(q) == riga(p))
+    if len(uguali) > 8:
+        return ""
+    frasi = []
+    if (a, b, y, f5) != tuple(moda_in(k)[0] for k, _ in COL_TV):
+        if a == b == 0:
+            frasi.append(f"For {chi} the 30-day e-Tourist Visa is $0 in both columns of the table; the one-year visa is {usd(y)}.")
+        elif b == y:
+            frasi.append(f"For {chi} a 30-day e-Tourist Visa in the July to March column costs the same as the one-year visa ({usd(y)}); "
+                         f"in the April to June column it costs {usd(y - a)} less.")
+        else:
+            frasi.append(f"For {chi} the one-year e-Tourist Visa ({usd(y)}) costs {usd(y - b)} more than a 30-day visa in the July to March column "
+                         f"and {usd(y - a)} more than one in the April to June column.")
+        if f5 == y:
+            frasi.append(f"The five-year visa costs the same as the one-year visa ({usd(y)}).")
+        elif y:
+            volte = f"{f5 / y:.1f}".rstrip("0").rstrip(".")
+            if f5 < 5 * y:
+                come = f"less than five one-year visas at the fee in this table ({usd(5 * y)})"
+            elif f5 == 5 * y:
+                come = "the same as five one-year visas at the fee in this table"
+            else:
+                come = f"more than five one-year visas at the fee in this table ({usd(5 * y)})"
+            frasi.append(f"The five-year visa ({usd(f5)}) is {volte} times the one-year fee: {come}.")
+
+    def posto(k, nome):
+        vv = [(q, val_in(q, k)) for q in IN_PAESI if grezzo_in(q, k) not in (None, "-")]
+        mio = val_in(p, k)
+        if mio is None or grezzo_in(p, k) in (None, "-"):
+            return ""
+        meno, piu = sum(1 for _, v in vv if v < mio), sum(1 for _, v in vv if v > mio)
+        pari = [q for q, v in vv if v == mio and q["iso2"] != p["iso2"]]
+        if len(pari) > 6:
+            return ""
+        nomi = f" ({_elenco_e(sorted(q['nome'] for q in pari))})" if pari else ""
+        paga = lambda n: "none pay" if n == 0 else ("1 pays" if n == 1 else f"{n} pay")  # noqa: E731
+        return (f"{nome} ({usd(mio)}): of the other {len(vv) - 1} nationalities with a fee in that column, {paga(meno)} less, "
+                f"{paga(len(pari))} the same{nomi} and {paga(piu)} more.")
+    posti = [x for x in (posto("tv5", "Five-year e-Tourist Visa"), posto("business", "e-Business Visa")) if x]
+    if not frasi and not posti:
+        return ""
+    if not uguali:
+        stessa = f"No other nationality has the same seven fees as {chi} in the two tables."
+    else:
+        stessa = f"Apart from {chi}, the two tables give the same seven fees only to {_elenco_e(uguali)}."
+    return (f'<h2 id="compare">How the fees for {escape(chi)} compare</h2>'
+            + (f'<p>{escape(" ".join(frasi))}</p>' if frasi else "")
+            + ("<ul>" + "".join(f"<li>{escape(x)}</li>" for x in posti) + "</ul>" if posti else "")
+            + f'<p>{escape(stessa)} We counted these on the two official tables quoted above; the 3% bank charge is not included.</p>')
+
+
 def righe_tipi_in(p):
     out = []
     for k, n in COL_IN:
@@ -9498,7 +9653,7 @@ def pagina_in(g):
 <div class="tab tab-g tab-in1"><table><caption class="cap">{escape(p["nome"])} (“{escape(p["nome_pdf"])}” in the official tables): fee in US dollars</caption><thead><tr><th>e-Visa</th><th>Official fee</th><th>With 3% bank charge</th></tr></thead><tbody>{righe_tipi_in(p)}</tbody></table></div>
 {fonte_tabelle_in()}
 {blocco_cit_in(["pdf_3"])}
-<p class="small">{escape(NOTA_STAGIONI_IN)} The second table’s title also names the e-Conference Visa, but the table has no separate column for it.</p>
+<p class="small">{escape(NOTA_STAGIONI_IN)} The second table’s title also names the e-Conference Visa, but the table has no separate column for it.</p>{paragone_in(p, c)}
 {AD}
 {sezione_validita_in()}
 {sezione_pagare_in()}
