@@ -1,2472 +1,433 @@
 {
-"_nota": "Scritto da genera.py (cancello_pubblicita): pagine in indice a cui la misura delle parole proprie ha tolto lo script AdSense e il riquadro eSIM. Regola e metodo in genera.py (MIN_PAROLE_PROPRIE). Non modificare a mano: si riscrive a ogni generazione.",
+"_nota": "Scritto da genera.py (cancello_pubblicita): pagine in indice a cui la misura delle parole proprie FUORI dalle citazioni ha tolto lo script AdSense (sotto soglia_parole_proprie) o i riquadri di affiliazione (sotto soglia_affiliati). I gruppi comuni si contano anche sulle pagine uscite con il taglio (non scritte): la misura rifatta sul solo sito online dà numeri uguali o più alti. Regola e metodo in genera.py (MIN_PAROLE_PROPRIE). Non modificare a mano: si riscrive a ogni generazione.",
 "soglia_parole_proprie": 100,
+"soglia_affiliati": 200,
 "gruppo_parole": 5,
 "pagine_per_gruppo_comune": 3,
-"pagine_in_indice": 899,
-"con_script": 354,
-"senza_script_per_il_cancello": 887,
-"fuori_indice_senza_affiliati": [
-"available-in/google-fi/australia/",
-"available-in/google-fi/canada/",
-"available-in/google-fi/china/",
-"available-in/google-fi/germany/",
-"available-in/google-fi/india/",
-"available-in/google-fi/japan/",
-"available-in/google-fi/mexico/",
-"available-in/google-fi/netherlands/",
-"available-in/google-fi/nigeria/",
-"available-in/google-fi/philippines/",
-"available-in/google-fi/south-africa/",
-"available-in/google-fi/south-korea/",
-"available-in/google-fi/taiwan/",
-"available-in/google-fi/thailand/",
-"available-in/google-fi/united-arab-emirates/",
-"available-in/google-fi/united-kingdom/",
-"available-in/google-fi/vietnam/"
+"pagine_in_indice": 253,
+"con_script": 179,
+"senza_script_per_il_cancello": 68,
+"senza_affiliati_per_il_cancello": {
+"available-in/starlink/afghanistan/": 14,
+"available-in/starlink/algeria/": 15,
+"available-in/starlink/aruba/": 15,
+"available-in/starlink/bangladesh/": 7,
+"available-in/starlink/british-virgin-islands/": 39,
+"available-in/starlink/cambodia/": 15,
+"available-in/starlink/china/": 11,
+"available-in/starlink/cuba/": 18,
+"available-in/starlink/dominican-republic/": 11,
+"available-in/starlink/egypt/": 10,
+"available-in/starlink/germany/": 7,
+"available-in/starlink/guinea/": 13,
+"available-in/starlink/haiti/": 13,
+"available-in/starlink/iran/": 18,
+"available-in/starlink/iraq/": 13,
+"available-in/starlink/libya/": 15,
+"available-in/starlink/mexico/": 9,
+"available-in/starlink/morocco/": 15,
+"available-in/starlink/myanmar/": 15,
+"available-in/starlink/saudi-arabia/": 19,
+"available-in/starlink/serbia/": 15,
+"available-in/starlink/sudan/": 15,
+"available-in/starlink/taiwan/": 10,
+"available-in/starlink/thailand/": 10,
+"available-in/starlink/turkey/": 9,
+"available-in/starlink/united-kingdom/": 4,
+"available-in/wise/": 135,
+"available-in/wise/vietnam/": 20,
+"cabin-bags/does-my-bag-fit/": 106,
+"cabin-bags/wizz-air/": 174,
+"driving-abroad/australian-licence/italy/": 44,
+"driving-abroad/uk-licence/india/": 13,
+"driving-abroad/uk-licence/thailand/": 45,
+"india-e-visa-fee/australia/": 42,
+"india-e-visa-fee/canada/": 43,
+"india-e-visa-fee/japan/": 57,
+"india-e-visa-fee/new-zealand/": 34,
+"india-e-visa-fee/philippines/": 28,
+"india-e-visa-fee/singapore/": 26,
+"india-e-visa-fee/sri-lanka/": 70,
+"india-e-visa-fee/united-kingdom/": 187,
+"liquids/alicante/": 44,
+"liquids/gran-canaria/": 42,
+"liquids/malta/": 83,
+"liquids/menorca/": 28,
+"liquids/milan-linate/": 51,
+"liquids/milan-malpensa/": 99,
+"liquids/tenerife-north/": 46,
+"liquids/tenerife-south/": 42
+},
+"senza_affiliati_per_regola": [
+"",
+"australian-passport/",
+"cabin-bags/",
+"canadian-passport/",
+"driving-abroad/",
+"driving-abroad/australian-licence/",
+"driving-abroad/uk-licence/",
+"ees-etias/",
+"foreign-licence-canada-australia-nz/",
+"india-e-visa-fee/",
+"liquids/barcelona/",
+"liquids/madrid/",
+"passport-validity/",
+"ticket-release-dates/",
+"tolls-rental-car/",
+"winter-tyres-rental-car/"
 ],
 "per_sezione": {
-"australian-passport": 34,
-"available-in": 439,
-"blue-badge-abroad": 12,
-"cabin-bags": 10,
-"canadian-passport": 133,
-"driving-abroad": 89,
-"india-e-visa-fee": 21,
-"liquids": 44,
-"passport-validity": 92,
-"pets": 13
+"available-in": 41,
+"blue-badge-abroad": 1,
+"driving-abroad": 3,
+"india-e-visa-fee": 7,
+"liquids": 15,
+"pets": 1
 },
-"soglia_citazioni": 0.3,
-"min_proprie_fuori_citazioni": 100,
+"parole_proprie": {
+"": 718,
+"about/": 3352,
+"australian-passport/": 1830,
+"available-in/": 6388,
+"available-in/apple-music/": 34,
+"available-in/apple-pay/": 332,
+"available-in/apple-pay/botswana/": 8,
+"available-in/apple-pay/malaysia/": 3,
+"available-in/apple-pay/pakistan/": 3,
+"available-in/apple-tv/": 315,
+"available-in/apple-tv/china/": 76,
+"available-in/bolt/": 152,
+"available-in/google-fi/": 108,
+"available-in/google-wallet/": 1760,
+"available-in/google-wallet/turkey/": 7,
+"available-in/spotify/": 276,
+"available-in/spotify/russia/": 6,
+"available-in/starlink/": 489,
+"available-in/starlink/afghanistan/": 14,
+"available-in/starlink/algeria/": 15,
+"available-in/starlink/angola/": 15,
+"available-in/starlink/aruba/": 15,
+"available-in/starlink/bangladesh/": 7,
+"available-in/starlink/british-virgin-islands/": 39,
+"available-in/starlink/cambodia/": 15,
+"available-in/starlink/china/": 11,
+"available-in/starlink/cuba/": 18,
+"available-in/starlink/dominican-republic/": 11,
+"available-in/starlink/egypt/": 10,
+"available-in/starlink/germany/": 7,
+"available-in/starlink/guinea/": 13,
+"available-in/starlink/haiti/": 13,
+"available-in/starlink/iran/": 18,
+"available-in/starlink/iraq/": 13,
+"available-in/starlink/libya/": 15,
+"available-in/starlink/mexico/": 9,
+"available-in/starlink/morocco/": 15,
+"available-in/starlink/myanmar/": 15,
+"available-in/starlink/saudi-arabia/": 19,
+"available-in/starlink/serbia/": 15,
+"available-in/starlink/sudan/": 15,
+"available-in/starlink/syria/": 14,
+"available-in/starlink/taiwan/": 10,
+"available-in/starlink/thailand/": 10,
+"available-in/starlink/turkey/": 9,
+"available-in/starlink/united-kingdom/": 4,
+"available-in/stripe/": 226,
+"available-in/stripe/nigeria/": 3,
+"available-in/uber/": 52,
+"available-in/wise/": 135,
+"available-in/wise/vietnam/": 20,
+"available-in/youtube-premium/": 231,
+"available-in/youtube-premium/armenia/": 15,
+"available-in/youtube-premium/china/": 4,
+"available-in/youtube-premium/turkey/": 5,
+"blue-badge-abroad/": 515,
+"blue-badge-abroad/cyprus/": 22,
+"blue-badge-abroad/european-disability-card/": 514,
+"blue-badge-abroad/france/": 339,
+"blue-badge-abroad/germany/": 188,
+"blue-badge-abroad/italy/": 654,
+"blue-badge-abroad/spain/": 404,
+"cabin-bags/": 692,
+"cabin-bags/air-canada/": 264,
+"cabin-bags/air-india/": 237,
+"cabin-bags/american-airlines/": 344,
+"cabin-bags/british-airways/": 392,
+"cabin-bags/delta/": 336,
+"cabin-bags/does-my-bag-fit/": 106,
+"cabin-bags/easyjet/": 321,
+"cabin-bags/eu-personal-item-rule/": 459,
+"cabin-bags/frontier/": 244,
+"cabin-bags/jet2/": 266,
+"cabin-bags/jetblue/": 318,
+"cabin-bags/jetstar/": 234,
+"cabin-bags/power-banks/": 1057,
+"cabin-bags/ryanair/": 250,
+"cabin-bags/southwest/": 346,
+"cabin-bags/united/": 303,
+"cabin-bags/westjet/": 216,
+"cabin-bags/wizz-air/": 174,
+"canadian-passport/": 2626,
+"contact/": 65,
+"dog-airlines/": 784,
+"dog-airlines/bark-air/": 1016,
+"dog-airlines/retrievair/": 736,
+"driving-abroad/": 1702,
+"driving-abroad/australian-licence/": 1212,
+"driving-abroad/australian-licence/italy/": 44,
+"driving-abroad/canadian-licence/": 1270,
+"driving-abroad/uk-licence/": 1817,
+"driving-abroad/uk-licence/india/": 13,
+"driving-abroad/uk-licence/thailand/": 45,
+"ees-etias/": 283,
+"eurostar-check-in-times/": 777,
+"foreign-licence-canada-australia-nz/": 873,
+"foreign-licence-canada-australia-nz/australia/new-south-wales/": 354,
+"foreign-licence-canada-australia-nz/australia/queensland/": 245,
+"foreign-licence-canada-australia-nz/australia/western-australia/": 253,
+"foreign-licence-canada-australia-nz/canada/alberta/": 213,
+"foreign-licence-canada-australia-nz/canada/british-columbia/": 222,
+"foreign-licence-canada-australia-nz/canada/new-brunswick/": 230,
+"foreign-licence-canada-australia-nz/canada/nova-scotia/": 378,
+"foreign-licence-canada-australia-nz/canada/ontario/": 264,
+"foreign-licence-canada-australia-nz/canada/quebec/": 407,
+"foreign-licence-canada-australia-nz/new-zealand/": 393,
+"how-we-check/": 837,
+"india-e-arrival-card/": 515,
+"india-e-visa-fee/": 1559,
+"india-e-visa-fee/australia/": 42,
+"india-e-visa-fee/canada/": 43,
+"india-e-visa-fee/indien-e-visum-kosten/": 670,
+"india-e-visa-fee/japan/": 57,
+"india-e-visa-fee/new-zealand/": 34,
+"india-e-visa-fee/philippines/": 28,
+"india-e-visa-fee/prix-e-visa-inde/": 845,
+"india-e-visa-fee/singapore/": 26,
+"india-e-visa-fee/sri-lanka/": 70,
+"india-e-visa-fee/united-kingdom/": 187,
+"india-visa-on-arrival/": 361,
+"liquids/": 1948,
+"liquids/alicante/": 44,
+"liquids/barcelona/": 296,
+"liquids/belfast-international/": 129,
+"liquids/berlin/": 124,
+"liquids/budapest/": 50,
+"liquids/dubai/": 78,
+"liquids/dublin/": 37,
+"liquids/eindhoven/": 32,
+"liquids/frankfurt/": 208,
+"liquids/gothenburg-landvetter/": 46,
+"liquids/gran-canaria/": 42,
+"liquids/hong-kong/": 160,
+"liquids/leeds-bradford/": 96,
+"liquids/madrid/": 383,
+"liquids/malta/": 83,
+"liquids/menorca/": 28,
+"liquids/milan-linate/": 51,
+"liquids/milan-malpensa/": 99,
+"liquids/munich/": 203,
+"liquids/stockholm-arlanda/": 102,
+"liquids/tenerife-north/": 46,
+"liquids/tenerife-south/": 42,
+"liquids/us-airports-tsa/": 190,
+"liquids/vienna/": 71,
+"passport-validity/": 3092,
+"pets/": 443,
+"pets/approved-routes-great-britain/": 1169,
+"pets/date-calculator/": 464,
+"pets/uk-pet-passport-2027/": 678,
+"pets/uk-to-lithuania/": 13,
+"privacy.html": 798,
+"public-transport-rules/": 1175,
+"public-transport-rules/amsterdam/": 480,
+"public-transport-rules/athens/": 307,
+"public-transport-rules/barcelona/": 402,
+"public-transport-rules/berlin/": 295,
+"public-transport-rules/brussels/": 337,
+"public-transport-rules/budapest/": 408,
+"public-transport-rules/dublin/": 340,
+"public-transport-rules/edinburgh/": 261,
+"public-transport-rules/geneva/": 223,
+"public-transport-rules/hamburg/": 366,
+"public-transport-rules/lisbon/": 240,
+"public-transport-rules/madrid/": 312,
+"public-transport-rules/milan/": 540,
+"public-transport-rules/munich/": 213,
+"public-transport-rules/oslo/": 257,
+"public-transport-rules/prague/": 323,
+"public-transport-rules/toronto/": 226,
+"public-transport-rules/vancouver/": 274,
+"public-transport-rules/zurich/": 232,
+"scooter-rental-licence/": 854,
+"scooter-rental-licence/france/": 523,
+"scooter-rental-licence/germany/": 419,
+"scooter-rental-licence/greece/": 354,
+"scooter-rental-licence/spain/": 439,
+"ticket-release-dates/": 3702,
+"ticket-release-dates/9-11-memorial-museum/": 1298,
+"ticket-release-dates/alcatraz/": 429,
+"ticket-release-dates/alhambra/": 443,
+"ticket-release-dates/angels-landing-permits/": 792,
+"ticket-release-dates/anne-frank-house/": 1203,
+"ticket-release-dates/cadillac-mountain-reservations/": 542,
+"ticket-release-dates/colosseum/": 620,
+"ticket-release-dates/ghibli-museum/": 394,
+"ticket-release-dates/ghibli-park/": 442,
+"ticket-release-dates/glacier-national-park-reservations/": 330,
+"ticket-release-dates/grand-sumo-tournaments/": 556,
+"ticket-release-dates/haleakala-sunrise/": 375,
+"ticket-release-dates/half-dome-permits/": 704,
+"ticket-release-dates/imperial-palace-tour/": 553,
+"ticket-release-dates/last-supper-milan/": 998,
+"ticket-release-dates/louvre/": 468,
+"ticket-release-dates/mt-whitney-permits/": 557,
+"ticket-release-dates/muir-woods-reservations/": 614,
+"ticket-release-dates/nintendo-museum/": 528,
+"ticket-release-dates/palace-of-versailles/": 536,
+"ticket-release-dates/paris-catacombs/": 448,
+"ticket-release-dates/pearl-harbor/": 567,
+"ticket-release-dates/pompeii/": 370,
+"ticket-release-dates/rocky-mountain-timed-entry/": 655,
+"ticket-release-dates/sagrada-familia/": 457,
+"ticket-release-dates/statue-of-liberty/": 574,
+"ticket-release-dates/the-wave-permit-lottery/": 974,
+"ticket-release-dates/us-capitol-tour/": 532,
+"ticket-release-dates/van-gogh-museum/": 365,
+"ticket-release-dates/vatican-museums/": 842,
+"ticket-release-dates/washington-monument/": 495,
+"ticket-release-dates/white-house-tour/": 656,
+"ticket-release-dates/yosemite-reservations/": 377,
+"tolls-rental-car/": 576,
+"tolls-rental-car/austria/": 441,
+"tolls-rental-car/croatia/": 970,
+"tolls-rental-car/czechia/": 376,
+"tolls-rental-car/france/": 404,
+"tolls-rental-car/greece/": 256,
+"tolls-rental-car/hungary/": 456,
+"tolls-rental-car/ireland/": 520,
+"tolls-rental-car/italy/": 420,
+"tolls-rental-car/norway/": 265,
+"tolls-rental-car/portugal/": 547,
+"tolls-rental-car/slovenia/": 320,
+"tolls-rental-car/spain/": 201,
+"tolls-rental-car/switzerland/": 311,
+"train-luggage-rules/": 869,
+"train-luggage-rules/avanti-west-coast/": 201,
+"train-luggage-rules/avlo/": 389,
+"train-luggage-rules/deutsche-bahn-ice/": 224,
+"train-luggage-rules/eurostar/": 410,
+"train-luggage-rules/italo/": 215,
+"train-luggage-rules/lumo/": 199,
+"train-luggage-rules/ns-international/": 307,
+"train-luggage-rules/obb-railjet-nightjet/": 306,
+"train-luggage-rules/ouigo-france/": 267,
+"train-luggage-rules/ouigo-spain/": 272,
+"train-luggage-rules/renfe-ave/": 340,
+"train-luggage-rules/tgv-inoui/": 353,
+"train-luggage-rules/trenitalia/": 243,
+"winter-tyres-rental-car/": 636,
+"winter-tyres-rental-car/andorra/": 264,
+"winter-tyres-rental-car/austria/": 251,
+"winter-tyres-rental-car/croatia/": 404,
+"winter-tyres-rental-car/czechia/": 234,
+"winter-tyres-rental-car/finland/": 226,
+"winter-tyres-rental-car/france/": 480,
+"winter-tyres-rental-car/germany/": 324,
+"winter-tyres-rental-car/italy/": 447,
+"winter-tyres-rental-car/norway/": 278,
+"winter-tyres-rental-car/slovenia/": 259,
+"winter-tyres-rental-car/spain/": 305,
+"winter-tyres-rental-car/sweden/": 297,
+"winter-tyres-rental-car/switzerland/": 248
+},
 "soglia_somiglianza": 0.6,
-"senza_script_per_citazioni": {
-"australian-passport/angola/": {
-"citazioni": 347,
-"parole": 896,
-"proprie_fuori": 5
-},
-"australian-passport/argentina/": {
-"citazioni": 648,
-"parole": 1152,
-"proprie_fuori": 4
-},
-"australian-passport/armenia/": {
-"citazioni": 353,
-"parole": 881,
-"proprie_fuori": 5
-},
-"australian-passport/azerbaijan/": {
-"citazioni": 641,
-"parole": 1161,
-"proprie_fuori": 4
-},
-"australian-passport/bahamas/": {
-"citazioni": 445,
-"parole": 982,
-"proprie_fuori": 8
-},
-"australian-passport/bahrain/": {
-"citazioni": 783,
-"parole": 1317,
-"proprie_fuori": 5
-},
-"australian-passport/bangladesh/": {
-"citazioni": 289,
-"parole": 853,
-"proprie_fuori": 5
-},
-"australian-passport/belarus/": {
-"citazioni": 984,
-"parole": 1514,
-"proprie_fuori": 5
-},
-"australian-passport/belgium/": {
-"citazioni": 930,
-"parole": 1464,
-"proprie_fuori": 5
-},
-"australian-passport/belize/": {
-"citazioni": 445,
-"parole": 973,
-"proprie_fuori": 5
-},
-"australian-passport/bhutan/": {
-"citazioni": 261,
-"parole": 805,
-"proprie_fuori": 5
-},
-"australian-passport/bolivia/": {
-"citazioni": 354,
-"parole": 900,
-"proprie_fuori": 27
-},
-"australian-passport/botswana/": {
-"citazioni": 459,
-"parole": 993,
-"proprie_fuori": 5
-},
-"australian-passport/brazil/": {
-"citazioni": 494,
-"parole": 1034,
-"proprie_fuori": 4
-},
-"australian-passport/brunei/": {
-"citazioni": 540,
-"parole": 1051,
-"proprie_fuori": 7
-},
-"australian-passport/cambodia/": {
-"citazioni": 827,
-"parole": 1354,
-"proprie_fuori": 10
-},
-"australian-passport/cameroon/": {
-"citazioni": 510,
-"parole": 1060,
-"proprie_fuori": 5
-},
-"australian-passport/canada/": {
-"citazioni": 548,
-"parole": 1088,
-"proprie_fuori": 12
-},
-"australian-passport/chile/": {
-"citazioni": 767,
-"parole": 1289,
-"proprie_fuori": 4
-},
-"australian-passport/china/": {
-"citazioni": 987,
-"parole": 1533,
-"proprie_fuori": 5
-},
-"australian-passport/colombia/": {
-"citazioni": 944,
-"parole": 1474,
-"proprie_fuori": 5
-},
-"australian-passport/costa-rica/": {
-"citazioni": 382,
-"parole": 919,
-"proprie_fuori": 10
-},
-"australian-passport/cuba/": {
-"citazioni": 436,
-"parole": 980,
-"proprie_fuori": 5
-},
-"australian-passport/cyprus/": {
-"citazioni": 597,
-"parole": 1121,
-"proprie_fuori": 5
-},
-"australian-passport/czechia/": {
-"citazioni": 894,
-"parole": 1431,
-"proprie_fuori": 5
-},
-"australian-passport/democratic-republic-of-the-congo/": {
-"citazioni": 486,
-"parole": 1061,
-"proprie_fuori": 0
-},
-"australian-passport/denmark/": {
-"citazioni": 1130,
-"parole": 1652,
-"proprie_fuori": 4
-},
-"australian-passport/dominican-republic/": {
-"citazioni": 363,
-"parole": 911,
-"proprie_fuori": 8
-},
-"australian-passport/ecuador/": {
-"citazioni": 675,
-"parole": 1225,
-"proprie_fuori": 5
-},
-"australian-passport/egypt/": {
-"citazioni": 910,
-"parole": 1444,
-"proprie_fuori": 5
-},
-"australian-passport/el-salvador/": {
-"citazioni": 553,
-"parole": 1096,
-"proprie_fuori": 10
-},
-"australian-passport/eritrea/": {
-"citazioni": 345,
-"parole": 898,
-"proprie_fuori": 13
-},
-"australian-passport/estonia/": {
-"citazioni": 906,
-"parole": 1440,
-"proprie_fuori": 5
-},
-"australian-passport/eswatini/": {
-"citazioni": 470,
-"parole": 996,
-"proprie_fuori": 4
-},
-"australian-passport/ethiopia/": {
-"citazioni": 305,
-"parole": 855,
-"proprie_fuori": 5
-},
-"australian-passport/federated-states-of-micronesia/": {
-"citazioni": 458,
-"parole": 1018,
-"proprie_fuori": 12
-},
-"australian-passport/france/": {
-"citazioni": 919,
-"parole": 1469,
-"proprie_fuori": 5
-},
-"australian-passport/french-polynesia/": {
-"citazioni": 512,
-"parole": 1055,
-"proprie_fuori": 9
-},
-"australian-passport/georgia/": {
-"citazioni": 314,
-"parole": 836,
-"proprie_fuori": 6
-},
-"australian-passport/germany/": {
-"citazioni": 894,
-"parole": 1444,
-"proprie_fuori": 5
-},
-"australian-passport/guam/": {
-"citazioni": 542,
-"parole": 1074,
-"proprie_fuori": 12
-},
-"australian-passport/guatemala/": {
-"citazioni": 492,
-"parole": 1002,
-"proprie_fuori": 4
-},
-"australian-passport/guyana/": {
-"citazioni": 322,
-"parole": 850,
-"proprie_fuori": 5
-},
-"australian-passport/haiti/": {
-"citazioni": 325,
-"parole": 853,
-"proprie_fuori": 5
-},
-"australian-passport/honduras/": {
-"citazioni": 551,
-"parole": 1061,
-"proprie_fuori": 4
-},
-"australian-passport/hong-kong/": {
-"citazioni": 332,
-"parole": 886,
-"proprie_fuori": 10
-},
-"australian-passport/india/": {
-"citazioni": 1363,
-"parole": 1909,
-"proprie_fuori": 6
-},
-"australian-passport/indonesia/": {
-"citazioni": 1217,
-"parole": 1741,
-"proprie_fuori": 4
-},
-"australian-passport/iran/": {
-"citazioni": 1061,
-"parole": 1595,
-"proprie_fuori": 5
-},
-"australian-passport/iraq/": {
-"citazioni": 755,
-"parole": 1289,
-"proprie_fuori": 5
-},
-"australian-passport/ireland/": {
-"citazioni": 376,
-"parole": 920,
-"proprie_fuori": 6
-},
-"australian-passport/israel/": {
-"citazioni": 1133,
-"parole": 1646,
-"proprie_fuori": 9
-},
-"australian-passport/italy/": {
-"citazioni": 887,
-"parole": 1437,
-"proprie_fuori": 5
-},
-"australian-passport/jamaica/": {
-"citazioni": 361,
-"parole": 899,
-"proprie_fuori": 5
-},
-"australian-passport/japan/": {
-"citazioni": 375,
-"parole": 925,
-"proprie_fuori": 5
-},
-"australian-passport/jordan/": {
-"citazioni": 710,
-"parole": 1260,
-"proprie_fuori": 5
-},
-"australian-passport/kazakhstan/": {
-"citazioni": 617,
-"parole": 1127,
-"proprie_fuori": 4
-},
-"australian-passport/kenya/": {
-"citazioni": 532,
-"parole": 1066,
-"proprie_fuori": 8
-},
-"australian-passport/kosovo/": {
-"citazioni": 280,
-"parole": 784,
-"proprie_fuori": 4
-},
-"australian-passport/kuwait/": {
-"citazioni": 802,
-"parole": 1324,
-"proprie_fuori": 4
-},
-"australian-passport/kyrgyzstan/": {
-"citazioni": 553,
-"parole": 1086,
-"proprie_fuori": 5
-},
-"australian-passport/laos/": {
-"citazioni": 550,
-"parole": 1080,
-"proprie_fuori": 8
-},
-"australian-passport/lebanon/": {
-"citazioni": 484,
-"parole": 1030,
-"proprie_fuori": 5
-},
-"australian-passport/lesotho/": {
-"citazioni": 425,
-"parole": 965,
-"proprie_fuori": 24
-},
-"australian-passport/libya/": {
-"citazioni": 326,
-"parole": 860,
-"proprie_fuori": 9
-},
-"australian-passport/lithuania/": {
-"citazioni": 914,
-"parole": 1448,
-"proprie_fuori": 5
-},
-"australian-passport/macao/": {
-"citazioni": 324,
-"parole": 852,
-"proprie_fuori": 5
-},
-"australian-passport/madagascar/": {
-"citazioni": 687,
-"parole": 1237,
-"proprie_fuori": 5
-},
-"australian-passport/malawi/": {
-"citazioni": 305,
-"parole": 849,
-"proprie_fuori": 9
-},
-"australian-passport/malaysia/": {
-"citazioni": 673,
-"parole": 1199,
-"proprie_fuori": 4
-},
-"australian-passport/maldives/": {
-"citazioni": 311,
-"parole": 850,
-"proprie_fuori": 6
-},
-"australian-passport/marshall-islands/": {
-"citazioni": 311,
-"parole": 859,
-"proprie_fuori": 6
-},
-"australian-passport/mauritius/": {
-"citazioni": 530,
-"parole": 1070,
-"proprie_fuori": 5
-},
-"australian-passport/mexico/": {
-"citazioni": 1130,
-"parole": 1652,
-"proprie_fuori": 4
-},
-"australian-passport/moldova/": {
-"citazioni": 309,
-"parole": 813,
-"proprie_fuori": 4
-},
-"australian-passport/mongolia/": {
-"citazioni": 518,
-"parole": 1052,
-"proprie_fuori": 5
-},
-"australian-passport/montenegro/": {
-"citazioni": 289,
-"parole": 799,
-"proprie_fuori": 4
-},
-"australian-passport/morocco/": {
-"citazioni": 314,
-"parole": 854,
-"proprie_fuori": 5
-},
-"australian-passport/mozambique/": {
-"citazioni": 474,
-"parole": 1008,
-"proprie_fuori": 5
-},
-"australian-passport/myanmar/": {
-"citazioni": 627,
-"parole": 1167,
-"proprie_fuori": 7
-},
-"australian-passport/namibia/": {
-"citazioni": 449,
-"parole": 959,
-"proprie_fuori": 5
-},
-"australian-passport/nepal/": {
-"citazioni": 339,
-"parole": 849,
-"proprie_fuori": 4
-},
-"australian-passport/new-caledonia/": {
-"citazioni": 556,
-"parole": 1099,
-"proprie_fuori": 9
-},
-"australian-passport/new-zealand/": {
-"citazioni": 363,
-"parole": 917,
-"proprie_fuori": 9
-},
-"australian-passport/nicaragua/": {
-"citazioni": 489,
-"parole": 999,
-"proprie_fuori": 4
-},
-"australian-passport/nigeria/": {
-"citazioni": 392,
-"parole": 938,
-"proprie_fuori": 5
-},
-"australian-passport/niue/": {
-"citazioni": 268,
-"parole": 807,
-"proprie_fuori": 12
-},
-"australian-passport/north-korea/": {
-"citazioni": 509,
-"parole": 1070,
-"proprie_fuori": 4
-},
-"australian-passport/norway/": {
-"citazioni": 874,
-"parole": 1400,
-"proprie_fuori": 4
-},
-"australian-passport/oman/": {
-"citazioni": 903,
-"parole": 1420,
-"proprie_fuori": 4
-},
-"australian-passport/pakistan/": {
-"citazioni": 591,
-"parole": 1117,
-"proprie_fuori": 4
-},
-"australian-passport/palau/": {
-"citazioni": 429,
-"parole": 939,
-"proprie_fuori": 4
-},
-"australian-passport/palestine/": {
-"citazioni": 748,
-"parole": 1285,
-"proprie_fuori": 12
-},
-"australian-passport/panama/": {
-"citazioni": 556,
-"parole": 1084,
-"proprie_fuori": 5
-},
-"australian-passport/papua-new-guinea/": {
-"citazioni": 377,
-"parole": 921,
-"proprie_fuori": 6
-},
-"australian-passport/paraguay/": {
-"citazioni": 444,
-"parole": 978,
-"proprie_fuori": 5
-},
-"australian-passport/peru/": {
-"citazioni": 761,
-"parole": 1280,
-"proprie_fuori": 19
-},
-"australian-passport/philippines/": {
-"citazioni": 1154,
-"parole": 1673,
-"proprie_fuori": 4
-},
-"australian-passport/poland/": {
-"citazioni": 999,
-"parole": 1549,
-"proprie_fuori": 5
-},
-"australian-passport/portugal/": {
-"citazioni": 1039,
-"parole": 1589,
-"proprie_fuori": 6
-},
-"australian-passport/qatar/": {
-"citazioni": 609,
-"parole": 1153,
-"proprie_fuori": 5
-},
-"australian-passport/russia/": {
-"citazioni": 1950,
-"parole": 2480,
-"proprie_fuori": 5
-},
-"australian-passport/rwanda/": {
-"citazioni": 329,
-"parole": 863,
-"proprie_fuori": 5
-},
-"australian-passport/samoa/": {
-"citazioni": 281,
-"parole": 797,
-"proprie_fuori": 4
-},
-"australian-passport/saudi-arabia/": {
-"citazioni": 1895,
-"parole": 2426,
-"proprie_fuori": 12
-},
-"australian-passport/serbia/": {
-"citazioni": 307,
-"parole": 823,
-"proprie_fuori": 4
-},
-"australian-passport/seychelles/": {
-"citazioni": 600,
-"parole": 1139,
-"proprie_fuori": 7
-},
-"australian-passport/sierra-leone/": {
-"citazioni": 347,
-"parole": 900,
-"proprie_fuori": 10
-},
-"australian-passport/singapore/": {
-"citazioni": 464,
-"parole": 980,
-"proprie_fuori": 4
-},
-"australian-passport/solomon-islands/": {
-"citazioni": 340,
-"parole": 882,
-"proprie_fuori": 6
-},
-"australian-passport/somalia/": {
-"citazioni": 575,
-"parole": 1103,
-"proprie_fuori": 9
-},
-"australian-passport/south-africa/": {
-"citazioni": 698,
-"parole": 1211,
-"proprie_fuori": 9
-},
-"australian-passport/south-korea/": {
-"citazioni": 722,
-"parole": 1285,
-"proprie_fuori": 14
-},
-"australian-passport/south-sudan/": {
-"citazioni": 407,
-"parole": 944,
-"proprie_fuori": 9
-},
-"australian-passport/sudan/": {
-"citazioni": 369,
-"parole": 897,
-"proprie_fuori": 5
-},
-"australian-passport/switzerland/": {
-"citazioni": 831,
-"parole": 1379,
-"proprie_fuori": 5
-},
-"australian-passport/syria/": {
-"citazioni": 599,
-"parole": 1133,
-"proprie_fuori": 5
-},
-"australian-passport/taiwan/": {
-"citazioni": 610,
-"parole": 1132,
-"proprie_fuori": 4
-},
-"australian-passport/tajikistan/": {
-"citazioni": 403,
-"parole": 913,
-"proprie_fuori": 4
-},
-"australian-passport/tanzania/": {
-"citazioni": 523,
-"parole": 1067,
-"proprie_fuori": 8
-},
-"australian-passport/thailand/": {
-"citazioni": 950,
-"parole": 1438,
-"proprie_fuori": 4
-},
-"australian-passport/the-gambia/": {
-"citazioni": 315,
-"parole": 852,
-"proprie_fuori": 9
-},
-"australian-passport/timor-leste/": {
-"citazioni": 329,
-"parole": 866,
-"proprie_fuori": 10
-},
-"australian-passport/trinidad-and-tobago/": {
-"citazioni": 445,
-"parole": 991,
-"proprie_fuori": 6
-},
-"australian-passport/turkey/": {
-"citazioni": 685,
-"parole": 1235,
-"proprie_fuori": 5
-},
-"australian-passport/turkmenistan/": {
-"citazioni": 634,
-"parole": 1164,
-"proprie_fuori": 10
-},
-"australian-passport/uganda/": {
-"citazioni": 365,
-"parole": 909,
-"proprie_fuori": 5
-},
-"australian-passport/ukraine/": {
-"citazioni": 458,
-"parole": 988,
-"proprie_fuori": 5
-},
-"australian-passport/united-arab-emirates/": {
-"citazioni": 823,
-"parole": 1369,
-"proprie_fuori": 0
-},
-"australian-passport/united-kingdom/": {
-"citazioni": 830,
-"parole": 1366,
-"proprie_fuori": 11
-},
-"australian-passport/uruguay/": {
-"citazioni": 348,
-"parole": 913,
-"proprie_fuori": 19
-},
-"australian-passport/usa/": {
-"citazioni": 2279,
-"parole": 2820,
-"proprie_fuori": 11
-},
-"australian-passport/uzbekistan/": {
-"citazioni": 505,
-"parole": 1035,
-"proprie_fuori": 9
-},
-"australian-passport/vanuatu/": {
-"citazioni": 261,
-"parole": 783,
-"proprie_fuori": 4
-},
-"australian-passport/venezuela/": {
-"citazioni": 515,
-"parole": 1025,
-"proprie_fuori": 4
-},
-"australian-passport/vietnam/": {
-"citazioni": 967,
-"parole": 1493,
-"proprie_fuori": 5
-},
-"australian-passport/yemen/": {
-"citazioni": 777,
-"parole": 1311,
-"proprie_fuori": 5
-},
-"australian-passport/zambia/": {
-"citazioni": 711,
-"parole": 1233,
-"proprie_fuori": 7
-},
-"australian-passport/zimbabwe/": {
-"citazioni": 699,
-"parole": 1237,
-"proprie_fuori": 4
-},
-"blue-badge-abroad/austria/": {
-"citazioni": 389,
-"parole": 1288,
-"proprie_fuori": 61
-},
-"blue-badge-abroad/bulgaria/": {
-"citazioni": 349,
-"parole": 1133,
-"proprie_fuori": 55
-},
-"blue-badge-abroad/denmark/": {
-"citazioni": 450,
-"parole": 1417,
-"proprie_fuori": 93
-},
-"blue-badge-abroad/poland/": {
-"citazioni": 526,
-"parole": 1441,
-"proprie_fuori": 35
-},
-"cabin-bags/iberia/": {
-"citazioni": 515,
-"parole": 1389,
-"proprie_fuori": 78
-},
-"cabin-bags/lufthansa/": {
-"citazioni": 531,
-"parole": 1475,
-"proprie_fuori": 96
-},
-"cabin-bags/porter/": {
-"citazioni": 317,
-"parole": 1007,
-"proprie_fuori": 60
-},
-"cabin-bags/tui/": {
-"citazioni": 368,
-"parole": 1086,
-"proprie_fuori": 94
-},
-"canadian-passport/american-samoa/": {
-"citazioni": 208,
-"parole": 639,
-"proprie_fuori": 22
-},
-"canadian-passport/andorra/": {
-"citazioni": 196,
-"parole": 642,
-"proprie_fuori": 13
-},
-"canadian-passport/angola/": {
-"citazioni": 217,
-"parole": 641,
-"proprie_fuori": 6
-},
-"canadian-passport/azerbaijan/": {
-"citazioni": 374,
-"parole": 826,
-"proprie_fuori": 6
-},
-"canadian-passport/bangladesh/": {
-"citazioni": 272,
-"parole": 720,
-"proprie_fuori": 6
-},
-"canadian-passport/belarus/": {
-"citazioni": 620,
-"parole": 1071,
-"proprie_fuori": 6
-},
-"canadian-passport/belgium/": {
-"citazioni": 628,
-"parole": 1108,
-"proprie_fuori": 4
-},
-"canadian-passport/bolivia/": {
-"citazioni": 297,
-"parole": 720,
-"proprie_fuori": 6
-},
-"canadian-passport/brunei/": {
-"citazioni": 292,
-"parole": 705,
-"proprie_fuori": 6
-},
-"canadian-passport/cambodia/": {
-"citazioni": 351,
-"parole": 786,
-"proprie_fuori": 6
-},
-"canadian-passport/chile/": {
-"citazioni": 417,
-"parole": 857,
-"proprie_fuori": 6
-},
-"canadian-passport/china/": {
-"citazioni": 658,
-"parole": 1097,
-"proprie_fuori": 12
-},
-"canadian-passport/colombia/": {
-"citazioni": 646,
-"parole": 1074,
-"proprie_fuori": 6
-},
-"canadian-passport/costa-rica/": {
-"citazioni": 293,
-"parole": 736,
-"proprie_fuori": 8
-},
-"canadian-passport/cuba/": {
-"citazioni": 848,
-"parole": 1278,
-"proprie_fuori": 6
-},
-"canadian-passport/cyprus/": {
-"citazioni": 596,
-"parole": 1073,
-"proprie_fuori": 6
-},
-"canadian-passport/democratic-republic-of-the-congo/": {
-"citazioni": 223,
-"parole": 697,
-"proprie_fuori": 17
-},
-"canadian-passport/dominican-republic/": {
-"citazioni": 366,
-"parole": 818,
-"proprie_fuori": 20
-},
-"canadian-passport/ecuador/": {
-"citazioni": 406,
-"parole": 830,
-"proprie_fuori": 6
-},
-"canadian-passport/egypt/": {
-"citazioni": 689,
-"parole": 1127,
-"proprie_fuori": 6
-},
-"canadian-passport/el-salvador/": {
-"citazioni": 529,
-"parole": 941,
-"proprie_fuori": 8
-},
-"canadian-passport/eritrea/": {
-"citazioni": 262,
-"parole": 697,
-"proprie_fuori": 6
-},
-"canadian-passport/ethiopia/": {
-"citazioni": 550,
-"parole": 979,
-"proprie_fuori": 6
-},
-"canadian-passport/georgia/": {
-"citazioni": 424,
-"parole": 883,
-"proprie_fuori": 12
-},
-"canadian-passport/germany/": {
-"citazioni": 687,
-"parole": 1194,
-"proprie_fuori": 4
-},
-"canadian-passport/gibraltar/": {
-"citazioni": 213,
-"parole": 659,
-"proprie_fuori": 11
-},
-"canadian-passport/guatemala/": {
-"citazioni": 635,
-"parole": 1073,
-"proprie_fuori": 6
-},
-"canadian-passport/honduras/": {
-"citazioni": 727,
-"parole": 1157,
-"proprie_fuori": 4
-},
-"canadian-passport/india/": {
-"citazioni": 555,
-"parole": 1033,
-"proprie_fuori": 20
-},
-"canadian-passport/indonesia/": {
-"citazioni": 602,
-"parole": 1075,
-"proprie_fuori": 24
-},
-"canadian-passport/iraq/": {
-"citazioni": 189,
-"parole": 589,
-"proprie_fuori": 6
-},
-"canadian-passport/israel-and-palestine/": {
-"citazioni": 954,
-"parole": 1412,
-"proprie_fuori": 51
-},
-"canadian-passport/italy/": {
-"citazioni": 641,
-"parole": 1148,
-"proprie_fuori": 4
-},
-"canadian-passport/jamaica/": {
-"citazioni": 251,
-"parole": 682,
-"proprie_fuori": 6
-},
-"canadian-passport/japan/": {
-"citazioni": 215,
-"parole": 690,
-"proprie_fuori": 6
-},
-"canadian-passport/jordan/": {
-"citazioni": 589,
-"parole": 1013,
-"proprie_fuori": 6
-},
-"canadian-passport/kazakhstan/": {
-"citazioni": 455,
-"parole": 843,
-"proprie_fuori": 4
-},
-"canadian-passport/kenya/": {
-"citazioni": 298,
-"parole": 707,
-"proprie_fuori": 6
-},
-"canadian-passport/kuwait/": {
-"citazioni": 403,
-"parole": 849,
-"proprie_fuori": 6
-},
-"canadian-passport/kyrgyzstan/": {
-"citazioni": 265,
-"parole": 704,
-"proprie_fuori": 6
-},
-"canadian-passport/laos/": {
-"citazioni": 263,
-"parole": 701,
-"proprie_fuori": 6
-},
-"canadian-passport/latvia/": {
-"citazioni": 732,
-"parole": 1226,
-"proprie_fuori": 4
-},
-"canadian-passport/lebanon/": {
-"citazioni": 276,
-"parole": 720,
-"proprie_fuori": 6
-},
-"canadian-passport/malaysia/": {
-"citazioni": 434,
-"parole": 888,
-"proprie_fuori": 6
-},
-"canadian-passport/mexico/": {
-"citazioni": 788,
-"parole": 1230,
-"proprie_fuori": 6
-},
-"canadian-passport/moldova/": {
-"citazioni": 194,
-"parole": 623,
-"proprie_fuori": 6
-},
-"canadian-passport/mongolia/": {
-"citazioni": 316,
-"parole": 767,
-"proprie_fuori": 6
-},
-"canadian-passport/mozambique/": {
-"citazioni": 433,
-"parole": 849,
-"proprie_fuori": 6
-},
-"canadian-passport/myanmar/": {
-"citazioni": 389,
-"parole": 832,
-"proprie_fuori": 7
-},
-"canadian-passport/namibia/": {
-"citazioni": 264,
-"parole": 714,
-"proprie_fuori": 16
-},
-"canadian-passport/nepal/": {
-"citazioni": 287,
-"parole": 737,
-"proprie_fuori": 6
-},
-"canadian-passport/nicaragua/": {
-"citazioni": 633,
-"parole": 1069,
-"proprie_fuori": 6
-},
-"canadian-passport/north-korea/": {
-"citazioni": 272,
-"parole": 704,
-"proprie_fuori": 10
-},
-"canadian-passport/oman/": {
-"citazioni": 201,
-"parole": 633,
-"proprie_fuori": 6
-},
-"canadian-passport/pakistan/": {
-"citazioni": 326,
-"parole": 766,
-"proprie_fuori": 6
-},
-"canadian-passport/panama/": {
-"citazioni": 248,
-"parole": 697,
-"proprie_fuori": 6
-},
-"canadian-passport/peru/": {
-"citazioni": 361,
-"parole": 781,
-"proprie_fuori": 6
-},
-"canadian-passport/philippines/": {
-"citazioni": 379,
-"parole": 836,
-"proprie_fuori": 8
-},
-"canadian-passport/poland/": {
-"citazioni": 926,
-"parole": 1384,
-"proprie_fuori": 4
-},
-"canadian-passport/qatar/": {
-"citazioni": 307,
-"parole": 756,
-"proprie_fuori": 6
-},
-"canadian-passport/russia/": {
-"citazioni": 1314,
-"parole": 1738,
-"proprie_fuori": 6
-},
-"canadian-passport/san-marino/": {
-"citazioni": 187,
-"parole": 598,
-"proprie_fuori": 21
-},
-"canadian-passport/saudi-arabia/": {
-"citazioni": 471,
-"parole": 928,
-"proprie_fuori": 12
-},
-"canadian-passport/serbia/": {
-"citazioni": 277,
-"parole": 731,
-"proprie_fuori": 6
-},
-"canadian-passport/sierra-leone/": {
-"citazioni": 177,
-"parole": 587,
-"proprie_fuori": 8
-},
-"canadian-passport/singapore/": {
-"citazioni": 339,
-"parole": 786,
-"proprie_fuori": 6
-},
-"canadian-passport/south-africa/": {
-"citazioni": 480,
-"parole": 940,
-"proprie_fuori": 6
-},
-"canadian-passport/south-korea/": {
-"citazioni": 362,
-"parole": 804,
-"proprie_fuori": 16
-},
-"canadian-passport/sri-lanka/": {
-"citazioni": 221,
-"parole": 675,
-"proprie_fuori": 12
-},
-"canadian-passport/st-maarten/": {
-"citazioni": 235,
-"parole": 685,
-"proprie_fuori": 21
-},
-"canadian-passport/sudan/": {
-"citazioni": 222,
-"parole": 634,
-"proprie_fuori": 5
-},
-"canadian-passport/suriname/": {
-"citazioni": 209,
-"parole": 630,
-"proprie_fuori": 13
-},
-"canadian-passport/syria/": {
-"citazioni": 233,
-"parole": 665,
-"proprie_fuori": 6
-},
-"canadian-passport/taiwan/": {
-"citazioni": 248,
-"parole": 698,
-"proprie_fuori": 6
-},
-"canadian-passport/tanzania/": {
-"citazioni": 327,
-"parole": 765,
-"proprie_fuori": 6
-},
-"canadian-passport/thailand/": {
-"citazioni": 628,
-"parole": 1074,
-"proprie_fuori": 6
-},
-"canadian-passport/timor-leste/": {
-"citazioni": 262,
-"parole": 719,
-"proprie_fuori": 18
-},
-"canadian-passport/turkey/": {
-"citazioni": 515,
-"parole": 977,
-"proprie_fuori": 9
-},
-"canadian-passport/turkmenistan/": {
-"citazioni": 300,
-"parole": 713,
-"proprie_fuori": 4
-},
-"canadian-passport/ukraine/": {
-"citazioni": 425,
-"parole": 884,
-"proprie_fuori": 6
-},
-"canadian-passport/united-arab-emirates/": {
-"citazioni": 400,
-"parole": 854,
-"proprie_fuori": 3
-},
-"canadian-passport/united-kingdom/": {
-"citazioni": 819,
-"parole": 1295,
-"proprie_fuori": 15
-},
-"canadian-passport/usa/": {
-"citazioni": 2405,
-"parole": 2843,
-"proprie_fuori": 35
-},
-"canadian-passport/uzbekistan/": {
-"citazioni": 264,
-"parole": 708,
-"proprie_fuori": 6
-},
-"canadian-passport/venezuela/": {
-"citazioni": 306,
-"parole": 738,
-"proprie_fuori": 6
-},
-"canadian-passport/vietnam/": {
-"citazioni": 786,
-"parole": 1238,
-"proprie_fuori": 6
-},
-"canadian-passport/zambia/": {
-"citazioni": 264,
-"parole": 705,
-"proprie_fuori": 10
-},
-"canadian-passport/zimbabwe/": {
-"citazioni": 288,
-"parole": 732,
-"proprie_fuori": 6
-},
-"driving-abroad/australian-licence/vietnam/": {
-"citazioni": 193,
-"parole": 633,
-"proprie_fuori": 27
-},
-"driving-abroad/uk-licence/thailand/": {
-"citazioni": 265,
-"parole": 819,
-"proprie_fuori": 45
-},
-"liquids/bournemouth/": {
-"citazioni": 731,
-"parole": 1382,
-"proprie_fuori": 47
-},
-"liquids/cardiff/": {
-"citazioni": 360,
-"parole": 1178,
-"proprie_fuori": 67
-},
-"liquids/cork/": {
-"citazioni": 628,
-"parole": 1184,
-"proprie_fuori": 55
-},
-"liquids/dusseldorf/": {
-"citazioni": 280,
-"parole": 886,
-"proprie_fuori": 48
-},
-"liquids/exeter/": {
-"citazioni": 513,
-"parole": 1163,
-"proprie_fuori": 58
-},
-"liquids/glasgow-prestwick/": {
-"citazioni": 296,
-"parole": 971,
-"proprie_fuori": 88
-},
-"liquids/guernsey/": {
-"citazioni": 497,
-"parole": 1183,
-"proprie_fuori": 80
-},
-"liquids/jersey/": {
-"citazioni": 487,
-"parole": 1170,
-"proprie_fuori": 62
-},
-"liquids/knock/": {
-"citazioni": 470,
-"parole": 1133,
-"proprie_fuori": 97
-},
-"liquids/liverpool/": {
-"citazioni": 839,
-"parole": 1577,
-"proprie_fuori": 88
-},
-"liquids/london-city/": {
-"citazioni": 369,
-"parole": 1227,
-"proprie_fuori": 94
-},
-"liquids/milan-bergamo/": {
-"citazioni": 261,
-"parole": 869,
-"proprie_fuori": 49
-},
-"liquids/porto/": {
-"citazioni": 456,
-"parole": 1115,
-"proprie_fuori": 79
-},
-"liquids/southampton/": {
-"citazioni": 348,
-"parole": 1050,
-"proprie_fuori": 39
-},
-"passport-validity/azerbaijan/": {
-"citazioni": 608,
-"parole": 1128,
-"proprie_fuori": 81
-},
-"passport-validity/bangladesh/": {
-"citazioni": 392,
-"parole": 911,
-"proprie_fuori": 78
-},
-"passport-validity/belarus/": {
-"citazioni": 293,
-"parole": 858,
-"proprie_fuori": 99
-},
-"passport-validity/bosnia-and-herzegovina/": {
-"citazioni": 294,
-"parole": 875,
-"proprie_fuori": 39
-},
-"passport-validity/cambodia/": {
-"citazioni": 434,
-"parole": 1027,
-"proprie_fuori": 83
-},
-"passport-validity/canada/": {
-"citazioni": 263,
-"parole": 849,
-"proprie_fuori": 75
-},
-"passport-validity/china/": {
-"citazioni": 432,
-"parole": 1022,
-"proprie_fuori": 49
-},
-"passport-validity/colombia/": {
-"citazioni": 235,
-"parole": 651,
-"proprie_fuori": 44
-},
-"passport-validity/cook-islands-tokelau-and-niue/": {
-"citazioni": 334,
-"parole": 832,
-"proprie_fuori": 61
-},
-"passport-validity/cuba/": {
-"citazioni": 357,
-"parole": 909,
-"proprie_fuori": 76
-},
-"passport-validity/cyprus/": {
-"citazioni": 535,
-"parole": 1138,
-"proprie_fuori": 57
-},
-"passport-validity/egypt/": {
-"citazioni": 953,
-"parole": 1502,
-"proprie_fuori": 32
-},
-"passport-validity/india/": {
-"citazioni": 552,
-"parole": 1210,
-"proprie_fuori": 88
-},
-"passport-validity/indonesia/": {
-"citazioni": 671,
-"parole": 1261,
-"proprie_fuori": 38
-},
-"passport-validity/iran/": {
-"citazioni": 303,
-"parole": 884,
-"proprie_fuori": 98
-},
-"passport-validity/ireland/": {
-"citazioni": 308,
-"parole": 757,
-"proprie_fuori": 87
-},
-"passport-validity/jordan/": {
-"citazioni": 340,
-"parole": 944,
-"proprie_fuori": 63
-},
-"passport-validity/kuwait/": {
-"citazioni": 280,
-"parole": 867,
-"proprie_fuori": 47
-},
-"passport-validity/malaysia/": {
-"citazioni": 296,
-"parole": 896,
-"proprie_fuori": 89
-},
-"passport-validity/namibia/": {
-"citazioni": 327,
-"parole": 874,
-"proprie_fuori": 57
-},
-"passport-validity/new-zealand/": {
-"citazioni": 290,
-"parole": 856,
-"proprie_fuori": 54
-},
-"passport-validity/panama/": {
-"citazioni": 328,
-"parole": 895,
-"proprie_fuori": 61
-},
-"passport-validity/philippines/": {
-"citazioni": 252,
-"parole": 787,
-"proprie_fuori": 30
-},
-"passport-validity/qatar/": {
-"citazioni": 290,
-"parole": 857,
-"proprie_fuori": 57
-},
-"passport-validity/russia/": {
-"citazioni": 268,
-"parole": 697,
-"proprie_fuori": 36
-},
-"passport-validity/saudi-arabia/": {
-"citazioni": 517,
-"parole": 1080,
-"proprie_fuori": 51
-},
-"passport-validity/somalia/": {
-"citazioni": 273,
-"parole": 802,
-"proprie_fuori": 44
-},
-"passport-validity/south-korea/": {
-"citazioni": 541,
-"parole": 1084,
-"proprie_fuori": 53
-},
-"passport-validity/spain/": {
-"citazioni": 491,
-"parole": 1189,
-"proprie_fuori": 27
-},
-"passport-validity/taiwan/": {
-"citazioni": 312,
-"parole": 933,
-"proprie_fuori": 81
-},
-"passport-validity/tajikistan/": {
-"citazioni": 461,
-"parole": 1043,
-"proprie_fuori": 24
-},
-"passport-validity/tanzania/": {
-"citazioni": 282,
-"parole": 898,
-"proprie_fuori": 80
-},
-"passport-validity/thailand/": {
-"citazioni": 413,
-"parole": 995,
-"proprie_fuori": 25
-},
-"passport-validity/tunisia/": {
-"citazioni": 305,
-"parole": 914,
-"proprie_fuori": 74
-},
-"passport-validity/turkmenistan/": {
-"citazioni": 534,
-"parole": 1070,
-"proprie_fuori": 52
-},
-"passport-validity/ukraine/": {
-"citazioni": 335,
-"parole": 918,
-"proprie_fuori": 76
-},
-"passport-validity/united-arab-emirates/": {
-"citazioni": 651,
-"parole": 1239,
-"proprie_fuori": 50
-},
-"passport-validity/usa/": {
-"citazioni": 689,
-"parole": 1242,
-"proprie_fuori": 17
-},
-"passport-validity/venezuela/": {
-"citazioni": 350,
-"parole": 900,
-"proprie_fuori": 90
-},
-"passport-validity/vietnam/": {
-"citazioni": 376,
-"parole": 988,
-"proprie_fuori": 38
-},
-"passport-validity/zimbabwe/": {
-"citazioni": 283,
-"parole": 880,
-"proprie_fuori": 51
-}
-},
 "senza_script_per_somiglianza": {
 "available-in/apple-tv/": {
-"somiglianza": 0.779,
+"somiglianza": 0.805,
 "con": "available-in/apple-music/"
 },
 "available-in/bolt/": {
-"somiglianza": 0.645,
-"con": "available-in/stripe/"
+"somiglianza": 0.665,
+"con": "available-in/uber/"
 },
 "available-in/stripe/": {
-"somiglianza": 0.645,
+"somiglianza": 0.664,
 "con": "available-in/bolt/"
 },
-"blue-badge-abroad/malta/": {
-"somiglianza": 0.649,
-"con": "blue-badge-abroad/cyprus/"
-},
-"blue-badge-abroad/portugal/": {
-"somiglianza": 0.645,
-"con": "blue-badge-abroad/cyprus/"
-},
-"blue-badge-abroad/sweden/": {
-"somiglianza": 0.622,
-"con": "blue-badge-abroad/cyprus/"
-},
-"india-e-visa-fee/bangladesh/": {
-"somiglianza": 0.683,
-"con": "india-e-visa-fee/italy/"
-},
 "india-e-visa-fee/united-kingdom/": {
-"somiglianza": 0.662,
+"somiglianza": 0.645,
 "con": "india-e-visa-fee/australia/"
-},
-"liquids/aberdeen/": {
-"somiglianza": 0.611,
-"con": "liquids/stansted/"
-},
-"liquids/brussels/": {
-"somiglianza": 0.683,
-"con": "liquids/budapest/"
-},
-"liquids/budapest/": {
-"somiglianza": 0.683,
-"con": "liquids/brussels/"
-},
-"liquids/copenhagen/": {
-"somiglianza": 0.668,
-"con": "liquids/budapest/"
-},
-"liquids/gothenburg-landvetter/": {
-"somiglianza": 0.772,
-"con": "liquids/malmo/"
-},
-"liquids/leeds-bradford/": {
-"somiglianza": 0.616,
-"con": "liquids/stansted/"
-},
-"liquids/luton/": {
-"somiglianza": 0.632,
-"con": "liquids/manchester/"
-},
-"liquids/malmo/": {
-"somiglianza": 0.772,
-"con": "liquids/gothenburg-landvetter/"
-},
-"liquids/malta/": {
-"somiglianza": 0.612,
-"con": "liquids/krakow/"
-},
-"liquids/vienna/": {
-"somiglianza": 0.638,
-"con": "liquids/krakow/"
-},
-"pets/uk-to-france/": {
-"somiglianza": 0.669,
-"con": "pets/uk-to-cyprus/"
 }
 },
+"con_affiliazioni": 75,
+"quota_con_affiliazioni": 0.296,
 "pagine": {
-"australian-passport/albania/": 10,
-"australian-passport/algeria/": 78,
-"australian-passport/austria/": 28,
-"australian-passport/benin/": 32,
-"australian-passport/bosnia-and-herzegovina/": 78,
-"australian-passport/bulgaria/": 80,
-"australian-passport/burundi/": 99,
-"australian-passport/central-african-republic/": 49,
-"australian-passport/chad/": 21,
-"australian-passport/cook-islands/": 79,
-"australian-passport/croatia/": 14,
-"australian-passport/djibouti/": 24,
-"australian-passport/fiji/": 91,
-"australian-passport/finland/": 67,
-"australian-passport/gabon/": 65,
-"australian-passport/ghana/": 70,
-"australian-passport/greece/": 57,
-"australian-passport/hungary/": 14,
-"australian-passport/iceland/": 12,
-"australian-passport/latvia/": 93,
-"australian-passport/liberia/": 64,
-"australian-passport/mali/": 12,
-"australian-passport/malta/": 30,
-"australian-passport/mauritania/": 44,
-"australian-passport/netherlands/": 98,
-"australian-passport/niger/": 58,
-"australian-passport/north-macedonia/": 91,
-"australian-passport/romania/": 88,
-"australian-passport/slovakia/": 47,
-"australian-passport/slovenia/": 58,
-"australian-passport/spain/": 80,
-"australian-passport/sri-lanka/": 92,
-"australian-passport/sweden/": 80,
-"australian-passport/tunisia/": 20,
-"available-in/apple-music/": 46,
-"available-in/apple-pay/australia/": 3,
-"available-in/apple-pay/bahamas/": 3,
-"available-in/apple-pay/bangladesh/": 3,
+"available-in/apple-music/": 34,
 "available-in/apple-pay/botswana/": 8,
-"available-in/apple-pay/canada/": 3,
-"available-in/apple-pay/china/": 3,
-"available-in/apple-pay/france/": 3,
-"available-in/apple-pay/germany/": 3,
-"available-in/apple-pay/hong-kong/": 4,
-"available-in/apple-pay/india/": 3,
-"available-in/apple-pay/indonesia/": 8,
-"available-in/apple-pay/italy/": 3,
-"available-in/apple-pay/jamaica/": 8,
-"available-in/apple-pay/japan/": 3,
-"available-in/apple-pay/kenya/": 8,
 "available-in/apple-pay/malaysia/": 3,
-"available-in/apple-pay/mexico/": 3,
-"available-in/apple-pay/nepal/": 7,
-"available-in/apple-pay/netherlands/": 3,
-"available-in/apple-pay/new-zealand/": 4,
-"available-in/apple-pay/nigeria/": 8,
 "available-in/apple-pay/pakistan/": 3,
-"available-in/apple-pay/philippines/": 1,
-"available-in/apple-pay/saudi-arabia/": 4,
-"available-in/apple-pay/singapore/": 11,
-"available-in/apple-pay/south-africa/": 4,
-"available-in/apple-pay/south-korea/": 4,
-"available-in/apple-pay/spain/": 3,
-"available-in/apple-pay/sri-lanka/": 10,
-"available-in/apple-pay/sweden/": 3,
-"available-in/apple-pay/taiwan/": 4,
-"available-in/apple-pay/thailand/": 8,
-"available-in/apple-pay/turkey/": 3,
-"available-in/apple-pay/united-arab-emirates/": 2,
-"available-in/apple-pay/united-kingdom/": 1,
-"available-in/apple-pay/united-states/": 2,
-"available-in/apple-pay/vietnam/": 3,
-"available-in/apple-pay/zimbabwe/": 4,
 "available-in/apple-tv/china/": 76,
-"available-in/apple-tv/mexico/": 4,
-"available-in/apple-tv/spain/": 5,
-"available-in/bolt/australia/": 8,
-"available-in/bolt/canada/": 8,
-"available-in/bolt/france/": 97,
-"available-in/bolt/germany/": 89,
-"available-in/bolt/greece/": 37,
-"available-in/bolt/india/": 8,
-"available-in/bolt/ireland/": 60,
-"available-in/bolt/italy/": 23,
-"available-in/bolt/malaysia/": 22,
-"available-in/bolt/netherlands/": 43,
-"available-in/bolt/nigeria/": 57,
-"available-in/bolt/pakistan/": 4,
-"available-in/bolt/philippines/": 3,
-"available-in/bolt/portugal/": 91,
-"available-in/bolt/singapore/": 8,
-"available-in/bolt/south-africa/": 55,
-"available-in/bolt/spain/": 35,
-"available-in/bolt/thailand/": 43,
-"available-in/bolt/tunisia/": 23,
-"available-in/bolt/turkey/": 4,
-"available-in/bolt/united-arab-emirates/": 11,
-"available-in/bolt/united-kingdom/": 60,
-"available-in/bolt/united-states/": 11,
-"available-in/bolt/vietnam/": 8,
-"available-in/bolt/zimbabwe/": 29,
-"available-in/google-wallet/australia/": 7,
-"available-in/google-wallet/bahamas/": 7,
-"available-in/google-wallet/bangladesh/": 15,
-"available-in/google-wallet/canada/": 7,
-"available-in/google-wallet/china/": 7,
-"available-in/google-wallet/egypt/": 13,
-"available-in/google-wallet/germany/": 7,
-"available-in/google-wallet/hong-kong/": 12,
-"available-in/google-wallet/india/": 31,
-"available-in/google-wallet/indonesia/": 12,
-"available-in/google-wallet/italy/": 7,
-"available-in/google-wallet/japan/": 7,
-"available-in/google-wallet/kenya/": 9,
-"available-in/google-wallet/kuwait/": 21,
-"available-in/google-wallet/malaysia/": 7,
-"available-in/google-wallet/nepal/": 9,
-"available-in/google-wallet/netherlands/": 7,
-"available-in/google-wallet/nigeria/": 7,
-"available-in/google-wallet/oman/": 16,
-"available-in/google-wallet/pakistan/": 7,
-"available-in/google-wallet/philippines/": 7,
-"available-in/google-wallet/saudi-arabia/": 12,
-"available-in/google-wallet/singapore/": 37,
-"available-in/google-wallet/south-africa/": 12,
-"available-in/google-wallet/south-korea/": 22,
-"available-in/google-wallet/sri-lanka/": 14,
-"available-in/google-wallet/thailand/": 8,
 "available-in/google-wallet/turkey/": 7,
-"available-in/google-wallet/united-arab-emirates/": 4,
-"available-in/google-wallet/united-kingdom/": 4,
-"available-in/google-wallet/united-states/": 4,
-"available-in/google-wallet/vietnam/": 7,
-"available-in/starlink/afghanistan/": 26,
-"available-in/starlink/albania/": 8,
-"available-in/starlink/algeria/": 30,
-"available-in/starlink/american-samoa/": 33,
-"available-in/starlink/andorra/": 27,
-"available-in/starlink/angola/": 30,
-"available-in/starlink/anguilla/": 27,
-"available-in/starlink/antarctica/": 13,
-"available-in/starlink/antigua-and-barbuda/": 48,
-"available-in/starlink/argentina/": 28,
-"available-in/starlink/armenia/": 23,
-"available-in/starlink/aruba/": 27,
-"available-in/starlink/australia/": 7,
-"available-in/starlink/austria/": 22,
-"available-in/starlink/azerbaijan/": 28,
-"available-in/starlink/bahamas/": 6,
-"available-in/starlink/bahrain/": 28,
+"available-in/spotify/russia/": 6,
+"available-in/starlink/afghanistan/": 14,
+"available-in/starlink/algeria/": 15,
+"available-in/starlink/angola/": 15,
+"available-in/starlink/aruba/": 15,
 "available-in/starlink/bangladesh/": 7,
-"available-in/starlink/barbados/": 20,
-"available-in/starlink/belarus/": 26,
-"available-in/starlink/belgium/": 28,
-"available-in/starlink/belize/": 30,
-"available-in/starlink/benin/": 28,
-"available-in/starlink/bermuda/": 27,
-"available-in/starlink/bhutan/": 28,
-"available-in/starlink/bolivia/": 28,
-"available-in/starlink/bosnia-and-herzegovina/": 59,
-"available-in/starlink/botswana/": 8,
-"available-in/starlink/brazil/": 13,
-"available-in/starlink/british-virgin-islands/": 52,
-"available-in/starlink/brunei/": 25,
-"available-in/starlink/bulgaria/": 28,
-"available-in/starlink/burkina-faso/": 43,
-"available-in/starlink/burundi/": 25,
-"available-in/starlink/cambodia/": 30,
-"available-in/starlink/cameroon/": 30,
-"available-in/starlink/canada/": 9,
-"available-in/starlink/cape-verde/": 39,
-"available-in/starlink/cayman-islands/": 26,
-"available-in/starlink/central-african-republic/": 34,
-"available-in/starlink/chad/": 28,
-"available-in/starlink/chile/": 23,
+"available-in/starlink/british-virgin-islands/": 39,
+"available-in/starlink/cambodia/": 15,
 "available-in/starlink/china/": 11,
-"available-in/starlink/colombia/": 28,
-"available-in/starlink/cook-islands/": 19,
-"available-in/starlink/costa-rica/": 37,
-"available-in/starlink/cote-d-ivoire/": 48,
-"available-in/starlink/croatia/": 22,
-"available-in/starlink/cuba/": 33,
-"available-in/starlink/curacao/": 25,
-"available-in/starlink/cyprus/": 29,
-"available-in/starlink/czechia/": 29,
-"available-in/starlink/democratic-republic-of-the-congo/": 15,
-"available-in/starlink/denmark/": 22,
-"available-in/starlink/djibouti/": 30,
-"available-in/starlink/dominica/": 25,
+"available-in/starlink/cuba/": 18,
 "available-in/starlink/dominican-republic/": 11,
-"available-in/starlink/ecuador/": 28,
 "available-in/starlink/egypt/": 10,
-"available-in/starlink/el-salvador/": 43,
-"available-in/starlink/equatorial-guinea/": 32,
-"available-in/starlink/eritrea/": 30,
-"available-in/starlink/estonia/": 28,
-"available-in/starlink/eswatini/": 28,
-"available-in/starlink/ethiopia/": 25,
-"available-in/starlink/falkland-islands/": 22,
-"available-in/starlink/fiji/": 8,
-"available-in/starlink/finland/": 28,
-"available-in/starlink/france/": 7,
-"available-in/starlink/french-polynesia/": 47,
-"available-in/starlink/gabon/": 30,
-"available-in/starlink/gambia/": 30,
-"available-in/starlink/georgia/": 29,
 "available-in/starlink/germany/": 7,
-"available-in/starlink/ghana/": 8,
-"available-in/starlink/gibraltar/": 25,
-"available-in/starlink/greece/": 13,
-"available-in/starlink/greenland/": 19,
-"available-in/starlink/grenada/": 27,
-"available-in/starlink/guam/": 17,
-"available-in/starlink/guatemala/": 28,
-"available-in/starlink/guernsey/": 13,
-"available-in/starlink/guinea/": 20,
-"available-in/starlink/guyana/": 28,
-"available-in/starlink/haiti/": 28,
-"available-in/starlink/honduras/": 28,
-"available-in/starlink/hong-kong/": 17,
-"available-in/starlink/hungary/": 28,
-"available-in/starlink/iceland/": 13,
-"available-in/starlink/india/": 12,
-"available-in/starlink/indonesia/": 8,
-"available-in/starlink/iran/": 33,
-"available-in/starlink/iraq/": 28,
-"available-in/starlink/ireland/": 8,
-"available-in/starlink/isle-of-man/": 33,
-"available-in/starlink/israel/": 26,
-"available-in/starlink/italy/": 7,
-"available-in/starlink/jamaica/": 8,
-"available-in/starlink/japan/": 7,
-"available-in/starlink/jersey/": 13,
-"available-in/starlink/jordan/": 28,
-"available-in/starlink/kazakhstan/": 28,
-"available-in/starlink/kenya/": 7,
-"available-in/starlink/kiribati/": 25,
-"available-in/starlink/kosovo/": 25,
-"available-in/starlink/kuwait/": 13,
-"available-in/starlink/kyrgyzstan/": 28,
-"available-in/starlink/laos/": 30,
-"available-in/starlink/latvia/": 28,
-"available-in/starlink/lebanon/": 23,
-"available-in/starlink/lesotho/": 28,
-"available-in/starlink/liberia/": 28,
-"available-in/starlink/libya/": 30,
-"available-in/starlink/lithuania/": 28,
-"available-in/starlink/luxembourg/": 25,
-"available-in/starlink/macao/": 24,
-"available-in/starlink/madagascar/": 28,
-"available-in/starlink/malawi/": 28,
-"available-in/starlink/malaysia/": 7,
-"available-in/starlink/maldives/": 28,
-"available-in/starlink/mali/": 30,
-"available-in/starlink/malta/": 28,
-"available-in/starlink/marshall-islands/": 30,
-"available-in/starlink/mauritania/": 30,
-"available-in/starlink/mauritius/": 10,
+"available-in/starlink/guinea/": 13,
+"available-in/starlink/haiti/": 13,
+"available-in/starlink/iran/": 18,
+"available-in/starlink/iraq/": 13,
+"available-in/starlink/libya/": 15,
 "available-in/starlink/mexico/": 9,
-"available-in/starlink/micronesia/": 31,
-"available-in/starlink/moldova/": 23,
-"available-in/starlink/monaco/": 27,
-"available-in/starlink/mongolia/": 28,
-"available-in/starlink/montenegro/": 25,
-"available-in/starlink/morocco/": 25,
-"available-in/starlink/mozambique/": 28,
-"available-in/starlink/myanmar/": 33,
-"available-in/starlink/namibia/": 25,
-"available-in/starlink/nauru/": 25,
-"available-in/starlink/nepal/": 9,
-"available-in/starlink/netherlands/": 6,
-"available-in/starlink/new-caledonia/": 39,
-"available-in/starlink/new-zealand/": 9,
-"available-in/starlink/nicaragua/": 30,
-"available-in/starlink/niger/": 28,
-"available-in/starlink/nigeria/": 9,
-"available-in/starlink/niue/": 16,
-"available-in/starlink/north-korea/": 35,
-"available-in/starlink/north-macedonia/": 44,
-"available-in/starlink/norway/": 13,
-"available-in/starlink/oman/": 8,
-"available-in/starlink/pakistan/": 11,
-"available-in/starlink/palau/": 30,
-"available-in/starlink/palestine/": 23,
-"available-in/starlink/panama/": 28,
-"available-in/starlink/papua-new-guinea/": 49,
-"available-in/starlink/paraguay/": 28,
-"available-in/starlink/peru/": 28,
-"available-in/starlink/philippines/": 6,
-"available-in/starlink/poland/": 13,
-"available-in/starlink/portugal/": 13,
-"available-in/starlink/puerto-rico/": 29,
-"available-in/starlink/qatar/": 13,
-"available-in/starlink/romania/": 13,
-"available-in/starlink/russia/": 8,
-"available-in/starlink/rwanda/": 23,
-"available-in/starlink/saint-kitts-and-nevis/": 58,
-"available-in/starlink/saint-lucia/": 30,
-"available-in/starlink/saint-vincent-and-the-grenadines/": 10,
-"available-in/starlink/samoa/": 23,
-"available-in/starlink/sao-tome-and-principe/": 61,
+"available-in/starlink/morocco/": 15,
+"available-in/starlink/myanmar/": 15,
 "available-in/starlink/saudi-arabia/": 19,
-"available-in/starlink/senegal/": 25,
-"available-in/starlink/serbia/": 25,
-"available-in/starlink/seychelles/": 28,
-"available-in/starlink/sierra-leone/": 43,
-"available-in/starlink/singapore/": 7,
-"available-in/starlink/slovakia/": 28,
-"available-in/starlink/slovenia/": 28,
-"available-in/starlink/solomon-islands/": 30,
-"available-in/starlink/somalia/": 28,
-"available-in/starlink/south-africa/": 18,
-"available-in/starlink/south-korea/": 5,
-"available-in/starlink/south-sudan/": 29,
-"available-in/starlink/spain/": 7,
-"available-in/starlink/sri-lanka/": 11,
-"available-in/starlink/sudan/": 30,
-"available-in/starlink/suriname/": 27,
-"available-in/starlink/sweden/": 7,
-"available-in/starlink/switzerland/": 13,
-"available-in/starlink/syria/": 24,
+"available-in/starlink/serbia/": 15,
+"available-in/starlink/sudan/": 15,
+"available-in/starlink/syria/": 14,
 "available-in/starlink/taiwan/": 10,
-"available-in/starlink/tajikistan/": 28,
-"available-in/starlink/tanzania/": 30,
 "available-in/starlink/thailand/": 10,
-"available-in/starlink/timor-leste/": 43,
-"available-in/starlink/togo/": 27,
-"available-in/starlink/tonga/": 25,
-"available-in/starlink/trinidad-and-tobago/": 53,
-"available-in/starlink/tunisia/": 25,
 "available-in/starlink/turkey/": 9,
-"available-in/starlink/turkmenistan/": 30,
-"available-in/starlink/turks-and-caicos-islands/": 21,
-"available-in/starlink/tuvalu/": 25,
-"available-in/starlink/uganda/": 28,
-"available-in/starlink/ukraine/": 29,
-"available-in/starlink/united-arab-emirates/": 5,
 "available-in/starlink/united-kingdom/": 4,
-"available-in/starlink/united-states/": 4,
-"available-in/starlink/uruguay/": 28,
-"available-in/starlink/us-virgin-islands/": 39,
-"available-in/starlink/uzbekistan/": 30,
-"available-in/starlink/vanuatu/": 23,
-"available-in/starlink/venezuela/": 28,
-"available-in/starlink/vietnam/": 7,
-"available-in/starlink/yemen/": 28,
-"available-in/starlink/zambia/": 8,
-"available-in/starlink/zimbabwe/": 8,
-"available-in/stripe/australia/": 3,
-"available-in/stripe/bahamas/": 2,
-"available-in/stripe/bangladesh/": 2,
-"available-in/stripe/canada/": 3,
-"available-in/stripe/china/": 2,
-"available-in/stripe/dominican-republic/": 7,
-"available-in/stripe/egypt/": 7,
-"available-in/stripe/ghana/": 11,
-"available-in/stripe/india/": 3,
-"available-in/stripe/indonesia/": 11,
-"available-in/stripe/jamaica/": 7,
-"available-in/stripe/kenya/": 8,
-"available-in/stripe/mexico/": 3,
-"available-in/stripe/nepal/": 6,
-"available-in/stripe/netherlands/": 3,
 "available-in/stripe/nigeria/": 3,
-"available-in/stripe/oman/": 7,
-"available-in/stripe/pakistan/": 2,
-"available-in/stripe/philippines/": 3,
-"available-in/stripe/saudi-arabia/": 13,
-"available-in/stripe/south-africa/": 5,
-"available-in/stripe/sri-lanka/": 9,
-"available-in/stripe/turkey/": 2,
-"available-in/stripe/united-arab-emirates/": 1,
-"available-in/stripe/united-kingdom/": 2,
-"available-in/stripe/united-states/": 2,
-"available-in/uber/": 70,
-"available-in/uber/bahamas/": 2,
-"available-in/uber/canada/": 4,
-"available-in/uber/china/": 2,
-"available-in/uber/dominican-republic/": 19,
-"available-in/uber/fiji/": 6,
-"available-in/uber/germany/": 4,
-"available-in/uber/ghana/": 12,
-"available-in/uber/hong-kong/": 7,
-"available-in/uber/india/": 4,
-"available-in/uber/ireland/": 15,
-"available-in/uber/italy/": 4,
-"available-in/uber/japan/": 4,
-"available-in/uber/macao/": 21,
-"available-in/uber/mauritius/": 6,
-"available-in/uber/mexico/": 4,
-"available-in/uber/namibia/": 21,
-"available-in/uber/netherlands/": 4,
-"available-in/uber/new-zealand/": 7,
-"available-in/uber/nigeria/": 4,
-"available-in/uber/oman/": 6,
-"available-in/uber/pakistan/": 2,
-"available-in/uber/philippines/": 2,
-"available-in/uber/saudi-arabia/": 7,
-"available-in/uber/singapore/": 6,
-"available-in/uber/south-africa/": 7,
-"available-in/uber/south-korea/": 8,
-"available-in/uber/spain/": 4,
-"available-in/uber/sri-lanka/": 7,
-"available-in/uber/taiwan/": 4,
-"available-in/uber/turkey/": 4,
-"available-in/uber/united-arab-emirates/": 1,
-"available-in/uber/united-kingdom/": 6,
-"available-in/uber/united-states/": 4,
-"available-in/uber/vietnam/": 6,
-"available-in/uber/zambia/": 6,
-"available-in/uber/zimbabwe/": 2,
-"available-in/wise/australia/": 9,
-"available-in/wise/bahamas/": 2,
-"available-in/wise/bangladesh/": 20,
-"available-in/wise/brazil/": 23,
-"available-in/wise/canada/": 9,
-"available-in/wise/china/": 9,
-"available-in/wise/costa-rica/": 50,
-"available-in/wise/dominican-republic/": 7,
-"available-in/wise/fiji/": 7,
-"available-in/wise/hong-kong/": 11,
-"available-in/wise/india/": 9,
-"available-in/wise/indonesia/": 20,
-"available-in/wise/japan/": 2,
-"available-in/wise/kenya/": 20,
-"available-in/wise/mexico/": 20,
-"available-in/wise/netherlands/": 2,
-"available-in/wise/nigeria/": 20,
-"available-in/wise/pakistan/": 15,
-"available-in/wise/philippines/": 8,
-"available-in/wise/poland/": 23,
-"available-in/wise/russia/": 92,
-"available-in/wise/saudi-arabia/": 3,
-"available-in/wise/south-africa/": 11,
-"available-in/wise/south-korea/": 11,
-"available-in/wise/sri-lanka/": 25,
-"available-in/wise/taiwan/": 3,
-"available-in/wise/thailand/": 10,
-"available-in/wise/turkey/": 20,
-"available-in/wise/united-arab-emirates/": 8,
-"available-in/wise/united-kingdom/": 2,
-"available-in/wise/united-states/": 2,
+"available-in/uber/": 52,
 "available-in/wise/vietnam/": 20,
-"available-in/wise/zimbabwe/": 3,
-"available-in/youtube-premium/albania/": 10,
-"available-in/youtube-premium/armenia/": 25,
-"available-in/youtube-premium/bahamas/": 4,
-"available-in/youtube-premium/bangladesh/": 13,
-"available-in/youtube-premium/botswana/": 10,
-"available-in/youtube-premium/canada/": 5,
+"available-in/youtube-premium/armenia/": 15,
 "available-in/youtube-premium/china/": 4,
-"available-in/youtube-premium/ethiopia/": 25,
-"available-in/youtube-premium/germany/": 5,
-"available-in/youtube-premium/hong-kong/": 6,
-"available-in/youtube-premium/india/": 5,
-"available-in/youtube-premium/japan/": 5,
-"available-in/youtube-premium/mauritius/": 10,
-"available-in/youtube-premium/mexico/": 5,
-"available-in/youtube-premium/moldova/": 25,
-"available-in/youtube-premium/montenegro/": 25,
-"available-in/youtube-premium/nepal/": 10,
-"available-in/youtube-premium/pakistan/": 5,
-"available-in/youtube-premium/philippines/": 4,
-"available-in/youtube-premium/puerto-rico/": 36,
-"available-in/youtube-premium/russia/": 58,
-"available-in/youtube-premium/rwanda/": 25,
-"available-in/youtube-premium/south-africa/": 6,
-"available-in/youtube-premium/sweden/": 5,
 "available-in/youtube-premium/turkey/": 5,
-"available-in/youtube-premium/united-arab-emirates/": 2,
-"available-in/youtube-premium/united-kingdom/": 2,
-"available-in/youtube-premium/united-states/": 2,
-"available-in/youtube-premium/zambia/": 10,
-"blue-badge-abroad/belgium/": 27,
-"blue-badge-abroad/croatia/": 75,
-"blue-badge-abroad/cyprus/": 28,
-"blue-badge-abroad/finland/": 74,
-"blue-badge-abroad/greece/": 61,
-"blue-badge-abroad/iceland/": 23,
-"blue-badge-abroad/ireland/": 33,
-"blue-badge-abroad/luxembourg/": 38,
-"blue-badge-abroad/netherlands/": 54,
-"blue-badge-abroad/norway/": 44,
-"blue-badge-abroad/romania/": 89,
-"blue-badge-abroad/switzerland/": 70,
-"cabin-bags/size/40x20x25/": 4,
-"cabin-bags/size/40x30x15/": 7,
-"cabin-bags/size/40x30x20/": 6,
-"cabin-bags/size/40x30x25/": 14,
-"cabin-bags/size/45x36x20/": 20,
-"cabin-bags/size/55x35x25/": 9,
-"cabin-bags/size/55x40x20/": 15,
-"cabin-bags/size/55x40x23/": 12,
-"cabin-bags/size/55x40x25/": 7,
-"cabin-bags/size/56x45x25/": 10,
-"canadian-passport/afghanistan/": 29,
-"canadian-passport/albania/": 38,
-"canadian-passport/algeria/": 19,
-"canadian-passport/anguilla/": 37,
-"canadian-passport/antigua-and-barbuda/": 34,
-"canadian-passport/argentina/": 70,
-"canadian-passport/armenia/": 43,
-"canadian-passport/aruba/": 33,
-"canadian-passport/australia/": 64,
-"canadian-passport/austria/": 68,
-"canadian-passport/azores/": 53,
-"canadian-passport/bahamas/": 97,
-"canadian-passport/bahrain/": 75,
-"canadian-passport/barbados/": 53,
-"canadian-passport/belize/": 60,
-"canadian-passport/benin/": 48,
-"canadian-passport/bermuda/": 74,
-"canadian-passport/bhutan/": 87,
-"canadian-passport/bonaire/": 60,
-"canadian-passport/bosnia-and-herzegovina/": 46,
-"canadian-passport/botswana/": 11,
-"canadian-passport/brazil/": 81,
-"canadian-passport/british-virgin-islands/": 77,
-"canadian-passport/bulgaria/": 75,
-"canadian-passport/burkina-faso/": 26,
-"canadian-passport/burundi/": 96,
-"canadian-passport/cameroon/": 33,
-"canadian-passport/canary-islands/": 54,
-"canadian-passport/cape-verde/": 86,
-"canadian-passport/cayman-islands/": 29,
-"canadian-passport/central-african-republic/": 2,
-"canadian-passport/chad/": 23,
-"canadian-passport/comoros/": 62,
-"canadian-passport/congo/": 38,
-"canadian-passport/cook-islands/": 14,
-"canadian-passport/cote-d-ivoire/": 91,
-"canadian-passport/croatia/": 92,
-"canadian-passport/curacao/": 33,
-"canadian-passport/czechia/": 48,
-"canadian-passport/denmark/": 14,
-"canadian-passport/djibouti/": 19,
-"canadian-passport/dominica/": 32,
-"canadian-passport/equatorial-guinea/": 25,
-"canadian-passport/estonia/": 45,
-"canadian-passport/eswatini/": 7,
-"canadian-passport/falkland-islands/": 48,
-"canadian-passport/federated-states-of-micronesia/": 13,
-"canadian-passport/fiji/": 11,
-"canadian-passport/finland/": 78,
-"canadian-passport/france/": 26,
-"canadian-passport/french-guiana/": 59,
-"canadian-passport/french-polynesia/": 13,
-"canadian-passport/gabon/": 16,
-"canadian-passport/ghana/": 53,
-"canadian-passport/greece/": 47,
-"canadian-passport/grenada/": 50,
-"canadian-passport/guadeloupe/": 18,
-"canadian-passport/guam/": 44,
-"canadian-passport/guinea-bissau/": 21,
-"canadian-passport/guinea/": 12,
-"canadian-passport/guyana/": 70,
-"canadian-passport/haiti/": 87,
-"canadian-passport/hungary/": 17,
-"canadian-passport/iceland/": 72,
-"canadian-passport/iran/": 84,
-"canadian-passport/ireland/": 88,
-"canadian-passport/kiribati/": 55,
-"canadian-passport/kosovo/": 92,
-"canadian-passport/lesotho/": 47,
-"canadian-passport/liberia/": 14,
-"canadian-passport/libya/": 76,
-"canadian-passport/liechtenstein/": 39,
-"canadian-passport/lithuania/": 92,
-"canadian-passport/luxembourg/": 74,
-"canadian-passport/macao/": 65,
-"canadian-passport/madagascar/": 48,
-"canadian-passport/maldives/": 55,
-"canadian-passport/mali/": 7,
-"canadian-passport/malta/": 13,
-"canadian-passport/marshall-islands/": 40,
-"canadian-passport/martinique/": 18,
-"canadian-passport/mauritania/": 26,
-"canadian-passport/mayotte/": 14,
-"canadian-passport/monaco/": 39,
-"canadian-passport/montenegro/": 37,
-"canadian-passport/montserrat/": 40,
-"canadian-passport/nauru/": 36,
-"canadian-passport/netherlands/": 10,
-"canadian-passport/new-caledonia/": 20,
-"canadian-passport/niger/": 42,
-"canadian-passport/nigeria/": 98,
-"canadian-passport/niue/": 14,
-"canadian-passport/north-macedonia/": 90,
-"canadian-passport/northern-marianas/": 25,
-"canadian-passport/norway/": 73,
-"canadian-passport/palau/": 49,
-"canadian-passport/papua-new-guinea/": 86,
-"canadian-passport/paraguay/": 7,
-"canadian-passport/portugal/": 9,
-"canadian-passport/puerto-rico/": 43,
-"canadian-passport/reunion/": 15,
-"canadian-passport/romania/": 33,
-"canadian-passport/rwanda/": 59,
-"canadian-passport/saint-barthelemy/": 31,
-"canadian-passport/saint-martin/": 82,
-"canadian-passport/samoa/": 23,
-"canadian-passport/sao-tome-and-principe/": 75,
-"canadian-passport/seychelles/": 20,
-"canadian-passport/slovakia/": 86,
-"canadian-passport/slovenia/": 34,
-"canadian-passport/solomon-islands/": 53,
-"canadian-passport/south-sudan/": 35,
-"canadian-passport/spain/": 7,
-"canadian-passport/st-kitts-and-nevis/": 34,
-"canadian-passport/st-lucia/": 61,
-"canadian-passport/st-pierre-and-miquelon/": 78,
-"canadian-passport/st-vincent-and-the-grenadines/": 16,
-"canadian-passport/sweden/": 23,
-"canadian-passport/switzerland/": 6,
-"canadian-passport/tajikistan/": 62,
-"canadian-passport/the-gambia/": 37,
-"canadian-passport/togo/": 14,
-"canadian-passport/tokelau/": 36,
-"canadian-passport/tonga/": 27,
-"canadian-passport/trinidad-and-tobago/": 70,
-"canadian-passport/tunisia/": 85,
-"canadian-passport/turks-and-caicos-islands/": 38,
-"canadian-passport/tuvalu/": 15,
-"canadian-passport/uganda/": 56,
-"canadian-passport/uruguay/": 61,
-"canadian-passport/vanuatu/": 12,
-"canadian-passport/virgin-islands-u-s/": 65,
-"canadian-passport/yemen/": 69,
-"driving-abroad/australian-licence/bangladesh/": 34,
-"driving-abroad/australian-licence/brazil/": 64,
-"driving-abroad/australian-licence/canada/": 81,
-"driving-abroad/australian-licence/china/": 79,
-"driving-abroad/australian-licence/denmark/": 31,
-"driving-abroad/australian-licence/germany/": 65,
-"driving-abroad/australian-licence/hong-kong/": 35,
-"driving-abroad/australian-licence/india/": 94,
-"driving-abroad/australian-licence/indonesia/": 92,
-"driving-abroad/australian-licence/japan/": 46,
-"driving-abroad/australian-licence/lebanon/": 76,
-"driving-abroad/australian-licence/malaysia/": 16,
-"driving-abroad/australian-licence/mauritius/": 22,
-"driving-abroad/australian-licence/nepal/": 35,
-"driving-abroad/australian-licence/netherlands/": 59,
-"driving-abroad/australian-licence/new-zealand/": 20,
-"driving-abroad/australian-licence/norway/": 81,
-"driving-abroad/australian-licence/pakistan/": 28,
-"driving-abroad/australian-licence/philippines/": 25,
-"driving-abroad/australian-licence/poland/": 36,
-"driving-abroad/australian-licence/portugal/": 54,
-"driving-abroad/australian-licence/qatar/": 34,
-"driving-abroad/australian-licence/samoa/": 69,
-"driving-abroad/australian-licence/singapore/": 36,
-"driving-abroad/australian-licence/spain/": 22,
-"driving-abroad/australian-licence/switzerland/": 69,
-"driving-abroad/australian-licence/taiwan/": 46,
-"driving-abroad/australian-licence/turkey/": 55,
-"driving-abroad/australian-licence/united-arab-emirates/": 28,
-"driving-abroad/australian-licence/united-kingdom/": 48,
-"driving-abroad/australian-licence/vanuatu/": 47,
-"driving-abroad/canadian-licence/australia/": 43,
-"driving-abroad/canadian-licence/austria/": 49,
-"driving-abroad/canadian-licence/barbados/": 43,
-"driving-abroad/canadian-licence/brazil/": 51,
-"driving-abroad/canadian-licence/china/": 66,
-"driving-abroad/canadian-licence/france/": 52,
-"driving-abroad/canadian-licence/germany/": 92,
-"driving-abroad/canadian-licence/greece/": 15,
-"driving-abroad/canadian-licence/hong-kong/": 36,
-"driving-abroad/canadian-licence/iceland/": 43,
-"driving-abroad/canadian-licence/india/": 5,
-"driving-abroad/canadian-licence/indonesia/": 48,
-"driving-abroad/canadian-licence/ireland/": 18,
-"driving-abroad/canadian-licence/italy/": 31,
-"driving-abroad/canadian-licence/jamaica/": 23,
-"driving-abroad/canadian-licence/japan/": 22,
-"driving-abroad/canadian-licence/mexico/": 75,
-"driving-abroad/canadian-licence/netherlands/": 14,
-"driving-abroad/canadian-licence/new-zealand/": 38,
-"driving-abroad/canadian-licence/nigeria/": 42,
-"driving-abroad/canadian-licence/norway/": 13,
-"driving-abroad/canadian-licence/pakistan/": 6,
-"driving-abroad/canadian-licence/philippines/": 12,
-"driving-abroad/canadian-licence/poland/": 20,
-"driving-abroad/canadian-licence/portugal/": 72,
-"driving-abroad/canadian-licence/qatar/": 61,
-"driving-abroad/canadian-licence/romania/": 87,
-"driving-abroad/canadian-licence/serbia/": 37,
-"driving-abroad/canadian-licence/south-korea/": 38,
-"driving-abroad/canadian-licence/spain/": 21,
-"driving-abroad/canadian-licence/switzerland/": 57,
-"driving-abroad/canadian-licence/turkey/": 56,
-"driving-abroad/canadian-licence/united-kingdom/": 20,
-"driving-abroad/canadian-licence/united-states/": 7,
-"driving-abroad/uk-licence/australia/": 79,
-"driving-abroad/uk-licence/bangladesh/": 49,
-"driving-abroad/uk-licence/china/": 71,
-"driving-abroad/uk-licence/france/": 53,
-"driving-abroad/uk-licence/germany/": 61,
-"driving-abroad/uk-licence/greece/": 8,
-"driving-abroad/uk-licence/hong-kong/": 52,
-"driving-abroad/uk-licence/india/": 22,
-"driving-abroad/uk-licence/ireland/": 20,
-"driving-abroad/uk-licence/italy/": 23,
-"driving-abroad/uk-licence/japan/": 84,
-"driving-abroad/uk-licence/kuwait/": 84,
-"driving-abroad/uk-licence/malaysia/": 78,
-"driving-abroad/uk-licence/morocco/": 66,
-"driving-abroad/uk-licence/new-zealand/": 43,
-"driving-abroad/uk-licence/norway/": 10,
-"driving-abroad/uk-licence/pakistan/": 30,
-"driving-abroad/uk-licence/poland/": 41,
-"driving-abroad/uk-licence/portugal/": 32,
-"driving-abroad/uk-licence/romania/": 18,
-"driving-abroad/uk-licence/spain/": 77,
-"driving-abroad/uk-licence/united-arab-emirates/": 31,
-"driving-abroad/uk-licence/vietnam/": 65,
-"driving-abroad/uk-licence/zambia/": 29,
-"india-e-visa-fee/australia/": 48,
-"india-e-visa-fee/canada/": 47,
-"india-e-visa-fee/germany/": 11,
-"india-e-visa-fee/ghana/": 10,
-"india-e-visa-fee/indonesia/": 40,
-"india-e-visa-fee/ireland/": 22,
-"india-e-visa-fee/italy/": 10,
+"blue-badge-abroad/cyprus/": 22,
+"driving-abroad/australian-licence/italy/": 44,
+"driving-abroad/uk-licence/india/": 13,
+"driving-abroad/uk-licence/thailand/": 45,
+"india-e-visa-fee/australia/": 42,
+"india-e-visa-fee/canada/": 43,
 "india-e-visa-fee/japan/": 57,
-"india-e-visa-fee/kenya/": 21,
-"india-e-visa-fee/malaysia/": 25,
-"india-e-visa-fee/myanmar/": 39,
 "india-e-visa-fee/new-zealand/": 34,
 "india-e-visa-fee/philippines/": 28,
-"india-e-visa-fee/russia/": 41,
 "india-e-visa-fee/singapore/": 26,
-"india-e-visa-fee/south-africa/": 40,
 "india-e-visa-fee/sri-lanka/": 70,
-"india-e-visa-fee/thailand/": 30,
-"india-e-visa-fee/united-arab-emirates/": 85,
-"india-e-visa-fee/united-states/": 94,
-"india-e-visa-fee/vietnam/": 11,
 "liquids/alicante/": 44,
-"liquids/almeria/": 28,
-"liquids/bilbao/": 28,
-"liquids/bologna/": 95,
-"liquids/chania/": 30,
-"liquids/corfu/": 30,
-"liquids/east-midlands/": 91,
-"liquids/faro/": 28,
-"liquids/fuerteventura/": 28,
-"liquids/girona/": 56,
+"liquids/budapest/": 50,
+"liquids/dubai/": 78,
+"liquids/dublin/": 37,
+"liquids/eindhoven/": 32,
+"liquids/gothenburg-landvetter/": 46,
 "liquids/gran-canaria/": 42,
-"liquids/granada/": 11,
-"liquids/ibiza/": 28,
-"liquids/jerez/": 28,
-"liquids/kavala/": 30,
-"liquids/kefalonia/": 30,
-"liquids/kos/": 30,
-"liquids/krakow/": 98,
-"liquids/la-palma/": 42,
-"liquids/lanzarote/": 56,
-"liquids/lisbon/": 28,
-"liquids/madeira/": 39,
-"liquids/malaga/": 30,
-"liquids/manchester/": 63,
+"liquids/leeds-bradford/": 96,
+"liquids/malta/": 83,
 "liquids/menorca/": 28,
-"liquids/milan-linate/": 82,
-"liquids/murcia/": 27,
-"liquids/mykonos/": 30,
-"liquids/mytilene/": 30,
-"liquids/palma-de-mallorca/": 56,
-"liquids/preveza-aktion/": 30,
-"liquids/reus/": 28,
-"liquids/rhodes/": 30,
-"liquids/samos/": 30,
-"liquids/santiago-de-compostela/": 30,
-"liquids/santorini/": 30,
-"liquids/seville/": 28,
-"liquids/skiathos/": 30,
-"liquids/stansted/": 71,
+"liquids/milan-linate/": 51,
+"liquids/milan-malpensa/": 99,
 "liquids/tenerife-north/": 46,
 "liquids/tenerife-south/": 42,
-"liquids/thessaloniki/": 43,
-"liquids/valencia/": 28,
-"liquids/zakynthos/": 30,
-"passport-validity/afghanistan/": 87,
-"passport-validity/antigua-and-barbuda/": 93,
-"passport-validity/armenia/": 64,
-"passport-validity/aruba/": 58,
-"passport-validity/austria/": 21,
-"passport-validity/barbados/": 90,
-"passport-validity/belgium/": 33,
-"passport-validity/british-indian-ocean-territory/": 83,
-"passport-validity/bulgaria/": 80,
-"passport-validity/cape-verde/": 59,
-"passport-validity/comoros/": 66,
-"passport-validity/congo/": 41,
-"passport-validity/costa-rica/": 99,
-"passport-validity/croatia/": 39,
-"passport-validity/curacao/": 60,
-"passport-validity/czechia/": 19,
-"passport-validity/denmark/": 94,
-"passport-validity/djibouti/": 94,
-"passport-validity/dominica/": 81,
-"passport-validity/estonia/": 31,
-"passport-validity/fiji/": 89,
-"passport-validity/finland/": 29,
-"passport-validity/france/": 97,
-"passport-validity/french-guiana/": 36,
-"passport-validity/french-polynesia/": 65,
-"passport-validity/germany/": 23,
-"passport-validity/greece/": 37,
-"passport-validity/grenada/": 90,
-"passport-validity/guadeloupe/": 23,
-"passport-validity/haiti/": 56,
-"passport-validity/hungary/": 32,
-"passport-validity/iceland/": 28,
-"passport-validity/israel/": 92,
-"passport-validity/italy/": 41,
-"passport-validity/jamaica/": 94,
-"passport-validity/kazakhstan/": 72,
-"passport-validity/kiribati/": 92,
-"passport-validity/latvia/": 27,
-"passport-validity/libya/": 87,
-"passport-validity/liechtenstein/": 29,
-"passport-validity/lithuania/": 23,
-"passport-validity/luxembourg/": 25,
-"passport-validity/maldives/": 74,
-"passport-validity/malta/": 31,
-"passport-validity/marshall-islands/": 96,
-"passport-validity/martinique/": 25,
-"passport-validity/mauritius/": 79,
-"passport-validity/mayotte/": 40,
-"passport-validity/monaco/": 94,
-"passport-validity/mongolia/": 51,
-"passport-validity/montenegro/": 85,
-"passport-validity/montserrat/": 78,
-"passport-validity/nauru/": 39,
-"passport-validity/netherlands/": 30,
-"passport-validity/new-caledonia/": 39,
-"passport-validity/nicaragua/": 71,
-"passport-validity/niger/": 89,
-"passport-validity/north-korea/": 72,
-"passport-validity/norway/": 18,
-"passport-validity/oman/": 99,
-"passport-validity/palau/": 67,
-"passport-validity/palestine/": 93,
-"passport-validity/poland/": 26,
-"passport-validity/portugal/": 65,
-"passport-validity/reunion/": 31,
-"passport-validity/romania/": 62,
-"passport-validity/samoa/": 85,
-"passport-validity/san-marino/": 79,
-"passport-validity/sao-tome-and-principe/": 76,
-"passport-validity/senegal/": 88,
-"passport-validity/slovakia/": 44,
-"passport-validity/slovenia/": 56,
-"passport-validity/south-africa/": 91,
-"passport-validity/south-georgia-and-south-sandwich-islands/": 52,
-"passport-validity/south-sudan/": 60,
-"passport-validity/st-lucia/": 83,
-"passport-validity/st-maarten/": 44,
-"passport-validity/st-martin-and-st-barthelemy/": 15,
-"passport-validity/st-pierre-and-miquelon/": 69,
-"passport-validity/suriname/": 53,
-"passport-validity/sweden/": 51,
-"passport-validity/switzerland/": 49,
-"passport-validity/the-gambia/": 99,
-"passport-validity/togo/": 98,
-"passport-validity/tonga/": 72,
-"passport-validity/turks-and-caicos-islands/": 73,
-"passport-validity/tuvalu/": 52,
-"passport-validity/uruguay/": 78,
-"passport-validity/vanuatu/": 61,
-"passport-validity/wallis-and-futuna/": 71,
-"passport-validity/western-sahara/": 73,
-"passport-validity/yemen/": 16,
-"pets/uk-to-cyprus/": 15,
-"pets/uk-to-finland/": 17,
-"pets/uk-to-germany/": 27,
-"pets/uk-to-greece/": 15,
-"pets/uk-to-hungary/": 14,
-"pets/uk-to-ireland/": 67,
-"pets/uk-to-italy/": 15,
-"pets/uk-to-malta/": 17,
-"pets/uk-to-netherlands/": 58,
-"pets/uk-to-norway/": 17,
-"pets/uk-to-portugal/": 15,
-"pets/uk-to-romania/": 13,
-"pets/uk-to-spain/": 31
+"liquids/vienna/": 71,
+"pets/uk-to-lithuania/": 13
 }
 }

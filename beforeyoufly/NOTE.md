@@ -1391,3 +1391,82 @@ Visite rilette da GoatCounter (6/11-4/12, 1.147 visite su 368 percorsi; `dati/vi
 - **Home.** «Most used pages» ricalcolato dalla regola: entrano `available-in/spotify/` e `liquids/madrid/`, escono `eurostar-check-in-times/` e `liquids/eindhoven/`.
 - **Controlli.** `genera.py`; `verifica.py` TUTTO OK (0 errori, 13 avvisi noti); `monetizzazione.py verifica beforeyoufly` 0 errori. Rigenerate anche le pagine `ticket-release-dates/` (date del giorno). Da fare prima di pubblicare: revisione indipendente dei testi nuovi.
 - **Revisione indipendente del 5/12 (fatta; nessun fatto sbagliato: conti rifatti dai dati, le due pagine Aena di Madrid rilette con urllib semplice, HTTP 200, 5 frasi su 5 ritrovate).** Correzioni del revisore: (1) `paragone_in()`: nella prima stesura 6 pagine (Canada, Germania, Ghana, Italia, Kenya, Vietnam) avevano la sezione identica parola per parola salvo la nazionalità, e così Indonesia e Myanmar: testo in serie. Ora la sezione c'è solo dove dice qualcosa di proprio: niente sezione se più di 8 altre nazionalità hanno la stessa riga; frasi e-Tourist solo se le quattro tariffe non sono le più comuni; posto nelle colonne solo se al massimo 6 altre pagano la stessa cifra. **Restano 14 sezioni (9 in indice), non 22**; le 8 pagine tolte tornano uguali a HEAD (stessa impronta, `lastmod` 10/11). Tolta la frase «so over five years the two ways cost the same in fees» (era un consiglio), chiusura più corta, «1 other nationality has… : Saudi Arabia» riscritta. (2) Madrid, FAQ «terminal»: la frase sugli schermi dei tempi di attesa non parla di liquidi, fuori dalla FAQ (`RX_FUORI_TEMA`); resta citata nella pagina. (3) Spotify: via «only» («only if you have moved» non è nella fonte). (4) YouTube: «the page has not answered our reader» → «YouTube answered our program with a check for automated traffic». **`lastmod` che cambia: 14 pagine** (`liquids/madrid/`, Spotify e YouTube Premium 5/12; Apple TV e Bolt 2/12, data del dato; 9 pagine India in indice 5/12). Nota: la ricerca della chiave segreta di pagamento in `beforeyoufly/` trovava solo `__pycache__/verifica.cpython-313.pyc` (ignorato da git, mai pubblicato; la stringa è nel controllo di `verifica.py`): cartella cancellata, si ricrea quando `verifica.py` viene importato.
+
+## 5/12/2026: taglio forte (studio AdSense del 5/12, punti B1-B6, B10, B11) — non pubblicato, nessun commit, nessun IndexNow
+
+Massimiliano ha tolto i limiti che ci eravamo dati (congelamento, tetti del 30 % e del 60 %, «basta una visita», link verso le pagine
+sfoltite, elenco fisso dei noindex). Lo sfoltimento del 2/12 (noindex solo per Google) è sostituito da un taglio vero: le pagine deboli
+**escono dal sito**. Online prima: 1.862 pagine (899 in indice, 963 con il noindex). Online ora: **253, tutte in indice** (più la 404).
+
+**Regola del taglio** (`raccolta/taglio.py`, risultato in `dati/taglio.json`). Una pagina resta se:
+1. è un indice (ha altre pagine sotto di sé, oppure è una pagina di primo livello, oppure la pagina di un servizio di «Available in»), o è
+   lo strumento `cabin-bags/does-my-bag-fit/`;
+2. oppure è forte: almeno 200 parole proprie fuori dalle citazioni e somiglianza sotto 0,6 con le pagine della sua sezione;
+3. oppure ha avuto almeno 3 visite nelle ultime 7 settimane (17/10-4/12, GoatCounter, vecchio e nuovo host; `dati/visite.json`, 1.359 visite).
+Escono sempre: le pagine per Paese dei tre passaporti (testo del governo, quasi niente di nostro; restano i tre indici con il controllo
+delle date, e ogni riga porta alla pagina ufficiale) e tutta la sezione in italiano `/it/`. Le pagine che erano già fuori indice escono,
+tranne tre con almeno 3 visite, che tornano in indice: `available-in/spotify/russia/`, `available-in/starlink/aruba/`, `pets/uk-to-lithuania/`.
+Numeri: 1.609 pagine uscite. Visite del periodo rimaste su pagine online: 1.042 su 1.359 = **76,7 %** (perse: passaporti 116, pagine con 1-2
+visite circa 180, già fuori indice 12, italiano 9). L'obiettivo era «circa 80 %»: la soglia di 3 visite è stata tenuta com'era chiesta.
+
+**Che cosa risponde una pagina uscita (una regola sola).** Rinvio **301** verso l'indice più vicino che resta, se la pagina era in indice
+fino al taglio oppure ha avuto almeno una visita nel periodo (661 pagine). Altrimenti nessuna regola: la pagina risponde **404** (948
+pagine). La sezione in italiano risponde sempre 404: non resta nessuna pagina che parli della stessa cosa. Abbiamo scelto 404 e non 410
+perché non abbiamo verificato che Netlify serva un 410 da `_redirects`; per Google i due codici portano allo stesso risultato.
+I rinvii stanno in `sito/_redirects` (lo scrive `genera.py`, `scrivi_rinvii()`): due righe per pagina, una per il dominio e una per il
+vecchio host `before-you-fly.netlify.app` con `301!`, così dal vecchio indirizzo c'è un solo salto. Per le pagine che restano vale
+ancora la regola generale di `netlify.toml`. `sitemap-vecchi-indirizzi.xml` ha solo indirizzi la cui pagina esiste ancora (212).
+
+**Per far tornare una pagina:** toglierla da `"rimosse"` in `dati/taglio.json` e rigenerare. Rilanciare `raccolta/taglio.py` AGGIUNGE
+uscite, non toglie quelle già decise (`--prova` per vedere senza scrivere; `--sito=DIR` per misurare su una copia del sito di prima).
+
+**genera.py.** `pagina()` non scrive le pagine di `taglio.json` (ne tiene solo le parole, per la misura dei modelli). `taglio()` toglie
+da tutte le pagine ogni link verso una pagina uscita (voce di elenco tolta; link in una frase o in una tabella: resta il testo, senza
+link) e si ferma se ne resta uno. Le sitemap hanno solo le 253 pagine online. `dati/noindex.json`: `fuori_indice` vuoto (resta
+`senza_pubblicita`). Tolti `dati/sfoltimento.json`, `dati/sfoltimento_congelato.json` e il codice dello sfoltimento.
+Passaporti: gli indici e il controllo delle date linkano la pagina «Entry requirements» del governo per ogni destinazione; home e About
+riscritti dove parlavano delle pagine per destinazione.
+
+**Cancello della pubblicità, nuova misura (B5).** Le parole proprie si contano **fuori dalle citazioni** (`<blockquote>`, `<q>`); i gruppi
+comuni si contano anche sulle pagine uscite, così un modello resta un modello. Script AdSense solo da 100 parole proprie in su e con
+somiglianza sotto 0,6: **179 pagine su 253**; senza script 68 sotto soglia, 4 troppo simili, 2 di servizio. La regola delle citazioni
+del 3/12 non serve più.
+
+**Affiliazioni (B6).** Nessun riquadro sotto 200 parole proprie fuori dalle citazioni; nessun riquadro nella home né nelle pagine indice;
+nessun riquadro dove il prodotto non c'entra con la domanda (eSIM su passaporti e EES/ETIAS, noleggio e alloggi sui liquidi). Risultato:
+link di affiliazione su **75 pagine su 253 (29,6 %)**, prima 59 %. Oggi nessuna pagina mostra più il riquadro eSIM né quello Wise: il
+codice resta e i riquadri tornano da soli se una pagina adatta supera la soglia. Elenchi in `dati/cancello_pubblicita.json`.
+
+**Altri siti (B10).** Tolto il blocco «Other useful tools for your trip» dal piè di ogni pagina; i quattro siti sono nominati una volta,
+in About («Who runs it»).
+
+**Date (lastmod).** Cambiano solo le pagine con testo nuovo: home, About, i tre indici dei passaporti, `available-in/`,
+`available-in/starlink/`, `india-e-visa-fee/`, più le due pagine tornate in indice che non erano nel registro. Le 121 pagine a cui il
+taglio ha solo tolto link o righe verso pagine uscite tengono la data di prima: lo ha deciso una volta `raccolta/lastmod_taglio.py`
+(regola: il testo di oggi è quello di prima con parole solo tolte, nessuna nuova), che ha messo nel registro la nuova impronta con la
+vecchia data. Il registro `dati/lastmod.json` così com'è ora è quello giusto: non va rimesso quello di prima.
+
+**verifica.py.** Punto 33 riscritto (nessuna pagina online con il noindex; script solo sopra soglia; riquadri solo dove ammessi;
+affiliazioni sotto il 30 %; la misura rifatta sul sito online non è mai più bassa di quella del file). Punto 41 riscritto (nessuna pagina
+uscita sul sito; nessun link interno verso una pagina uscita o inesistente; ogni rinvio di `taglio.json` in `_redirects`, verso una
+pagina in indice; regola 301/404 rifatta dai campi del file; sitemap = pagine online). Punto 15: nessun blocco nel piè di pagina, una
+riga in About. I controlli di sezione guardano solo le pagine rimaste. Prove nel browser spostate su pagine rimaste.
+
+**Non fatto.** B9 (home riscritta in 5 blocchi): la home ha ancora tutte le sezioni; sono stati tolti solo «Popular destinations», i link
+a pagine uscite e il riquadro noleggio. Negli elenchi della home e degli indici alcune voci restano come testo senza link (per esempio
+Heathrow nei liquidi: la riga con la fonte ufficiale resta nell'indice, la pagina non c'è più). Nessuna lettura in rete del sito
+pubblicato: i 301 e i 404 si vedono solo dopo la pubblicazione, e vanno provati allora su qualche indirizzo.
+
+**Revisione indipendente del 5/12/2026 (dopo il taglio, prima della pubblicazione).** Corretti in `genera.py`, sito rigenerato:
+- lo strumento «Does my bag fit?» costruiva nel browser un link per tutte le 40 compagnie, anche le 25 la cui pagina è uscita (link
+  interni verso un 301 che i controlli sui file non vedono): ora `borse-dati` ha il campo `l` e il link c'è solo se la pagina è online;
+- titoli rimasti con una griglia vuota («Is … available in my country?» in 4 servizi, «Most searched with a Canadian licence»,
+  «Other countries» in `pets/uk-to-lithuania/`): `taglio()` toglie il titolo con la griglia vuota;
+- griglie di soli rimandi («Other airports…», «Other airlines…», «Other cities», «Other train companies», «Other provinces…»): le schede
+  senza link si tolgono (erano 50 su 67 in «Other airports: Europe»); le griglie che sono un elenco di dati (home, «Common bag sizes»)
+  le tengono come testo;
+- pagine aeroporto: «the Canada (CATSA) rule» era testo senza link dentro una frase «See…»: ora porta alla pagina ufficiale CATSA;
+- `ees-etias/`: il rimando «10-year issue rule…» porta all'indice `passport-validity/` (prima a `passport-validity/france/`, uscita).
+Date: le 81 pagine toccate hanno solo parole tolte, quindi tengono la data di prima (`raccolta/lastmod_taglio.py` rilanciato sulla copia
+del sito di prima della revisione). Visite ricontate da GoatCounter giorno per giorno: 1.042 su 1.359 confermato; nessuna pagina uscita
+ha 5 o più visite negli ultimi 14 giorni (il massimo è 3, `available-in/starlink/zimbabwe/`, 13 parole proprie: resta fuori).

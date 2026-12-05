@@ -35,7 +35,9 @@ URL_SITO = "https://before-you-fly.com"  # unico punto da cambiare se il nome de
 GOOGLE_VERIFICA = "btXTQU_vAoe1K9f3q-43GisAXTiyKQCYcShozNhrAgI"  # Search Console (stesso account degli altri siti): non rimuoverlo
 GOOGLE_VERIFICA_DOMINIO = "0ZhaE8igdTdGY_RGD8Gqv6PpMxkx1kyQFGo15A4UYoY"  # Search Console, proprietà https://before-you-fly.com (8/11/2026): non rimuoverlo
 
-ALTRI_SITI = [  # blocco "Other useful tools for your trip" in fondo a ogni pagina (URL dai genera.py dei rispettivi siti)
+# 5/12/2026 (studio AdSense, B10): il blocco "Other useful tools for your trip" non sta più nel piè di ogni pagina. Gli stessi siti sono
+# nominati una volta sola, in About («Who runs it»): riga_altri_siti(). blocco_altri() resta per chi volesse rimetterlo.
+ALTRI_SITI = [  # siti dello stesso editore (URL dai genera.py dei rispettivi siti)
     ("https://italy-strikes-today.netlify.app/", "Italy Strikes Today", "Transport strikes in Italy today and tomorrow, from the official register"),
     ("https://tourist-tax-calculator.netlify.app/", "Tourist Tax Calculator", "City tax per night in 200+ European destinations"),
     ("https://visaincomechecker.com/", "Visa Income Checker", "Income requirements and refusal rates for visas"),
@@ -54,6 +56,12 @@ def blocco_altri(voci, titolo):
     assert not any(u.startswith(URL_SITO) for u, _, _ in voci), "il blocco altri siti non deve linkare questo sito"
     li = "".join(f'<li><a href="{u}" rel="noopener">{escape(n)}</a> — {escape(d)}</li>' for u, n, d in voci)
     return f'<div class="f-altri"><h2>{escape(titolo)}</h2><ul>{li}</ul></div>'
+
+def riga_altri_siti():
+    """Una frase per About: gli altri siti dello stesso editore, link normali con rel="noopener"."""
+    voci = [f'<a href="{u}" rel="noopener">{escape(n)}</a> ({escape(d[0].lower() + d[1:])})' for u, n, d in ALTRI_SITI]
+    return "The same person also runs these free sites: " + ", ".join(voci[:-1]) + " and " + voci[-1] + "."
+
 
 # Contatore visite GoatCounter, account condiviso "rete-siti" della rete (nessun cookie, nessun dato personale conservato).
 # Il percorso inviato comprende l'host (location.host + percorso), così nel cruscotto https://rete-siti.goatcounter.com
@@ -95,7 +103,21 @@ ADSENSE_HEAD = MON.script_adsense(SITO_ID)  # "" con AdSense spento; altrimenti 
 ADSENSE_HEAD_NO = MON.script_adsense(SITO_ID, con_pubblicita=False)
 _f_noindex = RADICE / "dati" / "noindex.json"
 NOINDEX = json.loads(_f_noindex.read_text(encoding="utf-8")) if _f_noindex.exists() else {"fuori_indice": [], "senza_pubblicita": []}
-FUORI_INDICE = []  # percorsi generati fuori indice (riempito da pagina())
+FUORI_INDICE = []  # percorsi generati fuori indice (riempito da pagina()); dal taglio del 5/12/2026 nessuno
+# Taglio del 5/12/2026 (studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md, sezione 5): le pagine di dati/taglio.json (scritto da
+# raccolta/taglio.py, regola in NOTE.md) NON vengono più scritte: niente più pagine «fuori indice ma online». pagina() le salta (ne tiene
+# solo le parole, per la misura del testo a modello), taglio() toglie ogni link verso di loro dalle pagine che restano e scrivi_rinvii()
+# scrive sito/_redirects: 301 verso l'indice che resta dove il file lo dice ("a"), nessuna regola (404) per le altre.
+_f_taglio = RADICE / "dati" / "taglio.json"
+TAGLIO = json.loads(_f_taglio.read_text(encoding="utf-8")) if _f_taglio.exists() else {"rimosse": {}}
+RIMOSSE = TAGLIO["rimosse"]  # percorso -> {"a": percorso della pagina che resta o None, ...}
+PAROLE_RIMOSSE = {}  # percorso -> (parole, citata) delle pagine non scritte: contano nella misura dei gruppi comuni (cancello_pubblicita)
+TAGLIO_NUMERI = {}   # numeri dell'ultima generazione (link tolti, pagine toccate): rapporto in fondo a main() e dati/taglio_stato.json
+
+
+def resta(percorso):
+    """True se la pagina non è uscita con il taglio (dati/taglio.json)."""
+    return percorso not in RIMOSSE
 
 
 def fuori_indice(percorso):
@@ -143,7 +165,20 @@ def riquadro_aff(f):
 
 
 TOGLI_AFFILIATI_SOTTO_CANCELLO = True
-SENZA_AFF_FUORI_INDICE = []  # pagine fuori indice sotto la soglia a cui sono stati tolti i riquadri di affiliazione (3/12/2026)
+MIN_PROPRIE_AFFILIATI = 200  # 5/12/2026 (studio AdSense, B6): nessun riquadro di affiliazione sotto 200 parole proprie fuori dalle citazioni
+SENZA_AFFILIATI = {}  # percorso -> parole proprie, pagine a cui il cancello ha tolto i riquadri di affiliazione
+# 5/12/2026 (studio AdSense, B6: affiliazioni sotto il 30 % delle pagine) — un riquadro resta solo dove parla della stessa cosa della pagina:
+#  a) mai nella home né in una pagina indice (una pagina con altre pagine sotto di sé serve a scegliere il caso, non a comprare);
+#  b) mai dove il prodotto non c'entra con la domanda della pagina: eSIM nelle pagine dei passaporti e di EES/ETIAS, noleggio auto e
+#     alloggi nelle pagine dei liquidi in aeroporto.
+# Restano: borse su una compagnia aerea, noleggio su patenti/pedaggi/gomme invernali di un Paese, biglietti su un'attrazione, treni Italo,
+# assicurazione sul visto on arrival per l'India. Le funzioni dei riquadri non cambiano: il riquadro si toglie in cancello_pubblicita().
+SENZA_AFF_PREFISSI = ("passport-validity/", "canadian-passport/", "australian-passport/", "ees-etias/", "liquids/")
+SENZA_AFF_REGOLA = []  # pagine a cui ha tolto i riquadri la regola qui sopra (scritte in dati/cancello_pubblicita.json)
+
+
+def senza_aff_per_regola(u, indici):
+    return u == "" or u in indici or u.startswith(SENZA_AFF_PREFISSI)
 # 3/12/2026 — audit AdSense del 26/11, punti 2, 3 e 6 della lista (sezione 7): altre due regole tolgono lo script AdSense (SOLO lo script:
 # riquadri, titolo, URL, canonical, robots e sitemap restano) da pagine che passano la soglia delle parole proprie. Nessun elenco a mano:
 #  - CITAZIONI (punto 6, Google: «copied content from others without additional commentary»): più del MAX_QUOTA_CITAZIONI delle parole della
@@ -154,9 +189,7 @@ SENZA_AFF_FUORI_INDICE = []  # pagine fuori indice sotto la soglia a cui sono st
 #    sezione almeno MAX_SOMIGLIANZA dei gruppi di GRUPPO_PAROLE parole (indice di Jaccard, la misura dell'audit).
 # cancello_qualita() gira dopo sfoltimento() (le pagine uscite dall'indice non contano più) e prima di recupero(); i numeri vanno in
 # dati/cancello_pubblicita.json; verifica.py, punto 33, rifà le due misure con codice scritto a parte.
-MAX_QUOTA_CITAZIONI, MIN_PROPRIE_FUORI_CITAZIONI = 0.30, 100
 MAX_SOMIGLIANZA = 0.6
-SENZA_SCRIPT_CITAZIONI = {}   # percorso -> {"citazioni": parole citate, "parole": parole misurate, "proprie_fuori": parole proprie fuori dalle citazioni}
 SENZA_SCRIPT_SOMIGLIANZA = {}  # percorso -> {"somiglianza": quota, "con": percorso della pagina più simile}
 MAX_RIQUADRI_AFF = 1  # 3/12/2026, punto 5 dell'audit: un solo riquadro di affiliazione per pagina (resta il primo: noleggio, visite guidate)
 PAROLE_PROPRIE = {}  # percorso -> parole proprie (tutte le pagine; riempito da cancello_pubblicita())
@@ -172,21 +205,24 @@ def parole_misura(html):
     return re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", t)).lower())
 
 
-def parole_proprie(pagine):
-    """pagine = {percorso: html} di TUTTO il sito -> {percorso: numero di parole proprie} (misura dell'audit del 26/11/2026)."""
+def parole_proprie(pagine, altre=None):
+    """pagine = {percorso: html} del sito -> {percorso: numero di parole proprie FUORI dalle citazioni}. Dal 5/12/2026 (studio AdSense,
+    B5) una parola è propria se non sta in un gruppo comune E non sta dentro una citazione (<blockquote>, <q>): il testo dei governi, degli
+    aeroporti e delle compagnie non è testo nostro. altre = {percorso: (parole, citata)} delle pagine non scritte (uscite con il taglio):
+    contano solo per decidere quali gruppi sono comuni, così un modello resta un modello anche se ne restano online due copie."""
     from collections import Counter
-    testi = {u: parole_misura(h) for u, h in pagine.items()}
+    testi = {u: _parole_e_citazioni(h) for u, h in pagine.items()}
     n = GRUPPO_PAROLE
     in_pagine = Counter()
-    for w in testi.values():
+    for w, _ in list(testi.values()) + list((altre or {}).values()):
         in_pagine.update({tuple(w[i:i + n]) for i in range(len(w) - n + 1)})
     out = {}
-    for u, w in testi.items():
+    for u, (w, citata) in testi.items():
         comune = [False] * len(w)
         for i in range(len(w) - n + 1):
             if in_pagine[tuple(w[i:i + n])] >= MIN_PAGINE_COMUNE:
                 comune[i:i + n] = [True] * n
-        out[u] = comune.count(False)
+        out[u] = sum(1 for c, q in zip(comune, citata) if not c and not q)
     return out
 
 
@@ -194,44 +230,29 @@ def _parole_e_citazioni(html):
     """(parole, dentro): le parole di parole_misura(html) e, per ognuna, True se sta dentro una citazione (<blockquote>)."""
     t = _RE_FUORI_MISURA.sub(" ", _RE_ESIM.sub(" ", html))
     parole, dentro = [], []
-    for pezzo in re.split(r"(?s)(<blockquote.*?</blockquote>)", t):
+    for pezzo in re.split(r"(?s)(<blockquote.*?</blockquote>|<q\b.*?</q>)", t):
         w = re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", pezzo)).lower())
         parole += w
-        dentro += [pezzo.startswith("<blockquote")] * len(w)
+        dentro += [pezzo.startswith(("<blockquote", "<q"))] * len(w)
     return parole, dentro
 
 
 def cancello_qualita():
-    """Toglie lo script AdSense dalle pagine in indice con troppe citazioni senza commento nostro o troppo simili a un'altra pagina della
-    stessa sezione (vedi MAX_QUOTA_CITAZIONI e MAX_SOMIGLIANZA). Tocca solo il <head>. Riscrive dati/cancello_pubblicita.json con i numeri."""
+    """Toglie lo script AdSense dalle pagine in indice troppo simili a un'altra pagina della stessa sezione (MAX_SOMIGLIANZA). Tocca solo
+    il <head>. La regola delle citazioni del 3/12 non serve più: dal 5/12 la misura delle parole proprie le lascia già fuori.
+    Riscrive dati/cancello_pubblicita.json con i numeri."""
     from collections import Counter
     pagine = pagine_del_sito()
     n = GRUPPO_PAROLE
     testi = {u: _parole_e_citazioni(h) for u, h in pagine.items()}
     gruppi = {u: {tuple(w[i:i + n]) for i in range(len(w) - n + 1)} for u, (w, _) in testi.items()}
-    in_pagine = Counter()
-    for g in gruppi.values():
-        in_pagine.update(g)
     candidate = [u for u in URLS if u not in SOTTO_CANCELLO and u not in NOINDEX["senza_pubblicita"]]
-    # a) citazioni senza commento nostro
-    for u in candidate:
-        w, dentro = testi[u]
-        assert w == parole_misura(pagine[u]), u
-        comune = [False] * len(w)
-        for i in range(len(w) - n + 1):
-            if in_pagine[tuple(w[i:i + n])] >= MIN_PAGINE_COMUNE:
-                comune[i:i + n] = [True] * n
-        citate = sum(dentro)
-        fuori = sum(1 for c, q in zip(comune, dentro) if not c and not q)
-        if citate * 100 > MAX_QUOTA_CITAZIONI * 100 * len(w) and fuori < MIN_PROPRIE_FUORI_CITAZIONI:
-            SENZA_SCRIPT_CITAZIONI[u] = {"citazioni": citate, "parole": len(w), "proprie_fuori": fuori}
-    # b) somiglianza con un'altra pagina in indice della stessa sezione (le pagine della radice non hanno sezione)
     per_sezione = {}
     for u in URLS:
         if "/" in u.rstrip("/"):
             per_sezione.setdefault(u.split("/")[0], []).append(u)
     for u in candidate:
-        if u in SENZA_SCRIPT_CITAZIONI or "/" not in u.rstrip("/") or not gruppi[u]:
+        if "/" not in u.rstrip("/") or not gruppi[u]:
             continue
         a, meglio = gruppi[u], (0.0, None)
         for t in per_sezione[u.split("/")[0]]:
@@ -242,31 +263,31 @@ def cancello_qualita():
                 meglio = (comuni / (len(a) + len(gruppi[t]) - comuni), t)
         if meglio[0] >= MAX_SOMIGLIANZA:
             SENZA_SCRIPT_SOMIGLIANZA[u] = {"somiglianza": round(meglio[0], 3), "con": meglio[1]}
-    for u in list(SENZA_SCRIPT_CITAZIONI) + list(SENZA_SCRIPT_SOMIGLIANZA):
+    for u in SENZA_SCRIPT_SOMIGLIANZA:
         if ADSENSE_HEAD:
             h = pagine[u]
             assert h.count(ADSENSE_HEAD) == 1, u
             _file_di(u).write_text(h.replace(ADSENSE_HEAD, ADSENSE_HEAD_NO), encoding="utf-8")
-    # c) un solo riquadro di affiliazione per pagina (punto 5): qui solo il controllo, la regola sta nelle funzioni dei riquadri
+    # un solo riquadro di affiliazione per pagina: qui solo il controllo, la regola sta nelle funzioni dei riquadri
     for u, h in pagine.items():
         if sum(1 for b in _RE_ESIM.findall(h) if MON.ha_link_sponsorizzati(b)) > MAX_RIQUADRI_AFF:
             raise SystemExit(f"{u}: più di {MAX_RIQUADRI_AFF} riquadro di affiliazione nella pagina (audit AdSense, punto 5)")
     f = DATI / "cancello_pubblicita.json"
     C = json.loads(f.read_text(encoding="utf-8"))
-    senza = set(SOTTO_CANCELLO) | set(SENZA_SCRIPT_CITAZIONI) | set(SENZA_SCRIPT_SOMIGLIANZA)
+    senza = set(SOTTO_CANCELLO) | set(SENZA_SCRIPT_SOMIGLIANZA)
+    con_aff = sorted(u for u, h in pagine.items() if MON.ha_link_sponsorizzati(h))
     C.update({"pagine_in_indice": len(URLS),
               "con_script": sum(1 for u in URLS if u not in senza and u not in NOINDEX["senza_pubblicita"]),
-              "soglia_citazioni": MAX_QUOTA_CITAZIONI, "min_proprie_fuori_citazioni": MIN_PROPRIE_FUORI_CITAZIONI, "soglia_somiglianza": MAX_SOMIGLIANZA,
-              "senza_script_per_citazioni": dict(sorted(SENZA_SCRIPT_CITAZIONI.items())),
-              "senza_script_per_somiglianza": dict(sorted(SENZA_SCRIPT_SOMIGLIANZA.items()))})
+              "soglia_somiglianza": MAX_SOMIGLIANZA,
+              "senza_script_per_somiglianza": dict(sorted(SENZA_SCRIPT_SOMIGLIANZA.items())),
+              "con_affiliazioni": len(con_aff), "quota_con_affiliazioni": round(len(con_aff) / max(len(URLS), 1), 3)})
     pagine_c = C.pop("pagine")
     C["pagine"] = pagine_c  # l'elenco lungo resta in fondo
     f.write_text(json.dumps(C, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     fam = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(Counter(u.split("/")[0] for u in d).items()))  # noqa: E731
-    print(f"Cancello di qualità: script AdSense tolto anche da {len(SENZA_SCRIPT_CITAZIONI)} pagine con più del {int(MAX_QUOTA_CITAZIONI * 100)} % di "
-          f"citazioni e meno di {MIN_PROPRIE_FUORI_CITAZIONI} parole proprie fuori ({fam(SENZA_SCRIPT_CITAZIONI)}) e da {len(SENZA_SCRIPT_SOMIGLIANZA)} "
-          f"pagine simili per almeno il {int(MAX_SOMIGLIANZA * 100)} % a un'altra della sezione ({fam(SENZA_SCRIPT_SOMIGLIANZA)}); "
-          f"restano con lo script {C['con_script']} pagine su {len(URLS)} in indice")
+    print(f"Cancello di qualità: script AdSense tolto anche da {len(SENZA_SCRIPT_SOMIGLIANZA)} pagine simili per almeno il "
+          f"{int(MAX_SOMIGLIANZA * 100)} % a un'altra della sezione ({fam(SENZA_SCRIPT_SOMIGLIANZA)}); restano con lo script {C['con_script']} pagine su "
+          f"{len(URLS)} in indice; link di affiliazione su {len(con_aff)} pagine ({len(con_aff) * 100 // max(len(URLS), 1)} %)")
 
 
 def pagine_del_sito():
@@ -276,53 +297,51 @@ def pagine_del_sito():
 
 
 def cancello_pubblicita():
-    """Misura le parole proprie di ogni pagina appena generata e toglie lo script AdSense e il riquadro eSIM dalle pagine in indice sotto
-    MIN_PAROLE_PROPRIE. Tocca solo il <head> (script -> segno) e il riquadro tra E_INIZIO e E_FINE: il resto della pagina è uguale."""
+    """Misura le parole proprie fuori dalle citazioni di ogni pagina appena generata. Sotto MIN_PAROLE_PROPRIE toglie lo script AdSense;
+    sotto MIN_PROPRIE_AFFILIATI toglie ogni riquadro di affiliazione (eSIM compreso). Tocca solo il <head> (script -> segno) e ciò che
+    sta tra i segni dei riquadri: il resto della pagina è uguale."""
     pagine = pagine_del_sito()
-    PAROLE_PROPRIE.update(parole_proprie(pagine))
+    PAROLE_PROPRIE.update(parole_proprie(pagine, PAROLE_RIMOSSE))
     con_script = 0
+    indici = _con_pagine_sotto(URLS)
     for u in URLS:
-        if u in NOINDEX["senza_pubblicita"]:
-            continue
-        if PAROLE_PROPRIE[u] >= MIN_PAROLE_PROPRIE:
-            con_script += 1
-            continue
-        SOTTO_CANCELLO[u] = PAROLE_PROPRIE[u]
         h = pagine[u]
-        if ADSENSE_HEAD:
-            assert h.count(ADSENSE_HEAD) == 1, u
-            h = h.replace(ADSENSE_HEAD, ADSENSE_HEAD_NO)
-        h = _RE_ESIM.sub("", h)
-        if TOGLI_AFFILIATI_SOTTO_CANCELLO:
+        if u not in NOINDEX["senza_pubblicita"]:
+            if PAROLE_PROPRIE[u] >= MIN_PAROLE_PROPRIE:
+                con_script += 1
+            else:
+                SOTTO_CANCELLO[u] = PAROLE_PROPRIE[u]
+                if ADSENSE_HEAD:
+                    assert h.count(ADSENSE_HEAD) == 1, u
+                    h = h.replace(ADSENSE_HEAD, ADSENSE_HEAD_NO)
+        if (PAROLE_PROPRIE[u] < MIN_PROPRIE_AFFILIATI or senza_aff_per_regola(u, indici)) and TOGLI_AFFILIATI_SOTTO_CANCELLO and MON.ha_link_sponsorizzati(h):
+            h = _RE_ESIM.sub("", h)
             h = h.replace(MON.nota_trasparenza("en") + "\n</div>\n</main>", "\n</div>\n</main>")  # riga di trasparenza di fine pagina: senza link non serve
             if MON.ha_link_sponsorizzati(h):
                 raise SystemExit(f"cancello della pubblicità: {u} è sotto la soglia ma ha ancora un link di affiliazione fuori dai segni "
                                  "(manca @riquadro_aff sulla funzione che scrive il riquadro)")
-        (SITO / (u if u.endswith(".html") else u + "index.html")).write_text(h, encoding="utf-8")
-    # 3/12/2026, criterio 5 dell'audit alla lettera («nessuno sotto 100 parole proprie»): anche le pagine FUORI indice sotto la soglia
-    # perdono i riquadri di affiliazione (erano rimasti i riquadri eSIM di 17 pagine Google Fi per Paese). Lo script AdSense lì non c'è già.
-    if TOGLI_AFFILIATI_SOTTO_CANCELLO:
-        for u in FUORI_INDICE:
-            if PAROLE_PROPRIE.get(u, MIN_PAROLE_PROPRIE) >= MIN_PAROLE_PROPRIE or not MON.ha_link_sponsorizzati(pagine[u]):
-                continue
-            h = _RE_ESIM.sub("", pagine[u])
-            for lingua in ("en", "it"):
-                h = h.replace(MON.nota_trasparenza(lingua) + "\n</div>\n</main>", "\n</div>\n</main>")
-            if MON.ha_link_sponsorizzati(h):
-                raise SystemExit(f"cancello della pubblicità: {u} (fuori indice) è sotto la soglia ma ha ancora un link di affiliazione fuori dai segni")
-            SENZA_AFF_FUORI_INDICE.append(u)
+            if PAROLE_PROPRIE[u] < MIN_PROPRIE_AFFILIATI:
+                SENZA_AFFILIATI[u] = PAROLE_PROPRIE[u]
+            else:
+                SENZA_AFF_REGOLA.append(u)
+        if h != pagine[u]:
             (SITO / (u if u.endswith(".html") else u + "index.html")).write_text(h, encoding="utf-8")
     from collections import Counter
     fam = Counter((u.split("/")[0] if "/" in u else "(root)") for u in SOTTO_CANCELLO)
     (DATI / "cancello_pubblicita.json").write_text(json.dumps({
-        "_nota": "Scritto da genera.py (cancello_pubblicita): pagine in indice a cui la misura delle parole proprie ha tolto lo script AdSense e "
-                 "il riquadro eSIM. Regola e metodo in genera.py (MIN_PAROLE_PROPRIE). Non modificare a mano: si riscrive a ogni generazione.",
-        "soglia_parole_proprie": MIN_PAROLE_PROPRIE, "gruppo_parole": GRUPPO_PAROLE, "pagine_per_gruppo_comune": MIN_PAGINE_COMUNE,
+        "_nota": "Scritto da genera.py (cancello_pubblicita): pagine in indice a cui la misura delle parole proprie FUORI dalle citazioni ha tolto "
+                 "lo script AdSense (sotto soglia_parole_proprie) o i riquadri di affiliazione (sotto soglia_affiliati). I gruppi comuni si contano "
+                 "anche sulle pagine uscite con il taglio (non scritte): la misura rifatta sul solo sito online dà numeri uguali o più alti. "
+                 "Regola e metodo in genera.py (MIN_PAROLE_PROPRIE). Non modificare a mano: si riscrive a ogni generazione.",
+        "soglia_parole_proprie": MIN_PAROLE_PROPRIE, "soglia_affiliati": MIN_PROPRIE_AFFILIATI, "gruppo_parole": GRUPPO_PAROLE, "pagine_per_gruppo_comune": MIN_PAGINE_COMUNE,
         "pagine_in_indice": len(URLS), "con_script": con_script, "senza_script_per_il_cancello": len(SOTTO_CANCELLO),
-        "fuori_indice_senza_affiliati": sorted(SENZA_AFF_FUORI_INDICE),
-        "per_sezione": dict(sorted(fam.items())), "pagine": dict(sorted(SOTTO_CANCELLO.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-    print(f"Cancello della pubblicità: soglia {MIN_PAROLE_PROPRIE} parole proprie; script AdSense su {con_script} pagine in indice, tolto da "
-          f"{len(SOTTO_CANCELLO)} ({', '.join(f'{k} {v}' for k, v in sorted(fam.items()))})")
+        "senza_affiliati_per_il_cancello": dict(sorted(SENZA_AFFILIATI.items())),
+        "senza_affiliati_per_regola": sorted(SENZA_AFF_REGOLA),
+        "per_sezione": dict(sorted(fam.items())), "parole_proprie": {u: PAROLE_PROPRIE[u] for u in sorted(URLS)},
+        "pagine": dict(sorted(SOTTO_CANCELLO.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    print(f"Cancello della pubblicità: soglia {MIN_PAROLE_PROPRIE} parole proprie fuori dalle citazioni; script AdSense su {con_script} pagine in indice, tolto da "
+          f"{len(SOTTO_CANCELLO)} ({', '.join(f'{k} {v}' for k, v in sorted(fam.items()))}); riquadri di affiliazione tolti da {len(SENZA_AFFILIATI)} "
+          f"pagine sotto {MIN_PROPRIE_AFFILIATI} parole proprie")
 
 
 def ci_sono_affiliati():
@@ -479,7 +498,7 @@ APP_JS = r"""
       var P=cur();var out=box.querySelector('[data-out]');var em=f.querySelector('[data-campo=emissione]');
       var R=P&&P.r;em.hidden=!(R&&R.emissione_anni);etichette(R);
       if(!P){out.innerHTML='<p class="small" style="margin:0">Choose a destination and enter your dates.</p>';return;}
-      var link=box.dataset.link?'<p class="small" style="margin:8px 0 0"><a href="'+esc(box.dataset.link+P.s)+'/">Read the full official FCDO text for '+esc(P.n)+'</a></p>':'';
+      var link=(box.dataset.link&&P.u)?'<p class="small" style="margin:8px 0 0"><a href="'+esc(P.u)+'" rel="noopener">Entry requirements for '+esc(P.n)+' on GOV.UK (FCDO)</a></p>':'';
       var testo='<p class="small" style="margin:8px 0 0">Official FCDO text:</p>'+citaz(P.t);
       var extra=(P.a.length?'<p class="small" style="margin:8px 0 0"><strong>The FCDO also says:</strong></p>'+citaz(P.a):'')+
         (P.o.length?'<p class="small" style="margin:8px 0 0"><strong>Different rules for other cases (FCDO):</strong></p>'+citaz(P.o):'');
@@ -898,7 +917,6 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
 <h2>Explore</h2>
 <ul><li><a href="{rel}about/">About and sources</a></li><li><a href="{rel}{COME_BASE}/">How we check</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}privacy.html">Privacy</a></li><li><a href="{rel}contact/?ref=spotted-a-change">Spotted a change? Tell us</a></li></ul>
 </div></div>
-{blocco_altri(ALTRI_SITI, "Other useful tools for your trip")}
 <p class="f-base">Official sources only, quoted word for word.</p>
 </div></footer>"""
     testo = f"""<!DOCTYPE html>
@@ -950,6 +968,11 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
 </body>
 </html>
 """
+    if percorso in RIMOSSE:  # taglio del 5/12/2026: la pagina non si scrive
+        PAROLE_RIMOSSE[percorso] = _parole_e_citazioni(testo)
+        if indicizza:
+            URLS.remove(percorso)
+        return
     dest = SITO / file
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(testo, encoding="utf-8")
@@ -1114,7 +1137,8 @@ def blocchi_client(P):
 def dati_client(P):
     R = P["regola"]
     r = ({k: R.get(k) for k in ("condizioni", "emissione_anni", "schengen", "luogo_uscita", "emissione_testo", "consiglio")} if R else None)
-    return {"s": P["slug"], "n": P["nome"], "r": r, "t": blocchi_client(P), "a": P.get("avvisi", []), "o": P.get("altre_regole", [])}
+    return {"s": P["slug"], "n": P["nome"], "r": r, "t": blocchi_client(P), "a": P.get("avvisi", []), "o": P.get("altre_regole", []),
+            "u": P["url_ingresso"]}  # 5/12/2026: le pagine per destinazione non ci sono più, il link sotto il risultato va alla pagina FCDO
 
 
 def testo_ufficiale(P):
@@ -1383,22 +1407,29 @@ def indici_altri(rel):
     return f'<p class="altri-pass">{ico("passport")}<span>Other passports: {" · ".join(ll)}</span></p>' if ll else ""
 
 
+def link_uk(P):
+    """Nome della destinazione con il link alla pagina «Entry requirements» dell'FCDO (dal taglio del 5/12/2026 non c'è più la pagina nostra)."""
+    return f'<a href="{escape(P["url_ingresso"])}" rel="noopener">{escape(P["nome"])}</a>'
+
+
 def indice_passaporti():
     rel = "../"
-    righe = "".join(f'<tr data-voce><td><a href="{rel}passport-validity/{P["slug"]}/">{escape(P["nome"])}</a></td><td>{escape(breve_regola(P["regola"], P))}</td>'
+    # 5/12/2026 (taglio): niente più pagine per destinazione; il nome porta alla pagina «Entry requirements» dell'FCDO
+    righe = "".join(f'<tr data-voce><td>{link_uk(P)}</td><td>{escape(breve_regola(P["regola"], P))}</td>'
                     f'<td>{escape(visto_breve(P)[0].upper() + visto_breve(P)[1:])}</td><td>{data_lunga(P["aggiornata"])}</td></tr>' for P in PAESI)
     n_visti = sum(1 for P in PAESI if visto(P)["sintesi"])
     auto = sum(1 for P in PAESI if P["regola"])
     cambi = cambi_recenti()
-    lista_cambi = "".join(f'<li>{data_lunga(d)} – <a href="{rel}passport-validity/{P["slug"]}/">{escape(P["nome"])}</a>: “{escape(n)}”</li>' for d, P, n in cambi[:40])
+    lista_cambi = "".join(f'<li>{data_lunga(d)} – {link_uk(P)}: “{escape(n)}”</li>' for d, P, n in cambi[:40])
     rilevati = [c for c in CAMBI_PASS["cambi"] if c.get("sezione", "passport") == "passport"][:20]
+    _per_slug = {P["slug"]: P for P in PAESI}
     lista_rilevati = ""
     if rilevati:
         lista_rilevati = ("<h2>Passport validity text changes we detected</h2><ul>" +
-                          "".join(f'<li>{data_lunga(c["rilevato_il"])} – <a href="{rel}passport-validity/{c["slug"]}/">{escape(c["nome"])}</a></li>' for c in rilevati) + "</ul>")
+                          "".join(f'<li>{data_lunga(c["rilevato_il"])} – {link_uk(_per_slug[c["slug"]]) if c["slug"] in _per_slug else escape(c["nome"])}</li>' for c in rilevati) + "</ul>")
     corpo = f"""<section class="hero">{h1_diviso(f"Passport validity and visa rules for UK travellers ({ANNO}): every destination")}
 <p class="lead">How long a British passport must be valid for {len(PAESI)} destinations, from the UK government's foreign travel advice (FCDO), quoted word for word. For {auto} destinations the checker applies the rule to your dates; for the other {len(PAESI) - auto} the official sentence has conditions we do not turn into a calculation, so we show it and you read it.</p>
-<p class="lead">Each destination page also quotes the FCDO “Visa requirements” section and answers “Do I need a visa?”. For {n_visti} destinations the first FCDO visa sentence matches a wording we recognise and we add a one-line summary; for the others we only quote the official text.</p>
+<p class="lead">The table below has one row for each destination: a short label for passport validity, a short label for visas and the date the FCDO last updated its page. Each destination name opens the FCDO “Entry requirements” page, where the full official text is. For {n_visti} destinations the first FCDO visa sentence matches a wording we recognise and the “Visa” column says so in a few words; for the others, read the FCDO page.</p>
 <p class="fonte">Source: <a href="https://www.gov.uk/foreign-travel-advice" rel="noopener">GOV.UK foreign travel advice (FCDO)</a>, read through the GOV.UK Content API · last checked: {data_lunga(PASS['controllato_il'])}.</p>
 {indici_altri(rel)}
 </section>
@@ -1408,7 +1439,7 @@ def indice_passaporti():
 <h2>All destinations</h2>
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a country, e.g. Spain, Turkey, USA" data-filtro="lista-paesi" aria-label="Search destinations"></div>
 <div class="tab"><table><thead><tr><th>Destination</th><th>Passport validity (short)</th><th>Visa (short)</th><th>FCDO page last updated</th></tr></thead><tbody id="lista-paesi">{righe}</tbody></table></div>
-<p class="small">“Valid for the whole stay”: valid until the day you leave. “10-year issue rule”: the passport must have been issued less than 10 years before you arrive. Always read the full official sentence on each page.</p>
+<p class="small">“Valid for the whole stay”: valid until the day you leave. “10-year issue rule”: the passport must have been issued less than 10 years before you arrive. The checker above shows the full official sentence for the destination you choose; the destination name in the table opens the FCDO page.</p>
 <h2>Entry requirements updated by the FCDO in the last 60 days</h2>
 <p class="small">From the change notes the FCDO publishes on each travel advice page (only notes that mention the entry requirements page).</p>
 <ul>{lista_cambi or '<li>None.</li>'}</ul>
@@ -1418,7 +1449,7 @@ def indice_passaporti():
 {box_affiliati()}
 {dati_json('tutti-dati', [dati_client(P) for P in PAESI])}"""
     pagina("passport-validity/", f"Passport Validity & Visa Rules by Country {ANNO} (UK Passport)",
-           f"How long must a British passport be valid, and do you need a visa? Official FCDO rules for {len(PAESI)} destinations, quoted word for word, with a date checker.",
+           f"How long must a British passport be valid, and do you need a visa? Official FCDO rules for {len(PAESI)} destinations in one table, with a date checker.",
            corpo, briciole=[("Passport validity", "passport-validity/")], js=MOTORE_JS + APP_JS)
 
 
@@ -1833,7 +1864,8 @@ def indice_estero(k):
     rel = "../"
     c, D = ESTERI[k], ESTERI[k]["dati"]
     voci = VOCI[k]
-    righe = "".join(f'<tr data-voce><td><a href="{rel}{v["url_pag"]}">{escape(v["nome"])}</a></td><td data-l="Passport">{escape(breve_validita_estera(v))}</td>'
+    # 5/12/2026 (taglio): niente più pagine per destinazione; il nome porta alla pagina ufficiale della destinazione
+    righe = "".join(f'<tr data-voce><td><a href="{escape(v["p"]["url"])}" rel="noopener">{escape(v["nome"])}</a></td><td data-l="Passport">{escape(breve_validita_estera(v))}</td>'
                     f'<td data-l="Visa">{escape(breve_visto_estero(v)[0].upper() + breve_visto_estero(v)[1:])}</td>'
                     f'<td>{("Updated " + data_lunga(v["p"]["aggiornata"])) if v["p"].get("aggiornata") else "–"}</td></tr>'
                     for v in voci)
@@ -1843,7 +1875,7 @@ def indice_estero(k):
     senza_pagina = ""
     if senza:
         lista = ", ".join(f'<a href="{escape(p["url"])}" rel="noopener">{escape(p["nome"])}</a>' for p in senza)
-        senza_pagina = (f'<p class="small">No page here for {len(senza)} destination{"s" if len(senza) > 1 else ""}: when we checked, the official '
+        senza_pagina = (f'<p class="small">No row here for {len(senza)} destination{"s" if len(senza) > 1 else ""}: when we checked, the official '
                         f'{escape(c["etichetta"])} advice gave no destination-specific visa or passport validity text for '
                         f'{"them" if len(senza) > 1 else "it"}. Read the official advice directly: {lista}.</p>')
     if k == "ca":
@@ -1852,13 +1884,13 @@ def indice_estero(k):
                  f'last checked: {data_lunga(D["controllato_il"])} · {licenza_estera(k)}</p>')
         spiega = (f"For {n_val} destinations the Government of Canada sentence on regular Canadian passports matches a wording we recognise and we add a one-line summary; "
                   f"for {n_vis} destinations the “Tourist visa” line does too. Where the official text also mentions an electronic travel authorization (eTA/ETA), an e-visa, "
-                  "an arrival card, an online form or registration, a tourist card or a fee, we do not summarise the visa line: we quote it, with those sections in full.")
+                  "an arrival card, an online form or registration, a tourist card or a fee, we do not summarise the visa line: the table says to read the official text, and the destination name opens it.")
     else:
         fonte = (f'<p class="fonte">Source: <a href="https://www.smartraveller.gov.au/destinations" rel="noopener">Smartraveller destinations</a> '
                  f'(Australian Government, Department of Foreign Affairs and Trade) · last checked: {data_lunga(D["controllato_il"])} · {licenza_estera(k)}</p>')
         spiega = (f"Smartraveller writes its advice in prose, so we summarise very little: {n_vis} visa summaries and {n_val} passport validity summaries, only where the official "
                   "sentence matches a fixed wording. For most destinations Smartraveller gives only its general passport advice (“Many countries require your passport to be "
-                  "valid for at least 6 months…”), which we quote as general advice, not as a rule of the country.")
+                  "valid for at least 6 months…”), which is general advice, not a rule of the country: the table says so.")
     # Giro dei titoli del 14/11/2026: "canadian passport visa free countries" 4.400 ricerche al mese in Canada. Il titolo lo dice solo dove la
     # tabella lo regge (Canada: decine di righe "Not required" ricavate dalla riga ufficiale "Tourist visa"; Australia: 3, il titolo resta).
     n_nr = sum(1 for v in voci if breve_visto_estero(v).startswith("Not required"))
@@ -1868,10 +1900,10 @@ def indice_estero(k):
           f"{c['agg']} passport: visa and passport validity rules for every destination ({ANNO})")
     conta = (f'<p class="lead">Visa-free destinations: in the table below, {n_nr} destinations are marked “Not required”, because the official “Tourist visa” line says '
              f"{c['pop']} do not need a visa there, often only for a limited stay; {n_req} are marked “Required”. For the others the official text adds an "
-             "electronic authorization, an e-visa, a form or a fee, so we quote it without a one-word label: open the destination to read it.</p>"
+             "electronic authorization, an e-visa, a form or a fee, so we give no one-word label: open the official page from the table to read it.</p>"
              if senza_visto else "")
     corpo = f"""<section class="hero">{h1_diviso(h1)}
-<p class="lead">Do {c['pop']} need a visa, and how long must {c['un']} {c['agg']} passport be valid? For {len(voci)} destinations, the text of {escape(c['ente_frase'])}, quoted word for word, with the date of each official page.</p>
+<p class="lead">Do {c['pop']} need a visa, and how long must {c['un']} {c['agg']} passport be valid? One table for {len(voci)} destinations, built from the text of {escape(c['ente_frase'])}: a short label for passport validity, a short label for visas, the date of each official page and a link to it, where the full official text is.</p>
 {conta}<p class="lead">{spiega}</p>
 {fonte}
 </section>
@@ -1880,7 +1912,7 @@ def indice_estero(k):
 <h2>All destinations</h2>
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a country, e.g. Japan, Mexico, France" data-filtro="lista-{k}" aria-label="Search destinations"></div>
 <div class="tab tab-e"><table><thead><tr><th>Destination</th><th>Passport validity (short)</th><th>Visa (short)</th><th>Official page updated</th></tr></thead><tbody id="lista-{k}">{righe}</tbody></table></div>
-<p class="small">Short labels are ours; always read the official text on each page. “After departure”: counted from the day you leave the country.</p>
+<p class="small">Short labels are ours; always read the official text: each destination name opens the official page. “After departure”: counted from the day you leave the country.</p>
 {senza_pagina}
 <p>Other passports: <a href="{rel}passport-validity/">British passport (FCDO)</a> · {" · ".join(f'<a href="{rel}{ESTERI[j]["base"]}/">{ESTERI[j]["agg"]} passport</a>' for j in ESTERI if j != k and VOCI[j])}</p>
 {box_affiliati()}"""
@@ -1890,7 +1922,7 @@ def indice_estero(k):
     pagina(f"{c['base']}/", titolo,
            (f"{c['agg']} passport visa-free countries: {n_nr} destinations where the official tourist visa line says no visa is needed. Visa and "
             f"passport rules for all {len(voci)}, dated." if senza_visto else
-            f"Do {c['pop']} need a visa? How long must {c['un']} {c['agg']} passport be valid? Official rules for {len(voci)} destinations, quoted word for word, with dates."),
+            f"Do {c['pop']} need a visa? How long must {c['un']} {c['agg']} passport be valid? Official rules for {len(voci)} destinations in one table, with dates."),
            corpo, briciole=[(f"{c['agg']} passport", f"{c['base']}/")], js=MOTORE_JS + APP_JS)
 
 
@@ -1991,6 +2023,8 @@ def _voci_it():
 
 
 VOCI_IT, SENZA_PAGINA_IT = _voci_it()
+if not resta(f"{IT_BASE}/"):  # 5/12/2026: la sezione in italiano è uscita con il taglio (dati/taglio.json): nessuna pagina, nessun link
+    VOCI_IT, SENZA_PAGINA_IT = [], []
 IT_PER_UK = {}
 for _v in VOCI_IT:
     for _s in _v["uk"]:
@@ -2854,7 +2888,7 @@ def pagina_aeroporto(A, nazionale=False):
 {faq_html}
 {link_simili}
 <h2>Flying back?</h2>
-<p>The UK government's advice is to check the rules “at the airport you’re flying from” and “at any other airports you’ll be travelling through, including your return journey” (<a href="https://www.gov.uk/hand-luggage-restrictions/liquids" rel="noopener">GOV.UK, hand luggage restrictions</a>). See the <a href="{rel}liquids/">liquids rules at {len(AER['aeroporti'])} airports</a>{'' if nazionale else f', the <a href="{rel}liquids/us-airports-tsa/">US (TSA) rule</a> and the <a href="{rel}liquids/canada-airports-catsa/">Canada (CATSA) rule</a>'}.</p>
+<p>The UK government's advice is to check the rules “at the airport you’re flying from” and “at any other airports you’ll be travelling through, including your return journey” (<a href="https://www.gov.uk/hand-luggage-restrictions/liquids" rel="noopener">GOV.UK, hand luggage restrictions</a>). See the <a href="{rel}liquids/">liquids rules at {len(AER['aeroporti'])} airports</a>{'' if nazionale else f', the <a href="{rel}liquids/us-airports-tsa/">US (TSA) rule</a> and the {_link_catsa(rel)}'}.</p>
 <h2>Cabin bag size for your airline</h2>
 <p>How big can your hand luggage be? See the <a href="{rel}cabin-bags/">cabin bag size by airline</a> ({len(COMPAGNIE)} airlines, from their official pages) or <a href="{rel}cabin-bags/does-my-bag-fit/">check if your bag fits</a>.</p>
 <h2>Medicines, baby food and duty-free</h2>
@@ -2942,7 +2976,7 @@ def pagina_ees():
 <div class="tre">
 <section class="card"><span class="sq">{ico("scan")}</span><h2>EES</h2><p class="cifra"><strong>{escape(stato_ees)}</strong></p><p class="small" style="margin:0">Registration of fingerprints and a facial image at the Schengen border for short stays.</p></section>
 <section class="card"><span class="sq">{ico("shield")}</span><h2>ETIAS</h2><p class="cifra"><strong>{escape(stato_etias)}</strong></p><p class="small" style="margin:0">Start date: the EU says it will announce it several months before launch.</p></section>
-<section class="card"><span class="sq">{ico("passport")}</span><h2>Your passport</h2><p class="small" style="margin:0">Schengen rules for British passports: <a href="{rel}passport-validity/france/">10-year issue rule and 3 months after you leave</a>.</p></section>
+<section class="card"><span class="sq">{ico("passport")}</span><h2>Your passport</h2><p class="small" style="margin:0">Schengen rules for British passports: <a href="{rel}passport-validity/">10-year issue rule and 3 months after you leave</a>.</p></section>
 </div>
 <h2>ETIAS: what the European Commission says</h2>
 {cit_html([f['frase'] for f in etias])}
@@ -3045,7 +3079,7 @@ function bfCompagnia(m,u,C){var es='no',q=null;C.b.forEach(function(b){var r=bfE
         if(r.borsa){var e=bfEntra(v,u,r.borsa);sp='Fits the '+esc(r.borsa.n)+' ('+(r.borsa.w==='sotto'?'under the seat':'overhead locker')+'): your bag '+tre(e.mis,e.u)+' against the limit '+tre(e.lim,e.u)+(e.u==='cm'&&!r.borsa.cu&&r.borsa.i?' (≈, official '+tre(r.borsa.i,'in')+')':'')+(e.tot?(', total '+n2(e.tot)+' '+e.u):'')+(r.borsa.p?' · weight limit: '+esc(r.borsa.p):'')+'.';}
         else{sp='Bigger than every size '+esc(C.n)+' publishes: '+C.b.map(function(b){var e=bfEntra(v,u,b);return esc(b.n)+' '+tre(e.lim,e.u)+(e.u==='cm'&&!b.cu&&b.i?' (≈, official '+tre(b.i,'in')+')':'')+(e.tot?(' (total '+n2(e.tot)+' '+e.u+')'):'');}).join('; ')+'.'+(C.ps?' '+esc(C.n)+' also allows a personal item but publishes no size for it.':'');}
         if(C.m)sp+=' <em>'+esc(C.m)+'</em>';
-        h+='<li data-slug="'+C.s+'"><a href="'+esc(box.dataset.base+C.s)+'/"><strong>'+esc(C.n)+'</strong></a> <span class="small">'+sp+'</span></li>';});
+        h+='<li data-slug="'+C.s+'">'+(C.l?'<a href="'+esc(box.dataset.base+C.s)+'/"><strong>'+esc(C.n)+'</strong></a>':'<strong>'+esc(C.n)+'</strong>')+' <span class="small">'+sp+'</span></li>';});
       h+='</ul>';});
     out.innerHTML=h;}
   f.addEventListener('input',aggiorna);f.addEventListener('change',aggiorna);f.addEventListener('submit',function(e){e.preventDefault();aggiorna();});aggiorna();
@@ -3319,7 +3353,8 @@ def box_bagagli(C=None, misura=None):
 
 
 def dati_bag_client():
-    return [{"s": C["slug"], "n": C["nome"], "ps": bool(C.get("personale_senza_misura")), "m": C.get("nota_strumento"),
+    # "l": la pagina della compagnia è online (taglio del 5/12/2026): lo strumento linka solo quelle, le altre restano come nome
+    return [{"s": C["slug"], "n": C["nome"], "l": resta(f"{BAG_BASE}/{C['slug']}/"), "ps": bool(C.get("personale_senza_misura")), "m": C.get("nota_strumento"),
              "b": [{"n": b["nome"], "w": b["tipo"], "c": b["cm"], "cu": bool(b["cm_ufficiali"]), "i": b.get("pollici"), "iu": bool(b.get("pollici_ufficiali")), "t": b.get("totale"),
                     "inc": b["incluso"], "p": b.get("peso")} for b in C["borse"]]} for C in COMPAGNIE]
 
@@ -4132,12 +4167,16 @@ def cercate_srv(S):
                   key=lambda c: slug_srv(c))
 
 
+_PAGINE_SRV_TUTTE = {}
+
+
 def pagine_srv(S):
     """Paesi con una pagina servizio × Paese: le coppie trovate nell'autocompletamento; per Starlink (dal 12/11/2026) anche i Paesi con una
     ricerca vera chiesta Paese per Paese (dati/starlink_paesi_domanda.json), se hanno uno stato nel file della mappa."""
     if S["slug"] not in _PAGINE_SRV:
         piu = {c for c in SRV_DOMANDA_PER_PAESE.get(S["slug"], {}) if c in PAESI_ISO and c in S["paesi"]}
-        _PAGINE_SRV[S["slug"]] = sorted(set(cercate_srv(S)) | piu, key=lambda c: slug_srv(c))
+        _PAGINE_SRV_TUTTE[S["slug"]] = sorted(set(cercate_srv(S)) | piu, key=lambda c: slug_srv(c))  # anche quelle uscite con il taglio: solo per la misura del testo a modello
+        _PAGINE_SRV[S["slug"]] = [c for c in _PAGINE_SRV_TUTTE[S["slug"]] if resta(f"{SRV_BASE}/{S['slug']}/{slug_srv(c)}/")]  # 5/12/2026
     return _PAGINE_SRV[S["slug"]]
 
 
@@ -4864,7 +4903,8 @@ def pagine_pat(k):
     return sorted(out, key=ordine_srv)
 
 
-PAGINE_PAT = {k: (pagine_pat(k) if PAT else []) for k in PATENTI}
+PAGINE_PAT_TUTTE = {k: (pagine_pat(k) if PAT else []) for k in PATENTI}  # anche quelle uscite con il taglio: solo per la misura del testo a modello
+PAGINE_PAT = {k: [c for c in v if resta(f"{PAT_BASE}/{PATENTI[k]['slug']}/{slug_srv(c)}/")] for k, v in PAGINE_PAT_TUTTE.items()}  # 5/12/2026
 
 
 def url_pat(k, c=None):
@@ -5684,7 +5724,7 @@ def url_gom(c=None):
 
 
 def ha_pagina_gom(c):
-    return c in GOM_PER and c in GOM_PAGINE
+    return c in GOM_PER and c in GOM_PAGINE and resta(url_gom(c))
 
 
 def fonti_gom(p):
@@ -7841,7 +7881,7 @@ def ricerca_paese_pet(p):
     return None
 
 
-PET_PAGINE = sorted([p for p in PET_PAESI if ricerca_paese_pet(p)], key=lambda p: p["nome"]) if PET else []
+PET_PAGINE = sorted([p for p in PET_PAESI if ricerca_paese_pet(p)], key=lambda p: p["nome"]) if PET else []  # filtrato sotto url_pet(): senza le pagine uscite con il taglio
 
 
 def slug_pet(p):
@@ -7850,6 +7890,10 @@ def slug_pet(p):
 
 def url_pet(p=None):
     return f"{PET_BASE}/" + (f"{slug_pet(p)}/" if p else "")
+
+
+PET_PAGINE_TUTTE = PET_PAGINE  # anche quelle uscite con il taglio: solo per la misura del testo a modello
+PET_PAGINE = [p for p in PET_PAGINE if resta(url_pet(p))]  # 5/12/2026
 
 
 def ha_pagina_pet(c):
@@ -8736,7 +8780,8 @@ _f_bb = DATI / "bluebadge.json"
 BB = json.loads(_f_bb.read_text(encoding="utf-8")) if _f_bb.exists() else None
 BB_PAESI = BB["paesi"] if BB else []
 BB_PER = {p["iso2"]: p for p in BB_PAESI}
-BB_PAGINE = [p for p in BB_PAESI if p["pagina"]]
+BB_PAGINE_TUTTE = [p for p in BB_PAESI if p["pagina"]]  # anche quelle uscite con il taglio: solo per la misura del testo a modello
+BB_PAGINE = [p for p in BB_PAGINE_TUTTE if resta(f"{BB_BASE}/{p['slug']}/")]  # 5/12/2026
 BB_CIT = {c["id"]: c for c in BB["citazioni"]} if BB else {}
 LIMITE_TITOLO_BB = 70
 # Etichette nostre della cella "UK Blue Badge recognised" della tabella GOV.UK (la cella si mostra sempre parola per parola accanto)
@@ -9147,7 +9192,8 @@ _f_in = DATI / "india_evisa.json"
 IN = json.loads(_f_in.read_text(encoding="utf-8")) if _f_in.exists() else None
 IN_PAESI = IN["paesi"] if IN else []
 IN_PER = {p["iso2"]: p for p in IN_PAESI}
-IN_PAGINE = IN["pagine"] if IN else []
+IN_PAGINE_TUTTE = IN["pagine"] if IN else []  # anche quelle uscite con il taglio: solo per la misura del testo a modello
+IN_PAGINE = [g for g in IN_PAGINE_TUTTE if resta(f"{IN_BASE}/{IN_PER[g['iso2']]['slug']}/")]  # 5/12/2026
 IN_PAG_PER = {g["iso2"]: g for g in IN_PAGINE}
 IN_CIT = {c["id"]: c for c in IN["citazioni"]} if IN else {}
 LIMITE_TITOLO_IN = 70
@@ -10409,18 +10455,6 @@ def home():
     auto = sum(1 for P in PAESI if P["regola"])
     due = [A for A in AER["aeroporti"] if A["regola"] == "2l"]
     griglia_2l = "".join(f'<a href="liquids/{A["slug"]}/">{escape(A["nome"])}<small>{escape(A["paese"])}</small></a>' for A in due)
-    popolari = ["spain", "france", "italy", "portugal", "greece", "turkey", "usa", "united-arab-emirates", "thailand", "egypt", "morocco", "mexico",
-                "cyprus", "croatia", "netherlands", "germany", "dominican-republic", "jamaica", "india", "japan"]
-    mappa = {P["slug"]: P for P in PAESI}
-    def _breve_pop(P):
-        R = P["regola"]
-        return "Schengen rule" if (R and R.get("schengen") and breve_regola(R, P) == regola_sch) else breve_regola(R, P)
-    sch = [mappa[s] for s in popolari if s in mappa and mappa[s]["regola"] and mappa[s]["regola"].get("schengen")]
-    regola_sch = breve_regola(sch[0]["regola"], sch[0]) if sch else ""
-    nota_sch = (f'<p class="small" style="margin:0 0 12px"><strong>{escape(regola_sch)}</strong> for the Schengen countries below ({len([P for P in sch if breve_regola(P["regola"], P) == regola_sch])} of them): '
-                f'{escape(sintesi_regola(sch[0]["regola"]))} (FCDO). Each page quotes the official text.</p>') if sch else ""
-    griglia_pass = "".join(f'<a href="passport-validity/{s}/">{escape(mappa[s]["nome"])}<small>{escape(_breve_pop(mappa[s]))}</small></a>'
-                           for s in popolari if s in mappa)
     stato_etias = "not in operation" if any("currently not in operation" in f["frase"] for f in frasi_ees("etias")) else "see the official page"
     # 25/11/2026: la data più recente tra le letture delle fonti della home (anche i singoli aeroporti, le singole compagnie e le liste dei servizi)
     ultimo = data_lunga(max([PASS["controllato_il"], AER["controllato_il"], EES["controllato_il"], BAG.get("controllato_il", "")]
@@ -10451,9 +10485,8 @@ def home():
 {SEGNO_USATE}
 {AVVISO_PASS}
 {AD}
-<h2>Popular destinations</h2>
-{nota_sch}<div class="griglia">{griglia_pass}</div>
-<p><a href="passport-validity/">All {len(PAESI)} destinations</a></p>
+<h2>Passport validity by destination</h2>
+<p>How long a British passport must be valid, and whether you need a visa, for {len(PAESI)} destinations in one table, with the date the FCDO last updated each page and a link to it: <a href="passport-validity/">passport validity and visa rules for every destination</a>.</p>
 <h2>Airports that allow up to 2 litres (official pages)</h2>
 <div class="griglia">{griglia_2l}</div>
 <p><a href="liquids/">All airports, including those that depend on the checkpoint</a></p>
@@ -10490,14 +10523,14 @@ def about_esteri(rel):
         np_ = sum(1 for v in voci if v["p"]["passaporto"]["sintesi"])
         if k == "ca":
             out.append(f"""<h2>Canadian passport (Government of Canada)</h2>
-<p>Source: the “Entry and exit requirements” section (“Regular Canadian passport” and “Visas”) of the Government of Canada travel advice and advisories for each destination (<a href="https://travel.gc.ca/travelling/advisories" rel="noopener">travel.gc.ca</a>, Global Affairs Canada), read through the official open data files of the dataset <a href="{escape(D['dataset_url'])}" rel="noopener">Country Travel Advice and Advisories</a>, last checked on {data_lunga(D['controllato_il'])}. Each page shows the date the official page was last updated.</p>
-<p>Licence: {licenza_estera(k)} We reproduce the text unchanged; the summaries and short labels are ours. Before You Fly is not a Government of Canada site and is not endorsed by the Government of Canada.</p>
-<p>Summaries: a one-line passport validity summary only when the official sentence matches a fixed wording (for example “Your passport must be valid for at least 6 months beyond the date you expect to leave …” or “… for the expected duration of your stay”) and names the destination ({np_} of {len(voci)} destinations); a visa summary only when the first line of the “Visas” section is “Tourist visa: not required for stays up to N days”, “Tourist visa: not required” or “Tourist visa: required”, with no time limit or exception, and when nothing in the entry section mentions an electronic travel authorization (eTA/ETA), an e-visa, an arrival card, an online form or registration, a tourist card or a fee ({nv} destinations). For the Schengen countries whose page says that ETIAS will be required (“You will be required to apply online and pay for an ETIAS before you travel”), the summary says so and adds, in the official words, that “Applications are not yet open”. A “Tourist visa: required” line is not summarised when the official text talks about a visa on arrival or an e-visa. Destinations whose official text has nothing specific on visas or passport validity get no page; the Canadian passport index links them to the official page.</p>""")
+<p>Source: the “Entry and exit requirements” section (“Regular Canadian passport” and “Visas”) of the Government of Canada travel advice and advisories for each destination (<a href="https://travel.gc.ca/travelling/advisories" rel="noopener">travel.gc.ca</a>, Global Affairs Canada), read through the official open data files of the dataset <a href="{escape(D['dataset_url'])}" rel="noopener">Country Travel Advice and Advisories</a>, last checked on {data_lunga(D['controllato_il'])}. Since 5 December 2026 there is one <a href="{rel}{ESTERI[k]['base']}/">table for all destinations</a> instead of one page for each: every row shows the date the official page was last updated and links to it.</p>
+<p>Licence: {licenza_estera(k)} The short labels are ours. Before You Fly is not a Government of Canada site and is not endorsed by the Government of Canada.</p>
+<p>Short labels: a passport validity label only when the official sentence matches a fixed wording (for example “Your passport must be valid for at least 6 months beyond the date you expect to leave …” or “… for the expected duration of your stay”) and names the destination ({np_} of {len(voci)} destinations); a visa label only when the first line of the “Visas” section is “Tourist visa: not required for stays up to N days”, “Tourist visa: not required” or “Tourist visa: required”, with no time limit or exception, and when nothing in the entry section mentions an electronic travel authorization (eTA/ETA), an e-visa, an arrival card, an online form or registration, a tourist card or a fee ({nv} destinations). For the Schengen countries whose page says that ETIAS will be required (“You will be required to apply online and pay for an ETIAS before you travel”), the label says so and adds, in the official words, that “Applications are not yet open”. A “Tourist visa: required” line is not summarised when the official text talks about a visa on arrival or an e-visa. Destinations whose official text has nothing specific on visas or passport validity get no page; the Canadian passport index links them to the official page.</p>""")
         else:
             out.append(f"""<h2>Australian passport (Smartraveller)</h2>
-<p>Source: the “Travel” section (“Visas and border measures” or “Visas”, “Other formalities”, “European Entry and Exit Systems”, “Passport” and the other entry subsections) of the Smartraveller travel advice for each destination (<a href="https://www.smartraveller.gov.au/destinations" rel="noopener">smartraveller.gov.au</a>, Australian Government, Department of Foreign Affairs and Trade), last checked on {data_lunga(D['controllato_il'])}. The site blocks simple automated requests, so we read it in a browser. Each page shows the “Updated” and “Still current at” dates of the official page.</p>
+<p>Source: the “Travel” section (“Visas and border measures” or “Visas”, “Other formalities”, “European Entry and Exit Systems”, “Passport” and the other entry subsections) of the Smartraveller travel advice for each destination (<a href="https://www.smartraveller.gov.au/destinations" rel="noopener">smartraveller.gov.au</a>, Australian Government, Department of Foreign Affairs and Trade), last checked on {data_lunga(D['controllato_il'])}. The site blocks simple automated requests, so we read it in a browser. Since 5 December 2026 there is one <a href="{rel}{ESTERI[k]['base']}/">table for all destinations</a> instead of one page for each: every row shows the “Updated” date of the official page and links to it.</p>
 <p>Licence: {licenza_estera(k)} Smartraveller's logos and trademarks are not used. Before You Fly is not an Australian Government site and is not endorsed by DFAT.</p>
-<p>Summaries: Smartraveller writes in prose and, for most destinations, gives only its general passport advice (the same on every page), which we quote as general advice and never as a rule of the country. We add a one-line summary only when an official sentence matches a fixed wording and has no condition such as “usually”, “may” or “if you”, and (for visas) when nothing in the section mentions an eVisa, an electronic travel authority, an arrival card, an online form or registration, a visa on arrival, a tourist card or a fee: {nv} visa summaries and {np_} passport validity summaries for {len(voci)} destinations. A destination gets a page only if its Smartraveller text says something specific to it about visas, entry formalities or passport validity; the others ({len(SENZA_PAGINA_ESTERI[k])}, where the text is only general advice and contact details) are linked from the Australian passport index straight to Smartraveller.</p>""")
+<p>Short labels: Smartraveller writes in prose and, for most destinations, gives only its general passport advice (the same on every page), which the table marks as general advice and never as a rule of the country. We add a label only when an official sentence matches a fixed wording and has no condition such as “usually”, “may” or “if you”, and (for visas) when nothing in the section mentions an eVisa, an electronic travel authority, an arrival card, an online form or registration, a visa on arrival, a tourist card or a fee: {nv} visa summaries and {np_} passport validity summaries for {len(voci)} destinations. A destination gets a row only if its Smartraveller text says something specific to it about visas, entry formalities or passport validity; the others ({len(SENZA_PAGINA_ESTERI[k])}, where the text is only general advice and contact details) are listed under the table with a link straight to Smartraveller.</p>""")
     return "".join(out)
 
 
@@ -10512,14 +10545,14 @@ def about_it(rel):
 def about():
     rel = "../"
     manuali = [P for P in PAESI if not P["regola"]]
-    lista_man = "".join(f'<li><a href="{rel}passport-validity/{P["slug"]}/">{escape(P["nome"])}</a>: {escape(P["motivo"])}</li>' for P in manuali)
+    lista_man = "".join(f'<li>{link_uk(P)}: {escape(P["motivo"])}</li>' for P in manuali)
     senza = "".join(f"<li>{escape(P['nome'])}: {escape(P['motivo'])}</li>" for P in SENZA_PAGINA)
     corpo = f"""<section class="hero"><h1>About {NOME} and our sources</h1></section><div class="testo">
 <p>{NOME} is an independent project. It collects official travel rules and shows them word for word, with the link and the date we checked them. We are not affiliated with any government, airport or airline.</p>
 {chi_gestisce(rel)}
 <h2>Rules we follow</h2>
 <ul><li>Only official sources: the UK government (GOV.UK, FCDO), the Government of Canada (travel.gc.ca), the Australian Government (Smartraveller), the European Commission and EU portals, airport operators, airlines (for their own bag rules), and national aviation security authorities (TSA, CATSA, Hong Kong Civil Aviation Department).</li>
-<li>Every rule is quoted, not rewritten. Our short summaries are labelled as such and the official text is always on the same page.</li>
+<li>Every rule is quoted, not rewritten. Our short summaries are labelled as such and the official text is on the same page; in the three passport tables, which give only short labels, each destination name opens the official page.</li>
 <li>If we cannot read an official page, or it is unclear, we leave it out and say so.</li>
 <li>When two official texts disagree, we show both and do not choose.</li>
 <li>This is information, not legal advice. Airlines, airports and border officials decide.</li></ul>
@@ -10528,10 +10561,10 @@ def about():
 <p>Licence: contains public sector information licensed under the <a href="{OGL}" rel="noopener">Open Government Licence v3.0</a>. We reproduce the FCDO text unchanged; summaries, the short labels and the date checker are ours.</p>
 <p>How the checker works: it applies the FCDO sentence literally. “At least 6 months after the date you arrive” means the expiry date must be on or after the same day of the month 6 months after arrival (if that day does not exist, the last day of that month). “More than” means at least one day later. “Valid for the duration of your stay” means not expiring before the day you leave. The Schengen “date of issue less than 10 years before the date you arrive” means issued after the same day 10 years before arrival.</p>
 <h3>Visa requirements (FCDO)</h3>
-<p>Each destination page quotes, word for word, the “Visa requirements” section of the same FCDO entry requirements page, with the page's last updated date and the date we checked it. We add a one-line summary (“In short”) only when the first sentence of that section matches one of a few fixed wordings, for example “You can visit X without a visa for up to 90 days” or “You must have a visa to visit X”, and contains no condition such as “usually”, “unless”, “until” or “if you”; for visa-free summaries the section must also not mention a travel authorisation (ETA, eTA, ESTA), an entry fee or a tourist card. On {data_lunga(PASS['controllato_il'])} this gave a summary for {sum(1 for P in PAESI if visto(P)["sintesi"])} destinations; the other {sum(1 for P in PAESI if not visto(P)["sintesi"])} show only the official text (or say that the FCDO page has no visa section).</p>
+<p>Until 5 December 2026 this site had one page for each destination, with the FCDO text quoted in full. We removed those pages: they repeated the government's text and added little of our own. What remains is the <a href="{rel}passport-validity/">passport validity table and date checker</a>: the checker shows the official passport validity sentence for the destination you choose, and each destination name opens the FCDO “Entry requirements” page. For visas the table gives a short label, taken from the “Visa requirements” section of that page, only when the first sentence of that section matches one of a few fixed wordings, for example “You can visit X without a visa for up to 90 days” or “You must have a visa to visit X”, and contains no condition such as “usually”, “unless”, “until” or “if you”; for visa-free summaries the section must also not mention a travel authorisation (ETA, eTA, ESTA), an entry fee or a tourist card. On {data_lunga(PASS['controllato_il'])} this gave a short label for {sum(1 for P in PAESI if visto(P)["sintesi"])} destinations; for the other {sum(1 for P in PAESI if not visto(P)["sintesi"])} the table says to read the official text (or that the FCDO page has no visa section).</p>
 <p>Destinations where we do not apply the passport validity rule automatically ({len(manuali)}), because the official sentence has conditions we do not turn into a calculation:</p>
 <ul>{lista_man}</ul>
-{f'<p>No page published (the official section is empty):</p><ul>{senza}</ul>' if senza else ''}
+{f'<p>Not in the table (the official section is empty):</p><ul>{senza}</ul>' if senza else ''}
 {about_esteri(rel)}
 {about_it(rel)}
 <h2>Liquids rules</h2>
@@ -10638,10 +10671,14 @@ RECUPERO = {}  # numeri dell'ultima generazione (rapporto in fondo a main)
 
 
 def impronta_contenuto(html):
-    """Impronta del testo principale della pagina: il testo visibile di <main>, senza i blocchi di recupero («Most used», «Related»),
+    import hashlib
+    return hashlib.sha256(testo_impronta(html).encode("utf-8")).hexdigest()[:20]
+
+
+def testo_impronta(html):
+    """Testo su cui si calcola l'impronta: testo principale della pagina: il testo visibile di <main>, senza i blocchi di recupero («Most used», «Related»),
     senza il riquadro eSIM, senza script e con le date sostituite da un segno (la data della generazione e la data del ricontrollo non sono un cambio di contenuto).
     Menu, piè di pagina, CSS e <head> non entrano."""
-    import hashlib
     m = re.search(r'<main id="main">(.*?)</main>', html, re.S)
     t = m.group(1) if m else ""
     t = re.sub(re.escape(B_INIZIO) + ".*?" + re.escape(B_FINE), " ", t, flags=re.S)
@@ -10653,8 +10690,7 @@ def impronta_contenuto(html):
     t = re.sub(r"(?s)<script.*?</script>|<style.*?</style>|<svg.*?</svg>", " ", t)
     t = unescape(re.sub(r"<[^>]+>", " ", t))
     t = re.sub(r"\s+", " ", _GIORNO_DATA_RE.sub("§", _DATE_RE.sub("§", t))).strip()
-    t = _ELENCO_DATE_RE.sub("§", t)  # un elenco di date («Next six months: §, §, §») si accorcia da solo quando una data passa
-    return hashlib.sha256(t.encode("utf-8")).hexdigest()[:20]
+    return _ELENCO_DATE_RE.sub("§", t)  # un elenco di date («Next six months: §, §, §») si accorcia da solo quando una data passa
 
 
 def date_lastmod():
@@ -10665,7 +10701,7 @@ def date_lastmod():
     reg = json.loads(REGISTRO_LASTMOD.read_text(encoding="utf-8"))["pagine"] if REGISTRO_LASTMOD.exists() else {}
     oggi = OGGI.isoformat()
     nuovo = {}
-    for u in URLS + sorted(SFOLTITE):  # le pagine uscite con lo sfoltimento restano nel registro: se rientrano, riprendono la loro data
+    for u in URLS:
         imp, dato = IMPRONTE[u], LASTMOD.get(u)
         if u in reg and reg[u][1] == imp:
             d = reg[u][0]
@@ -10702,7 +10738,7 @@ def scrivi_sitemap():
         indice.append(f"<sitemap><loc>{URL_SITO}/sitemap-{nome}.xml</loc><lastmod>{max(date_[u] for u in uu)}</lastmod></sitemap>")
     (SITO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex {xmlns}>{"".join(indice)}</sitemapindex>\n')
     # vecchi indirizzi: solo quelli la cui pagina esiste ancora (il vecchio host risponde 301 verso la stessa pagina, che risponde 200)
-    vecchi = [p for p in VECCHI["percorsi"] if (SITO / (p if p.endswith(".html") else p + "index.html")).is_file() and p not in SFOLTITE]
+    vecchi = [p for p in VECCHI["percorsi"] if (SITO / (p if p.endswith(".html") else p + "index.html")).is_file()]
     if vecchi:
         voci = "".join(f"<url><loc>https://{VECCHI['host']}/{p}</loc></url>" for p in vecchi)
         (SITO / "sitemap-vecchi-indirizzi.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {xmlns}>{voci}</urlset>\n')
@@ -10768,51 +10804,12 @@ def _dopo_apertura(html):
         j += m.end()
 
 
-# ---------------------------------------------------------------- Sfoltimento del 2/12/2026: regola del 27/11/2026, ACCESA dal 3/12/2026
-# (primo gruppo del piano, 656 pagine con le visite fino all'1/12; il secondo gruppo, 339 pagine dei passaporti, NON è partito: mancano le
-# esportazioni P1 e P2 di Search Console). Dal 3/12 (revisione) l'elenco è CONGELATO in dati/sfoltimento_congelato.json: vedi sotto RIMISURA.
-# studio-business/BYF-PIANO-RILANCIO-2026-11-27.md, sezione 3.3 (primo gruppo), azione P6. Fino al 9/12 vale il fermo di
-# STRATEGIA-RECUPERO.md (nessuna nuova ondata di noindex): la regola si accende solo nella data decisa, una volta sola.
-# Una pagina in indice ESCE se sono vere tutte:
-#  1. ha meno di MIN_PAROLE_PROPRIE parole proprie (la misura del cancello della pubblicità, PAROLE_PROPRIE);
-#  2. ha zero visite da qualunque sorgente dal 17/10/2026 (dati/visite.json, scritto da raccolta/visite.py: rimisurare il giorno prima);
-#  3. non è la home, un indice di sezione, l'indice di un servizio (una pagina con altre pagine sotto) o una pagina di servizio;
-#  4. non è della sezione liquidi (SFOLT_MAI);
-#  e, quando c'è dati/impressioni_vecchia.json (esportazione P2 della proprietà vecchia di Search Console: {"impressioni": {percorso: n}}),
-#  ha meno di MIN_IMPRESSIONI_VECCHIA impressioni. Senza quel file questa parte non si applica (sta scritto in dati/sfoltimento.json).
-# La regola si CALCOLA a ogni generazione (elenco e conteggi in dati/sfoltimento.json; il blocco «Related» delle pagine di arrivo linka
-# solo pagine che restano) ma si APPLICA solo con l'interruttore acceso. Con l'interruttore spento il sito è identico a prima.
-# Acceso (per la prova in locale: BYF_SFOLTIMENTO=1 python3 beforeyoufly/genera.py; per la pubblicazione decisa: SFOLTIMENTO = True):
-#  - le pagine escono dalla sitemap (e i loro vecchi URL dalla sitemap dei vecchi indirizzi); il registro del lastmod le tiene;
-#  - noindex: <meta name="robots" content="noindex"> e niente canonical, come le pagine di dati/noindex.json; nella sezione «Available in»
-#    (SFOLT_SOLO_GOOGLE) solo <meta name="googlebot" content="noindex">, con il canonical: Bing e gli assistenti continuano a vederle;
-#  - home e indici (pagine con altre pagine sotto): la riga resta con il suo dato, senza il link alla pagina uscita; «Most used» e
-#    «Related» linkano solo pagine in indice (recupero() lavora su URLS, da cui le pagine uscite sono tolte);
-#  - pubblicità e affiliazioni: già tolte dal cancello (sono tutte sotto la soglia). Nessun 301, nessun URL cambiato, niente robots.txt.
-# Si annulla rigenerando con l'interruttore spento. verifica.py, punto 41.
-# 3/12/2026: ACCESO (primo gruppo del piano, sezione 3.3, con le visite rimisurate fino all'1/12). Per spegnerlo: BYF_SFOLTIMENTO=0.
-# 3/12/2026 (revisione): ELENCO CONGELATO. La regola è stata applicata una volta, con le visite fino all'1/12; l'elenco delle pagine uscite
-# sta in dati/sfoltimento_congelato.json e ogni generazione usa QUELLO, non le visite del giorno: una visita arrivata dopo non fa rientrare
-# una pagina, e genera.py non ha bisogno di dati/visite.json fresco (nessun fermo dei 2 giorni nelle generazioni normali).
-# L'elenco si ricalcola solo per decisione: BYF_RIMISURA=1 python3 beforeyoufly/genera.py, dopo python3 -I beforeyoufly/raccolta/visite.py
-# (solo in quel caso vale MAX_GIORNI_VISITE). Dall'elenco congelato escono da sole: le pagine che non esistono più o non sono più in indice
-# per altre regole, e le pagine arrivate a MIN_PAROLE_PROPRIE parole proprie (arricchite: tornano in indice). Mai aggiunte senza rimisura.
-RIMISURA = os.environ.get("BYF_RIMISURA") == "1"
-SFOLTIMENTO = os.environ.get("BYF_SFOLTIMENTO", "1") == "1"  # non prima di SFOLTIMENTO_NON_PRIMA (verifica.py lo blocca)
-SFOLTIMENTO_NON_PRIMA = "2026-12-02"
-SFOLT_SOLO_GOOGLE = (f"{SRV_BASE}/",)
-SFOLT_MAI = ("liquids/",)
-MIN_IMPRESSIONI_VECCHIA = 10
-MAX_GIORNI_VISITE = 2  # solo con BYF_RIMISURA=1: dati/visite.json deve essere stato letto da non più di tanti giorni
-F_CONGELATO = DATI / "sfoltimento_congelato.json"
-CONGELATO = json.loads(F_CONGELATO.read_text(encoding="utf-8")) if F_CONGELATO.exists() else None
-META_SOLO_GOOGLE = '<meta name="googlebot" content="noindex">'
+# ---------------------------------------------------------------- Taglio del 5/12/2026 (al posto dello sfoltimento del 2-3/12)
+# Lo sfoltimento del 3/12 lasciava le pagine online con il noindex (656, più le 307 di dati/noindex.json): AdSense può guardare ogni
+# pagina online, quindi dal 5/12 le pagine uscite non si scrivono più (dati/taglio.json, vedi RIMOSSE in cima). Qui restano le visite
+# (dati/visite.json, per il blocco «Related» delle pagine di arrivo), i link da togliere e i rinvii.
 _f_visite = DATI / "visite.json"
 VISITE = json.loads(_f_visite.read_text(encoding="utf-8")) if _f_visite.exists() else {"visite": {}, "periodo": "", "letto_il": ""}
-_f_impressioni = DATI / "impressioni_vecchia.json"
-IMPRESSIONI = json.loads(_f_impressioni.read_text(encoding="utf-8")) if _f_impressioni.exists() else None
-DA_SFOLTIRE = {}  # percorso -> "google" (noindex solo per Google) o "tutti": risultato della regola, calcolato sempre
-SFOLTITE = set()  # pagine uscite davvero in questa generazione (vuoto con l'interruttore spento)
 
 
 def _con_pagine_sotto(urls):
@@ -10824,18 +10821,6 @@ def _con_pagine_sotto(urls):
             p = p.rsplit("/", 1)[0]
             out.add(p + "/")
     return out
-
-
-def regola_sfoltimento():
-    """{percorso: "google" | "tutti"} delle pagine in indice che la regola del 2/12 fa uscire (vedi sopra). Non cambia nulla."""
-    if not VISITE["visite"]:
-        return {}
-    # indici: le pagine con altre pagine sotto e le pagine dei servizi «Available in» anche senza pagine Paese (Apple Music)
-    v, indici = VISITE["visite"], _con_pagine_sotto(URLS) | {url_srv(S) for S in SERVIZI_SRV}
-    imp = (IMPRESSIONI or {}).get("impressioni", {})
-    return {u: ("google" if u.startswith(SFOLT_SOLO_GOOGLE) else "tutti") for u in URLS
-            if PAROLE_PROPRIE[u] < MIN_PAROLE_PROPRIE and not v.get(u) and u.count("/") > 1 and not u.endswith(".html") and u not in indici
-            and not u.startswith(SFOLT_MAI) and imp.get(u, 0) < MIN_IMPRESSIONI_VECCHIA}
 
 
 def _bersaglio(u, href):
@@ -10866,80 +10851,100 @@ def _senza_link_verso(u, html, via):
     return html[:i] + corpo + html[j:], n
 
 
-def sfoltimento():
-    """Calcola la regola del 2/12 e scrive dati/sfoltimento.json. Con SFOLTIMENTO acceso la applica alle pagine già scritte (dopo il
-    cancello della pubblicità, prima dei blocchi di recupero e della sitemap). Con SFOLTIMENTO spento non tocca nessuna pagina."""
-    from collections import Counter
-    global CONGELATO
-    if RIMISURA or CONGELATO is None:
-        if not RIMISURA:
-            raise SystemExit("sfoltimento: manca dati/sfoltimento_congelato.json (elenco congelato delle pagine uscite). Per calcolarlo: "
-                             "python3 -I beforeyoufly/raccolta/visite.py, poi BYF_RIMISURA=1 python3 beforeyoufly/genera.py")
-        eta = (OGGI - date.fromisoformat(VISITE["letto_il"])).days if VISITE.get("letto_il") else 999
-        nuove = regola_sfoltimento()
-        if not nuove or eta > MAX_GIORNI_VISITE:  # il controllo viene prima di riscrivere gli indici
-            raise SystemExit(f"BYF_RIMISURA=1 ma dati/visite.json manca o è stato letto {eta} giorni fa: rimisurare prima "
-                             "(python3 -I beforeyoufly/raccolta/visite.py), poi rigenerare")
-        CONGELATO = {"_nota": "Elenco CONGELATO delle pagine uscite con lo sfoltimento (piano di rilancio, sezione 3.3). genera.py lo usa a ogni "
-                              "generazione al posto delle visite del giorno; si riscrive solo con BYF_RIMISURA=1 (dopo raccolta/visite.py). "
-                              "Non modificare a mano.",
-                     "congelato_il": OGGI.isoformat(), "periodo_visite": VISITE.get("periodo", ""), "visite_lette_il": VISITE.get("letto_il", ""),
-                     "pagine": dict(sorted(nuove.items()))}
-        F_CONGELATO.write_text(json.dumps(CONGELATO, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-        print(f"Sfoltimento: elenco RIMISURATO e congelato ({len(nuove)} pagine, visite {VISITE.get('periodo', '')})")
-    indici_ora = _con_pagine_sotto(URLS) | {url_srv(S) for S in SERVIZI_SRV}
-    for u, chi in CONGELATO["pagine"].items():
-        if u.startswith(SFOLT_MAI) or u in indici_ora or u.count("/") < 2 or chi != ("google" if u.startswith(SFOLT_SOLO_GOOGLE) else "tutti"):
-            raise SystemExit(f"sfoltimento: {u} è nell'elenco congelato ma è un indice, una pagina dei liquidi o ha il tipo sbagliato")
-    in_indice_ora = set(URLS)
-    rientrate = sorted(u for u in CONGELATO["pagine"] if u in in_indice_ora and PAROLE_PROPRIE[u] >= MIN_PAROLE_PROPRIE)
-    if rientrate:
-        print(f"Sfoltimento: {len(rientrate)} pagine dell'elenco congelato hanno ora almeno {MIN_PAROLE_PROPRIE} parole proprie e restano in indice: "
-              + ", ".join(rientrate[:10]))
-    DA_SFOLTIRE.update({u: chi for u, chi in CONGELATO["pagine"].items() if u in in_indice_ora and PAROLE_PROPRIE[u] < MIN_PAROLE_PROPRIE})
-    indici = sorted(u for u in ({""} | _con_pagine_sotto(URLS)) if u in URLS and u not in DA_SFOLTIRE)
-    if SFOLTIMENTO and not DA_SFOLTIRE:
-        raise SystemExit("sfoltimento acceso ma l'elenco congelato non contiene nessuna pagina in indice")
-    via = set(DA_SFOLTIRE)
-    link_indici = {}
-    for u in indici:
-        h, n = _senza_link_verso(u, _file_di(u).read_text(encoding="utf-8"), via)
-        if n:
-            link_indici[u] = n
-            if SFOLTIMENTO:
-                _file_di(u).write_text(h, encoding="utf-8")
-    if SFOLTIMENTO:
-        for u, chi in DA_SFOLTIRE.items():
-            h = _file_di(u).read_text(encoding="utf-8")
-            canonico, colore = f'<link rel="canonical" href="{URL_SITO}/{u}">\n', '<meta name="color-scheme" content="light dark">\n\n'
-            assert h.count(canonico) == 1 and h.count(colore) == 1 and 'content="noindex"' not in h[:h.index("</head>")], u
-            if chi == "google":
-                h = h.replace(colore, colore[:-1] + META_SOLO_GOOGLE + "\n")
-            else:
-                h = h.replace(canonico, "\n").replace(colore, colore[:-1] + '<meta name="robots" content="noindex">\n')
-            _file_di(u).write_text(h, encoding="utf-8")
-        SFOLTITE.update(DA_SFOLTIRE)
-        URLS[:] = [u for u in URLS if u not in SFOLTITE]
-    fam = Counter(u.split("/")[0] for u in DA_SFOLTIRE)
-    vecchi = sum(1 for p in VECCHI["percorsi"] if p in DA_SFOLTIRE)
-    (DATI / "sfoltimento.json").write_text(json.dumps({
-        "_nota": "Scritto da genera.py (sfoltimento): pagine che la regola del 2/12/2026 fa uscire da sitemap, link degli indici e indice di "
-                 "Google (studio-business/BYF-PIANO-RILANCIO-2026-11-27.md, sezione 3.3; regola in genera.py, SFOLTIMENTO). "
-                 "\"acceso\": false = la regola è solo calcolata, il sito non cambia. Non modificare a mano: si riscrive a ogni generazione.",
-        "acceso": SFOLTIMENTO, "non_prima_del": SFOLTIMENTO_NON_PRIMA, "soglia_parole_proprie": MIN_PAROLE_PROPRIE,
-        "elenco": f"congelato il {CONGELATO['congelato_il']} (dati/sfoltimento_congelato.json, {len(CONGELATO['pagine'])} pagine); si ricalcola solo con BYF_RIMISURA=1",
-        "periodo_visite": CONGELATO.get("periodo_visite", ""), "visite_lette_il": CONGELATO.get("visite_lette_il", ""),
-        "impressioni_proprieta_vecchia": (f"applicate: restano le pagine con almeno {MIN_IMPRESSIONI_VECCHIA} impressioni" if IMPRESSIONI
-                                           else "non applicate: manca dati/impressioni_vecchia.json (esportazione P2 del titolare)"),
-        "pagine_in_indice_prima": len(URLS) + len(SFOLTITE), "escono": len(DA_SFOLTIRE), "restano": len(URLS) + len(SFOLTITE) - len(DA_SFOLTIRE),
-        "noindex_per_tutti": sum(1 for x in DA_SFOLTIRE.values() if x == "tutti"), "noindex_solo_google": sum(1 for x in DA_SFOLTIRE.values() if x == "google"),
-        "link_dagli_indici": sum(link_indici.values()), "indici_con_link": len(link_indici), "vecchi_indirizzi": vecchi,
-        "per_sezione": dict(sorted(fam.items())), "link_per_indice": dict(sorted(link_indici.items())),
-        "pagine": dict(sorted(DA_SFOLTIRE.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
-    print(f"Sfoltimento del 2/12 ({'ACCESO' if SFOLTIMENTO else 'spento: solo calcolato'}; elenco congelato il {CONGELATO['congelato_il']}, visite {CONGELATO.get('periodo_visite', '')}): la regola fa uscire "
-          f"{len(DA_SFOLTIRE)} pagine su {len(URLS) + len(SFOLTITE)} ({', '.join(f'{k} {n}' for k, n in sorted(fam.items()))}); noindex solo per "
-          f"Google {sum(1 for x in DA_SFOLTIRE.values() if x == 'google')}; link dagli indici {sum(link_indici.values())} in {len(link_indici)} "
-          f"pagine; vecchi indirizzi {vecchi}")
+_RE_A = re.compile(r'(?s)<a\b[^>]*?\bhref="([^"#?]*)[^"]*"[^>]*>(.*?)</a>')
+
+
+def _link_catsa(rel):
+    """Link «Canada (CATSA) rule» delle pagine aeroporto: la nostra pagina se è online, altrimenti la pagina ufficiale CATSA (dati)."""
+    if resta("liquids/canada-airports-catsa/"):
+        return f'<a href="{rel}liquids/canada-airports-catsa/">Canada (CATSA) rule</a>'
+    N = next(x for x in AER["nazionali"] if x["slug"] == "canada-airports-catsa")
+    return f'<a href="{escape(N["url"])}" rel="noopener">Canada (CATSA) rule</a>'
+
+
+def taglio():
+    """Toglie dalle pagine scritte ogni link verso le pagine uscite (dati/taglio.json). Regola unica:
+     - una voce di elenco fatta solo del link (<li><a>…</a></li>) sparisce; se l'elenco resta vuoto sparisce l'elenco, con il titolo
+       (<h2>/<h3>) che gli sta subito sopra;
+     - in una riga di rimandi (<p class="altri-pass">) il link sparisce con il suo separatore; se non resta nessun link sparisce la riga;
+     - ogni altro link diventa testo (<span>): la riga della tabella o la scheda della griglia tiene il suo dato.
+    Gira dopo l'ultima pagina e prima del cancello della pubblicità. Non tocca l'impronta del lastmod (quella della pagina come l'ha
+    scritta pagina()): un link tolto non è un cambio di contenuto e non sposta la data."""
+    via = set(RIMOSSE)
+    link, toccate, cambiate = 0, 0, 0
+    for u, html in pagine_del_sito().items():
+        n = 0
+
+        def voce(m):
+            nonlocal n
+            if _bersaglio(u, m.group(1)) not in via:
+                return m.group(0)
+            n += 1
+            return ""
+
+        def senza(m):
+            nonlocal n
+            if _bersaglio(u, m.group(1)) not in via:
+                return m.group(0)
+            n += 1
+            if os.environ.get("BYF_DEBUG"):
+                print("SPAN\t" + u + "\t" + m.string[max(0, m.start() - 150):m.start()].replace("\n", " ")[-150:] + "\t" + m.group(0)[:160])
+            return f"<span>{m.group(2)}</span>"
+        def rimandi(m):
+            x = _RE_A.sub(lambda a: "\x00" if _bersaglio(u, a.group(1)) in via else a.group(0), m.group(0))
+            if "\x00" not in x:
+                return m.group(0)
+            nonlocal n
+            n += x.count("\x00")
+            x = re.sub(r"(?: · )?\x00", "", x)
+            x = re.sub(r"(<span[^>]*>[^<]*?) · (<a\b)", r"\1 \2", x) if re.search(r"<span[^>]*>[^<]*? · <a\b", x) else x
+            return x if "<a " in x else ""
+        h = re.sub(r'(?s)<p class="altri-pass"[^>]*>.*?</p>\n?', rimandi, html)
+        h = re.sub(r'(?s)<li>\s*<a\b[^>]*?\bhref="([^"#?]*)[^"]*"[^>]*>(?:(?!</a>).)*</a>\s*</li>', voce, h)
+        h = _RE_A.sub(senza, h)
+        # revisione del 5/12/2026: nelle griglie di soli rimandi («Other airports…», «Other airlines…», «Other cities»…) una scheda senza
+        # link non serve a niente e si toglie; una griglia rimasta vuota sparisce con il suo titolo. Le griglie che sono un elenco di
+        # dati (home, «Common bag sizes») tengono la scheda come testo.
+        h2 = re.sub(r'(?s)(<h2>Other (?:(?!</h2>).)*</h2>\s*<div class="griglia[^"]*">)((?:(?!</div>).)*)(</div>)',
+                    lambda m: m.group(1) + re.sub(r"(?s)<span>(?:(?!</span>).)*<small>(?:(?!</small>).)*</small></span>", "", m.group(2)) + m.group(3), h)
+        h2 = re.sub(r'(?s)<h[23][^>]*>(?:(?!</h[23]>).)*</h[23]>\s*<div class="griglia[^"]*">\s*</div>\s*', "", h2)
+        if not n and h2 == html:
+            continue
+        h = re.sub(r"(?:<h[23][^>]*>(?:(?!</h[23]>).)*</h[23]>\s*)?<ul[^>]*>\s*</ul>", "", h2)
+        _file_di(u).write_text(h, encoding="utf-8")
+        link += n
+        toccate += 1
+        # l'impronta del registro è quella della pagina finita (verifica.py, punto 40, la ricalcola dal file). Che togliere un link verso
+        # una pagina uscita non sposti il lastmod lo ha deciso, una volta sola, raccolta/lastmod_taglio.py (vedi NOTE.md, 5/12/2026)
+        if u in IMPRONTE and impronta_contenuto(h) != IMPRONTE[u]:
+            IMPRONTE[u] = impronta_contenuto(h)
+            cambiate += 1
+    for u, html in pagine_del_sito().items():
+        for href in re.findall(r'\bhref="([^"#?]+)', html):
+            if _bersaglio(u, href) in via:
+                raise SystemExit(f"taglio: {u} ha ancora un link verso la pagina uscita {href}")
+    TAGLIO_NUMERI.update(link_tolti=link, pagine_toccate=toccate, testo_cambiato=cambiate)
+    print(f"Taglio del 5/12 (dati/taglio.json, deciso il {TAGLIO.get('deciso_il', '?')}): {len(RIMOSSE)} pagine non scritte "
+          f"({sum(1 for x in RIMOSSE.values() if x['a'])} con rinvio 301, {sum(1 for x in RIMOSSE.values() if not x['a'])} senza regola: 404); "
+          f"{link} link verso di loro tolti da {toccate} pagine ({cambiate} con il testo cambiato); restano {len(URLS)} pagine in indice")
+
+
+def scrivi_rinvii():
+    """sito/_redirects (Netlify lo legge prima di netlify.toml): per ogni pagina uscita con un rinvio, 301 verso l'indice che resta, in un
+    solo salto anche dal vecchio indirizzo netlify.app (la regola generale del vecchio host in netlify.toml vale per tutte le altre)."""
+    righe = ["# Scritto da genera.py (taglio del 5/12/2026, dati/taglio.json): pagine uscite -> indice che resta. Non modificare a mano."]
+    vecchio = VECCHI.get("host") or "before-you-fly.netlify.app"
+    for u, x in sorted(RIMOSSE.items()):
+        if not x["a"]:
+            continue
+        assert x["a"] in URLS, f"rinvio di {u} verso una pagina che non è in indice: {x['a']}"
+        righe.append(f"https://{vecchio}/{u} {URL_SITO}/{x['a']} 301!")
+        righe.append(f"/{u} /{x['a']} 301")
+    (SITO / "_redirects").write_text("\n".join(righe) + "\n", encoding="utf-8")
+    (DATI / "taglio_stato.json").write_text(json.dumps({
+        "_nota": "Scritto da genera.py a ogni generazione: stato del sito dopo il taglio (dati/taglio.json). verifica.py, punto 41.",
+        "pagine_uscite": len(RIMOSSE), "con_301": sum(1 for x in RIMOSSE.values() if x["a"]), "senza_regola_404": sum(1 for x in RIMOSSE.values() if not x["a"]),
+        "in_indice": len(URLS), **TAGLIO_NUMERI}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
 
 # Blocco «Related» in alto sulle pagine di arrivo (27/11/2026, piano di rilancio, azione P4). Chi arriva da un assistente guarda una
@@ -10980,7 +10985,7 @@ def recupero():
         uscita[u] = _link_interni(u, h, pagine)
         for t in uscita[u]:
             entrata[t].add(u)
-    assert not (uscita[""] & (set(FUORI_INDICE) | SFOLTITE)), f"la home linka pagine fuori indice: {sorted(uscita[''] & (set(FUORI_INDICE) | SFOLTITE))}"
+    assert set(pagine) == indic, f"pagine online che non sono in indice: {sorted(set(pagine) - indic)[:5]}"
     visite = {u: n for u, n in USATE["visite"].items() if u in indic and u}
     ordine = sorted(visite, key=lambda u: (-visite[u], u))
     etichetta = {u: etichetta_pagina(pagine[u]) for u in indic}
@@ -11055,7 +11060,7 @@ def recupero():
             metti(t, h.rindex("</div>\n</main>"), blocco_recupero("Related pages", [(_rel_da(t) + x, etichetta[x]) for x in scelti]) + "\n", scelti)
     # 4) «Related» in alto sulle pagine di arrivo e sulle pagine con visite della stessa cartella (27/11/2026, vedi ARRIVO_PIANO)
     vis = VISITE["visite"]
-    restano = indic - set(DA_SFOLTIRE)
+    restano = indic
     servizio = {"", "about/", "contact/", f"{COME_BASE}/", "privacy.html"}
     indici_ = _con_pagine_sotto(indic)
 
@@ -11106,7 +11111,8 @@ def chi_gestisce(rel):
               + ("Neither changes the rules we show, and partners never decide what we publish." if aff and pub else
                  "This does not change the rules we show, and partners never decide what we publish." if aff or pub else "It shows no advertising."))
     return f"""<h2>Who runs it</h2>
-<p>{NOME} is run from Italy by one person, as an independent project: the person responsible is named in the <a href="{rel}privacy.html">privacy notice</a>. There is no company, travel agency, airline or airport behind it, and we do not sell tickets, visas or travel services. {pagato} Details are in the privacy notice. If you spot a mistake or a rule that has changed, write to us through the <a href="{rel}contact/?ref=about">contact form</a>: we read the official source again and correct the page. <a href="{rel}{COME_BASE}/">How we check</a> explains where the data comes from, how the sources are read again and which parts of the site are built automatically.</p>"""
+<p>{NOME} is run from Italy by one person, as an independent project: the person responsible is named in the <a href="{rel}privacy.html">privacy notice</a>. There is no company, travel agency, airline or airport behind it, and we do not sell tickets, visas or travel services. {pagato} Details are in the privacy notice. If you spot a mistake or a rule that has changed, write to us through the <a href="{rel}contact/?ref=about">contact form</a>: we read the official source again and correct the page. <a href="{rel}{COME_BASE}/">How we check</a> explains where the data comes from, how the sources are read again and which parts of the site are built automatically.</p>
+<p data-altri-siti>{riga_altri_siti()}</p>"""
 
 
 def pagina_come_controlliamo():
@@ -11148,6 +11154,7 @@ def extra():
     (SITO / f"{CHIAVE_INDEXNOW}.txt").write_text(CHIAVE_INDEXNOW)  # file chiave IndexNow: non in sitemap, non linkato
     MON.scrivi_ads_txt(SITO_ID, SITO)  # sito/ads.txt solo con AdSense acceso (monetizzazione.json)
     scrivi_sitemap()
+    scrivi_rinvii()
     (SITO / "netlify.toml").write_text("""[build]
   publish = "."
   command = ""
@@ -11597,13 +11604,14 @@ def main():
         indice_srv()
         for S in SERVIZI_SRV:
             pagina_srv_servizio(S)
-            for c in pagine_srv(S):
+            pagine_srv(S)
+            for c in _PAGINE_SRV_TUTTE[S["slug"]]:
                 pagina_srv_paese(S, c)
     if PAT:
         pagina_hub_pat()
         for k in PATENTI:
             pagina_patente(k)
-            for c in PAGINE_PAT[k]:
+            for c in PAGINE_PAT_TUTTE[k]:
                 pagina_pat(k, c)
     if PED:
         pagina_indice_ped()
@@ -11612,7 +11620,7 @@ def main():
     if GOM:
         pagina_indice_gom()
         for p in GOM_PAESI:
-            if ha_pagina_gom(p["iso2"]):
+            if p["iso2"] in GOM_PER and p["iso2"] in GOM_PAGINE:  # anche quelle uscite con il taglio (pagina() non le scrive)
                 pagina_gom(p)
     if BIG:
         pagina_indice_big()
@@ -11638,7 +11646,7 @@ def main():
         pagina_calcolatore_pet()
         pagina_passaporto_pet()
         pagina_rotte_pet()
-        for p in PET_PAGINE:
+        for p in PET_PAGINE_TUTTE:
             pagina_paese_pet(p)
     if DA:
         pagina_indice_da()
@@ -11647,7 +11655,7 @@ def main():
     if BB:
         pagina_indice_bb()
         pagina_carte_bb()
-        for p in BB_PAGINE:
+        for p in BB_PAGINE_TUTTE:
             pagina_paese_bb(p)
     if SC:
         pagina_indice_sc()
@@ -11655,7 +11663,7 @@ def main():
             pagina_sc(p)
     if IN:
         pagina_indice_in()
-        for g in IN_PAGINE:
+        for g in IN_PAGINE_TUTTE:
             pagina_in(g)
         pagina_voa_in()
         pagina_arr_in()
@@ -11665,8 +11673,8 @@ def main():
     pagina_come_controlliamo()
     contatti()
     privacy()
+    taglio()
     cancello_pubblicita()
-    sfoltimento()
     cancello_qualita()
     recupero()
     extra()

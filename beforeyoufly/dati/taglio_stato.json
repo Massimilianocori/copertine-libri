@@ -1,0 +1,10 @@
+{
+"_nota": "Scritto da genera.py a ogni generazione: stato del sito dopo il taglio (dati/taglio.json). verifica.py, punto 41.",
+"pagine_uscite": 1609,
+"con_301": 661,
+"senza_regola_404": 948,
+"in_indice": 253,
+"link_tolti": 981,
+"pagine_toccate": 140,
+"testo_cambiato": 127
+}
