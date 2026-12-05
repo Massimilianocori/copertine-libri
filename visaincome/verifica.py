@@ -15,8 +15,8 @@ Uso (dalla radice del repository, dopo python3 visaincome/genera.py):
    le percentuali principali ricalcolate qui da dati/rifiuti.json coincidono con le pagine; avviso, dicitura di affiliazione,
    niente EKTA/Travelpayouts; i link esterni della sezione rispondono (HTTP 200 o 206; si salta con --offline).
 8. Sezione "Easiest Schengen visa" e visti UK di studio e lavoro.
-9. Blocco "Other useful tools for your trip" in ogni pagina indicizzabile: gli stessi link di genera.ALTRI_SITI, nell'ordine,
-   mai a questo sito, tutti rel="noopener" e senza nofollow o sponsored.
+9. Dal 5/12/2026 nessun blocco "Other useful tools" e nessun link agli altri siti della rete nel piè di pagina: i link di
+   genera.ALTRI_SITI stanno solo in una frase della pagina About, rel="noopener" e senza nofollow o sponsored.
 10. File chiave IndexNow.
 11. Australia, Nuova Zelanda e Canada (26/10/2026): pagine di riepilogo in sitemap con licenza, fonte, avviso e JSON-LD Dataset;
     righe della tabella australiana = nazionalità con almeno 500 decisioni; cifre di India, Pakistan, Nigeria e Filippine ricalcolate
@@ -177,7 +177,7 @@ Uso (dalla radice del repository, dopo python3 visaincome/genera.py):
     (sitemapindex) di file sitemap-*.xml che esistono, XML valido, ogni URL in un solo file, lastmod di ogni file = data più recente
     dei suoi URL; l'insieme degli URL = pagine in indice (controllo 34); sitemap-vecchi-indirizzi.xml esiste, non è nell'indice né in
     robots.txt, contiene solo indirizzi del vecchio host presi da dati/vecchi_indirizzi.json la cui pagina esiste, senza doppioni;
-    blocco «Most used» in home (24 link) e negli indici di sezione attesi (5–8 link), una volta sola, mai altrove; ogni link porta a
+    blocco «Most used» in home (12 link, 24 fino al 5/12/2026) e negli indici di sezione attesi (5–8 link), una volta sola, mai altrove; ogni link porta a
     una pagina in sitemap, il testo è l'H1 della pagina di arrivo (o la sua prima parte) e l'ordine è quello delle visite di
     dati/piu_usate.json; la home non ha link a pagine noindex; l'impronta del lastmod non cambia togliendo il blocco.
 43. (27/11/2026) Riga «More about <Paese>» e date del lastmod: ognuna delle pagine Paese dei rifiuti ha un solo blocco
@@ -467,8 +467,9 @@ def controlla_tf(online=True):
         errori.append("41: interruttore spento ma con un link scritto: il link va messo solo quando esiste ed è deciso")
     casa = leggi("index.html")
     # dal 25/11/2026 la home collega solo le pagine in indice (controllo 42): la pagina fuori indice resta linkata dall'indice della sezione
-    if f'href="{G.SEZ_TF}"' not in casa or any((f'href="{G.SEZ_TF}{v["id"]}/"' in casa) == (f'{G.SEZ_TF}{v["id"]}/' in G.FUORI_INDICE_FISSE) for v in G.PAG_TF):
-        errori.append("41: la home non collega la sezione e tutte le pagine dei Paesi in indice (e solo quelle)")
+    # dal 5/12/2026 (studio AdSense, V7) la home ha 4 blocchi: collega l'indice della sezione, che elenca i Paesi; mai una pagina fuori indice
+    if f'href="{G.SEZ_TF}"' not in casa or any(f'href="{p}"' in casa for p in G.FUORI_INDICE_FISSE):
+        errori.append("41: la home non collega l'indice della sezione, o collega una pagina fuori indice")
     if acceso and con_box != {(G.SEZ_TF if x == "indice" else f"{G.SEZ_TF}{x}/") for x in G.PAGINE_TFA}:
         errori.append("41: riquadro acceso ma non in tutte le pagine previste")
     if G.FUORI_INDICE_FISSE != {f"{G.SEZ_TF}south-korea/"}:
@@ -825,7 +826,7 @@ def controlla_recupero():
             continue
         n_blocchi += 1
         link = re.findall(r'<li><a href="([^"]+)"[^>]*>(.*?)</a></li>', blocchi[0])
-        if not (len(link) == 24 if p == "" else 5 <= len(link) <= 8) or len(link) != blocchi[0].count("<li>"):
+        if not (len(link) == G.N_PIU_HOME if p == "" else 5 <= len(link) <= 8) or len(link) != blocchi[0].count("<li>"):
             errori.append(f"42: {p or 'home'}: {len(link)} link nel blocco")
         base = "../" * p.count("/")
         arrivi = []
@@ -1198,34 +1199,34 @@ def controlla_facile():
 
 
 def controlla_altri_siti():
-    """9. Blocco "Other useful tools for your trip" in ogni pagina indicizzabile: gli stessi link di genera.ALTRI_SITI,
-    nell'ordine, da 3 a 4, mai a questo sito, tutti con rel="noopener" e senza nofollow o sponsored."""
+    """9. Dal 5/12/2026 (studio AdSense, V9): nessun blocco "Other useful tools" e nessun link agli altri siti della rete nel piè di
+    pagina o altrove; i link di genera.ALTRI_SITI stanno solo in una frase della pagina About (una volta ciascuno, rel="noopener",
+    senza nofollow o sponsored, mai a questo sito)."""
     errori = []
     n = 0
+    host = [re.sub(r"^https?://", "", u).strip("/") for u, _, _ in G.ALTRI_SITI]
     for f in sorted(SITO.rglob("*.html")):
         rel = f.relative_to(SITO).as_posix()
-        if f.name == "404.html" or f.name.startswith("google"):
+        if f.name.startswith("google"):
             continue
         n += 1
         t = f.read_text(encoding="utf-8")
-        blocchi = re.findall(r'<div class="f-altri"><h2>(.*?)</h2><ul>(.*?)</ul></div>', t, re.S)
-        if len(blocchi) != 1:
-            errori.append(f"blocco altri siti mancante o doppio in {rel}")
+        if "f-altri" in t or "Other useful tools" in t:
+            errori.append(f"blocco altri siti ancora presente in {rel}")
+        trovati = [a for a in re.findall(r"<a ([^>]*)>", t) if any(h in a for h in host)]
+        if rel != "about/index.html":
+            if trovati:
+                errori.append(f"link a un altro sito della rete fuori dalla pagina About in {rel}: {trovati[:2]}")
             continue
-        titolo, voci = blocchi[0]
-        attesi, titolo_atteso = G.ALTRI_SITI, "Other useful tools for your trip"
-        lingua = re.search(r'<html lang="([a-z]+)"', t).group(1)
-        if lingua in G.TITOLO_ALTRI_EE:  # sezioni in spagnolo e portoghese (31/10/2026): stesso blocco, titolo e descrizioni tradotti
-            titolo_atteso = G.TITOLO_ALTRI_EE[lingua]
-        if titolo != titolo_atteso:
-            errori.append(f"titolo del blocco altri siti sbagliato in {rel}: {titolo}")
-        link = re.findall(r"<a ([^>]*)>", voci)
-        url = [re.search(r'href="([^"]+)"', a).group(1) for a in link]
-        if url != [u for u, _, _ in attesi] or not 3 <= len(url) <= 4:
-            errori.append(f"link del blocco altri siti diversi da genera.py in {rel}: {url}")
-        for a, u in zip(link, url):
+        url = [re.search(r'href="([^"]+)"', a).group(1) for a in trovati]
+        if url != [u for u, _, _ in G.ALTRI_SITI]:
+            errori.append(f"About: i link agli altri siti non sono quelli di genera.py, una volta ciascuno: {url}")
+        par = [p for p in re.findall(r"<p>.*?</p>", t, re.S) if any(h in p for h in host)]
+        if len(par) != 1:
+            errori.append(f"About: i link agli altri siti devono stare in un solo paragrafo ({len(par)})")
+        for a, u in zip(trovati, url):
             if u.startswith(G.URL_SITO) or 'rel="noopener"' not in a or "nofollow" in a or "sponsored" in a:
-                errori.append(f"link sbagliato nel blocco altri siti in {rel}: {a}")
+                errori.append(f"About: link sbagliato a un altro sito: {a}")
     return errori, n
 
 
@@ -2334,8 +2335,9 @@ def _controlla_dtv_temi(D, aff, sitemap, letto, costo):
         t_s = (SITO / percorso / "index.html").read_text(encoding="utf-8")
         faq_ok(percorso, t_s, t_s.split('<main id="main">', 1)[1].split("</main>", 1)[0], uguali=False)
     home = (SITO / "index.html").read_text(encoding="utf-8")
-    if any(f'href="thailand-dtv-visa/{x}/"' not in home for x in TEMI_DTV_SLUG):
-        errori.append("DTV: la home non rimanda a tutte le pagine per tema")
+    # 5/12/2026 (studio AdSense, V7): la home ha 4 blocchi e collega l'indice della sezione; le pagine per tema stanno nell'indice (sopra)
+    if 'href="thailand-dtv-visa/"' not in home:
+        errori.append("DTV: la home non rimanda all'indice della sezione")
     return errori, n
 
 # ---------------------------------------------------------------- 19-20. Sezioni per studenti: US OPT e UK Graduate visa (30/10/2026)
@@ -7413,7 +7415,7 @@ def main():
     e8, n8 = controlla_facile()
     print(f"8. Easiest Schengen visa ({n8} pagine) e visti UK di studio, lavoro, famiglia e partner: {len(e8)} errori")
     e9, n9 = controlla_altri_siti()
-    print(f"9. Blocco \"Other useful tools for your trip\" ({len(G.ALTRI_SITI)} link) in {n9} pagine indicizzabili: {len(e9)} errori")
+    print(f"9. Nessun blocco \"Other useful tools\" e nessun link agli altri siti nel piè di pagina ({n9} pagine lette; {len(G.ALTRI_SITI)} link solo in una frase di About): {len(e9)} errori")
     e10 = controlla_indexnow()
     print(f"10. File chiave IndexNow {G.CHIAVE_INDEXNOW}.txt in sito/ (contenuto giusto, fuori dalla sitemap): {len(e10)} errori")
     e11 = controlla_altri()

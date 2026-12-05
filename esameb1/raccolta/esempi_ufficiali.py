@@ -34,19 +34,49 @@ import esempi_livelli as L  # noqa: E402
 FILE = QUI.parent / "dati" / "esempi_ufficiali.json"
 
 
+def testo_fonte(f, cartella):
+    """Testo della fonte. Con «testo_da»: «elenco» (FAQ PLIDA, 5/12/2026) la pagina scrive il testo nel browser e lo prende
+    dall'indirizzo «elenco» (JSON): il client semplice legge quello, toglie i tag e normalizza. Nessun browser."""
+    if f.get("testo_da") != "elenco":
+        return E.testo_di(f["url"], cartella)
+    if f["elenco"] in E.cache_testi:
+        return E.cache_testi[f["elenco"]]
+    stato, _, corpo = E.richiesta(f["elenco"])
+    E.cache_testi[f["elenco"]] = None
+    if stato != 200 or not corpo:
+        return None
+    pezzi = []
+
+    def raccogli(x):
+        if isinstance(x, str):
+            pezzi.append(x)
+        elif isinstance(x, dict):
+            for v in x.values():
+                raccogli(v)
+        elif isinstance(x, list):
+            for v in x:
+                raccogli(v)
+    try:
+        raccogli(json.loads(corpo.decode("utf-8")))
+    except ValueError:
+        return None
+    E.cache_testi[f["elenco"]] = E.normalizza(html.unescape(re.sub(r"<[^>]+>", " ", " ".join(pezzi))))
+    return E.cache_testi[f["elenco"]]
+
+
 def main(salva=False):
     D = json.loads(FILE.read_text(encoding="utf-8"))
     E.UA = D["client"]  # client semplice dichiarato nei dati
     errori, avvisi, cambiati = [], [], {}
     with tempfile.TemporaryDirectory() as cartella:
         for k, f in D["fonti"].items():
-            testo = E.testo_di(f["url"], cartella)
+            testo = testo_fonte(f, cartella)
             print(f"  {'ok ' if testo else 'NO '} {k}")
             if not testo:
                 errori.append(f"{k}: fonte non leggibile con il client semplice: fonte da non usare ({f['url']})")
         n = 0
         for c in D["citazioni"]:
-            testo = E.testo_di(D["fonti"][c["fonte"]]["url"], cartella)
+            testo = testo_fonte(D["fonti"][c["fonte"]], cartella)
             if testo and E.normalizza(c["testo"]) in testo:
                 n += 1
             elif testo:

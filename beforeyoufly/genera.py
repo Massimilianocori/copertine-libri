@@ -2991,7 +2991,7 @@ def pagina_ees():
 <p class="fonte">Official source: <a href="{escape(G['url'])}" rel="noopener">{escape(G['titolo'])}</a> · page updated {data_lunga(G['aggiornata'])} · checked on {data_lunga(EES['controllato_il'])} · <a href="{OGL}" rel="noopener">Open Government Licence v3.0</a>. The same text appears in the FCDO advice for other Schengen countries.</p>
 {link_es_tb(rel)}
 <h2>Official EU website for EES and ETIAS</h2>
-<p>The EU's official site for travellers is travel-europe.europa.eu: <a href="{escape(EES['sito_ufficiale']['ees'])}" rel="noopener">EES page</a> and <a href="{escape(EES['sito_ufficiale']['etias'])}" rel="noopener">ETIAS page</a>. Our server could not read it on {data_lunga(EES['controllato_il'])} (its security certificate chain was incomplete for automated tools), so we quote the European Commission pages above instead.</p>
+<p>The EU's official site for travellers is travel-europe.europa.eu: <a href="{escape(EES['sito_ufficiale']['ees'])}" rel="noopener">EES page</a> and <a href="{escape(EES['sito_ufficiale']['etias'])}" rel="noopener">ETIAS page</a>. On {data_lunga(EES['controllato_il'])} it answered our plain reader with an empty page that loads its text with JavaScript, which we do not run, so we quote the European Commission pages above instead.</p>
 <p class="avviso">This page is information, not legal advice. Border guards apply the rules at the border. Before you travel, check the official pages linked above and your airline, ferry or train operator.</p>
 {box_affiliati()}
 <p><a href="{rel}passport-validity/">Passport validity rules</a> · <a href="{rel}liquids/">Liquids rules by airport</a>{f' · <a href="{rel}{TB_ES}/">Eurostar check-in times by station, with EES</a>' if TB_EUR else ""}</p>"""
@@ -4806,23 +4806,6 @@ def indice_srv():
     LASTMOD[f"{SRV_BASE}/"] = max(S["letto_il"] for S in SERVIZI_SRV)
 
 
-def home_srv():
-    """Paragrafo e griglia nella home."""
-    if not SERVIZI_SRV:
-        return ""
-    voci = []
-    for S, c in (("starlink", "PK"), ("apple-pay", "IN"), ("google-wallet", "PH"), ("youtube-premium", "PK"), ("spotify", "CN"), ("wise", "PK"),
-                 ("apple-tv", "NG"), ("starlink", "PH"), ("apple-music", "CN"), ("apple-pay", "PH"),
-                 # 25/11/2026: la home non linka pagine fuori indice (dati/noindex.json); al loro posto le pagine servizio × Paese più visitate
-                 ("starlink", "SA"), ("starlink", "TR"), ("youtube-premium", "TR"), ("starlink", "DE")):
-        if S in SRV_PER and c in pagine_srv(SRV_PER[S]) and not fuori_indice(url_srv(SRV_PER[S], c)) and len(voci) < 10:
-            voci.append(f'<a href="{url_srv(SRV_PER[S], c)}">{escape(SRV_PER[S]["nome"])} in {escape(frase_srv(c))}<small>{escape(breve_srv(SRV_PER[S], c))}</small></a>')
-    nomi = ", ".join(S["nome"] for S in SERVIZI_SRV[:-1]) + " and " + SERVIZI_SRV[-1]["nome"]
-    return (f'<h2>Is it available where you are going?</h2><p>{escape(nomi)} publish their own lists '
-            f'of countries. We copy them as published, with the source and the date: <a href="{SRV_BASE}/">every country and every service in one table</a>.</p>'
-            f'<div class="griglia">{"".join(voci)}</div>')
-
-
 def about_srv(rel):
     if not SERVIZI_SRV:
         return ""
@@ -5399,18 +5382,6 @@ ISO_DA_FCDO = {p["uk"]["slug_fcdo"]: p["iso2"] for p in (PAT["paesi"] if PAT els
 ISO_DA_AU = {_chiave_nome(p["au"]["nome_fonte"]): p["iso2"] for p in (PAT["paesi"] if PAT else []) if p["au"] and p["au"].get("nome_fonte")}
 
 
-def home_pat():
-    if not PAT:
-        return ""
-    voci = []
-    for k, c in (("uk", "JP"), ("uk", "US"), ("ca", "IT"), ("au", "JP"), ("uk", "IT"), ("ca", "GB"), ("au", "US"), ("uk", "TH")):
-        if c in PAGINE_PAT[k]:
-            voci.append(f'<a href="{url_pat(k, c)}">{escape(nome_srv(c))}, {escape(PATENTI[k]["lic"])}<small>{escape(ESITI_PAT[voce_pat(k, c)["esito"]][0])}</small></a>')
-    return (f'<h2>Driving abroad: do you need an international driving permit?</h2><p>What GOV.UK, the Government of Canada and Smartraveller say about '
-            f'driving in each country with a UK, Canadian or Australian licence, quoted with the date: <a href="{PAT_BASE}/">every country and every licence</a>.</p>'
-            f'<div class="griglia">{"".join(voci)}</div>{home_noleggio()}')
-
-
 def about_pat(rel):
     if not PAT:
         return ""
@@ -5676,14 +5647,6 @@ def pagina_indice_ped():
     pagina(f"{PED_BASE}/", scegli([titolo_indice_ped(), f"Tolls with a Rental Car in Europe ({ANNO})"], LIMITE_TITOLO_PED), desc, corpo,
            briciole=[("Tolls with a rental car", f"{PED_BASE}/")], js=APP_JS_FILTRO)
     LASTMOD[f"{PED_BASE}/"] = PED["controllato_il"]
-
-
-def home_ped():
-    if not PED:
-        return ""
-    voci = "".join(f'<a href="{url_ped(p["iso2"])}">{escape(p["nome"])}<small>{escape("Vignette" if p["vignetta"] else "Tolls per trip")}</small></a>' for p in PED_PAESI)
-    return (f'<h2>Tolls with a rental car</h2><p>How to pay motorway tolls or buy a vignette in {len(PED_PAESI)} European countries, and what the official '
-            f'sources say about rental cars: <a href="{PED_BASE}/">every country in one table</a>.</p><div class="griglia">{voci}</div>')
 
 
 def about_ped(rel):
@@ -5966,15 +5929,6 @@ def pagina_indice_gom():
     pagina(f"{GOM_BASE}/", scegli([titolo_indice_gom(), f"Winter Tyres with a Rental Car in Europe ({STAGIONE_GOM})"], LIMITE_TITOLO_GOM), desc, corpo,
            briciole=[("Winter tyres with a rental car", f"{GOM_BASE}/")], js=APP_JS_FILTRO, ld_extra=faq_ld)
     LASTMOD[f"{GOM_BASE}/"] = GOM["controllato_il"]
-
-
-def home_gom():
-    if not GOM:
-        return ""
-    voci = "".join(f'<a href="{url_gom(p["iso2"])}">{escape(p["nome"])}<small>{escape(OBBLIGO_GOM[p["obbligo"]])}</small></a>'
-                   for p in GOM_PAESI if ha_pagina_gom(p["iso2"]))
-    return (f'<h2>Winter tyres and snow chains with a rental car</h2><p>When winter tyres or snow chains are required in {len(GOM_PAESI)} European '
-            f'countries this winter, from official sources: <a href="{GOM_BASE}/">every country in one table</a>.</p><div class="griglia">{voci}</div>')
 
 
 def about_gom(rel):
@@ -6810,14 +6764,6 @@ def pagina_indice_big():
     LASTMOD[url_big()] = BIG["controllato_il"]
 
 
-def home_big():
-    if not BIG:
-        return ""
-    voci = "".join(f'<a href="{url_big(a["slug"])}">{escape(a["nome"])}<small>{escape(a["citta"])}</small></a>' for a in BIG_ATT)
-    return (f'<h2>When do tickets go on sale?</h2><p>Ticket release dates, closing days and free days at {len(BIG_ATT)} major attractions, calculated '
-            f'from the official rules, with a calendar file for each: <a href="{BIG_BASE}/">all attractions in one table</a>.</p><div class="griglia">{voci}</div>')
-
-
 def about_big(rel):
     if not BIG:
         return ""
@@ -7126,16 +7072,6 @@ def pagina_indice_fl():
     LASTMOD[f"{FL_BASE}/"] = FL["controllato_il"]
 
 
-def home_fl():
-    if not FL:
-        return ""
-    voci = "".join(f'<a href="{url_fl(g)}">{escape(g["nome"])}<small>{escape(FL_PAESI[g["paese"]][0])}</small></a>'
-                   for g in FL_LETTE if g["id"] in ("on", "bc", "ab", "qc", "nsw", "qld", "wa", "nz"))
-    return (f'<h2>Driving in Canada, Australia and New Zealand on a foreign licence</h2><p>How long visitors and new residents can drive on a '
-            f'foreign licence in each province, state and territory, from the official pages: <a href="{FL_BASE}/">every rule in one table</a>.</p>'
-            f'<div class="griglia">{voci}</div>')
-
-
 def about_fl(rel):
     if not FL:
         return ""
@@ -7411,15 +7347,6 @@ def link_tr_big(rel, slug):
         return ""
     return (f'<p class="altri-pass">{ico("globe")}<span>Getting there by public transport? <a href="{rel}{url_tr(c)}">{escape(c["nome"])}: '
             f'the fine without a valid ticket, validation and contactless payment</a></span></p>')
-
-
-def home_tr():
-    if not TR:
-        return ""
-    voci = "".join(f'<a href="{url_tr(c)}">{escape(c["nome"])}<small>{escape(c["multa"].split(" (")[0])}</small></a>' for c in TR_LETTE)
-    return (f'<h2>Before you ride: public transport rules by city</h2><p>The official fine for travelling without a valid ticket, whether you '
-            f'can tap a contactless bank card and whether you must validate, in {len(TR_LETTE)} cities, from the transport companies’ own pages: '
-            f'<a href="{TR_BASE}/">every city in one table</a>.</p><div class="griglia">{voci}</div>')
 
 
 # ---------------------------------------------------------------- Bagagli sui treni per compagnia + orari di arrivo Eurostar con l'EES (31/10/2026)
@@ -7775,16 +7702,6 @@ def pagina_es():
                    f"Eurostar recommended arrival times by station and the EES border checks, from Eurostar's own pages, checked on {d}."], LIMITE_DESCRIZIONE)
     pagina(f"{TB_ES}/", scegli(titolo_es(), LIMITE_TITOLO_TB), desc, corpo, briciole=[("Eurostar check-in times", f"{TB_ES}/")], ld_extra=faq_ld)
     LASTMOD[f"{TB_ES}/"] = data_es()
-
-
-def home_tb():
-    if not TB:
-        return ""
-    voci = "".join(f'<a href="{url_tb(c)}">{escape(c["nome_titolo"])}<small>{escape(c["numero"])}</small></a>' for c in TB_LETTE)
-    es = (f' Taking the Eurostar? <a href="{TB_ES}/">Check-in times by station, with the EES border checks</a>.' if TB_EUR else "")
-    return (f'<h2>Luggage rules on European trains</h2><p>How many bags you can bring, the size limits and the fees for extra bags on '
-            f'{len(TB_LETTE)} train companies, from their own pages: <a href="{TB_BASE}/">every company in one table</a>.{es}</p>'
-            f'<div class="griglia">{voci}</div>')
 
 
 def about_tb(rel):
@@ -8187,6 +8104,19 @@ def link_paesi_pet(rel, salta=None):
                    for p in PET_PAGINE if p["iso2"] != salta)
 
 
+def sezione_paesi_pet(rel, titolo, intro="", salta=None):
+    """5/12/2026 (studio AdSense, B9): nessuna sezione con una sola scheda. Con 2 o più pagine Paese: titolo e griglia, come prima;
+    con una sola: una riga di testo con il link, senza titolo; con nessuna: niente."""
+    pp = [p for p in PET_PAGINE if p["iso2"] != salta]
+    if not pp:
+        return ""
+    if len(pp) == 1:
+        p = pp[0]
+        return (f'<p>Country page: <a href="{rel}{url_pet(p)}">taking a dog or cat to {escape(nome_frase_pet(p))} from the UK</a>, with the tapeworm rule, '
+                "the European Commission's links for the points of entry and the national rules, and the approved routes back to Great Britain.</p>")
+    return f'<h2>{titolo}</h2>\n{intro}<div class="griglia">{link_paesi_pet(rel, salta=salta)}</div>'
+
+
 def pagina_indice_pet():
     rel = "../"
     d = data_lunga(data_pet())
@@ -8203,9 +8133,7 @@ def pagina_indice_pet():
 {AVVISO_PET}
 <section class="card" aria-label="Date calculator"><h2 style="margin-top:0">{ico("calendar")}When can your pet travel?</h2>
 <p>Enter the microchip and rabies vaccination dates and the day you arrive: the <a href="{rel}{PET_CALC}">pet travel date calculator</a> gives the earliest day for the animal health certificate, the 10-day window and the tapeworm times for dogs.</p></section>
-<h2>Country by country</h2>
-<p>Each page adds the tapeworm rule, the European Commission's links for the points of entry and the national rules, and the approved routes back to Great Britain.</p>
-<div class="griglia">{link_paesi_pet(rel)}</div>
+{sezione_paesi_pet(rel, "Country by country", "<p>Each page adds the tapeworm rule, the European Commission's links for the points of entry and the national rules, and the approved routes back to Great Britain.</p>" + chr(10))}
 {AD}
 <h2 id="steps">What GOV.UK and the European Commission say, step by step</h2>
 <p>{escape(PET_CIT["e_regole_paese"]["x"])} (GOV.UK)</p>
@@ -8256,8 +8184,7 @@ def pagina_calcolatore_pet():
 {blocco_cit_pet(ids_regole)}
 <p>How we count: “at least 21 full days” with day 1 the day after the vaccination means that the earliest day is the vaccination date plus 22 days; “valid for travel any time within 10 days”, with day 1 the day of issue, means up to and including the issue date plus 9 days; “less than 6 months since the date you entered the EU” means up to the day before the same date 6 months later; 12 weeks of age is 84 days after the date of birth.</p>
 {AD}
-<h2>Country pages</h2>
-<div class="griglia">{link_paesi_pet(rel)}</div>
+{sezione_paesi_pet(rel, "Country pages")}
 {faq_h}
 <p class="small"><a href="{rel}{PET_BASE}/">Taking a dog or cat from the UK to the EU: all the rules</a> · <a href="{rel}{PET_PASS}">UK pet passport 2027</a> · <a href="{rel}{PET_ROTTE}">Approved routes into Great Britain</a></p>
 {NOTA_OGL_PET}"""
@@ -8405,7 +8332,6 @@ def pagina_paese_pet(p):
                f'<tr><th scope="row">Approved routes back to GB</th><td>{escape(breve_rotte)}</td></tr>'
                f'<tr><th scope="row">Checked</th><td>{dp}</td></tr>')
     faq_h, faq_ld = html_faq_pet(faq_pet(faq_paese_pet(p), data_pet()))
-    altri = link_paesi_pet(rel, salta=c)
     guida = link_guida_pet(rel, c)
     corpo = f"""<section class="hero">{h1_diviso(f"Taking a dog or cat to {nome_frase_pet(p)} from the UK ({ANNO})")}</section>
 <section class="card summary" aria-label="Answer">
@@ -8431,8 +8357,7 @@ def pagina_paese_pet(p):
 {blocco_cit_pet(["g_ahc", "g_oltre6"] + (["e_ritorno_tenia"] if t else ["g_tenia"]))}
 {ritorno_rotte}
 {guida}
-<h2>Other countries</h2>
-<div class="griglia">{altri}</div>
+{sezione_paesi_pet(rel, "Other countries", salta=c)}
 {faq_h}
 <p class="small">Spotted a change? <a href="{rel}contact/?ref=pets">Tell us</a>. <a href="{rel}{PET_BASE}/">Taking a dog or cat from the UK to the EU: all the rules</a> · <a href="{rel}{PET_ROTTE}">Approved routes</a></p>
 {NOTA_OGL_PET}"""
@@ -8462,16 +8387,6 @@ def link_pet(rel, c):
         return ""
     return (f'<p class="altri-pass">{ico("paw")}<span>Taking your dog or cat? <a href="{rel}{url_pet(p)}">Pet rules from the UK to {escape(p["nome"])}: '
             f'animal health certificate, rabies{", tapeworm" if tenia_pet(c) else ""}</a></span></p>')
-
-
-def home_pet():
-    if not PET:
-        return ""
-    voci = "".join(f'<a href="{url_pet(p)}">{escape(p["nome"])}<small>{"Dogs: tapeworm treatment" if tenia_pet(p["iso2"]) else "AHC, no tapeworm to enter"}</small></a>'
-                   for p in [p for p in PET_PAGINE if not fuori_indice(url_pet(p))][:12])  # 25/11/2026: solo pagine in indice
-    return (f'<h2>Travelling with a dog or cat from the UK</h2><p>Microchip, rabies vaccination, animal health certificate and tapeworm rules from GOV.UK: '
-            f'<a href="{PET_BASE}/">taking a pet from the UK to the EU</a>, the <a href="{PET_CALC}">pet travel date calculator</a>, the '
-            f'<a href="{PET_PASS}">2027 pet passport</a> and the <a href="{PET_ROTTE}">approved routes into Great Britain</a>.</p><div class="griglia">{voci}</div>')
 
 
 def about_pet(rel):
@@ -8752,13 +8667,6 @@ def link_da(rel):
         return ""
     return (f'<p class="altri-pass">{ico("paw")}<span>Dog in the cabin, not in the hold? <a href="{rel}{url_da()}">Airlines for dogs compared: '
             f'{escape(elenco_sc([C["nome"] for C in DA_COMP]))}</a></span></p>')
-
-
-def home_da():
-    if not DA:
-        return ""
-    return (f'<h2>Airlines for dogs</h2><p>Routes, what a ticket covers, dog size and the prices stated on the official sites: '
-            f'<a href="{DA_BASE}/">airlines for dogs compared</a>.</p><div class="griglia">{altre_da("", solo_indice=True)}</div>')
 
 
 def about_da(rel):
@@ -9156,15 +9064,6 @@ def pagina_carte_bb():
                    f"European Disability Card and European Parking Card: the dates, from the European Commission, checked on {d}."], LIMITE_DESCRIZIONE), corpo,
            briciole=[("Blue Badge abroad", f"{BB_BASE}/"), ("European Disability Card", BB_CARTE)], ld_extra=faq_ld)
     LASTMOD[BB_CARTE] = F["letto_il"]
-
-
-def home_bb():
-    if not BB:
-        return ""
-    voci = "".join(f'<a href="{url_bb(p)}">{escape(p["nome"])}<small>{escape(ESITI_BB[p["esito"]])}</small></a>'
-                   for p in BB_PAGINE if p["iso2"] in ("FR", "ES", "IT", "PT", "DE", "GR", "IE", "NL", "BE", "MT", "CY", "CH"))
-    return (f'<h2>Blue Badge abroad</h2><p>Where the UK Blue Badge is recognised in Europe, from GOV.UK, with the local parking rules and the '
-            f'<a href="{BB_CARTE}">European Disability Card dates</a>: <a href="{BB_BASE}/">every country in one table</a>.</p><div class="griglia">{voci}</div>')
 
 
 def about_bb(rel):
@@ -10126,16 +10025,6 @@ def pagina_lingua_in(lingua):
     LASTMOD[url] = data_in()
 
 
-def home_in():
-    if not IN:
-        return ""
-    voci = "".join(f'<a href="{url_in(IN_PAG_PER[c])}">{escape(IN_PER[c]["nome"])}<small>5 years: {escape(usd(val_in(IN_PER[c], "tv5")))}</small></a>'
-                   for c in ("GB", "US", "CA", "AU", "DE", "SG") if c in IN_PAG_PER)
-    return (f'<h2>Going to India? The e-Visa fee by nationality</h2><p>The fee for every e-Visa type and nationality, from the Government of India’s '
-            f'official tables: <a href="{IN_BASE}/">India e-Visa fee by nationality</a>, <a href="{IN_VOA}/">visa on arrival</a> and the '
-            f'<a href="{IN_ARR}/">e-Arrival card</a>.</p><div class="griglia">{voci}</div>')
-
-
 def about_in(rel):
     if not IN:
         return ""
@@ -10434,14 +10323,6 @@ def pagina_indice_sc():
     LASTMOD[url_sc()] = SC["controllato_il"]
 
 
-def home_sc():
-    if not SC:
-        return ""
-    voci = "".join(f'<a href="{url_sc(p)}">{escape(p["nome"])}<small>125 cc: {escape(ESITI_SC[p["casi"]["125"]["esito"]][0])}{escape(ambito_griglia_sc(p))}</small></a>' for p in SC_PAESI)
-    return (f'<h2>Renting a scooter: is a car licence enough?</h2><p>What the official texts say about mopeds and 125 cc scooters on a car licence, '
-            f'quoted with the date: <a href="{SC_BASE}/">every country we checked</a>.</p><div class="griglia">{voci}</div>')
-
-
 def about_sc(rel):
     if not SC:
         return ""
@@ -10454,7 +10335,6 @@ def about_sc(rel):
 def home():
     auto = sum(1 for P in PAESI if P["regola"])
     due = [A for A in AER["aeroporti"] if A["regola"] == "2l"]
-    griglia_2l = "".join(f'<a href="liquids/{A["slug"]}/">{escape(A["nome"])}<small>{escape(A["paese"])}</small></a>' for A in due)
     stato_etias = "not in operation" if any("currently not in operation" in f["frase"] for f in frasi_ees("etias")) else "see the official page"
     # 25/11/2026: la data più recente tra le letture delle fonti della home (anche i singoli aeroporti, le singole compagnie e le liste dei servizi)
     ultimo = data_lunga(max([PASS["controllato_il"], AER["controllato_il"], EES["controllato_il"], BAG.get("controllato_il", "")]
@@ -10465,6 +10345,57 @@ def home():
     # (testo italiano in cima a un sito in inglese) e resta come una riga in fondo, per chi la cerca.
     it_home = (f'<p class="small" lang="it">Per chi ha la cittadinanza italiana: <a href="{IT_BASE}/" hreflang="it">documenti per viaggiare '
                f"all'estero</a> (passaporto, carta d'identità e visto per {len(VOCI_IT)} Paesi, dalle schede di Viaggiare Sicuri).</p>") if VOCI_IT and not fuori_indice(f"{IT_BASE}/") else ""  # 25/11/2026: la home non linka pagine fuori indice
+    # 5/12/2026 (studio AdSense, B9): la home ha 6 blocchi al posto di 18 titoli. Ogni blocco: un paragrafo e una griglia con almeno 2 schede.
+    # Le schede portano agli indici delle sezioni o alle pagine rimaste dopo il taglio (resta), le più visitate per prime (dati/piu_usate.json).
+    vis = USATE.get("visite", {})
+
+    def sk(url, titolo, piccolo):
+        return (url, f'<a href="{url}">{titolo}<small>{piccolo}</small></a>')
+
+    def scelte(voci, n=None):
+        voci = [(u, h) for u, h in voci if resta(u) and not fuori_indice(u)]
+        ordine = sorted(range(len(voci)), key=lambda i: (-vis.get(voci[i][0], 0), i))
+        return "".join(voci[i][1] for i in (ordine if n is None else ordine[:n]))
+
+    def fisse(voci):
+        voci = [h for u, h in voci if resta(u) and not fuori_indice(u)]
+        return "".join(voci)
+
+    bagagli = scelte([sk(f'cabin-bags/{C["slug"]}/', escape(C["nome"]), escape(misura_breve(borsa_gratis(C, "sotto") or borsa_gratis(C, "sopra"))) + " free")
+                      for C in COMPAGNIE], 8)
+    if TB:
+        bagagli += fisse([sk(f"{TB_BASE}/", "Luggage rules on European trains", f"{len(TB_LETTE)} train companies in one table")]
+                         + ([sk(f"{TB_ES}/", "Eurostar check-in times by station", "With the EES border checks")] if TB_EUR else []))
+    liquidi = (fisse([sk(f'liquids/{A["slug"]}/', escape(A["nome"]), f'{ETICHETTE["2l"]} · {escape(A["paese"])}') for A in due])
+               + scelte([sk(f'liquids/{A["slug"]}/', escape(A["nome"]), f'{ETICHETTE[A["regola"]]} · {escape(A.get("paese") or "national rule")}')
+                         for A in AER["aeroporti"] + AER["nazionali"] if A["regola"] != "2l"], 7))
+    biglietti = scelte([sk(url_big(x["slug"]), escape(x["nome"]), escape(x["citta"])) for x in BIG_ATT], 12) if BIG else ""
+    nomi_srv = (", ".join(S["nome"] for S in SERVIZI_SRV[:-1]) + " and " + SERVIZI_SRV[-1]["nome"]) if SERVIZI_SRV else ""
+    servizi = scelte([sk(url_srv(S), f'Is {escape(S["nome"])} available in my country?', escape(S["titolo_fonte"])) for S in SERVIZI_SRV], 8)
+    servizi += scelte([sk(url_srv(S, c), f'{escape(S["nome"])} in {escape(frase_srv(c))}', escape(breve_srv(S, c))) for S in SERVIZI_SRV for c in pagine_srv(S)], 4)
+    ingresso = fisse(
+        [sk("passport-validity/", "British passport validity by destination", f"{len(PAESI)} destinations, a date checker for {auto} of them")]
+        + [sk(f'{ESTERI[k]["base"]}/', f'{ESTERI[k]["agg"]} passport: entry rules by destination', f"{len(VOCI[k])} destinations in one table") for k in ESTERI if VOCI[k]]
+        + [sk("ees-etias/", "EES and ETIAS: official status", f"EES is fully operational; ETIAS is {stato_etias}")]
+        + ([sk(f"{IN_BASE}/", "India e-Visa fee by nationality", "Every e-Visa type, from the Government of India's tables"),
+            sk(f"{IN_VOA}/", "Visa on arrival in India", "Who is eligible, cost and airports"),
+            sk(f"{IN_ARR}/", "India e-Arrival card", "Who must fill it in, when and where")] if IN else [])
+        + ([sk(f"{PET_BASE}/", "Taking a dog or cat from the UK to the EU", "Animal health certificate, step by step"),
+            sk(PET_CALC, "Pet travel date calculator", "The earliest day for the certificate and the 10-day window"),
+            sk(PET_PASS, "UK pet passport 2027", "An animal health certificate now, a new pet passport expected in 2027"),
+            sk(PET_ROTTE, "Approved routes into Great Britain", "Every approved airline, ferry and train")] if PET else [])
+        + ([sk(f"{DA_BASE}/", "Airlines for dogs compared", "Routes, dog size and the prices stated on the official sites")] if DA else []))
+    guida = fisse(
+        ([sk(f"{PAT_BASE}/", "Driving abroad: do you need an international driving permit?", "UK, Canadian and Australian licences, every country")] if PAT else [])
+        + ([sk(f"{FL_BASE}/", "Driving in Canada, Australia and New Zealand on a foreign licence", "Every province, state and territory we could read")] if FL else [])
+        + ([sk(f"{PED_BASE}/", "Tolls with a rental car", f"Tolls or vignette in {len(PED_PAESI)} European countries")] if PED else [])
+        + ([sk(f"{GOM_BASE}/", "Winter tyres and snow chains with a rental car", f"{len(GOM_PAESI)} European countries this winter")] if GOM else [])
+        + ([sk(f"{SC_BASE}/", "Renting a scooter: is a car licence enough?", "Mopeds and 125 cc scooters, from the official texts")] if SC else [])
+        + ([sk(f"{BB_BASE}/", "Blue Badge abroad", "Where the UK Blue Badge is recognised in Europe (GOV.UK)"),
+            sk(BB_CARTE, "European Disability Card and Parking Card", "What changes and when (European Commission)")] if BB else [])
+        + ([sk(f"{TR_BASE}/", "Public transport rules by city", f"Fines, contactless cards and validation in {len(TR_LETTE)} cities")] if TR else []))
+    for nome_b, html_b in (("bagagli", bagagli), ("liquidi", liquidi), ("biglietti", biglietti), ("servizi", servizi), ("ingresso", ingresso), ("guida", guida)):
+        assert html_b.count("<a ") >= 2, f"home: il blocco {nome_b} ha meno di 2 schede"
     testata = f"""<div class="band"><div class="wrap band-in">
 <section class="hero">{h1_diviso(f"Before You Fly: passport validity, airport liquids rules, cabin bag sizes and EU entry checks ({ANNO})")}
 <p class="scope"><span class="pill">{ico("passport")}British passport checker</span><span>Passport rules from the UK government (FCDO), for British citizens.{"".join(f' {ESTERI[k]["agg"]} passport: <a href="{ESTERI[k]["base"]}/" style="color:var(--sign)">{len(VOCI[k])} destinations</a>.' for k in ESTERI if VOCI[k])}</span></p>
@@ -10485,27 +10416,24 @@ def home():
 {SEGNO_USATE}
 {AVVISO_PASS}
 {AD}
-<h2>Passport validity by destination</h2>
-<p>How long a British passport must be valid, and whether you need a visa, for {len(PAESI)} destinations in one table, with the date the FCDO last updated each page and a link to it: <a href="passport-validity/">passport validity and visa rules for every destination</a>.</p>
-<h2>Airports that allow up to 2 litres (official pages)</h2>
-<div class="griglia">{griglia_2l}</div>
-<p><a href="liquids/">All airports, including those that depend on the checkpoint</a></p>
-<h2>Cabin bag size by airline</h2>
-<p>The free bag you can take on board and when you pay for a cabin bag, from each airline's own page: <a href="cabin-bags/">{len(COMPAGNIE)} airlines in one table</a>, or <a href="cabin-bags/does-my-bag-fit/">check if your bag fits</a>.</p>
-<div class="griglia">{"".join(f'<a href="cabin-bags/{C["slug"]}/">{escape(C["nome"])}<small>{escape(misura_breve(borsa_gratis(C, "sotto") or borsa_gratis(C, "sopra")))} free</small></a>' for C in COMPAGNIE if C["slug"] in ("ryanair", "easyjet", "wizz-air", "jet2", "british-airways", "vueling", "lufthansa", "klm"))}</div>
-{home_srv()}
-{home_pat()}
-{home_ped()}
-{home_gom()}
-{home_big()}
-{home_fl()}
-{home_tr()}
-{home_tb()}
-{home_pet()}
-{home_da()}
-{home_bb()}
-{home_in()}
-{home_sc()}
+<h2>Cabin bags and luggage</h2>
+<p>The free bag you can take on board and when you pay for a cabin bag, from each airline's own page: <a href="cabin-bags/">{len(COMPAGNIE)} airlines in one table</a>, or <a href="cabin-bags/does-my-bag-fit/">check if your bag fits</a>. On trains: how many bags you can bring, the size limits and the fees for extra bags on {len(TB_LETTE)} train companies, from their own pages.</p>
+<div class="griglia">{bagagli}</div>
+<h2>Liquids at airport security: 100 ml or 2 litres?</h2>
+<p>What each airport's own page says about liquids in hand luggage, for {len(AER['aeroporti'])} airports plus the US and Canada rules, quoted with the date we read it: <a href="liquids/">all airports, including those that depend on the checkpoint</a>.</p>
+<div class="griglia">{liquidi}</div>
+<h2>When do tickets go on sale?</h2>
+<p>Ticket release dates, closing days and free days at {len(BIG_ATT)} major attractions, calculated from the official rules, with a calendar file for each: <a href="{BIG_BASE}/">all attractions in one table</a>.</p>
+<div class="griglia">{biglietti}</div>
+<h2>Is it available where you are going?</h2>
+<p>{escape(nomi_srv)} publish their own lists of countries. We copy them as published, with the source and the date: <a href="{SRV_BASE}/">every country and every service in one table</a>.</p>
+<div class="griglia">{servizi}</div>
+<h2>Passports, visas and entry rules</h2>
+<p>How long a British passport must be valid, and whether you need a visa, for {len(PAESI)} destinations in one table, with the date the FCDO last updated each page and a link to it; the same for Canadian and Australian passports from the Government of Canada and Smartraveller. For pets, the GOV.UK rules on the microchip, the rabies vaccination, the animal health certificate and the tapeworm treatment.</p>
+<div class="griglia">{ingresso}</div>
+<h2>Driving and getting around</h2>
+<p>What GOV.UK, the Government of Canada and Smartraveller say about driving in each country with a UK, Canadian or Australian licence, quoted with the date, and the official rules on tolls, winter tyres, scooters, parking with a Blue Badge and city transport.</p>
+<div class="griglia">{guida}</div>
 {it_home}
 {dati_json('tutti-dati', [dati_client(P) for P in PAESI])}"""
     pagina("", f"Before You Fly {ANNO}: Passport, Visas, Liquids, Cabin Bags, EES",
@@ -10660,7 +10588,7 @@ _f_vecchi = DATI / "vecchi_indirizzi.json"
 VECCHI = json.loads(_f_vecchi.read_text(encoding="utf-8")) if _f_vecchi.exists() else {"host": "", "percorsi": []}
 REGISTRO_LASTMOD = DATI / "lastmod.json"
 IMPRONTE = {}  # percorso -> impronta della pagina appena generata (prima dei blocchi)
-N_USATE_HOME, N_USATE_INDICE, MIN_USATE_INDICE, MAX_ENTRATA_CORRELATE, N_USATE_MOBILE = 30, 8, 5, 2, 12
+N_USATE_HOME, N_USATE_INDICE, MIN_USATE_INDICE, MAX_ENTRATA_CORRELATE, N_USATE_MOBILE = 12, 8, 5, 2, 12  # home: 12 dal 5/12/2026 (erano 30; studio AdSense, B9)
 _MESI_EN = "January|February|March|April|May|June|July|August|September|October|November|December"
 _DATE_RE = re.compile(rf"\b\d{{1,2}}(?:st|nd|rd|th)? (?:{_MESI_EN})(?: \d{{4}})?\b|\b(?:{_MESI_EN}) \d{{1,2}}(?:, \d{{4}})?\b|\b(?:{_MESI_EN}) \d{{4}}\b|\b\d{{4}}-\d{{2}}-\d{{2}}\b")
 M_INIZIO, M_FINE = "<!--date-mobili-->", "<!--/date-mobili-->"  # parti che scorrono con il calendario: fuori dall'impronta del lastmod

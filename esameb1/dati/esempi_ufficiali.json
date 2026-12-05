@@ -1,5 +1,5 @@
 {
- "_nota": "Pagine del 5/12/2026 (genera_ufficiali.py): /esempi/cils-b2/, /esempi/celi-3/, /esempi/plida-b2/, /esempi/cils-a2/, /esempi/celi-1/, /esempi/plida-a2/. Solo link e descrizione: i file restano sui siti degli enti. Stesso schema di dati/esempi_livelli.json. Tutte le fonti sono state lette il 5/12/2026 con un client semplice (campo «client»: nessun browser, nessun aggiramento di blocchi). CILS e PLIDA: ogni file è stato aperto (stato 200; i PDF e gli zip scaricati interi, PDF letti con pdftotext e pagine contate con pdfinfo, zip aperti per contare i file; degli MP3 solo l'intestazione). «modificato» = mese dell'ultima modifica sul server dell'ente; «etichetta_ente» = il nome del link nella pagina ufficiale. CELI: le pagine del CVCL (cvcl.unistrapg.it) sono state lette; i file che elencano stanno su www.unistrapg.it, che al client semplice dà un errore di certificato: fonte non usata, quindi i gruppi CELI hanno «link_diretti»: false, nessun indirizzo e nessuna dimensione; «file_attesi» = i nomi dei file che la pagina del CVCL deve ancora linkare. Le frasi in «citazioni» e i file li ricontrolla raccolta/esempi_ufficiali.py (con --salva porta «verificato_il» a oggi).",
+ "_nota": "Pagine del 5/12/2026 (genera_ufficiali.py): /esempi/cils-b2/, /esempi/celi-3/, /esempi/plida-b2/, /esempi/cils-a2/, /esempi/celi-1/, /esempi/plida-a2/. Solo link e descrizione: i file restano sui siti degli enti. Stesso schema di dati/esempi_livelli.json. Tutte le fonti sono state lette il 5/12/2026 con un client semplice (campo «client»: nessun browser, nessun aggiramento di blocchi). CILS e PLIDA: ogni file è stato aperto (stato 200; i PDF e gli zip scaricati interi, PDF letti con pdftotext e pagine contate con pdfinfo, zip aperti per contare i file; degli MP3 solo l'intestazione). «modificato» = mese dell'ultima modifica sul server dell'ente; «etichetta_ente» = il nome del link nella pagina ufficiale. CELI: le pagine del CVCL (cvcl.unistrapg.it) sono state lette; i file che elencano stanno su www.unistrapg.it, che al client semplice dà un errore di certificato: fonte non usata, quindi i gruppi CELI hanno «link_diretti»: false, nessun indirizzo e nessuna dimensione; «file_attesi» = i nomi dei file che la pagina del CVCL deve ancora linkare. Le frasi in «citazioni» e i file li ricontrolla raccolta/esempi_ufficiali.py (con --salva porta «verificato_il» a oggi). Fonte «plida_faq» (5/12/2026): la pagina delle FAQ PLIDA scrive il testo nel browser; il client semplice lo legge dall'indirizzo «elenco», da cui la pagina stessa lo prende (campo «testo_da»: «elenco», stato 200, nessun aggiramento).",
  "verificato_il": "2026-12-05",
  "client": "Python-urllib/3 (client semplice, nessun browser)",
  "fonti": {
@@ -63,6 +63,12 @@
   "plida_a2_quaderno": {
    "nome": "PLIDA, «Quaderno delle specifiche PLIDA A2» (PDF, seconda edizione)",
    "url": "https://cms.plida.dante.global/wp-content/uploads/2026/10/Quaderno-delle-specifiche-PLIDA-A2.pdf"
+  },
+  "plida_faq": {
+   "nome": "PLIDA (Società Dante Alighieri), «FAQ»",
+   "url": "https://plida.dante.global/it/faq/",
+   "elenco": "https://cms.plida.dante.global/it/faq/",
+   "testo_da": "elenco"
   },
   "celi_generici": {
    "nome": "CVCL, Università per Stranieri di Perugia, «Esami CELI generici»",
@@ -410,6 +416,186 @@
   {
    "fonte": "celi_regolamento",
    "testo": "Competenza Linguistica -a partire dal CELI 3-"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "è in grado di comprendere le idee fondamentali di testi complessi su argomenti sia concreti sia astratti"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "chi risponde correttamente alle domande più difficili ottiene più punti"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "I punti disponibili sono 30 in tutto; per superare la prova bisogna ottenere 18 punti."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "registrazioni tratte da tv, radio, internet, ecc."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "4 monologhi su uno stesso argomento"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "I testi della prova Leggere sono tutti autentici."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "incastro di paragrafi"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "scrittura guidata di un testo informativo/espositivo"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "scrittura guidata di un testo argomentativo"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "il candidato sceglie fra due tracce"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "una parte di presentazione, una di interazione e una di monologo"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "Solo la seconda e la terza parte della prova vengono valutate."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "i due candidati devono accordarsi per trovare una soluzione a un problema, risolvere un conflitto o superare una divergenza di opinioni"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "Alla fine del monologo il candidato risponde a una domanda dell’intervistatore."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "minimo 3 / massimo 4 minuti + 3 minuti di preparazione"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "a convegni e seminari di studio"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "all’università"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "Lezioni universitarie"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "inferiore a quanto richiesto nelle istruzioni"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "Scrivi su un sito rivolto ai giovani."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "Esempio di prova realizzata (B2 di fascia bassa)"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "riesce a comprendere frasi isolate ed espressioni di uso frequente relative ad ambiti di immediata rilevanza"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Il valore di ogni risposta esatta è segnato all’inizio di ogni parte."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Ogni risposta errata, omessa o doppia vale 0 punti."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "copioni registrati in studio da attori professionisti"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "6 brevi dialoghi con narrazioni, istruzioni, transazioni e scambi di argomento quotidiano"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "test a scelta multipla con 3 opzioni rappresentate da disegni"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "messaggi vocali"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "La percentuale di semplificazione non supera in ogni caso il 10%."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Scrittura guidata di e-mail o messaggi di vario tipo."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Scrittura guidata di un’e-mail di tipo descrittivo/narrativo."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "una parte di presentazione, una di interazione e una di intervista"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Il candidato si presenta brevemente, aiutato dall’intervistatore e da un supporto grafico e testuale."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "si mettono d’accordo su come organizzare una festa"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Il candidato sceglie uno dei temi proposti e risponde alle domande dell’intervistatore"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Un tuo amico/una tua amica è ospite da te per alcuni giorni."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "in uffici pubblici (municipi, prefetture, questura, ecc.)"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "al mercato e in negozi di generi alimentari"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Esempio di prova realizzata (A2 appena raggiunto)"
+  },
+  {
+   "fonte": "plida_faq",
+   "testo": "I Certificati PLIDA possono essere presentati per:"
+  },
+  {
+   "fonte": "plida_faq",
+   "testo": "richiedere il visto di studio (PLIDA B2)"
+  },
+  {
+   "fonte": "plida_faq",
+   "testo": "iscriversi all’Università (PLIDA B2 o C1)"
+  },
+  {
+   "fonte": "plida_faq",
+   "testo": "richiedere il permesso di soggiorno UE (PLIDA A2)"
+  },
+  {
+   "fonte": "plida_faq",
+   "testo": "Iscriviti all’esame PLIDA A2 inItalia in un Centro d’esame PLIDA."
+  },
+  {
+   "fonte": "plida_faq",
+   "testo": "Il certificato PLIDA A2 è valido per richiedere il Permesso di Soggiorno UE."
   }
  ],
  "gruppi": {

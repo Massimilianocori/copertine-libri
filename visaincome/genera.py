@@ -29,19 +29,19 @@ URL_SITO = "https://visaincomechecker.com"  # unico punto da cambiare se il nome
 GOOGLE_VERIFICA = "btXTQU_vAoe1K9f3q-43GisAXTiyKQCYcShozNhrAgI"  # Search Console (stesso account degli altri siti), 10/10/2026: non rimuoverlo
 GOOGLE_VERIFICA_DOMINIO = "qB_YZr2c7yjaosimJuzFZjSgZGaL6fx2Fcc0KUidrRA"  # Search Console, proprietà https://visaincomechecker.com (8/11/2026): non rimuoverlo
 
-ALTRI_SITI = [  # blocco "Other useful tools for your trip" in fondo a ogni pagina (URL dai genera.py dei rispettivi siti)
+ALTRI_SITI = [  # dal 5/12/2026 solo nella frase della pagina About (riga_altri): nessun link nel piè di pagina (URL dai genera.py dei rispettivi siti)
     ("https://italy-strikes-today.netlify.app/", "Italy Strikes Today", "Transport strikes in Italy today and tomorrow, from the official register"),
     ("https://tourist-tax-calculator.netlify.app/", "Tourist Tax Calculator", "City tax per night in 200+ European destinations"),
     ("https://before-you-fly.com/", "Before You Fly", "Passport validity, airport liquid rules, cabin bag sizes"),
 ]
 
 
-def blocco_altri(voci, titolo):
-    """Blocco "Other useful tools for your trip" in fondo a ogni pagina (stesso modello di esameb1/esamidistato): un titolo piccolo e una riga
-    per sito. Link normali (nessun nofollow), rel="noopener", mai a questo sito."""
-    assert not any(u.startswith(URL_SITO) for u, _, _ in voci), "il blocco altri siti non deve linkare questo sito"
-    li = "".join(f'<li><a href="{u}" rel="noopener">{escape(n)}</a> — {escape(d)}</li>' for u, n, d in voci)
-    return f'<div class="f-altri"><h2>{escape(titolo)}</h2><ul>{li}</ul></div>'
+def riga_altri(voci):
+    """5/12/2026 (studio AdSense, V9): il blocco "Other useful tools for your trip" è uscito dal piè di pagina di tutte le pagine.
+    Resta una sola frase nella pagina About (chi gestisce il sito), con link normali, mai a questo sito."""
+    assert not any(u.startswith(URL_SITO) for u, _, _ in voci), "la riga degli altri siti non deve linkare questo sito"
+    nomi = [f'<a href="{u}" rel="noopener">{escape(n)}</a>' for u, n, _ in voci]
+    return "The same person also runs " + ", ".join(nomi[:-1]) + " and " + nomi[-1] + "."
 
 # Contatore visite GoatCounter, account condiviso "rete-siti" della rete (nessun cookie, nessun dato personale conservato).
 # Il percorso inviato comprende l'host (location.host + percorso), così nel cruscotto https://rete-siti.goatcounter.com
@@ -687,11 +687,6 @@ footer strong{color:var(--on-navy)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:4px 0 12px}
 footer .f-base{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:16px;font-size:.82rem;max-width:none}
-footer .f-altri{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:18px}
-footer .f-altri h2{margin:0 0 10px}
-footer .f-altri ul{gap:6px}
-footer .f-altri li{max-width:660px}
-footer .f-altri a{font-weight:600}
 @media (max-width:880px){.calc-grid{grid-template-columns:1fr}.calc-out{border-left:0;border-top:1px solid var(--line)}.band-deco{display:none}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1020px){nav.menu{display:none}.nav-m{display:block}}
 @media (max-width:760px){nav.menu{display:none}.nav-m{display:block}header.top .wrap{min-height:60px}
@@ -1031,7 +1026,6 @@ def piede_en(rel):
 <h2>Explore</h2>
 <ul><li><a href="{rel}visa-refusal-rates/">Visa refusal rates</a></li><li><a href="{rel}schengen-visa-from-uk/">Schengen visa from the UK</a></li><li><a href="{rel}schengen-visa-from-dubai/">Schengen visa from Dubai (UAE)</a></li><li><a href="{rel}moved-to/">Who moved where (by nationality)</a></li><li><a href="{rel}uk-english-test/">UK visa English tests (SELT)</a></li><li><a href="{rel}thailand-dtv-visa/">Thailand DTV visa by embassy</a></li><li><a href="{rel}us-opt/">US OPT and STEM OPT: fees and deadlines</a></li><li><a href="{rel}uk-graduate-visa/">UK Graduate visa: 2 years or 18 months</a></li><li><a href="{rel}mexico-residency/">Mexico residency: fees and income by consulate</a></li><li><a href="{rel}study-in-italy/">Study in Italy: visa funds and DSU scholarships</a></li><li><a href="{rel}italy-7-percent-flat-tax/">Italy 7% flat tax for foreign pensioners</a></li><li><a href="{rel}about/">About</a></li><li><a href="{rel}how-it-works/">How it works and sources</a></li><li><a href="{rel}contact/">Contact</a></li><li><a href="{rel}privacy.html">Privacy</a></li><li><a href="{rel}contact/?ref=spotted-a-change">Spotted a change? Tell us</a></li></ul>
 </div></div>
-{blocco_altri(ALTRI_SITI, "Other useful tools for your trip")}
 <p class="f-base">Official sources only · the calculator runs in your browser · links marked "Affiliate" may earn us a commission.</p>
 </div></footer>"""
 
@@ -1499,7 +1493,7 @@ CSS_PIU = (".piu{margin:26px 0 8px}.piu h2{margin:0 0 12px}"
            ".piu a{font-weight:600;overflow-wrap:anywhere}"
            "@media(max-width:600px){.piu ul{gap:4px}.piu li{padding:5px 0 5px 12px;font-size:.95rem}}")
 _RE_PIU = re.compile(r"\n?<!--piu-usate-->.*?<!--/piu-usate-->", re.S)
-N_PIU_HOME = 24          # pagine nel blocco della home
+N_PIU_HOME = 12          # pagine nel blocco della home (24 fino al 5/12/2026: home in 4 blocchi, studio AdSense V7)
 N_PIU_SEZ = 8            # al massimo, nel blocco di un indice di sezione
 MIN_PIU_SEZ = 5          # un indice di sezione ha il blocco solo se almeno 5 pagine della sezione hanno 2 o più visite
 MIN_VISITE_PIU_SEZ = 2
@@ -2045,6 +2039,60 @@ def home():
         gruppi.append(f'<a href="country/{slug}/"><span class="ic f">{bandiera(nome)}</span><span>{escape(nome)}<small>{len(pp)} visa{"s" if len(pp) > 1 else ""}</small></span></a>')
     lista = "".join(scheda(p) for p in PROG)
     cat = "".join(f'<li><span class="ic">{ico(i)}</span><strong>{t}</strong>{e}</li>' for i, t, e in CAT_HOME)
+    # 5/12/2026 (studio AdSense, V7): la home ha 4 blocchi (reddito; rifiuti; dopo il visto; studio e lavoro) al posto di 24 titoli.
+    # Ogni scheda porta all'indice di una sezione o a una pagina in indice, con una cifra o un fatto già scritto nella pagina di arrivo.
+    def sk(href, icona, titolo, piccolo, attr=""):
+        return f'<a href="{href}"{attr}><span class="ic">{ico(icona)}</span><span>{titolo}<small>{piccolo}</small></span></a>'
+    paese_unico = "".join(f' · <a href="country/{slug}/">Visa income requirements in {escape(nome)}</a>' for slug, nome in PAESI.items()
+                          if f"country/{slug}/" not in TOLTE) if len(gruppi) == 1 else ""
+    altre_soglie = "".join([
+        sk(SEZ_MX, "wallet", "Mexico residency: fees and income by consulate", f"Temporary residency: net income above {mxn(pesos_uma(GIORNI_MX['tr'][0]))} a month"),
+        sk(f"{SEZ_MX}income-requirements/", "coins", "Mexico residency income requirements", "The amount each consulate publishes in its own currency"),
+        sk(SEZ_DTV, "passport", "Thailand DTV visa: all embassies", "Valid 5 years, up to 180 days per entry; the fee changes by embassy"),
+        sk(f"{SEZ_DTV}proof-of-funds/", "wallet", "Thailand DTV proof of funds", "Savings of 500,000 baht: what the embassies ask you to show"),
+        sk(SEZ_F7, "sun", "Italy 7% flat tax for foreign pensioners", f"Towns of up to {intero(SOGLIA_F7)} inhabitants, ten years"),
+        sk(perc_ee("es", "hub"), "globe", "¿Cuánto dinero necesito para entrar a Europa?", "In Spanish: the money each Schengen country asks at the border", ' lang="es" hreflang="es"'),
+        sk(perc_ee("pt", "hub"), "globe", "Quanto dinheiro preciso para entrar na Europa?", "In Portuguese: the same table, with a calculator by days and people", ' lang="pt" hreflang="pt"'),
+        sk("es/visados/", "list", "Visados de larga duración por nacionalidad", "In Spanish: consulate fee in local currency", ' lang="es" hreflang="es"'),
+        sk("pt/vistos/", "list", "Vistos de longa duração para brasileiros", "In Portuguese: consulate fee in local currency", ' lang="pt" hreflang="pt"'),
+    ])
+    rifiuti_indici = "".join([
+        sk(SEZ, "list", "Schengen visa rejection rates by country", f"By destination, consulate and country of application, {A1}"),
+        sk(f"{SEZ}uk/", "list", "UK visa refusal rates by nationality", f"Home Office figures to {trimestre_testo(TRIM[-1])}"),
+        sk(SEZ_AU, "list", "Australia visa refusal rate by nationality", "Student and visitor visas, Department of Home Affairs"),
+        sk(SEZ_CA, "list", "Canada visa approval rate by country", "Temporary resident applications, IRCC monthly files"),
+        sk(SEZ_NZ, "list", "New Zealand visa decline rate by nationality", "Visitor, student and work visas, Immigration New Zealand"),
+        sk(RES["UNITED KINGDOM"]["sez"], "passport", "Schengen visa from the UK", f"{pct(tasso(tot_sr('UNITED KINGDOM')))} not issued by consulates in the UK in {A1}"),
+        sk(RES["UNITED ARAB EMIRATES"]["sez"], "passport", "Schengen visa from Dubai (UAE)", f"{pct(tasso(tot_sr('UNITED ARAB EMIRATES')))} not issued by consulates in the UAE in {A1}"),
+        sk(PERC_ANC, "user", "UK Ancestry visa by nationality", f"{intero(anc_tot(ANC_A1)[2])} issued and {intero(anc_tot(ANC_A1)[3])} refused in {ANC_A1}"),
+    ])
+    rifiuti_paesi = "".join(sk(f"{SEZ}{SLUG_RIF[p]}/", "passport", escape(nome_paese(p)), f"Schengen: {pct(tasso(PER_PAESE[A1][p]))} not issued in {A1}")
+                            for p in ("INDIA", "NIGERIA", "PAKISTAN", "MOROCCO", "TÜRKIYE", "PHILIPPINES", "GHANA", "BANGLADESH"))
+    dopo = "".join(
+        [sk(SEZ_SELT, "check", "UK visa English tests: levels and test centres", f"A1 for a first spouse visa, B1 for settlement and citizenship, B2 for settlement from {data_lunga(DATA_B2)}")]
+        + [sk(f"{SEZ_SELT}{SLUG_SELT[x]}/", "check", f"UK visa English test in {escape(NOMI_PAESI_SELT.get(x, x))}", "Approved test centres, addresses and providers")
+           for x in ("London", "India", "Pakistan") if x in CITTA_PAG + PAESI_PAG]
+        + [sk(SEZ_CER, "calendar", "Citizenship ceremony wait times by council", f"{len(RIGHE_CER)} Australian council areas, figures of {data_lunga(AL_CER)}"),
+           sk(SEZ_TEMPI_CER, "calendar", "Australian citizenship processing time", "Official processing times for the whole application")]
+        + [sk(SEZ_TR, "globe", f"Who moved where: all {len(NAZ_TR)} nationalities", f"Permits and visas issued in Europe, Canada and the UK, {Y1}")]
+        + [sk(f"{SEZ_TR}{NAZ_TR[c][0]}/", "globe", f"How many {escape(NAZ_TR[c][1])} moved to Europe", f"{intero(riga_eu(c, 'EU27_2020', Y1)[0])} first permits in the EU in {Y1}")
+           for c in ("US", "UK", "IN", "PK", "NG")])
+    studio_lavoro = "".join([
+        sk(SEZ_H1, "calc", "H-1B wage level calculator", f"{len(OCC_TUTTE_H1)} occupations in {len(AREE_H1)} US areas, wages for July 2026 to June 2027"),
+        sk(PERC_ODDS_H1, "calc", "H-1B lottery odds by wage level", "Level I enters once, Level IV four times"),
+        sk(SEZ_OPT, "calendar", "US OPT and STEM OPT: fees and deadlines", f"File from {vo('finestra')['prima']} days before to {vo('finestra')['dopo']} days after your program end date"),
+        sk(SEZ_GRAD, "calendar", "UK Graduate visa", "2 years if you apply by 31 December 2026, then 18 months"),
+        sk(SEZ_IT, "coins", "Study in Italy 2026/27", f"Full DSU scholarship off campus: national minimum {eur(LIT['dsu_fs'])}"),
+        sk(f"{SEZ_IT}student-visa-funds/", "coins", "Italy student visa bank balance", f"{eur(LIT['mezzi'])} a year for 2026/27"),
+        sk(f"{SEZ_IT}isee-parificato/", "calc", "ISEE parificato 2026/27", "Formula, documents and calculator"),
+        sk(SEZ_TU, "list", "Top university visas: HPI, TTPS and J-Find", f"{len(UNI_TU)} universities on at least one of the three lists"),
+        sk(perc_lista_tu("j-find"), "list", "J-Find visa university list", f"{len(LISTE_TU['j-find']['voci'])} universities on Japan's list"),
+        sk(SEZ_INF, "user", "Nurses trained abroad: all countries", f"{intero(NMC_I['subtotali']['International sub-total'][-1])} on the UK register trained outside the UK"),
+        sk(SEZ_TF, "briefcase", "Teach English abroad: all countries", f"Visa, degree and pay rules in {len(PAG_TF)} countries"),
+        sk(SEZ_AV_CALC, "calc", "Australia PR points calculator", "Skilled visas, subclass 189, 190 and 491"),
+        sk(SEZ_AV_TAR, "coins", f"Australia visa fees {ANNO_FIN_AV}", f"{aud(base_av('600'))} Visitor, {aud(base_av('500'))} Student, {aud(base_av('189'))} Skilled Independent"),
+        sk(SEZ_AV, "passport", "All Australian visas", "Points, fees and requirements from the Migration Regulations 1994"),
+    ])
     testata = f"""<div class="band"><div class="wrap band-in">{DECO}
 <section class="hero">{h1_diviso(f"Visa income checker {ANNO}: how much income do you need for a digital nomad, retirement or work visa?")}
 <p class="sub">The official minimum for {len(PROG)} visas in {len(PAESI)} countries, for you and your family, in your currency.</p>
@@ -2054,68 +2102,24 @@ def home():
     corpo = f"""{AVVISO}
 {AD}
 {SEGNA_PIU}
-<h2>What the checker covers</h2>
+<h2>How much income each visa asks for</h2>
 <p class="lead">The official minimum income for {len(PROG)} visas and permits in {len(PAESI)} countries, calculated from the official base (minimum wage, IPREM, average salary, legal salary thresholds) for you and each family member, and converted into your currency with the latest European Central Bank reference rates.</p>
 <ul class="cat">{cat}</ul>
-<h2>All visas</h2>
 <div class="griglia">{lista}</div>
-{f'<h2>Countries</h2>{chr(10)}<div class="griglia">{"".join(gruppi)}</div>{chr(10)}' if len(gruppi) > 1 else ""}<h2>Compare</h2>
-<p><a href="digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {ANNO}</a> (with passive income visas) · <a href="work-visa-salary-thresholds/">EU Blue Card and work visa salary thresholds {ANNO}</a> · <a href="{SEZ}">Visa refusal rates {A1}</a></p>
+<p>Side by side: <a href="digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {ANNO}</a> (with passive income visas) · <a href="work-visa-salary-thresholds/">EU Blue Card and work visa salary thresholds {ANNO}</a>{paese_unico}</p>
+<h3>Income and money rules outside the calculator</h3>
+<div class="griglia">{altre_soglie}</div>
 <h2>Visa refusal rates</h2>
-<p class="lead">How many visa applications are refused? Official {A1} Schengen figures by destination, by consulate and by the country where you apply, and UK refusal rates by nationality to {trimestre_testo(TRIM[-1])}.</p>
-<div class="griglia">{''.join(f'<a href="{SEZ}{SLUG_RIF[p]}/"><span class="ic">{ico("passport")}</span><span>{escape(nome_paese(p))}<small>Schengen: {pct(tasso(PER_PAESE[A1][p]))} not issued in {A1}</small></span></a>' for p in ("INDIA", "NIGERIA", "PAKISTAN", "MOROCCO", "TÜRKIYE", "PHILIPPINES", "GHANA", "BANGLADESH"))}</div>
-<p><a href="{SEZ}">Schengen visa rejection rates by country</a> · <a href="{SEZ}uk/">UK visa refusal rates by nationality</a></p>
-<h2>Schengen visa from the UK or Dubai</h2>
-<p class="lead">Living in the UK or the UAE on a passport that needs a visa? In {A1}, Schengen consulates in the United Kingdom did not issue {pct(tasso(tot_sr("UNITED KINGDOM")))} of the applications they decided, and those in the United Arab Emirates {pct(tasso(tot_sr("UNITED ARAB EMIRATES")))} (European Commission). Country by country: refusal rate at the consulates where you live, the €{TASSA_SR} fee in pounds or dirhams, the €{COPERTURA_SR:,} insurance and the money to show.</p>
-<p><a href="{RES["UNITED KINGDOM"]["sez"]}">Schengen visa from the UK</a> · {" · ".join(f'<a href="{RES["UNITED KINGDOM"]["sez"]}{SLUG_STATO[s]}/">{escape(s)}</a>' for s in ("France", "Spain", "Italy", "Germany", "Netherlands") if s in SR_PAG["UNITED KINGDOM"])} · <a href="{RES["UNITED ARAB EMIRATES"]["sez"]}">Schengen visa from Dubai</a> · {" · ".join(f'<a href="{RES["UNITED ARAB EMIRATES"]["sez"]}{SLUG_STATO[s]}/">{escape(s)}</a>' for s in ("Germany", "France", "Italy", "Switzerland", "Netherlands") if s in SR_PAG["UNITED ARAB EMIRATES"])}</p>
-<h2>Who moved where in {Y1}</h2>
-<p class="lead">How many Americans, British people, Indians and others moved to Europe, Canada and the UK in {Y1}: official first residence permits by country and reason (Eurostat, updated {data_lunga(F_ES["aggiornato_il"])}), new permanent residents of Canada and UK visas granted.</p>
-<div class="griglia">{''.join(f'<a href="{SEZ_TR}{NAZ_TR[c][0]}/"><span class="ic">{ico("globe")}</span><span>How many {escape(NAZ_TR[c][1])} moved to Europe<small>{intero(riga_eu(c, "EU27_2020", Y1)[0])} first permits in the EU in {Y1}</small></span></a>' for c in ("US", "UK", "CA", "AU", "IN", "PK", "NG", "PH"))}</div>
-<p><a href="{SEZ_TR}">Who moved where: all {len(NAZ_TR)} nationalities</a></p>
-<h2>UK visa English tests (SELT)</h2>
-<p class="lead">Which English level each UK visa needs (A1 for a first spouse visa, B1 for settlement and citizenship, B2 for settlement from {data_lunga(DATA_B2)}) and the {intero(len(CENTRI_UK))} approved test centres in the UK and {intero(len(CENTRI_EST))} abroad (Home Office lists of {data_lunga(DATA_ELENCO)}).</p>
-<p><a href="{SEZ_SELT}">UK visa English tests: levels and test centres</a> · {" · ".join(f'<a href="{SEZ_SELT}{SLUG_SELT[x]}/">{escape(NOMI_PAESI_SELT.get(x, x))}</a>' for x in ("London", "Birmingham", "Manchester", "Pakistan", "India", "Nigeria") if x in CITTA_PAG + PAESI_PAG)}</p>
-<h2>Thailand DTV visa: fee, requirements and duration</h2>
-<p class="lead">The DTV is valid for 5 years with stays of up to 180 days per entry, but the fee and who can apply change from one Thai embassy to another: {costo_dtv(next(L for L in LET_DTV if L["id"] == "vientiane")["costo"])} in Vientiane, {costo_dtv(next(L for L in LET_DTV if L["id"] == "london")["costo"])} in London, {costo_dtv(next(L for L in LET_DTV if L["id"] == "washington-dc")["costo"])} in Washington (official pages read on {data_lunga(LETTO_DTV)}), and since 31 August 2026 you apply where you live permanently.</p>
-<p><a href="{SEZ_DTV}">Thailand DTV visa: all embassies</a> · {" · ".join(f'<a href="{SEZ_DTV}{L["id"]}/">{escape(L["sede"])}</a>' for L in PAG_DTV if L["id"] in ("london", "ho-chi-minh-city", "vientiane", "kuala-lumpur", "singapore", "new-delhi"))}</p>
-<p><a href="{SEZ_DTV}fee/">DTV fee at each embassy</a> · <a href="{SEZ_DTV}requirements/">DTV requirements</a> · <a href="{SEZ_DTV}duration-and-extension/">Duration and extension</a> · <a href="{SEZ_DTV}soft-power-activities/">Soft power activities</a> · <a href="{SEZ_DTV}proof-of-funds/">Proof of funds</a> · <a href="{SEZ_DTV}dtv-vs-ltr-elite-retirement/">DTV vs LTR and other visas</a></p>
-<h2>Students: US OPT and the UK Graduate visa</h2>
-<p class="lead">OPT and the STEM OPT extension cost {usd(vo("tassa_online"))} online or {usd(vo("tassa_carta"))} on paper (Form I-765), and you file from {vo("finestra")["prima"]} days before to {vo("finestra")["dopo"]} days after your program end date (USCIS, read on {data_lunga(LETTO_OPT)}). The UK Graduate visa lasts 2 years if you apply by 31 December 2026 and 18 months from 1 January 2027 (GOV.UK, read on {data_lunga(LETTO_GRAD)}).</p>
-<p><a href="{SEZ_OPT}">US OPT and STEM OPT: fees and deadlines</a> · <a href="{SEZ_OPT}opt-application-deadline-calculator/">OPT deadline calculator</a> · <a href="{SEZ_OPT}opt-unemployment-days/">OPT unemployment days</a> · <a href="{SEZ_GRAD}">UK Graduate visa</a> · <a href="{SEZ_GRAD}18-months/">Graduate visa 18 months</a> · <a href="{SEZ_GRAD}cost/">Graduate visa cost</a></p>
-<h2>Mexico residency by consulate</h2>
-<p class="lead">A Mexican temporary resident card costs {mxn(TASSE_MX["1"][1])} for up to one year in {ANNO} (Diario Oficial, read on {data_lunga(LETTO_MX)}), and the visa asks for a net income above {mxn(pesos_uma(GIORNI_MX["tr"][0]))} a month, which each consulate publishes in its own currency.</p>
-<p><a href="{SEZ_MX}">Mexico residency: fees and income by consulate</a> · <a href="{SEZ_MX}income-requirements/">Income requirements</a> · <a href="{SEZ_MX}fees/">Fees {ANNO}</a> · {" · ".join(f'<a href="{SEZ_MX}{C["id"]}/">{escape(C["sede"])}</a>' for C in CONS_MX if C["id"] in ("new-york", "las-vegas", "san-diego", "london", "vancouver"))}</p>
-<h2>Study in Italy: visa funds and DSU scholarships</h2>
-<p class="lead">The Italian student visa for 2026/27 asks for {eur(LIT["mezzi"])} a year (Ministry of University and Research procedures, read on {data_lunga(LETTO_IT)}), and the national minimum for a full DSU scholarship for an off-campus student is {eur(LIT["dsu_fs"])}; each regional call sets its own ISEE limit (up to {eur(LIT["isee_max"])}) and pays less, down to half, to families in the upper part of the range.</p>
-<p><a href="{SEZ_IT}">Study in Italy 2026/27</a> · <a href="{SEZ_IT}student-visa-funds/">Visa bank balance</a> · <a href="{SEZ_IT}isee-parificato/">ISEE parificato</a> · <a href="{SEZ_IT}dsu-scholarship-deadlines/">DSU deadlines</a> · {" · ".join(f'<a href="{SEZ_IT}{E["id"]}/">{escape(E["nome"])}</a>' for E in ENTI_IT if E["id"] in ("university-of-milan", "politecnico-di-milano", "disco-lazio", "er-go", "university-of-padua"))}</p>
-<h2>Italy 7% flat tax for foreign pensioners</h2>
-<p class="lead">A person with a foreign pension who moves to a town of up to {intero(SOGLIA_F7)} inhabitants in southern Italy or in the earthquake areas can pay 7% on foreign income for ten years (article 24-ter of the income tax code, read on {data_lunga(LETTO_F7)}). Check any town against ISTAT's population figure for the year that counts.</p>
-<p><a href="{SEZ_F7}">Italy 7% flat tax: rules and town check</a> · <a href="{SEZ_F7}regions/">7% tax regions and earthquake towns</a></p>
-<h2>Australia visas: points, fees and requirements</h2>
-<p class="lead">Add up your points for the Australian skilled visas (subclass 189, 190 and 491) with the rows of the official points table, and see the visa application charges set from {data_lunga(DAL_AV)}: {aud(base_av("600"))} for a Visitor visa, {aud(base_av("500"))} for a Student visa, {aud(base_av("189"))} for a Skilled Independent visa (Migration Regulations 1994, read on {data_lunga(LETTO_AV)}).</p>
-<p><a href="{SEZ_AV_CALC}">Australia PR points calculator</a> · <a href="{SEZ_AV_TAR}">Australia visa fees {ANNO_FIN_AV}</a> · <a href="{SEZ_AV}">All Australian visas</a> · {" · ".join(f'<a href="{perc_av(v)}">{escape(v["nome"])}</a>' for v in PAG_AV)}</p>
-<h2>Teach English abroad: visa and salary rules by country</h2>
-<p class="lead">What official pages say about teaching English in {len(PAG_TF)} countries: visa, degree, criminal record check, whether a TEFL certificate is required in writing, and the pay where an official source states it. Japan's JET Program publishes {yen(JET_Y1)} before tax for the first year (as of {JET_AL}); Spain's language assistant programme {ES_MIN} to {ES_MAX} euros a month. Sources read on {data_lunga(LETTO_TF)}.</p>
-<p><a href="{SEZ_TF}">Teach English abroad: all countries</a> · {" · ".join(f'<a href="{perc_tf(v)}">{escape(v["nome"])}</a>' for v in PAG_TF if not fuori_indice(perc_tf(v)))}</p>
-<h2>Australian citizenship ceremony wait times</h2>
-<p class="lead">On {data_lunga(AL_CER)}, {intero(media_cer(RIGHE_CER)[0])} people approved for Australian citizenship were waiting for a ceremony in {len(RIGHE_CER)} council areas (Department of Home Affairs, published {data_lunga(PUB_CER)}). Search your council, and see the official processing times for the whole application.</p>
-<p><a href="{SEZ_CER}">Citizenship ceremony wait times by council</a> · <a href="{SEZ_TEMPI_CER}">Australian citizenship processing time</a> · {" · ".join(f'<a href="{SEZ_CER}{SLUG_CER[r[0]]}/">{escape(nome_cer(r, True))}</a>' for r in PAG_CER[:6])}</p>
-<h2>Nurses trained abroad in the UK and Ireland</h2>
-<p class="lead">On {data_lunga(NMC_D[-1])}, {intero(NMC_I["subtotali"]["International sub-total"][-1])} people on the UK's nursing and midwifery register trained outside the UK (NMC), and {intero(IE_I["estero"][IE_A1])} nurses practising in Ireland at the end of {IE_A1} first qualified abroad (Department of Health). Country by country, with Health and Care Worker visas, the red list and NMC fees.</p>
-<p><a href="{SEZ_INF}">Nurses trained abroad: all countries</a> · {" · ".join(f'<a href="{SEZ_INF}{PAESI_INF[p][0]}/">{escape(p)}</a>' for p in PAG_INF[:6])} · <a href="{SEZ_INF}red-list/">Red list countries</a> · <a href="{SEZ_INF}nmc-registration-cost/">NMC fees</a></p>
-<h2>UK Ancestry visa by nationality</h2>
-<p class="lead">In {ANC_A1} the Home Office issued {intero(anc_tot(ANC_A1)[2])} UK Ancestry visas and refused {intero(anc_tot(ANC_A1)[3])}; South Africans got the most ({intero(anc("South Africa", ANC_A1)[2])}).</p>
-<p><a href="{PERC_ANC}">UK Ancestry visa: issued and refused by nationality since {ANC_ANNI[0]}</a></p>
-<h2>Top university visas: HPI, TTPS and J-Find lists</h2>
-<p class="lead">{len(UNI_TU)} universities are on at least one of three official lists for graduates: the UK's High Potential Individual list {ANNI_HPI[-1]} ({len(LISTE_TU[HPI1]["voci"])}), Hong Kong's Top Talent Pass Scheme list ({len(LISTE_TU["ttps"]["voci"])}) and Japan's J-Find list ({len(LISTE_TU["j-find"]["voci"])}) (read on {data_lunga(LETTO_TU)}). Check your university and the year of your degree.</p>
-<p><a href="{SEZ_TU}">HPI, TTPS and J-Find compared</a> · <a href="{perc_lista_tu(HPI1)}">HPI university list {ANNI_HPI[-1]}</a> · <a href="{perc_lista_tu("ttps")}">TTPS university list</a> · <a href="{perc_lista_tu("j-find")}">J-Find university list</a> · {" · ".join(f'<a href="{perc_paese_tu(p)}">{n}</a>' for p, n in (("India", "Indian universities"), ("United States", "US universities")) if not fuori_indice(perc_paese_tu(p)))}</p>
-<h2>H-1B wage level and the weighted lottery</h2>
-<p class="lead">Since {data_lunga(FRH["regola"]["effective_on"])} the H-1B lottery enters each person 1 to 4 times by wage level (Level I once, Level IV four times). Check the level of a salary for {len(OCC_TUTTE_H1)} occupations in all {len(AREE_H1)} US areas with the Department of Labor wages for July 2026 to June 2027 (read on {data_lunga(LETTO_H1)}).</p>
-<p><a href="{SEZ_H1}">H-1B wage level calculator</a> · <a href="{PERC_ODDS_H1}">H-1B lottery odds by wage level</a> · <a href="{perc_occ_h1("15-1252")}">Software developers</a> · <a href="{perc_occ_h1("15-2051")}">Data scientists</a> · <a href="{perc_coppia_h1("15-1252", "41940")}">Software developers in San Jose</a> · <a href="{perc_coppia_h1("15-1252", "42660")}">Software developers in Seattle</a></p>
-<h2>In Spanish and Portuguese: how much money to enter Europe</h2>
-<p class="lead">For travellers from Latin America and Brazil: the minimum money each Schengen country asks at the border (European Commission table of {data_lunga(DATA_RIF_EE)}), with a calculator by days and people, the entry conditions, Spain's invitation letter, travel insurance and ETIAS.</p>
-<p><a href="{perc_ee("es", "hub")}" lang="es" hreflang="es">¿Cuánto dinero necesito para entrar a Europa?</a> · <a href="{perc_ee("es", "Spain")}" lang="es" hreflang="es">Entrar a España</a> · <a href="{perc_ee("es", "carta")}" lang="es" hreflang="es">Carta de invitación</a> · <a href="{perc_ee("pt", "hub")}" lang="pt" hreflang="pt">Quanto dinheiro preciso para entrar na Europa?</a> · <a href="{perc_ee("pt", "Portugal")}" lang="pt" hreflang="pt">Entrar em Portugal</a> · <a href="{perc_ee("pt", "seguro")}" lang="pt" hreflang="pt">Seguro viagem</a></p>
-<p>Long-stay visas by nationality, with the consulate fee in local currency: <a href="es/visados/" lang="es" hreflang="es">Visados de larga duración por nacionalidad</a> · <a href="pt/vistos/" lang="pt" hreflang="pt">Vistos de longa duração para brasileiros</a></p>
+<p class="lead">How many visa applications are refused? Official {A1} Schengen figures by destination, by consulate and by the country where you apply, and UK refusal rates by nationality to {trimestre_testo(TRIM[-1])}. In {A1}, Schengen consulates in the United Kingdom did not issue {pct(tasso(tot_sr("UNITED KINGDOM")))} of the applications they decided, and those in the United Arab Emirates {pct(tasso(tot_sr("UNITED ARAB EMIRATES")))} (European Commission).</p>
+<div class="griglia">{rifiuti_indici}</div>
+<h3>Schengen refusal rates by nationality</h3>
+<div class="griglia">{rifiuti_paesi}</div>
+<h2>After the visa: English tests, citizenship ceremonies and who moved where</h2>
+<p class="lead">Three official data sets for people who are settling: the {intero(len(CENTRI_UK))} approved English test centres in the UK and {intero(len(CENTRI_EST))} abroad (Home Office lists of {data_lunga(DATA_ELENCO)}); the {intero(media_cer(RIGHE_CER)[0])} people approved for Australian citizenship who were waiting for a ceremony in {len(RIGHE_CER)} council areas on {data_lunga(AL_CER)} (Department of Home Affairs, published {data_lunga(PUB_CER)}); and the first residence permits issued in {Y1} by country and reason (Eurostat, updated {data_lunga(F_ES["aggiornato_il"])}).</p>
+<div class="griglia">{dopo}</div>
+<h2>Study and work visas</h2>
+<p class="lead">Fees, deadlines and thresholds from the official page of each scheme. Since {data_lunga(FRH["regola"]["effective_on"])} the H-1B lottery enters each person 1 to 4 times by wage level; OPT costs {usd(vo("tassa_online"))} online or {usd(vo("tassa_carta"))} on paper (Form I-765, USCIS); the UK Graduate visa lasts 2 years if you apply by 31 December 2026 and 18 months from 1 January 2027 (GOV.UK); the Italian student visa for 2026/27 asks for {eur(LIT["mezzi"])} a year (Ministry of University and Research).</p>
+<div class="griglia">{studio_lavoro}</div>
 <h2>Why our numbers can differ from other sites</h2>
 <p>Many thresholds are a percentage of an index that changes every year (a minimum wage, an average salary), so pages that still show last year's figure are out of date. With the {ANNO} indices, on {data_lunga('2026-10-10')}: Spain's digital nomad visa is 200% of the {ANNO} minimum wage, €2,442 a month over 14 payments (€34,188 a year, the same as €2,849 a month over 12 payments); Croatia's is 2.5 × the 2025 average net salary, €3,622.50 a month; Portugal's D8 is 4 × €920 = €3,680 a month. We recalculate from the official index and show the source and the date under every figure.</p>
 {box_affiliati()}"""
@@ -2274,7 +2278,7 @@ def about():
     corpo = f"""<section class="hero"><h1>About {NOME}</h1></section><div class="testo">
 <p>{NOME} is an independent project that turns official visa income rules into a simple calculator, for the main applicant and each family member, in your currency. We are not affiliated with any government, consulate, immigration authority, law firm or visa agency.</p>
 <h2>Who runs it</h2>
-<p>{NOME} is run from Italy by one person, as an independent project: the person responsible is named in the <a href="{rel}privacy.html">privacy notice</a>. There is no company, agency or law firm behind it, and we do not sell visa services or handle applications. You can reach us through the <a href="{rel}contact/?ref=about">contact form</a>.</p>
+<p>{NOME} is run from Italy by one person, as an independent project: the person responsible is named in the <a href="{rel}privacy.html">privacy notice</a>. There is no company, agency or law firm behind it, and we do not sell visa services or handle applications. You can reach us through the <a href="{rel}contact/?ref=about">contact form</a>. {riga_altri(ALTRI_SITI)}</p>
 <h2>What you find here</h2>
 <p>The <a href="{rel}">calculator</a> covers {len(PROG)} visas and permits in {len(PAESI)} countries. The other sections publish official figures that are hard to find in one place: <a href="{rel}visa-refusal-rates/">visa refusal rates</a>, <a href="{rel}{SEZ_TR}">how many people of each nationality moved to each country</a>, <a href="{rel}uk-english-test/">UK visa English tests</a>, <a href="{rel}{SEZ_CER}">Australian citizenship ceremony wait times</a> and more. <a href="{rel}how-it-works/">How it works</a> explains, section by section, which official files we read, how each number is calculated and when we read the sources again.</p>
 <h2>How the site is paid for</h2>
@@ -11864,15 +11868,6 @@ SLUG_EE = {
            "France": "quanto-dinheiro-para-entrar-na-franca/", "Germany": "quanto-dinheiro-para-entrar-na-alemanha/",
            "Switzerland": "quanto-dinheiro-para-entrar-na-suica/", "Portugal": "quanto-dinheiro-para-entrar-em-portugal/"},
 }
-ALTRI_SITI_EE = {
-    "es": [(u, n, d) for (u, n, _), d in zip(ALTRI_SITI, ["Huelgas de transporte en Italia hoy y mañana, del registro oficial (en inglés)",
-                                                         "Tasa turística por noche en más de 200 destinos europeos (en inglés)",
-                                                         "Validez del pasaporte, líquidos en el aeropuerto, equipaje de mano (en inglés)"])],
-    "pt": [(u, n, d) for (u, n, _), d in zip(ALTRI_SITI, ["Greves de transporte na Itália hoje e amanhã, do registro oficial (em inglês)",
-                                                         "Taxa turística por noite em mais de 200 destinos europeus (em inglês)",
-                                                         "Validade do passaporte, líquidos no aeroporto, bagagem de mão (em inglês)"])],
-}
-TITOLO_ALTRI_EE = {"es": "Otras herramientas útiles para tu viaje", "pt": "Outras ferramentas úteis para a sua viagem"}
 
 
 def perc_ee(l, chiave):
@@ -11920,7 +11915,6 @@ def piede_ee(l, rel):
 <h2>{"En español" if es else "Em português"}</h2>
 <ul>{voci}</ul>
 </div></div>
-{blocco_altri(ALTRI_SITI_EE[l], TITOLO_ALTRI_EE[l])}
 <p class="f-base">{"Solo fuentes oficiales · la calculadora funciona en tu navegador · los enlaces marcados como «Afiliado» pueden darnos una comisión." if es else "Só fontes oficiais · a calculadora funciona no seu navegador · links marcados como “Afiliado” podem nos render uma comissão."}</p>
 </div></footer>"""
 

@@ -719,7 +719,9 @@ def pagina_livello(G, livello, prossime):
                         f"Quote a Roma Tre: {Q('certit_iscrizione', 'B2: 140')}.</p><p class=\"ris-nota\">{certit_nota}</p>{fonte(G, 'certit_b2', 'certit_iscrizione')}",
                         "certit_b2"),
         ]
-        usi = ('<p>Il B2 è il livello chiesto di solito per iscriversi all\'università in Italia; per la cittadinanza basta il B1. '
+        # 5/12/2026 (revisione): niente «il B2 è il livello chiesto di solito per l'università» senza fonte; restano le frasi degli enti citate nelle schede
+        usi = ('<p>Per la cittadinanza basta il B1. Sull\'università vale quello che scrivono gli enti nelle schede qui sopra (il CVCL per il CELI 3, le FAQ del PLIDA per il PLIDA B2 o C1): '
+               'chiedi all\'università a cui ti iscrivi quale certificato accetta. '
                '<a href="../">Le prove d\'esempio B1 per la cittadinanza</a> · <a href="../confronto/">i 4 esami B1 a confronto</a> · '
                '<a href="../../esonero-test-italiano/">quali titoli esonerano dal B1</a>.</p>')
         domande = [

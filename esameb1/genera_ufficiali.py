@@ -18,6 +18,9 @@ stanno su www.unistrapg.it, che al client semplice dà un errore di certificato:
 descrizione del contenuto (la pagina lo dice). Nessuna frase sul contenuto di un file che non abbiamo aperto.
 Riquadro del libro: in basso, dopo la frase che rimanda alle prove B1 (come in A1, C1 e C2); etichetta dei clic
 esameb1.eu/clic/libro-ufficiali. Formato «citabile» come le altre pagine di /esempi/ (voci in dati/citabile.json, regola «file»).
+5/12/2026 (revisione): PLIDA B2 e PLIDA A2 non nascono più dallo stesso ciclo: ogni pagina è scritta sul suo Quaderno delle specifiche
+(parti, esercizi, tempi, parole, orale) e sulle FAQ ufficiali del PLIDA (a che cosa serve il certificato; fonte «plida_faq», letta con il
+client semplice dall'indirizzo da cui la pagina prende il testo). Misura: gruppi di 6 parole in comune tra le due pagine dal 75% al 42%.
 Chiamato da main() di genera.py: genera(G, prossime) e controlli(G)."""
 import json
 import re
@@ -105,7 +108,16 @@ def tabella_file(G, *gruppi):
             f'{escape(" e ".join(siti))} (stato 200), con il formato e la dimensione indicati.</span></div>')
 
 
-def come_usare(G, scritto_e_orale=True):
+def come_usare(G, scritto_e_orale=True, passi=None):
+    if passi:  # 5/12/2026: PLIDA B2 e PLIDA A2 hanno passi scritti sul loro Quaderno delle specifiche
+        voci = "".join(f"<li><div><strong>{escape(t)}</strong><p>{x}</p></div></li>" for t, x in passi)
+        return f"""<section>
+<h2 id="come-usare">{G.ic("matita")}Cosa farne</h2>
+<ol class="passi">
+{voci}
+</ol>
+<p class="ris-nota">Un esempio non è l'esame: le prove cambiano a ogni sessione. Serve a capire il tipo di domande, i tempi e i punti.</p>
+</section>"""
     terzo = ("<li><div><strong>Scrittura e orale: non c'è una risposta giusta</strong><p>I criteri di valutazione dicono come si danno i punti, "
              "ma il tuo testo non lo corregge nessun file: fallo leggere a un insegnante.</p></div></li>" if scritto_e_orale else "")
     secondo = ("<li><div><strong>Fai la prova intera con i tempi scritti</strong><p>Stampa il fascicolo, fai partire l'audio e non fermarlo. "
@@ -124,6 +136,7 @@ def come_usare(G, scritto_e_orale=True):
 
 
 def tabella_prove(righe, colonne=("Prova", "Com'è fatta", "Tempo")):
+    assert all(len(r) == len(colonne) for r in righe), colonne
     testa = "".join(f'<th scope="col">{c}</th>' for c in colonne)
     corpo = "".join("<tr>" + "".join(f'<td{"" if i == 0 else f" data-l=\"{colonne[i]}\""}>{x}</td>' for i, x in enumerate(r)) + "</tr>" for r in righe)
     return f'<div class="tab-wrap ris-tab"><table class="conf"><thead><tr>{testa}</tr></thead><tbody>{corpo}</tbody></table></div>'
@@ -141,7 +154,11 @@ def altri_link(slug):
 def contenuti(G):
     v = V(G)
     b1 = 'Per la cittadinanza serve il livello B1: <a href="../">le prove d\'esempio B1 ufficiali</a>.'
-    uso_b2 = ('<p>Il B2 è il livello chiesto di solito per iscriversi all\'università in Italia; per la cittadinanza basta il B1. '
+    # 5/12/2026 (revisione): niente più «il B2 è il livello chiesto di solito per l'università» senza fonte. CILS B2: la frase del CVCL sul suo
+    # esame B2 (la stessa della pagina CELI 3), detta per quello che è; PLIDA B2: le FAQ ufficiali del PLIDA (più sotto, nella pagina).
+    uso_b2 = (f"<p>Per la cittadinanza basta il B1. Sul livello B2 e l'università le frasi ufficiali che abbiamo letto parlano di altri esami: il CVCL di Perugia "
+              f"scrive che il Ministero {Q('celi_generici', 'riconosce il CELI 3')} (il CELI 3 è l'esame B2 del CVCL: {A('celi_generici')}, letta il {v}), e le FAQ del PLIDA parlano del <a href=\"../plida-b2/\">PLIDA B2 o C1</a>. "
+              "Per il CILS B2 non abbiamo letto una frase così sulle pagine del Centro CILS: chiedi all'università a cui ti iscrivi quale certificato accetta. "
               '<a href="../b2/">Le prove d\'esempio B2 di tutti gli enti</a> · <a href="../">le prove d\'esempio B1 per la cittadinanza</a> · '
               '<a href="../../esonero-test-italiano/">quali titoli esonerano dal B1</a>.</p>')
     uso_a2 = ('<p>Il livello A2 serve per il permesso di soggiorno UE per soggiornanti di lungo periodo (carta di soggiorno). '
@@ -231,52 +248,165 @@ def contenuti(G):
              "La pagina ufficiale dell'esempio scrive che per questo livello non è prevista la capitalizzazione. Nell'A2 standard, secondo le Linee guida, "
              "le abilità superate valgono per un anno dalla data del primo esame."),
         ]}
-    for liv, L in (("b2", "B2"), ("a2", "A2")):
-        qd, g = f"plida_{liv}_quaderno", f"plida_{liv}"
-        parole = Q(qd, "Numero di parole")
-        if liv == "b2":
-            righe = [("Ascoltare", "4 parti, 18 domande", "50 minuti"), ("Leggere", "4 parti, 15 domande", "70 minuti"),
-                     ("Scrivere", f"2 esercizi di scrittura guidata; nel Quaderno: {parole}", "60 minuti"),
-                     ("Parlare", "prova orale", "circa 15 minuti")]
-            frasi = f"{Q(qd, 'La prova Ascoltare')} {Q(qd, 'La prova Leggere')} {Q(qd, 'La prova Scrivere')}"
-            tempi_faq = "Ascoltare 50 minuti (4 parti, 18 domande), Leggere 70 minuti (4 parti, 15 domande), Scrivere 60 minuti (2 testi guidati), Parlare circa 15 minuti"
-            uso = uso_b2
-        else:
-            righe = [("Ascoltare", "2 parti, 15 domande", "25 minuti circa"), ("Leggere", "3 parti, 12 domande", "40 minuti"),
-                     ("Scrivere", f"2 esercizi di scrittura guidata; nel Quaderno: {parole}", "40 minuti"),
-                     ("Parlare", "prova orale", "circa 15 minuti")]
-            frasi = f"{Q(qd, 'La prova Ascoltare')} {Q(qd, 'La prova Leggere')} {Q(qd, 'La prova Scrivere')}"
-            tempi_faq = "Ascoltare 25 minuti circa (2 parti, 15 domande), Leggere 40 minuti (3 parti, 12 domande), Scrivere 40 minuti (2 testi guidati), Parlare circa 15 minuti"
-            uso = uso_a2.replace('<a href="../a2/">le prove d\'esempio A2 di tutti gli enti</a>',
-                                 'per quel permesso la Società Dante Alighieri ha un esame apposito, il PLIDA A2 inItalia: lo trovi nelle <a href="../a2/#plida">prove d\'esempio A2 di tutti gli enti</a>')
-        P[f"plida-{liv}"] = {
-            "gruppi": (g,), "livello": L, "bottone": f"I 6 file PLIDA {L}",
-            "titolo": f"PLIDA {L} prova d'esempio: PDF, audio e criteri ufficiali",
-            "h1": f"PLIDA {L}: la prova d'esempio ufficiale, PDF, audio e criteri di valutazione",
-            "desc": (f"PLIDA {L}: la prova d'esempio ufficiale gratis della Dante Alighieri, 6 file (2 ZIP e 4 PDF) con audio e criteri. "
-                     "Durata delle prove e punti per superare."),
-            "lead": (f"Secondo la pagina ufficiale «Preparati all'esame» del PLIDA (Società Dante Alighieri), sezione «Scarica i materiali», letta il {v}, "
-                     f"i materiali ufficiali del PLIDA {L} sono gratis e sono {conta(g)}: la prova d'esempio con l'audio, il Quaderno delle specifiche, "
-                     "una prova di scrittura commentata, i criteri di valutazione di Scrivere e Parlare e l'esempio del PLIDA Juniores."),
-            "esame": (f"<p>Il Quaderno delle specifiche PLIDA {L} ({Q(qd, 'Livello PLIDA')}) scrive: {frasi} L'orale: {Q(qd, 'La prova Parlare')}.</p>"
-                      + tabella_prove(righe)
-                      + f"<p>Per superare, il Quaderno scrive che {Q(qd, 'è necessario ottenere')} I candidati che non superano una o più abilità, fino a tre, "
-                      f"{Q(qd, 'possono recuperarle')}.</p>"
-                      + fonte(G, "plida_prepara", qd)),
-            "uso": uso,
-            "faq": [
-                (f"Dove trovo una prova d'esempio PLIDA {L} in PDF?",
-                 f"Sul sito del PLIDA (Società Dante Alighieri), nella pagina «Preparati all'esame», sezione «Scarica i materiali», livello {L}. "
-                 "La prova d'esempio è uno zip con 4 file: il fascicolo di ascolto e lettura, la prova Scrivere e la prova Parlare in PDF, più l'audio in MP3. "
-                 "In questa pagina trovi il link diretto a tutti i 6 file del livello."),
-                (f"Quanto dura l'esame PLIDA {L}?", f"Secondo il Quaderno delle specifiche PLIDA {L}: {tempi_faq}."),
-                (f"Quanti punti servono per superare il PLIDA {L}?",
-                 f"Secondo il Quaderno delle specifiche PLIDA {L} serve un punteggio di almeno 18 su 30 in ogni abilità: Ascoltare, Leggere, Scrivere e Parlare."),
-                (f"Nel PLIDA {L} si può rifare solo una parte?",
-                 "Sì. Secondo il Quaderno delle specifiche, chi non supera le prove di una o più abilità, fino a tre, può recuperarle nei 18 mesi successivi."),
-                (f"Il PLIDA {L} serve per la cittadinanza?",
-                 "No: per la cittadinanza è richiesto il livello B1." + (" Per il permesso di soggiorno UE per soggiornanti di lungo periodo serve il livello A2." if liv == "a2" else "")),
-            ]}
+    # 5/12/2026 (revisione): PLIDA B2 e PLIDA A2 erano un ciclo con lo stesso testo (73-75% dei gruppi di 6 parole in comune).
+    # Ora ogni pagina è scritta sul suo Quaderno delle specifiche: parti, esercizi, tempi, parole, orale, a chi serve. Titolo, H1 e description invariati.
+    qb, qa = "plida_b2_quaderno", "plida_a2_quaderno"
+    P["plida-b2"] = {
+        "gruppi": ("plida_b2",), "livello": "B2", "bottone": "I 6 file PLIDA B2",
+        "titolo": "PLIDA B2 prova d'esempio: PDF, audio e criteri ufficiali",
+        "h1": "PLIDA B2: la prova d'esempio ufficiale, PDF, audio e criteri di valutazione",
+        "desc": ("PLIDA B2: la prova d'esempio ufficiale gratis della Dante Alighieri, 6 file (2 ZIP e 4 PDF) con audio e criteri. "
+                 "Durata delle prove e punti per superare."),
+        "lead": (f"Secondo la pagina ufficiale «Preparati all'esame» del PLIDA (Società Dante Alighieri), sezione «Scarica i materiali», letta il {v}, "
+                 f"i materiali ufficiali del PLIDA B2 sono gratis e sono {conta('plida_b2')}. Il Quaderno delle specifiche descrive un esame di circa 3 ore e un quarto: "
+                 "Ascoltare 50 minuti, Leggere 70, Scrivere 60 (due testi da 160 a 200 parole) e Parlare circa 15."),
+        "esame": (f"<p>Il Quaderno delle specifiche ({Q(qb, 'Livello PLIDA')}, 67 pagine) dice che cosa verifica l'esame: se il candidato "
+                  f"{Q(qb, 'è in grado di comprendere le idee fondamentali')}. Le prove sono quattro. Sommando i tempi scritti nel Quaderno "
+                  "(50 + 70 + 60 + 15 minuti) l'esame dura circa 3 ore e un quarto.</p>"
+                  "<h3>Ascoltare: 50 minuti, 4 parti, 18 domande</h3>"
+                  f"<p>{Q(qb, 'La prova Ascoltare')} Gli audio sono {Q(qb, 'registrazioni tratte da tv')}</p>"
+                  + tabella_prove([
+                      ("Prima parte", f"{Q(qb, '4 monologhi')}, circa 7 minuti", "abbinare ogni testo all'audio", "4"),
+                      ("Seconda parte", "3 brani, monologhi o dialoghi, circa 14 minuti", "completare frasi scegliendo tra 3 opzioni", "6"),
+                      ("Terza parte", "1 brano lungo, circa 10 minuti", "completare frasi scegliendo tra 3 opzioni", "4"),
+                      ("Quarta parte", "2 monologhi, circa 8 minuti", "completare frasi con un abbinamento", "4")],
+                      ("Parte", "Che cosa ascolti", "Esercizio", "Domande"))
+                  + "<h3>Leggere: 70 minuti, 4 testi, 15 domande</h3>"
+                  f"<p>{Q(qb, 'La prova Leggere')} Ogni parte ha testi di circa 500 parole. {Q(qb, 'I testi della prova Leggere')}</p>"
+                  + tabella_prove([
+                      ("Prima parte", "1 testo espositivo o descrittivo", "completare frasi scegliendo tra 4 opzioni", "3"),
+                      ("Seconda parte", "2 testi argomentativi o espositivi sullo stesso tema", "completare una griglia", "5"),
+                      ("Terza parte", "1 testo argomentativo", Q(qb, "incastro di paragrafi"), "3"),
+                      ("Quarta parte", "1 testo scientifico o specialistico", "abbinare ogni domanda a un paragrafo", "4")],
+                      ("Parte", "Che cosa leggi", "Esercizio", "Domande"))
+                  + "<h3>Scrivere: 60 minuti, due testi da 160 a 200 parole</h3>"
+                  f"<p>{Q(qb, 'La prova Scrivere')} Per tutti e due i testi il Quaderno scrive: {Q(qb, 'Numero di parole')} "
+                  f"La prima parte è una {Q(qb, 'scrittura guidata di un testo informativo')}: si parte da un testo o da grafici e si segue una scaletta. "
+                  f"Nell'esempio del Quaderno la traccia comincia così: {Q(qb, 'Scrivi su un sito')} La seconda parte è una {Q(qb, 'scrittura guidata di un testo argomentativo')}: "
+                  f"{Q(qb, 'il candidato sceglie fra due tracce')}. Attenzione alla lunghezza: il Quaderno scrive che la prova scritta non è valida, e viene annullata, "
+                  f"se il numero di parole di una o di entrambe le parti è {Q(qb, 'inferiore a quanto richiesto')}.</p>"
+                  "<h3>Parlare: circa 15 minuti, un'interazione e un monologo</h3>"
+                  f"<p>La prova Parlare ha {Q(qb, 'una parte di presentazione')}. {Q(qb, 'Solo la seconda e la terza parte')} "
+                  f"Nell'interazione {Q(qb, 'i due candidati devono accordarsi')}. Nel monologo si riferisce quello che si è letto e si dice la propria opinione: "
+                  f"{Q(qb, 'Alla fine del monologo')} Interazione e monologo durano ognuno {Q(qb, 'minimo 3 / massimo 4 minuti')}.</p>"
+                  "<h3>Punti: 30 per prova, 18 per superarla</h3>"
+                  f"<p>Per Ascoltare e per Leggere il Quaderno scrive: {Q(qb, 'I punti disponibili sono 30')} Le domande non valgono tutte uguale: "
+                  f"{Q(qb, 'chi risponde correttamente')}. Per superare l'esame {Q(qb, 'è necessario ottenere')} "
+                  f"I candidati che non superano una o più abilità, fino a tre, {Q(qb, 'possono recuperarle')}.</p>"
+                  + fonte(G, "plida_prepara", qb)),
+        "uso": (f"<p>Nelle FAQ ufficiali del PLIDA la Società Dante Alighieri scrive: {Q('plida_faq', 'I Certificati PLIDA possono')} tra gli usi elencati ci sono "
+                f"{Q('plida_faq', 'richiedere il visto di studio')} e {Q('plida_faq', 'iscriversi all')}. Ogni università decide che cosa chiede: prima di iscriverti all'esame, "
+                f"chiedi alla segreteria quale livello vuole. Anche le prove guardano allo studio: tra i contesti del livello il Quaderno mette {Q(qb, 'all’università')} e "
+                f"{Q(qb, 'a convegni e seminari')}, e tra i testi orali {Q(qb, 'Lezioni universitarie')}.</p>"
+                + fonte(G, "plida_faq", qb)
+                + '<p>Per la cittadinanza basta il B1. <a href="../b2/">Le prove d\'esempio B2 di tutti gli enti</a> · <a href="../">le prove d\'esempio B1 per la cittadinanza</a> · '
+                '<a href="../../esonero-test-italiano/">quali titoli esonerano dal B1</a>.</p>'),
+        "passi": [
+            ("Apri prima il Quaderno delle specifiche",
+             "Sono 67 pagine: l'esempio di prova d'esame comincia a pagina 39, i testi degli ascolti sono a pagina 62 e le soluzioni a pagina 67."),
+            ("Fai Leggere con l'orologio",
+             "70 minuti per quattro testi di circa 500 parole. Nella terza parte devi rimettere al loro posto i paragrafi di un testo argomentativo: è l'esercizio da provare di più."),
+            ("Scrivi i due testi e conta le parole",
+             f"Da 160 a 200 parole ognuno, in 60 minuti in tutto. Poi confronta: nel Quaderno c'è un {Q(qb, 'Esempio di prova realizzata')}, e tra i file c'è una prova Scrivere commentata di 27 pagine."),
+            ("Prepara il monologo",
+             "Tre minuti per prepararti, poi parli da 3 a 4 minuti e rispondi a una domanda. I criteri di valutazione dell'orale sono in un PDF di una pagina."),
+        ],
+        "faq": [
+            ("Dove trovo una prova d'esempio PLIDA B2 in PDF?",
+             "Sul sito del PLIDA (Società Dante Alighieri), nella pagina «Preparati all'esame», sezione «Scarica i materiali», livello B2. "
+             "La prova d'esempio è uno zip con 4 file: il fascicolo di ascolto e lettura, la prova Scrivere e la prova Parlare in PDF, più l'audio in MP3. "
+             "In questa pagina trovi il link diretto a tutti i 6 file del livello."),
+            ("Quanto dura l'esame PLIDA B2?",
+             "Secondo il Quaderno delle specifiche PLIDA B2: Ascoltare 50 minuti (4 parti, 18 domande), Leggere 70 minuti (4 parti, 15 domande), "
+             "Scrivere 60 minuti (2 testi guidati), Parlare circa 15 minuti. In tutto circa 3 ore e un quarto."),
+            ("Quante parole bisogna scrivere nel PLIDA B2?",
+             "Due testi, ognuno da un minimo di 160 a un massimo di 200 parole: uno informativo o espositivo e uno argomentativo, con due tracce tra cui scegliere. "
+             "Secondo il Quaderno delle specifiche la prova scritta viene annullata se una delle due parti ha meno parole di quelle richieste."),
+            ("Com'è la prova orale del PLIDA B2?",
+             "Dura circa 15 minuti. Dopo una breve presentazione, che non viene valutata, ci sono un'interazione, in cui due candidati devono trovare un accordo, e un monologo "
+             "su materiali da leggere: ognuno dura da 3 a 4 minuti, con 3 minuti di preparazione."),
+            ("Quanti punti servono per superare il PLIDA B2?",
+             "Secondo il Quaderno delle specifiche PLIDA B2 serve un punteggio di almeno 18 su 30 in ogni abilità: Ascoltare, Leggere, Scrivere e Parlare. "
+             "Chi non supera una o più abilità, fino a tre, può recuperarle nei 18 mesi successivi."),
+            ("Il PLIDA B2 serve per l'università o per la cittadinanza?",
+             "Nelle FAQ ufficiali del PLIDA, tra gli usi dei certificati, ci sono il visto di studio (PLIDA B2) e l'iscrizione all'università (PLIDA B2 o C1): "
+             "chiedi all'università quale livello vuole. Per la cittadinanza è richiesto il livello B1."),
+        ]}
+    P["plida-a2"] = {
+        "gruppi": ("plida_a2",), "livello": "A2", "bottone": "I 6 file PLIDA A2",
+        "titolo": "PLIDA A2 prova d'esempio: PDF, audio e criteri ufficiali",
+        "h1": "PLIDA A2: la prova d'esempio ufficiale, PDF, audio e criteri di valutazione",
+        "desc": ("PLIDA A2: la prova d'esempio ufficiale gratis della Dante Alighieri, 6 file (2 ZIP e 4 PDF) con audio e criteri. "
+                 "Durata delle prove e punti per superare."),
+        "lead": (f"Per il PLIDA A2 la Società Dante Alighieri pubblica gratis {conta('plida_a2')} nella sezione «Scarica i materiali» della pagina ufficiale "
+                 f"«Preparati all'esame», letta il {v}. È un esame corto, circa 2 ore: 15 domande di ascolto in 25 minuti, 12 di lettura in 40, "
+                 "due messaggi da 55 a 75 parole in 40 minuti e un colloquio di circa 15."),
+        "esame": (f"<p>Il PLIDA A2 verifica se il candidato {Q(qa, 'riesce a comprendere frasi isolate')}: lo scrive il Quaderno delle specifiche "
+                  f"({Q(qa, 'Livello PLIDA')}, 77 pagine). I tempi scritti nel Quaderno, sommati, fanno circa 2 ore (25 + 40 + 40 + 15 minuti).</p>"
+                  + tabella_prove([
+                      ("Ascoltare", "2 parti, 15 domande",
+                       f"Prima parte: {Q(qa, '6 brevi dialoghi')}, con un {Q(qa, 'test a scelta multipla')} (6 domande, circa 5 minuti). "
+                       f"Seconda parte: tre gruppi di tre {Q(qa, 'messaggi vocali')} da abbinare a un'immagine (9 domande, circa 15 minuti).", "25 minuti circa"),
+                      ("Leggere", "3 parti, 12 domande",
+                       "Annunci, pubblicità e dépliant da abbinare (3 domande); volantini da completare scegliendo da una lista (4 domande); "
+                       "cinque testi brevi con 3 risposte tra cui scegliere (5 domande).", "40 minuti"),
+                      ("Scrivere", "2 messaggi",
+                       f"Prima parte: {Q(qa, 'Scrittura guidata di e-mail')} Seconda parte: {Q(qa, 'Scrittura guidata di un’e-mail')} Per ognuna: {Q(qa, 'Numero di parole')}", "40 minuti"),
+                      ("Parlare", "presentazione e 2 parti",
+                       "Una presentazione di circa un minuto, poi un'interazione e un'intervista, ognuna da 3 a 4 minuti con 3 minuti di preparazione.", "circa 15 minuti")],
+                      ("Prova", "Quanto è lunga", "Che cosa devi fare", "Tempo"))
+                  + "<h3>Ascolto e lettura: testi di tutti i giorni</h3>"
+                  f"<p>{Q(qa, 'La prova Ascoltare')} A questo livello gli audio sono {Q(qa, 'copioni registrati in studio')}. "
+                  f"{Q(qa, 'La prova Leggere')} I testi vengono da materiali veri, semplificati dove serve: {Q(qa, 'La percentuale di semplificazione')} "
+                  f"Sui punti: {Q(qa, 'Il valore di ogni risposta esatta')} {Q(qa, 'Ogni risposta errata')}</p>"
+                  "<h3>Scrivere: un messaggio e un'e-mail</h3>"
+                  f"<p>{Q(qa, 'La prova Scrivere')} Nell'esempio del Quaderno la prima traccia comincia così: {Q(qa, 'Un tuo amico/una tua amica')} "
+                  "Devi lasciargli un messaggio: dove vai e quando torni, che cosa deve comprare e che cosa deve fare in casa. "
+                  "Nella seconda parte rispondi a un'e-mail che ti chiede notizie di te, della famiglia o del lavoro.</p>"
+                  "<h3>Parlare: una presentazione, un'interazione e un'intervista</h3>"
+                  f"<p>La prova ha {Q(qa, 'una parte di presentazione')}; la presentazione non viene valutata. {Q(qa, 'Il candidato si presenta brevemente')} "
+                  f"Nell'interazione, per esempio, i due candidati {Q(qa, 'si mettono d’accordo')}. Nell'intervista: {Q(qa, 'Il candidato sceglie uno dei temi')}.</p>"
+                  "<h3>Come si supera</h3>"
+                  f"<p>Il Quaderno scrive che {Q(qa, 'è necessario ottenere')} Chi non supera una, due o tre abilità non rifà tutto l'esame: i candidati "
+                  f"{Q(qa, 'possono recuperarle')}.</p>"
+                  + fonte(G, "plida_prepara", qa)),
+        "uso": (f"<p>L'A2 è il livello della vita quotidiana: tra i contesti delle prove il Quaderno mette {Q(qa, 'al mercato')} e {Q(qa, 'in uffici pubblici')}. "
+                f"Nelle FAQ ufficiali del PLIDA, tra gli usi dei certificati, c'è {Q('plida_faq', 'richiedere il permesso di soggiorno UE')}. "
+                f"Per quel permesso però la Società Dante Alighieri indica un esame apposito: {Q('plida_faq', 'Iscriviti all’esame PLIDA A2 inItalia')} "
+                f"{Q('plida_faq', 'Il certificato PLIDA A2 è valido')} I materiali del PLIDA A2 inItalia sono nelle <a href=\"../a2/#plida\">prove d'esempio A2 di tutti gli enti</a>.</p>"
+                + fonte(G, "plida_faq", qa)
+                + '<p><a href="../../test-italiano-a2/">Il test di italiano A2 in Prefettura: come funziona</a> · <a href="../../carta-di-soggiorno/">Carta di soggiorno: requisiti e documenti</a>. '
+                'Per la cittadinanza serve invece il B1: <a href="../">le prove d\'esempio B1</a>.</p>'),
+        "passi": [
+            ("Comincia dall'ascolto",
+             "Nello zip della prova d'esempio c'è l'audio in MP3. Nella prima parte scegli tra tre disegni, nella seconda abbini i messaggi vocali alle immagini: in tutto 25 minuti circa."),
+            ("Scrivi due messaggi corti",
+             f"Da 55 a 75 parole ognuno, in 40 minuti in tutto. Poi guarda come vengono valutati: nel Quaderno c'è un {Q(qa, 'Esempio di prova realizzata')} e, da pagina 63, "
+             "una prova Scrivere valutata e commentata; tra i file c'è anche una prova commentata di 23 pagine."),
+            ("Prepara la presentazione e un tema per l'intervista",
+             "All'orale ti presenti in circa un minuto, poi risolvi un compito con un altro candidato o con l'intervistatore e rispondi a domande su un tema che scegli tu."),
+            ("Controlla le risposte",
+             "Il Quaderno delle specifiche ha 77 pagine: l'esempio di prova d'esame comincia a pagina 38, i testi degli ascolti sono a pagina 74 e le soluzioni a pagina 77."),
+        ],
+        "faq": [
+            ("Dove scarico la prova d'esempio PLIDA A2?",
+             "Dalla pagina «Preparati all'esame» del sito PLIDA (Società Dante Alighieri): nella sezione «Scarica i materiali» scegli il livello A2. "
+             "Qui sopra c'è il link diretto a ognuno dei 6 file: lo zip della prova d'esempio ha il fascicolo di ascolto e lettura, la prova Scrivere, la prova Parlare e l'audio."),
+            ("Quanto dura l'esame PLIDA A2 e quante domande ha?",
+             "Secondo il Quaderno delle specifiche PLIDA A2: Ascoltare 25 minuti circa (2 parti, 15 domande), Leggere 40 minuti (3 parti, 12 domande), "
+             "Scrivere 40 minuti (2 testi guidati), Parlare circa 15 minuti. In tutto circa 2 ore."),
+            ("Quante parole si scrivono nel PLIDA A2?",
+             "Due testi corti, ognuno da un minimo di 55 a un massimo di 75 parole: un messaggio o un'e-mail su istruzioni date, e la risposta a un'e-mail con notizie su di te."),
+            ("Che cosa si fa all'orale del PLIDA A2?",
+             "Ci si presenta in circa un minuto, con l'aiuto dell'intervistatore; poi c'è un'interazione, con un altro candidato o con l'intervistatore, e un'intervista su un tema "
+             "scelto dal candidato. La presentazione non viene valutata. In tutto circa 15 minuti."),
+            ("Quanti punti servono per superare il PLIDA A2?",
+             "Almeno 18 su 30 in ognuna delle quattro abilità (Ascoltare, Leggere, Scrivere, Parlare), secondo il Quaderno delle specifiche PLIDA A2. "
+             "Le abilità non superate, fino a tre, si possono recuperare nei 18 mesi successivi."),
+            ("Il PLIDA A2 vale per il permesso di soggiorno o per la cittadinanza?",
+             "Per il permesso di soggiorno UE per soggiornanti di lungo periodo le FAQ ufficiali del PLIDA indicano l'esame PLIDA A2 inItalia. "
+             "Per la cittadinanza è richiesto il livello B1."),
+        ]}
     P["celi-3"] = {
         "gruppi": ("celi_3",), "livello": "B2", "bottone": "I 9 documenti CELI 3",
         "titolo": "CELI 3 (B2) prove d'esame: gli esempi ufficiali del CVCL",
@@ -389,7 +519,7 @@ def pagina(G, slug, c, prossime):
 <p>Stai preparando l'esame B1 per la cittadinanza? Parti da qui: <a href="{b1[0]}">{escape(b1[1])}</a>.</p>
 {G.libro_mini("../../", CLIC_LIBRO)}
 </section>
-{come_usare(G, scritto_e_orale=ente != "CELI")}
+{come_usare(G, scritto_e_orale=ente != "CELI", passi=c.get("passi"))}
 <div class="due">
 <section>
 <h2 id="date">{G.ic("cal")}Le prossime date dell'esame B1</h2>

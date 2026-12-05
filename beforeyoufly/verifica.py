@@ -2939,8 +2939,9 @@ def controlla_pedaggi():
                     errori.append(f"{rel}: manca il link a {G.url_pat(k, c)}")
                 if f'href="../../../{G.url_ped(c)}"' not in leggi(G.url_pat(k, c) + "index.html"):
                     errori.append(f"{G.url_pat(k, c)}: manca il link alla pagina dei pedaggi {G.url_ped(c)}")
-        if f'href="{G.url_ped(c)}"' not in leggi("index.html"):
-            errori.append(f"home senza link a {G.url_ped(c)}")
+        # 5/12/2026 (studio AdSense, B9): la home in 6 blocchi collega l'indice della sezione (controllo più sotto), che elenca i Paesi
+        if f'href="../{G.url_ped(c)}"' not in leggi(G.PED_BASE + "/index.html"):
+            errori.append(f"indice dei pedaggi senza link a {G.url_ped(c)}")
     # c) indice: in sitemap, tabella uguale ai dati, riquadro dopo la tabella, titolo
     idx = f"{G.PED_BASE}/index.html"
     if (SITO / idx).exists():
@@ -3128,8 +3129,9 @@ def controlla_gomme():
                 errori.append(f"{rel}: manca il link a {G.url_ped(c)}")
             if f'href="../../{G.url_gom(c)}"' not in leggi(G.url_ped(c) + "index.html"):
                 errori.append(f"{G.url_ped(c)}: manca il link alla pagina delle gomme {G.url_gom(c)}")
-        if f'href="{G.url_gom(c)}"' not in leggi("index.html"):
-            errori.append(f"home senza link a {G.url_gom(c)}")
+        # 5/12/2026 (studio AdSense, B9): la home in 6 blocchi collega l'indice della sezione (controllo più sotto), che elenca i Paesi
+        if f'href="../{G.url_gom(c)}"' not in leggi(G.GOM_BASE + "/index.html"):
+            errori.append(f"indice delle gomme invernali senza link a {G.url_gom(c)}")
     # c) indice: sitemap, titolo, tabella = dati, FAQ da ricerche vere, riquadro dopo la tabella
     idx = f"{G.GOM_BASE}/index.html"
     if (SITO / idx).exists():
@@ -5439,11 +5441,22 @@ def controlla_recupero():
     home = leggi("index.html")
     blocchi_home = re.findall(re.escape(G.B_INIZIO) + "(.*?)" + re.escape(G.B_FINE), home, re.S)
     link_home = re.findall(r'href="([^"]+)"', blocchi_home[0]) if len(blocchi_home) == 1 else []
-    if not (20 <= len(link_home) <= 30) or "Most used pages" not in (blocchi_home or [""])[0] or G.SEGNO_USATE in home:
-        errori.append(f"home: blocco «Most used pages» assente o con {len(link_home)} link (devono essere 20-30)")
+    # 5/12/2026 (studio AdSense, B9): 12 link al posto di 30 (home in 6 blocchi)
+    if len(link_home) != G.N_USATE_HOME or not (10 <= len(link_home) <= 30) or "Most used pages" not in (blocchi_home or [""])[0] or G.SEGNO_USATE in home:
+        errori.append(f"home: blocco «Most used pages» assente o con {len(link_home)} link (devono essere {G.N_USATE_HOME})")
     # 5/12/2026: «Popular destinations» non c'è più (le pagine per destinazione sono uscite): il blocco sta prima dell'elenco delle sezioni
-    if "Popular destinations" in home or (blocchi_home and home.index(G.B_INIZIO) > home.index("Passport validity by destination")):
-        errori.append("home: il blocco «Most used pages» deve stare in alto, prima di «Passport validity by destination» (e «Popular destinations» non deve esserci)")
+    if "Popular destinations" in home or (blocchi_home and home.index(G.B_INIZIO) > home.index("<h2>Cabin bags and luggage</h2>")):
+        errori.append("home: il blocco «Most used pages» deve stare in alto, prima del primo blocco «Cabin bags and luggage» (e «Popular destinations» non deve esserci)")
+    # 5/12/2026 (studio AdSense, B9): la home ha 6 blocchi, ognuno con una griglia di almeno 2 schede; nessuna griglia con una scheda sola
+    corpo_home = home[home.index("<h2>Cabin bags and luggage</h2>"):home.index("</main>")]
+    titoli_home = re.findall(r"<h2[^>]*>(.*?)</h2>", corpo_home, re.S)
+    griglie_home = [len(re.findall(r"<a ", g)) for g in re.findall(r'<div class="griglia">(.*?)</div>', corpo_home, re.S)]
+    if len(titoli_home) != 6 or len(griglie_home) != 6 or min(griglie_home, default=0) < 2:
+        errori.append(f"home: attesi 6 blocchi con una griglia di almeno 2 schede ciascuno, trovati {len(titoli_home)} titoli e griglie di {griglie_home}")
+    for f_ in sorted((SITO / "pets").rglob("index.html")) + [SITO / "index.html"]:
+        for g in re.findall(r'<div class="griglia">(.*?)</div>', f_.read_text(encoding="utf-8"), re.S):
+            if len(re.findall(r"<a ", g)) < 2:
+                errori.append(f"{f_.relative_to(SITO)}: una griglia con meno di 2 schede (sezione con una scheda sola)")
     for h in re.findall(r'<a\b[^>]*?\bhref="([^"#?:]*)', home):
         if h in fuori and h:
             errori.append(f"home: link a una pagina fuori indice ({h})")
@@ -5464,7 +5477,7 @@ def controlla_recupero():
             n_corr += tipo == "correlate"
             n_vic += tipo == "vicine"
             ll = re.findall(r'<a href="([^"]+)">([^<]*)</a>', b)
-            lim = {"indice": (5, 10), "correlate": (3, 5), "home": (20, 30), "vicine": (3, 5)}.get(tipo)
+            lim = {"indice": (5, 10), "correlate": (3, 5), "home": (G.N_USATE_HOME, G.N_USATE_HOME), "vicine": (3, 5)}.get(tipo)
             if tipo == "vicine":
                 # 27/11/2026 (piano di rilancio, P4): «Related» delle pagine di arrivo, in alto (dopo il riquadro della risposta, se c'è),
                 # uno per pagina, solo verso pagine che restano dopo lo sfoltimento del 2/12 (dati/sfoltimento.json, anche a regola spenta)

@@ -6,8 +6,8 @@ Uso (dalla radice del repository):
 Fonti (tutte ufficiali):
   - Commissione europea, DG Migration and Home Affairs: pagina Smart Borders, pagina EES, notizia del 30/3/2026.
   - GOV.UK (FCDO), travel advice Spain, sezione "New Schengen entry requirements" (Content API, OGL v3).
-  Il sito travel-europe.europa.eu (sito ufficiale EES/ETIAS) non è leggibile dal server: certificato TLS incompleto.
-  Non si disattiva la verifica TLS: lo si cita solo come link.
+  Il sito travel-europe.europa.eu (sito ufficiale EES/ETIAS) dal 5/12/2026 risponde 200 ma con una pagina vuota che carica il testo con JavaScript
+  (prima: certificato TLS incompleto). Non si usa un browser e non si disattiva la verifica TLS: lo si cita solo come link.
 
 Il sito pubblica SOLO le frasi elencate in FRASI_UE che risultano presenti, parola per parola, nella pagina scaricata.
 Se una frase sparisce (per esempio "ETIAS is currently not in operation"), lo script lo segnala ed esce con 1:
@@ -111,7 +111,7 @@ def main():
            "govuk": {"url": GOVUK[1], "api": GOVUK[0], "titolo": GOVUK[2], "aggiornata": agg, "frasi": gov,
                      "licenza": "Open Government Licence v3.0"},
            "sito_ufficiale": {"ees": "https://travel-europe.europa.eu/ees_en", "etias": "https://travel-europe.europa.eu/etias_en",
-                              "nota": "Official EU website for EES and ETIAS. Not readable from our server (incomplete TLS certificate chain), so we link to it but quote the European Commission pages above."}}
+                              "nota": "Official EU website for EES and ETIAS. On 5 December 2026 it answers a plain reader with an empty JavaScript page (no text), so we link to it but quote the European Commission pages above."}}
     (DATI / "ees_etias.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Frasi ufficiali trovate: {sum(f['trovata'] for f in frasi)}/{len(frasi)} (UE), {sum(g['trovata'] for g in gov)}/{len(gov)} (GOV.UK)")
     if mancanti:
