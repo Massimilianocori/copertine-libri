@@ -15,6 +15,11 @@ import json
 import re
 from html import escape, unescape
 
+def citta_in_indice(G, c):
+    """True se la pagina città del CPIA è in indice (dati/noindex.json): solo allora la pagina CPIA la linka (5/12/2026)."""
+    return any(x["slug"] == c["citta_slug"] and G.citta_indicizzata(x) for x in G.citta)
+
+
 D = None       # dati/cpia.json
 PAROLE = None  # dati/parole_cpia.json
 PAGINE = {}    # percorso → dati della pagina, per controlli()
@@ -120,7 +125,8 @@ def extra_tema(G, c, chiave):
                 '(<a href="../../esonero-test-italiano/">esonero</a>); i requisiti della <a href="../../carta-di-soggiorno/">carta di soggiorno</a> sono in un\'altra guida.</p>')
     if chiave == "certificazioni":
         mie = sedi_esame(G, c)
-        citta = f'<a href="../../citta/{c["citta_slug"]}/">esame B1 per la cittadinanza a {escape(c["citta"])}</a>'
+        citta = (f'<a href="../../citta/{c["citta_slug"]}/">esame B1 per la cittadinanza a {escape(c["citta"])}</a>' if citta_in_indice(G, c)
+                 else '<a href="../../#citta">sedi d\'esame B1 per la cittadinanza, città per città</a>')  # 5/12/2026: niente link a pagine città fuori indice
         if mie:
             voci = "".join(
                 f'<li>{G.eb(s["ente"])} {escape(s["nome"])}, {escape((s.get("indirizzo") or "indirizzo non scritto").rstrip(","))}, {escape(s["citta"])} · '
@@ -211,7 +217,7 @@ controlla sul <a href="{escape(c["sito"])}" rel="noopener">sito ufficiale</a> pr
 <section>
 <h2 id="date">{G.ic("cal")}Le prossime date dell'esame B1 per la cittadinanza</h2>
 {G.lista_sessioni(prossime[:6], con_filtri=False, avvisi=G.avvisi_di(sedi_esame(G, c)))}
-<p><a href="../../citta/{c["citta_slug"]}/">Esame B1 per la cittadinanza a {escape(c["citta"])}: sedi e date</a> · <a href="../../#date">Tutte le date</a> ·
+<p>{f'<a href="../../citta/{c["citta_slug"]}/">Esame B1 per la cittadinanza a {escape(c["citta"])}: sedi e date</a> · ' if citta_in_indice(G, c) else ""}<a href="../../#date">Tutte le date</a> ·
 <a href="../../costo/">Quanto costa</a> · <a href="../../esempi/">Prove d'esempio ufficiali</a></p>
 </section>
 <aside>{G.modulo(c["citta"])}</aside>

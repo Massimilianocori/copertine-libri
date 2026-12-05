@@ -2,340 +2,248 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-04",
-"7df1204952dc768b5e36"
+"2026-12-05",
+"3d96a040fd7146b7697d"
 ],
 "carta-di-soggiorno/": [
 "2026-11-15",
 "f9d138aad8ef9dbb270e"
 ],
 "chi-siamo/": [
-"2026-12-04",
-"52bce35d1fea9dc0759e"
+"2026-12-05",
+"f332c02ff28f112d4e0a"
 ],
 "citta/alessandria/": [
-"2026-12-04",
-"d7cfaf6691e4ae3369a3"
-],
-"citta/ancona/": [
-"2026-12-04",
-"b8a4e2d0218c89af7c56"
+"2026-12-05",
+"e1c0f79140deb125db1b"
 ],
 "citta/arzignano/": [
-"2026-12-04",
-"3682882d42e0ce8ccc0e"
-],
-"citta/ascoli-piceno/": [
-"2026-12-04",
-"765fe902ecd4f589e213"
-],
-"citta/avellino/": [
-"2026-12-04",
-"a33ea8e1740a6e0527b8"
+"2026-12-05",
+"bbe1eb94921c28ac525c"
 ],
 "citta/bari/": [
-"2026-12-04",
-"e2f77832f6360b459e69"
-],
-"citta/belluno/": [
-"2026-12-04",
-"0f89d035489adc77e910"
+"2026-12-05",
+"90f7cb9d1ef4d37f1e61"
 ],
 "citta/bergamo/": [
-"2026-12-04",
-"c351c9d76f085b0f9e69"
+"2026-12-05",
+"271b705d081aed6259cb"
 ],
 "citta/bologna/": [
-"2026-12-04",
-"413945ecd51023d174d9"
+"2026-12-05",
+"1d32b84f8c4ccb5ebed1"
 ],
 "citta/bolzano/": [
-"2026-12-04",
-"c997c07d23bd36e17cd5"
+"2026-12-05",
+"55fc90d798c8480f28f0"
 ],
 "citta/brescia/": [
-"2026-12-04",
-"e857c1aa14e8596308e2"
+"2026-12-05",
+"e4d374c67bb36f842c02"
 ],
 "citta/brindisi/": [
-"2026-12-04",
-"65b45751ca62b434a21e"
+"2026-12-05",
+"b0eda904564cc9a4a782"
 ],
 "citta/busto-arsizio/": [
-"2026-12-04",
-"510de50d9dea202885fe"
+"2026-12-05",
+"67dd0ff590ed69c417fe"
 ],
 "citta/cagliari/": [
-"2026-12-04",
-"005467c73b9c4bd3d989"
+"2026-12-05",
+"3a0112cd578c60e712c4"
 ],
 "citta/campobasso/": [
-"2026-12-04",
-"f52a473e59d53fcf6d45"
-],
-"citta/caserta/": [
-"2026-12-04",
-"c903f649837adbed0010"
+"2026-12-05",
+"1f0adde0715294f4227c"
 ],
 "citta/catania/": [
-"2026-12-04",
-"a75840e5949e2a8f0823"
+"2026-12-05",
+"852ca759fdabd78f0f6d"
 ],
 "citta/chieti/": [
-"2026-12-04",
-"c2e62982e297cf3fb884"
+"2026-12-05",
+"40fe3fd218e9605cf8b0"
 ],
 "citta/como/": [
-"2026-12-04",
-"13129ee6c290d1b9930e"
+"2026-12-05",
+"bd0a22019e3cd9005cf4"
 ],
 "citta/cosenza/": [
-"2026-12-04",
-"ccd1168ddb50e9de2a47"
+"2026-12-05",
+"730c34c9ce76fc0df4d6"
 ],
 "citta/crema/": [
-"2026-12-04",
-"85fce47b550ea92122fb"
+"2026-12-05",
+"54d20d71cdd2363ac4a6"
 ],
 "citta/cremona/": [
-"2026-12-04",
-"5b4fa27692cce8128f6c"
+"2026-12-05",
+"5b49644a06d33cac9690"
 ],
 "citta/cuneo/": [
-"2026-12-04",
-"947d036a979bf14c6074"
+"2026-12-05",
+"31aeca59f3715cedb35c"
 ],
 "citta/firenze/": [
-"2026-12-04",
-"fca51eb4c6bf6aaac831"
-],
-"citta/foggia/": [
-"2026-12-04",
-"0eb0214e7e2ae20b9094"
+"2026-12-05",
+"f10889645346c4e02fdf"
 ],
 "citta/forli/": [
-"2026-12-04",
-"8cfdb5b5bdd6f49f4c65"
-],
-"citta/frosinone/": [
-"2026-12-04",
-"7d98a0fe7a05ff47aceb"
+"2026-12-05",
+"6d45f8cc0d213240ac48"
 ],
 "citta/genova/": [
-"2026-12-04",
-"c824561591749126838c"
-],
-"citta/grosseto/": [
-"2026-12-04",
-"4abffe3e73a6e1fa115f"
-],
-"citta/isernia/": [
-"2026-12-04",
-"94d9b838aacee4ef4cba"
+"2026-12-05",
+"ae7537d796d4b2b69b8c"
 ],
 "citta/l-aquila/": [
-"2026-12-04",
-"03c79ebc571e657f6401"
+"2026-12-05",
+"f46bf2f2d79c2c8fb822"
 ],
 "citta/la-spezia/": [
-"2026-12-04",
-"7fdd5f2acdd68559313b"
-],
-"citta/lecce/": [
-"2026-12-04",
-"004be80663d03800e536"
+"2026-12-05",
+"bfbf69a6aa2dc576de2d"
 ],
 "citta/lecco/": [
-"2026-12-04",
-"c28a6d1b5bf35b61c23e"
-],
-"citta/livorno/": [
-"2026-12-04",
-"c64b5944cc0bd831c7b9"
+"2026-12-05",
+"37bd4ff9b6eea9151bfa"
 ],
 "citta/lucca/": [
-"2026-12-04",
-"b78cd266ff79006b6e56"
+"2026-12-05",
+"ff42e7698a35cf25d1d3"
 ],
 "citta/macerata/": [
-"2026-12-04",
-"3727341e3e276d4e7501"
+"2026-12-05",
+"c658b819099bb6a23f0b"
 ],
 "citta/mantova/": [
-"2026-12-04",
-"110b057bc8e132f3ba4d"
-],
-"citta/massa/": [
-"2026-12-04",
-"36459a4044a0a8deab64"
+"2026-12-05",
+"58e94d26f4b16cf60539"
 ],
 "citta/messina/": [
-"2026-12-04",
-"244b471b009221c51f35"
+"2026-12-05",
+"7e483d9804aff37eff8c"
 ],
 "citta/milano/": [
-"2026-12-04",
-"878e4940a7fa8ce9a121"
+"2026-12-05",
+"3299e35846fb60c7b8cf"
 ],
 "citta/modena/": [
-"2026-12-04",
-"fbfae81ae1d499369009"
+"2026-12-05",
+"eb017613fe97a98e5cd4"
 ],
 "citta/monza/": [
-"2026-12-04",
-"4d418ab076e3e0599607"
+"2026-12-05",
+"a122b4cc77609d23ff66"
 ],
 "citta/napoli/": [
-"2026-12-04",
-"860b181c7154524a81aa"
-],
-"citta/novara/": [
-"2026-12-04",
-"86ec8f2052d5ac82210f"
+"2026-12-05",
+"ec8066ec77034ff020f3"
 ],
 "citta/padova/": [
-"2026-12-04",
-"068ee4c5cc56da3f8789"
+"2026-12-05",
+"ee1fb8c198266dd0c636"
 ],
 "citta/palermo/": [
-"2026-12-04",
-"b847381ba6c0ae90e844"
+"2026-12-05",
+"2bee2ae3627cd3060109"
 ],
 "citta/parma/": [
-"2026-12-04",
-"c168201c91555c41cc0d"
+"2026-12-05",
+"8d1cfbcee1c88cb0a28d"
 ],
 "citta/pavia/": [
-"2026-12-04",
-"10e943b181c05063aafd"
+"2026-12-05",
+"33e9729357701c59f204"
 ],
 "citta/perugia/": [
-"2026-12-04",
-"145afb5aa09edef97123"
+"2026-12-05",
+"b069b650ca58dbf73fba"
 ],
 "citta/pesaro/": [
-"2026-12-04",
-"4e1bda215fcfd2f0dad4"
-],
-"citta/pescara/": [
-"2026-12-04",
-"e1adc1a0855518af7a3e"
+"2026-12-05",
+"35d7a7cc81d10cdebbc1"
 ],
 "citta/piacenza/": [
-"2026-12-04",
-"30f1e22ef75f76ce651c"
+"2026-12-05",
+"919eddcedb639fdfb78b"
 ],
 "citta/pisa/": [
-"2026-12-04",
-"e82dc343b6a0e1737704"
-],
-"citta/potenza/": [
-"2026-12-04",
-"8d4302871395cb221e1a"
+"2026-12-05",
+"ec0f6fa0b077ddd0e5fe"
 ],
 "citta/prato/": [
-"2026-12-04",
-"db3e89bf15ac342bf711"
+"2026-12-05",
+"7b4c00df85f14552de22"
 ],
 "citta/ragusa/": [
-"2026-12-04",
-"2eb023b5e41a4e8d59d3"
-],
-"citta/ravenna/": [
-"2026-12-04",
-"e4881d4699a82cd30bd6"
+"2026-12-05",
+"6fbc626c7aa274225fea"
 ],
 "citta/reggio-calabria/": [
-"2026-12-04",
-"5919349f3c06e92ede2b"
+"2026-12-05",
+"72cdda74282c0c9e73ae"
 ],
 "citta/reggio-emilia/": [
-"2026-12-04",
-"fd312a3881c2d16ab924"
+"2026-12-05",
+"112032a2e8940cb1b96e"
 ],
 "citta/rimini/": [
-"2026-12-04",
-"6384f207aca4c2e21ce1"
+"2026-12-05",
+"78854083b68116377c4a"
 ],
 "citta/roma/": [
-"2026-12-04",
-"479c144346b8d2975319"
+"2026-12-05",
+"9e628206e82f9e483e82"
 ],
 "citta/salerno/": [
-"2026-12-04",
-"00dff5d76a47225e4a3d"
-],
-"citta/sassari/": [
-"2026-12-04",
-"44fabeda8c69217004e6"
-],
-"citta/savona/": [
-"2026-12-04",
-"2f497e93c953529a8484"
-],
-"citta/siena/": [
-"2026-12-04",
-"7d2bc4dc03ce84598db8"
+"2026-12-05",
+"b1af4f30cedcc40cb5d3"
 ],
 "citta/siracusa/": [
-"2026-12-04",
-"3cd4fb1db7e5400c4ffc"
-],
-"citta/taranto/": [
-"2026-12-04",
-"595067ea1924f8f0ca79"
+"2026-12-05",
+"7e95b40bf8e30163c1d4"
 ],
 "citta/terni/": [
-"2026-12-04",
-"0b83e05c5cbc2a393ecd"
+"2026-12-05",
+"41a96ee56c25062de078"
 ],
 "citta/torino/": [
-"2026-12-04",
-"e94fd2860b764c19efbc"
-],
-"citta/trapani/": [
-"2026-12-04",
-"1684cbf9ef9d93f08d42"
-],
-"citta/trento/": [
-"2026-12-04",
-"364a4bfd216ce494d844"
+"2026-12-05",
+"337046d6e14f26dbd093"
 ],
 "citta/treviglio/": [
-"2026-12-04",
-"b18b3a0aebb9f21ca737"
+"2026-12-05",
+"72878f26fe41513a327d"
 ],
 "citta/treviso/": [
-"2026-12-04",
-"30c4c9840f754e245f21"
+"2026-12-05",
+"1f81cf8957d24c7facf9"
 ],
 "citta/trieste/": [
-"2026-12-04",
-"e48fba3b7acdb2036600"
+"2026-12-05",
+"43581f9ee1bdb77255a8"
 ],
 "citta/udine/": [
-"2026-12-04",
-"f6dd93eb10fbf558176c"
+"2026-12-05",
+"7efff096fcc2f3ad8fc9"
 ],
 "citta/varese/": [
-"2026-12-04",
-"f7e8d517be55cd24523c"
+"2026-12-05",
+"cb8ae49a5324273a5127"
 ],
 "citta/venezia/": [
-"2026-12-04",
-"8e9d1703c6b9e94ba844"
+"2026-12-05",
+"dd5d61ff1e597f833ede"
 ],
 "citta/verona/": [
-"2026-12-04",
-"da47e93cbea024c477e0"
+"2026-12-05",
+"8ad16b207a233036e3eb"
 ],
 "citta/vicenza/": [
-"2026-12-04",
-"cb72c6b098751359d2c4"
-],
-"citta/viterbo/": [
-"2026-12-04",
-"57bc1f1dd25dbe7b9b77"
+"2026-12-05",
+"3c183d8219ed9bf617b3"
 ],
 "cittadinanza-per-matrimonio/": [
 "2026-11-15",
@@ -346,8 +254,8 @@
 "a1c5458c9dc845e31dd1"
 ],
 "cittadinanza/ancona/": [
-"2026-12-04",
-"a7ac2d2ee9a71ac75999"
+"2026-12-05",
+"4aba4e9926f8fa62f4bb"
 ],
 "cittadinanza/bari/": [
 "2026-12-04",
@@ -426,8 +334,8 @@
 "5090c3fdfa03bb08b6bc"
 ],
 "cittadinanza/ravenna/": [
-"2026-12-04",
-"7509d02b773a3b5ba5fe"
+"2026-12-05",
+"5605358bf7128597b54c"
 ],
 "cittadinanza/reggio-emilia/": [
 "2026-12-04",
@@ -470,16 +378,16 @@
 "15143f8a0682ff5dd430"
 ],
 "come-lavoriamo/": [
-"2026-11-23",
-"c0bc38ad2c26b51c699c"
+"2026-12-05",
+"8b250e60081026d50df2"
 ],
 "contatti/": [
 "2026-11-25",
 "695165925a350f9926c8"
 ],
 "costo/": [
-"2026-11-15",
-"0927c07ffedc99c77c31"
+"2026-12-05",
+"7a300bdb7ba657ac22e7"
 ],
 "cpia/": [
 "2026-12-04",
@@ -490,8 +398,8 @@
 "38f3ad65bca2c5fd4186"
 ],
 "cpia/ferrara/": [
-"2026-12-04",
-"a1dc8782d95f4af4dfe9"
+"2026-12-05",
+"950d94da38c55b086289"
 ],
 "cpia/milano-5/": [
 "2026-12-04",
@@ -502,8 +410,8 @@
 "93e1cdae4d17ba255258"
 ],
 "cpia/novara/": [
-"2026-12-04",
-"1f9d390706c6e0bb24fe"
+"2026-12-05",
+"a6ea3c9422e418859e80"
 ],
 "cpia/padova/": [
 "2026-12-04",
@@ -514,12 +422,12 @@
 "060e3ab8d2ffb6a3f49a"
 ],
 "cpia/rovigo/": [
-"2026-12-04",
-"8cc0730f2f3a40b634a1"
+"2026-12-05",
+"f240595e64c67dd7c19e"
 ],
 "cpia/savona/": [
-"2026-12-04",
-"9feae80328a2be4c449f"
+"2026-12-05",
+"2ff250076629dc7bd4e7"
 ],
 "cpia/torino-2/": [
 "2026-12-04",
@@ -630,40 +538,40 @@
 "dec9a21258421f79b87d"
 ],
 "ente/celi/": [
-"2026-11-26",
-"0e4005d585da3aafc702"
+"2026-12-05",
+"02b5bedbb012cf5e4459"
 ],
 "ente/certit/": [
-"2026-11-26",
-"2707d6e12a1179f87343"
+"2026-12-05",
+"3c4efe1313e309a3ce8d"
 ],
 "ente/cils/": [
-"2026-12-04",
-"67dd2009edc5489f99a9"
+"2026-12-05",
+"0f4c68db826a97dea4f1"
 ],
 "ente/plida/": [
-"2026-12-02",
-"91ce85c26e5e48f416f0"
+"2026-12-05",
+"f8caeda97e33f457ec60"
 ],
 "esempi/": [
-"2026-11-27",
-"cc18fb787c1f928653f9"
+"2026-12-05",
+"0ed3e5dc12fba2eb1b6c"
 ],
 "esempi/a1/": [
 "2026-12-04",
 "f656c17a9c2c2d6d814d"
 ],
 "esempi/a2/": [
-"2026-12-04",
-"92fc9a1fc47b16852702"
+"2026-12-05",
+"b1e15873e38e20c56e8b"
 ],
 "esempi/ascolto/": [
 "2026-12-04",
 "adf2b33eae923cbce718"
 ],
 "esempi/b2/": [
-"2026-12-04",
-"6fc56c53d42b90bfebac"
+"2026-12-05",
+"4b51fb9f55b5eafc8e70"
 ],
 "esempi/c1/": [
 "2026-12-04",
@@ -673,9 +581,17 @@
 "2026-12-04",
 "5acd71bf3f1a1d13ab0c"
 ],
+"esempi/celi-1/": [
+"2026-12-05",
+"8b144c875fc0b596dc4a"
+],
 "esempi/celi-2/": [
 "2026-12-04",
 "c492d450ae185b6dd243"
+],
+"esempi/celi-3/": [
+"2026-12-05",
+"d9e2065d67bde2100832"
 ],
 "esempi/celi/": [
 "2026-11-27",
@@ -685,9 +601,17 @@
 "2026-11-27",
 "657db0e3b01b0f9854f1"
 ],
+"esempi/cils-a2/": [
+"2026-12-05",
+"aa221b04b918e86857dd"
+],
 "esempi/cils-b1-standard/": [
 "2026-12-04",
 "5d413bb324cada69b3d1"
+],
+"esempi/cils-b2/": [
+"2026-12-05",
+"8dfee30ba7aab33b72ac"
 ],
 "esempi/cils/": [
 "2026-12-04",
@@ -697,9 +621,17 @@
 "2026-12-04",
 "74e40d649fd071f85d06"
 ],
+"esempi/plida-a2/": [
+"2026-12-05",
+"612725778d5ae08d7c90"
+],
+"esempi/plida-b2/": [
+"2026-12-05",
+"f66deb1218554e607fe9"
+],
 "esempi/plida/": [
-"2026-11-19",
-"fee3fe639023ee4315e7"
+"2026-12-05",
+"300bc436fe8957b4cc23"
 ],
 "esempi/prova-orale/": [
 "2026-12-04",
@@ -726,8 +658,8 @@
 "7e29926aaaed8ce83db3"
 ],
 "iscrizione/": [
-"2026-12-04",
-"dc70ff60ce6000e6fb53"
+"2026-12-05",
+"4e03f2477eff17a30110"
 ],
 "per-le-scuole/": [
 "2026-11-27",

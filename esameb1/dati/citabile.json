@@ -1,5 +1,5 @@
 {
- "_nota": "Formato «citabile» di EsameB1 (27/11/2026). Scheda: studio-business/schede/2026-11-27-esameb1-citabile.md. pagine: ricevono il riquadro dei dati ufficiali, la data «Pagina aggiornata il» e dateModified. controllo: 3 pagine tenute fuori apposta fino al verdetto del 28/12/2026 (restano come prima; la loro voce è già pronta: per estendere il formato basta spostarla in «pagine»). nel_verdetto false: pagine nate il 25/11/2026, trattate ma contate a parte (senza linea di base). regola: ente_b1 (dati/enti.json, dati/risultati.json, dati/esempi.json), indice_b1 (gli stessi, una riga per ente), file (gruppi di file di dati/esempi_livelli.json o dati/dopo_esame.json). visite_base e chatgpt_base: visite e visite con provenienza chatgpt.com nei 14 giorni della linea di base, somma dei due host esameb1.eu ed esameb1.netlify.app (raccolta/citabile.py). titolo, h1 e description: come erano il 27/11/2026 prima del formato; verifica.py controlla che non cambino. Per spegnere il formato: attivo false.",
+ "_nota": "Formato «citabile» di EsameB1 (27/11/2026). Scheda: studio-business/schede/2026-11-27-esameb1-citabile.md. pagine: ricevono il riquadro dei dati ufficiali, la data «Pagina aggiornata il» e dateModified. controllo: vuoto dal 5/12/2026. Le 3 pagine tenute fuori fino a quel giorno (/esempi/plida/, /esempi/b2/, /esempi/a2/) sono passate in «pagine» con nel_verdetto false e ex_controllo true: l'esperimento è chiuso (voce «chiusura»), raccolta/citabile.py le conta ancora a parte come «ex controllo». nel_verdetto false: pagine nate il 25/11/2026, trattate ma contate a parte (senza linea di base). regola: ente_b1 (dati/enti.json, dati/risultati.json, dati/esempi.json), indice_b1 (gli stessi, una riga per ente), file (gruppi di file di dati/esempi_livelli.json o dati/dopo_esame.json). visite_base e chatgpt_base: visite e visite con provenienza chatgpt.com nei 14 giorni della linea di base, somma dei due host esameb1.eu ed esameb1.netlify.app (raccolta/citabile.py). titolo, h1 e description: come erano il 27/11/2026 prima del formato; verifica.py controlla che non cambino. Per spegnere il formato: attivo false.",
  "attivo": true,
  "costruito_il": "2026-11-27",
  "pubblicato_il": null,
@@ -171,9 +171,7 @@
    "h1": "CILS B1 standard: l&#x27;esempio d&#x27;esame ufficiale, PDF e audio",
    "description": "CILS B1 standard (UNO-B1): l&#x27;esempio d&#x27;esame ufficiale gratis, 9 file (8 PDF e 1 MP3), sessione giugno 2017. E cosa cambia dal CILS B1 Cittadinanza.",
    "nel_verdetto": false
-  }
- },
- "controllo": {
+  },
   "esempi/plida/": {
    "regola": "ente_b1",
    "ente": "PLIDA",
@@ -181,7 +179,9 @@
    "chatgpt_base": 24,
    "titolo": "PLIDA B1 esempio: prova d&#x27;esame PDF, audio e soluzioni | EsameB1",
    "h1": "PLIDA B1: la prova d&#x27;esempio ufficiale, PDF, audio e soluzioni",
-   "description": "PLIDA B1: esempio d&#x27;esame ufficiale gratis (PDF, ZIP), com&#x27;è fatta ogni prova e punteggio per superare: almeno 18/30 in ognuna delle 4 abilità."
+   "description": "PLIDA B1: esempio d&#x27;esame ufficiale gratis (PDF, ZIP), com&#x27;è fatta ogni prova e punteggio per superare: almeno 18/30 in ognuna delle 4 abilità.",
+   "nel_verdetto": false,
+   "ex_controllo": true
   },
   "esempi/b2/": {
    "regola": "file",
@@ -198,7 +198,9 @@
    "chatgpt_base": 19,
    "titolo": "Esame italiano B2: prove d&#x27;esempio ufficiali, PDF e audio",
    "h1": "Esame di italiano B2: le prove d&#x27;esempio ufficiali, con PDF e audio",
-   "description": "Test di italiano B2: l&#x27;esempio ufficiale CILS DUE-B2 (7 file PDF e MP3) e le pagine ufficiali di CELI 3, PLIDA B2 e CERT.IT B2, con ascolto e orale."
+   "description": "Test di italiano B2: l&#x27;esempio ufficiale CILS DUE-B2 (7 file PDF e MP3) e le pagine ufficiali di CELI 3, PLIDA B2 e CERT.IT B2, con ascolto e orale.",
+   "nel_verdetto": false,
+   "ex_controllo": true
   },
   "esempi/a2/": {
    "regola": "file",
@@ -221,7 +223,169 @@
    "chatgpt_base": 10,
    "titolo": "Esame italiano A2: prove d&#x27;esempio ufficiali, PDF e audio",
    "h1": "Esame di italiano A2: le prove d&#x27;esempio ufficiali, con PDF e audio",
-   "description": "Test di italiano A2: le prove d&#x27;esempio ufficiali di CILS (14 file PDF e MP3), CELI, PLIDA e CERT.IT, con ascolto e orale, e i punti per superare."
+   "description": "Test di italiano A2: le prove d&#x27;esempio ufficiali di CILS (14 file PDF e MP3), CELI, PLIDA e CERT.IT, con ascolto e orale, e i punti per superare.",
+   "nel_verdetto": false,
+   "ex_controllo": true
+  },
+  "esempi/cils-b2/": {
+   "regola": "file",
+   "nome": "CILS B2",
+   "gruppi": [
+    {
+     "dati": "esempi_ufficiali",
+     "gruppo": "cils_b2"
+    }
+   ],
+   "visite_base": 0,
+   "chatgpt_base": 0,
+   "titolo": "CILS B2 prove d&#x27;esame: PDF, audio e soluzioni ufficiali | EsameB1",
+   "h1": "CILS B2 (DUE-B2): l&#x27;esempio d&#x27;esame ufficiale, PDF, audio e soluzioni",
+   "description": "CILS DUE-B2: l&#x27;esempio d&#x27;esame ufficiale gratis, 9 file (8 PDF e 1 MP3) con audio, soluzioni e criteri. Tempi delle prove e punti per superare.",
+   "nel_verdetto": false,
+   "nata_il": "2026-12-05"
+  },
+  "esempi/celi-3/": {
+   "regola": "file",
+   "nome": "CELI 3 (B2)",
+   "gruppi": [
+    {
+     "dati": "esempi_ufficiali",
+     "gruppo": "celi_3"
+    }
+   ],
+   "visite_base": 0,
+   "chatgpt_base": 0,
+   "titolo": "CELI 3 (B2) prove d&#x27;esame: gli esempi ufficiali del CVCL",
+   "h1": "CELI 3 (B2): gli esempi d&#x27;esame ufficiali e i documenti del CVCL",
+   "description": "CELI 3 (B2): cosa pubblica il CVCL di Perugia, 2 esempi d&#x27;esame in zip e 7 documenti PDF, dove si scaricano, come si supera l&#x27;esame, a cosa serve.",
+   "nel_verdetto": false,
+   "nata_il": "2026-12-05"
+  },
+  "esempi/plida-b2/": {
+   "regola": "file",
+   "nome": "PLIDA B2",
+   "gruppi": [
+    {
+     "dati": "esempi_ufficiali",
+     "gruppo": "plida_b2"
+    }
+   ],
+   "visite_base": 0,
+   "chatgpt_base": 0,
+   "titolo": "PLIDA B2 prova d&#x27;esempio: PDF, audio e criteri ufficiali",
+   "h1": "PLIDA B2: la prova d&#x27;esempio ufficiale, PDF, audio e criteri di valutazione",
+   "description": "PLIDA B2: la prova d&#x27;esempio ufficiale gratis della Dante Alighieri, 6 file (2 ZIP e 4 PDF) con audio e criteri. Durata delle prove e punti per superare.",
+   "nel_verdetto": false,
+   "nata_il": "2026-12-05"
+  },
+  "esempi/cils-a2/": {
+   "regola": "file",
+   "nome": "CILS A2",
+   "gruppi": [
+    {
+     "dati": "esempi_ufficiali",
+     "gruppo": "cils_a2i"
+    },
+    {
+     "dati": "esempi_ufficiali",
+     "gruppo": "cils_a2"
+    }
+   ],
+   "visite_base": 0,
+   "chatgpt_base": 0,
+   "titolo": "CILS A2 prove d&#x27;esame: PDF, audio e soluzioni ufficiali | EsameB1",
+   "h1": "CILS A2: gli esempi d&#x27;esame ufficiali, PDF e audio (integrazione in Italia e standard)",
+   "description": "CILS A2: i due esempi d&#x27;esame ufficiali gratis, A2 integrazione in Italia (7 file) e A2 standard (9 file), con audio. Tempi e punti per superare.",
+   "nel_verdetto": false,
+   "nata_il": "2026-12-05"
+  },
+  "esempi/celi-1/": {
+   "regola": "file",
+   "nome": "CELI 1 (A2)",
+   "gruppi": [
+    {
+     "dati": "esempi_ufficiali",
+     "gruppo": "celi_1i"
+    },
+    {
+     "dati": "esempi_ufficiali",
+     "gruppo": "celi_1"
+    }
+   ],
+   "visite_base": 0,
+   "chatgpt_base": 0,
+   "titolo": "CELI 1 (A2) prove d&#x27;esame: gli esempi ufficiali del CVCL",
+   "h1": "CELI 1 e CELI 1 i (A2): gli esempi d&#x27;esame ufficiali e i documenti del CVCL",
+   "description": "CELI 1 e CELI 1 i (A2): cosa pubblica il CVCL di Perugia, 2 esempi d&#x27;esame in zip per esame più i documenti PDF. Struttura, durata e risultato.",
+   "nel_verdetto": false,
+   "nata_il": "2026-12-05"
+  },
+  "esempi/plida-a2/": {
+   "regola": "file",
+   "nome": "PLIDA A2",
+   "gruppi": [
+    {
+     "dati": "esempi_ufficiali",
+     "gruppo": "plida_a2"
+    }
+   ],
+   "visite_base": 0,
+   "chatgpt_base": 0,
+   "titolo": "PLIDA A2 prova d&#x27;esempio: PDF, audio e criteri ufficiali",
+   "h1": "PLIDA A2: la prova d&#x27;esempio ufficiale, PDF, audio e criteri di valutazione",
+   "description": "PLIDA A2: la prova d&#x27;esempio ufficiale gratis della Dante Alighieri, 6 file (2 ZIP e 4 PDF) con audio e criteri. Durata delle prove e punti per superare.",
+   "nel_verdetto": false,
+   "nata_il": "2026-12-05"
   }
+ },
+ "controllo": {},
+ "chiusura": {
+  "chiuso_il": "2026-12-05",
+  "decisione": "Esperimento chiuso prima del verdetto del 28/12/2026 per decisione del proprietario (studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md, punto 8 e azione E4): il formato va anche sulle 3 pagine di controllo, con lo stesso codice delle trattate. Non c'è un verdetto: la misura sotto è una lettura parziale, non una prova.",
+  "misura": {
+   "dal": "2026-11-30",
+   "al": "2026-12-04",
+   "giorni": 5,
+   "letta_il": "2026-12-05",
+   "comando": "python3 esameb1/raccolta/citabile.py --dal 2026-11-30 --al 2026-12-04",
+   "chatgpt": {
+    "trattate": 60,
+    "controllo": 25,
+    "nuove": 28,
+    "resto": 30
+   },
+   "a_settimana": {
+    "trattate": 84.0,
+    "controllo": 35.0,
+    "nuove": 39.2,
+    "resto": 42.0
+   },
+   "crescita_trattate": 1.2,
+   "crescita_controllo": 1.32,
+   "rapporto": 0.91,
+   "visite_in_piu_a_settimana": -8.5,
+   "pagine_chatgpt": {
+    "esempi/": 21,
+    "esempi/cils/": 33,
+    "esempi/celi/": 5,
+    "esempi/certit/": 1,
+    "esempi/a1/": 6,
+    "esempi/c1/": 0,
+    "esempi/c2/": 6,
+    "esempi/cils-b1-standard/": 16,
+    "esempi/plida/": 8,
+    "esempi/b2/": 9,
+    "esempi/a2/": 8
+   },
+   "clic": {
+    "libro-esempi": 3,
+    "libro-livelli": 1,
+    "libro-ascolto": 2,
+    "libro-orale": 0,
+    "libro-celi2": 0,
+    "pass-prezzo": 0
+   }
+  },
+  "limiti": "5 giorni invece di 4 settimane; il formato risulta costruito il 27/11/2026 ma «pubblicato_il» non è mai stato scritto; controllo di 3 pagine non tirate a sorte. Rapporto 0,91: nessun effetto misurabile del formato in questi 5 giorni (soglia del sì 1,5; soglia dello stop 0,7)."
  }
 }

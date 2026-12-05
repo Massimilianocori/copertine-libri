@@ -1,5 +1,5 @@
 {
- "_nota": "Pagine città con <meta name=\"robots\" content=\"noindex, follow\">, fuori dalla sitemap e senza AdSense, ma online e linkate (decisione del 9/11/2026, revisione AdSense «contenuti di scarso valore»). Regola: la pagina conta al massimo 2 sedi sue (sedi_pagina: provincia per un capoluogo, il solo comune per le altre città; il resto della pagina è uguale in tutte le città) E ha avuto meno di 3 visite in 28 giorni su GoatCounter (somma di esameb1.netlify.app ed esameb1.eu). genera.py rimette da sola la pagina in indice se le sedi diventano più di 2 (e lo stampa). Per rimetterla in indice a mano (per esempio se le visite salgono a 3 o più in 28 giorni): togliere la voce e rigenerare.",
+ "_nota": "Pagine città con <meta name=\"robots\" content=\"noindex, follow\">, fuori dalla sitemap e senza AdSense, ma online (decisione del 9/11/2026; dal 5/12/2026 senza link interni, vedi «regola_2026-12-05», revisione AdSense «contenuti di scarso valore»). Regola: la pagina conta al massimo 2 sedi sue (sedi_pagina: provincia per un capoluogo, il solo comune per le altre città; il resto della pagina è uguale in tutte le città) E ha avuto meno di 3 visite in 28 giorni su GoatCounter (somma di esameb1.netlify.app ed esameb1.eu). genera.py rimette da sola la pagina in indice se le sedi diventano più di 2 (e lo stampa). Per rimetterla in indice a mano (per esempio se le visite salgono a 3 o più in 28 giorni): togliere la voce e rigenerare.",
  "misurato_il": "2026-11-08",
  "periodo_visite": "2026-10-12 / 2026-11-08",
  "max_sedi": 2,
@@ -28,8 +28,154 @@
   "rovigo": {
    "sedi_pagina": 2,
    "visite_28_giorni": 0
+  },
+  "ancona": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 7,
+   "parole_proprie": 165,
+   "visite_49_giorni": 0
+  },
+  "ascoli-piceno": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 4,
+   "parole_proprie": 196,
+   "visite_49_giorni": 1
+  },
+  "avellino": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 3,
+   "parole_proprie": 120,
+   "visite_49_giorni": 1
+  },
+  "belluno": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 3,
+   "parole_proprie": 169,
+   "visite_49_giorni": 0
+  },
+  "caserta": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 4,
+   "parole_proprie": 120,
+   "visite_49_giorni": 2
+  },
+  "foggia": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 6,
+   "parole_proprie": 108,
+   "visite_49_giorni": 0
+  },
+  "frosinone": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 5,
+   "parole_proprie": 135,
+   "visite_49_giorni": 1
+  },
+  "grosseto": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 4,
+   "parole_proprie": 175,
+   "visite_49_giorni": 0
+  },
+  "isernia": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 3,
+   "parole_proprie": 107,
+   "visite_49_giorni": 0
+  },
+  "lecce": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 9,
+   "parole_proprie": 189,
+   "visite_49_giorni": 2
+  },
+  "livorno": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 9,
+   "parole_proprie": 175,
+   "visite_49_giorni": 0
+  },
+  "massa": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 5,
+   "parole_proprie": 171,
+   "visite_49_giorni": 1
+  },
+  "novara": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 3,
+   "parole_proprie": 173,
+   "visite_49_giorni": 1
+  },
+  "pescara": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 3,
+   "parole_proprie": 192,
+   "visite_49_giorni": 1
+  },
+  "potenza": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 6,
+   "parole_proprie": 182,
+   "visite_49_giorni": 2
+  },
+  "ravenna": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 5,
+   "parole_proprie": 162,
+   "visite_49_giorni": 1
+  },
+  "sassari": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 3,
+   "parole_proprie": 131,
+   "visite_49_giorni": 0
+  },
+  "savona": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 3,
+   "parole_proprie": 178,
+   "visite_49_giorni": 0
+  },
+  "siena": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 6,
+   "parole_proprie": 150,
+   "visite_49_giorni": 2
+  },
+  "taranto": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 5,
+   "parole_proprie": 153,
+   "visite_49_giorni": 1
+  },
+  "trapani": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 5,
+   "parole_proprie": 195,
+   "visite_49_giorni": 0
+  },
+  "trento": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 4,
+   "parole_proprie": 111,
+   "visite_49_giorni": 1
+  },
+  "viterbo": {
+   "regola": "2026-12-05",
+   "sedi_pagina": 4,
+   "parole_proprie": 152,
+   "visite_49_giorni": 2
   }
  },
  "_comuni_non_capoluogo": "Controllo del 8/11/2026 dopo la correzione (pagine dei comuni limitate alle sedi del comune): quota dei gruppi di 6 parole della pagina presenti anche nella pagina del capoluogo. Sopra 0,70 e meno di 3 visite → noindex; sopra 0,70 con 3 visite o più → resta in indice con canonical su sé stessa. Esito: busto-arsizio 0,78 (4 visite), crema 0,84 (9), treviglio 0,72 (5) restano in indice; rovereto 0,84, voghera 0,86, borgomanero 0,71 erano già qui; alba 0,69, arzignano 0,64, gavardo 0,65, schio 0,65, civitanova-marche 0,67. Riferimento: due città qualsiasi con gli stessi enti si sovrappongono già per 0,60-0,78 (testo nazionale comune).",
- "_unite_il_2026-11-12": "Le 7 pagine di comuni non capoluogo che erano qui (Alba, Borgomanero, Civitanova Marche, Gavardo, Rovereto, Schio, Voghera: 0-1 visite in 28 giorni, 15/10-11/11/2026) non si generano più: rinvio 301 alla pagina del capoluogo, che elenca già la stessa sede (CITTA_UNITE in genera.py). Restano qui i 6 capoluoghi con al massimo 2 sedi."
+ "_unite_il_2026-11-12": "Le 7 pagine di comuni non capoluogo che erano qui (Alba, Borgomanero, Civitanova Marche, Gavardo, Rovereto, Schio, Voghera: 0-1 visite in 28 giorni, 15/10-11/11/2026) non si generano più: rinvio 301 alla pagina del capoluogo, che elenca già la stessa sede (CITTA_UNITE in genera.py). Restano qui i 6 capoluoghi con al massimo 2 sedi.",
+ "regola_2026-12-05": {
+  "_nota": "Seconda regola (5/12/2026, studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md, sezione 7 e azione E6, anticipata per decisione del proprietario). Fuori indice le pagine città con meno di 200 parole proprie (misura di genera.py, parole_proprie_sito, rifatta DOPO aver tolto italki e la ricerca Amazon e dopo aver aggiunto il blocco «altri enti nelle città vicine») E al massimo 2 visite in 49 giorni (GoatCounter, somma di esameb1.eu ed esameb1.netlify.app). Le voci con \"regola\": \"2026-12-05\" non tornano in indice da sole: per rimettere una pagina in indice (per esempio se le visite salgono o se arrivano dati locali nuovi in dati/note_citta.json) togliere la voce e rigenerare. Dal 5/12/2026 tutte le pagine città fuori indice (anche le 6 del 9/11) restano online al loro indirizzo ma non ricevono più link interni (criterio 1 dello studio: nessuna pagina noindex raggiungibile con un link): le sedi restano elencate nelle pagine /ente/<ente>/, regione per regione.",
+  "misurato_il": "2026-12-05",
+  "periodo_visite": "2026-10-17 / 2026-12-04",
+  "max_parole_proprie": 199,
+  "max_visite": 2,
+  "pagine": 23
+ }
 }

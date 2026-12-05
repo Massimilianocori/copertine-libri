@@ -1,0 +1,1165 @@
+{
+ "_nota": "Pagine del 5/12/2026 (genera_ufficiali.py): /esempi/cils-b2/, /esempi/celi-3/, /esempi/plida-b2/, /esempi/cils-a2/, /esempi/celi-1/, /esempi/plida-a2/. Solo link e descrizione: i file restano sui siti degli enti. Stesso schema di dati/esempi_livelli.json. Tutte le fonti sono state lette il 5/12/2026 con un client semplice (campo «client»: nessun browser, nessun aggiramento di blocchi). CILS e PLIDA: ogni file è stato aperto (stato 200; i PDF e gli zip scaricati interi, PDF letti con pdftotext e pagine contate con pdfinfo, zip aperti per contare i file; degli MP3 solo l'intestazione). «modificato» = mese dell'ultima modifica sul server dell'ente; «etichetta_ente» = il nome del link nella pagina ufficiale. CELI: le pagine del CVCL (cvcl.unistrapg.it) sono state lette; i file che elencano stanno su www.unistrapg.it, che al client semplice dà un errore di certificato: fonte non usata, quindi i gruppi CELI hanno «link_diretti»: false, nessun indirizzo e nessuna dimensione; «file_attesi» = i nomi dei file che la pagina del CVCL deve ancora linkare. Le frasi in «citazioni» e i file li ricontrolla raccolta/esempi_ufficiali.py (con --salva porta «verificato_il» a oggi).",
+ "verificato_il": "2026-12-05",
+ "client": "Python-urllib/3 (client semplice, nessun browser)",
+ "fonti": {
+  "cils_prove_b2": {
+   "nome": "Centro CILS, «Prove Liv. B2»",
+   "url": "https://cils.unistrasi.it/1/89/198/Prove_Liv._B2.htm"
+  },
+  "cils_prove_a2": {
+   "nome": "Centro CILS, «Prove Liv. A2 standard»",
+   "url": "https://cils.unistrasi.it/1/89/196/Prove_Liv._A2_standard.htm"
+  },
+  "cils_prove_a2i": {
+   "nome": "Centro CILS, «Prove Liv. A2 integrazione in Italia»",
+   "url": "https://cils.unistrasi.it/1/89/194/Prove_Liv._A2_integrazione_in_Italia.htm"
+  },
+  "cils_linee": {
+   "nome": "Centro CILS, «Linee guida CILS» (PDF, senza data)",
+   "url": "https://cils.unistrasi.it/public/articoli/12/linee_guida_cils_pdf(2).pdf"
+  },
+  "cils_esempi": {
+   "nome": "Centro CILS, «Esempi prove di esami»",
+   "url": "https://cils.unistrasi.it/1/89/188/Esempi_prove_di_esami.htm"
+  },
+  "cils_b2_quaderno": {
+   "nome": "CILS DUE-B2, quaderno del candidato (PDF)",
+   "url": "https://cils.unistrasi.it/public/articoli/198/PROTOTIPO_Quaderno%20Due_B2.pdf"
+  },
+  "cils_b2_ps1": {
+   "nome": "CILS DUE-B2, foglio della prova n. 1 di produzione scritta (PDF)",
+   "url": "https://cils.unistrasi.it/public/articoli/198/B2_Ps1.pdf"
+  },
+  "cils_b2_orale": {
+   "nome": "CILS DUE-B2, prove di produzione orale (PDF, sessione giugno 2017)",
+   "url": "https://cils.unistrasi.it/public/articoli/198/Produzione%20orale%20Due%20B2.pdf"
+  },
+  "cils_a2_quaderno": {
+   "nome": "CILS A2 standard, quaderno del candidato (PDF, sessione giugno 2017)",
+   "url": "https://cils.unistrasi.it/public/articoli/196/Quaderno%20A2.pdf"
+  },
+  "cils_a2_ps1": {
+   "nome": "CILS A2 standard, foglio della prova n. 1 di produzione scritta (PDF)",
+   "url": "https://cils.unistrasi.it/public/articoli/196/A2_PS1.pdf"
+  },
+  "cils_a2i_quaderno": {
+   "nome": "CILS A2 integrazione in Italia, quaderno (PDF)",
+   "url": "https://cils.unistrasi.it/public/articoli/194/Prototipo%20Quaderno%20A2%20Integrazione.pdf"
+  },
+  "cils_a2i_scritta": {
+   "nome": "CILS A2 integrazione in Italia, prova di produzione scritta (PDF)",
+   "url": "https://cils.unistrasi.it/public/articoli/194/Input%20Poduzione%20scritta_A2%20integrazione_dic19.pdf"
+  },
+  "plida_prepara": {
+   "nome": "PLIDA (Società Dante Alighieri), «Preparati all'esame», sezione «Scarica i materiali»",
+   "url": "https://plida.dante.global/it/preparati-allesame/",
+   "elenco": "https://cms.plida.dante.global/it/preparati-allesame/"
+  },
+  "plida_b2_quaderno": {
+   "nome": "PLIDA, «Quaderno delle specifiche PLIDA B2» (PDF, seconda edizione)",
+   "url": "https://cms.plida.dante.global/wp-content/uploads/2026/10/Quaderno-delle-specifiche-PLIDA-B2.pdf"
+  },
+  "plida_a2_quaderno": {
+   "nome": "PLIDA, «Quaderno delle specifiche PLIDA A2» (PDF, seconda edizione)",
+   "url": "https://cms.plida.dante.global/wp-content/uploads/2026/10/Quaderno-delle-specifiche-PLIDA-A2.pdf"
+  },
+  "celi_generici": {
+   "nome": "CVCL, Università per Stranieri di Perugia, «Esami CELI generici»",
+   "url": "https://cvcl.unistrapg.it/pagine/esami-celi-generici"
+  },
+  "celi_immigrati": {
+   "nome": "CVCL, Università per Stranieri di Perugia, «Esami CELI immigrati»",
+   "url": "https://cvcl.unistrapg.it/pagine/esami-celi-immigrati"
+  },
+  "celi_regolamento": {
+   "nome": "CVCL, «Regolamento degli esami CELI» (PDF, Senato Accademico 27/9/2024 e 22/10/2024)",
+   "url": "https://cvcl.unistrapg.it/MC-API/Risorse/StreamRisorsa.ashx?guid=b682a9a2-1380-4d6c-9d54-496cbd0f4c18",
+   "pagina": "https://cvcl.unistrapg.it/pagine/regolamenti-000"
+  }
+ },
+ "citazioni": [
+  {
+   "fonte": "cils_linee",
+   "testo": "Per superare una abilità occorre ottenere il punteggio minimo di 11 punti."
+  },
+  {
+   "fonte": "cils_linee",
+   "testo": "Il punteggio totale massimo ottenibile è 100. Il punteggio minimo è 55."
+  },
+  {
+   "fonte": "cils_linee",
+   "testo": "Le abilità capitalizzate valgono per un anno dalla data del primo esame sostenuto."
+  },
+  {
+   "fonte": "cils_linee",
+   "testo": "Per superare un’abilità occorre ottenere il punteggio minimo di 7 punti."
+  },
+  {
+   "fonte": "cils_linee",
+   "testo": "Il punteggio totale massimo ottenibile è 60. Il punteggio minimo è 35."
+  },
+  {
+   "fonte": "cils_linee",
+   "testo": "Il punteggio totale massimo ottenibile è 60. Il punteggio minimo è 34."
+  },
+  {
+   "fonte": "cils_linee",
+   "testo": "Per superare le abilità di comprensione dell’ascolto e di produzione orale occorre ottenere il punteggio minimo di 10 punti"
+  },
+  {
+   "fonte": "cils_linee",
+   "testo": "Nei livelli UNO-B1, DUE-B2, TRE-C1, QUATTRO-C2 ciascuna delle cinque abilità"
+  },
+  {
+   "fonte": "cils_linee",
+   "testo": "Nel modulo per l’integrazione in Italia, che ha una struttura con quattro abilità"
+  },
+  {
+   "fonte": "cils_esempi",
+   "testo": "Puoi utilizzare queste prove per orientarti nella scelta del livello di esame e autovalutare il tuo livello di competenza in italiano."
+  },
+  {
+   "fonte": "cils_b2_quaderno",
+   "testo": "Tempo a disposizione 50 minuti"
+  },
+  {
+   "fonte": "cils_b2_quaderno",
+   "testo": "Tempo a disposizione 1 ora e 10 minuti"
+  },
+  {
+   "fonte": "cils_b2_quaderno",
+   "testo": "Test di comprensione della lettura"
+  },
+  {
+   "fonte": "cils_b2_ps1",
+   "testo": "Devi scrivere da 120 a 140 parole."
+  },
+  {
+   "fonte": "cils_b2_orale",
+   "testo": "Sessione: Giugno 2017"
+  },
+  {
+   "fonte": "cils_b2_orale",
+   "testo": "Durata della conversazione: 2-3 minuti circa."
+  },
+  {
+   "fonte": "cils_b2_orale",
+   "testo": "Durata dell’esposizione: 1 minuto e mezzo circa."
+  },
+  {
+   "fonte": "cils_b2_orale",
+   "testo": "Il test di produzione orale comprende due prove ed è individuale."
+  },
+  {
+   "fonte": "cils_a2_quaderno",
+   "testo": "Sessione: Giugno 2017"
+  },
+  {
+   "fonte": "cils_a2_ps1",
+   "testo": "Devi scrivere da 40 a 60 parole."
+  },
+  {
+   "fonte": "cils_a2i_quaderno",
+   "testo": "Tempo a disposizione: 20 minuti"
+  },
+  {
+   "fonte": "cils_a2i_quaderno",
+   "testo": "Tempo a disposizione: 30 minuti"
+  },
+  {
+   "fonte": "cils_a2i_quaderno",
+   "testo": "Tempo a disposizione: 40 minuti"
+  },
+  {
+   "fonte": "cils_a2i_scritta",
+   "testo": "Devi scrivere da 40 a 60 parole."
+  },
+  {
+   "fonte": "cils_a2i_scritta",
+   "testo": "Devi scrivere da 15 a 30 parole."
+  },
+  {
+   "fonte": "cils_prove_a2i",
+   "testo": "Per questo livello non è prevista la capitalizzazione"
+  },
+  {
+   "fonte": "plida_prepara",
+   "testo": "Scarica i materiali"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "La prova Ascoltare dura 50 minuti ed è composta da quattro parti, per un totale di 18 item."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "La prova Leggere dura 70 minuti ed è composta da quattro parti, per un totale di 15 item."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "La prova Scrivere dura 60 minuti ed è composta da due esercizi di scrittura guidata."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "La prova Parlare dura circa 15 minuti"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "Numero di parole: minimo 160 - massimo 200."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "è necessario ottenere un punteggio di almeno 18/30 in ogni abilità."
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "possono recuperarle nei 18 mesi successivi"
+  },
+  {
+   "fonte": "plida_b2_quaderno",
+   "testo": "Livello PLIDA B2 - Quaderno delle specifiche. Seconda edizione"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "La prova Ascoltare dura 25 minuti circa ed è composta da due parti, per un totale di 15 domande."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "La prova Leggere dura 40 minuti ed è composta da tre parti, per un totale di 12 domande."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "La prova Scrivere dura 40 minuti ed è composta da due esercizi di scrittura guidata."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "La prova Parlare dura circa 15 minuti"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Numero di parole: minimo 55 - massimo 75."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "è necessario ottenere un punteggio di almeno 18/30 in ogni abilità."
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "possono recuperarle nei 18 mesi successivi"
+  },
+  {
+   "fonte": "plida_a2_quaderno",
+   "testo": "Livello PLIDA A2 - Quaderno delle specifiche. Seconda edizione"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "Il CELI 3 attesta la conoscenza della lingua italiana al livello B2 del Quadro Comune Europeo di Riferimento."
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "Al livello B2 i candidati sono in grado di interagire con relativa scioltezza e spontaneità su un’ampia gamma di argomenti"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "riconosce il CELI 3 come certificato valido per attestare la conoscenza della lingua italiana necessaria per iscriversi all’Università in Italia"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "Il CELI 1 attesta la conoscenza della lingua italiana al livello A2 del Quadro Comune Europeo di Riferimento."
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "Al livello A2 i candidati sono in grado di scambiare informazioni di base su di sé, la famiglia, il lavoro"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "rivolti ad adulti scolarizzati"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "prova d'esame: esempio 1 (zip) - esempio 2 (zip)"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "Documenti correlati"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "competenze richieste"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "struttura e descrizione della prova"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "facsimile foglio delle risposte"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "valutazione e punteggi"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "tabella di conversione dei punteggi"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "competenze e punteggi orale"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "competenze e punteggi scritto"
+  },
+  {
+   "fonte": "celi_generici",
+   "testo": "Ultimo aggiornamento 27-03-2025"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "Durata totale dell’esame: 2 ore e 10 minuti"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "Numero fascicoli: 2"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "Contenuto del primo fascicolo: prove A e B"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "Contenuto del secondo fascicolo: prove C"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "Prove A - Comprensione della lettura"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "Prove B - Interazione scritta"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "Prove C - Comprensione dell’ascolto"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "rappresentare un titolo idoneo ai fini dell’adempimento degli obblighi di legge"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "cittadini stranieri legati a un progetto migratorio stanziale"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "in particolare nella parte orale, prevedono prove che fanno riferimento alla vita sociale e civile in Italia"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "prova d'esame - esempio 1 (zip) - esempio 2 (zip)"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "descrizione dell'esame (pdf)"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "criteri di valutazione scritto (pdf)"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "criteri di valutazione orale (pdf)"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "vademecum celi orale (pdf)"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "vademecum celi A2 (pdf)"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "input orale celi A2 (pdf)"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "risposte celi A2 (pdf)"
+  },
+  {
+   "fonte": "celi_immigrati",
+   "testo": "Ultimo aggiornamento 10-06-2025"
+  },
+  {
+   "fonte": "celi_regolamento",
+   "testo": "Tre sono i gradi che indicano il superamento dell’esame e il conseguimento del certificato: A (ottimo) – B (buono) – C (sufficiente)."
+  },
+  {
+   "fonte": "celi_regolamento",
+   "testo": "I gradi D (insufficiente) ed E (gravemente insufficiente) indicano invece che l’esame non è stato superato."
+  },
+  {
+   "fonte": "celi_regolamento",
+   "testo": "Per i livelli A1 e A2 il risultato finale viene comunicato come positivo o negativo, senza graduazione."
+  },
+  {
+   "fonte": "celi_regolamento",
+   "testo": "capitalizzare per un anno il risultato parziale ottenuto, sottoponendosi di nuovo alla prova risultata insufficiente nel suddetto arco di tempo, pagando il 70% della tassa complessiva"
+  },
+  {
+   "fonte": "celi_regolamento",
+   "testo": "Competenza Linguistica -a partire dal CELI 3-"
+  }
+ ],
+ "gruppi": {
+  "cils_b2": {
+   "ente": "CILS",
+   "esame": "CILS DUE-B2",
+   "fonte": "cils_prove_b2",
+   "file": [
+    {
+     "nome": "Quaderno del candidato",
+     "parte": "Ascolto, lettura, analisi delle strutture, scrittura",
+     "contenuto": "le domande di ascolto (3 prove), lettura (3 prove) e analisi delle strutture di comunicazione (4 prove), con le 2 tracce di scrittura",
+     "url": "https://cils.unistrasi.it/public/articoli/198/PROTOTIPO_Quaderno%20Due_B2.pdf",
+     "formato": "PDF",
+     "byte": 362901,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Quaderno del candidato",
+     "pagine": 19
+    },
+    {
+     "nome": "File audio",
+     "parte": "Ascolto",
+     "contenuto": "l'audio della prova di ascolto",
+     "url": "https://cils.unistrasi.it/public/articoli/198/DUEB2_6_17.mp3",
+     "formato": "MP3",
+     "byte": 93832925,
+     "tipo": "audio/mpeg",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "File audio"
+    },
+    {
+     "nome": "Trascrizione della prova di ascolto",
+     "parte": "Ascolto",
+     "contenuto": "il testo scritto di quello che si sente nell'audio",
+     "url": "https://cils.unistrasi.it/public/articoli/198/Trascrizioni%20Due%20B2.pdf",
+     "formato": "PDF",
+     "byte": 73344,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Trascrizione prova di ascolto",
+     "pagine": 4
+    },
+    {
+     "nome": "Prove di produzione orale",
+     "parte": "Orale",
+     "contenuto": "le due prove dell'orale con le istruzioni per l'esaminatore; sul file è scritto «Sessione: Giugno 2017»",
+     "url": "https://cils.unistrasi.it/public/articoli/198/Produzione%20orale%20Due%20B2.pdf",
+     "formato": "PDF",
+     "byte": 417711,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "prove di Produzione Ora",
+     "pagine": 2
+    },
+    {
+     "nome": "Soluzioni",
+     "parte": "Ascolto, lettura, analisi delle strutture",
+     "contenuto": "le chiavi di soluzione delle prove di ascolto, lettura e analisi delle strutture",
+     "url": "https://cils.unistrasi.it/public/articoli/198/chiavi%20Due-B2.pdf",
+     "formato": "PDF",
+     "byte": 100180,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2026",
+     "etichetta_ente": "SOLUZION",
+     "pagine": 2
+    },
+    {
+     "nome": "Criteri di valutazione delle prove",
+     "parte": "Tutte le prove",
+     "contenuto": "i criteri di attribuzione dei punteggi, prova per prova",
+     "url": "https://cils.unistrasi.it/public/articoli/198/criteri%20valutazione%20DUE-B2%20nuove.pdf",
+     "formato": "PDF",
+     "byte": 141488,
+     "tipo": "application/pdf",
+     "modificato": "maggio 2026",
+     "etichetta_ente": "Criteri di Valutazione delle prove",
+     "pagine": 3
+    },
+    {
+     "nome": "Foglio delle risposte",
+     "parte": "Ascolto, lettura, analisi delle strutture",
+     "contenuto": "il foglio su cui si segnano le risposte",
+     "url": "https://cils.unistrasi.it/public/articoli/198/B2.pdf",
+     "formato": "PDF",
+     "byte": 1435141,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Foglio elettronico delle risposte",
+     "pagine": 2
+    },
+    {
+     "nome": "Foglio della prova n. 1 di produzione scritta",
+     "parte": "Scrittura",
+     "contenuto": "il foglio della prima prova di scrittura, con la traccia: da 120 a 140 parole",
+     "url": "https://cils.unistrasi.it/public/articoli/198/B2_Ps1.pdf",
+     "formato": "PDF",
+     "byte": 35476,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Foglio elettronico della prova n.1 di Produzione Scritta",
+     "pagine": 2
+    },
+    {
+     "nome": "Foglio della prova n. 2 di produzione scritta",
+     "parte": "Scrittura",
+     "contenuto": "il foglio della seconda prova di scrittura, con la traccia",
+     "url": "https://cils.unistrasi.it/public/articoli/198/B2_PS2.pdf",
+     "formato": "PDF",
+     "byte": 35665,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Foglio elettronico della prova n.2 di Produzione Scritta",
+     "pagine": 1
+    }
+   ]
+  },
+  "cils_a2i": {
+   "ente": "CILS",
+   "esame": "CILS A2 integrazione in Italia",
+   "fonte": "cils_prove_a2i",
+   "file": [
+    {
+     "nome": "Quaderno",
+     "parte": "Ascolto e lettura",
+     "contenuto": "le domande di ascolto (2 prove) e di comprensione della lettura (2 prove)",
+     "url": "https://cils.unistrasi.it/public/articoli/194/Prototipo%20Quaderno%20A2%20Integrazione.pdf",
+     "formato": "PDF",
+     "byte": 300296,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Quaderno",
+     "pagine": 9
+    },
+    {
+     "nome": "File audio",
+     "parte": "Ascolto",
+     "contenuto": "l'audio della prova di ascolto",
+     "url": "https://cils.unistrasi.it/public/articoli/194/A2%20integrazione%20Italia.mp3",
+     "formato": "MP3",
+     "byte": 44529876,
+     "tipo": "audio/mpeg",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "File audio"
+    },
+    {
+     "nome": "Trascrizioni delle prove di ascolto",
+     "parte": "Ascolto",
+     "contenuto": "il testo scritto di quello che si sente nell'audio",
+     "url": "https://cils.unistrasi.it/public/articoli/194/Trascrizioni%20A2%20modulo%20integrazione_def.pdf",
+     "formato": "PDF",
+     "byte": 33458,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Trascrizioni delle Prove di Ascolto",
+     "pagine": 2
+    },
+    {
+     "nome": "Prova di produzione scritta",
+     "parte": "Scrittura",
+     "contenuto": "le 2 prove di scrittura: descrivere un'immagine (da 40 a 60 parole) e rispondere a 3 messaggi (da 15 a 30 parole ciascuno)",
+     "url": "https://cils.unistrasi.it/public/articoli/194/Input%20Poduzione%20scritta_A2%20integrazione_dic19.pdf",
+     "formato": "PDF",
+     "byte": 248075,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Prova di Produzione scritta",
+     "pagine": 2
+    },
+    {
+     "nome": "Prove di produzione orale",
+     "parte": "Orale",
+     "contenuto": "le due prove dell'orale con le istruzioni per l'esaminatore",
+     "url": "https://cils.unistrasi.it/public/articoli/194/Produzione%20Orale%20A2%20integrazione.pdf",
+     "formato": "PDF",
+     "byte": 21676,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "prove di Produzione Orale",
+     "pagine": 1
+    },
+    {
+     "nome": "Criteri di valutazione delle prove",
+     "parte": "Tutte le prove",
+     "contenuto": "i criteri di attribuzione dei punteggi, prova per prova",
+     "url": "https://cils.unistrasi.it/public/articoli/194/Criteri%20di%20valutazione%20nuovo%20A2%20Integrazione.pdf",
+     "formato": "PDF",
+     "byte": 72184,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Criteri di valutazione delle prove",
+     "pagine": 2
+    },
+    {
+     "nome": "Foglio delle risposte",
+     "parte": "Ascolto e lettura",
+     "contenuto": "il foglio su cui si segnano le risposte",
+     "url": "https://cils.unistrasi.it/public/articoli/194/Risposte_A2_Integrazione.pdf",
+     "formato": "PDF",
+     "byte": 1416486,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Foglio delle risposte",
+     "pagine": 1
+    }
+   ]
+  },
+  "cils_a2": {
+   "ente": "CILS",
+   "esame": "CILS A2 standard",
+   "fonte": "cils_prove_a2",
+   "file": [
+    {
+     "nome": "Quaderno del candidato",
+     "parte": "Ascolto, lettura, analisi delle strutture, scrittura",
+     "contenuto": "il quaderno d'esame della sessione di giugno 2017: ascolto (2 prove), lettura (3 prove), analisi delle strutture di comunicazione (3 prove) e scrittura (2 prove)",
+     "url": "https://cils.unistrasi.it/public/articoli/196/Quaderno%20A2.pdf",
+     "formato": "PDF",
+     "byte": 142923,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Quaderno del candidato",
+     "pagine": 16
+    },
+    {
+     "nome": "File audio",
+     "parte": "Ascolto",
+     "contenuto": "l'audio della prova di ascolto",
+     "url": "https://cils.unistrasi.it/public/articoli/196/A2_6_17.mp3",
+     "formato": "MP3",
+     "byte": 48637954,
+     "tipo": "audio/mpeg",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "File audio"
+    },
+    {
+     "nome": "Trascrizioni delle prove di ascolto",
+     "parte": "Ascolto",
+     "contenuto": "il testo scritto di quello che si sente nell'audio",
+     "url": "https://cils.unistrasi.it/public/articoli/196/Trascrizioni%20A2.pdf",
+     "formato": "PDF",
+     "byte": 87934,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Trascrizioni delle Prove di Ascolto",
+     "pagine": 4
+    },
+    {
+     "nome": "Prove di produzione orale",
+     "parte": "Orale",
+     "contenuto": "le due prove dell'orale con le istruzioni per l'esaminatore; sul file è scritto «Sessione: Giugno 2017»",
+     "url": "https://cils.unistrasi.it/public/articoli/196/Produzione%20orale%20A2.pdf",
+     "formato": "PDF",
+     "byte": 252001,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Prove di Produzione orale",
+     "pagine": 2
+    },
+    {
+     "nome": "Soluzioni",
+     "parte": "Ascolto, lettura, analisi delle strutture",
+     "contenuto": "le chiavi di soluzione delle prove di ascolto, lettura e analisi delle strutture",
+     "url": "https://cils.unistrasi.it/public/articoli/196/Chiavi%20A2.pdf",
+     "formato": "PDF",
+     "byte": 101378,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Soluzioni",
+     "pagine": 2
+    },
+    {
+     "nome": "Criteri di valutazione",
+     "parte": "Tutte le prove",
+     "contenuto": "i criteri di attribuzione dei punteggi, prova per prova",
+     "url": "https://cils.unistrasi.it/public/articoli/196/criteri%20valutazione%20A2.pdf",
+     "formato": "PDF",
+     "byte": 14393,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Criteri di valuzione",
+     "pagine": 2
+    },
+    {
+     "nome": "Foglio delle risposte",
+     "parte": "Ascolto, lettura, analisi delle strutture",
+     "contenuto": "il foglio su cui si segnano le risposte",
+     "url": "https://cils.unistrasi.it/public/articoli/196/Risposte_A2.pdf",
+     "formato": "PDF",
+     "byte": 1437797,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Foglio delle risposte",
+     "pagine": 2
+    },
+    {
+     "nome": "Foglio della prova n. 1 di produzione scritta",
+     "parte": "Scrittura",
+     "contenuto": "il foglio della prima prova di scrittura, con la traccia: da 40 a 60 parole",
+     "url": "https://cils.unistrasi.it/public/articoli/196/A2_PS1.pdf",
+     "formato": "PDF",
+     "byte": 67436,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Foglio elettronico per la prova n.1 di Produzione Scritta",
+     "pagine": 1
+    },
+    {
+     "nome": "Foglio della prova n. 2 di produzione scritta",
+     "parte": "Scrittura",
+     "contenuto": "il foglio della seconda prova di scrittura, con la traccia",
+     "url": "https://cils.unistrasi.it/public/articoli/196/A2_PS2.pdf",
+     "formato": "PDF",
+     "byte": 35421,
+     "tipo": "application/pdf",
+     "modificato": "marzo 2025",
+     "etichetta_ente": "Foglio elettronico per la prova n.2 di Produzione Scritta",
+     "pagine": 1
+    }
+   ]
+  },
+  "plida_b2": {
+   "ente": "PLIDA",
+   "esame": "PLIDA B2",
+   "fonte": "plida_prepara",
+   "livello_feed": "b2",
+   "file": [
+    {
+     "nome": "Prova d'esempio PLIDA B2",
+     "parte": "Tutte le prove",
+     "contenuto": "uno zip con 4 file: il fascicolo di ascolto e lettura, la prova Scrivere e la prova Parlare in PDF, più l'audio dell'ascolto in MP3",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/11/PLIDA-B2_prova-esempio.zip",
+     "formato": "ZIP",
+     "byte": 48170903,
+     "tipo": "application/zip",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "Prova d'esempio PLIDA B2",
+     "numero": 4,
+     "contenuto_zip": [
+      "PLIDA-B2_prova-esempio/PLIDA B2 - prova esempio - ascleg.pdf",
+      "PLIDA-B2_prova-esempio/PLIDA B2 - prova esempio - parlare.pdf",
+      "PLIDA-B2_prova-esempio/PLIDA B2 - prova esempio - scrivere.pdf",
+      "PLIDA-B2_prova-esempio/B2 nuovo formato - Audio esempio.mp3"
+     ]
+    },
+    {
+     "nome": "Quaderno delle specifiche dell'esame PLIDA B2",
+     "parte": "Com'è fatto l'esame",
+     "contenuto": "seconda edizione: com'è fatta ogni prova, quanto dura, come si valuta e come si supera l'esame",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2026/10/Quaderno-delle-specifiche-PLIDA-B2.pdf",
+     "formato": "PDF",
+     "byte": 2101046,
+     "tipo": "application/pdf",
+     "modificato": "ottobre 2026",
+     "etichetta_ente": "Quaderno delle specifiche dell'esame PLIDA B2",
+     "pagine": 67
+    },
+    {
+     "nome": "PLIDA B2, prova Scrivere commentata",
+     "parte": "Scrittura",
+     "contenuto": "una prova di scrittura commentata",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/11/Prova-Scrivere-commentata_PLIDA-B2.pdf",
+     "formato": "PDF",
+     "byte": 1921824,
+     "tipo": "application/pdf",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "PLIDA B2 - Prova Scrivere commentata",
+     "pagine": 27
+    },
+    {
+     "nome": "PLIDA B2, criteri di valutazione delle prove Parlare",
+     "parte": "Orale",
+     "contenuto": "come si valuta l'orale",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/11/PLIDA-B2-Criteri-valutazione-prove-Parlare.pdf",
+     "formato": "PDF",
+     "byte": 382529,
+     "tipo": "application/pdf",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "PLIDA B2 - Criteri di valutazione delle prove Parlare",
+     "pagine": 1
+    },
+    {
+     "nome": "PLIDA B2, criteri di valutazione delle prove Scrivere",
+     "parte": "Scrittura",
+     "contenuto": "come si valuta la scrittura",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/11/PLIDA-B2-Criteri-valutazione-prove-Scrivere.pdf",
+     "formato": "PDF",
+     "byte": 388612,
+     "tipo": "application/pdf",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "PLIDA B2 - Criteri di valutazione delle prove Scrivere",
+     "pagine": 2
+    },
+    {
+     "nome": "Prova d'esempio PLIDA Juniores B2",
+     "parte": "Tutte le prove (esame per ragazzi)",
+     "contenuto": "l'esempio dell'esame PLIDA Juniores: uno zip con 4 file, ascolto e lettura, Scrivere e Parlare in PDF, più l'audio in MP3",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/11/PLIDA-B2-J-prova_esempio.zip",
+     "formato": "ZIP",
+     "byte": 41260384,
+     "tipo": "application/zip",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "Prova d'esempio PLIDA Juniores B2",
+     "numero": 4,
+     "contenuto_zip": [
+      "PLIDA-B2-J-prova_esempio/PLIDA-J-B2 - prova esempio - parlare.pdf",
+      "PLIDA-B2-J-prova_esempio/PLIDA-J-B2 - prova esempio - scrivere.pdf",
+      "PLIDA-B2-J-prova_esempio/PLIDA Juniores - Prova esempio B2 - Audio-compressed.mp3",
+      "PLIDA-B2-J-prova_esempio/PLIDA-J-B2 - prova esempio - ascleg.pdf"
+     ]
+    }
+   ]
+  },
+  "plida_a2": {
+   "ente": "PLIDA",
+   "esame": "PLIDA A2",
+   "fonte": "plida_prepara",
+   "livello_feed": "a2",
+   "file": [
+    {
+     "nome": "Prova d'esempio PLIDA A2",
+     "parte": "Tutte le prove",
+     "contenuto": "uno zip con 4 file: il fascicolo di ascolto e lettura, la prova Scrivere e la prova Parlare in PDF, più l'audio dell'ascolto in MP3",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/10/PLIDA-A2_prova-esempio.zip",
+     "formato": "ZIP",
+     "byte": 42954402,
+     "tipo": "application/zip",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "Prova d'esempio PLIDA A2",
+     "numero": 4,
+     "contenuto_zip": [
+      "PLIDA-A2_prova-esempio/PLIDA A2 - prova esempio - ascleg.pdf",
+      "PLIDA-A2_prova-esempio/PLIDA A2 - prova esempio - parlare.pdf",
+      "PLIDA-A2_prova-esempio/PLIDA A2 - prova esempio - scrivere.pdf",
+      "PLIDA-A2_prova-esempio/PLIDA A2 - prova esempio - audio.mp3"
+     ]
+    },
+    {
+     "nome": "Quaderno delle specifiche dell'esame PLIDA A2",
+     "parte": "Com'è fatto l'esame",
+     "contenuto": "seconda edizione: com'è fatta ogni prova, quanto dura, come si valuta e come si supera l'esame",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2026/10/Quaderno-delle-specifiche-PLIDA-A2.pdf",
+     "formato": "PDF",
+     "byte": 5383111,
+     "tipo": "application/pdf",
+     "modificato": "ottobre 2026",
+     "etichetta_ente": "Quaderno delle specifiche dell'esame PLIDA A2",
+     "pagine": 77
+    },
+    {
+     "nome": "PLIDA A2, prova Scrivere commentata",
+     "parte": "Scrittura",
+     "contenuto": "una prova di scrittura commentata",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/10/Prova-Scrivere-commentata_PLIDA-A2.pdf",
+     "formato": "PDF",
+     "byte": 1797850,
+     "tipo": "application/pdf",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "PLIDA A2 - Prova Scrivere commentata",
+     "pagine": 23
+    },
+    {
+     "nome": "PLIDA A2, criteri di valutazione delle prove Parlare",
+     "parte": "Orale",
+     "contenuto": "come si valuta l'orale",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/11/PLIDA-A2-Criteri-valutazione-prove-Parlare.pdf",
+     "formato": "PDF",
+     "byte": 422961,
+     "tipo": "application/pdf",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "PLIDA A2 - Criteri di valutazione delle prove Parlare",
+     "pagine": 1
+    },
+    {
+     "nome": "PLIDA A2, criteri di valutazione delle prove Scrivere",
+     "parte": "Scrittura",
+     "contenuto": "come si valuta la scrittura",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/11/PLIDA-A2-Criteri-valutazione-prove-Scrivere.pdf",
+     "formato": "PDF",
+     "byte": 425020,
+     "tipo": "application/pdf",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "PLIDA A2 - Criteri di valutazione delle prove Scrivere",
+     "pagine": 2
+    },
+    {
+     "nome": "Prova d'esempio PLIDA Juniores A2",
+     "parte": "Tutte le prove (esame per ragazzi)",
+     "contenuto": "l'esempio dell'esame PLIDA Juniores: uno zip con 4 file, ascolto e lettura, Scrivere e Parlare in PDF, più l'audio in MP3",
+     "url": "https://cms.plida.dante.global/wp-content/uploads/2022/10/PLIDA-A2-J-prova-esempio.zip",
+     "formato": "ZIP",
+     "byte": 36559913,
+     "tipo": "application/zip",
+     "modificato": "gennaio 2023",
+     "etichetta_ente": "Prova d'esempio PLIDA Juniores A2",
+     "numero": 4,
+     "contenuto_zip": [
+      "PLIDA-J-A2 - Prova esempio - Audio.mp3",
+      "PLIDA-J-A2 - Prova esempio - ascleg.pdf",
+      "PLIDA-J-A2 - Prova esempio - parlare.pdf",
+      "PLIDA-J-A2 - Prova esempio - scrivere.pdf"
+     ]
+    }
+   ]
+  },
+  "celi_3": {
+   "ente": "CELI",
+   "esame": "CELI 3 (B2)",
+   "fonte": "celi_generici",
+   "link_diretti": false,
+   "file_attesi": [
+    "celi-3-competenze-richieste.pdf",
+    "celi-3-descrizione-prova.pdf",
+    "celi-3-facsimile.pdf",
+    "celi-3-valutazione.pdf",
+    "celi-3-conversione-punteggi.pdf",
+    "competenze-punteggi-orale-CELI-3.pdf",
+    "competenze-punteggi-CELI-3-B2-scritto.pdf",
+    "celi-3-prove-esame.zip",
+    "celi-3-prove-esame-2.zip"
+   ],
+   "file": [
+    {
+     "nome": "competenze richieste",
+     "parte": "Com'è fatto l'esame",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-3-competenze-richieste.pdf"
+    },
+    {
+     "nome": "struttura e descrizione della prova",
+     "parte": "Com'è fatto l'esame",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-3-descrizione-prova.pdf"
+    },
+    {
+     "nome": "facsimile foglio delle risposte",
+     "parte": "Foglio delle risposte",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-3-facsimile.pdf"
+    },
+    {
+     "nome": "valutazione e punteggi",
+     "parte": "Punteggi",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-3-valutazione.pdf"
+    },
+    {
+     "nome": "tabella di conversione dei punteggi",
+     "parte": "Punteggi",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-3-conversione-punteggi.pdf"
+    },
+    {
+     "nome": "competenze e punteggi orale",
+     "parte": "Orale",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "competenze-punteggi-orale-CELI-3.pdf"
+    },
+    {
+     "nome": "competenze e punteggi scritto",
+     "parte": "Scritto",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "competenze-punteggi-CELI-3-B2-scritto.pdf"
+    },
+    {
+     "nome": "prova d'esame, esempio 1 (zip)",
+     "parte": "Tutte le prove",
+     "contenuto": "primo esempio d'esame elencato dal CVCL",
+     "formato": "ZIP",
+     "file": "celi-3-prove-esame.zip"
+    },
+    {
+     "nome": "prova d'esame, esempio 2 (zip)",
+     "parte": "Tutte le prove",
+     "contenuto": "secondo esempio d'esame elencato dal CVCL",
+     "formato": "ZIP",
+     "file": "celi-3-prove-esame-2.zip"
+    }
+   ]
+  },
+  "celi_1": {
+   "ente": "CELI",
+   "esame": "CELI 1 (A2)",
+   "fonte": "celi_generici",
+   "link_diretti": false,
+   "file_attesi": [
+    "celi-1-competenze-richieste.pdf",
+    "celi-1-descrizione-prova.pdf",
+    "celi-1-facsimile.pdf",
+    "celi-1-valutazione.pdf",
+    "celi-1-conversione-punteggi.pdf",
+    "competenze-punteggi-orale-CELI-1.pdf",
+    "competenze-punteggi-CELI-1-A2-scritto.pdf",
+    "celi-1-prove-esame.zip",
+    "celi-1-prove-esame-2.zip"
+   ],
+   "file": [
+    {
+     "nome": "competenze richieste",
+     "parte": "Com'è fatto l'esame",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-1-competenze-richieste.pdf"
+    },
+    {
+     "nome": "struttura e descrizione della prova",
+     "parte": "Com'è fatto l'esame",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-1-descrizione-prova.pdf"
+    },
+    {
+     "nome": "facsimile foglio delle risposte",
+     "parte": "Foglio delle risposte",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-1-facsimile.pdf"
+    },
+    {
+     "nome": "valutazione e punteggi",
+     "parte": "Punteggi",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-1-valutazione.pdf"
+    },
+    {
+     "nome": "tabella di conversione dei punteggi",
+     "parte": "Punteggi",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-1-conversione-punteggi.pdf"
+    },
+    {
+     "nome": "competenze e punteggi orale",
+     "parte": "Orale",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "competenze-punteggi-orale-CELI-1.pdf"
+    },
+    {
+     "nome": "competenze e punteggi scritto",
+     "parte": "Scritto",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "competenze-punteggi-CELI-1-A2-scritto.pdf"
+    },
+    {
+     "nome": "prova d'esame, esempio 1 (zip)",
+     "parte": "Tutte le prove",
+     "contenuto": "primo esempio d'esame elencato dal CVCL",
+     "formato": "ZIP",
+     "file": "celi-1-prove-esame.zip"
+    },
+    {
+     "nome": "prova d'esame, esempio 2 (zip)",
+     "parte": "Tutte le prove",
+     "contenuto": "secondo esempio d'esame elencato dal CVCL",
+     "formato": "ZIP",
+     "file": "celi-1-prove-esame-2.zip"
+    }
+   ]
+  },
+  "celi_1i": {
+   "ente": "CELI",
+   "esame": "CELI 1 i (A2, immigrati)",
+   "fonte": "celi_immigrati",
+   "link_diretti": false,
+   "file_attesi": [
+    "celi-i-a2-descrizione-esame.pdf",
+    "celi-i-a2-criteri-di-valutazione.pdf",
+    "celi-i-a2-criteri-di-valutazione-orale.pdf",
+    "celi-vademecum-orale.pdf",
+    "celi-1-i-vademecum-scale-orale.pdf",
+    "celi-i-a2-esempi-input-orale.pdf",
+    "celi-i-a2-fogli-risposte.pdf",
+    "esempio-CELI-1-i.zip",
+    "esempio-CELI-1-i-2.zip"
+   ],
+   "file": [
+    {
+     "nome": "descrizione dell'esame (pdf)",
+     "parte": "Com'è fatto l'esame",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-i-a2-descrizione-esame.pdf"
+    },
+    {
+     "nome": "criteri di valutazione scritto (pdf)",
+     "parte": "Scritto",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-i-a2-criteri-di-valutazione.pdf"
+    },
+    {
+     "nome": "criteri di valutazione orale (pdf)",
+     "parte": "Orale",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-i-a2-criteri-di-valutazione-orale.pdf"
+    },
+    {
+     "nome": "vademecum celi orale (pdf)",
+     "parte": "Orale",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-vademecum-orale.pdf"
+    },
+    {
+     "nome": "vademecum celi A2 (pdf)",
+     "parte": "Orale",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-1-i-vademecum-scale-orale.pdf"
+    },
+    {
+     "nome": "input orale celi A2 (pdf)",
+     "parte": "Orale",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-i-a2-esempi-input-orale.pdf"
+    },
+    {
+     "nome": "risposte celi A2 (pdf)",
+     "parte": "Foglio delle risposte",
+     "contenuto": "documento elencato dal CVCL",
+     "formato": "PDF",
+     "file": "celi-i-a2-fogli-risposte.pdf"
+    },
+    {
+     "nome": "prova d'esame, esempio 1 (zip)",
+     "parte": "Tutte le prove",
+     "contenuto": "primo esempio d'esame elencato dal CVCL",
+     "formato": "ZIP",
+     "file": "esempio-CELI-1-i.zip"
+    },
+    {
+     "nome": "prova d'esame, esempio 2 (zip)",
+     "parte": "Tutte le prove",
+     "contenuto": "secondo esempio d'esame elencato dal CVCL",
+     "formato": "ZIP",
+     "file": "esempio-CELI-1-i-2.zip"
+    }
+   ]
+  }
+ }
+}

@@ -235,7 +235,7 @@ def controlli_scuole(err, sotto_soglia):
     return n_schede, n_pagine
 
 
-SOGLIA_PAROLE_PROPRIE = 110  # la stessa di genera.py (MIN_PAROLE_PROPRIE_ADSENSE): qui è scritta a mano apposta, mai sotto 100
+SOGLIA_PAROLE_PROPRIE = 200  # la stessa di genera.py (MIN_PAROLE_PROPRIE_ADSENSE): qui è scritta a mano apposta, mai sotto 100
 SCRIPT_ADSENSE = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
 
 
@@ -333,7 +333,7 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia):
     E = {e["sigla"]: e for e in json.loads((dati / "enti.json").read_text(encoding="utf-8"))}
     R = json.loads((dati / "risultati.json").read_text(encoding="utf-8"))["enti"]
     ES = {e["sigla"]: e for e in json.loads((dati / "esempi.json").read_text(encoding="utf-8"))["enti"]}
-    FILE = {k: json.loads((dati / f"{k}.json").read_text(encoding="utf-8")) for k in ("esempi_livelli", "dopo_esame")}
+    FILE = {k: json.loads((dati / f"{k}.json").read_text(encoding="utf-8")) for k in ("esempi_livelli", "esempi_ufficiali", "dopo_esame")}
     mesi = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
     for rel, voce in sorted(C["pagine"].items()):
         f = SITO / rel / "index.html"
@@ -390,7 +390,7 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia):
             n = 0
             for g in voce["gruppi"]:
                 D = FILE[g["dati"]]
-                gr = D["gruppi"][g["gruppo"]] if g["dati"] == "esempi_livelli" else {"file": D["esempi"][g["gruppo"]], "esame": g["esame"]}
+                gr = D["gruppi"][g["gruppo"]] if g["dati"] in ("esempi_livelli", "esempi_ufficiali") else {"file": D["esempi"][g["gruppo"]], "esame": g["esame"]}
                 attesi.append(gr["esame"])
                 if gr.get("link_diretti", True):
                     n += len(gr["file"])
@@ -398,7 +398,7 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia):
                     if any(escape_(x["url"]) not in h for x in gr["file"]):
                         err.append(f"{rel}: un file contato nel riquadro ({gr['esame']}) non ha il link nella pagina")
             if len(voce["gruppi"]) > 1:
-                attesi.append(f"In breve: {n} file ufficiali gratis con link diretto")
+                attesi.append(f"In breve: {n} file ufficiali gratis con link diretto" if n else "i file si scaricano dalla pagina ufficiale dell'ente")
         if ("<details" in riq) != (len(righe) > 1):  # una riga sola: tabella aperta, senza comando; più righe: chiusa su telefono
             err.append(f"{rel}: tabella del riquadro con il comando «apri» sbagliato per {len(righe)} righe")
         if "fonti ufficiali e date dei controlli nella tabella" not in visibile or not re.search(r"Dati: [^·]*\((CILS|CELI|PLIDA|CERT\.IT)\)", visibile):
@@ -413,7 +413,7 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia):
             if not x or x.group(1) != voce[nome]:
                 err.append(f"{rel}: {nome} cambiato rispetto a dati/citabile.json (se il cambio è voluto, aggiorna lì la voce «{nome}»)")
         # g) Pass, libro, pubblicità
-        if h.count('id="pass"') != (0 if (not genera.PASS_ACCESO or rel.split("/")[1] in ("a1", "a2", "b2", "c1", "c2")) else 1):
+        if h.count('id="pass"') != (0 if (not genera.PASS_ACCESO or rel.split("/")[1] in genera.PASS_ESCLUSE) else 1):
             err.append(f"{rel}: riquadro del Pass assente, doppio o comparso dove non c'era")
         if rel not in ("esempi/a2/", "esempi/b2/") and 'data-libro-proprio="si"' not in h:  # A2 e B2 non hanno mai avuto il riquadro del libro
             err.append(f"{rel}: riquadro del libro sparito")
@@ -657,7 +657,7 @@ def main():
     print(riga_clic)
     print(f"per le scuole: pagina, modulo «scuole», 3 eventi di clic, pulsante «Sei questa sede?» su {n_schede[0]} schede di {n_schede[1]} pagine città, fuori dall'impronta del lastmod")
     print(f"libro CILS in preparazione: riquadro solo su {n_cils} pagine CILS, evento esameb1.eu/clic/libro-cils, modulo «avvisami» con solo email e consenso (fonte=libro-cils), fuori dall'impronta del lastmod e dalla misura delle parole")
-    print(f"formato citabile: {n_cit} pagine (più le pagine di controllo, senza formato) con riquadro dei dati ufficiali, data = dateModified = lastmod, fonte e data in ogni riga, titoli e H1 invariati")
+    print(f"formato citabile: {n_cit} pagine con riquadro dei dati ufficiali, data = dateModified = lastmod, fonte e data in ogni riga, titoli e H1 invariati")
     print(f"pagine {len(pagine)}, in sitemap {len(sitemap)}, link interni {n_link}, domande FAQ {n_faq}, errori {len(err)}")
     for e in err[:60]:
         print("ERRORE:", e)

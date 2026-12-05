@@ -23,7 +23,9 @@ DATI = RADICE / "dati"
 SITO = RADICE / "sito"
 URL_SITO = "https://esameb1.eu"  # cambiare qui se il nome del sito su Netlify è diverso
 NOME = "EsameB1"
-ALTRI_SITI = [  # blocco "Altri strumenti utili" in fondo a ogni pagina (URL dal genera.py dell'altro sito)
+# 5/12/2026 (studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md, azione E5): il blocco «Altri strumenti utili» non è più nel piè di
+# ogni pagina (anche /en/, /uk/ e /ro/); l'altro sito dello stesso gestore è nominato in una riga della pagina «Chi siamo».
+ALTRI_SITI = [  # riga della pagina «Chi siamo» (URL dal genera.py dell'altro sito)
     # EsamiDiStato tolto il 2/12/2026: sito chiuso il 28/11 (link rotto in fondo a ogni pagina)
     ("https://italy-strikes-today.netlify.app/it/", "Scioperi dei trasporti in Italia oggi e domani",
      "treni, aerei e mezzi pubblici, dal registro ufficiale del Ministero."),
@@ -51,6 +53,7 @@ import genera_lingue as LG  # noqa: E402  sezioni /uk/ e /ro/ (dal 31/10/2026); 
 import genera_cpia as CP  # noqa: E402  pagine CPIA: una per CPIA più l'indice /cpia/ (20/11/2026)
 import genera_prova as PV  # noqa: E402  prova B1 online gratuita scritta da noi e prova di domanda «Pass EsameB1» (26/11/2026)
 import genera_scuole as SC  # noqa: E402  /per-le-scuole/ e pulsante «Sei questa sede?» sulle schede delle pagine città: prova di domanda (27/11/2026)
+import genera_ufficiali as UF  # noqa: E402  sei pagine «esempi ufficiali» per ente e livello: CILS B2/A2, CELI 3/1, PLIDA B2/A2 (5/12/2026)
 import genera_livelli as LV  # noqa: E402  prove d'esempio per livello: CILS B1 standard, A1, C1, C2 (25/11/2026)
 import genera_dopo as DP  # noqa: E402  pagine «dopo l'esame» (certificato, tempi per sessione, esame non superato) ed esempi A2 e B2 (15/11/2026)
 import genera_guide as GU  # noqa: E402  test A2, carta di soggiorno, cittadinanza per matrimonio, stato della pratica (13/11/2026); ricongiungimento familiare, documenti, permesso per motivi familiari, idoneità alloggiativa (14/11/2026)
@@ -64,11 +67,12 @@ MIN_PAROLE_ADSENSE = 400
 # MIN_PAROLE_PROPRIE_ADSENSE «parole proprie», cioè parole che non stanno in nessun gruppo di 5 parole di fila presente in
 # almeno PAGINE_GRUPPO_COMUNE pagine del sito (testo del <main> senza briciole, script, stili, icone e menu a tendina).
 # È la misura dell'audit: una città con una sola sede ha quasi solo testo uguale alle altre città. L'audit chiede 100;
-# la soglia è 110 perché la misura rifatta qui si scosta di qualche parola da quella dell'audit (isernia 97 là, 100 qui).
+# la prima soglia era 110 perché la misura rifatta qui si scosta di qualche parola da quella dell'audit (isernia 97 là, 100 qui).
+# Dal 5/12/2026 la soglia è 200 (revisione indipendente, AdSense ancora «Getting ready»): le pagine sottili restano senza annunci.
 # Si misura a sito finito (parole_proprie_sito(), chiamata da extra()): una pagina che sale sopra la soglia riprende lo
 # script da sola, una pagina nuova sotto la soglia nasce senza. Titoli, URL, robots, canonical e sitemap non cambiano.
 # Le informative privacy (privacy.html, /privacy/ nelle altre lingue) restano sempre senza script: sono pagine di servizio.
-MIN_PAROLE_PROPRIE_ADSENSE = 110
+MIN_PAROLE_PROPRIE_ADSENSE = 200
 PAGINE_GRUPPO_COMUNE = 3
 GRUPPO_PAROLE = 5
 
@@ -190,14 +194,17 @@ def url_affiliato(voce):
     return url
 
 
-def riquadro_preparati(rel, gratis=None, scritto=False):
+def riquadro_preparati(rel, gratis=None, scritto=False, solo_libro=False):
     """Riquadro «Preparati alla prova orale» (dal 30/10/2026): insegnante di italiano su italki (voce "italki" di dati/affiliati.json),
     accanto sempre un link gratuito alle prove d'esame ufficiali e, sotto, un link discreto ai libri su Amazon.it (voce "amazon",
     una ricerca con tag=guideesami-21) con la frase obbligatoria di Amazon. Vuoto se nessuna delle due voci ha "url".
-    Al massimo uno per pagina; mai nella privacy e nella 404. Nessun prezzo e nessuna promessa di superare l'esame."""
-    url = url_affiliato("italki")
-    amazon = url_affiliato("amazon")
-    if not url and not amazon:
+    Al massimo uno per pagina; mai nella privacy e nella 404. Nessun prezzo e nessuna promessa di superare l'esame.
+    solo_libro=True (pagine città, 5/12/2026, studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md, azione E2): niente italki e niente
+    ricerca libri su Amazon, quindi nessun link di affiliazione e nessuna riga di trasparenza; restano il link gratuito alle prove
+    ufficiali e la striscia del libro proprio (link diretto senza codice affiliato)."""
+    url = "" if solo_libro else url_affiliato("italki")
+    amazon = "" if solo_libro else url_affiliato("amazon")
+    if not url and not amazon and not solo_libro:
         return ""
     gratis = gratis or f"{rel}esempi/"
     italki_txt = ("\nSu italki scegli tu un insegnante di italiano: fai lezioni 1 a 1 e paghi a lezione." if url else "")
@@ -212,7 +219,7 @@ def riquadro_preparati(rel, gratis=None, scritto=False):
 <p>{"Per la scrittura aiuta far correggere i tuoi testi da un insegnante madrelingua, anche online: ti dice gli errori che ripeti." if scritto else "La prova orale è la parte che preoccupa molte persone. Per prepararti aiuta parlare spesso con un insegnante madrelingua, anche online."}{italki_txt}</p>
 <div class="azioni">{italki_btn}<a class="btn btn-2" href="{gratis}">{ic("libro")}Prove d'esame ufficiali gratuite</a></div>
 {libro_mini(rel)}{libri}
-{MON.nota_trasparenza("it")}
+{MON.nota_trasparenza("it") if url or amazon else ""}
 </div>
 </section>"""
 
@@ -957,8 +964,6 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
         f'<li><a href="{rel}idoneita-alloggiativa/">Idoneità alloggiativa</a></li>'
         f'<li><a href="{rel}dopo-esame/">Dopo l\'esame: certificato</a></li>'  # 15/11/2026
         f'<li><a href="{rel}cpia/">CPIA: sedi e corsi</a></li>')  # 20/11/2026
-    altri_siti = "".join(f'<li><a href="{u}" rel="noopener">{n}</a>: {escape(d)} Un altro sito gratuito e indipendente dello stesso gestore.</li>'
-                         for u, n, d in ALTRI_SITI)
     testo = f"""<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -1011,7 +1016,6 @@ Questo sito non dà consulenza sulla pratica di cittadinanza: per quella vedi la
 <p><span class="dati">{ic("scudo")}Dati controllati il {verificato_ultimo()}.</span></p>
 </div>
 </div>
-<div class="piede-altri"><h2>Altri strumenti utili</h2><ul>{altri_siti}</ul></div>
 </div></footer>
 <script>{JS}</script>
 {SCRIPT_CONTATORE}
@@ -1161,7 +1165,7 @@ Le tracce audio delle prove d'ascolto sono gratis sulla pagina <a href="{rel}aud
 
 # Decisione del 26/11/2026: il Pass è un prodotto B1, quindi niente riquadro nelle pagine degli altri livelli (i clic lì falserebbero
 # la misura); nelle pagine B1 di /esempi/ sta SOTTO il primo blocco di contenuto, non subito sotto il riquadro del libro in alto.
-PASS_ESCLUSE = {"a1", "a2", "b2", "c1", "c2"}
+PASS_ESCLUSE = {"a1", "a2", "b2", "c1", "c2", "cils-b2", "celi-3", "plida-b2", "cils-a2", "celi-1", "plida-a2"}
 _RE_BLOCCHI = re.compile(r"<(/?)(section|div|aside)\b([^>]*)>")
 
 
@@ -1488,7 +1492,7 @@ def n_sedi(n):
 
 def principali(n=12):
     """Le città con più sedi, per la griglia in evidenza e i link "altre città"."""
-    return sorted(citta, key=lambda c: (-sedi_di(c), c["nome"]))[:n]
+    return sorted(citta_in_indice(), key=lambda c: (-sedi_di(c), c["nome"]))[:n]
 
 
 # Città vicine (blocco "Sedi nelle città vicine" delle pagine città). Per le città più viste (GoatCounter 21-27/10/2026) a mano,
@@ -1514,22 +1518,34 @@ VICINE = {
 }
 
 
+def citta_in_indice():
+    """Le città con una pagina in indice (5/12/2026): le sole che ricevono link dal resto del sito. Le pagine in dati/noindex.json
+    restano online ma senza link interni (studio AdSense del 5/12, criterio 1: nessuna pagina noindex raggiungibile con un link)."""
+    return [c for c in citta if citta_indicizzata(c)]
+
+
+def link_citta(x, rel="../", testo=None, ancora=""):
+    """Link alla pagina di una città, oppure solo il nome se la pagina è fuori indice (nessun link verso pagine noindex)."""
+    t = escape(testo or x["nome"])
+    return f'<a href="{rel}{x["slug"]}/{ancora}">{t}</a>' if citta_indicizzata(x) else t
+
+
 def citta_vicine(c, n=6):
-    per_slug = {x["slug"]: x for x in citta}
+    per_slug = {x["slug"]: x for x in citta_in_indice()}
     if c["slug"] in VICINE:
         return [per_slug[s] for s in VICINE[c["slug"]] if s in per_slug]
     regione = regione_di(c)
-    cap = [] if c.get("capoluogo", True) else [x for x in citta if x["provincia"] == c["provincia"] and x.get("capoluogo", True)]
-    stesse = sorted((x for x in citta if x is not c and x not in cap and regione and regione_di(x) == regione), key=lambda x: (-sedi_di(x), x["nome"]))
+    cap = [] if c.get("capoluogo", True) else [x for x in citta_in_indice() if x["provincia"] == c["provincia"] and x.get("capoluogo", True)]
+    stesse = sorted((x for x in citta_in_indice() if x is not c and x not in cap and regione and regione_di(x) == regione), key=lambda x: (-sedi_di(x), x["nome"]))
     return (cap + stesse)[:n]
 
 
 def citta_per_regione(rel, solo_in_indice=False):
     """Tutte le città con pagina, raggruppate per regione (link relativi a rel).
-    solo_in_indice (home, 25/11/2026): senza le pagine città in noindex, che restano linkate dalle pagine vicine e dagli enti."""
+    Dal 5/12/2026 sempre senza le pagine città in noindex (solo_in_indice resta per compatibilità): nessun link verso pagine fuori indice."""
     gruppi = {}
     for c in sorted(citta, key=lambda c: c["nome"]):
-        if solo_in_indice and not citta_indicizzata(c):
+        if not citta_indicizzata(c):
             continue
         gruppi.setdefault(regione_di(c), []).append(c)
     return '<div class="regioni">' + "".join(
@@ -1595,7 +1611,7 @@ CITTA_CERCATE = ["milano", "torino", "verona", "bologna", "roma", "brescia", "pa
 
 
 def citta_cercate():
-    per_slug = {c["slug"]: c for c in citta}
+    per_slug = {c["slug"]: c for c in citta_in_indice()}
     return [per_slug[x] for x in CITTA_CERCATE if x in per_slug]
 
 
@@ -2038,10 +2054,13 @@ NOINDEX = json.loads((DATI / "noindex.json").read_text(encoding="utf-8"))  # pag
 
 
 def citta_indicizzata(c):
-    """False per le pagine città in dati/noindex.json che contano ancora al massimo max_sedi sedi sue."""
+    """False per le pagine città in dati/noindex.json: quelle del 9/11/2026 finché contano al massimo max_sedi sedi sue,
+    quelle con "regola" (5/12/2026: meno di 200 parole proprie e al massimo 2 visite in 49 giorni) finché la voce resta nel file."""
     voce = NOINDEX["citta"].get(c["slug"])
     if not voce:
         return True
+    if voce.get("regola"):  # 5/12/2026: poche parole proprie e al massimo 2 visite in 49 giorni; torna in indice solo togliendo la voce
+        return False
     if sedi_di(c) > NOINDEX["max_sedi"]:
         print(f"AVVISO: {c['nome']} ha ora {sedi_di(c)} sedi: la pagina torna in indice (togli la voce da dati/noindex.json)")
         return True
@@ -2103,6 +2122,31 @@ def frase_costi(enti_qui):
     return f"Dipende dall'ente. {t[0].upper() + t[1:]}."
 
 
+def altri_enti_vicino(c, mancano, regione):
+    """Pagine città (5/12/2026, studio AdSense del 5/12: più contenuto proprio della pagina, solo da dati/sedi.json): per ogni ente
+    senza sedi qui, le altre città del sito che hanno sedi di quell'ente, con il numero. Per le città di VICINE sono le città
+    vicine scelte a mano; per le altre sono le città della stessa regione (prima il capoluogo, poi quelle con più sedi): il titolo
+    lo dice. Solo pagine in indice. Vuoto se non manca nessun ente."""
+    if not mancano:
+        return ""
+    a_mano = c["slug"] in VICINE
+    candidate = citta_vicine(c, n=99)
+    righe = []
+    for e in mancano:
+        con = [(x, sum(1 for s in sedi_pagina(x) if s["ente"] == e)) for x in candidate]
+        con = [(x, n) for x, n in con if n][:4]
+        elenco_ente = f'<a href="../../ente/{SLUG_ENTE[e]}/#{ancora_regione(e, regione)}">elenco {e} per regione</a>'
+        if con:
+            dove = ", ".join(f'<a href="../{x["slug"]}/#sedi-{SLUG_ENTE[e]}">{escape(x["nome"])}</a> ({n_sedi(n)})' for x, n in con)
+            righe.append(f'<li>{eb(e)} <span><strong>{e}</strong>: {dove}. Altre nell\'{elenco_ente}.</span></li>')
+        else:
+            righe.append(f'<li>{eb(e)} <span><strong>{e}</strong>: nessuna sede nelle altre città '
+                         f'{"vicine" if a_mano else "della regione"} che hanno una pagina qui. Guarda l\'{elenco_ente}.</span></li>')
+    titolo = (f"{elenco_e(mancano)}: le sedi nelle città vicine" if a_mano else f"{elenco_e(mancano)}: le sedi nelle altre città, {escape(regione)}")
+    return (f'<h3 id="altri-enti">{ic("pin")}{titolo}</h3><ul class="uff altri-enti">{"".join(righe)}</ul>'
+            + ('<p class="small">Il numero tra parentesi conta le sedi di tutta la provincia quando la città è un capoluogo.</p>' if any("sedi-" in r for r in righe) else ""))
+
+
 def passi_citta(c, enti_qui, mie, cap, n_altre):
     """«Come fare l'esame a X, passo per passo»: solo dati della pagina (sedi, enti, date) e fatti con fonte di enti.json e risultati.json.
     enti_qui e mie: gli enti e le sedi che la pagina conta come sue (provincia per un capoluogo, il solo comune per le altre città)."""
@@ -2118,7 +2162,7 @@ def passi_citta(c, enti_qui, mie, cap, n_altre):
         scegli += comuni_delle_sedi(mie)
     elif cap and n_altre:
         scegli += ((f"L'altra sede della provincia è" if n_altre == 1 else f"Le altre {n_altre} sedi della provincia, anche di altri enti, sono")
-                   + f' nella pagina di <a href="../{cap["slug"]}/">{escape(cap["nome"])}</a>.')
+                   + f' nella pagina di {link_citta(cap)}.')
     cosa_portare = "Porta un documento d'identità valido: l'esame si fa solo in presenza, nella sede."
     if "CILS" in enti_qui:
         cosa_portare += " Al CILS serve una penna nera."
@@ -2161,7 +2205,7 @@ def faq_citta(c, enti_qui, mancano, regione, cap):
             altrove = "Le sedi delle altre province, divise per regione, sono nelle pagine " + elenco_e(
                 f'<a href="../../ente/{SLUG_ENTE[e]}/#{ancora_regione(e, regione)}">{e}</a>' for e in mancano) + ". "
         else:
-            altrove = f'Le sedi del resto della provincia sono nella pagina di <a href="../{cap["slug"]}/">{escape(cap["nome"])}</a>. '
+            altrove = f'Le sedi del resto della provincia sono nella pagina di {link_citta(cap)}. '
         faq.append((f"Ci sono sedi {elenco_e(mancano)} {dove}?",
                     f"No: le fonti ufficiali non riportano sedi {elenco_e(mancano)} {dove}. {altrove}"
                     "Per la cittadinanza vale il certificato B1 di uno qualsiasi degli enti riconosciuti, quindi puoi scegliere anche un ente con sedi qui.", True))
@@ -2260,7 +2304,7 @@ def pagina_citta(c, prossime):
     if solo_comune:
         if in_prov:
             blocchi.append(f'<p>{"L\'altra sede" if len(in_prov) == 1 else f"Le altre {len(in_prov)} sedi"} della provincia {di_prov} '
-                           f'{"è" if len(in_prov) == 1 else "sono"} nella pagina di <a href="../{cap["slug"]}/#sedi">{escape(cap["nome"])}</a>.</p>')
+                           f'{"è" if len(in_prov) == 1 else "sono"} nella pagina di {link_citta(cap, ancora="#sedi")}.</p>')
     else:
         altre_prov = [s for s in in_prov if any(x["ente"] == s["ente"] for x in in_citta)]
         if altre_prov:
@@ -2271,11 +2315,11 @@ def pagina_citta(c, prossime):
         dove_m = a_(c) if solo_comune else f"in provincia {di_prov}"
         nota_mancano = (f'<p class="small">{dove_m[0].upper() + dove_m[1:]} non risultano sedi {elenco_e(mancano)}: '
                         f'guarda le sedi vicine nelle pagine {elenco_e(f"<a href=\"../../ente/{SLUG_ENTE[e]}/#{ancora_regione(e, regione)}\">{e}</a>" for e in mancano)}.</p>')
-    ordinate = sorted(citta, key=lambda x: x["nome"])
+    ordinate = sorted(citta_in_indice(), key=lambda x: x["nome"])
     vicine = [x for x in ordinate if x != c and regione and regione_di(x) == regione]
     altre = "".join(f'<a href="../{x["slug"]}/">{escape(x["nome"])}</a>'
                     for x in sorted(principali(), key=lambda x: x["nome"]) if x != c and x not in vicine)
-    altre += f'<a href="../../#citta">Tutte le {len(citta)} città</a>'
+    altre += f'<a href="../../#citta">Tutte le {len(citta_in_indice())} città</a>'
     vicine_html = (f'<h3>{ic("pin")}In {escape(regione)}</h3><div class="altre">{"".join(f"<a href=\"../{x["slug"]}/\">{escape(x["nome"])}</a>" for x in vicine)}</div><h3>Altre città in Italia</h3>'
                    if vicine else "")
     mie = qui if capoluogo else in_citta  # le sedi che la pagina conta come sue
@@ -2287,7 +2331,7 @@ def pagina_citta(c, prossime):
     else:
         dove = f"{"A" + a_(c)[1:]} {'c\'è' if len(mie) == 1 else 'ci sono'} <strong>{n_sedi(len(mie))}</strong>"
         in_piu = (f" In provincia {di_prov} {'ce n\'è un\'altra' if len(in_prov) == 1 else f'ce ne sono altre {len(in_prov)}'}"
-                  + (f', vedi anche la pagina di <a href="../{cap["slug"]}/">{escape(cap["nome"])}</a>.' if cap else ".")) if in_prov else ""
+                  + (f', vedi anche la pagina di {link_citta(cap)}.' if cap else ".")) if in_prov else ""
     vicine_griglia = "".join(
         f'<a href="../{x["slug"]}/">{ic("pin")}<span>{escape(x["nome"])}<small>{n_sedi(sedi_di(x))}</small></span></a>' for x in citta_vicine(c))
     vicine_titolo = "Sedi nelle città vicine" if c["slug"] in VICINE else f"Sedi in altre città: {escape(regione)}"
@@ -2324,7 +2368,7 @@ Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può 
 <section>
 <h2 id="sedi">{ic("edificio")}Sedi d'esame {a_(c)}</h2>
 {"".join(blocchi) or "<p>Nessuna sede trovata nelle fonti ufficiali.</p>"}
-{nota_mancano}{nota_sede(c)}
+{nota_mancano}{altri_enti_vicino(c, mancano, regione) if regione else ""}{nota_sede(c)}
 </section>
 <div class="due">
 {passi_citta(c, enti_prov, locale, cap, len(in_prov))}
@@ -2334,7 +2378,7 @@ Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può 
 </div>
 {sezione_dopo_b1(c, breve=solo_comune)}
 {f'<section><h2 id="vicine">{ic("pin")}{vicine_titolo}</h2><div class="griglia">{vicine_griglia}</div></section>' if vicine_griglia else ""}
-{riquadro_preparati("../../")}
+{riquadro_preparati("../../", solo_libro=True)}
 <section>
 <h2 id="domande">{ic("info")}Domande frequenti su {escape(c["nome"])}</h2>
 {"".join(domanda(q, a) for q, a, _ in faq)}
@@ -2388,7 +2432,7 @@ def pagina_ente(e, prossime):
     nome_r = NOME_RICERCA[sigla]
     breve = e.get("fatti", {}).get("costo", {}).get("breve", "")
     citta_ente = [(c, sum(1 for s in sedi_pagina(c) if s["ente"] == sigla)) for c in sorted(citta, key=lambda c: c["nome"])]
-    citta_link = "".join(f'<a href="../../citta/{c["slug"]}/">{escape(c["nome"])} ({n})</a>' for c, n in citta_ente if n)
+    citta_link = "".join(f'<a href="../../citta/{c["slug"]}/">{escape(c["nome"])} ({n})</a>' for c, n in citta_ente if n and citta_indicizzata(c))
     fatti = "".join(scheda_fatto(e, k, bottone=("Vedi il tuo risultato" if k == "risultati" else "Apri la prova" if k == "esempi" else None))
                     for k in VOCI_FATTI if k in e.get("fatti", {}) or k in ("costo", "risultati"))
     faq = faq_ente(e, date_ente, sue, regioni)  # 11/11/2026: domande frequenti con FAQPage (stesso testo visibile)
@@ -3303,7 +3347,7 @@ TITOLI_ESEMPI = {  # (titolo della pagina, h1): parole cercate su Google il 31/1
 # Non cambiano titolo, description, H1 e indirizzo. Per spegnere tutto: "attivo": false in dati/citabile.json.
 CITABILE = json.loads((DATI / "citabile.json").read_text(encoding="utf-8"))
 CITABILI = CITABILE["pagine"] if CITABILE.get("attivo") else {}
-_DATI_FILE_CIT = {k: json.loads((DATI / f"{k}.json").read_text(encoding="utf-8")) for k in ("esempi_livelli", "dopo_esame")}
+_DATI_FILE_CIT = {k: json.loads((DATI / f"{k}.json").read_text(encoding="utf-8")) for k in ("esempi_livelli", "esempi_ufficiali", "dopo_esame")}
 CIT_SEGNA = "9999-12-31"  # segnaposto della data: extra() ci scrive la data del registro lastmod (la stessa della sitemap)
 _RE_CIT_DATA = re.compile(r'<time class="cit-agg"[^>]*>[^<]*</time>|"dateModified": "[^"]*"')  # fuori dall'impronta: è la data stessa
 CSS_CIT = (".cit{margin:18px 0 8px}.cit h2{margin:0 0 6px;font-size:1.2rem}.cit-data{font-size:.85rem;color:var(--ink-3);margin:0 0 10px}"
@@ -3454,7 +3498,7 @@ def cit_file(voce):
     corpo, fonti, enti_, n_diretti, con, senza = "", [], [], 0, [], []
     for g in voce["gruppi"]:
         D_ = _DATI_FILE_CIT[g["dati"]]
-        if g["dati"] == "esempi_livelli":
+        if g["dati"] in ("esempi_livelli", "esempi_ufficiali"):
             gr = D_["gruppi"][g["gruppo"]]
             lista, esame, fonte, diretti, ente = gr["file"], gr["esame"], D_["fonti"][gr["fonte"]], gr.get("link_diretti", True), gr["ente"]
         else:  # dopo_esame: l'elenco dei file è la voce stessa; il nome dell'esame e l'ente sono scritti in citabile.json
@@ -3471,8 +3515,11 @@ def cit_file(voce):
         corpo += f'<tr><td>{escape(esame)}</td><td data-l="File ufficiali">{escape(testo)}</td>{_cit_cella_fonte([fonte], D_[voce.get("data", "verificato_il")])}</tr>'
     frase = ""
     if len(voce["gruppi"]) > 1:
-        frase = f"In breve: {n_diretti} file ufficiali gratis con link diretto ({escape(elenco_e(con))})"
-        frase += f"; per {escape(elenco_e(senza))} il link porta alla pagina ufficiale dell'ente." if senza else "."
+        if con:
+            frase = f"In breve: {n_diretti} file ufficiali gratis con link diretto ({escape(elenco_e(con))})"
+            frase += f"; per {escape(elenco_e(senza))} il link porta alla pagina ufficiale dell'ente." if senza else "."
+        else:  # nessun gruppo con link diretti (pagine CELI di genera_ufficiali.py)
+            frase = f"In breve: per {escape(elenco_e(senza))} i file si scaricano dalla pagina ufficiale dell'ente."
     tabella = ('<thead><tr><th scope="col">Esame</th><th scope="col">File ufficiali</th><th scope="col">Fonte ufficiale e data del controllo</th></tr></thead>'
                f"<tbody>{corpo}</tbody>")
     return f"Prove d'esempio {voce['nome']}: i dati ufficiali in breve", frase, tabella, fonti, elenco_e([_ente_e_sigla(x) for x in enti_])
@@ -3731,7 +3778,7 @@ Le prove d'esempio si scaricano e si fanno online, a casa; l'esame vero invece s
 </section>
 <section>
 <h2 id="altri-livelli">{ic("libro")}Ti serve un altro livello?</h2>
-<div class="altre"><a href="cils-b1-standard/">CILS B1 standard (non Cittadinanza)</a><a href="celi-2/">CELI 2 e CELI 2 i (B1): i file del CVCL</a><a href="a1/">Prove d'esempio A1</a><a href="a2/">Prove d'esempio A2 (carta di soggiorno)</a><a href="b2/">Prove d'esempio B2</a><a href="c1/">Prove d'esempio C1</a><a href="c2/">Prove d'esempio C2</a><a href="../dopo-esame/">Dopo l'esame: certificato e tempi</a></div>
+<div class="altre"><a href="cils-b1-standard/">CILS B1 standard (non Cittadinanza)</a><a href="celi-2/">CELI 2 e CELI 2 i (B1): i file del CVCL</a><a href="a1/">Prove d'esempio A1</a><a href="a2/">Prove d'esempio A2 (carta di soggiorno)</a><a href="b2/">Prove d'esempio B2</a><a href="cils-b2/">CILS B2</a><a href="celi-3/">CELI 3 (B2)</a><a href="plida-b2/">PLIDA B2</a><a href="cils-a2/">CILS A2</a><a href="celi-1/">CELI 1 (A2)</a><a href="plida-a2/">PLIDA A2</a><a href="c1/">Prove d'esempio C1</a><a href="c2/">Prove d'esempio C2</a><a href="../dopo-esame/">Dopo l'esame: certificato e tempi</a></div>
 <h2>{ic("info")}Altre domande</h2>
 {link_guide("../", salta="esempi/", dopo_b1=False)}
 </section>
@@ -5533,7 +5580,7 @@ def pagina_prefettura(sl, prossime):
                      f'<div class="fonte">{ic("doc")}<span>Fonte: <a href="{escape(u)}" rel="noopener">Prefettura {escape(di)}, {escape(nome_fonte)}</a> · letta il {letto}</span></div></div>')
     allegati = "".join(f'<li>{ic("doc")}<a href="{escape(a["url"])}" rel="noopener">{escape(nome_file(a["titolo"]))}</a></li>'
                        for a in r.get("allegati", []) if a["titolo"].strip() and a.get("stato") == 200)  # solo i file che rispondono 200
-    cc = citta_della_pref(sl)
+    cc = [c for c in citta_della_pref(sl) if citta_indicizzata(c)]  # 5/12/2026: nessun link verso pagine città fuori indice
     sedi_prov = [s for s in sedi if pref_di(s["provincia"]) == sl]
     if cc:
         esame = (f"In provincia {di} ci sono <strong>{n_sedi(len(sedi_prov))}</strong> dove fare l'esame B1 per la cittadinanza: "
@@ -5740,12 +5787,16 @@ def testo_pubblicita():
     if url_affiliato("amazon"):
         aff.append("libri su Amazon.it")
     if aff:
-        parti.append(f"<li><span><strong>Link di affiliazione</strong> ({elenco_e(aff)}), solo nel riquadro «Preparati alla prova orale». "
+        parti.append(f"<li><span><strong>Link di affiliazione</strong> ({elenco_e(aff)}), solo nel riquadro «Preparati alla prova orale» "
+                     "(nelle pagine sulla scrittura si chiama «Fatti correggere i testi»). Nelle pagine delle città il riquadro non ha link di affiliazione. "
                      "Se compri dopo aver cliccato, possiamo ricevere una commissione, senza costi in più per te. Accanto c'è sempre il link alle prove "
                      "d'esempio ufficiali, che sono gratis. I link sono segnalati con la frase «Alcuni link sono di affiliazione»"
                      f'{" e, per Amazon, con la frase richiesta dal programma di affiliazione" if url_affiliato("amazon") else ""}.</span></li>')
-    if not parti:
-        return "<p>Oggi il sito non ha pubblicità né link di affiliazione.</p>"
+    # 5/12/2026 (controllo delle pagine di fiducia, studio AdSense del 5/12): il libro in vendita è dichiarato anche qui
+    parti.append(f"<li><span><strong>Il libro «{LIBRO_TITOLO}».</strong> È il libro di chi gestisce questo sito e si compra su Amazon: "
+                 "i riquadri del libro portano alla sua pagina con un link diretto, senza codice di affiliazione. Il prezzo lo mostra Amazon. "
+                 f'Le tracce audio del libro sono gratis nella pagina <a href="../audio-libro/">audio del libro</a>. '
+                 "Tutte le pagine del sito restano gratuite: il libro non serve per leggerle.</span></li>")
     return ('<p>Il sito è gratuito e si mantiene così:</p><ul class="passi-lista">' + "".join(parti) + "</ul>"
             "<p>Nessun ente, scuola o sede paga per comparire nel sito o per avere più spazio.</p>")
 
@@ -5842,7 +5893,7 @@ PLIDA (Società Dante Alighieri) o CERT.IT (Università Roma Tre). CILS, CELI, P
 <p>Per scriverci c'è la pagina <a href="../contatti/">Contatti</a>. Per segnalare un errore o chiedere una correzione usa il <a href="../come-lavoriamo/#segnala">modulo «Segnala un errore»</a>.
 Per ricevere un'email quando escono nuove date nella tua città c'è il modulo <a href="../#avvisami">«Avvisami»</a>. Non rispondiamo a domande sulla singola
 pratica di cittadinanza: per quelle scrivi alla tua Prefettura (trovi i contatti nella pagina <a href="../cittadinanza/">domanda di cittadinanza</a>).</p>
-<p>{NOME} fa parte di una piccola rete di siti informativi gratuiti dello stesso gestore, elencati in fondo a ogni pagina («Altri strumenti utili»).
+<p>{NOME} fa parte di una piccola rete di siti informativi gratuiti dello stesso gestore. L'altro sito: {"; ".join(f'<a href="{u}" rel="noopener">{n}</a> ({d.rstrip(".")})' for u, n, d in ALTRI_SITI)}.
 <a href="../come-lavoriamo/">Come raccogliamo e controlliamo i dati</a>.</p>
 <p>Sei una sede d'esame o una scuola di italiano? C'è una pagina per te: <a href="../{SC.PERCORSO}">{NOME} per le sedi d'esame e le scuole</a>.</p>"""
     pagina("chi-siamo/index.html", titolo_pagina("Chi siamo: un sito indipendente sull'esame B1 cittadinanza"),
@@ -6161,6 +6212,7 @@ def main():
     urls += PV.genera(sys.modules[__name__])  # 26/11/2026: /prova-b1-online/, prova gratuita scritta da noi (genera_prova.py)
     urls += SC.genera(sys.modules[__name__])  # 27/11/2026: /per-le-scuole/, prova di domanda per sedi d'esame e scuole (genera_scuole.py)
     urls += LV.genera(sys.modules[__name__], prossime)  # 25/11/2026: /esempi/cils-b1-standard/, /esempi/a1/, /esempi/c1/, /esempi/c2/ (genera_livelli.py); 26/11/2026: /esempi/ascolto/, /esempi/prova-orale/, /esempi/celi-2/
+    urls += UF.genera(sys.modules[__name__], prossime)  # 5/12/2026: /esempi/cils-b2/, celi-3/, plida-b2/, cils-a2/, celi-1/, plida-a2/ (genera_ufficiali.py)
     urls += CP.genera(sys.modules[__name__], prossime)  # 20/11/2026: /cpia/ e una pagina per CPIA (genera_cpia.py)
     urls += GU.genera(sys.modules[__name__])  # 4 guide del 13/11/2026, 3 sul ricongiungimento familiare e 1 sull'idoneità alloggiativa del 14/11/2026 (genera_guide.py)
     chi_siamo()
@@ -6181,6 +6233,7 @@ def main():
     PV.controlli(sys.modules[__name__])  # prova B1 online: 24 domande, avviso «non ufficiale», un solo riquadro del Pass
     SC.controlli(sys.modules[__name__])  # per le scuole: modulo, pulsanti che non vendono, pulsante su ogni scheda delle pagine città e fuori dall'impronta
     LV.controlli(sys.modules[__name__])  # esempi per livello: frasi tra «» = frasi citate, FAQ visibili, file solo sui siti degli enti, riquadro del libro
+    UF.controlli(sys.modules[__name__])  # esempi ufficiali per ente e livello: stessi controlli
     CP.controlli(sys.modules[__name__])  # pagine CPIA: frasi tra «» = frasi citate, sedi dell'anagrafe, titolo = ricerca misurata, riquadro del libro
     GU.controlli(sys.modules[__name__])  # cifre delle 4 guide nelle frasi citate, FAQ visibili  # cifre /uk/ e /ro/, hreflang reciproci su tutto il sito, calcolatore identico in 4 lingue
     print(f"Pagine città fuori indice (noindex, fuori sitemap, senza AdSense): {len(fuori_indice)}: {', '.join(fuori_indice)}")

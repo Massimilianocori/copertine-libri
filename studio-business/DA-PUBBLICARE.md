@@ -284,3 +284,12 @@ Turno di costruzione del 23/11 e del 25/11 mattina: non avviati (PAUSA ATTIVA fi
 | beforeyoufly/ bagaglio a mano: 19 compagnie mancanti (~250.000 ricerche/mese) | in costruzione, sopra le modifiche animali già pronte; poi revisione |
 
 DOPO L'APPROVAZIONE ADSENSE (non prima: lo studio del 5/12 vieta sezioni nuove su Visa e BYF finché non sono accettati). Frasi grandi senza pagina dal giro volumi del 5/12: «life in the uk test» 135.000 GB e «dv lottery» 49.500 US, «h1b lottery results» 22.200 US (Visa); «uk eta» 60.500 US + 40.500 GB, «passport renewal cost» 90.500 US, «coachella/wimbledon tickets» (BYF, ticket-release-dates). Prima di costruire: concorrenti e fonti ufficiali, poi solo dove c'è un dato nostro. Altro mese dello strumento volumi: non ora, rivalutare fine febbraio 2027.
+
+## EsameB1, lavoro del 5/12/2026 (studio AdSense + piano ChatGPT E3): PUBBLICATO il 5/12 (revisione indipendente 8,7; soglia AdSense a 200 parole proprie), IndexNow fatto
+| Sito | Cosa | Note |
+|---|---|---|
+| esameb1 | **6 pagine nuove** in sitemap-esempi: `/esempi/cils-b2/`, `/esempi/celi-3/`, `/esempi/plida-b2/`, `/esempi/cils-a2/`, `/esempi/celi-1/`, `/esempi/plida-a2/` (`genera_ufficiali.py`, dati `dati/esempi_ufficiali.json`, ricontrollo `raccolta/esempi_ufficiali.py`) | da inviare a IndexNow DOPO la pubblicazione, insieme alle pagine con lastmod 2026-12-05 (83 voci in `dati/lastmod.json`: pagine città, enti, /esempi/, /esempi/plida/, /esempi/b2/, /esempi/a2/, chi-siamo, come-lavoriamo) |
+| esameb1 | pagine città: tolti italki e ricerca Amazon (resta il libro); blocco «altri enti vicino»; **23 pagine città in più in noindex** (29 in tutto), fuori sitemap e senza link interni, restano online | regola in `dati/noindex.json` (`regola_2026-12-05`): meno di 200 parole proprie e al massimo 2 visite in 49 giorni |
+| esameb1 | esperimento «citabile» chiuso: formato anche su /esempi/plida/, /esempi/b2/, /esempi/a2/ | scheda `schede/2026-11-27-esameb1-citabile.md`, sezione «Chiusura» |
+| esameb1 | piede: tolto il blocco «Altri strumenti utili» (IT, EN, RO, UK); pagina pubblicità: dichiarato il libro del proprietario | prima di pubblicare: rigenerare il giorno stesso, `verifica.py`, `monetizzazione.py verifica esameb1`, `salute.py`; revisione indipendente non ancora fatta |
+

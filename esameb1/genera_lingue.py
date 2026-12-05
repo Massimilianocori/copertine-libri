@@ -697,7 +697,6 @@ def pagina_l(G, lg, percorso, titolo, descrizione, corpo, jsonld=None):
 <p><span class="dati">{G.ic("scudo")}{t["dati"].format(data=verificato)}</span></p>
 </div>
 </div>
-<div class="piede-altri"><h2>{t["altri"]}</h2><ul><li><a href="https://italy-strikes-today.netlify.app/" rel="noopener">Italy Strikes Today</a>: {t["strikes"]}</li></ul></div>
 </div></footer>
 <script>{js(G, lg)}</script>
 {G.SCRIPT_CONTATORE}

@@ -83,9 +83,11 @@ def gruppi(C, v):
     """Visite da chatgpt.com per gruppo: trattate nel verdetto, controllo (tenute fuori), trattate nuove (nate il 25/11), resto del sito."""
     g = lambda lista: sum(v.get(u, [0, 0, 0])[1] for u in lista)  # noqa: E731
     verdetto = [u for u, x in C["pagine"].items() if x.get("nel_verdetto", True)]
-    nuove = [u for u in C["pagine"] if u not in verdetto]
+    # 5/12/2026: esperimento chiuso, le 3 pagine di controllo hanno il formato («ex_controllo» in dati/citabile.json); si contano ancora a parte.
+    controllo = list(C["controllo"]) + [u for u, x in C["pagine"].items() if x.get("ex_controllo")]
+    nuove = [u for u in C["pagine"] if u not in verdetto and u not in controllo]
     note = set(C["pagine"]) | set(C["controllo"])
-    return {"trattate": g(verdetto), "controllo": g(C["controllo"]), "nuove": g(nuove), "resto": sum(x[1] for u, x in v.items() if u not in note)}
+    return {"trattate": g(verdetto), "controllo": g(controllo), "nuove": g(nuove), "resto": sum(x[1] for u, x in v.items() if u not in note)}
 
 
 def main():
@@ -108,7 +110,11 @@ def main():
     g_base = (date.fromisoformat(b["al"]) - date.fromisoformat(b["dal"])).days + 1
     sett = lambda n, gg: n * 7 / gg  # noqa: E731
     print(f"Periodo {a.dal} – {a.al} ({giorni} giorni), host {' + '.join(HOST)}. Visite da chatgpt.com, riportate a 7 giorni (tra parentesi la base {b['dal']} – {b['al']}):")
-    nomi = {"trattate": "trattate nel verdetto", "controllo": "controllo (senza formato)", "nuove": "trattate nate il 25/11 (fuori dal verdetto)", "resto": "resto del sito"}
+    chiuso = (C.get("chiusura") or {}).get("chiuso_il")
+    if chiuso:
+        print(f"ATTENZIONE: esperimento chiuso il {chiuso}: da quel giorno anche le pagine di controllo hanno il formato. Il «verdetto» sotto vale solo per periodi prima della chiusura.")
+    nomi = {"trattate": "trattate nel verdetto", "controllo": "ex controllo (con il formato dalla chiusura)" if chiuso else "controllo (senza formato)",
+            "nuove": "trattate nate il 25/11 o il 5/12 (fuori dal verdetto)", "resto": "resto del sito"}
     for k in ("trattate", "controllo", "nuove", "resto"):
         print(f"  {nomi[k]:44} {g[k]:4} = {sett(g[k], giorni):6.1f} la settimana  ({sett(b[k + '_chatgpt'], g_base):.1f})")
     c_t = sett(g["trattate"], giorni) / sett(b["trattate_chatgpt"], g_base)
@@ -124,7 +130,7 @@ def main():
     for nome, lista in (("trattate", C["pagine"]), ("controllo", C["controllo"])):
         for u, voce in lista.items():
             x = v.get(u, [0, 0, 0])
-            print(f"  {nome:10} {u:28} {x[0]:4} {x[1]:4} {x[2]:4}   ({voce['chatgpt_base']}){'' if voce.get('nel_verdetto', True) else '  fuori dal verdetto'}")
+            print(f"  {'controllo' if voce.get('ex_controllo') else nome:10} {u:28} {x[0]:4} {x[1]:4} {x[2]:4}   ({voce['chatgpt_base']}){'' if voce.get('nel_verdetto', True) or voce.get('ex_controllo') else '  fuori dal verdetto'}")
     print("Clic sui riquadri del libro e del Pass (tra parentesi nei giorni di base; pass-prezzo comprende la prova gratis):")
     for k in CLIC:
         print(f"  clic/{k:16} {clic.get(k, 0):4}   ({b.get('clic', {}).get(k, 0)})")

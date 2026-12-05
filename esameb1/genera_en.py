@@ -442,7 +442,6 @@ This site gives no legal advice on citizenship or residence permits: see the <a 
 <p><span class="dati">{G.ic("scudo")}Data checked on {verificato}.</span></p>
 </div>
 </div>
-<div class="piede-altri"><h2>Other free tools</h2><ul><li><a href="https://italy-strikes-today.netlify.app/" rel="noopener">Italy Strikes Today</a>: train, air and local transport strikes in Italy, from the official register of the Ministry. Another free, independent site by the same publisher.</li></ul></div>
 </div></footer>
 <script>{js_en(G)}</script>
 {G.SCRIPT_CONTATORE}

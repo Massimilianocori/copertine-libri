@@ -634,6 +634,8 @@ def scheda_ente(G, s, titolo, corpo, bottone_k, bottone_testo=None):
 
 
 def pagina_livello(G, livello, prossime):
+    per_ente = ('<a href="../cils-a2/">CILS A2, file per file</a><a href="../celi-1/">CELI 1 (A2)</a><a href="../plida-a2/">PLIDA A2, file per file</a>' if livello == "a2" else
+                '<a href="../cils-b2/">CILS B2, file per file</a><a href="../celi-3/">CELI 3 (B2)</a><a href="../plida-b2/">PLIDA B2, file per file</a>')
     v = G.data_breve(D["verificato_il"])
     celi_nota = ("I file stanno sul sito www.unistrapg.it, che dal nostro server non si apre (certificato del sito incompleto): "
                  "per questo qui c'è solo il link alla pagina ufficiale del CVCL, dove li scarichi.")
@@ -776,7 +778,7 @@ def pagina_livello(G, livello, prossime):
 <section>
 <p class="small">{NOTA}</p>
 <h2>{G.ic("libro")}Altri esempi</h2>
-<div class="altre"><a href="../">Prove d'esempio B1</a><a href="../ascolto/">Ascolto B1: gli audio ufficiali</a><a href="../prova-orale/">Prova orale B1: i file ufficiali</a><a href="../{altro}/">Prove d'esempio {altro.upper()}</a><a href="../a1/">Prove d'esempio A1</a><a href="../c1/">Prove d'esempio C1</a><a href="../c2/">Prove d'esempio C2</a><a href="../cils-b1-standard/">CILS B1 standard</a><a href="../confronto/">I 4 esami B1 a confronto</a><a href="../simulazione/">Simulazione</a></div>
+<div class="altre">{per_ente}<a href="../">Prove d'esempio B1</a><a href="../ascolto/">Ascolto B1: gli audio ufficiali</a><a href="../prova-orale/">Prova orale B1: i file ufficiali</a><a href="../{altro}/">Prove d'esempio {altro.upper()}</a><a href="../a1/">Prove d'esempio A1</a><a href="../c1/">Prove d'esempio C1</a><a href="../c2/">Prove d'esempio C2</a><a href="../cils-b1-standard/">CILS B1 standard</a><a href="../confronto/">I 4 esami B1 a confronto</a><a href="../simulazione/">Simulazione</a></div>
 <h2>{G.ic("info")}Altre guide</h2>
 {G.link_guide("../../", salta="esempi/")}
 </section>"""
