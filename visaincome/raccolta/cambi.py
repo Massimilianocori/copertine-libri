@@ -6,7 +6,8 @@ Uso (dalla radice del repository):
 
 Fonte: European Central Bank, euro foreign exchange reference rates (eurofxref-daily.xml),
 pubblicati ogni giorno lavorativo verso le 16:00 ora dell'Europa centrale.
-Le pagine del sito leggono dati/cambi.json da raw.githubusercontent.com; se il file non arriva
+Le pagine del sito rileggono i cambi da /cambi-bce.json dello stesso dominio (scritto da genera.py, scrivi_cambi_live,
+con scarica() e leggi() di questo file; fino al 5/12/2026 da un file su GitHub); se il file non arriva
 usano i cambi scritti dentro la pagina al momento della generazione.
 
 Se il download o il controllo falliscono, il file esistente NON viene toccato (esce con codice 1).
@@ -20,8 +21,8 @@ from pathlib import Path
 
 URL_BCE = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
 import os
-# CAMBI_FILE permette di scrivere altrove: il workflow automatico (che salva solo italystrikes/dati) lo usa
-# per tenere aggiornata la copia italystrikes/dati/cambi-bce.json letta dalle pagine.
+# CAMBI_FILE permette di scrivere altrove. Fino al 5/12/2026 lo usava il workflow di Italy Strikes (sito chiuso) per la copia
+# italystrikes/dati/cambi-bce.json, che le pagine non leggono più.
 FILE = Path(os.environ["CAMBI_FILE"]) if os.environ.get("CAMBI_FILE") else Path(__file__).resolve().parent.parent / "dati" / "cambi.json"
 NS = "{http://www.ecb.int/vocabulary/2002-08-01/eurofxref}"
 OBBLIGATORIE = ("USD", "GBP", "CAD", "AUD", "PHP", "INR")  # senza queste il file non si aggiorna

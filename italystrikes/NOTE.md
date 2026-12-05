@@ -82,7 +82,8 @@ Data di inizio: **10/10/2026** (pubblicato da GitHub, progetto Netlify `italy-st
 - Se arrivano richieste dal modulo `business`: prezzo e offerta solo con il sì di Massimiliano e dopo la risposta fiscale.
 
 ## Cambi BCE per Visa Income Checker (10/10/2026)
-- `raccogli.py` alla fine scrive anche `dati/cambi-bce.json` (cambi BCE) per il sito `visaincome/`, che lo legge da GitHub. Se fallisce non ferma la raccolta degli scioperi.
+- **5/12/2026: SITO CHIUSO** (progetto Netlify cancellato da Massimiliano; 72 visite negli ultimi 28 giorni). Il workflow non parte più a orario (`workflow/italystrikes.yml`: da copiare sul branch main); Visa Income non legge più `dati/cambi-bce.json`.
+- `raccogli.py` alla fine scrive anche `dati/cambi-bce.json` (cambi BCE) per il sito `visaincome/`, che fino al 5/12/2026 lo leggeva da GitHub. Se fallisce non ferma la raccolta degli scioperi.
 
 ## Blocco «Other useful tools for your trip» (23/10/2026)
 - In fondo a ogni pagina, nel piè di pagina tra l'avviso e la riga «Official register last updated», il blocco `.piede-altri` (`ALTRI_SITI`, `ALTRI_SITI_IT` e `blocco_altri()` in `genera.py`; `genera_it.py` lo usa con il titolo «Altri strumenti utili per il viaggio»): titolo piccolo e una riga per sito, 3 link normali (`rel="noopener"`, nessun nofollow) a Tourist Tax Calculator, Before You Fly e Visa Income Checker. Lo stesso blocco, con il link a questo sito, è stato messo lo stesso giorno in Before You Fly, Visa Income Checker e Tourist Tax Calculator (prima nessun sito nostro linkava Italy Strikes: 0 pagine indicizzate dopo 13 giorni). Controllo fatto a mano (non c'è `verifica.py`): blocco presente in tutte le 121 pagine indicizzabili (EN e IT), 0 errori. Rigenerato `sito/` (121 pagine + 404) con il registro del 23/10; `dati/vista.json` non cambia (solo l'orario `generato_il`, ripristinato).

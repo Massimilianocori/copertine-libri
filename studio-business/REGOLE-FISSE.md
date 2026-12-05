@@ -331,3 +331,5 @@ Pagina «Chi siamo» dei siti (5/12/2026): Massimiliano dice NO al suo nome. Nie
 
 ## NON ASPETTARE CHE MASSIMILIANO CHIEDA (5/12/2026)
 Massimiliano: «perché te lo devo chiedere». Finito un lavoro, si parte subito con il successivo dell'elenco (STUDIO-ADSENSE-RECUPERO, DA-PUBBLICARE) senza aspettare domande. Ogni messaggio finisce con una riga «Prossimo: …, in corso» e una data. Mai chiudere un messaggio con lavoro ancora da fare e nessuno che lo sta facendo.
+
+**5/12/2026, siti chiusi (decisione di Massimiliano).** Restano online 5 siti: EsameB1, Visa Income Checker, Before You Fly, Paga CCNL, Payroll Tax. Gli altri 18 sono chiusi (elenco e visite in `ORGANIZZAZIONE.md` sez. 0): le cartelle restano nel repository, ma le regole qui sopra su aggiornamenti, pubblicazioni e controlli (comprese «NESSUN SITO OBSOLETO» e «siti con date») valgono solo per i 5 siti online.

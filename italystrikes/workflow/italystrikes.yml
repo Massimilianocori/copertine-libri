@@ -5,10 +5,14 @@ name: Italy Strikes Today – registro scioperi
 # solo quando lo decide italystrikes/raccolta/decidi_deploy.py (massimo 8 volte al mese, per i crediti Netlify).
 # I workflow programmati partono solo dal branch principale (main): per questo il file sta qui.
 
+# SPENTO il 5/12/2026: il sito Italy Strikes Today è chiuso (progetto Netlify cancellato). Tolto l'avvio a orario
+# (erano due giri al giorno: cron "17 5 * * *" e "17 15 * * *"); resta solo l'avvio a mano, così il file è valido
+# e non si rompe niente. Unica altra cosa che dipendeva da questo workflow: italystrikes/dati/cambi-bce.json, i cambi
+# BCE letti dal vivo dalle pagine di Visa Income Checker. Dal 5/12/2026 Visa li legge da /cambi-bce.json del proprio
+# dominio (visaincome/genera.py, scrivi_cambi_live): nessun altro sito usa i dati scritti da questo workflow.
+# ATTENZIONE: i workflow attivi stanno sul branch main (.github/workflows/italystrikes.yml). Questa è la copia di
+# lavoro: va copiata lì DOPO la pubblicazione di Visa Income con il nuovo indirizzo dei cambi.
 on:
-  schedule:
-    - cron: "17 5 * * *"   # 07:17 ora italiana (06:17 d'inverno)
-    - cron: "17 15 * * *"  # 17:17 ora italiana (16:17 d'inverno)
   workflow_dispatch: {}
 
 permissions:

@@ -66,11 +66,14 @@ per il confronto "sopra/sotto la soglia").
 
 ## Cambi automatici
 
-Le pagine leggono `https://raw.githubusercontent.com/Massimilianocori/copertine-libri/ccr-b7fd6b9e-n096cr/italystrikes/dati/cambi-bce.json`
-(costante `URL_CAMBI_LIVE` in `genera.py`). Quel file è aggiornato due volte al giorno dal workflow già attivo di Italy Strikes
-(`italystrikes/raccolta/raccogli.py` chiama `visaincome/raccolta/cambi.py` con la variabile `CAMBI_FILE`): non serve nessun workflow nuovo.
+**Dal 5/12/2026** (Italy Strikes chiuso): le pagine leggono `/cambi-bce.json` dello stesso dominio (costante `URL_CAMBI_LIVE` in `genera.py`).
+Il file `sito/cambi-bce.json` lo scrive `scrivi_cambi_live()` a ogni generazione, scaricando i cambi dalla BCE con il client semplice di
+`raccolta/cambi.py` (User-Agent `Python-urllib/3 (client semplice, nessun browser)`); se la BCE non risponde resta il file di prima
+(`VISA_CAMBI_OFFLINE=1` salta lo scaricamento). Si aggiorna quindi a ogni pubblicazione del sito, non più due volte al giorno.
 Se il file è più recente dei cambi scritti nella pagina, le tabelle e il calcolatore si aggiornano; altrimenti restano i cambi della generazione
-(`visaincome/dati/cambi.json`, valore di riserva). Aggiornare i cambi non ripubblica il sito su Netlify (la regola `ignore` guarda solo `visaincome/sito`).
+(`visaincome/dati/cambi.json`, valore di riserva, che `scrivi_cambi_live()` non tocca). Nessuna richiesta a terzi: la privacy lo dice.
+Prima del 5/12/2026 le pagine leggevano da GitHub `italystrikes/dati/cambi-bce.json`, aggiornato due volte al giorno dal workflow di Italy Strikes.
+Revisione del 5/12/2026: la nota dei cambi (`cambi_nota()`) diceva «updated automatically every working day» e «How it works» (sez. 5) «the conversion follows the latest published rate»: non più vero. Ora dicono che i cambi si aggiornano a ogni aggiornamento del sito e possono avere qualche giorno (la data accanto a ogni conversione resta quella vera). Cambio di testo nel <main>: lastmod al 5/12 per le 19 pagine con la nota e per how-it-works/; privacy «Last updated: December 2026».
 
 ## Programmi pubblicati (17) e fonti
 

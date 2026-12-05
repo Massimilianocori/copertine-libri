@@ -1478,3 +1478,4 @@ Nel blocco «Is it available where you are going?» della home le 4 schede servi
 Le pagine restano, con i link dall'indice `available-in/starlink/` e dai blocchi «Related». Di riflesso cambia il blocco «Related» di 19 pagine
 Starlink (fuori dall'impronta: date ferme). `lastmod`: cambia solo l'impronta della home, già al 5/12. URL delle sitemap identici a HEAD (481).
 `verifica.py`: TUTTO OK (13 avvisi noti). `monetizzazione.py verifica beforeyoufly`: 0 errori.
+- 5/12/2026: Italy Strikes Today, Tourist Tax Calculator e Cruise Health Scores sono chiusi: `ALTRI_SITI` ha solo Visa Income Checker (riga di About: «The same person also runs this free site: …»), `ALTRI_SITI_IT` solo Visa Income; il controllo 15 di `verifica.py` accetta da 1 a 4 link.

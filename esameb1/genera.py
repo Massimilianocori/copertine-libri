@@ -27,8 +27,7 @@ NOME = "EsameB1"
 # ogni pagina (anche /en/, /uk/ e /ro/); l'altro sito dello stesso gestore è nominato in una riga della pagina «Chi siamo».
 ALTRI_SITI = [  # riga della pagina «Chi siamo» (URL dal genera.py dell'altro sito)
     # EsamiDiStato tolto il 2/12/2026: sito chiuso il 28/11 (link rotto in fondo a ogni pagina)
-    ("https://italy-strikes-today.netlify.app/it/", "Scioperi dei trasporti in Italia oggi e domani",
-     "treni, aerei e mezzi pubblici, dal registro ufficiale del Ministero."),
+    # Italy Strikes Today tolto il 5/12/2026: sito chiuso. Con l'elenco vuoto la riga di «Chi siamo» non nomina altri siti.
 ]
 GOOGLE_VERIFICA = "btXTQU_vAoe1K9f3q-43GisAXTiyKQCYcShozNhrAgI"  # Search Console, proprietà https://esameb1.netlify.app (vecchio indirizzo; dal 8/11/2026 il sito è su https://esameb1.eu)
 GOOGLE_VERIFICA_DOMINIO = "oqTPjb5TjEbrEBUVj-ToW2AiPp1Vw85qL8ZHibY28FI"  # Search Console, proprietà https://esameb1.eu (8/11/2026): non rimuoverlo
@@ -5893,7 +5892,7 @@ PLIDA (Società Dante Alighieri) o CERT.IT (Università Roma Tre). CILS, CELI, P
 <p>Per scriverci c'è la pagina <a href="../contatti/">Contatti</a>. Per segnalare un errore o chiedere una correzione usa il <a href="../come-lavoriamo/#segnala">modulo «Segnala un errore»</a>.
 Per ricevere un'email quando escono nuove date nella tua città c'è il modulo <a href="../#avvisami">«Avvisami»</a>. Non rispondiamo a domande sulla singola
 pratica di cittadinanza: per quelle scrivi alla tua Prefettura (trovi i contatti nella pagina <a href="../cittadinanza/">domanda di cittadinanza</a>).</p>
-<p>{NOME} fa parte di una piccola rete di siti informativi gratuiti dello stesso gestore. L'altro sito: {"; ".join(f'<a href="{u}" rel="noopener">{n}</a> ({d.rstrip(".")})' for u, n, d in ALTRI_SITI)}.
+<p>{NOME} fa parte di una piccola rete di siti informativi gratuiti dello stesso gestore.{(" L'altro sito: " + "; ".join(f'<a href="{u}" rel="noopener">{n}</a> ({d.rstrip(".")})' for u, n, d in ALTRI_SITI) + ".") if ALTRI_SITI else ""}
 <a href="../come-lavoriamo/">Come raccogliamo e controlliamo i dati</a>.</p>
 <p>Sei una sede d'esame o una scuola di italiano? C'è una pagina per te: <a href="../{SC.PERCORSO}">{NOME} per le sedi d'esame e le scuole</a>.</p>"""
     pagina("chi-siamo/index.html", titolo_pagina("Chi siamo: un sito indipendente sull'esame B1 cittadinanza"),

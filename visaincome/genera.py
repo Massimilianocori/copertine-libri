@@ -5,7 +5,7 @@ Uso (dalla radice del repository):
 
 Dati:
     dati/programmi.json  indici ufficiali (SMI, IPREM, RMMG...) e programmi di visto, con regole e fonti (URL + data del controllo)
-    dati/cambi.json      cambi di riferimento BCE (raccolta/cambi.py); le pagine li rileggono dal vivo da GitHub
+    dati/cambi.json      cambi di riferimento BCE (raccolta/cambi.py); le pagine li rileggono dal vivo da /cambi-bce.json di questo sito
     dati/affiliati.json  riquadro affiliati (vuoto finché non ci sono URL)
 
 Il calcolatore gira nel browser (JS in pagina, nessuno script esterno). La stessa logica è scritta qui in Python
@@ -30,8 +30,7 @@ GOOGLE_VERIFICA = "btXTQU_vAoe1K9f3q-43GisAXTiyKQCYcShozNhrAgI"  # Search Consol
 GOOGLE_VERIFICA_DOMINIO = "qB_YZr2c7yjaosimJuzFZjSgZGaL6fx2Fcc0KUidrRA"  # Search Console, proprietà https://visaincomechecker.com (8/11/2026): non rimuoverlo
 
 ALTRI_SITI = [  # dal 5/12/2026 solo nella frase della pagina About (riga_altri): nessun link nel piè di pagina (URL dai genera.py dei rispettivi siti)
-    ("https://italy-strikes-today.netlify.app/", "Italy Strikes Today", "Transport strikes in Italy today and tomorrow, from the official register"),
-    ("https://tourist-tax-calculator.netlify.app/", "Tourist Tax Calculator", "City tax per night in 200+ European destinations"),
+    # Italy Strikes Today e Tourist Tax Calculator tolti il 5/12/2026: siti chiusi (studio-business/ORGANIZZAZIONE.md, «Siti chiusi»)
     ("https://before-you-fly.com/", "Before You Fly", "Passport validity, airport liquid rules, cabin bag sizes"),
 ]
 
@@ -41,7 +40,7 @@ def riga_altri(voci):
     Resta una sola frase nella pagina About (chi gestisce il sito), con link normali, mai a questo sito."""
     assert not any(u.startswith(URL_SITO) for u, _, _ in voci), "la riga degli altri siti non deve linkare questo sito"
     nomi = [f'<a href="{u}" rel="noopener">{escape(n)}</a>' for u, n, _ in voci]
-    return "The same person also runs " + ", ".join(nomi[:-1]) + " and " + nomi[-1] + "."
+    return "The same person also runs " + (", ".join(nomi[:-1]) + " and " + nomi[-1] if len(nomi) > 1 else nomi[0]) + "."
 
 # Contatore visite GoatCounter, account condiviso "rete-siti" della rete (nessun cookie, nessun dato personale conservato).
 # Il percorso inviato comprende l'host (location.host + percorso), così nel cruscotto https://rete-siti.goatcounter.com
@@ -89,8 +88,10 @@ def riquadro_trasparenza(corpo, lingua="en"):
     return MON.riga_trasparenza(corpo, lingua)
 
 
-URL_CAMBI_LIVE = ("https://raw.githubusercontent.com/Massimilianocori/copertine-libri/"
-                  "ccr-b7fd6b9e-n096cr/italystrikes/dati/cambi-bce.json")  # aggiornata 2 volte al giorno dal workflow di Italy Strikes
+# 5/12/2026: Italy Strikes è chiuso e il suo workflow non aggiorna più italystrikes/dati/cambi-bce.json su GitHub. Il file dei cambi
+# dal vivo è servito da questo sito (sito/cambi-bce.json, scritto da scrivi_cambi_live() a ogni generazione, dalla stessa fonte BCE).
+FILE_CAMBI_LIVE = "cambi-bce.json"
+URL_CAMBI_LIVE = "/" + FILE_CAMBI_LIVE  # stesso dominio delle pagine: nessuna richiesta a terzi
 NOME = "Visa Income Checker"
 ANNO = 2026
 OGGI = date.today()
@@ -502,7 +503,7 @@ def fonte_breve(P):
 
 def cambi_nota():
     return (f'Converted with the European Central Bank reference rates of <span data-cambi-data>{data_lunga(CAMBI["data"])}</span> '
-            f'(updated automatically every working day). Indicative only: consulates may use another rate or ask for the amount in euros.')
+            f'(refreshed each time we update the site, so they can be a few days old). Indicative only: consulates may use another rate or ask for the amount in euros.')
 
 
 # ---------------------------------------------------------------- CSS e JS
@@ -2218,7 +2219,7 @@ def pagina_come_funziona():
 <h2>4. Monthly and yearly amounts</h2>
 <p>When a rule is monthly, the yearly figure is the monthly amount × 12, except where the official wording counts 14 payments (Spain's digital nomad visa: €2,442 × 14 = €34,188, which equals €2,849 × 12). When a rule is yearly (most salary thresholds), the monthly figure is the yearly amount ÷ 12. In countries that pay 13th and 14th salaries, the monthly payslip is lower than this figure.</p>
 <h2>5. Currency conversion</h2>
-<p>We convert with the euro foreign exchange reference rates published by the European Central Bank every working day at around 16:00 CET. The rates are read again by your browser when you open a page, so the conversion follows the latest published rate. For an amount in another currency (for example pounds), we first convert it to euros and then to your currency. Conversions are indicative: consulates usually check the amount in the official currency, sometimes with their own rate, and exchange rates move.</p>
+<p>We convert with the euro foreign exchange reference rates published by the European Central Bank every working day at around 16:00 CET. We refresh them each time we update the site and your browser reads the latest copy from this site when you open a page, so the rates can be a few days old: the date next to each conversion shows which day they are from. For an amount in another currency (for example pounds), we first convert it to euros and then to your currency. Conversions are indicative: consulates usually check the amount in the official currency, sometimes with their own rate, and exchange rates move.</p>
 <p class="small">Source: ECB statistics – euro foreign exchange reference rates (<a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml" rel="noopener">daily XML</a>). The reference rates are published for information purposes only.</p>
 <h2>6. Checking and updating</h2>
 <p>Every source shows the date we checked it. We re-check all programmes every January, when minimum wages, the Dutch and German salary thresholds, Denmark's pay limit and many other amounts change, and whenever an official page changes. If we cannot read an official source, we do not publish the visa.</p>
@@ -2380,10 +2381,10 @@ def privacy():
                    "and it may set cookies or use your browser's storage. Mediavine processes this data, also outside the EU, under its own privacy notice "
                    f'(“Ad Management Platform &amp; Grow User”), available in <a href="{GROW_PRIVACY_URL}" rel="noopener">Mediavine\'s Legal &amp; Privacy Center</a>. '
                    "If you create a Grow account, your email address and saved pages are handled by Mediavine, not by us.</p>")
-    corpo = f"""<section class="hero"><h1>Privacy notice</h1><p class="small">Last updated: {'November' if GROW_ATTIVO else 'October'} 2026</p></section><div class="testo">
+    corpo = f"""<section class="hero"><h1>Privacy notice</h1><p class="small">Last updated: December 2026</p></section><div class="testo">
 <h2>Who is responsible</h2><p>The data controller is Massimiliano Cori (Italy), who runs {NOME} as an independent project. You can contact us through the <a href="contact/">contact form</a>.</p>
 <h2>What we collect</h2><p>Only what you type in the contact form: your email, the visa or country and your message. We also record the page or link you came from, to understand which pages need corrections. The calculator runs in your browser: the household, currency and income you type in it are not sent to us.</p>
-<h2>Exchange rates</h2><p>To show up-to-date conversions, your browser downloads a small file of exchange rates from GitHub (raw.githubusercontent.com), which receives your IP address as for any web request. No other data is sent.</p>
+<h2>Exchange rates</h2><p>To show up-to-date conversions, your browser downloads a small file of exchange rates from this site. No request goes to a third party for it and no other data is sent.</p>
 <h2>Why</h2><p>To answer your messages and correct the site. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time.</p>
 <h2>Who processes data for us</h2><p>The site and its form are hosted by Netlify, Inc., which stores form data on our behalf and may process it outside the EU with the safeguards required by the GDPR (standard contractual clauses). We do not sell or share your data.</p>
 {cookie}
@@ -14749,8 +14750,41 @@ def scrivi_sitemap(date_):
     (SITO / SITEMAP_VECCHI).write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {_XMLNS}>{voci}</urlset>\n')
 
 
+def scrivi_cambi_live():
+    """sito/cambi-bce.json: i cambi BCE che le pagine rileggono nel browser (5/12/2026, al posto del file su GitHub aggiornato dal
+    workflow di Italy Strikes, sito chiuso). A ogni generazione si scaricano dalla BCE con il client semplice di raccolta/cambi.py
+    (User-Agent "Python-urllib/3 (client semplice, nessun browser)"). Se la BCE non risponde o il file non supera i controlli resta
+    il file di prima; se non c'è ancora, si scrive la riserva dati/cambi.json. Mai una data più vecchia di quella già pubblicata.
+    VISA_CAMBI_OFFLINE=1 salta lo scaricamento (prove senza rete). dati/cambi.json NON cambia: è la riserva scritta nelle pagine."""
+    import importlib.util
+    import os
+    dest = SITO / FILE_CAMBI_LIVE
+    try:
+        vecchio = json.loads(dest.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        vecchio = None
+    if not vecchio or vecchio.get("data", "") < CAMBI["data"]:
+        vecchio = CAMBI
+    nuovo = vecchio
+    if not os.environ.get("VISA_CAMBI_OFFLINE"):
+        try:
+            spec = importlib.util.spec_from_file_location("raccolta_cambi", RADICE / "raccolta" / "cambi.py")
+            rc = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(rc)
+            giorno, tassi = rc.leggi(rc.scarica())
+            if giorno > vecchio["data"]:
+                nuovo = {"fonte": "European Central Bank, euro foreign exchange reference rates", "url": rc.URL_BCE, "data": giorno,
+                         "base": "EUR", "tassi": dict(sorted(tassi.items()))}
+        except Exception as e:  # noqa: BLE001 - qualsiasi errore: resta il file di prima
+            print(f"Cambi BCE dal vivo non aggiornati ({e}): resta il file del {vecchio['data']}")
+    nuovo = {k: nuovo[k] for k in ("fonte", "url", "data", "base", "tassi") if k in nuovo}
+    dest.write_text(json.dumps(nuovo, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return nuovo["data"]
+
+
 def extra():
     (SITO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL_SITO}/sitemap.xml\n")
+    scrivi_cambi_live()  # cambi BCE dal vivo serviti da questo sito (non in sitemap, non linkato)
     (SITO / f"{CHIAVE_INDEXNOW}.txt").write_text(CHIAVE_INDEXNOW)  # file chiave IndexNow: non in sitemap, non linkato
     MON.scrivi_ads_txt(SITO_ID, SITO)  # sito/ads.txt solo con AdSense acceso (monetizzazione.json)
     date_ = date_lastmod()
@@ -14760,8 +14794,8 @@ def extra():
   publish = "."
   command = ""
   # Pubblica solo se è cambiato qualcosa in visaincome/sito (ogni pubblicazione consuma crediti Netlify).
-  # I cambi BCE arrivano alle pagine da GitHub (italystrikes/dati/cambi-bce.json, aggiornato due volte al giorno dal workflow
-  # di Italy Strikes) e non richiedono pubblicazioni; visaincome/dati/cambi.json è solo il valore di riserva scritto nelle pagine.
+  # I cambi BCE arrivano alle pagine da /cambi-bce.json di questo sito (scritto a ogni generazione dalla fonte BCE; dal 5/12/2026 non più
+  # da GitHub); visaincome/dati/cambi.json è solo il valore di riserva scritto nelle pagine.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
 
 # Dominio proprio dall'8/11/2026: il vecchio indirizzo visa-income-checker.netlify.app porta al nuovo, pagina per pagina.

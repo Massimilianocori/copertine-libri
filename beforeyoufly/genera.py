@@ -38,14 +38,10 @@ GOOGLE_VERIFICA_DOMINIO = "0ZhaE8igdTdGY_RGD8Gqv6PpMxkx1kyQFGo15A4UYoY"  # Searc
 # 5/12/2026 (studio AdSense, B10): il blocco "Other useful tools for your trip" non sta più nel piè di ogni pagina. Gli stessi siti sono
 # nominati una volta sola, in About («Who runs it»): riga_altri_siti(). blocco_altri() resta per chi volesse rimetterlo.
 ALTRI_SITI = [  # siti dello stesso editore (URL dai genera.py dei rispettivi siti)
-    ("https://italy-strikes-today.netlify.app/", "Italy Strikes Today", "Transport strikes in Italy today and tomorrow, from the official register"),
-    ("https://tourist-tax-calculator.netlify.app/", "Tourist Tax Calculator", "City tax per night in 200+ European destinations"),
+    # Italy Strikes Today, Tourist Tax Calculator e Cruise Health Scores tolti il 5/12/2026: siti chiusi (studio-business/ORGANIZZAZIONE.md)
     ("https://visaincomechecker.com/", "Visa Income Checker", "Income requirements and refusal rates for visas"),
-    ("https://cruise-health-scores.netlify.app/", "Cruise Health Scores", "CDC sanitation scores of every cruise ship"),
 ]
 ALTRI_SITI_IT = [  # lo stesso blocco nelle pagine italiane (it/documenti/)
-    ("https://italy-strikes-today.netlify.app/it/", "Italy Strikes Today", "Scioperi dei trasporti in Italia oggi e domani, dal registro ufficiale"),
-    ("https://tourist-tax-calculator.netlify.app/", "Tourist Tax Calculator", "Tassa di soggiorno per notte in oltre 200 destinazioni europee"),
     ("https://visaincomechecker.com/", "Visa Income Checker", "Requisiti di reddito e tassi di rifiuto dei visti"),
 ]
 
@@ -60,6 +56,8 @@ def blocco_altri(voci, titolo):
 def riga_altri_siti():
     """Una frase per About: gli altri siti dello stesso editore, link normali con rel="noopener"."""
     voci = [f'<a href="{u}" rel="noopener">{escape(n)}</a> ({escape(d[0].lower() + d[1:])})' for u, n, d in ALTRI_SITI]
+    if len(voci) == 1:
+        return "The same person also runs this free site: " + voci[0] + "."
     return "The same person also runs these free sites: " + ", ".join(voci[:-1]) + " and " + voci[-1] + "."
 
 

@@ -3,24 +3,51 @@
 Aggiornato da Claude ogni mercoledì (routine "Ricerca settimanale") e quando arrivano numeri nuovi. Metodo e soglie: `.claude/skills/rete-siti/SKILL.md`.
 Regola: ogni numero ha data e fonte. Se un numero manca, si scrive "manca". Le stime non sono numeri.
 
-Ultimo aggiornamento: 28/10/2026 (revisione del mercoledì).
+Ultimo aggiornamento: 5/12/2026 (chiusura di 18 siti: sez. 1a). Aggiornamento precedente: 28/10/2026 (revisione del mercoledì).
 
 ## 1. I siti
 
 | Sito | Indirizzo | Online dal | Lingua e pubblico | Come guadagnerà | Fase |
 |---|---|---|---|---|---|
-| Italy Strikes Today | https://italy-strikes-today.netlify.app | 10/10/2026 | EN + IT, turisti in Italia | Pubblicità, affiliati viaggio, avvisi | Avvio |
-| Tourist Tax Calculator | https://tourist-tax-calculator.netlify.app | 10/10/2026 | EN, viaggiatori in Europa | Pubblicità, affiliati hotel | Avvio |
+| Italy Strikes Today | https://italy-strikes-today.netlify.app | 10/10/2026 | EN + IT, turisti in Italia | Pubblicità, affiliati viaggio, avvisi | **CHIUSO il 5/12/2026** (72 visite negli ultimi 28 giorni) |
+| Tourist Tax Calculator | https://tourist-tax-calculator.netlify.app | 10/10/2026 | EN, viaggiatori in Europa | Pubblicità, affiliati hotel | **CHIUSO il 5/12/2026** (66 visite negli ultimi 28 giorni) |
 | Visa Income Checker | https://visaincomechecker.com (dall'8/11/2026; prima visa-income-checker.netlify.app, rinvio 301) | 10/10/2026 | EN, chi si trasferisce (nomadi digitali, pensionati) | Pubblicità, affiliati (assicurazioni, conti) | Avvio |
 | Before You Fly | https://before-you-fly.com (dall'8/11/2026; prima before-you-fly.netlify.app, rinvio 301) | 11/10/2026 | EN, chi vola in Europa | Pubblicità, affiliati (voli, eSIM) | Avvio |
 | EsameB1 | https://esameb1.eu (dall'8/11/2026; prima esameb1.netlify.app, rinvio 301) | 09/10/2026 | IT, stranieri per la cittadinanza | Pubblicità, contatti per scuole (dopo il cancello fiscale) | Avvio |
-| EsamiDiStato | https://esamidistato.netlify.app | 10/10/2026 | IT, neolaureati | Pubblicità, corsi di preparazione (affiliati) | Avvio |
-| FloodCost (costo assicurazione alluvioni USA) | https://flood-insurance-cost.netlify.app | 15/10/2026 | EN, proprietari di casa negli USA | Pubblicità (assicurazioni), contatti per preventivi | Avvio |
-| Aste in Chiaro (case all'asta con sconto sul valore OMI) | https://aste-giudiziarie-sconti.netlify.app | 15/10/2026 | IT, chi cerca casa all'asta | Pubblicità, contatti mutuo (dopo la consulenza fiscale) | Avvio |
-| ApprovedCondos (condomini approvati FHA, USA) | https://fha-approved-condos-list.netlify.app | 17/10/2026 | EN, chi compra casa negli USA | Pubblicità (mutui), affiliati mutui dopo la consulenza fiscale | Avvio |
-| Cruise Health Scores (voti sanitari CDC delle navi) | https://cruise-health-scores.netlify.app | 17/10/2026 | EN, crocieristi USA, UK, Canada | Pubblicità (viaggi), SafetyWing, affiliati crociere | Avvio |
+| EsamiDiStato | https://esamidistato.netlify.app | 10/10/2026 | IT, neolaureati | Pubblicità, corsi di preparazione (affiliati) | **CHIUSO il 28/11/2026** |
+| FloodCost (costo assicurazione alluvioni USA) | https://flood-insurance-cost.netlify.app | 15/10/2026 | EN, proprietari di casa negli USA | Pubblicità (assicurazioni), contatti per preventivi | **CHIUSO il 5/12/2026** (16 visite negli ultimi 28 giorni) |
+| Aste in Chiaro (case all'asta con sconto sul valore OMI) | https://aste-giudiziarie-sconti.netlify.app | 15/10/2026 | IT, chi cerca casa all'asta | Pubblicità, contatti mutuo (dopo la consulenza fiscale) | **CHIUSO il 5/12/2026** (64 visite negli ultimi 28 giorni) |
+| ApprovedCondos (condomini approvati FHA, USA) | https://fha-approved-condos-list.netlify.app | 17/10/2026 | EN, chi compra casa negli USA | Pubblicità (mutui), affiliati mutui dopo la consulenza fiscale | **CHIUSO il 5/12/2026** (36 visite negli ultimi 28 giorni) |
+| Cruise Health Scores (voti sanitari CDC delle navi) | https://cruise-health-scores.netlify.app | 17/10/2026 | EN, crocieristi USA, UK, Canada | Pubblicità (viaggi), SafetyWing, affiliati crociere | **CHIUSO il 5/12/2026** (64 visite negli ultimi 28 giorni) |
 
 Archiviati (non fanno parte della rete): orelab (abbandonato, vedi REGOLE-FISSE), BandiChiari.
+
+## 1a. Siti chiusi il 5/12/2026
+
+Decisione di Massimiliano del 5/12/2026: restano online **5 siti** (EsameB1, Visa Income Checker, Before You Fly, Paga CCNL su pagaccnl.com, Payroll Tax su payrolltaxbystate.com). I 18 siti qui sotto sono chiusi: Massimiliano cancella i progetti su Netlify, le cartelle del codice restano nel repository. Sono usciti da `indexnow.py`, `salute.py`, `monetizzazione.py` e dal calendario delle routine; i link verso di loro sono stati tolti dai 3 siti principali. Dettagli: `ORGANIZZAZIONE.md` sez. 0.
+
+| Sito chiuso | Indirizzo | Cartella | Visite negli ultimi 28 giorni (al 5/12/2026) |
+|---|---|---|---|
+| Italy Strikes Today | italy-strikes-today.netlify.app | `italystrikes/` | 72 |
+| Tourist Tax Calculator | tourist-tax-calculator.netlify.app | `touristtax/` | 66 |
+| Cruise Health Scores | cruise-health-scores.netlify.app | `cruisescores/` | 64 |
+| Aste in Chiaro | aste-giudiziarie-sconti.netlify.app | `aste/` | 64 |
+| ApprovedCondos (FHA) | fha-approved-condos-list.netlify.app | `fhacondos/` | 36 |
+| Quiz Ufficiali | quiz-ufficiali.netlify.app | `quiz/` | 33 |
+| FloodCost | flood-insurance-cost.netlify.app | `floodcost/` | 16 |
+| Inflation Calculator | inflation-calculator-us-uk-de.netlify.app | `inflation/` | 5 |
+| Statute Limits | statute-limits-by-state.netlify.app | `limits/` | 3 |
+| Heat Pump Grants UK | heat-pump-grants-uk.netlify.app | `heatpumps/` | 2 |
+| Military Pay | military-pay-chart.netlify.app | `milpay/` | 2 |
+| Codici ATECO | codici-ateco.netlify.app | `ateco/` | 1 |
+| NAICS Code Lookup | naics-code-lookup.netlify.app | `naics/` | 0 |
+| US Paycheck Calculator | us-paycheck-calculator.netlify.app | `paycheck/` | 0 |
+| Real Estate Exam Pass Rates | real-estate-exam-pass-rates.netlify.app | `realestate/` | 0 |
+| US College Aid | us-college-aid.netlify.app | `collegeaid/` | 0 |
+| Balcony Solar Europe | balcony-solar-europe.netlify.app | `solarebalcone/` | 0 |
+| Farmaco Equivalente | farmaco-equivalente.netlify.app | `farmaci/` | 0 |
+
+Totale dei 18 siti: 364 visite in 28 giorni. Le righe di questi siti nelle sezioni 2-8 qui sotto restano come storico: non hanno più controlli né prossime azioni.
 
 ## 2. Numeri
 
@@ -141,6 +168,8 @@ A 12 mesi: realistico 1.000-4.000 €. Cifre lorde, prima di tasse e contributi.
 
 ## 3. Decisioni per sito
 
+**5/12/2026:** Italy Strikes Today, Tourist Tax Calculator, FloodCost, Aste in Chiaro, ApprovedCondos e Cruise Health Scores sono **chiusi** (sez. 1a), EsamiDiStato dal 28/11: le loro righe qui sotto non valgono più. Restano le decisioni di Visa Income Checker, Before You Fly ed EsameB1.
+
 | Sito | Prossimo controllo | Soglia di quel controllo | Decisione attuale |
 |---|---|---|---|
 | Italy Strikes Today | 9/11 (30 gg) e 24/11 (45 gg) | ≥ 300 impressioni al mese a 45 gg | Continua. Sito stagionale: picco scioperi a marzo, verdetto a 90 gg da rileggere anche a marzo 2027. 0 visite e 0 pagine indicizzate (16/10). **Robot**: registro MIT chiuso agli indirizzi esteri dal 23/10; il robot su GitHub ha fallito il 26 e 27/10 (prima della riserva); riserva CGSSE pubblicata il 27/10 23:02, **funziona**: la corsa su GitHub del 28/10 (08:01 UTC) è riuscita e ha aggiunto i 2 scioperi nazionali Italo del 9/11 dalla Commissione di garanzia; dati scioperi di nuovo aggiornati ogni giorno |
@@ -243,6 +272,8 @@ Si riprendono solo quando la soglia è raggiunta. Prima vengono i libri KDP già
 | Dati scioperi per aziende (Italy Strikes "For businesses") | Abbonamento B2B | Italy Strikes ≥ 1.000 visite al mese o una richiesta vera dal modulo | Risposta del consulente fiscale |
 
 ## 8. Registro delle decisioni
+
+- **5/12/2026: chiusi 18 siti** (decisione di Massimiliano; elenco e visite degli ultimi 28 giorni nella sez. 1a: in tutto 364 visite, il più visto Italy Strikes con 72). Restano EsameB1, Visa Income Checker, Before You Fly, Paga CCNL e Payroll Tax. Fatto lo stesso giorno: link ai siti chiusi tolti da About/Chi siamo dei 3 siti principali; strumenti della rete (`indexnow.py`, `salute.py`, `monetizzazione.py`, calendario delle routine) ridotti ai 5 siti; cambi BCE di Visa Income spostati dal file su GitHub del robot di Italy Strikes a `/cambi-bce.json` di visaincomechecker.com; robot di Italy Strikes da spegnere sul branch main dopo la pubblicazione di Visa. Le cartelle del codice restano nel repository.
 
 - 31/10/2026: Search Console, ultimi 28 giorni (screenshot di Massimiliano). **Cruise Health Scores** 287 impressioni, 4 clic, CTR 1,4 %, posizione media 19,8 (seconda pagina; query "cdc cruise ship inspections", "cruise score"): il migliore dei tre siti USA. **FHA condos** 89 impressioni, 0 clic, posizione 77,8, in calo dopo il picco del 18/10 (Google l'ha provato e messo da parte): verdetto a fine novembre. **FloodCost** 27 impressioni, 0 clic, posizione 69,1, prime impressioni dal 27/10 (7-10 al giorno). GoatCounter 17-31/10: 676 visite (settimana 24-30/10 495 contro 171), un terzo da ChatGPT. Iscrizioni fatte oggi: Tradedoubler (sito in validazione, poi AXA Schengen), Uniplaces (candidatura), Wise su Partnerize (in attesa), Stay22 attivo (6 link per le pagine dei biglietti). Netlify: crediti finiti il 30/10, ricarica di 10 $ il 31/10, regola una pubblicazione per sito al giorno.
 

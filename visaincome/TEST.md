@@ -21,7 +21,7 @@ python3 visaincome/verifica.py         # i controlli qui sotto (esce con 1 se qu
 | 6. Correzioni della revisione presenti nelle pagine | 23 controlli, 0 errori |
 | Playwright, 375 px, tema chiaro e scuro | 6 pagine (home, Spagna nomadi, UK Skilled Worker, Austria Blue Card, soglie lavoro, Portogallo D8): nessuno scorrimento orizzontale, 0 errori in console; 9 prove del calcolatore riuscite |
 
-Cambi dal vivo: le pagine chiedono `raw.githubusercontent.com/.../italystrikes/dati/cambi-bce.json` (verificato in Playwright). Nel test la risposta è servita dal file locale con una data successiva ("12 October 2026"): la pagina aggiorna la data e ricalcola. Senza risposta restano i cambi scritti alla generazione.
+Cambi dal vivo (dal 5/12/2026 le pagine chiedono `/cambi-bce.json` dello stesso dominio; il test qui sotto è del periodo precedente): le pagine chiedevano `raw.githubusercontent.com/.../italystrikes/dati/cambi-bce.json` (verificato in Playwright). Nel test la risposta è servita dal file locale con una data successiva ("12 October 2026"): la pagina aggiorna la data e ricalcola. Senza risposta restano i cambi scritti alla generazione.
 
 ## Esempi calcolati a mano
 

@@ -35,8 +35,13 @@ QUI = Path(__file__).resolve().parent
 FILE = QUI / "monetizzazione.json"
 RADICE_REPO = QUI.parent.parent
 
-SITI = ["italystrikes", "touristtax", "visaincome", "beforeyoufly", "esameb1", "esamidistato",
-        "floodcost", "aste", "fhacondos", "cruisescores", "solarebalcone", "paytax", "ccnl", "farmaci", "quiz", "heatpumps", "ateco", "limits", "inflation", "milpay", "naics", "paycheck", "realestate", "collegeaid"]
+SITI = ["visaincome", "beforeyoufly", "esameb1", "paytax", "ccnl"]  # dal 5/12/2026 solo i 5 siti che restano online
+# Siti chiusi (progetto Netlify cancellato, cartella tenuta nel repository): fuori da «stato», «attiva» e «verifica»; AdSense sempre
+# spento, così un vecchio genera.py lanciato per sbaglio non si ferma e non scrive pubblicità. Elenco e date: ORGANIZZAZIONE.md.
+SITI_CHIUSI = ["esamidistato",  # chiuso il 28/11/2026
+               # chiusi il 5/12/2026
+               "italystrikes", "touristtax", "floodcost", "aste", "fhacondos", "cruisescores", "solarebalcone", "farmaci", "quiz",
+               "heatpumps", "ateco", "limits", "inflation", "milpay", "naics", "paycheck", "realestate", "collegeaid"]
 
 # Righe di trasparenza obbligatorie in ogni pagina con link di affiliazione (testo esatto: lo cerca anche controlla_sito)
 RIGA_EN = "Some links are affiliate links: we may earn a commission at no extra cost to you."
@@ -93,6 +98,8 @@ for _d in DOMINI_AFFILIAZIONE + DOMINI_BLOCCATI:
 
 def adsense_attivo(sito):
     """AdSense acceso per questo sito: codice editore compilato E sito nell'elenco adsense_siti."""
+    if sito in SITI_CHIUSI:
+        return False
     if sito not in SITI:
         raise SystemExit(f"monetizzazione: sito sconosciuto '{sito}'")
     return bool(ADSENSE_CLIENT) and sito in ADSENSE_SITI

@@ -2194,7 +2194,7 @@ def controlla_altri_siti():
             m = re.search(r"<p data-altri-siti>(.*?)</p>", t, re.S)
             link = re.findall(r"<a ([^>]*)>", m.group(1)) if m else []
             url = [re.search(r'href="([^"]+)"', a).group(1) for a in link]
-            if url != [u for u, _, _ in G.ALTRI_SITI] or not 3 <= len(url) <= 4 or t.count("data-altri-siti") != 1:
+            if url != [u for u, _, _ in G.ALTRI_SITI] or not 1 <= len(url) <= 4 or t.count("data-altri-siti") != 1:
                 errori.append(f"About: la riga degli altri siti manca o ha link diversi da genera.py: {url}")
             for a, u in zip(link, url):
                 if u.startswith(G.URL_SITO) or 'rel="noopener"' not in a or "nofollow" in a or "sponsored" in a:

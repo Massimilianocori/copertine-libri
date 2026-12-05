@@ -24,35 +24,41 @@ RADICE = Path(__file__).resolve().parents[2]  # cartella del repository
 CHIAVE = "b5a26a844a465f58552debee2c8a0114"  # = CHIAVE_INDEXNOW in ogni genera.py
 API = "https://api.indexnow.org/indexnow"
 MAX_URL = 10_000  # limite di IndexNow per ogni richiesta
-SITI = [  # host -> cartella nel repository (sito/sitemap.xml)
-    ("italy-strikes-today.netlify.app", "italystrikes"),
-    ("tourist-tax-calculator.netlify.app", "touristtax"),
+SITI = [  # host -> cartella nel repository (sito/sitemap.xml). Dal 5/12/2026 solo i 5 siti che restano online.
     ("visaincomechecker.com", "visaincome"),
     ("before-you-fly.com", "beforeyoufly"),
     ("esameb1.eu", "esameb1"),
-    ("esamidistato.netlify.app", "esamidistato"),
-    ("flood-insurance-cost.netlify.app", "floodcost"),
-    ("aste-giudiziarie-sconti.netlify.app", "aste"),
-    ("fha-approved-condos-list.netlify.app", "fhacondos"),
-    ("cruise-health-scores.netlify.app", "cruisescores"),
-    ("balcony-solar-europe.netlify.app", "solarebalcone"),
     ("payrolltaxbystate.com", "paytax"),  # dominio dal 13/11/2026
     ("pagaccnl.com", "ccnl"),  # online dal 12/11/2026, dominio dal 13/11/2026
-    ("farmaco-equivalente.netlify.app", "farmaci"),  # online dal 13/11/2026
-    ("quiz-ufficiali.netlify.app", "quiz"),  # online dal 13/11/2026
-    ("heat-pump-grants-uk.netlify.app", "heatpumps"),  # costruito il 12-13/11/2026
-    ("codici-ateco.netlify.app", "ateco"),  # costruito il 12-13/11/2026
-    ("statute-limits-by-state.netlify.app", "limits"),  # costruito il 13/11/2026
-    ("inflation-calculator-us-uk-de.netlify.app", "inflation"),  # costruito il 13/11/2026, non ancora online
-    ("military-pay-chart.netlify.app", "milpay"),  # online dal 13/11/2026
-    ("naics-code-lookup.netlify.app", "naics"),  # costruito il 13/11/2026, non ancora online
-    ("us-paycheck-calculator.netlify.app", "paycheck"),  # online dal 14/11/2026
-    ("real-estate-exam-pass-rates.netlify.app", "realestate"),  # online dal 14/11/2026
-    ("us-college-aid.netlify.app", "collegeaid"),  # online dal 19/11/2026
 ]
+# Siti chiusi: progetto Netlify cancellato, cartella del codice tenuta nel repository. Nessun invio a IndexNow e nessun controllo
+# di salute (salute.py legge solo SITI). Scritti come dizionario apposta: salute.py riconosce i siti online dalle coppie host-cartella tra parentesi tonde.
+# Elenco, visite e motivi: studio-business/ORGANIZZAZIONE.md («Siti chiusi»).
+SITI_CHIUSI = {  # host: cartella
+    "esamidistato.netlify.app": "esamidistato",  # chiuso il 28/11/2026
+    # chiusi il 5/12/2026
+    "italy-strikes-today.netlify.app": "italystrikes",
+    "tourist-tax-calculator.netlify.app": "touristtax",
+    "flood-insurance-cost.netlify.app": "floodcost",
+    "aste-giudiziarie-sconti.netlify.app": "aste",
+    "fha-approved-condos-list.netlify.app": "fhacondos",
+    "cruise-health-scores.netlify.app": "cruisescores",
+    "balcony-solar-europe.netlify.app": "solarebalcone",
+    "farmaco-equivalente.netlify.app": "farmaci",
+    "quiz-ufficiali.netlify.app": "quiz",
+    "heat-pump-grants-uk.netlify.app": "heatpumps",
+    "codici-ateco.netlify.app": "ateco",
+    "statute-limits-by-state.netlify.app": "limits",
+    "inflation-calculator-us-uk-de.netlify.app": "inflation",
+    "military-pay-chart.netlify.app": "milpay",
+    "naics-code-lookup.netlify.app": "naics",
+    "us-paycheck-calculator.netlify.app": "paycheck",
+    "real-estate-exam-pass-rates.netlify.app": "realestate",
+    "us-college-aid.netlify.app": "collegeaid",
+}
 # Siti non ancora collegati a Netlify: saltati nell'invio di tutti i siti (la chiave non è online e IndexNow risponderebbe 403).
 # Si inviano solo con --solo; togliere l'host da qui il giorno in cui il sito è online.
-NON_ONLINE = {"esamidistato.netlify.app"}  # esamidistato chiuso il 28/11/2026 («chiudi esamidistato», Massimiliano); collegeaid online dal 19/11/2026; realestate online dal 14/11/2026
+NON_ONLINE = set()
 SPIEGAZIONE = {200: "ok", 202: "ok, preso in carico", 400: "richiesta malformata", 403: "chiave non ancora pubblicata (o diversa dal file online)",
                422: "URL non validi per questo host", 429: "troppe richieste: riprovare più tardi"}
 

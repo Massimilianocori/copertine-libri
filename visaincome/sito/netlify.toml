@@ -2,8 +2,8 @@
   publish = "."
   command = ""
   # Pubblica solo se è cambiato qualcosa in visaincome/sito (ogni pubblicazione consuma crediti Netlify).
-  # I cambi BCE arrivano alle pagine da GitHub (italystrikes/dati/cambi-bce.json, aggiornato due volte al giorno dal workflow
-  # di Italy Strikes) e non richiedono pubblicazioni; visaincome/dati/cambi.json è solo il valore di riserva scritto nelle pagine.
+  # I cambi BCE arrivano alle pagine da /cambi-bce.json di questo sito (scritto a ogni generazione dalla fonte BCE; dal 5/12/2026 non più
+  # da GitHub); visaincome/dati/cambi.json è solo il valore di riserva scritto nelle pagine.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
 
 # Dominio proprio dall'8/11/2026: il vecchio indirizzo visa-income-checker.netlify.app porta al nuovo, pagina per pagina.

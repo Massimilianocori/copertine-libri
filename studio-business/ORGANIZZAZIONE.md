@@ -5,6 +5,39 @@ Questo file dice **chi fa cosa, quando e con quali soglie**. Ogni sessione e ogn
 
 File collegati: coda e pubblicazioni `DA-PUBBLICARE.md` · numeri e decisioni `CRUSCOTTO-RETE.md` · tutte le idee `intelaiatura/CLASSIFICA-IDEE.md` · zone già battute `intelaiatura/ESPLORATE.md` · brief dei ricercatori `intelaiatura/BRIEF-RICERCA.md` · comandi di ogni sito nel suo `NOTE.md`.
 
+## 0. Siti chiusi il 5/12/2026 (decisione di Massimiliano)
+
+Restano online **5 siti**: EsameB1 (esameb1.eu), Visa Income Checker (visaincomechecker.com), Before You Fly (before-you-fly.com), Paga CCNL (pagaccnl.com), Payroll Tax (payrolltaxbystate.com).
+**Chiusi il 5/12/2026** i 18 siti qui sotto: Massimiliano cancella i progetti su Netlify; le cartelle del codice restano nel repository (niente si butta), ma nessuna routine le rilegge, rigenera o pubblica. Dove più sotto in questo file compare ancora uno di questi siti (sezioni 3-10 e la correzione del 14/11: testo storico), vale questa sezione.
+
+| Sito | Indirizzo chiuso | Cartella | Visite negli ultimi 28 giorni |
+|---|---|---|---|
+| Italy Strikes Today | italy-strikes-today.netlify.app | `italystrikes/` | 72 |
+| Tourist Tax Calculator | tourist-tax-calculator.netlify.app | `touristtax/` | 66 |
+| Cruise Health Scores | cruise-health-scores.netlify.app | `cruisescores/` | 64 |
+| Aste in Chiaro | aste-giudiziarie-sconti.netlify.app | `aste/` | 64 |
+| ApprovedCondos (FHA) | fha-approved-condos-list.netlify.app | `fhacondos/` | 36 |
+| Quiz Ufficiali | quiz-ufficiali.netlify.app | `quiz/` | 33 |
+| FloodCost | flood-insurance-cost.netlify.app | `floodcost/` | 16 |
+| Inflation Calculator | inflation-calculator-us-uk-de.netlify.app | `inflation/` | 5 |
+| Statute Limits | statute-limits-by-state.netlify.app | `limits/` | 3 |
+| Heat Pump Grants UK | heat-pump-grants-uk.netlify.app | `heatpumps/` | 2 |
+| Military Pay | military-pay-chart.netlify.app | `milpay/` | 2 |
+| Codici ATECO | codici-ateco.netlify.app | `ateco/` | 1 |
+| NAICS Code Lookup | naics-code-lookup.netlify.app | `naics/` | 0 |
+| US Paycheck Calculator | us-paycheck-calculator.netlify.app | `paycheck/` | 0 |
+| Real Estate Exam Pass Rates | real-estate-exam-pass-rates.netlify.app | `realestate/` | 0 |
+| US College Aid | us-college-aid.netlify.app | `collegeaid/` | 0 |
+| Balcony Solar Europe | balcony-solar-europe.netlify.app | `solarebalcone/` | 0 |
+| Farmaco Equivalente | farmaco-equivalente.netlify.app | `farmaci/` | 0 |
+
+Cosa è cambiato lo stesso giorno:
+- **Link**: tolti dalle pagine «About»/«Chi siamo» di Visa Income, Before You Fly ed EsameB1 tutti i link ai siti chiusi (`ALTRI_SITI` nei tre `genera.py`).
+- **Strumenti**: `indexnow.py` (`SITI` = i 5 siti; i chiusi in `SITI_CHIUSI`), `salute.py` (legge `SITI`), `monetizzazione.py` e `monetizzazione.json` (AdSense e verifica solo sui 5 siti), `calendario-routine.json` (solo le routine dei 5 siti).
+- **Cambi BCE di Visa Income**: le pagine li leggevano da GitHub, dal file `italystrikes/dati/cambi-bce.json` scritto dal robot di Italy Strikes. Ora li leggono da `/cambi-bce.json` di visaincomechecker.com, che `visaincome/genera.py` riscrive dalla BCE a ogni generazione (`scrivi_cambi_live`): il file si aggiorna a ogni pubblicazione di Visa, non più due volte al giorno; tra una pubblicazione e l'altra le pagine usano l'ultimo file pubblicato.
+- **Robot di Italy Strikes** (`.github/workflows/italystrikes.yml`, sul branch main): serviva solo Italy Strikes e i cambi di Visa. Si spegne togliendo l'avvio a orario (copia pronta in `italystrikes/workflow/italystrikes.yml`), **dopo** la pubblicazione di Visa con il nuovo indirizzo dei cambi. L'altro workflow, `deploy.yml` (pagina dei libri su GitHub Pages), non riguarda i siti chiusi e resta com'è.
+- **Routine**: tolti i giri dei siti chiusi dalla tabella 2.1 e dai testi C, D ed E della sez. 9 (dati delle aste di ogni sera, carenti AIFA, gasolio EIA, riletture mensili).
+
 ## 1. Obiettivo e leve
 
 **Obiettivo:** il guadagno più alto possibile, in crescita ogni mese, solo con pubblicità, affiliazioni e diritti d'autore dei libri (niente vendita diretta).
@@ -32,32 +65,28 @@ Sempre accesa, fuori quota: **la ricerca di idee nuove** (sez. 6). Rischio da co
 
 | Giorno | Mattina | 11:43 costruzione | 23:17 sera |
 |---|---|---|---|
-| Lunedì | 07:59 dati e numeri della settimana (sez. 2.1) | 1 costruttore + 1 revisore + 1 ricercatore | dati aste · 2 ricercatori |
-| Martedì | 08:12 riassunto | come sopra | **pubblicazione** (BYF, Visa Income, +1 sito) · 2 ricercatori |
+| Lunedì | 07:59 dati e numeri della settimana (sez. 2.1) | 1 costruttore + 1 revisore + 1 ricercatore | 2 ricercatori |
+| Martedì | 08:12 riassunto | come sopra | **pubblicazione** (BYF, Visa Income) · 2 ricercatori |
 | Mercoledì | 10:37 revisione della rete, senza agenti | 1 costruttore + 1 revisore (niente ricercatore: limite quasi finito) | 21:07 ricerca grande: 3 ricercatori + verificatori · 23:17 solo dati |
-| Giovedì | 07:43 dati (farmaci, gasolio, mensili: ogni giovedì del mese ha il suo gruppo di siti, sez. 2.1) | 1 costruttore + 1 revisore + 1 ricercatore | 2 ricercatori |
-| Venerdì | 08:12 riassunto | come sopra | **pubblicazione** (EsameB1, BYF, Visa Income, +2 siti) · 2 ricercatori |
+| Giovedì | 07:43 dati (mensili: ogni giovedì del mese ha il suo gruppo di siti, sez. 2.1) | 1 costruttore + 1 revisore + 1 ricercatore | 2 ricercatori |
+| Venerdì | 08:12 riassunto | come sopra | **pubblicazione** (EsameB1, BYF, Visa Income; Paga CCNL e Payroll Tax se cambiati) · 2 ricercatori |
 | Sabato, domenica | 08:12 riassunto | come sopra | 2 ricercatori; pubblicazione solo per scadenze |
 
 Il riassunto delle 08:12 parte ogni giorno (lunedì e giovedì dopo la routine dei dati).
 
 ### 2.1 Aggiornamenti dei dati (cadenza per sito)
 
+Dal 5/12/2026 la tabella ha solo i 5 siti online: i giri dei 18 siti chiusi (sez. 0) sono stati tolti.
+
 | Cadenza | Sito e cosa | Chi |
 |---|---|---|
-| 2 volte al giorno | Italy Strikes: robot su GitHub (registro scioperi + cambi BCE di Visa Income, `italystrikes/workflow/italystrikes.yml`). Pubblica solo se cambia; sito fermo → al massimo 1 pubblicazione a settimana, salvo sciopero nazionale. I link ufficiali (`link.json`) non li rilegge il robot: 4° lunedì | automatico |
-| ogni sera | Aste in Chiaro: `aste/raccolta/aggiorna.py` (solo dati, nessuna pubblicazione); pagine rigenerate il 1° e 3° lunedì | routine serale |
-| lunedì | EsameB1 (sedi, calendari, prossima data) · Before You Fly (`servizi.py`, `patenti.py`: escono con la pubblicazione del martedì) · Farmaco Equivalente: carenti AIFA · Visa Income: centri SELT e sedi DTV (`selt.py`, `dtv.py`) | routine del lunedì |
-| giovedì | Farmaco Equivalente: carenti AIFA (seconda lettura) · gasolio e propano EIA (ottobre-marzo, da quando la sezione è online) | routine del giovedì |
-| 1° lunedì del mese | ApprovedCondos · FloodCost (avvisi IRS e FEMA + riscaricare le polizze OpenFEMA, 25/11) · Cruise Health Scores (anche il 3° lunedì) | routine del lunedì |
-| 2° lunedì del mese | Visa Income: i 33 programmi di `dati/programmi.json` · Real Estate Exam Pass Rates (`raccolta/fonti.py`; l'Alabama cambia il 10) | routine del lunedì |
-| 4° lunedì del mese | Italy Strikes: link ufficiali di `dati/link.json` | routine del lunedì |
-| 1° giovedì del mese | Tourist Tax (ricontrollo mensile) · Military Pay (`fonti.py`, `va.py`, `storico.py`) · Balcony Solar (`verifica.py --rete`, prezzi Eurostat) · Visa Income: file statistici (rifiuti, trasferimenti, PPSN, cerimonie, infermieri, ancestry, H-1B, università) | routine del giovedì |
-| 2° giovedì del mese | Paga CCNL (JSON CNEL + Ministero) · Codici ATECO · NAICS · Quiz Ufficiali · Payroll Tax (`verifica.py --rete`) · Inflation (dopo le uscite BLS e ONS di metà mese) · lista di trasparenza AIFA (dopo il 15) | routine del giovedì |
-| 3° giovedì del mese | US Paycheck (`fonti.py`) · Statute Limits (`fonti.py`) · US College Aid (`fonti.py`, `scorecard.py`) · Visa Income: regole di USA, Regno Unito, Australia, Italia e assicurazioni | routine del giovedì |
+| lunedì | EsameB1 (sedi, calendari, prossima data) · Before You Fly (`servizi.py`, `patenti.py`: escono con la pubblicazione del martedì) · Visa Income: centri SELT e sedi DTV (`selt.py`, `dtv.py`) | routine del lunedì |
+| 2° lunedì del mese | Visa Income: i 33 programmi di `dati/programmi.json` | routine del lunedì |
+| 1° giovedì del mese | Visa Income: file statistici (rifiuti, trasferimenti, PPSN, cerimonie, infermieri, ancestry, H-1B, università) | routine del giovedì |
+| 2° giovedì del mese | Paga CCNL (JSON CNEL + Ministero) · Payroll Tax (`verifica.py --rete`) | routine del giovedì |
+| 3° giovedì del mese | Visa Income: regole di USA, Regno Unito, Australia, Italia e assicurazioni | routine del giovedì |
 | 4° giovedì del mese | Visa Income: regole di Messico, Schengen, Spagna e Portogallo | routine del giovedì |
-| ultimo giovedì del mese | Heat Pump Grants UK, dopo l'uscita DESNZ (prossima 26/11) | routine del giovedì |
-| quando esce l'atto | CCNL: tabelle dei rinnovi e lavoro domestico 2027 (promemoria 8/1/2027) · Military Pay: tabelle 2027 e chilometrico IRS (22/12) · Tourist Tax: tariffe 2027 (28/12, 1/1 e 1/4) · EsameB1: calendari PLIDA/CERT.IT 2027 · Statute Limits: una volta l'anno | promemoria con data |
+| quando esce l'atto | CCNL: tabelle dei rinnovi e lavoro domestico 2027 (promemoria 8/1/2027) · EsameB1: calendari PLIDA/CERT.IT 2027 | promemoria con data |
 
 **EsameB1, controllo obbligatorio (19/11/2026)**: il 19/11 le date di CILS, CELI e PLIDA risultavano lette l'ultima volta il 9/10 e il titolo in Google mostrava una data già passata ("prossima data 18 novembre"). Ogni lunedì: rileggere i calendari, poi controllare che in `esameb1/dati/sessioni.json` nessun `verificato_il` abbia più di 7 giorni (altrimenti scriverlo nel riassunto); e il giorno dopo ogni data d'esame rigenerare e pubblicare EsameB1, perché titolo e home dicono "prossima data".
 **Riassunto del mattino**: aggiungere i clic sul libro B1 del giorno prima (GoatCounter, percorsi `esameb1.eu/clic/libro-home`, `libro-pagine`, `libro-esempi`). Esclusi i 2 eventi di prova del 20/11 (`esameb1.eu/clic/test-controllo`, `esameb1.eu/clic/test-titolo-html`). Il contatore funziona (provato il 20/11) ma non vede chi usa un blocco pubblicità (come il browser di Massimiliano, AdBlock Plus): è una sottostima; le vendite vere sono nel report KDP.
@@ -68,22 +97,13 @@ Regola comune: un aggiornamento pubblica **solo se i dati sono cambiati**; se lo
 
 | Sito | Comando che rilegge le fonti | Cadenza e giorno | Perché questa cadenza |
 |---|---|---|---|
-| Italy Strikes, registro | robot `italystrikes/workflow/italystrikes.yml` (`raccolta/raccogli.py`) | 2 volte al giorno | il MIT aggiorna il registro ogni giorno |
-| Italy Strikes, `dati/link.json` | per ognuno dei 31 link: `curl -sIL` sull'indirizzo, poi `verificato_il` = oggi solo se risponde 200 e il dominio è quello ufficiale; nessuno strumento dedicato | mensile, 4° lunedì | indirizzi di enti e aeroporti: cambiano di rado |
-| Tourist Tax | `python3 -I touristtax/raccolta/impronte.py` · `python3 -I touristtax/raccolta/giappone.py --scrivi` · `python3 -I touristtax/raccolta/spagna.py` · `python3 -I touristtax/raccolta/usa.py`; `python3 -I touristtax/raccolta/francia.py` solo se il dataset DGFiP ha un `modified` nuovo; da gennaio `python3 -I touristtax/raccolta/uma.py`. Fonti «CAMBIATA» e destinazioni con `controllato_il` più vecchio di 40 giorni: rileggerle e aggiornare `dati/destinazioni.json` e `dati/giappone_tasse.json`. Poi `python3 touristtax/genera.py && python3 touristtax/verifica.py` | mensile, 1° giovedì | tariffe annuali, numeri INE mensili (`spagna.py` «all'inizio di ogni mese», NOTE.md) |
 | Visa Income, elenchi | `python3 visaincome/raccolta/selt.py` · `python3 visaincome/raccolta/dtv.py` | ogni lunedì | i centri SELT cambiano ogni 1-3 settimane; le sedi DTV cambiano pagina spesso (NOTE.md) |
 | Visa Income, programmi | i 33 programmi di `dati/programmi.json`: rileggere ogni pagina ufficiale (`url`), confrontare l'importo, `controllato_il` = oggi; nessuno strumento dedicato | mensile, 2° lunedì | soglie annuali (quasi tutte dal 1° gennaio) |
 | Visa Income, file statistici | `rifiuti.py --nuovo` · `rifiuti_altri.py --nuovo` · `trasferimenti.py --nuovo` · `ppsn.py --nuovo` · `cerimonie.py` · `infermieri.py --nuovo` · `ancestry.py` · `h1b.py` · `top_university.py` (tutti `python3 visaincome/raccolta/…`) | mensile, 1° giovedì | PPSN, IRCC e cerimonie mensili; Home Office trimestrale (fine febbraio, maggio, agosto, novembre; uscita del 26/11/2026: la prende il giro del 3/12); gli altri annuali o semestrali |
 | Visa Income, regole 1 | `opt.py` · `graduate.py` · `australia_visti.py` · `tefl.py` · `studio_italia.py` · `assicurazione.py` · `assicurazione_de.py` | mensile, 3° giovedì | pagine di regole con il frammento: lo script si ferma se la frase è cambiata |
 | Visa Income, regole 2 | `mexico.py` · `flat7.py` · `entrar_europa.py` · `schengen_residenti.py` · `visados.py` | mensile, 4° giovedì | come sopra |
-| Statute Limits | `python3 limits/raccolta/fonti.py && python3 limits/genera.py && python3 limits/verifica.py` | mensile, 3° giovedì | leggi: una volta l'anno e dopo le sessioni; il controllo mensile vede l'impronta cambiata |
-| Military Pay | `python3 milpay/raccolta/fonti.py && python3 milpay/raccolta/va.py && python3 milpay/raccolta/storico.py && python3 milpay/genera.py && python3 milpay/verifica.py` | mensile, 1° giovedì | tabelle annuali (paga a fine dicembre, VA dal 1° dicembre, diarie ad agosto): il giro mensile vede l'uscita; resta il promemoria del 22/12 |
-| US Paycheck | `python3 paycheck/raccolta/fonti.py && python3 paycheck/genera.py && python3 paycheck/verifica.py` | mensile, 3° giovedì | tabelle annuali (fine dicembre-gennaio), salari minimi 2027 degli Stati in uscita |
-| Real Estate Exam | `python3 realestate/raccolta/fonti.py && python3 realestate/genera.py && python3 realestate/verifica.py --browser` | mensile, 2° lunedì | l'Alabama cambia il 10 di ogni mese, Hawaii e Nebraska ogni trimestre; se il 2° lunedì cade l'8 o il 9, rileggere il lunedì dopo |
-| Balcony Solar | `python3 solarebalcone/raccolta/fonti.py && python3 solarebalcone/raccolta/prezzi.py && python3 solarebalcone/verifica.py --rete` | mensile, 1° giovedì | regole e prezzi Eurostat due volte l'anno |
-| US College Aid | `python3 collegeaid/raccolta/fonti.py && python3 collegeaid/raccolta/scorecard.py && python3 collegeaid/genera.py && python3 collegeaid/verifica.py` | mensile, 3° giovedì | modulo FAFSA ristampato quando uno Stato cambia data; tassi in estate; file Scorecard nuovo: cambiare `URL_ZIP` |
 
-Visa Income: fino al 9/12/2026 vale il fermo della strategia di recupero (solo dati; pubblicazione solo se una cifra è cambiata, mai titoli o sezioni in blocco). Dopo ogni script di Visa che cambia una cifra: `python3 visaincome/genera.py && python3 visaincome/verifica.py`. I cambi BCE non hanno bisogno di routine: le pagine li leggono dal vivo dal file del robot di Italy Strikes.
+Visa Income: fino al 9/12/2026 vale il fermo della strategia di recupero (solo dati; pubblicazione solo se una cifra è cambiata, mai titoli o sezioni in blocco). Dopo ogni script di Visa che cambia una cifra: `python3 visaincome/genera.py && python3 visaincome/verifica.py`. I cambi BCE non hanno bisogno di routine: dal 5/12/2026 le pagine li leggono dal vivo da `/cambi-bce.json` di visaincomechecker.com, che `genera.py` riscrive dalla BCE a ogni generazione (prima: dal file del robot di Italy Strikes su GitHub, sito chiuso).
 
 ## 3. La catena: dall'idea al verdetto
 
@@ -115,9 +135,9 @@ Visa Income: fino al 9/12/2026 vale il fermo della strategia di recupero (solo d
 | Gruppo | Siti | Cosa si fa |
 |---|---|---|
 | **Spingere** (> 1.000 visite al mese, 80 % delle ore di costruzione) | EsameB1 (~2.800/mese), Visa Income (~2.200), Before You Fly (~1.650) | 2 pubblicazioni a settimana ciascuno; titoli misurati, sezioni nuove dalla coda, riquadri, Journey |
-| **Provare** (online da < 45 giorni; 20 % delle ore, solo lavori ≥ 50 €/ora) | Military Pay, Inflation, NAICS, Codici ATECO, Paga CCNL, Payroll Tax, Farmaco Equivalente, Statute Limits, Quiz Ufficiali, Heat Pump Grants UK | Aggiornamenti di cadenza; pagine "X per <attività>"; verdetto il 10/12 e a 45 giorni |
-| **Tenere fermi** (costano zero) | Cruise Health Scores, Aste in Chiaro, Tourist Tax, Balcony Solar Europe | Solo dati; Tourist Tax: tariffe 2027 e Stay22; Balcony Solar: Germania solo con l'ok sull'Impressum |
-| **Congelati** | EsamiDiStato, FloodCost, ApprovedCondos, Italy Strikes (da spostare dentro BYF prima di febbraio 2027) | Nessuna ora; aggiornamento mensile o fermo |
+| **Provare** (online da < 45 giorni; 20 % delle ore, solo lavori ≥ 50 €/ora) | Paga CCNL, Payroll Tax (gli altri 8 del gruppo: chiusi il 5/12/2026, sez. 0) | Aggiornamenti di cadenza; pagine "X per <attività>"; verdetto il 10/12 e a 45 giorni |
+| **Tenere fermi** (costano zero) | nessuno (Cruise Health Scores, Aste in Chiaro, Tourist Tax, Balcony Solar Europe: chiusi il 5/12/2026) | Solo dati; Tourist Tax: tariffe 2027 e Stay22; Balcony Solar: Germania solo con l'ok sull'Impressum |
+| **Chiusi** | EsamiDiStato (28/11/2026); FloodCost, ApprovedCondos, Italy Strikes e gli altri 15 della sez. 0 (5/12/2026) | Nessuna ora; aggiornamento mensile o fermo |
 
 **Togliere un sito (regola di Massimiliano, 19/11/2026: «se qualcuno non funziona si tolgono»).** Ogni 1° del mese, per ogni sito online da almeno 90 giorni (i siti stagionali: dopo la loro stagione):
 - **meno di 100 visite al mese** e nessuna crescita negli ultimi 2 mesi → **si toglie**;
@@ -144,9 +164,9 @@ Come: proposta a Massimiliano con i numeri (visite, impressioni, incassi) e il s
 | EsameB1 | italki, Amazon.it, pagina audio del libro | **Riquadro del libro B1** (link Amazon, tag guideesami-21) su città, home, esempi, enti, costo, risultati: si accende il giorno in cui arriva il link (uscita 15/11). italki su 11 pagine /en/ e 5 /risultati/ | link: Massimiliano; riquadri: primo turno utile |
 | Visa Income | Wise (128 pagine), SafetyWing, HelloSafe, AnchorLess (19 pagine), Grow | **Genki**: contratto firmato da entrambi; all'arrivo del link (dopo i controlli di Genki) riquadro solo su Portogallo D7/D8, Italia e Giappone nomadi, Croazia, Ungheria; mai Spagna, Germania, Schengen, Thailandia LTR. Wise sulle 174 pagine cerimonie (prova di 30 giorni). HelloSafe sui rifiuti solo dopo il 28/12 | link e 2 domande a Genki: Massimiliano |
 | Before You Fly | eSIM Awin (Roamable primo), Wise, DiscoverCars, Stay22, Viator, Amazon UK/US, Grow | Amazon sulle 51 pagine liquidi. **Tiqets** (6 %) sulle pagine biglietti: domanda Awin subito, riquadro insieme alle +15 attrazioni. Codici sconto eSIM accanto ai link | Awin "Join" Tiqets US e UK: Massimiliano, 2 minuti |
-| Tourist Tax | – | Stay22 su tutte le pagine (account già attivo) | assistente |
-| Heat Pump Grants UK | riquadro pronto, spento | **Glow Green / BOXT**: domanda il 10/12 con i numeri di visite (se ≥ 300 al mese anche il dominio) | Massimiliano, 2 minuti |
-| Statute Limits, Codici ATECO, NAICS | riquadri pronti, spenti | Leggere le commissioni nei pannelli (LegalZoom su Impact, Qonto su Affilae) quando un sito passa 300 visite al mese | Massimiliano, 10 minuti ciascuno |
+| Tourist Tax | sito chiuso il 5/12/2026 | – | – |
+| Heat Pump Grants UK | sito chiuso il 5/12/2026 | – (nessuna domanda a Glow Green / BOXT) | – |
+| Statute Limits, Codici ATECO, NAICS | siti chiusi il 5/12/2026 | – | – |
 | Tutti | AdSense in revisione su 3 domini | Auto ads regolati dopo l'approvazione; siti nuovi secondo la sez. 4 | – |
 
 Regole dei riquadri: sempre dopo la risposta ufficiale gratuita; commissione usata nelle stime solo se letta su pagina ufficiale o nel pannello; nessun riquadro su farmaci con ricetta; dicitura di affiliazione sempre visibile. Libri nuovi: solo con il metodo KDP (BookBeam, ≥ 3 indipendenti che vendono), non dalle visite dei siti. Vendite dirette, donazioni, simulatori a pagamento: no.
@@ -206,6 +226,8 @@ In sospeso oggi: verifica dei 2 siti su Grow; link Amazon del libro (15/11); lin
 
 ## 9. Routine proposte (da applicare così)
 
+**Aggiornamento del 5/12/2026.** Chiusi 18 siti (sez. 0): dai testi C, D, E e dalle due aggiunte «NESSUN SITO OBSOLETO» sono stati tolti i loro giri. **I prompt dei task programmati vanno aggiornati con i testi qui sotto**: in particolare il task serale non deve più lanciare `aste/raccolta/aggiorna.py`.
+
 Orari Europe/Rome. Ogni testo comincia, sottinteso, con: «Leggi `studio-business/REGOLE-FISSE.md`, `studio-business/ORGANIZZAZIONE.md` e `studio-business/DA-PUBBLICARE.md` e seguili. Git: solo i tuoi file, fetch + merge, mai stash o rebase.»
 
 **A. Riassunto del mattino** — ogni giorno 08:12 (`CRON_TZ=Europe/Rome 12 8 * * *`). Nessun agente.
@@ -215,21 +237,21 @@ Orari Europe/Rome. Ogni testo comincia, sottinteso, con: «Leggi `studio-busines
 > Prendi dalla coda di DA-PUBBLICARE.md il primo lavoro per €/ora che non aspetta nessuno (precedenze in ORGANIZZAZIONE sez. 3.4). Avvia 1 costruttore (modello normale) e, quando ha finito con verifica.py a 0 errori, 1 revisore indipendente Fable (tutte le cifre contro la fonte, schermate a 390 e 1.280 px, voto ≥ 8,5). Correggi, salva i sorgenti, scrivi la riga in DA-PUBBLICARE.md: NON pubblicare. In parallelo, tranne il mercoledì, 1 ricercatore Fable con BRIEF-RICERCA.md sul tipo di ricerca che manca di più nella settimana (quote in sez. 6), con riga in CLASSIFICA-IDEE.md. Massimo 2 agenti insieme. Apri solo lavori che chiudi in 3 ore; a fine turno scrivi lo stato.
 
 **C. Turno serale** — ogni giorno 23:17 (`17 23 * * *`). Invariato nell'orario, testo nuovo.
-> PARTE A (senza agenti). 1) Dati aste: `python3 aste/raccolta/aggiorna.py`, commit dei soli dati. 2) Solo martedì e venerdì (o se una riga ha una scadenza): pubblica a lotti i siti previsti in ORGANIZZAZIONE sez. 2 che hanno sezioni revisionate; un solo push per sito, mai due volte lo stesso sito nello stesso giorno; controlla 2 pagine online per sito, fai IndexNow, scrivi "Pubblicato il…" e aggiorna gli stati in CLASSIFICA-IDEE.md. 3) Conta le pubblicazioni del ciclo Netlify (dal 15) e scrivile in DA-PUBBLICARE.md. PARTE B. 2 ricercatori Fable in parallelo: uno su un settore mai toccato, uno secondo le quote della sez. 6 (fino al 13/12 almeno uno lavora sull'elenco dei volumi della sez. 6). Per ogni idea con centrale ≥ 5.000 €/anno, sito nuovo o tema salute/soldi/leggi: 1 verificatore Fable. Chi passa entra in coda per €/ora. Il mercoledì fai solo la PARTE A (la ricerca è partita alle 21:07).
+> PARTE A (senza agenti). 1) (tolto il 5/12/2026: i dati delle aste non si aggiornano più, sito chiuso). 2) Solo martedì e venerdì (o se una riga ha una scadenza): pubblica a lotti i siti previsti in ORGANIZZAZIONE sez. 2 che hanno sezioni revisionate; un solo push per sito, mai due volte lo stesso sito nello stesso giorno; controlla 2 pagine online per sito, fai IndexNow, scrivi "Pubblicato il…" e aggiorna gli stati in CLASSIFICA-IDEE.md. 3) Conta le pubblicazioni del ciclo Netlify (dal 15) e scrivile in DA-PUBBLICARE.md. PARTE B. 2 ricercatori Fable in parallelo: uno su un settore mai toccato, uno secondo le quote della sez. 6 (fino al 13/12 almeno uno lavora sull'elenco dei volumi della sez. 6). Per ogni idea con centrale ≥ 5.000 €/anno, sito nuovo o tema salute/soldi/leggi: 1 verificatore Fable. Chi passa entra in coda per €/ora. Il mercoledì fai solo la PARTE A (la ricerca è partita alle 21:07).
 
 **D. Lunedì: dati e numeri** — lunedì 07:59 (`59 7 * * 1`; è la routine settimanale di EsameB1, allargata). Modello normale, nessun agente.
-> Aggiorna secondo i NOTE.md: EsameB1 (sedi, calendari, prossima data), Farmaco Equivalente (carenti AIFA), Before You Fly (servizi.py e patenti.py, senza pubblicare: escono martedì), Visa Income (`python3 visaincome/raccolta/selt.py` e `python3 visaincome/raccolta/dtv.py`). Il 2° lunedì del mese anche: Visa Income, i 33 programmi di `visaincome/dati/programmi.json` (rileggi ogni pagina ufficiale, confronta l'importo, `controllato_il` = oggi) e Real Estate Exam (`python3 realestate/raccolta/fonti.py && python3 realestate/genera.py && python3 realestate/verifica.py --browser`). Il 4° lunedì anche: Italy Strikes, i 31 link di `italystrikes/dati/link.json` (`verificato_il` = oggi per quelli che rispondono 200). Per questi siti nuovi: commit dei file dei dati con la data di lettura anche se le cifre non cambiano (`[skip netlify]`), pubblicazione solo se una cifra è cambiata; fonti non leggibili → data vecchia e riga «da leggere a mano» nel riassunto. Il 1° lunedì del mese anche ApprovedCondos, FloodCost (anche le polizze OpenFEMA: la pagina promette «Updated monthly»), Cruise Health Scores e le pagine delle aste; il 3° lunedì Cruise e aste. Pubblica solo i siti i cui dati sono cambiati (EsameB1 sempre, con le sue sezioni pronte), poi IndexNow. Leggi GoatCounter degli ultimi 7 giorni per sito e per sezione, moduli Netlify e posta in sola lettura; scrivi la riga della settimana in CRUSCOTTO-RETE.md (sez. 2) con data e fonte. Segna le sezioni che passano le soglie "espandi" della sez. 3.9 e mettile in testa alla coda. Ogni 2 lunedì prepara per il riassunto la richiesta delle foto di Search Console.
+> Aggiorna secondo i NOTE.md: EsameB1 (sedi, calendari, prossima data), Before You Fly (servizi.py e patenti.py, senza pubblicare: escono martedì), Visa Income (`python3 visaincome/raccolta/selt.py` e `python3 visaincome/raccolta/dtv.py`). Il 2° lunedì del mese anche: Visa Income, i 33 programmi di `visaincome/dati/programmi.json` (rileggi ogni pagina ufficiale, confronta l'importo, `controllato_il` = oggi). Commit dei file dei dati con la data di lettura anche se le cifre non cambiano (`[skip netlify]`), pubblicazione solo se una cifra è cambiata; fonti non leggibili → data vecchia e riga «da leggere a mano» nel riassunto. Pubblica solo i siti i cui dati sono cambiati (EsameB1 sempre, con le sue sezioni pronte), poi IndexNow. Leggi GoatCounter degli ultimi 7 giorni per sito e per sezione, moduli Netlify e posta in sola lettura; scrivi la riga della settimana in CRUSCOTTO-RETE.md (sez. 2) con data e fonte. Segna le sezioni che passano le soglie "espandi" della sez. 3.9 e mettile in testa alla coda. Ogni 2 lunedì prepara per il riassunto la richiesta delle foto di Search Console.
 
 **E. Giovedì: dati** — giovedì 07:43 (`43 7 * * 4`). Nuova. Modello normale, nessun agente.
-> Farmaco Equivalente: rileggi i carenti AIFA; pubblica solo se la lista è cambiata. Da ottobre a marzo, se la sezione gasolio e propano è online: rileggi i prezzi EIA della settimana e pubblica Inflation. Il 2° giovedì del mese: Paga CCNL, Codici ATECO, NAICS, Quiz Ufficiali, Payroll Tax (`verifica.py --rete`), Inflation (indici BLS e ONS), lista di trasparenza AIFA. Il 1° giovedì: Tourist Tax (ricontrollo mensile), Military Pay, Balcony Solar, Visa Income (file statistici). Il 3° giovedì: US Paycheck, Statute Limits, US College Aid, Visa Income (regole 1: opt, graduate, australia_visti, tefl, studio_italia, assicurazione, assicurazione_de). Il 4° giovedì: Visa Income (regole 2: mexico, flat7, entrar_europa, schengen_residenti, visados). Comandi esatti nella tabella «Nessun sito obsoleto» della sez. 2.1; i file dei dati si committano con la data di lettura anche se le cifre non cambiano (`[skip netlify]`). L'ultimo giovedì: Heat Pump Grants UK dopo l'uscita DESNZ. Ogni sito: genera, verifica a 0 errori, commit dei suoi file, pubblicazione solo se cambiato, IndexNow. Se una fonte ha cambiato formato: non pubblicare, scrivi la riga in DA-PUBBLICARE.md.
+> Il 2° giovedì del mese: Paga CCNL, Payroll Tax (`verifica.py --rete`). Il 1° giovedì: Visa Income (file statistici). Il 3° giovedì: Visa Income (regole 1: opt, graduate, australia_visti, tefl, studio_italia, assicurazione, assicurazione_de). Il 4° giovedì: Visa Income (regole 2: mexico, flat7, entrar_europa, schengen_residenti, visados). Comandi esatti nella tabella «Nessun sito obsoleto» della sez. 2.1; i file dei dati si committano con la data di lettura anche se le cifre non cambiano (`[skip netlify]`). Ogni sito: genera, verifica a 0 errori, commit dei suoi file, pubblicazione solo se cambiato, IndexNow. Se una fonte ha cambiato formato: non pubblicare, scrivi la riga in DA-PUBBLICARE.md.
 
 **Routine da aggiungere ai prompt dei task programmati** (26/11/2026, regola «NESSUN SITO OBSOLETO»: testo da incollare in fondo ai due task; i testi D ed E qui sopra lo contengono già).
 
 Da aggiungere al task del **giovedì** (07:43):
-> Regola «NESSUN SITO OBSOLETO»: oltre al resto, rileggi le fonti dei siti del giorno con i comandi della tabella «Nessun sito obsoleto» di ORGANIZZAZIONE.md sez. 2.1. 1° giovedì del mese: Tourist Tax (impronte.py, giappone.py --scrivi, spagna.py, usa.py), Military Pay (fonti.py, va.py, storico.py), Balcony Solar (fonti.py, prezzi.py, verifica.py --rete), Visa Income file statistici (rifiuti.py --nuovo, rifiuti_altri.py --nuovo, trasferimenti.py --nuovo, ppsn.py --nuovo, cerimonie.py, infermieri.py --nuovo, ancestry.py, h1b.py, top_university.py). 3° giovedì: US Paycheck (fonti.py), Statute Limits (fonti.py), US College Aid (fonti.py, scorecard.py), Visa Income regole 1 (opt.py, graduate.py, australia_visti.py, tefl.py, studio_italia.py, assicurazione.py, assicurazione_de.py). 4° giovedì: Visa Income regole 2 (mexico.py, flat7.py, entrar_europa.py, schengen_residenti.py, visados.py). Per ogni sito: fai commit dei file dei dati con la data di lettura nuova anche se le cifre non cambiano (`[skip netlify]` nel titolo); solo se una cifra è cambiata: genera, verifica a 0 errori, pubblica, IndexNow. Se uno script si ferma (frase cambiata, fonte che risponde 403): non pubblicare, lascia la data vecchia, scrivi la riga in DA-PUBBLICARE.md e la fonte nella lista «da leggere a mano» del riassunto. Alla fine lancia `python3 studio-business/strumenti/salute.py`: nessuna «routine saltata» deve restare aperta.
+> Regola «NESSUN SITO OBSOLETO»: oltre al resto, rileggi le fonti dei siti del giorno con i comandi della tabella «Nessun sito obsoleto» di ORGANIZZAZIONE.md sez. 2.1. 1° giovedì del mese: Visa Income file statistici (rifiuti.py --nuovo, rifiuti_altri.py --nuovo, trasferimenti.py --nuovo, ppsn.py --nuovo, cerimonie.py, infermieri.py --nuovo, ancestry.py, h1b.py, top_university.py). 3° giovedì: Visa Income regole 1 (opt.py, graduate.py, australia_visti.py, tefl.py, studio_italia.py, assicurazione.py, assicurazione_de.py). 4° giovedì: Visa Income regole 2 (mexico.py, flat7.py, entrar_europa.py, schengen_residenti.py, visados.py). Per ogni sito: fai commit dei file dei dati con la data di lettura nuova anche se le cifre non cambiano (`[skip netlify]` nel titolo); solo se una cifra è cambiata: genera, verifica a 0 errori, pubblica, IndexNow. Se uno script si ferma (frase cambiata, fonte che risponde 403): non pubblicare, lascia la data vecchia, scrivi la riga in DA-PUBBLICARE.md e la fonte nella lista «da leggere a mano» del riassunto. Alla fine lancia `python3 studio-business/strumenti/salute.py`: nessuna «routine saltata» deve restare aperta.
 
 Da aggiungere al task del **lunedì** (07:59):
-> Regola «NESSUN SITO OBSOLETO»: ogni lunedì anche Visa Income, `python3 visaincome/raccolta/selt.py` e `python3 visaincome/raccolta/dtv.py`. 2° lunedì del mese: Visa Income, i 33 programmi di `visaincome/dati/programmi.json` (rileggi ogni pagina ufficiale, confronta l'importo, `controllato_il` = oggi) e Real Estate Exam (`python3 realestate/raccolta/fonti.py && python3 realestate/genera.py && python3 realestate/verifica.py --browser`; se il 2° lunedì cade l'8 o il 9, rileggi l'Alabama anche il lunedì dopo). 4° lunedì: Italy Strikes, i 31 link di `italystrikes/dati/link.json` (`verificato_il` = oggi per quelli che rispondono 200 sul dominio ufficiale). Fai commit dei file dei dati con la data di lettura nuova anche se le cifre non cambiano (`[skip netlify]`); pubblica solo se una cifra è cambiata; fonti non leggibili: data vecchia e riga «da leggere a mano» nel riassunto. Alla fine lancia `python3 studio-business/strumenti/salute.py`: nessuna «routine saltata» deve restare aperta.
+> Regola «NESSUN SITO OBSOLETO»: ogni lunedì anche Visa Income, `python3 visaincome/raccolta/selt.py` e `python3 visaincome/raccolta/dtv.py`. 2° lunedì del mese: Visa Income, i 33 programmi di `visaincome/dati/programmi.json` (rileggi ogni pagina ufficiale, confronta l'importo, `controllato_il` = oggi). Fai commit dei file dei dati con la data di lettura nuova anche se le cifre non cambiano (`[skip netlify]`); pubblica solo se una cifra è cambiata; fonti non leggibili: data vecchia e riga «da leggere a mano» nel riassunto. Alla fine lancia `python3 studio-business/strumenti/salute.py`: nessuna «routine saltata» deve restare aperta.
 
 Primo giro: il gruppo del 4° giovedì (Visa Income regole 2) e `selt.py`/`dtv.py` vanno lanciati una volta entro il 30/11/2026, altrimenti `salute.py` li segnala (selt/dtv dal 27/11: ultimo giro il 16-19/11; regole 2 dal 1/12: ultimo giro il 31/10-4/11). La tolleranza di selt/dtv è 4 giorni solo per questo avvio: dopo il primo giro si può portare a 2 come le altre voci del lunedì.
 
@@ -242,7 +264,7 @@ Primo giro: il gruppo del 4° giovedì (Visa Income regole 2) e `selt.py`/`dtv.p
 **H. Ciclo mensile del portafoglio** — il 1° di ogni mese 10:23 (`23 10 1 * *`; prima volta 1/12, dopo la previsione del 30/11). Nuova. 1 agente Fable per la previsione.
 > Esegui i 5 passi del ciclo mensile (ORGANIZZAZIONE sez. 4): numeri del mese per sito e sezione, resa vera per 1.000 visite dai pannelli, verdetti, almeno un congelamento o il motivo, coda riordinata, previsione a 12 e 36 mesi in tre scenari, piano dei crediti Netlify. Controlla le soglie per domini, AdSense, Journey e Raptive e prepara le azioni di Massimiliano. Aggiorna ORGANIZZAZIONE.md (gruppi della sez. 4, tabella della sez. 5) e il cruscotto. Messaggio: 8 righe, con il confronto sul mese prima.
 
-**Promemoria con data.** Restano: 17/11 bollo auto · 18/11 classifica finale · 30/11 previsione · 10/12 verdetto dei siti del 13/11 + Glow Green, AdSense, domini · ~14/12 domanda Journey · 22/12 paghe militari 2027 · 8/1/2027 tabelle CCNL. Da aggiungere: **16/11 sera** verdetto della sonda dei passi alpini (finita il 15/11: si costruisce, riserva o no, con riga in classifica) · **26/11** Heat Pump dopo DESNZ · **5/12** ripasso finale dei volumi (sez. 6 punto 4) · **10/12** anche: sì o no a un altro mese dello strumento dei volumi · **15/12** EsameB1 /en/, /uk/, /ro/ (≥ 100 impressioni al mese o si congela) · **28/12** tariffe 2027 di Tourist Tax, chilometrico IRS, esperimento citazioni e HelloSafe sui rifiuti · **1/2/2027** Italy Strikes dentro Before You Fly e patenti nautiche Croazia online.
+**Promemoria con data.** Restano: 17/11 bollo auto · 18/11 classifica finale · 30/11 previsione · 10/12 verdetto dei siti del 13/11 + Glow Green, AdSense, domini · ~14/12 domanda Journey · ~~22/12 paghe militari 2027~~ (Military Pay chiuso il 5/12) · 8/1/2027 tabelle CCNL. Da aggiungere: **16/11 sera** verdetto della sonda dei passi alpini (finita il 15/11: si costruisce, riserva o no, con riga in classifica) · **26/11** Heat Pump dopo DESNZ · **5/12** ripasso finale dei volumi (sez. 6 punto 4) · **10/12** anche: sì o no a un altro mese dello strumento dei volumi · **15/12** EsameB1 /en/, /uk/, /ro/ (≥ 100 impressioni al mese o si congela) · **28/12** tariffe 2027 di Tourist Tax, chilometrico IRS, esperimento citazioni e HelloSafe sui rifiuti · **1/2/2027** Italy Strikes dentro Before You Fly e patenti nautiche Croazia online.
 
 ## 10. I primi 14 giorni (14-27/11/2026)
 

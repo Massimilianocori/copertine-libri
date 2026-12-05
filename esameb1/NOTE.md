@@ -511,3 +511,5 @@ Dalla ricerca `studio-business/ricerca-2026-11-26-esameb1-stagione.md` (pagina n
 - **Piede:** tolto il blocco «Altri strumenti utili» (anche EN, RO, UK); l'altro sito è nominato solo in Chi siamo. Pagina pubblicità: dichiarato il libro del proprietario.
 - **Non fatto:** soglia AdSense lasciata a 110 parole proprie (lo studio parla di 200: è una riga in `genera.py` e una in `verifica.py`); nessun commit, nessuna pubblicazione, nessun IndexNow; revisione indipendente da fare.
 
+
+- 5/12/2026: Italy Strikes Today è chiuso. `ALTRI_SITI` in `genera.py` è vuoto e la riga di «Chi siamo» non nomina né linka altri siti (resta «fa parte di una piccola rete di siti informativi gratuiti dello stesso gestore»).

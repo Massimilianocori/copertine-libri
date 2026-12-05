@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Controllo quotidiano di salute della rete (regola del 19/11/2026: nessun sito senza controlli).
 
-Per ogni sito online (elenco in indexnow.py):
+Per ogni sito online (elenco SITI in indexnow.py; dal 5/12/2026 i 5 siti rimasti: i siti chiusi stanno in SITI_CHIUSI e non si controllano):
   1. home, robots.txt, sitemap e 5 pagine a caso della sitemap: HTTP 200, niente noindex, canonical sul proprio host, GoatCounter presente;
   2. domini propri: vecchio indirizzo .netlify.app -> 301 pagina per pagina sul dominio nuovo;
   3. la sitemap online e' uguale a quella del commit (pubblicazione non rimasta indietro);
@@ -380,7 +380,7 @@ def controlli_locali(cartella, cal, prima):
 # delle ultime 6: gli ultimi 7 giorni sono sotto il 60 % della settimana migliore, oppure sotto il 70 % dei 7 giorni prima.
 # I siti a picchi (scioperi) hanno un avviso, non un allarme: il calo dopo un picco è normale.
 GC = "https://rete-siti.goatcounter.com/api/v0/"
-PICCHI = {"italystrikes"}
+PICCHI = set()  # era {"italystrikes"}: sito chiuso il 5/12/2026
 
 def _gc(u):
     for _ in range(5):

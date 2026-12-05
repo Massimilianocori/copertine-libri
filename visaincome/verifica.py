@@ -914,7 +914,17 @@ def controlla_contenuti():
     deve(not zeri, f"Importi interi ancora con '.00': {sorted(set(zeri))[:5]}")
     deve('function soldi(v,c){var t=grp(v,DEC[c]===0?0:2);if(t.slice(-3)===\'.00\')t=t.slice(0,-3);' in es, "JS: soldi() non toglie '.00' dagli importi interi")
     deve('name="pagamenti"' in es, "Calcolatore: scelta 12/13/14 mensilità mancante")
-    deve("italystrikes/dati/cambi-bce.json" in es, "URL dei cambi dal vivo non aggiornato")
+    # 5/12/2026: i cambi dal vivo stanno su questo sito (sito/cambi-bce.json), non più su GitHub nella cartella di Italy Strikes (sito chiuso)
+    deve('"url_cambi":"/cambi-bce.json"' in es, "URL dei cambi dal vivo non aggiornato")
+    deve("raw.githubusercontent.com" not in tutto and "italystrikes" not in tutto, "Le pagine leggono ancora un file da GitHub o di Italy Strikes")
+    try:
+        cl = json.loads((SITO / "cambi-bce.json").read_text(encoding="utf-8"))
+        cr = json.loads((SITO.parent / "dati" / "cambi.json").read_text(encoding="utf-8"))
+        deve(cl.get("base") == "EUR" and re.fullmatch(r"\d{4}-\d{2}-\d{2}", cl.get("data", "")) and cl["data"] >= cr["data"]
+             and all(isinstance(cl["tassi"].get(x), float) and cl["tassi"][x] > 0 for x in ("USD", "GBP", "CAD", "AUD", "PHP", "INR"))
+             and set(cr["tassi"]) <= set(cl["tassi"]), "sito/cambi-bce.json: data più vecchia della riserva o valute mancanti")
+    except (OSError, ValueError, KeyError) as e:
+        deve(False, f"sito/cambi-bce.json mancante o illeggibile: {e}")
     return errori
 
 
