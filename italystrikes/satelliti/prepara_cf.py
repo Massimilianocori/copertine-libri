@@ -39,7 +39,7 @@ def esteri():
 
 
 def comuni():
-    req = urllib.request.Request(URL_ISTAT, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(URL_ISTAT, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"})
     testo = urllib.request.urlopen(req, timeout=60).read().decode("latin-1")
     r = csv.reader(io.StringIO(testo), delimiter=";")
     t = next(r)

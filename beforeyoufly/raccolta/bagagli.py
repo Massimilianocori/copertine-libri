@@ -19,7 +19,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 CACHE = RADICE / "raccolta" / ".cache" / "bagagli"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 JS = r"""
 const { chromium } = require('/opt/node-tools/node_modules/playwright');
 const fs = require('fs');

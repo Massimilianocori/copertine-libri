@@ -31,7 +31,7 @@ import testo as T  # noqa: E402
 DATI = QUI.parent / "dati"
 GREZZI = DATI / "grezzi"
 MANUALI = DATI / "manuali"
-UA = "Mozilla/5.0 (X11; Linux x86_64) research-bot"
+UA = "Python-urllib/3 research-bot"
 SOGLIA_CAMPIONE = 30   # sotto questo numero di esami la percentuale è segnata «small sample» in pagina
 
 # id, file, url, titolo (inglese, va in pagina), chi pubblica, frasi da ritrovare alla lettera

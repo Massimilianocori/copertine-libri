@@ -20,7 +20,7 @@ import requests
 QUI = pathlib.Path(__file__).resolve().parent
 OGGI = sys.argv[1]
 B = "https://api.volkshochschule.de/3/veranstaltungen"
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 RE_EBT = re.compile(r"einbürgerungstest|leben in deutschland", re.I)
 RE_B1 = re.compile(r"\bdtz\b|deutsch-?test für zuwanderer|telc deutsch b1|telc b1|zertifikat deutsch|b1.*prüfung|prüfung.*b1", re.I)
 RE_CORSO = re.compile(r"vorbereitung|vorkurs|training|kurs\b|orientierungskurs|übung|lernen|workshop|fit für", re.I)

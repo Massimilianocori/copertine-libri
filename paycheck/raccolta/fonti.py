@@ -26,7 +26,7 @@ import minimo as MINIMO  # noqa: E402  (salario minimo 2026-2027: fonti e lettur
 
 DATI = QUI.parent / "dati"
 GREZZI = DATI / "grezzi"
-UA = "Mozilla/5.0 (X11; Linux x86_64) research-bot"
+UA = "Python-urllib/3 research-bot"
 ANNO = 2026
 
 # id, file, url, titolo (inglese, va in pagina), chi pubblica, frasi da ritrovare alla lettera

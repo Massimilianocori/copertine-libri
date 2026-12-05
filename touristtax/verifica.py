@@ -1216,7 +1216,7 @@ US_DOMINI = ("https://floridarevenue.com/", "https://comptroller.texas.gov/", "h
 
 
 def _scarica_us(url, dest):
-    r = subprocess.run(["curl", "-sS", "-L", "-m", "120", "-A", "Mozilla/5.0 (X11; Linux x86_64)", "-o", str(dest), "-w", "%{http_code}", url],
+    r = subprocess.run(["curl", "-sS", "-L", "-m", "120", "-A", "Python-urllib/3 (client semplice, nessun browser)", "-o", str(dest), "-w", "%{http_code}", url],
                        capture_output=True, text=True)
     return r.stdout.strip()
 

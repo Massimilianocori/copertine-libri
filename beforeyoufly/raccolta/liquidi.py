@@ -23,7 +23,7 @@ from html import unescape
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 PLAYWRIGHT = "/opt/node-tools/node_modules/playwright"
 CHROMIUM = "/opt/pw-browsers/chromium"
 

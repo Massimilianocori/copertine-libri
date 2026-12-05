@@ -26,7 +26,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 GREZZI = RADICE / "raccolta" / "_grezzi"
 DATI = RADICE / "dati"
-UA = "Mozilla/5.0 (X11; Linux x86_64) quiz-ufficiali-raccolta"
+UA = "Python-urllib/3 quiz-ufficiali-raccolta"
 MIT = "https://www.mit.gov.it"
 # Il server di mit.gov.it non invia il certificato intermedio della sua catena (Sectigo DV R36): lo aggiungiamo noi, preso dall'indirizzo
 # pubblicato nel certificato stesso (Authority Information Access, http://crt.sectigo.com/SectigoPublicServerAuthenticationCADVR36.crt),

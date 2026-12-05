@@ -36,7 +36,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 DATI = RADICE / "dati"
 CACHE = Path(__file__).resolve().parent / ".cache" / "scooter"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 FCDO_API = "https://www.gov.uk/api/content/foreign-travel-advice/"
 ENTE_FCDO = "Foreign, Commonwealth & Development Office (GOV.UK)"
 

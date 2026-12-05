@@ -20,7 +20,7 @@ import urllib.request
 QUI = pathlib.Path(__file__).resolve().parent
 OUT = QUI / "grezzi" / "autocomplete"
 OUT.mkdir(parents=True, exist_ok=True)
-UA = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 
 CITTA = ["berlin", "hamburg", "münchen", "köln", "frankfurt", "stuttgart", "düsseldorf", "leipzig",
          "dortmund", "essen", "bremen", "dresden", "hannover", "nürnberg", "duisburg", "bochum",

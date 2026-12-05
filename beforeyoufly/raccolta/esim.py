@@ -31,7 +31,7 @@ RADICE = Path(__file__).resolve().parent.parent
 DATI = RADICE / "dati"
 CACHE = Path(__file__).resolve().parent / ".cache" / "esim"
 FILE = DATI / "esim.json"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 MINIMO = 100
 FONTI = {
     "vodafone": {"url": "https://travel.vodafone.com/our-destinations", "nome": "Vodafone Travel eSIM", "file": "vodafone.txt"},
@@ -52,7 +52,7 @@ const fs = require('fs');
 (async () => {
   const pr = process.env.HTTPS_PROXY || process.env.https_proxy;
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', proxy: pr ? { server: pr } : undefined, args: ['--disable-http2'] });
-  const ctx = await b.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
+  const ctx = await b.newContext({ userAgent: 'Python-urllib/3 (client semplice, nessun browser)',
                                    locale: 'en-GB', viewport: { width: 1366, height: 900 } });
   const p = await ctx.newPage();
   const r = await p.goto(process.argv[2], { waitUntil: 'networkidle', timeout: 90000 });

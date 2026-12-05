@@ -31,7 +31,7 @@ except Exception:  # pragma: no cover
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 REGISTRO = os.path.join(QUI, "registro.jsonl")
-UA = "Mozilla/5.0 (X11; Linux x86_64) passi-test/1.0 (test fonti, 1 lettura al giorno)"
+UA = "Python-urllib/3 passi-test/1.0 (test fonti, 1 lettura al giorno)"
 TIMEOUT = 25
 MAX_SNIP = 240
 

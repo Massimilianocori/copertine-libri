@@ -33,7 +33,7 @@ RADICE = QUI.parent
 DATI = RADICE / "dati"
 GREZZI = DATI / "grezzi"
 CACHE = RADICE / "cache" / "scorecard"
-UA = "Mozilla/5.0 (X11; Linux x86_64) research-bot"
+UA = "Python-urllib/3 research-bot"
 
 URL_ZIP = "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip"
 URL_DIZ = "https://collegescorecard.ed.gov/files/CollegeScorecardDataDictionary.xlsx"

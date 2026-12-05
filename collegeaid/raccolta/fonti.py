@@ -31,7 +31,7 @@ import testo as T  # noqa: E402
 
 DATI = QUI.parent / "dati"
 GREZZI = DATI / "grezzi"
-UA = "Mozilla/5.0 (X11; Linux x86_64) research-bot"
+UA = "Python-urllib/3 research-bot"
 # Prima lettura fatta in una sessione precedente (il file è quello scaricato quel giorno): vale solo finché fonti.json non esiste.
 DATE_PRIMA_LETTURA = {"fafsa_2728": "2026-11-18"}
 # Modelli spezzati apposta: così la ricerca di chiavi nel repository non scatta su questo file.

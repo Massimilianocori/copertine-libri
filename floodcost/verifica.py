@@ -774,7 +774,7 @@ def controlla_california_rete(F):
             else:
                 ok += 1
     try:
-        pag = urllib.request.urlopen(urllib.request.Request(G.URL_CFP, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode("utf-8", "replace")
+        pag = urllib.request.urlopen(urllib.request.Request(G.URL_CFP, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}), timeout=60).read().decode("utf-8", "replace")
         for k in ("pif_zip", "tiv_zip", "pol_cat", "prem_cat"):
             if F[k]["file"] not in pag:
                 print(f"  AVVISO California: la pagina FAIR Plan non collega più {F[k]['file']}: c'è un rilascio nuovo, rifare raccolta/california.py")

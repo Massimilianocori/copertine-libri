@@ -35,7 +35,7 @@ CACHE = RADICE / "cache"
 BASE = "https://entp.hud.gov/idapp/html/"
 MODULO = BASE + "condlook.cfm"
 RISULTATI = BASE + "condo1.cfm"
-UA = "Mozilla/5.0 (X11; Linux x86_64) fha-condo-list-weekly-refresh/1.0"
+UA = "Python-urllib/3 fha-condo-list-weekly-refresh/1.0"
 MESI_RECENTI = 24
 PAUSA = (1.2, 2.0)
 

@@ -37,7 +37,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 DATI = RADICE / "dati"
 API = "https://www.gov.uk/api/content/foreign-travel-advice"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 CACHE = os.environ.get("BYF_CACHE")
 OFFLINE = os.environ.get("BYF_OFFLINE") == "1"
 MINIMO_PAGINE = 200

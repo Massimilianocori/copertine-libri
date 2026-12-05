@@ -32,7 +32,7 @@ QUI = pathlib.Path(__file__).resolve().parent
 SUFF = os.environ.get("DE_TEST_SUFFISSO", "")  # es. "_2026-11-12" per una nuova passata senza toccare la prima
 OUT = QUI / "grezzi" / ("date" + SUFF)
 OUT.mkdir(parents=True, exist_ok=True)
-UA = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 OGGI = dt.date.fromisoformat(os.environ.get("DE_TEST_OGGI", "2026-10-30"))
 FINE = dt.date(2027, 12, 31)
 MAX_PAGINE = 20

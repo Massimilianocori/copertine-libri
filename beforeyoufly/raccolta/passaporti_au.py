@@ -65,7 +65,7 @@ const attesa = ms => new Promise(r => setTimeout(r, ms));
     if (b) { try { await b.close(); } catch (e) {} }
     b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', proxy: pr ? { server: pr } : undefined,
                                 args: ['--disable-http2', '--disable-background-networking', '--disable-component-update'] });
-    ctx = await b.newContext({ userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36',
+    ctx = await b.newContext({ userAgent: 'Python-urllib/3 (client semplice, nessun browser)',
                                locale: 'en-AU', viewport: { width: 1366, height: 900 } });
     // serve solo il documento HTML (il testo è già nella pagina): immagini, font, stili e script non si scaricano, una richiesta per pagina
     await ctx.route('**/*', r => r.request().resourceType() === 'document' ? r.continue() : r.abort());

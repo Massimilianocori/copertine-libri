@@ -579,7 +579,7 @@ def controlla_balcony_solar():
             if f.get("http") != 200:
                 continue
             try:
-                req = urllib.request.Request(f["url"], headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) ApprovedCondos source check"})
+                req = urllib.request.Request(f["url"], headers={"User-Agent": "Python-urllib/3 ApprovedCondos source check"})
                 with urllib.request.urlopen(req, timeout=60) as r:
                     r.read(2048)
                     if r.status != 200:

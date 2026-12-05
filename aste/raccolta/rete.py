@@ -19,8 +19,7 @@ import requests
 RADICE = Path(__file__).resolve().parent.parent
 CACHE = RADICE / "cache"
 
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/129.0.0.0 Safari/537.36")
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 PVP = "https://pvp.giustizia.it"
 GEOPOI = "https://www1.agenziaentrate.gov.it/servizi/geopoi_omi"
 PAUSA = {"pvp.giustizia.it": 3.0, "www1.agenziaentrate.gov.it": 1.5}  # secondi minimi tra due richieste allo stesso servizio (PVP: 3 s, come nel test delle fonti)

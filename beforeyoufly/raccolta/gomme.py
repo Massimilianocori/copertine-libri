@@ -39,7 +39,7 @@ RADICE = Path(__file__).resolve().parent.parent
 DATI = RADICE / "dati"
 CACHE = Path(__file__).resolve().parent / ".cache" / "gomme"
 CERT_MIT = Path(__file__).resolve().parent / "certificati" / "sectigo_dv_r36.pem"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 
 # id -> url, ente, titolo della pagina, lingua, tipo (html o pdf), cert (certificato intermedio da aggiungere)
 FONTI = {

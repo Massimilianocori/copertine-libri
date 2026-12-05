@@ -26,7 +26,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 DATI = RADICE / "dati"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 DATASET = "delta_deliberation_ts_tarif0"
 API = "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/" + DATASET
 PAGINA_DATASET = "https://data.economie.gouv.fr/explore/dataset/" + DATASET + "/"

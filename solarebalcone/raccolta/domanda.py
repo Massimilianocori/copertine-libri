@@ -41,7 +41,7 @@ def norm(s):
 def suggerimenti(q, lingua):
     u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(
         {"client": "firefox", "hl": lingua, "gl": lingua, "q": q})
-    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(u, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"})
     for n in range(3):
         try:
             with urllib.request.urlopen(req, timeout=20) as r:

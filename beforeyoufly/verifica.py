@@ -6273,7 +6273,7 @@ def controlla_wise():
             def redirect_request(self, *a, **k):
                 return None
         try:
-            r = urllib.request.build_opener(_NoRedirect).open(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60)
+            r = urllib.request.build_opener(_NoRedirect).open(urllib.request.Request(url, headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}), timeout=60)
             codice, dove = r.status, r.headers.get("Location", "")
         except urllib.error.HTTPError as e:
             codice, dove = e.code, e.headers.get("Location", "")

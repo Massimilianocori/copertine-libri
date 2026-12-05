@@ -21,7 +21,7 @@ from datetime import date
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parents[1]
-UA = "Mozilla/5.0 (X11; Linux x86_64) solarebalcone/1.0"
+UA = "Python-urllib/3 solarebalcone/1.0"
 
 
 def normalizza(t):

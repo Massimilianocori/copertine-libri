@@ -26,7 +26,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 FILE = RADICE / "dati" / "fonti.json"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 
 # tipo: html (testo della pagina), pdf (pdftotext), csv/testo (testo grezzo), img (solo impronta dei byte)
 # chi: chi pubblica la fonte (si mostra nell'elenco delle fonti)

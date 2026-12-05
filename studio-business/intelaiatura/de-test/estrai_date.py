@@ -32,7 +32,7 @@ import urllib.robotparser
 import requests
 
 QUI = pathlib.Path(__file__).resolve().parent
-UA = "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 UA_BERLINO = "PruefstellenTest/0.1 (einmalige Machbarkeitspruefung; robots.txt respektiert)"
 OGGI, FINE = dt.date.fromisoformat(os.environ.get("DE_TEST_OGGI", "2026-10-30")), dt.date(2027, 12, 31)
 SUFF = os.environ.get("DE_TEST_SUFFISSO", "")  # es. "_2026-11-12": legge anche grezzi/date<SUFF> e scrive estratte<SUFF>.json

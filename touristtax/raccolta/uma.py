@@ -32,7 +32,7 @@ LFD_RIFORMA = "07-11-2025"  # ultima riforma della Ley Federal de Derechos letta
 
 def scarica(url, dest):
     """(codice HTTP, content-type) con curl; il file va in dest."""
-    r = subprocess.run(["curl", "-sS", "-L", "-m", "90", "-A", "Mozilla/5.0", "-o", str(dest), "-w", "%{http_code} %{content_type}", url],
+    r = subprocess.run(["curl", "-sS", "-L", "-m", "90", "-A", "Python-urllib/3 (client semplice, nessun browser)", "-o", str(dest), "-w", "%{http_code} %{content_type}", url],
                        capture_output=True, text=True)
     parti = (r.stdout or "000 ").split(" ", 1)
     return int(parti[0] or 0), (parti[1] if len(parti) > 1 else "")

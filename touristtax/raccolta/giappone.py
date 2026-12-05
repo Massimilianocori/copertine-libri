@@ -34,7 +34,7 @@ def scarica(url, dest, tentativi=3):
     """Codice HTTP (0 = connessione fallita); riprova: alcuni server comunali chiudono a volte la connessione."""
     codice = 0
     for _ in range(tentativi):
-        r = subprocess.run(["curl", "-sS", "-L", "-m", "90", "-A", "Mozilla/5.0", "-o", str(dest), "-w", "%{http_code}", url],
+        r = subprocess.run(["curl", "-sS", "-L", "-m", "90", "-A", "Python-urllib/3 (client semplice, nessun browser)", "-o", str(dest), "-w", "%{http_code}", url],
                            capture_output=True, text=True)
         codice = int(r.stdout.strip()) if r.stdout.strip().isdigit() else 0
         if codice == 200 or codice == 404:
