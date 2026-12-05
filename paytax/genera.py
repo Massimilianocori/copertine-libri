@@ -38,6 +38,15 @@ SCRIPT_CONTATORE = ('<script>window.goatcounter={path:function(p){return locatio
 CHIAVE_INDEXNOW = "b5a26a844a465f58552debee2c8a0114"  # = CHIAVE in studio-business/strumenti/indexnow.py
 SITO_ID = "paytax"  # nome del sito in monetizzazione.json
 ADSENSE_HEAD = MON.script_adsense(SITO_ID)
+# Qualità per AdSense (5/12/2026, studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md): lo script sta solo nelle pagine in
+# indice con almeno MIN_PAROLE_PROPRIE_ADSENSE «parole proprie». Una parola è propria se non sta in un gruppo di 5 parole di
+# fila presente in 3 o più pagine del sito e non sta dentro una citazione (<blockquote>, <q>); si conta il testo del <main>
+# senza briciole, menu, script, stili, icone e menu a tendina. Si misura a sito finito (cancello_pubblicita(), chiamata da
+# main()). La privacy e la 404 sono pagine di servizio: sempre senza script. Al posto dello script: MON.SEGNO_SENZA_ADSENSE.
+MIN_PAROLE_PROPRIE_ADSENSE = 200
+SENZA_PUBBLICITA = {"privacy/"}
+# lastmod onesto: la data dell'ultimo controllo delle fonti, oppure il giorno in cui il contenuto della pagina è cambiato dopo.
+MODIFICATE_IL = {"due-dates/": "2026-12-05", "vic/": "2026-12-05", "wa/": "2026-12-05", "tas/": "2026-12-05"}
 
 
 def carica(nome):
@@ -200,7 +209,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
     file = file or (percorso + "index.html" if percorso else "index.html")
     url_pag = f"{URL_SITO}/{percorso}"
     if indicizza:
-        URLS.append((percorso, CONTROLLO.isoformat()))
+        URLS.append((percorso, max(CONTROLLO.isoformat(), MODIFICATE_IL.get(percorso, ""))))
     ld = list(jsonld or [])
     bc = ""
     if briciole:
@@ -211,6 +220,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
     testata = testata.replace("{bc}", bc)
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     corpo_tr = corpo + MON.riga_trasparenza(corpo, "en")
+    adsense = MON.script_adsense(SITO_ID, indicizza and percorso not in SENZA_PUBBLICITA)
     stati_piede = "".join(f'<li><a href="/{s}/">{h(J[s]["nome"])}</a></li>' for s in ORDINE)
     guide_piede = "".join(f'<li><a href="/{u}">{h(t)}</a></li>' for u, t in [
         ("calculator/", "Multi-state calculator"), ("interstate-wages/", "Interstate wages"), ("grouping/", "Grouping"),
@@ -223,7 +233,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="{GOOGLE_VERIFICA}">
-<meta name="google-site-verification" content="{GOOGLE_VERIFICA_2}">{ADSENSE_HEAD}
+<meta name="google-site-verification" content="{GOOGLE_VERIFICA_2}">{adsense}
 <title>{h(titolo)}</title>
 <meta name="description" content="{h(descrizione)}">
 {f'<link rel="canonical" href="{url_pag}">' if indicizza else '<meta name="robots" content="noindex">'}
@@ -615,7 +625,7 @@ STATI = {
         "esempi": ["vic_example1_2024_25", "vic_example2_2024_25"],
         "nota_esempi": "The two official examples use the 2024-25 rules ($900,000 threshold, 45% phase-out); our calculator gives the same figures when run with those rules.",
         "mensile": "The monthly threshold is <strong>$83,333</strong>.[[vic_rates]] You must register if you pay wages in Victoria and your taxable Australian wages exceed the threshold.[[vic_register]]",
-        "scadenze": "Monthly returns and payments are due by the 7th of the next month (or the next business day).[[vic_monthly]] The annual reconciliation is due by <strong>21 July</strong>.[[vic_annual]]",
+        "scadenze": "Monthly returns and payments are due by the 7th of the next month (or the next business day if the 7th falls on a weekend or public holiday).[[vic_monthly]] By that rule the November 2026 return is due on Monday 7 December 2026 and the December 2026 return on Thursday 7 January 2027: the SRO page gives no separate, later date for December. The annual reconciliation is due by <strong>21 July</strong>.[[vic_annual]]",
         "cambiato": "Nothing new on 1 July 2026. The threshold rose to $1,000,000 and the phase-out rate to 50% from 1 July 2025, and both apply to 2026-27.[[vic_rates,vic_phase]]",
         "extra": [
             ("Regional employers: 1.2125%",
@@ -663,7 +673,7 @@ STATI = {
         "formula": "AT = $1,000,000 × days paid ÷ 365;  UT = $7,500,000 × days paid ÷ 365\nif W ≤ AT: no tax\nif W ≥ UT: tax = WA wages × 5.5%\notherwise: deductable = (AT − (W − AT) × 2/13) × (WA wages ÷ W);  tax = (WA wages − deductable) × 5.5%",
         "esempi": ["wa_local_1_2m", "wa_interstate", "wa_monthly_92k"],
         "mensile": "The monthly threshold is <strong>$83,333</strong>. Register within seven days after the end of the month in which your total Australian taxable wages exceed it.[[wa_register,wa_calc]]",
-        "scadenze": "Returns are due on the 7th day of the month after the return period (April by 7 May). The annual reconciliation, with the June return, is due on or before <strong>21 July</strong>.[[wa_returns]]",
+        "scadenze": "Returns are due on the 7th day of the month after the return period (April by 7 May), so the November 2026 return is due by 7 December 2026 and the December 2026 return by 7 January 2027. The annual reconciliation, with the June return, is due on or before <strong>21 July</strong>.[[wa_returns]]",
         "cambiato": "Unchanged for 2026-27. The extra rates on very large payrolls (6% on wages from $100m to $1.5bn and 6.5% above) applied only up to 30 June 2023.[[wa_calc]]",
         "extra": [],
     },
@@ -693,7 +703,7 @@ STATI = {
         "esempi": ["tas_ex1_full", "tas_ex1_part", "tas_ex2_full", "tas_ex2_part", "tas_ex3_group_full"],
         "mensile": "Monthly thresholds are the number of days in the month ÷ days in the year × $1.25 million (and × $2 million), rounded to the dollar.[[tas_rates]] "
                    "You are liable once Australian wages (or group wages) exceed $1.25 million a year or <strong>$24,038 a week</strong> during a month; all Tasmanian wage-paying group members must register.[[tas_register]]",
-        "scadenze": "Monthly returns are due by the 7th of the following month; the annual adjustment return is due by <strong>21 July</strong>.[[tas_lodge]]",
+        "scadenze": "Monthly returns are due by the 7th of the following month (the September return on 7 October, in the office's own example), so the November 2026 return is due by 7 December 2026 and the December 2026 return by 7 January 2027. The annual adjustment return is due by <strong>21 July</strong>.[[tas_lodge]]",
         "cambiato": "Unchanged: the two thresholds and the 4% and 6.1% rates have applied since 1 July 2018.[[tas_rates]]",
         "extra": [],
     },
@@ -1085,13 +1095,39 @@ def scadenze():
               f'<th scope="col">Annual return ({ANNO})</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>')
     corpo += rim.t('<p class="small">The Northern Territory dates come from the Payroll Tax Act 2009, s 87 (the NT revenue website does not answer our checking server). Some offices let small payrolls lodge '
                    'quarterly, half-yearly or annually: Western Australia, for example, allows quarterly returns under $150,000 of estimated annual tax and annual returns under $20,000.[[wa_returns]]</p>')
+    # 5/12/2026: le due prossime scadenze Stato per Stato (la pagina riceve le visite da Google proprio sulle date di dicembre e gennaio).
+    # NSW e QLD: data dei calendari ufficiali (SA: regola del 7, calendario non riletto il 5/12 per il 403). Gli altri: regola ufficiale applicata al mese (7 dicembre 2026 è lunedì, 7 gennaio 2027 giovedì).
+    prossime = {"nsw": ("7 December 2026", "14 January 2027", "Revenue NSW calendar", ["nsw_keydates"]),
+                "vic": ("7 December 2026", "7 January 2027", "SRO rule: the 7th of the next month, or the next business day; no separate December date", ["vic_monthly"]),
+                "qld": ("7 December 2026", "14 January 2027", "Queensland Revenue Office calendar", ["qld_due"]),
+                "wa": ("7 December 2026", "7 January 2027", "RevenueWA rule: the 7th day of the month after the return period", ["wa_returns"]),
+                "sa": ("7 December 2026", "7 January 2027", "RevenueSA rule: the 7th of the following month; RevenueSA's own calendar could not be re-read on 5 December 2026, so check it for a later December date", ["sa_returns"]),
+                "tas": ("7 December 2026", "7 January 2027", "SRO Tasmania rule: the 7th of the month following", ["tas_lodge"]),
+                "act": ("7 December 2026", "7 January 2027", "Payroll Tax Act 2011: within 7 days after the end of the month", ["act_act"]),
+                "nt": ("21 December 2026", "21 January 2027", "Payroll Tax Act 2009: within 21 days after the end of the month", ["nt_act"])}
+    for s, (nov, dic, _b, _f) in prossime.items():
+        for d in (nov, dic):   # nessuna di queste date cade di sabato o domenica: altrimenti varrebbe il giorno lavorativo dopo
+            g, m_, a = d.split()
+            assert date(int(a), MESI.index(m_) + 1, int(g)).weekday() < 5, (s, d)
+    rp = "".join(f'<tr><td><a href="/{s}/">{h(J[s]["nome"])}</a></td><td data-l="November 2026 return">{nov}</td><td data-l="December 2026 return"><strong>{dic}</strong></td>'
+                 f'<td data-l="Where the date comes from">{h(base)}{rim.ref(ff)}</td></tr>' for s, (nov, dic, base, ff) in prossime.items())
+    corpo += ('<h2 id="next">Next due dates: the November and December 2026 returns</h2><div class="tab"><table class="dati stack"><thead><tr><th scope="col">State or territory</th>'
+              '<th scope="col">November 2026 return</th><th scope="col">December 2026 return</th><th scope="col">Where the date comes from</th></tr></thead>'
+              f'<tbody>{rp}</tbody></table></div>')
+    corpo += rim.t('<div class="testo"><p><strong>The December return is the one that differs.</strong> NSW and Queensland publish a calendar that moves it to 14 January 2027, '
+                   'and we show that date only where we could read it in the official calendar.[[nsw_keydates,qld_due]] In Queensland 14 January 2027 is also the due date for half-yearly lodgers (July to December 2026).[[qld_due]] '
+                   'Victoria, Western Australia and Tasmania publish only the general rule, and the pages we read on 5 December 2026 give no separate, later date for December: under that rule the '
+                   'December 2026 return falls due on Thursday 7 January 2027.[[vic_monthly,wa_returns,tas_lodge]] South Australia states the same 7th-of-the-month rule; its online calendar did not answer our checking server on 5 December 2026, so the table shows the rule and the safer, earlier date.[[sa_returns]] For the ACT and the Northern Territory the dates are counted from the wording of the Act, '
+                   'because their revenue websites do not answer our checking server.[[act_act,nt_act]]</p>'
+                   '<p>A due date is a deadline for both the return and the payment. If you lodge in more than one state, each office has its own return and its own date: '
+                   'a business with staff in Sydney and Melbourne has a December return due on 14 January in NSW and on 7 January in Victoria. '
+                   'The date printed on your own return in the office’s online system is the one to follow.</p></div>')
     cal = [("July 2026", "7 August 2026"), ("August 2026", "7 September 2026"), ("September 2026", "7 October 2026"), ("October 2026", "9 November 2026"),
            ("November 2026", "7 December 2026"), ("December 2026", "14 January 2027"), ("January 2027", "8 February 2027"), ("February 2027", "8 March 2027"),
            ("March 2027", "7 April 2027"), ("April 2027", "7 May 2027"), ("May 2027", "7 June 2027"), ("June 2027 and annual return", "21 July 2027 (QLD) · 28 July 2027 (NSW)")]
     corpo += (f'<h2>NSW and Queensland monthly calendar, {ANNO}</h2><p>Both offices publish the same monthly dates for {ANNO}; there is no June monthly return because June is included in the annual return.{rim.ref(["nsw_keydates", "qld_due"])}</p>'
               '<div class="tab"><table class="dati"><thead><tr><th scope="col">Return for</th><th scope="col">Due</th></tr></thead><tbody>'
               + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in cal) + "</tbody></table></div>")
-    corpo += rim.t('<p class="small">South Australia lists the same monthly dates from August 2026 to June 2027 except 9 March 2027 for February.[[sa_returns]]</p>')
     corpo += AD
     corpo += box_affiliati("due-dates")
     faq_html, faq_ld = faq_blocco("due-dates", rim)
@@ -1349,6 +1385,51 @@ def pagina_404():
 
 
 # ---------------------------------------------------------------- file accessori
+_RE_FUORI_MISURA = re.compile(r"<(nav|script|style|svg|select|blockquote|q)\b.*?</\1>", re.S | re.I)
+
+
+def parole_proprie_sito():
+    """{percorso della pagina: parole proprie} per le pagine HTML di sito/ (misura dello studio del 5/12/2026, citazioni escluse)."""
+    from collections import Counter
+    from html import unescape
+    parole = {}
+    for f in sorted(SITO.rglob("*.html")):
+        m = re.search(r"<main[^>]*>(.*?)</main>", f.read_text(encoding="utf-8"), re.S)
+        if m:
+            parole[f] = re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", _RE_FUORI_MISURA.sub(" ", m.group(1)))).lower())
+    gruppi = {f: [tuple(w[i:i + 5]) for i in range(len(w) - 4)] for f, w in parole.items()}
+    in_quante = Counter(g for gg in gruppi.values() for g in set(gg))
+    proprie = {}
+    for f, w in parole.items():
+        comune = [False] * len(w)
+        for i, g in enumerate(gruppi[f]):
+            if in_quante[g] >= 3:
+                comune[i:i + 5] = [True] * 5
+        proprie[f] = comune.count(False)
+    return proprie
+
+
+def cancello_pubblicita():
+    """A sito finito: toglie lo script AdSense dalle pagine sotto MIN_PAROLE_PROPRIE_ADSENSE parole proprie (tocca solo quella riga
+    del <head>). Scrive dati/cancello_pubblicita.json con la misura di ogni pagina. Restituisce [(pagina, parole proprie)] tolte."""
+    tag = MON.tag_adsense(SITO_ID)
+    misura, tolte = {}, []
+    for f, n in parole_proprie_sito().items():
+        nome = f.relative_to(SITO).as_posix()
+        t = f.read_text(encoding="utf-8")
+        testa = t[:t.find("</head>")]
+        if tag and tag in testa and n < MIN_PAROLE_PROPRIE_ADSENSE:
+            f.write_text(t.replace("\n" + tag, "\n" + MON.SEGNO_SENZA_ADSENSE, 1), encoding="utf-8")
+            tolte.append((nome, n))
+            testa = ""
+        misura[nome] = {"parole_proprie": n, "adsense": bool(tag) and tag in testa}
+    (DATI / "cancello_pubblicita.json").write_text(json.dumps({
+        "_nota": ("Scritto da genera.py (cancello_pubblicita): parole proprie di ogni pagina, citazioni escluse, e se la pagina ha lo script "
+                  "AdSense. Sotto la soglia, privacy e 404: senza script. verifica.py rifà la misura. Non modificare a mano."),
+        "soglia_parole_proprie": MIN_PAROLE_PROPRIE_ADSENSE, "pagine": misura}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return tolte
+
+
 def extra():
     (SITO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL_SITO}/sitemap.xml\n", encoding="utf-8")
     (SITO / f"{CHIAVE_INDEXNOW}.txt").write_text(CHIAVE_INDEXNOW, encoding="utf-8")
@@ -1443,6 +1524,8 @@ def main():
     privacy()
     pagina_404()
     extra()
+    tolte = cancello_pubblicita()
+    print(f"Pagine in indice senza AdSense per la soglia di {MIN_PAROLE_PROPRIE_ADSENSE} parole proprie: {len(tolte)}" + "".join(f" {u} ({n})" for u, n in tolte))
     print(f"Sito generato in {SITO}: {len(URLS)} pagine indicizzabili + 404. Anno fiscale {ANNO}, fonti controllate il {data_lunga(CONTROLLO)}.")
 
 

@@ -45,7 +45,8 @@ FONTI = {
                   "+ 0.5% (additional rate) more than $100 million", "must be lodged by the 21st July each year, except in the ACT, New South Wales and South Australia, where it must be lodged by 28th July"]},
     "portal_lodging": {
         "url": "https://www.payrolltax.gov.au/lodging", "titolo": "Lodging payroll tax returns", "chi": "Australian Revenue Offices (payrolltax.gov.au)",
-        "cerca": ["Monthly returns are due on the 7th of the following month", "only the DGE is entitled to the threshold/deduction"]},
+        "cerca": ["Monthly returns are due on the 7th of the following month", "except in the Northern Territory, where it needs to be lodged by 21st May",
+                  "lodgement and payment of returns will be accepted on the next business day", "only the DGE is entitled to the threshold/deduction"]},
     "portal_registration": {
         "url": "https://www.payrolltax.gov.au/registration", "titolo": "Registration", "chi": "Australian Revenue Offices (payrolltax.gov.au)",
         "cerca": ["you must register with each state and territory where you pay taxable wages",
@@ -121,7 +122,7 @@ FONTI = {
         "titolo": "Grouping", "chi": "State Revenue Office Victoria", "cerca": ["Businesses may be grouped for payroll tax if they share ownership, control or employees"]},
     "vic_monthly": {
         "url": "https://www.sro.vic.gov.au/businesses-and-organisations/payroll-tax/managing-your-payroll-tax/lodge-your-monthly-return",
-        "titolo": "Lodge your monthly return", "chi": "State Revenue Office Victoria", "cerca": ["you must pay by the 7th of the next month"]},
+        "titolo": "Lodge your monthly return", "chi": "State Revenue Office Victoria", "cerca": ["you must pay by the 7th of the next month", "or the next business day if the 7th falls on a weekend or public holiday"]},
     "vic_annual": {
         "url": "https://www.sro.vic.gov.au/businesses-and-organisations/payroll-tax/managing-your-payroll-tax/lodge-your-annual-reconciliation",
         "titolo": "Lodge your annual reconciliation", "chi": "State Revenue Office Victoria", "cerca": ["You must lodge and pay your annual return by 21 July"]},
@@ -154,7 +155,8 @@ FONTI = {
         "cerca": ["(Total Queensland taxable wages – Deduction) × Payroll tax rate = Payroll tax liability"]},
     "qld_due": {
         "url": "https://qro.qld.gov.au/payroll-tax/returns/due-dates/", "titolo": "Payroll tax due dates", "chi": "Queensland Revenue Office",
-        "cerca": ["7 August 2026 July 2026 monthly periodic", "14 January 2027 December 2026", "21 July 2027 2026–27 annual return"]},
+        "cerca": ["7 August 2026 July 2026 monthly periodic", "7 December 2026 November 2026 monthly periodic", "14 January 2027 December 2026", "21 July 2027 2026–27 annual return",
+                  "If a due date is on a weekend or a public holiday, the due date is the next business day"]},
     "qld_register": {
         "url": "https://qro.qld.gov.au/payroll-tax/register/", "titolo": "Register for payroll tax", "chi": "Queensland Revenue Office",
         "cerca": ["You must register within 7 days of the first month that your Australian wages (or your group’s Australian wages) exceed $25,000 a week"]},
@@ -190,7 +192,7 @@ FONTI = {
     "wa_returns": {
         "url": "https://www.wa.gov.au/government/multi-step-guides/payroll-tax-employer-guide/returns-payroll-tax-employer-guide",
         "titolo": "Returns: Payroll Tax Employer Guide", "chi": "Department of Treasury and Finance (WA)",
-        "cerca": ["the monthly return for April must be lodged by 7 May", "Annual reconciliation returns, together with the June return, are due on or before 21 July"]},
+        "cerca": ["The due date for lodging a return is the 7th day of the month immediately following the end of the period to which the return relates", "the monthly return for April must be lodged by 7 May", "Annual reconciliation returns, together with the June return, are due on or before 21 July"]},
     "wa_register": {
         "url": "https://www.wa.gov.au/government/multi-step-guides/payroll-tax-employer-guide/registration-payroll-tax-employer-guide",
         "titolo": "Registration: Payroll Tax Employer Guide", "chi": "Department of Treasury and Finance (WA)",

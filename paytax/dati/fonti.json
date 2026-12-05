@@ -33,6 +33,8 @@
    "chi": "Australian Revenue Offices (payrolltax.gov.au)",
    "cerca": [
     "Monthly returns are due on the 7th of the following month",
+    "except in the Northern Territory, where it needs to be lodged by 21st May",
+    "lodgement and payment of returns will be accepted on the next business day",
     "only the DGE is entitled to the threshold/deduction"
    ]
   },
@@ -199,7 +201,8 @@
    "titolo": "Lodge your monthly return",
    "chi": "State Revenue Office Victoria",
    "cerca": [
-    "you must pay by the 7th of the next month"
+    "you must pay by the 7th of the next month",
+    "or the next business day if the 7th falls on a weekend or public holiday"
    ]
   },
   "vic_annual": {
@@ -283,8 +286,10 @@
    "chi": "Queensland Revenue Office",
    "cerca": [
     "7 August 2026 July 2026 monthly periodic",
+    "7 December 2026 November 2026 monthly periodic",
     "14 January 2027 December 2026",
-    "21 July 2027 2026–27 annual return"
+    "21 July 2027 2026–27 annual return",
+    "If a due date is on a weekend or a public holiday, the due date is the next business day"
    ]
   },
   "qld_register": {
@@ -372,6 +377,7 @@
    "titolo": "Returns: Payroll Tax Employer Guide",
    "chi": "Department of Treasury and Finance (WA)",
    "cerca": [
+    "The due date for lodging a return is the 7th day of the month immediately following the end of the period to which the return relates",
     "the monthly return for April must be lodged by 7 May",
     "Annual reconciliation returns, together with the June return, are due on or before 21 July"
    ]
@@ -719,12 +725,14 @@
   },
   "portal_lodging": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "9e49e8f968ae40e3d02e2cce5c7236665c3d96a33443f46cf221cdc5522cb5ce",
-   "byte": 47418,
-   "aggiornata": "Last updated on: 09/06/2026",
+   "letto_il": "2026-12-05",
+   "sha256": "7721e019354613317e08db627569f31353b5f05c7470785d4a6d56df2fb76e86",
+   "byte": 47594,
+   "aggiornata": "Last updated on: 29/11/2026",
    "trovate": {
     "Monthly returns are due on the 7th of the following month": true,
+    "except in the Northern Territory, where it needs to be lodged by 21st May": true,
+    "lodgement and payment of returns will be accepted on the next business day": true,
     "only the DGE is entitled to the threshold/deduction": true
    }
   },
@@ -888,19 +896,20 @@
   },
   "vic_monthly": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "8a835aa2bcfc21ca81755a3fb899e8cad8f111448cdb34516552749262fac46a",
-   "byte": 433178,
+   "letto_il": "2026-12-05",
+   "sha256": "169b6cabe2ead94a9939a83fc08476bd2aaf9f81e7a37e38b6af526ae648099f",
+   "byte": 432313,
    "aggiornata": "Updated: 22 October 2026",
    "trovate": {
-    "you must pay by the 7th of the next month": true
+    "you must pay by the 7th of the next month": true,
+    "or the next business day if the 7th falls on a weekend or public holiday": true
    }
   },
   "vic_annual": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "1b14a5f7b4b3666c2dc3b42a5b7bea365d4fe071def666ce0e5843fd32383f2f",
-   "byte": 440057,
+   "letto_il": "2026-12-05",
+   "sha256": "d566bedb35aaab3eea6ac6fb973c25492505c7be783302795ff007b057f40e45",
+   "byte": 439192,
    "aggiornata": "Updated: 22 October 2026",
    "trovate": {
     "You must lodge and pay your annual return by 21 July": true
@@ -987,14 +996,16 @@
   },
   "qld_due": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "95cd763d7d08a8c6ba9583d5fcd1172bb09ef87f5f2b599162da276e918a4d73",
-   "byte": 100954,
+   "letto_il": "2026-12-05",
+   "sha256": "28ca8d7f232656dfa733c7f1bae6a74fece43736bf372761deac86ab386d2658",
+   "byte": 100945,
    "aggiornata": "Last updated: 5 August 2026",
    "trovate": {
     "7 August 2026 July 2026 monthly periodic": true,
+    "7 December 2026 November 2026 monthly periodic": true,
     "14 January 2027 December 2026": true,
-    "21 July 2027 2026–27 annual return": true
+    "21 July 2027 2026–27 annual return": true,
+    "If a due date is on a weekend or a public holiday, the due date is the next business day": true
    }
   },
   "qld_register": {
@@ -1081,11 +1092,12 @@
   },
   "wa_returns": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "b8093dafec454887dfd4e606b53c0c1d6f701758ae04ea53eb55e06d2728faa6",
-   "byte": 86284,
+   "letto_il": "2026-12-05",
+   "sha256": "025e2ec207c16b7980746ec2cb0de259dde00d11cc5818a865f7b8a7b30e8745",
+   "byte": 98244,
    "aggiornata": "Last updated: 14 March 2026",
    "trovate": {
+    "The due date for lodging a return is the 7th day of the month immediately following the end of the period to which the return relates": true,
     "the monthly return for April must be lodged by 7 May": true,
     "Annual reconciliation returns, together with the June return, are due on or before 21 July": true
    }
@@ -1262,9 +1274,9 @@
   },
   "tas_lodge": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-05",
    "sha256": "fdb9e760d2966b781ec2f0ba0569bfa7d560662110955d2ed6359b8c9d40630e",
-   "byte": 69840,
+   "byte": 68434,
    "aggiornata": "Last published on: 18/07/2023",
    "trovate": {
     "Returns must be lodged by the 7th of the month following": true,

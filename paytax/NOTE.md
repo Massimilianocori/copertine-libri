@@ -223,3 +223,16 @@ Payday Super Act C2025A00057; ACT Revenue Office e NT Treasury rispondono 403 (n
 Correzioni: la FAQ "What is payroll tax?" era una parafrasi delle frasi del portale → ora cita parola per parola le 3 frasi
 di `portal_about`, e `verifica.py` (6) controlla che ogni citazione “…” di una FAQ sia dentro una frase controllata e trovata delle sue
 fonti; descrizione di /payday-super/ senza la frase spezzata finale; indirizzo del sito in questa nota allineato a `URL_SITO`.
+
+## Pulizia per AdSense e pagina delle scadenze (5/12/2026, NON pubblicato, nessun commit)
+
+Metodo di `studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md` applicato a questo sito.
+
+- **Misura (sitemap online, 21 pagine):** parole proprie fuori dalle citazioni da 326 (`/about/`) a 1.118; somiglianza massima 0,30; nessuna pagina sotto 200 parole proprie; 0 link di affiliazione; nessun blocco «rete di siti» nel piè di pagina; About, How we check (con modulo correzioni) e Privacy presenti. **Nessuna pagina tolta**: le 10 mai visitate hanno contenuto proprio.
+- **Visite (GoatCounter, 12/11–5/12; il sito è online dal 12/11):** 135 in tutto; ultima settimana 74, quella prima 12. La crescita è una pagina sola: `/due-dates/` (57 delle 86 visite degli ultimi 14 giorni, 47 da Google, 3 da Bing, 2 da Yahoo), dal 30/11, cioè a ridosso della scadenza del 7 dicembre. Da lì 14 clic verso le pagine degli Stati (9 Victoria, 3 WA, 1 Tasmania, 1 ACT).
+- **`/due-dates/` rinforzata:** nuova sezione «Next due dates» con le dichiarazioni di novembre e dicembre 2026 Stato per Stato e da dove viene ogni data. NSW, QLD e SA: calendario ufficiale (14 gennaio 2027 per dicembre). VIC, WA, TAS: solo la regola generale, nessuna data di dicembre diversa nelle pagine lette il 5/12 → 7 gennaio 2027 (giovedì). ACT e NT: dal testo di legge (7 e 21 giorni). Stessa frase nelle pagine `/vic/`, `/wa/`, `/tas/`. Il generatore controlla che nessuna di queste date cada di sabato o domenica.
+- **Fonti rilette il 5/12 con il client semplice:** `portal_lodging`, `vic_monthly`, `vic_annual`, `qld_due`, `wa_returns`, `tas_lodge` (200, frasi nuove aggiunte in `raccolta/fonti.py`). **Revenue NSW e RevenueSA il 5/12 rispondono 403**: non rilette, le loro cifre restano quelle lette l'11/11 (la pagina lo dice nella data di ogni fonte). Al prossimo `verifica.py --rete` vanno riprovate; se il 403 resta, vanno segnate `non_letta` con il motivo.
+- **Cancello della pubblicità** (`cancello_pubblicita()` in `genera.py`, registro `dati/cancello_pubblicita.json`, controllo in `verifica.py`): script AdSense solo nelle pagine in indice con almeno 200 parole proprie fuori dalle citazioni; mai su privacy e 404 (prima lo avevano). Oggi: 20 pagine con lo script.
+- **lastmod:** resta la data del controllo delle fonti (11/11), tranne le 4 pagine cambiate oggi (`MODIFICATE_IL` in `genera.py`).
+- **Avviso aperto:** payrolltax.gov.au/lodging dice «Last updated on: 29/11/2026»; riletta il 5/12, tutte le frasi ci sono.
+- **Da fare:** rifare il blocco delle prossime scadenze dopo il 14 gennaio 2027 (gennaio e febbraio 2027: attenzione alle feste di marzo, il calendario SA dà 9 marzo).

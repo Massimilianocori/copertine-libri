@@ -1,0 +1,94 @@
+{
+ "_nota": "Scritto da genera.py (cancello_pubblicita): parole proprie di ogni pagina, citazioni escluse, e se la pagina ha lo script AdSense. Sotto la soglia, privacy e 404: senza script. verifica.py rifà la misura. Non modificare a mano.",
+ "soglia_parole_proprie": 200,
+ "pagine": {
+  "404.html": {
+   "parole_proprie": 49,
+   "adsense": false
+  },
+  "about/index.html": {
+   "parole_proprie": 323,
+   "adsense": true
+  },
+  "act/index.html": {
+   "parole_proprie": 553,
+   "adsense": true
+  },
+  "calculator/index.html": {
+   "parole_proprie": 489,
+   "adsense": true
+  },
+  "due-dates/index.html": {
+   "parole_proprie": 815,
+   "adsense": true
+  },
+  "grouping/index.html": {
+   "parole_proprie": 550,
+   "adsense": true
+  },
+  "how-we-check/index.html": {
+   "parole_proprie": 977,
+   "adsense": true
+  },
+  "index.html": {
+   "parole_proprie": 976,
+   "adsense": true
+  },
+  "interstate-wages/index.html": {
+   "parole_proprie": 639,
+   "adsense": true
+  },
+  "nsw/index.html": {
+   "parole_proprie": 503,
+   "adsense": true
+  },
+  "nt/index.html": {
+   "parole_proprie": 384,
+   "adsense": true
+  },
+  "over-the-threshold/index.html": {
+   "parole_proprie": 472,
+   "adsense": true
+  },
+  "payday-super/index.html": {
+   "parole_proprie": 1031,
+   "adsense": true
+  },
+  "privacy/index.html": {
+   "parole_proprie": 561,
+   "adsense": false
+  },
+  "qld/index.html": {
+   "parole_proprie": 760,
+   "adsense": true
+  },
+  "regional-rates/index.html": {
+   "parole_proprie": 1115,
+   "adsense": true
+  },
+  "sa/index.html": {
+   "parole_proprie": 452,
+   "adsense": true
+  },
+  "tas/index.html": {
+   "parole_proprie": 483,
+   "adsense": true
+  },
+  "thresholds-history/index.html": {
+   "parole_proprie": 506,
+   "adsense": true
+  },
+  "vic/index.html": {
+   "parole_proprie": 919,
+   "adsense": true
+  },
+  "wa/index.html": {
+   "parole_proprie": 475,
+   "adsense": true
+  },
+  "what-changed-2026-27/index.html": {
+   "parole_proprie": 740,
+   "adsense": true
+  }
+ }
+}

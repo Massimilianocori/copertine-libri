@@ -636,6 +636,24 @@ def controlla_monetizzazione():
         errore("riquadro affiliati (prova con programmi accesi): rel, riga di trasparenza o voci mancanti")
     if G.box_affiliati("payday-super") != "":
         errore("riquadro affiliati presente ma i programmi sono spenti")
+    # cancello della pubblicità (5/12/2026): script AdSense solo nelle pagine in indice con almeno 200 parole proprie, mai su privacy e 404
+    tag = MON.tag_adsense(G.SITO_ID)
+    registro = json.loads((RADICE / "dati" / "cancello_pubblicita.json").read_text(encoding="utf-8"))["pagine"]
+    con = 0
+    for f, n in G.parole_proprie_sito().items():
+        nome = f.relative_to(SITO).as_posix()
+        h_ = f.read_text(encoding="utf-8")
+        ha = bool(tag) and tag in h_
+        con += ha
+        if registro.get(nome, {}).get("parole_proprie") != n:
+            errore(f"cancello pubblicità: {nome} misura {n}, nel registro {registro.get(nome)}")
+        if ha and (n < G.MIN_PAROLE_PROPRIE_ADSENSE or "noindex" in h_ or nome in ("privacy/index.html", "404.html")):
+            errore(f"cancello pubblicità: {nome} ha lo script AdSense con {n} parole proprie (o è privacy, 404, noindex)")
+        if tag and not ha and n >= G.MIN_PAROLE_PROPRIE_ADSENSE and nome not in ("privacy/index.html", "404.html"):
+            errore(f"cancello pubblicità: {nome} è senza script con {n} parole proprie")
+    if re.search(r"network of|our other sites", (SITO / "index.html").read_text(encoding="utf-8").split("<footer>")[-1], re.I):
+        errore("piè di pagina: blocco della rete di siti")
+    print(f"   cancello pubblicità: script AdSense su {con} pagine con almeno {G.MIN_PAROLE_PROPRIE_ADSENSE} parole proprie; privacy e 404 senza.")
     print(MON.riepilogo(G.SITO_ID, info, err) + f"; riquadri affiliati {'accesi' if G.ci_sono_affiliati() else 'preparati e spenti (prova di resa superata)'}.")
 
 
