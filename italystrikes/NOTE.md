@@ -164,3 +164,5 @@ Data di inizio: **10/10/2026** (pubblicato da GitHub, progetto Netlify `italy-st
 - **Non letti dal server**: aeroportoverona.it, trevisoairport.it, geasar.it (403: link con stato «browser», dominio scritto nella Carta); aeroportodigenova.it e sacal.it non rispondono: Genova e Lamezia senza link al sito ufficiale; cgsse.it non raggiungibile.
 - **Effetti sul resto del sito**: gli scioperi che nominano i 13 aeroporti ora hanno la pagina (es. «ENAV APT BARI», Aviation Services e ADR Security a Ciampino) e compaiono nelle pagine delle città collegate; `decidi_deploy.py` conta anche loro tra gli scioperi «di un aeroporto del sito».
 - **Controlli**: `verifica.py` punto 7 (`controlla_aeroporti`): pagine, hreflang, link da indici, home, città e aziende, prossimi scioperi = `vista.json`, storico contro il registro, gestore e fonti, 110 parole proprie, prove fisse sui nomi.
+
+- 5/12/2026 sera: Visa pubblicato con i cambi BCE propri; il workflow «Italy Strikes Today – registro scioperi» è stato SPENTO su GitHub (Actions → disabled_manually). Non serve più copiare `workflow/italystrikes.yml` su main. Per riaccenderlo: Actions → workflow → Enable.
