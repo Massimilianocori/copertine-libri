@@ -1078,6 +1078,41 @@ _RE_RIQUADRO_AFF = re.compile(r'\n?<section class="card aff-r".*?</section>', re
 # 26/11/2026 (scheda «Visa, cancello controllato in modo indipendente»): pagine in indice rimaste senza lo script (sotto la soglia o di
 # servizio), percorso -> parole proprie. Le riempie applica_soglia_adsense(); il blocco «Most used pages» della home non le elenca.
 SOTTO_CANCELLO = {}
+MAX_SOMIGLIANZA_ADSENSE = 0.6   # 5/12/2026: stessa soglia del criterio C2 dell'audit
+SIMILI_CANCELLO = {}             # pagina in indice -> (somiglianza, pagina più simile della sezione), solo da MAX_SOMIGLIANZA_ADSENSE in su
+
+
+# 5/12/2026 (studio AdSense, azione V5 e criterio 5 della sez. 8; revisione indipendente): le affiliazioni erano su 338 pagine in indice
+# su 547 (62 %). AdSense: «Affiliate program content should form only a minor part of the content of your site». Regola sola, applicata da
+# applica_soglia_adsense() dopo l'ultima pagina (come il cancello: l'impronta del lastmod è già calcolata, togliere un riquadro non sposta
+# la data): un riquadro di affiliazione resta solo se la pagina ha almeno MIN_PAROLE_PROPRIE_AFF parole proprie E il prodotto serve
+# l'argomento della pagina. Fuori tema (AFF_FUORI_TEMA, id del titolo del riquadro -> pagine da cui esce):
+#   aff-r-h     SafetyWing sulle statistiche dei rifiuti: la pagina parla di percentuali, non di assicurazione -> ovunque;
+#   aff-d-h     SafetyWing sulla DTV e
+#   aff-m-h     SafetyWing sulla residenza in Messico: il riquadro stesso dice che l'assicurazione non è richiesta -> ovunque;
+#   aff-wise-h  Wise su «Who moved where»: statistiche sui trasferimenti di persone, non requisiti di reddito -> tutta la sezione
+#               (resta su calcolatori del reddito, tabella dei nomadi, fondi DTV, reddito Messico, fondi Study in Italy);
+#   aff-i-h     italki sugli elenchi dei centri d'esame per città e Paese -> resta su indice e pagine dei livelli (preparazione al test).
+# Restano come sono: assicurazione sulle pagine dell'assicurazione e della domanda di visto Schengen (requisito ufficiale), AnchorLess,
+# Genki, HelloSafe. Per riaccendere una famiglia: togliere la sua riga da AFF_FUORI_TEMA. verifica.py, controllo 46, rifà il conto.
+MIN_PAROLE_PROPRIE_AFF = 200
+MAX_QUOTA_PAGINE_AFF = 0.30
+AFF_FUORI_TEMA = {
+    "aff-r-h": lambda p: True,
+    "aff-d-h": lambda p: True,
+    "aff-m-h": lambda p: True,
+    "aff-wise-h": lambda p: p.startswith("moved-to/"),
+    "aff-i-h": lambda p: p.startswith("uk-english-test/") and p != "uk-english-test/" and not re.match(r"uk-english-test/[abc][12]-", p),
+}
+_RE_RIQUADRO_AFF_ID = re.compile(r'\n?<section class="card aff-r" aria-labelledby="([a-z0-9-]+)">.*?</section>', re.S)
+AFF_ESITO = {}   # dopo applica_soglia_adsense(): {"pagine": pagine in indice con affiliazioni, "tolti": riquadri tolti, "pagine_tolte": pagine}
+
+
+def senza_affiliazioni_fuori_tema(testo, percorso, parole):
+    """La pagina senza i riquadri di affiliazione fuori tema (AFF_FUORI_TEMA) e senza nessun riquadro sotto MIN_PAROLE_PROPRIE_AFF."""
+    if parole < MIN_PAROLE_PROPRIE_AFF:
+        return _RE_RIQUADRO_AFF.sub("", testo)
+    return _RE_RIQUADRO_AFF_ID.sub(lambda m: "" if AFF_FUORI_TEMA.get(m.group(1), lambda p: False)(percorso) else m.group(0), testo)
 
 
 def parole_testo_proprio(html):
@@ -1087,8 +1122,25 @@ def parole_testo_proprio(html):
     return unescape(re.sub(r"<[^>]+>", " ", _RE_NON_TESTO.sub(" ", t))).lower().split()
 
 
+_RE_CITAZIONE = re.compile(r"<(blockquote|q)\b.*?</\1>", re.S | re.I)
+
+
+def parole_citate(html):
+    """Per ogni parola di parole_testo_proprio(html): True se sta dentro una citazione (<blockquote> o <q>)."""
+    m = re.search(r'<main id="main">(.*?)</main>', html, re.S)
+    t = _RE_NON_TESTO.sub(" ", _RE_RIQUADRO_AFF.sub(" ", _RE_PIU.sub(" ", _RE_NAZ.sub(" ", m.group(1) if m else ""))))
+    segni, i = [], 0
+    for c in _RE_CITAZIONE.finditer(t):
+        segni += [False] * len(unescape(re.sub(r"<[^>]+>", " ", t[i:c.start()])).split())
+        segni += [True] * len(unescape(re.sub(r"<[^>]+>", " ", c.group(0))).split())
+        i = c.end()
+    return segni + [False] * len(unescape(re.sub(r"<[^>]+>", " ", t[i:])).split())
+
+
 def parole_proprie(pagine):
-    """pagine: {nome: html di tutte le pagine del sito}. Ritorna {nome: numero di parole proprie} (regola qui sopra)."""
+    """pagine: {nome: html di tutte le pagine del sito}. Ritorna {nome: numero di parole proprie} (regola qui sopra).
+    5/12/2026 (studio AdSense, sez. 2): le parole dentro una citazione (<blockquote>, <q>) non sono proprie, anche se uniche:
+    sono il testo di un governo, non nostro."""
     from collections import Counter
     n = GRUPPO_PAROLE_PROPRIE
     parole = {p: parole_testo_proprio(t) for p, t in pagine.items()}
@@ -1096,7 +1148,9 @@ def parole_proprie(pagine):
     in_quante = Counter(g for gg in gruppi.values() for g in set(gg))
     esito = {}
     for p, w in parole.items():
-        comune = [False] * len(w)
+        comune = parole_citate(pagine[p])
+        if len(comune) != len(w):   # una citazione spezza una parola (non succede con le pagine di oggi): la pagina conta senza citazioni
+            raise SystemExit(f"parole proprie: {p}: le parole delle citazioni non tornano ({len(comune)} contro {len(w)})")
         for i, g in enumerate(gruppi[p]):
             if in_quante[g] >= PAGINE_GRUPPO_COMUNE:
                 comune[i:i + n] = [True] * n
@@ -1117,20 +1171,26 @@ def applica_soglia_adsense():
     pagine = pagine_del_sito()
     senza = MON.script_adsense(SITO_ID, False)
     con, tolte, link, pag_link = 0, 0, 0, 0
+    aff_tolti, aff_pag, con_aff = 0, 0, 0
     SOTTO_CANCELLO.clear()
+    # 5/12/2026 (studio AdSense, V3 e criterio 3 della sez. 8): niente script nemmeno sulle pagine che hanno almeno MAX_SOMIGLIANZA_ADSENSE
+    # di gruppi di 5 parole in comune con un'altra pagina in indice della stessa sezione (stessa misura dell'audit, somiglianza_sezione).
+    SIMILI_CANCELLO.clear()
+    SIMILI_CANCELLO.update({u: v for u, v in somiglianza_sezione(pagine, set(URLS)).items() if v[0] >= MAX_SOMIGLIANZA_ADSENSE})
     for p, n in parole_proprie(pagine).items():
         t = pagine[p]
-        if ADSENSE_HEAD in t and n >= MIN_PAROLE_PROPRIE_ADSENSE:
+        if ADSENSE_HEAD in t and n >= MIN_PAROLE_PROPRIE_ADSENSE and p not in SIMILI_CANCELLO:
             con += 1
-            continue
-        if 'content="noindex' in t:   # pagine fuori indice e 404: già senza script, non passano dalla soglia
-            if p in SFOLTITE and _RE_RIQUADRO_AFF.search(t):   # 4/12/2026: una pagina uscita con lo sfoltimento è debole: niente riquadri di affiliazione
-                nuovo = _RE_RIQUADRO_AFF.sub("", t)
-                if 'rel="sponsored' in nuovo:
-                    raise SystemExit(f"sfoltimento: {p} ha un link di affiliazione fuori da un riquadro aff-r")
-                link += t.count('rel="sponsored') - nuovo.count('rel="sponsored')
-                pag_link += 1
+            nuovo = senza_affiliazioni_fuori_tema(t, p, n)   # 5/12/2026, V5: affiliazioni solo dove il prodotto serve la pagina
+            if nuovo != t:
+                aff_tolti += t.count('class="card aff-r"') - nuovo.count('class="card aff-r"')
+                aff_pag += 1
+                if 'rel="sponsored' in nuovo and 'class="card aff-r"' not in nuovo:
+                    raise SystemExit(f"affiliazioni: {p} ha un link di affiliazione fuori da un riquadro aff-r")
                 (SITO / (p if p.endswith(".html") else p + "index.html")).write_text(nuovo, encoding="utf-8")
+            con_aff += 'rel="sponsored' in nuovo
+            continue
+        if 'content="noindex' in t:   # solo la 404: già senza script, non passa dalla soglia
             continue
         SOTTO_CANCELLO[p] = n
         nuovo = t
@@ -1145,11 +1205,129 @@ def applica_soglia_adsense():
             raise SystemExit(f"soglia AdSense: {p} ha un link di affiliazione fuori da un riquadro aff-r")
         if nuovo != t:
             (SITO / (p if p.endswith(".html") else p + "index.html")).write_text(nuovo, encoding="utf-8")
+    AFF_ESITO.update({"pagine": con_aff, "tolti": aff_tolti, "pagine_tolte": aff_pag})
+    if con_aff > MAX_QUOTA_PAGINE_AFF * len(URLS):
+        raise SystemExit(f"affiliazioni: {con_aff} pagine in indice su {len(URLS)} hanno un riquadro di affiliazione (tetto {MAX_QUOTA_PAGINE_AFF:.0%})")
     return con, tolte, link, pag_link
 
 
+# ---------------------------------------------------------------- Rimozione del 5/12/2026 (STUDIO-ADSENSE-RECUPERO-2026-12-05.md, V1-V4)
+# Il noindex non nasconde una pagina a chi rivede il sito per AdSense: le pagine fuori indice («in scala» del 12/11, sfoltimento del 4/12)
+# NON si generano più, e 64 pagine deboli delle cerimonie australiane e dei test d'inglese sono unite all'indice della loro sezione.
+# ELENCO CONGELATO: dati/rimozione.json, scritto una volta da raccolta/rimozione.py (regole lì). Chiavi:
+#   "rimosse"   pagina -> {"rinvio": percorso di arrivo del 301, oppure null = nessuna regola: il vecchio indirizzo risponde 404}
+#   "unite"     pagina -> {"rinvio": indice della sezione con l'ancora della riga o del blocco}
+#   "rientrate" pagine fuori indice con almeno 3 visite dal 17/10: tornano in indice, senza script AdSense e senza affiliazioni.
+# Che cosa fa genera.py:
+#   - pagina() non scrive le pagine dell'elenco (TOLTE) e le segna in NON_GENERATE;
+#   - pagina() toglie da ogni pagina ogni link interno verso una pagina tolta (senza_link_tolti: la voce esce dagli elenchi di link e
+#     dalle briciole, nelle tabelle e nelle frasi resta il testo senza link). Togliere un link non è un cambio di contenuto: la data del
+#     lastmod resta quella di prima se l'impronta della pagina CON i link è quella del registro (IMPRONTE_ALT, date_lastmod);
+#   - extra() scrive sito/_redirects: per ogni pagina con "rinvio" due righe 301 (vecchio indirizzo netlify.app -> arrivo, in un salto
+#     solo; dominio -> arrivo). Netlify legge _redirects prima delle regole di netlify.toml, quindi la riga del vecchio indirizzo vince
+#     sulla regola generale «vecchio host -> stesso percorso»;
+#   - sitemap e sitemap dei vecchi indirizzi: solo pagine che esistono (era già così).
+# Nessuna pagina noindex resta online, tranne la 404. Una pagina nuova che le vecchie regole (fuori_indice, elenco dello sfoltimento)
+# terrebbero fuori indice ferma la generazione: o è abbastanza buona da stare in indice, o non si pubblica.
+# verifica.py, controllo 44, ricontrolla tutto in modo indipendente.
+RIMOZIONE = json.loads((DATI / "rimozione.json").read_text(encoding="utf-8"))
+RINVII = {p: v["rinvio"] for k in ("rimosse", "unite") for p, v in RIMOZIONE[k].items()}   # pagina tolta -> arrivo del 301 (None = 404)
+TOLTE = set(RINVII)
+UNITE = set(RIMOZIONE["unite"])
+RIENTRATE = set(RIMOZIONE["rientrate"])
+NON_GENERATE = set()   # pagine dell'elenco che il generatore ha provato a scrivere (controllo: tutte quelle dell'elenco, a fine generazione)
+IMPRONTE_ALT = {}      # percorso -> impronte della stessa pagina prima di modifiche che non sono contenuto (link tolti, formato)
+FILE_RINVII = "_redirects"
+HOST_VECCHIO = "https://visa-income-checker.netlify.app"
+_RE_A = re.compile(r'<a\b[^>]*?\bhref="([^"]*)"[^>]*>(.*?)</a>', re.S)
+_RE_LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
+_RE_VOCE_JSON = re.compile(r'"[^"{}:,]+":"([a-z0-9-]+(?:/[a-z0-9-]+)+/)",')            # "chiave":"percorso/di/pagina/",
+_RE_VOCE_JSON_ULTIMA = re.compile(r',?"[^"{}:,]+":"([a-z0-9-]+(?:/[a-z0-9-]+)+/)"(\})')  # ultima voce della mappa
+
+
+def _arrivo_link(percorso, href):
+    """Percorso del sito a cui porta un href scritto nella pagina `percorso` (None se esterno, ancora o file)."""
+    import posixpath
+    h = href.split("#")[0].split("?")[0]
+    if h.startswith(URL_SITO + "/"):
+        h = h[len(URL_SITO):]
+    if not h or re.match(r"[a-z][a-z0-9+.-]*:|//", h):
+        return None
+    base = "/" + (percorso if percorso.endswith("/") or not percorso else percorso.rsplit("/", 1)[0] + "/" if "/" in percorso else "")
+    q = posixpath.normpath(posixpath.join(base, h)).lstrip("/")
+    if q in ("", "."):
+        return ""
+    return q + "/" if h.endswith("/") or "." not in q.rsplit("/", 1)[-1] else q
+
+
+_SENZA_MX = sorted(p.split("/")[1] for p in TOLTE if p.startswith("mexico-residency/"))
+
+
+def senza_link_tolti(testo, percorso):
+    """La pagina senza link interni verso le pagine tolte (TOLTE). Regole, nell'ordine:
+    briciole: la voce esce (anche dal BreadcrumbList del JSON-LD); scheda con icona o bandiera (griglie): esce; voce di un elenco di link
+    separati da « · »: esce con il suo separatore; <li> o <p> fatto solo del link: esce; link «di rimando» dopo una frase finita
+    (… . <a>Year by year</a>.): esce; negli altri casi (tabelle, frasi, elenchi con testo) resta il testo senza link."""
+    tolto = lambda m: _arrivo_link(percorso, m.group(1)) in TOLTE   # noqa: E731
+    # dati dei calcolatori (H-1B: "pagine": {area: percorso della pagina statica}): le voci verso pagine tolte escono dalla mappa
+    testo = _RE_VOCE_JSON.sub(lambda m: "" if m.group(1) in TOLTE else m.group(0), testo)
+    testo = _RE_VOCE_JSON_ULTIMA.sub(lambda m: m.group(2) if m.group(1) in TOLTE else m.group(0), testo) if '":"' in testo else testo
+    # calcolatore dei consolati messicani: il JS scrive un link per ogni consolato dei dati; "senza" = consolati senza più la loro pagina
+    # (il JS ne scrive solo il nome). Aggiunto qui e non in K_MX perché non è un cambio di contenuto (IMPRONTE_ALT, date_lastmod).
+    if " data-mx " in testo and _SENZA_MX:
+        testo = testo.replace(" data-k='{\"cons\":[", " data-k='{\"senza\":" + json.dumps(_SENZA_MX, separators=(",", ":")) + ",\"cons\":[", 1)
+    if not any(tolto(m) for m in _RE_A.finditer(testo)):
+        return _senza_briciole_ld(testo)
+    A = r'<a\b[^>]*?\bhref="([^"]*)"[^>]*>((?:(?!</a>).)*)</a>'
+
+    def sub(schema, f, t):
+        return re.sub(schema, lambda m: f(m) if tolto(m) else m.group(0), t, flags=re.S)
+    t = testo
+    t = re.sub(r'(<nav class="briciole"[^>]*>)(.*?)(</nav>)',
+               lambda n: n.group(1) + sub(A + " › ", lambda m: "", n.group(2)) + n.group(3), t, flags=re.S)
+    t = sub(A, lambda m: "" if "<svg" in m.group(2) else m.group(0), t)                       # schede delle griglie
+    t = sub(A, lambda m: m.group(2) if re.search(r"\(\d+\)$", m.group(2)) else m.group(0), t)   # «Paese (N)»: è un dato, resta come testo
+    for _ in range(2):
+        t = sub(A + r" · ", lambda m: "", t)                                                 # elenchi di link: voce + separatore
+        t = sub(r" · " + A, lambda m: "", t)                               # ultima voce: separatore + voce
+    t = sub(r"<li>" + A + r"</li>", lambda m: "", t)
+    t = sub(r"<p(?: class=\"[^\"]*\")?>" + A + r"</p>\n?", lambda m: "", t)
+    t = sub(r"(?<=[.?!\"”)]) " + A + r"\.(?=\s*</)", lambda m: "", t)                       # «… (IRCC). <a>Year by year</a>.</p>»
+    t = sub(r"(?<=</q>) " + A + r"(?=</td>)", lambda m: "", t)
+    t = sub(A, lambda m: m.group(2), t)                                                      # tutto il resto: testo senza link
+    t = re.sub(r"<(ul|ol)(?: class=\"[^\"]*\")?></\1>\n?", "", t)
+    # titolo di una griglia rimasta senza schede: esce con la griglia (revisione del 5/12: restava sopra il blocco seguente)
+    t = re.sub(r'<h([23])[^>]*>(?:(?!</h\1>).)*</h\1>\s*<div class="griglia"[^>]*></div>\n?', "", t, flags=re.S)
+    t = re.sub(r'<div class="griglia"[^>]*></div>\n?', "", t)                                # griglia rimasta senza schede
+    t = re.sub(r"<h([23])[^>]*>(?:(?!</h\1>).)*</h\1>\s*(?=<h2\b|(?:</div>\s*)*</main>)", "", t, flags=re.S)   # titolo rimasto senza niente sotto
+    return _senza_briciole_ld(t)
+
+
+def _senza_briciole_ld(testo):
+    """BreadcrumbList senza le voci che portano a una pagina tolta (posizioni rinumerate)."""
+    def f(m):
+        if '"BreadcrumbList"' not in m.group(1):
+            return m.group(0)
+        x = json.loads(m.group(1))
+        voci = [v for v in x["itemListElement"] if v["item"][len(URL_SITO) + 1:] not in TOLTE]
+        if len(voci) == len(x["itemListElement"]):
+            return m.group(0)
+        x["itemListElement"] = [dict(v, position=i) for i, v in enumerate(voci, start=1)]
+        return f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>'
+    return _RE_LD.sub(f, testo) if '"BreadcrumbList"' in testo else testo
+
+
+def righe_rinvii():
+    """Righe di sito/_redirects: per ogni pagina tolta con un arrivo, prima il vecchio indirizzo (un salto solo), poi il dominio."""
+    righe = []
+    for p in sorted(p for p, a in RINVII.items() if a is not None):
+        righe.append(f"{HOST_VECCHIO}/{p} {URL_SITO}/{RINVII[p]} 301!")
+        righe.append(f"/{p} /{RINVII[p]} 301")
+    return righe
+
+
 def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, calcolatore=False, jsonld_extra=None, assoluto=False, testata="", ordina=False, script="", css_extra="",
-           lingua="en", alternati=None, cit=None):
+           lingua="en", alternati=None, cit=None, pezzi_fmt=None):
     file = percorso if percorso.endswith(".html") else (percorso + "index.html")
     profondita = file.count("/")
     rel = "/" if assoluto else ("../" * profondita or "./")  # 404: link assoluti, Netlify la serve a qualsiasi profondità
@@ -1157,20 +1335,23 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
     # 12/11/2026 (sera, richiesta AdSense): le pagine "in scala" senza visite restano online e linkate ma fuori dall'indice (fuori_indice,
     # più sotto): noindex, follow, nessun canonical, fuori dalla sitemap e senza AdSense. Niente AdSense nemmeno sulle pagine con poche parole proprie
     # (26/11/2026: MIN_PAROLE_PROPRIE_ADSENSE, misurata a fine generazione) e sulle pagine di servizio (SENZA_PUBBLICITA).
-    in_scala = indicizza and fuori_indice(percorso)
+    # 5/12/2026 (RIMOZIONE, qui sopra): le pagine dell'elenco congelato non si generano più.
+    if percorso in TOLTE:
+        NON_GENERATE.add(percorso)
+        return
+    in_scala = indicizza and fuori_indice(percorso) and percorso not in RIENTRATE
     if in_scala:
-        indicizza = False
+        raise SystemExit(f"rimozione: {percorso} sarebbe una pagina noindex (regola delle pagine in scala) e non è nell'elenco di dati/rimozione.json")
     # 4/12/2026, sfoltimento (più sotto, SFOLTIMENTO): le pagine dell'elenco congelato escono allo stesso modo delle pagine in scala
     # (noindex, follow; nessun canonical; fuori dalla sitemap; senza AdSense). Indirizzo, contenuto e link verso di loro non cambiano.
-    if indicizza and percorso in SFOLT_ATTIVE:
-        indicizza, in_scala = False, True
-        SFOLTITE.add(percorso)
+    if indicizza and percorso in SFOLT_ATTIVE and percorso not in RIENTRATE:
+        raise SystemExit(f"rimozione: {percorso} è nell'elenco dello sfoltimento e non in dati/rimozione.json")
     # 5/12/2026, formato «facile da citare» fuori dall'esperimento (più sotto, PAGINE_FMT): riga «Updated on» sotto l'H1, riquadro
     # «Key figures» dopo la testata, nodo WebPage con dateModified. Solo pagine in indice. cit = dict(gruppo, dati, righe, fonte, iso, ld).
     fmt = None
     if cit and indicizza:
         if percorso.startswith(SEZ) and percorso[len(SEZ):].strip("/") in set(ESP.get("trattate", [])) | set(ESP.get("controllo", [])):
-            raise SystemExit(f"formato esteso: {percorso} è una pagina dell'esperimento")
+            raise SystemExit(f"formato esteso: {percorso} è una pagina dell'esperimento (ha già il formato delle trattate)")
         iso = cit.get("iso")
         riga = riga_agg(cit["dati"], iso, data_lunga(iso)) if iso else riga_agg(cit["dati"])
         box = (riquadro_kf(cit["righe"], cit["fonte"]) + "\n") if cit.get("righe") else ""
@@ -1196,7 +1377,7 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
         H1_PAGINE[percorso] = (m_h1.group(1), lingua)
     REL_PAGINE[percorso] = "" if rel == "./" else rel
     # lo script va su ogni pagina in indice che non è di servizio; applica_soglia_adsense() lo toglie poi sotto la soglia delle parole proprie
-    adsense = ADSENSE_HEAD if indicizza and percorso not in SENZA_PUBBLICITA else MON.script_adsense(SITO_ID, False)
+    adsense = ADSENSE_HEAD if indicizza and percorso not in SENZA_PUBBLICITA and percorso not in RIENTRATE else MON.script_adsense(SITO_ID, False)
     if indicizza:
         URLS.append(percorso)
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": NOME, "url": URL_SITO + "/"}] if percorso == "" else []
@@ -1281,19 +1462,26 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
 </body>
 </html>
 """
+    con_link = testo
+    testo = senza_link_tolti(testo, percorso)   # 5/12/2026: nessun link interno verso le pagine tolte (RIMOZIONE)
     dest = SITO / file
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(testo, encoding="utf-8")
-    if indicizza or percorso in SFOLTITE:   # le pagine uscite con lo sfoltimento tengono impronta e data nel registro del lastmod
+    if indicizza:
         IMPRONTE[percorso] = impronta_contenuto(testo)
-    if fmt:   # impronta della stessa pagina senza il formato: se è quella del registro, la data del lastmod non si muove
-        senza = testo
-        for pezzo in fmt:
+        # impronte della stessa pagina con i link verso le pagine tolte: se una è quella del registro, la data del lastmod non si muove
+        IMPRONTE_ALT[percorso] = {impronta_contenuto(con_link)}
+    pezzi = [x for x in (fmt or [])] + [x for x in (pezzi_fmt or [])]
+    if pezzi:   # impronta della stessa pagina senza il formato: se è quella del registro, la data del lastmod non si muove
+        senza = con_link
+        for pezzo in pezzi:
             if pezzo:
                 assert senza.count(pezzo) == 1, percorso
                 senza = senza.replace(pezzo, "")
-        PAGINE_FMT[percorso] = cit["gruppo"]
-        IMPRONTE_SENZA_FMT[percorso] = impronta_contenuto(senza)
+        if fmt:
+            PAGINE_FMT[percorso] = cit["gruppo"]
+        IMPRONTE_SENZA_FMT[percorso] = impronta_contenuto(senza_link_tolti(senza, percorso))
+        IMPRONTE_ALT[percorso] |= {IMPRONTE_SENZA_FMT[percorso], impronta_contenuto(senza)}
 
 
 # ---------------------------------------------------------------- blocchi «Most used» e «Popular pages in this section» (25/11/2026, recupero dopo il cambio di dominio)
@@ -1505,12 +1693,15 @@ def date_lastmod():
     reg = json.loads(REGISTRO_LASTMOD.read_text(encoding="utf-8"))["pagine"] if REGISTRO_LASTMOD.exists() else {}
     oggi = OGGI.isoformat()
     nuovo = {}
-    for u in URLS + sorted(SFOLTITE):  # le pagine uscite con lo sfoltimento restano nel registro: se rientrano, riprendono la loro data
+    for u in URLS:   # 5/12/2026: le pagine tolte (RIMOZIONE) escono anche dal registro
         imp = IMPRONTE[u]
         if u in reg and reg[u][1] == imp:
             d = reg[u][0]
-        elif u in reg and IMPRONTE_SENZA_FMT.get(u) == reg[u][1]:
-            d = reg[u][0]   # 5/12/2026: aggiunto solo il formato «Updated on»/«Key figures» (PAGINE_FMT): il contenuto è quello di prima
+        elif u in reg and reg[u][1] in IMPRONTE_ALT.get(u, ()):
+            d = reg[u][0]   # 5/12/2026: aggiunto solo il formato «Updated on»/«Key figures» o tolti solo link verso pagine tolte: il contenuto è quello di prima
+        elif u not in reg and u in RIENTRATE:
+            # pagina tornata in indice (RIMOZIONE): la data è quella del commit da cui il contenuto, link verso pagine tolte a parte, è questo
+            d = next((x for x in (data_da_git(u, alt) for alt in [imp] + sorted(IMPRONTE_ALT.get(u, ()))) if x), oggi)
         elif u not in reg and VECCHIE.get(u) == imp:
             d = data_da_git(u, imp) or oggi
         else:
@@ -1849,6 +2040,8 @@ def home():
     gruppi = []
     for slug, nome in PAESI.items():
         pp = [p for p in PROG if p["paese_slug"] == slug]
+        if f"country/{slug}/" in TOLTE:   # 5/12/2026 (RIMOZIONE): scheda solo per le pagine Paese che esistono
+            continue
         gruppi.append(f'<a href="country/{slug}/"><span class="ic f">{bandiera(nome)}</span><span>{escape(nome)}<small>{len(pp)} visa{"s" if len(pp) > 1 else ""}</small></span></a>')
     lista = "".join(scheda(p) for p in PROG)
     cat = "".join(f'<li><span class="ic">{ico(i)}</span><strong>{t}</strong>{e}</li>' for i, t, e in CAT_HOME)
@@ -1866,9 +2059,7 @@ def home():
 <ul class="cat">{cat}</ul>
 <h2>All visas</h2>
 <div class="griglia">{lista}</div>
-<h2>Countries</h2>
-<div class="griglia">{''.join(gruppi)}</div>
-<h2>Compare</h2>
+{f'<h2>Countries</h2>{chr(10)}<div class="griglia">{"".join(gruppi)}</div>{chr(10)}' if len(gruppi) > 1 else ""}<h2>Compare</h2>
 <p><a href="digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {ANNO}</a> (with passive income visas) · <a href="work-visa-salary-thresholds/">EU Blue Card and work visa salary thresholds {ANNO}</a> · <a href="{SEZ}">Visa refusal rates {A1}</a></p>
 <h2>Visa refusal rates</h2>
 <p class="lead">How many visa applications are refused? Official {A1} Schengen figures by destination, by consulate and by the country where you apply, and UK refusal rates by nationality to {trimestre_testo(TRIM[-1])}.</p>
@@ -1920,7 +2111,7 @@ def home():
 <p><a href="{SEZ_TU}">HPI, TTPS and J-Find compared</a> · <a href="{perc_lista_tu(HPI1)}">HPI university list {ANNI_HPI[-1]}</a> · <a href="{perc_lista_tu("ttps")}">TTPS university list</a> · <a href="{perc_lista_tu("j-find")}">J-Find university list</a> · {" · ".join(f'<a href="{perc_paese_tu(p)}">{n}</a>' for p, n in (("India", "Indian universities"), ("United States", "US universities")) if not fuori_indice(perc_paese_tu(p)))}</p>
 <h2>H-1B wage level and the weighted lottery</h2>
 <p class="lead">Since {data_lunga(FRH["regola"]["effective_on"])} the H-1B lottery enters each person 1 to 4 times by wage level (Level I once, Level IV four times). Check the level of a salary for {len(OCC_TUTTE_H1)} occupations in all {len(AREE_H1)} US areas with the Department of Labor wages for July 2026 to June 2027 (read on {data_lunga(LETTO_H1)}).</p>
-<p><a href="{SEZ_H1}">H-1B wage level calculator</a> · <a href="{PERC_ODDS_H1}">H-1B lottery odds by wage level</a> · <a href="{perc_occ_h1("15-1252")}">Software developers</a> · <a href="{perc_occ_h1("15-2051")}">Data scientists</a> · <a href="{perc_coppia_h1("15-1252", "41940")}">Software developers in San Jose</a> · <a href="{perc_coppia_h1("15-1252", "42660")}">in Seattle</a></p>
+<p><a href="{SEZ_H1}">H-1B wage level calculator</a> · <a href="{PERC_ODDS_H1}">H-1B lottery odds by wage level</a> · <a href="{perc_occ_h1("15-1252")}">Software developers</a> · <a href="{perc_occ_h1("15-2051")}">Data scientists</a> · <a href="{perc_coppia_h1("15-1252", "41940")}">Software developers in San Jose</a> · <a href="{perc_coppia_h1("15-1252", "42660")}">Software developers in Seattle</a></p>
 <h2>In Spanish and Portuguese: how much money to enter Europe</h2>
 <p class="lead">For travellers from Latin America and Brazil: the minimum money each Schengen country asks at the border (European Commission table of {data_lunga(DATA_RIF_EE)}), with a calculator by days and people, the entry conditions, Spain's invitation letter, travel insurance and ETIAS.</p>
 <p><a href="{perc_ee("es", "hub")}" lang="es" hreflang="es">¿Cuánto dinero necesito para entrar a Europa?</a> · <a href="{perc_ee("es", "Spain")}" lang="es" hreflang="es">Entrar a España</a> · <a href="{perc_ee("es", "carta")}" lang="es" hreflang="es">Carta de invitación</a> · <a href="{perc_ee("pt", "hub")}" lang="pt" hreflang="pt">Quanto dinheiro preciso para entrar na Europa?</a> · <a href="{perc_ee("pt", "Portugal")}" lang="pt" hreflang="pt">Entrar em Portugal</a> · <a href="{perc_ee("pt", "seguro")}" lang="pt" hreflang="pt">Seguro viagem</a></p>
@@ -2139,14 +2330,15 @@ def privacy():
                 if URL_SAFETYWING else "")
     cookie = MON.privacy_cookie("en", SITO_ID, ci_sono_affiliati())
     if cookie and URL_SAFETYWING:
-        cookie += ("\n<p>Affiliate links to SafetyWing (travel medical insurance) appear in the box marked “Affiliate” on the visa refusal "
-                   "rate pages" + (" and on the Thailand DTV visa pages" if URL_SW_DTV else "") + (" and on the Mexico residency pages" if URL_SW_MX else "") + (" and on the Study in Italy health insurance page" if URL_SW_IT else "") + (" and on the nomad pages of the health insurance for visas section" if URL_SW_SALUTE else "") + ". Buying a policy does not change the decision on your visa.</p>")
+        # 5/12/2026 (V5): SafetyWing non è più sulle pagine dei rifiuti, della DTV e del Messico (AFF_FUORI_TEMA): la frase dice dove resta
+        cookie += ("\n<p>Affiliate links to SafetyWing (travel medical insurance) appear in the box marked “Affiliate” on the Schengen visa "
+                   "from the UK and from Dubai pages" + (", on the travel insurance pages in Spanish and Portuguese" if URL_SW_EE else "") + (" and on the Study in Italy health insurance page" if URL_SW_IT else "") + (" and on the nomad pages of the health insurance for visas section" if URL_SW_SALUTE and not {"visa-health-insurance/portugal-d8-digital-nomad-visa/", "visa-health-insurance/thailand-dtv-visa/"} <= TOLTE else "") + ". Buying a policy does not change the decision on your visa.</p>")
     if cookie and HS_ATTIVO:
         cookie += ("\n<p>Affiliate links to HelloSafe (comparison of travel and health insurance) appear in the box marked “Affiliate” on the Schengen visa insurance page "
                    "and on some pages of the health insurance for visas section: our site sets no cookie for them, but if you click one you go to HelloSafe's website, "
                    "which uses its own cookies under its own privacy policy and tells HelloSafe that you came from us. Buying a policy does not change the decision on your visa.</p>")
     if cookie and URL_ITALKI:
-        cookie += ("\n<p>Affiliate links to italki (online English teachers) appear in the box marked “Affiliate” on the UK visa English test pages. "
+        cookie += ("\n<p>Affiliate links to italki (online English teachers) appear in the box marked “Affiliate” on the main UK visa English test page and on the pages for each level. "
                    "Lessons do not change your test result or the decision on your visa.</p>")
     if cookie and AL_ATTIVO:
         cookie += ("\n<p>Affiliate links to AnchorLess (a paid service that applies for the Italian codice fiscale for you from abroad) appear in the box marked "
@@ -2164,12 +2356,13 @@ def privacy():
                    "own privacy policy and learns that you came from us. Using an agent does not decide your visa.</p>")
     if cookie and GK_ATTIVO:
         cookie += ("\n<p>Affiliate links to Genki (a company that sells health insurance for travellers and digital nomads) appear in the box marked “Affiliate” on the "
-                   "Portugal D8 health insurance page and on the Italy, Croatia and Hungary digital nomad visa pages: our site sets no cookie for them and loads no "
+                   + ("" if "visa-health-insurance/portugal-d8-digital-nomad-visa/" in TOLTE else "Portugal D8 health insurance page and on the ") +
+                   "Italy, Croatia and Hungary digital nomad visa pages: our site sets no cookie for them and loads no "
                    "Genki script, but if you click one you go to Genki's website, which uses its own cookies under its own privacy policy and tells Genki that you came "
                    "from us. Buying a policy does not change the decision on your visa.</p>")
     if cookie and WISE_ATTIVO:
         cookie += ("\n<p>Affiliate links to Wise (money transfers and multi-currency accounts) appear in the box marked “Affiliate” on the visa income "
-                   "calculators, the digital nomad visa table, the Thailand DTV, Mexico residency, Who moved where and Italian student visa funds pages: "
+                   "calculators, the digital nomad visa table and the Thailand DTV, Mexico residency and Italian student visa funds pages: "
                    "our site sets no cookie for them, but if you click one you go to Wise's website (through its affiliate network, Partnerize), which "
                    "uses its own cookies under its own privacy policy and tells Wise that you came from us. Sending money with Wise does not change the "
                    "decision on your visa.</p>")
@@ -2225,7 +2418,13 @@ URL_SAFETYWING = _SW.get("url", "")
 # si calcola sul segnaposto e extra() lo sostituisce dopo date_lastmod(), così la data non cambia a ogni generazione.
 FILE_ESPERIMENTO = DATI / "esperimento_citazioni.json"
 ESP = json.loads(FILE_ESPERIMENTO.read_text(encoding="utf-8")) if FILE_ESPERIMENTO.exists() else {}
-TRATTATE = set(ESP.get("trattate", []))
+# CHIUSO il 5/12/2026 (STUDIO-ADSENSE-RECUPERO-2026-12-05.md, punto 8 e azione V6; registro nel piano): il formato va anche alle 36
+# pagine di controllo, con lo stesso codice delle trattate. ESP["chiuso_il"] lo dice; senza quella chiave valgono solo le trattate.
+# Data onesta: sulle 36 pagine la riga «Updated on» mostra la data che avevano già nel registro lastmod (aggiungere il solo formato
+# non è un cambio di contenuto: pezzi_fmt di pagina(), come per il formato esteso del 5/12).
+ESP_CHIUSO = bool(ESP.get("chiuso_il"))
+EX_CONTROLLO = set(ESP.get("controllo", [])) if ESP_CHIUSO else set()
+TRATTATE = set(ESP.get("trattate", [])) | EX_CONTROLLO
 AGG_ISO, AGG_TESTO = "__DATA_AGG__", "__DATA_AGG_TESTO__"
 SEGNI_ESPERIMENTO = ('class="agg"', 'id="key-figures"', '"dateModified"', "data.csv", '"@type": "Dataset"', AGG_ISO, AGG_TESTO)
 LICENZA_UE = "https://creativecommons.org/licenses/by/4.0/"
@@ -2379,7 +2578,7 @@ def controlli_esperimento():
     in_coppia = [s for c in ESP["coppie"] for s in c["pagine"]]
     if len(in_coppia) != len(set(in_coppia)) or set(in_coppia) | set(ESP["escluse"]) != slugs:
         errori.append("esperimento: le coppie non coprono esattamente le pagine Paese (meno le escluse)")
-    if any(c["trattata"] not in c["pagine"] for c in ESP["coppie"]) or TRATTATE != {c["trattata"] for c in ESP["coppie"]}:
+    if any(c["trattata"] not in c["pagine"] for c in ESP["coppie"]) or set(ESP["trattate"]) != {c["trattata"] for c in ESP["coppie"]}:
         errori.append("esperimento: elenco delle trattate diverso dalle coppie")
     return errori
 
@@ -2961,8 +3160,12 @@ def pagina_rif_paese(p):
              + (" New Zealand and Canada figures too." if nz_r and ca_r else " New Zealand figures too." if nz_r else " Canada figures too." if ca_r else ""))
     PAGINE_NAZ[f"{SEZ}{slug}/"] = p
     if trattata:
+        ld_e = ld_esperimento(p, nome, slug, titolo)
+        # ex pagine di controllo (esperimento chiuso il 5/12/2026): i pezzi del formato, per tenere la data del lastmod che avevano
+        pezzi = ([agg, riquadro_cifre(p, nome)] + [f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld_e]
+                 if slug in EX_CONTROLLO else None)
         pagina(f"{SEZ}{slug}/", titolo, descr, corpo, ordina=True, briciole=[("Visa refusal rates", SEZ), (nome, f"{SEZ}{slug}/")],
-               jsonld_extra=ld_esperimento(p, nome, slug, titolo), css_extra=CSS_ESP)
+               jsonld_extra=ld_e, css_extra=CSS_ESP, pezzi_fmt=pezzi)
         scrivi_csv(p, slug)
     else:
         # formato esteso (V2) solo sui Paesi esclusi dall'esperimento; le 36 pagine di controllo restano senza (cit=None)
@@ -5791,6 +5994,23 @@ def come_prenotare(estero=False, forn=None):
             f'(updated {data_lunga(F_SELT["pagina"]["aggiornata"])}, read on {data_lunga(F_SELT["pagina"]["letta_il"])}).</p>')
 
 
+def rimando_livelli_selt():
+    """5/12/2026 (studio AdSense, V3): sulle pagine di città e Paese i livelli per tipo di visto, il cambio B2 del 2027 e i passi per
+    prenotare non si ripetono più: stanno una volta sola nell'indice della sezione. Qui un rimando; sulla pagina restano i centri."""
+    return (f'<h2>Which level, and how to book</h2>\n<p>Which level each visa needs (A1, A2, B1 or B2), who does not need a test and the change to B2 '
+            f'for settlement from {data_lunga(DATA_B2)} are on one page: <a href="../#levels">which level for which visa</a> · '
+            f'<a href="../#b2-2027">the 2027 change</a> · <a href="../#how-to-book">how to book and the test names</a>.</p>')
+
+
+def prenota_breve_selt(forn, estero=False):
+    """Come si prenota, in breve, con i soli gestori presenti nel luogo; i passi completi sono nell'indice (#how-to-book)."""
+    link = elenco_e(f'<a href="{escape(FORN[f]["url"])}" rel="noopener">{escape(NOMI_FORN[f])}</a>' for f in forn)
+    return (f'<p>Book on the provider\'s own website ({link}), not at the centre: GOV.UK says "Do not contact the test centre directly." '
+            f'The Home Office list does not say which tests or dates each centre offers.</p>'
+            f'<p class="fonte">Source: GOV.UK, <a href="{F_SELT["pagina"]["url"]}" rel="noopener">{escape(F_SELT["pagina"]["titolo"])}</a> '
+            f'(updated {data_lunga(F_SELT["pagina"]["aggiornata"])}, read on {data_lunga(F_SELT["pagina"]["letta_il"])}).</p>')
+
+
 def link_luoghi_selt(rel_sez, escludi=None):
     c = " · ".join(f'<a href="{rel_sez}{SLUG_SELT[x]}/">{escape(x)}</a>' for x in CITTA_PAG if x != escludi)
     p = " · ".join(f'<a href="{rel_sez}{SLUG_SELT[x]}/">{escape(NOMI_PAESI_SELT.get(x, x))}</a>' for x in PAESI_PAG if x != escludi)
@@ -5901,15 +6121,10 @@ def pagina_selt_citta(c):
         (f"Where can I take a SELT in {c}?",
          f"The Home Office list dated {data_lunga(DATA_ELENCO)} has {centri_n(n)} in {c}: " + "; ".join(f"{r[1]} ({NOMI_FORN[r[0]]})" for r in qui) +
          ". Book on the provider's website, not at the centre."),
-        (f"Which English test do I need for a UK visa?",
-         f"A1 speaking and listening for a first partner or parent visa, A2 to extend after 2.5 years, B1 for settlement and citizenship, and B2 (four skills) for "
-         f"Skilled Worker and most degree-level Student visas. For settlement applications made on or after {data_lunga(DATA_B2)} on the routes listed in HC 1691, B2 in speaking and listening."),
         (f"Does every centre in {c} offer every test?",
          "The Home Office list does not say which tests or dates each centre offers. Check the provider's booking page: GOV.UK says you should be able to take a test "
          "within 28 days of booking, but not always at the nearest location."),
-        ("How much does the test cost?",
-         "Fees are set by each provider and are not on the Home Office lists, so we do not show them. Check the provider's website before you book."),
-    ]
+    ]   # 5/12/2026 (V3): le due domande uguali su tutte le pagine (quale test, quanto costa) restano solo nell'indice
     london = ""
     if c in ("Croydon", "Stratford", "Uxbridge") and "London" in CITTA_PAG:
         london = f'<p class="small">{escape(c)} is in Greater London: see also <a href="../{SLUG_SELT["London"]}/">SELT test centres in London</a>.</p>'
@@ -5934,15 +6149,12 @@ def pagina_selt_citta(c):
 <h2>Approved test centres in {escape(c)}</h2>
 <div class="tab compatta"><table id="t-centri"><thead><tr><th scope="col">Provider</th><th scope="col">Centre</th><th scope="col">Address</th></tr></thead><tbody>{righe}</tbody></table></div>
 {fonte_selt_p()}
-<p class="small">The test names to book for each provider are under <a href="#how-to-book">How to book</a>.</p>
 {london}
 {f'<h3>Listed under another town, with {escape(chiave)} in the centre name</h3><div class="tab compatta"><table><thead><tr><th scope="col">Provider</th><th scope="col">Centre</th><th scope="col">Address</th></tr></thead><tbody>{righe_altri}</tbody></table></div>' if altri else ""}
 {cambi_selt(c, False, percorso)}
-<h2>Which level for which visa</h2>
-{tabella_livelli(rel)}
-{sezione_b2(rel, breve=True)}
-<h2 id="how-to-book">How to book</h2>
-{come_prenotare()}
+<h2 id="how-to-book">How to book in {escape(c)}</h2>
+{prenota_breve_selt(forn)}
+{rimando_livelli_selt()}
 {box_italki(rel)}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
@@ -5979,14 +6191,7 @@ def pagina_selt_paese(p):
          + "; ".join(f"{t[1]} from {nome_forn_test(t[0])}" for t in a1) + "."),
         (f"How many SELT test centres are there in {nome}?",
          f"{centri_n(n).capitalize()} in {len(citta)} cit{'ies' if len(citta) != 1 else 'y'}, from {nomi_forn} (Home Office list dated {data_lunga(DATA_ELENCO)})."),
-        ("Does every centre offer every test?",
-         "The Home Office list does not say which tests or dates each centre offers. Check the provider's booking page before you travel."),
-        ("How much does the test cost?",
-         "Fees are set by each provider and are not on the Home Office lists, so we do not show them. If you use an agent, GOV.UK says its fees "
-         "should be the same as, or lower than, the price on the provider's website."),
-        ("Is the English level for UK settlement going up?",
-         f"Yes, on many routes: for settlement applications made on or after {data_lunga(DATA_B2)}, HC 1691 raises the level from B1 to B2 in speaking and listening."),
-    ]
+    ]   # 5/12/2026 (V3): le tre domande uguali su tutte le pagine (ogni test in ogni centro, costo, B2 dal 2027) restano solo nell'indice
     filtro = (f'<p class="filtro"><label><span class="sr">Filter by city</span><input type="search" placeholder="Filter by city: e.g. {escape(ord_citta[0])}" '
               f'data-filtro="t-centri" autocomplete="off"></label></p>' if n > 12 else "")
     corpo = f"""<section class="hero">{h1_diviso(f"UK visa English test in {nome}: {centri_n(n)} (SELT)")}
@@ -6005,11 +6210,9 @@ def pagina_selt_paese(p):
 <div class="tab compatta"><table id="t-centri"><thead><tr><th scope="col">City</th><th scope="col">Provider</th><th scope="col">Centre</th><th scope="col">Address</th></tr></thead><tbody>{righe}</tbody></table></div>
 {fonte_selt_p(estero=True)}
 {cambi_selt(p, True, percorso)}
-<h2>Which level for which visa</h2>
-{tabella_livelli(rel)}
-{sezione_b2(rel, breve=True)}
-<h2>How to book</h2>
-{come_prenotare(estero=True)}
+<h2>How to book in {escape(nome)}</h2>
+{prenota_breve_selt(forn, estero=True)}
+{rimando_livelli_selt()}
 {box_italki(rel)}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
@@ -6025,6 +6228,28 @@ def pagina_selt_paese(p):
            briciole=[("UK visa English tests", SEZ_SELT), (NOMI_PAESI_SELT.get(p, p), percorso)], cit=CIT_SELT)
 
 
+def centri_uniti_selt():
+    """5/12/2026 (studio AdSense, V3): i luoghi la cui pagina è stata unita all'indice (dati/rimozione.json, "unite"). Di ogni luogo
+    restano qui i centri con gestore e indirizzo, dagli stessi elenchi del Home Office; il vecchio indirizzo della pagina porta al suo
+    blocco (#centres-<luogo>)."""
+    blocchi = []
+    for x in CITTA_PAG + PAESI_PAG:
+        if f"{SEZ_SELT}{SLUG_SELT[x]}/" not in UNITE:
+            continue
+        uk = x in CITTA_PAG
+        qui = sorted([r for r in (CENTRI_UK if uk else CENTRI_EST) if r[2] == x], key=lambda r: (r[0], r[1]) if uk else (r[3], r[0], r[1]))
+        righe = "".join(f'<tr><td>{escape(x if uk else r[3])}</td><td>{escape(NOMI_FORN[r[0]])}</td><td>{escape(r[1])}</td><td>{escape(r[3] if uk else r[4])}</td></tr>' for r in qui)
+        nome = x if uk else NOMI_PAESI_SELT.get(x, x)
+        blocchi.append(f'<h3 id="centres-{SLUG_SELT[x]}">{escape(nome)}: {centri_n(len(qui))}</h3>'
+                       f'<div class="tab compatta"><table><thead><tr><th scope="col">City</th><th scope="col">Provider</th><th scope="col">Centre</th><th scope="col">Address</th></tr></thead>'
+                       f'<tbody>{righe}</tbody></table></div>')
+    if not blocchi:
+        return ""
+    return (f'<h2 id="centres-by-place">Centres and addresses in {len(blocchi)} more places</h2>'
+            f'<p class="small">Towns and countries with a few centres, shown here with the address of each centre instead of on a page of their own.</p>'
+            + "".join(blocchi) + fonte_selt_p(entrambi=True))
+
+
 def pagina_selt_indice():
     rel = "../"
     percorso = SEZ_SELT
@@ -6033,11 +6258,15 @@ def pagina_selt_indice():
     for c in sorted(CITTA_SELT, key=lambda x: (-sum(1 for r in CENTRI_UK if r[2] == x), x)):
         qui = [r for r in CENTRI_UK if r[2] == c]
         nome = f'<a href="{SLUG_SELT[c]}/">{escape(c)}</a>' if c in CITTA_PAG else escape(c)
+        if f"{SEZ_SELT}{SLUG_SELT[c]}/" in UNITE:   # 5/12/2026: pagina unita all'indice, il nome porta al blocco con gli indirizzi
+            nome = f'<a href="#centres-{SLUG_SELT[c]}">{escape(c)}</a>'
         righe_c.append(f'<tr><td>{nome}</td><td class="n" data-v="{len(qui)}">{len(qui)}</td><td>{escape(", ".join(NOMI_FORN[f] for f in fornitori_di(qui)))}</td></tr>')
     righe_p = []
     for p in sorted(PAESI_SELT, key=lambda x: (-sum(1 for r in CENTRI_EST if r[2] == x), x)):
         qui = [r for r in CENTRI_EST if r[2] == p]
         nome = f'<a href="{SLUG_SELT[p]}/">{escape(NOMI_PAESI_SELT.get(p, p))}</a>' if p in PAESI_PAG else escape(NOMI_PAESI_SELT.get(p, p))
+        if f"{SEZ_SELT}{SLUG_SELT[p]}/" in UNITE:
+            nome = f'<a href="#centres-{SLUG_SELT[p]}">{escape(NOMI_PAESI_SELT.get(p, p))}</a>'
         righe_p.append(f'<tr><td>{nome}</td><td class="n" data-v="{len(qui)}">{len(qui)}</td><td class="n" data-v="{len({r[3] for r in qui})}">{len({r[3] for r in qui})}</td>'
                        f'<td>{escape(", ".join(NOMI_FORN[f] for f in fornitori_di(qui)))}</td></tr>')
     per_forn_uk = {f: sum(1 for r in CENTRI_UK if r[0] == f) for f in fornitori_di(CENTRI_UK)}
@@ -6075,7 +6304,7 @@ def pagina_selt_indice():
 </div></section>
 {AVVISO_SELT}
 {AD}
-<h2>Which level for which visa</h2>
+<h2 id="levels">Which level for which visa</h2>
 {tabella_livelli(rel)}
 <p><strong>Test by level:</strong> {link_livelli_selt("")}</p>
 {sezione_b2(rel)}
@@ -6092,7 +6321,8 @@ def pagina_selt_indice():
 <div class="tab compatta"><table class="ord" id="t-est"><thead><tr>{th_ord("Country or territory", False, "ascending")}{th_ord("Centres")}{th_ord("Cities")}<th scope="col">Providers</th></tr></thead><tbody>{"".join(righe_p)}</tbody></table></div>
 {fonte_selt_p(estero=True)}
 <p class="small">Country names are as written in the Home Office file, with a few spellings made consistent ({escape(", ".join(f"{a} → {b}" for a, b in SELT["normalizzazioni"]["paesi"].items()))}). In the UK list, "Newcastle" and "Newcastle Upon Tyne" are shown together as Newcastle upon Tyne.</p>
-<h2>How to book</h2>
+{centri_uniti_selt()}
+<h2 id="how-to-book">How to book</h2>
 {come_prenotare()}
 {box_italki(rel)}
 <h2>Questions people ask</h2>
@@ -8415,7 +8645,7 @@ document.querySelectorAll('[data-mx]').forEach(function(box){var k=JSON.parse(bo
   if(!r){out.innerHTML='<p class="small">Type your '+(cosa==='saldo'?'average monthly bank balance':'net monthly income')+' to compare it with the figure each consulate publishes.</p>';return;}
   var h='<p class="r-lab">'+(tipo==='pr'?'Permanent residence':'Temporary residence')+' · '+(cosa==='saldo'?'savings':'income')+'</p><p class="tot">'+r.nok+' <span>of '+r.n+' consulates</span></p>'+
    '<p class="r-anno">Your '+(cosa==='saldo'?'balance':'income')+' reaches the published figure at '+r.nok+' of the '+r.n+' consulates we read.</p><ul class="r-righe">';
-  r.righe.forEach(function(x){if(x.assente)return;h+='<li class="'+(x.ok?'mx-ok':'mx-no')+'"><span class="r-lab">'+(x.ok?'✓ Reaches':'✗ Below')+' · <a href="'+rel+x.id+'/">'+nome(k,x.id)+'</a></span><b>'+(x.appr?'approx. ':'')+fmt(x.soglia,x.val)+'</b><span class="small">'+(x.stessa?'':'yours ≈ '+fmt(x.tuo,x.val)+' at ECB rates of '+k.data_cambi)+'</span></li>';});
+  r.righe.forEach(function(x){if(x.assente)return;h+='<li class="'+(x.ok?'mx-ok':'mx-no')+'"><span class="r-lab">'+(x.ok?'✓ Reaches':'✗ Below')+' · '+(k.senza&&k.senza.indexOf(x.id)>=0?nome(k,x.id):'<a href="'+rel+x.id+'/">'+nome(k,x.id)+'</a>')+'</span><b>'+(x.appr?'approx. ':'')+fmt(x.soglia,x.val)+'</b><span class="small">'+(x.stessa?'':'yours ≈ '+fmt(x.tuo,x.val)+' at ECB rates of '+k.data_cambi)+'</span></li>';});
   h+='</ul><p class="small" style="margin-top:10px">Guidelines (UMA): '+(cosa==='saldo'?'balance equivalent to ':'more than ')+fmt(r.uma.soglia,'MXN')+' a month; yours '+(val==='MXN'?'is ':'≈ ')+fmt(r.uma.tuo,'MXN')+' → '+(r.uma.ok?(cosa==='saldo'?'reaches it':'above'):(cosa==='saldo'?'below':'not above'))+'. Consulates convert with their own rate and date; an income exactly equal to a figure may not be enough where the page says "more than".</p>';
   out.innerHTML=h;}catch(e){out.innerHTML='';}}
  f.addEventListener('input',go);f.addEventListener('change',go);f.addEventListener('submit',function(e){e.preventDefault();go();});go();});
@@ -10351,7 +10581,7 @@ def pagina_sr_hub(P):
 {fonte_sr_p(("commissione", "codice"))}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
-<h2>Each Schengen country {R["da"]}</h2>
+<h2>Country pages: Schengen visa {R["da"]}</h2>
 <div class="griglia">{griglia}</div>
 <p><a href="{rel}{SEZ}{SLUG_RIF[P]}/">Schengen visa refusal rates in {nome_in}, consulate by consulate</a> · <a href="{rel}{SEZ}{SLUG_RIF[P]}/easiest-schengen-visa/">Easiest Schengen visa from {art(nome_paese(P))}: full ranking</a> · {link_altro_sr(P, rel)} · <a href="{rel}{SEZ}">Visa refusal rates by country</a></p>
 <h2>Sources</h2>
@@ -10768,6 +10998,15 @@ def pagina_cer_indice():
     ld = [ld_faq(domande), ld_cer("Australian citizenship ceremony wait times by council",
                                   f"Approved citizenship applicants waiting for a ceremony in {len(RIGHE_CER)} Australian council areas, with the share waiting under 3 months, "
                                   f"3 to 6 months and over 6 months since approval, to {data_lunga(AL_CER)}.", percorso)]
+    # 5/12/2026 (RIMOZIONE): i council la cui pagina è stata tolta o unita all'indice restano qui come righe della tabella; la riga ha
+    # un'ancora (#c-<council>) a cui porta il vecchio indirizzo della pagina
+    tab_cer = tabella_cer(RIGHE_CER, "", "t-cer")
+    for r in PAG_CER:
+        if f"{SEZ_CER}{SLUG_CER[r[0]]}/" in TOLTE:
+            riga = f'<tr data-stato="{r[1]}"><td><a href="{SLUG_CER[r[0]]}/">'
+            if tab_cer.count(riga) != 1:
+                raise SystemExit(f"cerimonie: riga di {r[0]} non trovata nella tabella dell'indice")
+            tab_cer = tab_cer.replace(riga, f'<tr id="c-{SLUG_CER[r[0]]}" data-stato="{r[1]}"><td><a href="{SLUG_CER[r[0]]}/">')
     corpo = f"""<section class="hero">{h1_diviso("Australian citizenship ceremony wait times by council")}
 <p class="lead">On {data_lunga(AL_CER)}, <strong>{intero(tot)} people approved for Australian citizenship were waiting for a ceremony</strong> in {len(RIGHE_CER)} council areas, according to the Department of Home Affairs (ceremony wait times published on {data_lunga(PUB_CER)}). Nationally, Home Affairs says 90% of approved applicants have the opportunity to attend a ceremony within {nov["cerimonia_mesi"]} months of approval; the table below shows how long people in each council area had been waiting.</p></section>
 <section class="card summary" aria-label="Summary">
@@ -10785,7 +11024,7 @@ def pagina_cer_indice():
 <div class="filtri-cer"><label for="f-cer-q">Council<input type="search" id="f-cer-q" placeholder="e.g. Blacktown, Casey, Brisbane" autocomplete="off"></label>
 <label for="f-cer-s">State or territory<select id="f-cer-s"><option value="">All</option>{opzioni}</select></label></div>
 <p class="small" aria-live="polite">Showing <b id="f-cer-n">{len(RIGHE_CER)}</b> of {len(RIGHE_CER)} councils, by number of people waiting. Tap a column heading to sort. The percentages are the share of each council's approved applicants by time waited since approval.</p>
-{tabella_cer(RIGHE_CER, "", "t-cer")}
+{tab_cer}
 {fonte_cer_p()}
 <h2>By state and territory</h2>
 <div class="tab compatta cer"><table class="ord"><thead><tr>{th_ord("State or territory", False, "ascending")}{th_ord("Councils")}{th_ord("Waiting")}{th_ord("Under 3 months")}{th_ord("3 to 6 months")}{th_ord("Over 6 months")}</tr></thead><tbody>{righe_s}</tbody></table></div>
@@ -14524,6 +14763,7 @@ def extra():
   [headers.values]
     Cache-Control = "public, max-age=604800"
 """)
+    (SITO / FILE_RINVII).write_text("\n".join(righe_rinvii()) + "\n", encoding="utf-8")   # 5/12/2026: 301 delle pagine tolte (RIMOZIONE)
     pagina("404.html", f"Page not found | {NOME}", "Page not found.",
            '<section class="hero"><h1>Page not found</h1><p class="lead">Go to the <a href="/">visa income calculator</a>.</p></section>', indicizza=False, assoluto=True)
     global ADS_ESITO
@@ -14532,7 +14772,12 @@ def extra():
     # allo stesso modo il segnaposto e il blocco): dal 26/11/2026 dopo il cancello, perché la home elenca solo le pagine che lo passano
     scrivi_piu_usate()
     scrivi_stessa_naz()   # riga «More about <Paese>» delle pagine Paese dei rifiuti (27/11/2026), anche lei dopo il cancello
-    sfoltimento()         # 4/12/2026: misura le pagine deboli, ricontrolla l'elenco congelato e scrive dati/sfoltimento.json
+    # 5/12/2026 (RIMOZIONE): ogni pagina dell'elenco congelato è stata saltata dal generatore, nessuna è su disco, nessun noindex oltre la 404
+    if NON_GENERATE != TOLTE:
+        raise SystemExit(f"rimozione: l'elenco di dati/rimozione.json e le pagine del generatore non coincidono "
+                         f"(nell'elenco ma non generate: {sorted(TOLTE - NON_GENERATE)[:5]})")
+    if not RIENTRATE <= set(URLS):
+        raise SystemExit(f"rimozione: pagine rientrate non in indice: {sorted(RIENTRATE - set(URLS))}")
 
 
 def copia_grafica():
@@ -15703,14 +15948,15 @@ def lista_occ_h1(rel_sez):
     righe = ""
     for s in sorted(OCC_H1, key=lambda s: nome_occ_h1(s).lower()):
         mean, med, emp = media_us_h1(s)
+        n_aree = sum(1 for x in COPPIE_H1[s] if perc_coppia_h1(s, x) not in TOLTE)   # 5/12/2026: solo le pagine che esistono
         righe += (f'<tr><td><a href="{rel_sez}{SLUG_OCC_H1[s]}/">{escape(nome_occ_h1(s))}</a></td><td>{s}</td><td class="n" data-v="{emp or 0}">{intero(emp) if emp else "–"}</td>'
-                  f'<td class="n" data-v="{mean or 0}">{usd(mean) if mean else "–"}</td><td class="n" data-v="{len(COPPIE_H1[s])}">{len(COPPIE_H1[s])}</td></tr>')
+                  f'<td class="n" data-v="{mean or 0}">{usd(mean) if mean else "–"}</td><td class="n" data-v="{n_aree}">{n_aree}</td></tr>')
     return (f'<div class="tab compatta"><table class="ord" id="t-occ"><caption class="sr">Occupations with a page</caption><thead><tr>{th_ord("Occupation", False, "ascending")}'
             f'{th_ord("SOC", False, "ascending")}{th_ord("US jobs (May 2025)")}{th_ord("US mean wage")}{th_ord("Area pages")}</tr></thead><tbody>{righe}</tbody></table></div>')
 
 
 def pagine_calc_h1():
-    return {s: {a: perc_coppia_h1(s, a) for a in aa} for s, aa in COPPIE_H1.items()}
+    return {s: {a: perc_coppia_h1(s, a) for a in aa} for s, aa in COPPIE_H1.items()}   # le pagine tolte (RIMOZIONE) escono in senza_link_tolti()
 
 
 def frase_esempio_h1():
@@ -18525,6 +18771,11 @@ def fuori_indice(percorso):
 # ECCEZIONI (revisione del 4/12): chiave "eccezioni" dell'elenco congelato, {pagina: motivo}. Sono pagine che la regola fa uscire
 # ("pagine" le contiene ancora: la regola non cambia) ma che restano in indice per decisione scritta. Una rimisura le conserva.
 # verifica.py, controllo 44, ricontrolla tutto in modo indipendente (con un tetto: uscite ≤ 30 % delle pagine in indice prima).
+# 5/12/2026: SUPERATO dalla RIMOZIONE (blocco prima di pagina(), dati/rimozione.json). Le pagine uscite con lo sfoltimento non restano più
+# online in noindex: sono state tolte dal sito, con i link interni verso di loro. L'elenco congelato resta letto perché dice quali pagine
+# erano in indice fino al 4/12 (regola del 301 in raccolta/rimozione.py) e perché una pagina dell'elenco che tornasse a essere generata
+# ferma la generazione (pagina()). sfoltimento() non è più chiamata da extra() e dati/sfoltimento.json non si scrive più; VISA_RIMISURA e
+# VISA_SFOLTIMENTO non hanno più effetto sulle pagine pubblicate.
 RIMISURA = os.environ.get("VISA_RIMISURA") == "1"
 SFOLTIMENTO = os.environ.get("VISA_SFOLTIMENTO", "1") == "1"
 SFOLTIMENTO_NON_PRIMA = "2026-12-04"
@@ -18717,9 +18968,15 @@ def main():
     contatti()
     privacy()
     extra()
-    print(f"AdSense: script su {ADS_ESITO[0]} pagine; tolto da {ADS_ESITO[1]} pagine in indice con meno di {MIN_PAROLE_PROPRIE_ADSENSE} parole proprie; "
+    print(f"Rimozione del 5/12: {len(RIMOZIONE['rimosse'])} pagine fuori indice non più generate ({sum(1 for v in RIMOZIONE['rimosse'].values() if v['rinvio'] is not None)} con 301, "
+          f"{sum(1 for v in RIMOZIONE['rimosse'].values() if v['rinvio'] is None)} con 404), {len(UNITE)} unite all'indice della sezione (301 verso l'ancora), "
+          f"{len(RIENTRATE)} rientrate in indice senza pubblicità; {len(righe_rinvii())} righe in {FILE_RINVII}.")
+    print(f"AdSense: script su {ADS_ESITO[0]} pagine; tolto da {ADS_ESITO[1]} pagine in indice con meno di {MIN_PAROLE_PROPRIE_ADSENSE} parole proprie "
+          f"fuori dalle citazioni o con somiglianza di almeno {MAX_SOMIGLIANZA_ADSENSE} con un'altra pagina della sezione ({len(SIMILI_CANCELLO)}); "
           f"pagine di servizio senza pubblicità: {', '.join(sorted(SENZA_PUBBLICITA))}; "
           f"link di affiliazione tolti dalle pagine in indice senza script: {ADS_ESITO[2]} in {ADS_ESITO[3]} pagine.")
+    print(f"Affiliazioni (V5): riquadri su {AFF_ESITO.get('pagine', 0)} pagine in indice su {len(URLS)}; tolti {AFF_ESITO.get('tolti', 0)} riquadri fuori tema "
+          f"o sotto {MIN_PAROLE_PROPRIE_AFF} parole proprie da {AFF_ESITO.get('pagine_tolte', 0)} pagine con lo script.")
     print(f"Sito generato in {SITO}: {len(URLS)} pagine indicizzabili; {len(PROG)} programmi in {len(PAESI)} paesi; "
           f"cambi BCE del {CAMBI['data']}; visti rifiutati: {len(PAESI_RIF)} Paesi, {len(STATI_UE)} Stati Schengen ({A1}), UK fino al {TRIM[-1]}; "
           f"Australia {len(AU_OK)} nazionalità ({AU_A1}), Nuova Zelanda {len(NZ_OK)} ({NZ_A1}), Canada {len(CA_OK)} ({CA_A1}); "

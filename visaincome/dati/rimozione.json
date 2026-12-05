@@ -1,0 +1,3892 @@
+{
+"_nota": "Elenco CONGELATO delle pagine tolte dal sito il 5/12/2026 (STUDIO-ADSENSE-RECUPERO-2026-12-05.md, V1-V3). Scritto da raccolta/rimozione.py (regole lì): non modificare a mano. genera.py non genera le pagine di 'rimosse' e di 'unite', toglie ogni link interno verso di loro e scrive sito/_redirects con i 301 ('rinvio' = percorso di arrivo; null = nessuna regola, il vecchio indirizzo risponde 404). 'rientrate' = pagine fuori indice con almeno 3 visite: tornano in indice senza pubblicità.",
+"fatto_il": "2026-12-05",
+"commit_pubblicato": "654c1982c",
+"periodo_visite": "2026-10-17 / 2026-12-05",
+"soglia_visite": 3,
+"pagine_online_prima": 1309,
+"in_indice_prima": 609,
+"fuori_indice_prima": 700,
+"rientrate": {
+"h1b-wage-level/other-computer-occupations/san-jose-ca/": 6,
+"moved-to/filipinos/italy/": 3
+},
+"unite": {
+"australian-citizenship-ceremony-wait-times/albany/": {
+"visite": 1,
+"parole_proprie": 72,
+"somiglianza": 0.68,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-albany"
+},
+"australian-citizenship-ceremony-wait-times/armadale/": {
+"visite": 2,
+"parole_proprie": 53,
+"somiglianza": 0.704,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-armadale"
+},
+"australian-citizenship-ceremony-wait-times/bayside-nsw/": {
+"visite": 1,
+"parole_proprie": 56,
+"somiglianza": 0.693,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-bayside-nsw"
+},
+"australian-citizenship-ceremony-wait-times/bendigo/": {
+"visite": 1,
+"parole_proprie": 52,
+"somiglianza": 0.715,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-bendigo"
+},
+"australian-citizenship-ceremony-wait-times/burwood/": {
+"visite": 1,
+"parole_proprie": 50,
+"somiglianza": 0.721,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-burwood"
+},
+"australian-citizenship-ceremony-wait-times/busselton/": {
+"visite": 2,
+"parole_proprie": 56,
+"somiglianza": 0.712,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-busselton"
+},
+"australian-citizenship-ceremony-wait-times/cairns/": {
+"visite": 1,
+"parole_proprie": 55,
+"somiglianza": 0.67,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-cairns"
+},
+"australian-citizenship-ceremony-wait-times/cardinia/": {
+"visite": 2,
+"parole_proprie": 54,
+"somiglianza": 0.708,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-cardinia"
+},
+"australian-citizenship-ceremony-wait-times/charles-sturt/": {
+"visite": 1,
+"parole_proprie": 72,
+"somiglianza": 0.678,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-charles-sturt"
+},
+"australian-citizenship-ceremony-wait-times/darebin/": {
+"visite": 1,
+"parole_proprie": 42,
+"somiglianza": 0.756,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-darebin"
+},
+"australian-citizenship-ceremony-wait-times/dubbo/": {
+"visite": 1,
+"parole_proprie": 58,
+"somiglianza": 0.7,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-dubbo"
+},
+"australian-citizenship-ceremony-wait-times/fairfield/": {
+"visite": 2,
+"parole_proprie": 39,
+"somiglianza": 0.757,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-fairfield"
+},
+"australian-citizenship-ceremony-wait-times/geelong/": {
+"visite": 1,
+"parole_proprie": 51,
+"somiglianza": 0.707,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-geelong"
+},
+"australian-citizenship-ceremony-wait-times/gladstone/": {
+"visite": 1,
+"parole_proprie": 73,
+"somiglianza": 0.707,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-gladstone"
+},
+"australian-citizenship-ceremony-wait-times/glen-eira/": {
+"visite": 1,
+"parole_proprie": 73,
+"somiglianza": 0.688,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-glen-eira"
+},
+"australian-citizenship-ceremony-wait-times/hobsons-bay/": {
+"visite": 2,
+"parole_proprie": 92,
+"somiglianza": 0.697,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-hobsons-bay"
+},
+"australian-citizenship-ceremony-wait-times/inner-west/": {
+"visite": 1,
+"parole_proprie": 51,
+"somiglianza": 0.635,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-inner-west"
+},
+"australian-citizenship-ceremony-wait-times/joondalup/": {
+"visite": 2,
+"parole_proprie": 71,
+"somiglianza": 0.704,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-joondalup"
+},
+"australian-citizenship-ceremony-wait-times/kalamunda/": {
+"visite": 1,
+"parole_proprie": 48,
+"somiglianza": 0.675,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-kalamunda"
+},
+"australian-citizenship-ceremony-wait-times/lake-macquarie/": {
+"visite": 1,
+"parole_proprie": 69,
+"somiglianza": 0.74,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-lake-macquarie"
+},
+"australian-citizenship-ceremony-wait-times/lane-cove/": {
+"visite": 1,
+"parole_proprie": 65,
+"somiglianza": 0.731,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-lane-cove"
+},
+"australian-citizenship-ceremony-wait-times/moonee-valley/": {
+"visite": 2,
+"parole_proprie": 68,
+"somiglianza": 0.745,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-moonee-valley"
+},
+"australian-citizenship-ceremony-wait-times/mundaring/": {
+"visite": 1,
+"parole_proprie": 62,
+"somiglianza": 0.712,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mundaring"
+},
+"australian-citizenship-ceremony-wait-times/newcastle/": {
+"visite": 2,
+"parole_proprie": 60,
+"somiglianza": 0.722,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-newcastle"
+},
+"australian-citizenship-ceremony-wait-times/north-sydney/": {
+"visite": 1,
+"parole_proprie": 67,
+"somiglianza": 0.731,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-north-sydney"
+},
+"australian-citizenship-ceremony-wait-times/northern-beaches/": {
+"visite": 2,
+"parole_proprie": 66,
+"somiglianza": 0.69,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-northern-beaches"
+},
+"australian-citizenship-ceremony-wait-times/northern-territory/": {
+"visite": 0,
+"parole_proprie": 197,
+"somiglianza": 0.449,
+"rinvio": "australian-citizenship-ceremony-wait-times/"
+},
+"australian-citizenship-ceremony-wait-times/onkaparinga/": {
+"visite": 1,
+"parole_proprie": 46,
+"somiglianza": 0.678,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-onkaparinga"
+},
+"australian-citizenship-ceremony-wait-times/parramatta/": {
+"visite": 1,
+"parole_proprie": 57,
+"somiglianza": 0.711,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-parramatta"
+},
+"australian-citizenship-ceremony-wait-times/port-phillip/": {
+"visite": 2,
+"parole_proprie": 74,
+"somiglianza": 0.695,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-port-phillip"
+},
+"australian-citizenship-ceremony-wait-times/randwick/": {
+"visite": 1,
+"parole_proprie": 63,
+"somiglianza": 0.695,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-randwick"
+},
+"australian-citizenship-ceremony-wait-times/redland/": {
+"visite": 1,
+"parole_proprie": 65,
+"somiglianza": 0.696,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-redland"
+},
+"australian-citizenship-ceremony-wait-times/south-perth/": {
+"visite": 1,
+"parole_proprie": 72,
+"somiglianza": 0.71,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-south-perth"
+},
+"australian-citizenship-ceremony-wait-times/subiaco/": {
+"visite": 1,
+"parole_proprie": 68,
+"somiglianza": 0.689,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-subiaco"
+},
+"australian-citizenship-ceremony-wait-times/sunshine-coast/": {
+"visite": 2,
+"parole_proprie": 65,
+"somiglianza": 0.711,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-sunshine-coast"
+},
+"australian-citizenship-ceremony-wait-times/swan-hill/": {
+"visite": 1,
+"parole_proprie": 56,
+"somiglianza": 0.745,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-swan-hill"
+},
+"australian-citizenship-ceremony-wait-times/sydney/": {
+"visite": 1,
+"parole_proprie": 83,
+"somiglianza": 0.685,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-sydney"
+},
+"australian-citizenship-ceremony-wait-times/tea-tree-gully/": {
+"visite": 1,
+"parole_proprie": 67,
+"somiglianza": 0.683,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-tea-tree-gully"
+},
+"australian-citizenship-ceremony-wait-times/the-hills-shire/": {
+"visite": 1,
+"parole_proprie": 73,
+"somiglianza": 0.704,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-the-hills-shire"
+},
+"australian-citizenship-ceremony-wait-times/townsville/": {
+"visite": 1,
+"parole_proprie": 59,
+"somiglianza": 0.696,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-townsville"
+},
+"australian-citizenship-ceremony-wait-times/tweed/": {
+"visite": 1,
+"parole_proprie": 61,
+"somiglianza": 0.707,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-tweed"
+},
+"australian-citizenship-ceremony-wait-times/unley/": {
+"visite": 1,
+"parole_proprie": 56,
+"somiglianza": 0.683,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-unley"
+},
+"australian-citizenship-ceremony-wait-times/wanneroo/": {
+"visite": 2,
+"parole_proprie": 58,
+"somiglianza": 0.679,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-wanneroo"
+},
+"australian-citizenship-ceremony-wait-times/waverley/": {
+"visite": 1,
+"parole_proprie": 71,
+"somiglianza": 0.706,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-waverley"
+},
+"australian-citizenship-ceremony-wait-times/whittlesea/": {
+"visite": 2,
+"parole_proprie": 38,
+"somiglianza": 0.704,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-whittlesea"
+},
+"australian-citizenship-ceremony-wait-times/willoughby/": {
+"visite": 2,
+"parole_proprie": 77,
+"somiglianza": 0.701,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-willoughby"
+},
+"australian-citizenship-ceremony-wait-times/wyndham/": {
+"visite": 2,
+"parole_proprie": 40,
+"somiglianza": 0.681,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-wyndham"
+},
+"australian-citizenship-ceremony-wait-times/yarra/": {
+"visite": 1,
+"parole_proprie": 74,
+"somiglianza": 0.695,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-yarra"
+},
+"uk-english-test/armenia/": {
+"visite": 1,
+"parole_proprie": 83,
+"somiglianza": 0.818,
+"rinvio": "uk-english-test/#centres-armenia"
+},
+"uk-english-test/belfast/": {
+"visite": 2,
+"parole_proprie": 63,
+"somiglianza": 0.837,
+"rinvio": "uk-english-test/#centres-belfast"
+},
+"uk-english-test/chile/": {
+"visite": 1,
+"parole_proprie": 73,
+"somiglianza": 0.743,
+"rinvio": "uk-english-test/#centres-chile"
+},
+"uk-english-test/edinburgh/": {
+"visite": 1,
+"parole_proprie": 60,
+"somiglianza": 0.837,
+"rinvio": "uk-english-test/#centres-edinburgh"
+},
+"uk-english-test/exeter/": {
+"visite": 2,
+"parole_proprie": 20,
+"somiglianza": 0.894,
+"rinvio": "uk-english-test/#centres-exeter"
+},
+"uk-english-test/glasgow/": {
+"visite": 2,
+"parole_proprie": 69,
+"somiglianza": 0.835,
+"rinvio": "uk-english-test/#centres-glasgow"
+},
+"uk-english-test/leeds/": {
+"visite": 1,
+"parole_proprie": 71,
+"somiglianza": 0.835,
+"rinvio": "uk-english-test/#centres-leeds"
+},
+"uk-english-test/liverpool/": {
+"visite": 1,
+"parole_proprie": 50,
+"somiglianza": 0.818,
+"rinvio": "uk-english-test/#centres-liverpool"
+},
+"uk-english-test/manchester/": {
+"visite": 2,
+"parole_proprie": 95,
+"somiglianza": 0.806,
+"rinvio": "uk-english-test/#centres-manchester"
+},
+"uk-english-test/newcastle/": {
+"visite": 1,
+"parole_proprie": 95,
+"somiglianza": 0.821,
+"rinvio": "uk-english-test/#centres-newcastle"
+},
+"uk-english-test/peru/": {
+"visite": 1,
+"parole_proprie": 85,
+"somiglianza": 0.818,
+"rinvio": "uk-english-test/#centres-peru"
+},
+"uk-english-test/peterborough/": {
+"visite": 1,
+"parole_proprie": 52,
+"somiglianza": 0.829,
+"rinvio": "uk-english-test/#centres-peterborough"
+},
+"uk-english-test/portsmouth/": {
+"visite": 1,
+"parole_proprie": 51,
+"somiglianza": 0.829,
+"rinvio": "uk-english-test/#centres-portsmouth"
+},
+"uk-english-test/southampton/": {
+"visite": 2,
+"parole_proprie": 20,
+"somiglianza": 0.831,
+"rinvio": "uk-english-test/#centres-southampton"
+},
+"uk-english-test/uxbridge/": {
+"visite": 2,
+"parole_proprie": 38,
+"somiglianza": 0.88,
+"rinvio": "uk-english-test/#centres-uxbridge"
+},
+"uk-english-test/zambia/": {
+"visite": 1,
+"parole_proprie": 98,
+"somiglianza": 0.79,
+"rinvio": "uk-english-test/#centres-zambia"
+}
+},
+"rimosse": {
+"australian-citizenship-ceremony-wait-times/act/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-act",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/adelaide-hills/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-adelaide-hills",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/adelaide/": {
+"visite": 2,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-adelaide",
+"motivo": "visite"
+},
+"australian-citizenship-ceremony-wait-times/albury/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-albury",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/alice-springs/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-alice-springs",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/armidale/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-armidale",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/ballarat/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-ballarat",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/ballina/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-ballina",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/banyule/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-banyule",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/bass-coast/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-bass-coast",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/bayswater/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-bayswater",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/blue-mountains/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-blue-mountains",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/boroondara/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-boroondara",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/brisbane/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-brisbane",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/bunbury/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-bunbury",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/burnside/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-burnside",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/byron/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-byron",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/cambridge/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-cambridge",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/camden/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-camden",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/campbelltown-sa/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-campbelltown-sa",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/canning/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-canning",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/central-coast-nsw/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-central-coast-nsw",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/cessnock/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-cessnock",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/claremont/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-claremont",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/clarence/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-clarence",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/darwin/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-darwin",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/frankston/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-frankston",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/georges-river/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-georges-river",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/gold-coast/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-gold-coast",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/griffith/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-griffith",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/gympie/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-gympie",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/hawkesbury/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-hawkesbury",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/holdfast-bay/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-holdfast-bay",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/ipswich/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-ipswich",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/karratha/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-karratha",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/kingston-vic/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-kingston-vic",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/knox/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-knox",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/ku-ring-gai/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-ku-ring-gai",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/kwinana/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-kwinana",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/latrobe-vic/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-latrobe-vic",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/launceston/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-launceston",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/lismore/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-lismore",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/logan/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-logan",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/mackay/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mackay",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/mandurah/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mandurah",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/maribyrnong/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-maribyrnong",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/marion/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-marion",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/maroondah/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-maroondah",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/melville/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-melville",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/merri-bek/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-merri-bek",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/mildura/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mildura",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/mitcham/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mitcham",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/mitchell/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mitchell",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/monash/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-monash",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/moreton-bay/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-moreton-bay",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/mornington-peninsula/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mornington-peninsula",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/mosman/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mosman",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/mount-barker/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mount-barker",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/mount-isa/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-mount-isa",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/nedlands/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-nedlands",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/noosa/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-noosa",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/northam/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-northam",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/orange/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-orange",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/palmerston/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-palmerston",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/perth/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-perth",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/playford/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-playford",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/port-adelaide-enfield/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-port-adelaide-enfield",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/port-hedland/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-port-hedland",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/port-stephens/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-port-stephens",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/prospect/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-prospect",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/rockhampton/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-rockhampton",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/rockingham/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-rockingham",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/ryde/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-ryde",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/salisbury/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-salisbury",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/serpentine-jarrahdale/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-serpentine-jarrahdale",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/shellharbour/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-shellharbour",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/shoalhaven/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-shoalhaven",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/somerset/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-somerset",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/strathfield/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-strathfield",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/sutherland/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-sutherland",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/tamworth/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-tamworth",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/toowoomba/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-toowoomba",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/victoria-park/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-victoria-park",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/vincent/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-vincent",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/wagga-wagga/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-wagga-wagga",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/warrnambool/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-warrnambool",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/wellington/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-wellington",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/whitehorse/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-whitehorse",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/wingecarribee/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-wingecarribee",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/wodonga/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-wodonga",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/wollondilly/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-wollondilly",
+"motivo": "in indice fino al 4/12"
+},
+"australian-citizenship-ceremony-wait-times/woollahra/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-woollahra",
+"motivo": "vecchio indirizzo"
+},
+"australian-citizenship-ceremony-wait-times/yarra-ranges/": {
+"visite": 0,
+"rinvio": "australian-citizenship-ceremony-wait-times/#c-yarra-ranges",
+"motivo": "vecchio indirizzo"
+},
+"country/austria/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/croatia/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/denmark/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/france/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/germany/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/hungary/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/ireland/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/italy/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/netherlands/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/spain/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/sweden/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"country/united-kingdom/": {
+"visite": 0,
+"rinvio": "",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-d7-portugal-para-chilenos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-d7-portugal-para-colombianos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-d7-portugal-para-mexicanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-espana-para-chilenos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-espana-para-mexicanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-espana-para-peruanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-italia-para-argentinos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-italia-para-chilenos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-italia-para-colombianos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-italia-para-mexicanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-italia-para-peruanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-portugal-para-chilenos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-portugal-para-mexicanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-de-estudiante-portugal-para-peruanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-no-lucrativa-espana-para-chilenos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-no-lucrativa-espana-para-mexicanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-no-lucrativa-espana-para-peruanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-nomada-digital-espana-para-chilenos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-nomada-digital-espana-para-mexicanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"es/visados/visa-nomada-digital-espana-para-peruanos/": {
+"visite": 0,
+"rinvio": "es/visados/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/aerospace-engineers/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/aerospace-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/aerospace-engineers/seattle-wa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/aerospace-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/architects/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/chicago-il/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/denver-co/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/houston-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/san-francisco-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/seattle-wa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/civil-engineers/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/civil-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-hardware-engineers/san-jose-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-hardware-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-network-architects/atlanta-ga/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-network-architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-network-architects/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-network-architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-network-architects/chicago-il/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-network-architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-network-architects/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-network-architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-network-architects/denver-co/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-network-architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-network-architects/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-network-architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-network-architects/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-network-architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-programmers/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-programmers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/chicago-il/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/miami-fl/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/phoenix-az/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/san-francisco-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/seattle-wa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/computer-systems-analysts/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/computer-systems-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/data-scientists/atlanta-ga/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/data-scientists/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/data-scientists/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/data-scientists/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/data-scientists/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/data-scientists/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/data-scientists/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/data-scientists/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/data-scientists/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/data-scientists/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/data-scientists/philadelphia-pa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/data-scientists/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/data-scientists/san-francisco-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/data-scientists/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/data-scientists/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/data-scientists/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/database-architects/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/database-architects/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/electrical-engineers/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/electrical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/electrical-engineers/detroit-mi/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/electrical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/electrical-engineers/houston-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/electrical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/electrical-engineers/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/electrical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/electrical-engineers/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/electrical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/electronics-engineers/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/electronics-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/electronics-engineers/san-jose-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/electronics-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/engineers-all-other/detroit-mi/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/engineers-all-other/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/engineers-all-other/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/engineers-all-other/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/engineers-all-other/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/engineers-all-other/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/engineers-all-other/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/engineers-all-other/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/chicago-il/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/detroit-mi/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/houston-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/minneapolis-mn/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/philadelphia-pa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/industrial-engineers/phoenix-az/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/industrial-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/information-security-analysts/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/information-security-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/information-security-analysts/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/information-security-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/information-security-analysts/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/information-security-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/information-security-analysts/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/information-security-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/chicago-il/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/detroit-mi/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/houston-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/san-francisco-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/san-jose-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/mechanical-engineers/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/mechanical-engineers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/atlanta-ga/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/chicago-il/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/houston-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/miami-fl/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/seattle-wa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/network-and-systems-administrators/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/network-and-systems-administrators/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/operations-research-analysts/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/operations-research-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/operations-research-analysts/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/operations-research-analysts/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/atlanta-ga/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/austin-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/baltimore-md/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/houston-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/san-francisco-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/other-computer-occupations/seattle-wa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-developers/atlanta-ga/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-developers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-developers/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-developers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-developers/chicago-il/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-developers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-developers/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-developers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-developers/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-developers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-developers/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-developers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-developers/san-jose-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-developers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-developers/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-developers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/atlanta-ga/": {
+"visite": 1,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "visite"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/boston-ma/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/chicago-il/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/dallas-tx/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/san-francisco-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/san-jose-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/seattle-wa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/washington-dc/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/software-qa-analysts-and-testers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/web-and-interface-designers/los-angeles-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/web-and-interface-designers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/web-and-interface-designers/new-york-ny/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/web-and-interface-designers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/web-and-interface-designers/san-francisco-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/web-and-interface-designers/",
+"motivo": "vecchio indirizzo"
+},
+"h1b-wage-level/web-and-interface-designers/seattle-wa/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/web-and-interface-designers/",
+"motivo": "vecchio indirizzo"
+},
+"mexico-residency/indianapolis/": {
+"visite": 0,
+"rinvio": "mexico-residency/",
+"motivo": "vecchio indirizzo"
+},
+"mexico-residency/las-vegas/": {
+"visite": 0,
+"rinvio": "mexico-residency/",
+"motivo": "vecchio indirizzo"
+},
+"mexico-residency/new-brunswick/": {
+"visite": 0,
+"rinvio": "mexico-residency/",
+"motivo": "vecchio indirizzo"
+},
+"mexico-residency/portland/": {
+"visite": 0,
+"rinvio": "mexico-residency/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/austria/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/belgium/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/canada/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/czechia/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/finland/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/germany/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/greece/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/hungary/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/italy/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/malta/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/netherlands/": {
+"visite": 1,
+"rinvio": "moved-to/americans/",
+"motivo": "visite"
+},
+"moved-to/americans/norway/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/poland/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/romania/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/slovakia/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/americans/switzerland/": {
+"visite": 0,
+"rinvio": "moved-to/americans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/australians/canada/": {
+"visite": 0,
+"rinvio": "moved-to/australians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/australians/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/australians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/australians/germany/": {
+"visite": 0,
+"rinvio": "moved-to/australians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/australians/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/australians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/australians/spain/": {
+"visite": 0,
+"rinvio": "moved-to/australians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/australians/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/australians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/bangladeshis/austria/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/canada/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/croatia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/cyprus/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/denmark/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/finland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/france/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/germany/": {
+"visite": 1,
+"rinvio": "moved-to/bangladeshis/",
+"motivo": "visite"
+},
+"moved-to/bangladeshis/hungary/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/ireland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/lithuania/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/malta/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/netherlands/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/poland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/romania/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/bangladeshis/spain/": {
+"visite": 1,
+"rinvio": "moved-to/bangladeshis/",
+"motivo": "visite"
+},
+"moved-to/bangladeshis/sweden/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/brazilians/austria/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/belgium/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/canada/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/france/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/germany/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/italy/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/malta/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/netherlands/": {
+"visite": 1,
+"rinvio": "moved-to/brazilians/",
+"motivo": "visite"
+},
+"moved-to/brazilians/poland/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/switzerland/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/brazilians/uk/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/belgium/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/bulgaria/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/cyprus/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/czechia/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/finland/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/greece/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/hungary/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/italy/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/malta/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/norway/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/poland/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/british/switzerland/": {
+"visite": 0,
+"rinvio": "moved-to/british/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/belgium/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/italy/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/spain/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/canadians/switzerland/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/austria/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/belgium/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/canada/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/croatia/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/czechia/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/finland/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/france/": {
+"visite": 1,
+"rinvio": "moved-to/chinese/",
+"motivo": "visite"
+},
+"moved-to/chinese/germany/": {
+"visite": 1,
+"rinvio": "moved-to/chinese/",
+"motivo": "visite"
+},
+"moved-to/chinese/greece/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/hungary/": {
+"visite": 1,
+"rinvio": "moved-to/chinese/",
+"motivo": "visite"
+},
+"moved-to/chinese/ireland/": {
+"visite": 2,
+"rinvio": "moved-to/chinese/",
+"motivo": "visite"
+},
+"moved-to/chinese/italy/": {
+"visite": 1,
+"rinvio": "moved-to/chinese/",
+"motivo": "visite"
+},
+"moved-to/chinese/malta/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/norway/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/poland/": {
+"visite": 1,
+"rinvio": "moved-to/chinese/",
+"motivo": "visite"
+},
+"moved-to/chinese/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/romania/": {
+"visite": 2,
+"rinvio": "moved-to/chinese/",
+"motivo": "visite"
+},
+"moved-to/chinese/slovenia/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/chinese/switzerland/": {
+"visite": 1,
+"rinvio": "moved-to/chinese/",
+"motivo": "visite"
+},
+"moved-to/colombians/austria/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/colombians/belgium/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/colombians/canada/": {
+"visite": 0,
+"rinvio": "moved-to/colombians/",
+"motivo": "in indice fino al 4/12"
+},
+"moved-to/colombians/france/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/colombians/germany/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/colombians/italy/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/colombians/malta/": {
+"visite": 1,
+"rinvio": "moved-to/colombians/",
+"motivo": "visite"
+},
+"moved-to/colombians/netherlands/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/colombians/poland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/colombians/switzerland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/colombians/uk/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/austria/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/canada/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/croatia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/cyprus/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/france/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/greece/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/hungary/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/ireland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/netherlands/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/poland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/portugal/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/romania/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/spain/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/egyptians/sweden/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/filipinos/austria/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/belgium/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/canada/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/croatia/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/cyprus/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/czechia/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/finland/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/france/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/germany/": {
+"visite": 1,
+"rinvio": "moved-to/filipinos/",
+"motivo": "visite"
+},
+"moved-to/filipinos/greece/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/lithuania/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/malta/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/norway/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/poland/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/romania/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/slovakia/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/slovenia/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/spain/": {
+"visite": 2,
+"rinvio": "moved-to/filipinos/",
+"motivo": "visite"
+},
+"moved-to/filipinos/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/filipinos/switzerland/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/ghanaians/belgium/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/ghanaians/canada/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/ghanaians/france/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/ghanaians/netherlands/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/ghanaians/spain/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/indians/austria/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/belgium/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/bulgaria/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/croatia/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/cyprus/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/czechia/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/finland/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/france/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/greece/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/hungary/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/latvia/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/lithuania/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/luxembourg/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/malta/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/norway/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/poland/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/romania/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/slovakia/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/slovenia/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/spain/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/indians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/indians/switzerland/": {
+"visite": 1,
+"rinvio": "moved-to/indians/",
+"motivo": "visite"
+},
+"moved-to/kenyans/canada/": {
+"visite": 0,
+"rinvio": "moved-to/kenyans/",
+"motivo": "in indice fino al 4/12"
+},
+"moved-to/kenyans/hungary/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/moroccans/belgium/": {
+"visite": 1,
+"rinvio": "moved-to/moroccans/",
+"motivo": "visite"
+},
+"moved-to/moroccans/canada/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/moroccans/germany/": {
+"visite": 1,
+"rinvio": "moved-to/moroccans/",
+"motivo": "visite"
+},
+"moved-to/moroccans/lithuania/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/moroccans/netherlands/": {
+"visite": 1,
+"rinvio": "moved-to/moroccans/",
+"motivo": "visite"
+},
+"moved-to/moroccans/poland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/moroccans/portugal/": {
+"visite": 1,
+"rinvio": "moved-to/moroccans/",
+"motivo": "visite"
+},
+"moved-to/moroccans/romania/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/moroccans/sweden/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/moroccans/switzerland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/moroccans/uk/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/belgium/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/bulgaria/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/canada/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/croatia/": {
+"visite": 1,
+"rinvio": "moved-to/nepalis/",
+"motivo": "visite"
+},
+"moved-to/nepalis/cyprus/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/denmark/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/finland/": {
+"visite": 1,
+"rinvio": "moved-to/nepalis/",
+"motivo": "visite"
+},
+"moved-to/nepalis/france/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/germany/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/greece/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/italy/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/malta/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/poland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/slovakia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/slovenia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/spain/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nepalis/sweden/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/nigerians/austria/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/nigerians/canada/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/nigerians/finland/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/nigerians/france/": {
+"visite": 2,
+"rinvio": "moved-to/nigerians/",
+"motivo": "visite"
+},
+"moved-to/nigerians/hungary/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/nigerians/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/nigerians/italy/": {
+"visite": 2,
+"rinvio": "moved-to/nigerians/",
+"motivo": "visite"
+},
+"moved-to/nigerians/malta/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/nigerians/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/nigerians/poland/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/nigerians/spain/": {
+"visite": 1,
+"rinvio": "moved-to/nigerians/",
+"motivo": "visite"
+},
+"moved-to/nigerians/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/austria/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/belgium/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/canada/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/cyprus/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/denmark/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/finland/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/france/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/greece/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/hungary/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/lithuania/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/malta/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/norway/": {
+"visite": 1,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "visite"
+},
+"moved-to/pakistanis/poland/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/romania/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/pakistanis/spain/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/south-africans/canada/": {
+"visite": 0,
+"rinvio": "moved-to/south-africans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/south-africans/germany/": {
+"visite": 0,
+"rinvio": "moved-to/south-africans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/south-africans/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/south-africans/",
+"motivo": "vecchio indirizzo"
+},
+"moved-to/sri-lankans/canada/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/sri-lankans/cyprus/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/sri-lankans/denmark/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/sri-lankans/finland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/sri-lankans/france/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/sri-lankans/germany/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/sri-lankans/ireland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/sri-lankans/poland/": {
+"visite": 1,
+"rinvio": "moved-to/sri-lankans/",
+"motivo": "visite"
+},
+"moved-to/sri-lankans/sweden/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/austria/": {
+"visite": 2,
+"rinvio": "moved-to/turkish/",
+"motivo": "visite"
+},
+"moved-to/turkish/belgium/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/bulgaria/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/canada/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/croatia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/czechia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/denmark/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/finland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/greece/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/hungary/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/ireland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/italy/": {
+"visite": 1,
+"rinvio": "moved-to/turkish/",
+"motivo": "visite"
+},
+"moved-to/turkish/lithuania/": {
+"visite": 1,
+"rinvio": "moved-to/turkish/",
+"motivo": "visite"
+},
+"moved-to/turkish/malta/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/netherlands/": {
+"visite": 1,
+"rinvio": "moved-to/turkish/",
+"motivo": "visite"
+},
+"moved-to/turkish/norway/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/poland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/portugal/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/romania/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/slovenia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/spain/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/sweden/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/turkish/switzerland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/belgium/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/bulgaria/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/canada/": {
+"visite": 0,
+"rinvio": "moved-to/vietnamese/",
+"motivo": "in indice fino al 4/12"
+},
+"moved-to/vietnamese/cyprus/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/czechia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/denmark/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/finland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/france/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/greece/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/italy/": {
+"visite": 1,
+"rinvio": "moved-to/vietnamese/",
+"motivo": "visite"
+},
+"moved-to/vietnamese/netherlands/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/norway/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/poland/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/romania/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/slovakia/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/spain/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/sweden/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"moved-to/vietnamese/uk/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"nurses-abroad/kenya/": {
+"visite": 0,
+"rinvio": "nurses-abroad/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/austria/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/belgium/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/bulgaria/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/croatia/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/czech-republic/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/denmark/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/finland/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/france/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/germany/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/greece/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/hungary/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/italy/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/luxembourg/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/malta/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/netherlands/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/norway/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/poland/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/portugal/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/romania/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/slovakia/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/slovenia/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/spain/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-dubai/sweden/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/austria/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/bulgaria/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/croatia/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/czech-republic/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/denmark/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/estonia/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/finland/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/france/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/greece/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/hungary/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/iceland/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/latvia/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/lithuania/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/luxembourg/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/malta/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/netherlands/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/norway/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/poland/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/romania/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/spain/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"schengen-visa-from-uk/switzerland/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/",
+"motivo": "vecchio indirizzo"
+},
+"teach-english-abroad/south-korea/": {
+"visite": 0,
+"rinvio": null,
+"motivo": null
+},
+"thailand-dtv-visa/chicago/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/",
+"motivo": "vecchio indirizzo"
+},
+"thailand-dtv-visa/moscow/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/",
+"motivo": "vecchio indirizzo"
+},
+"thailand-dtv-visa/singapore/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/",
+"motivo": "vecchio indirizzo"
+},
+"thailand-dtv-visa/washington-dc/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/",
+"motivo": "vecchio indirizzo"
+},
+"thailand-dtv-visa/yangon/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/argentina/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/australia/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/austria/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/belgium/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/brazil/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/canada/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/chile/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/china/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/denmark/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/finland/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/france/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/germany/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/hong-kong/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/india/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/ireland/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/israel/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/italy/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/japan/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/malaysia/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/mexico/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/netherlands/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/new-zealand/": {
+"visite": 1,
+"rinvio": "top-university-visas/",
+"motivo": "visite"
+},
+"top-university-visas/countries/nigeria/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/norway/": {
+"visite": 1,
+"rinvio": "top-university-visas/",
+"motivo": "visite"
+},
+"top-university-visas/countries/russia/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/saudi-arabia/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/singapore/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/south-korea/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/spain/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/switzerland/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/taiwan/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/united-kingdom/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/countries/united-states/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/hpi-2021/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/hpi-2023/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/hpi-2024/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/aarhus-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/boston-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/city-university-of-hong-kong/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/erasmus-university-rotterdam/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/georgia-institute-of-technology/": {
+"visite": 2,
+"rinvio": "top-university-visas/",
+"motivo": "visite"
+},
+"top-university-visas/universities/ghent-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/harbin-institute-of-technology/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/imperial-college-london/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/kaist/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/king-s-college-london/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/kth-royal-institute-of-technology/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/leiden-university/": {
+"visite": 1,
+"rinvio": "top-university-visas/",
+"motivo": "visite"
+},
+"top-university-visas/universities/london-school-of-economics-and-political-science/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/lund-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/mcmaster-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/nanjing-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/ohio-state-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/pennsylvania-state-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/purdue-university-west-lafayette/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/rwth-aachen-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-college-london/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-birmingham/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-bonn/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-bristol/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-california-davis/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-cambridge/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-copenhagen/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-edinburgh/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-glasgow/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-manchester/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-maryland-college-park/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-minnesota/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-oxford/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-western-australia/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/university-of-zurich/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/uppsala-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/vanderbilt-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"top-university-visas/universities/yonsei-university/": {
+"visite": 0,
+"rinvio": "top-university-visas/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/a2-english-test-spouse-visa-extension/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "in indice fino al 4/12"
+},
+"uk-english-test/algeria/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/argentina/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/australia/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/azerbaijan/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/bahrain/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/bradford/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/cardiff/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/coventry/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/croydon/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/ecuador/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/ghana/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/kazakhstan/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/lebanon/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/leicester/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/oman/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/portugal/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/preston/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/sheffield/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/singapore/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/spain/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/stratford/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/uganda/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"uk-english-test/uzbekistan/": {
+"visite": 0,
+"rinvio": "uk-english-test/",
+"motivo": "vecchio indirizzo"
+},
+"visa-health-insurance/germany-eu-blue-card/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/",
+"motivo": "vecchio indirizzo"
+},
+"visa-health-insurance/portugal-d7-visa/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/",
+"motivo": "vecchio indirizzo"
+},
+"visa-health-insurance/portugal-d8-digital-nomad-visa/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/",
+"motivo": "vecchio indirizzo"
+},
+"visa-health-insurance/portugal-student-visa/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/",
+"motivo": "vecchio indirizzo"
+},
+"visa-health-insurance/thailand-dtv-visa/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/",
+"motivo": "vecchio indirizzo"
+},
+"visa-refusal-rates/schengen/iceland/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/",
+"motivo": "vecchio indirizzo"
+}
+}
+}

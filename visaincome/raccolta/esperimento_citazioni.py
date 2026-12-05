@@ -8,6 +8,7 @@ Uso (dalla radice del repository):
     python3 visaincome/raccolta/esperimento_citazioni.py assegna            # UNA volta (fatto il 31/10/2026): coppie e gruppi
     python3 visaincome/raccolta/esperimento_citazioni.py misura --dal 2026-11-01 --al 2026-11-30
     python3 visaincome/raccolta/esperimento_citazioni.py impronte           # solo dopo un cambio voluto dei dati (vedi il piano)
+    python3 visaincome/raccolta/esperimento_citazioni.py chiudi --dal 2026-11-01 --al 2026-12-04 --motivo "..."   # fatto il 5/12/2026
 
 Visite: API di GoatCounter (account rete-siti). La chiave in sola lettura è un segreto di rete dell'ambiente
 (host rete-siti.goatcounter.com, percorsi /api/): il sistema la aggiunge da solo alle richieste, quindi qui non c'è
@@ -221,6 +222,31 @@ def misura(args):
     print("Verdetto (piano): successo solo se 1) e 2) sono superate; 3) e 4) dicono quanto fidarsi.")
 
 
+def chiudi(args):
+    """Chiusura anticipata (5/12/2026, STUDIO-ADSENSE-RECUPERO-2026-12-05.md, azione V6): misura fino al giorno dato e scrive nel file
+    "chiuso_il" e "chiusura". Con "chiuso_il" genera.py dà il formato anche alle 36 pagine di controllo (stesso codice delle trattate)
+    e verifica.py (controllo 25) chiede il formato su tutte le 72 pagine. Le impronte dell'esperimento restano nel file come storia."""
+    d = json.loads(FILE.read_text(encoding="utf-8"))
+    if d.get("chiuso_il"):
+        raise SystemExit(f"esperimento già chiuso il {d['chiuso_il']}")
+    v = visite(args.dal, args.al)
+    giorni = (date.fromisoformat(args.al) - date.fromisoformat(args.dal)).days + 1
+    tt, tc, rapporto, diff_mese, ok = esito(d["coppie"], v, giorni)
+    bt = sum(d["pagine"][c["trattata"]]["visite_assistente"] for c in d["coppie"])
+    bc = sum(d["pagine"][controllo_di(c)]["visite_assistente"] for c in d["coppie"])
+    vinte = sum(1 for c in d["coppie"] if v.get(c["trattata"], [0, 0])[1] > v.get(controllo_di(c), [0, 0])[1])
+    pari = sum(1 for c in d["coppie"] if v.get(c["trattata"], [0, 0])[1] == v.get(controllo_di(c), [0, 0])[1])
+    d["chiuso_il"] = date.today().isoformat()
+    d["chiusura"] = {"motivo": args.motivo, "misura_dal": args.dal, "misura_al": args.al, "giorni": giorni, "host": HOST,
+                     "trattate": tt, "controllo": tc, "rapporto": round(rapporto, 2), "rapporto_linea_base": round(bt / bc, 2),
+                     "rapporto_corretto": round(rapporto / (bt / bc), 2), "differenza": tt - tc, "differenza_al_mese": round(diff_mese),
+                     "coppie_vinte": vinte, "coppie_pari": pari, "coppie_perse": len(d["coppie"]) - vinte - pari, "soglia_superata": ok,
+                     "per_pagina": {s: v.get(s, [0, 0])[1] for c in d["coppie"] for s in c["pagine"]}}
+    FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Esperimento chiuso il {d['chiuso_il']}: trattate {tt}, controllo {tc}, rapporto {rapporto:.2f}, corretto {rapporto / (bt / bc):.2f}, "
+          f"differenza {tt - tc} (≈ {diff_mese:.0f} al mese); coppie vinte {vinte}, pari {pari}, perse {len(d['coppie']) - vinte - pari}.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -232,8 +258,12 @@ def main():
     m.add_argument("--al", required=True)
     i = sp.add_parser("impronte")
     i.add_argument("--motivo", required=True)
+    k = sp.add_parser("chiudi")
+    k.add_argument("--dal", required=True)
+    k.add_argument("--al", required=True)
+    k.add_argument("--motivo", required=True)
     args = ap.parse_args()
-    {"assegna": assegna, "misura": misura, "impronte": impronte}[args.cmd](args)
+    {"assegna": assegna, "misura": misura, "impronte": impronte, "chiudi": chiudi}[args.cmd](args)
 
 
 if __name__ == "__main__":
