@@ -1,0 +1,816 @@
+{
+ "_nota": "Volumi medi mensili di ricerca su Google (Google Ads) letti con api.seodata.dev /v1/keyword il 5/12/2026, ultimo giro prima della fine del piano senza limite (13/12/2026). «frasi» è divisa per Paese (codice a due lettere). volume null = la frase non è nel database dello strumento (risposta 404: vuol dire «non in archivio», non «zero ricerche»). «dato_del» = data del dato nello strumento (può essere vecchia di mesi). «simili» = frasi vicine restituite dallo strumento con il loro volume. «gruppo»: seconda-misura-sezioni-dal-14-11 e buchi-pagine-piu-viste = inizio del titolo della pagina in «pagina» (GoatCounter 5/11-5/12/2026 per le più viste); stagione-2027* = stagione d'esame; calendario-2027 = temi con data da gennaio a giugno 2027; «-senza-anno» = stessa frase senza anno o mese, chiesta perché la forma con l'anno non era in archivio; priorita-3-universo-o-riserva = universo di parole di un sito che non l'aveva o riga RISERVA senza volume. File grezzo: nessuna pagina lo legge.",
+ "misurato_il": "2026-12-05",
+ "strumento": "api.seodata.dev /v1/keyword",
+ "ricerche_usate": 69,
+ "frasi_con_volume": 35,
+ "frasi": {
+  "ch": {
+   "alpenpässe offen": {
+    "volume": 1300,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "alpenpässe": 5400,
+     "alpenpässe schweiz": 5400,
+     "strassenzustand pässe": 880,
+     "alpenpässe wintersperre aktuell": 720,
+     "nufenenpass offen": 590,
+     "alpenpässe schweiz offen": 480,
+     "welche schweizer pässe sind offen": 390,
+     "wintersperre": 260,
+     "pässe schweiz offen karte": 210,
+     "wintersperre alpenpässe schweiz": 210
+    }
+   },
+   "col du grand saint bernard ouvert": {
+    "volume": 590,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "col du gd st bernard": 3600,
+     "col du gd st-bernard": 3600,
+     "col du grand saint bernard": 3600,
+     "col du grand saint-bernard": 3600,
+     "col du grand-saint-bernard": 3600,
+     "col du saint bernard": 2900,
+     "col saint bernard": 2900,
+     "col grand saint bernard ouverture": 590,
+     "ouverture col du grand saint bernard": 590,
+     "ouverture col grand-saint-bernard": 590
+    }
+   },
+   "furkapass offen": {
+    "volume": 1600,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 1.63,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "furkapass aktuell": 320,
+     "furkapass schweiz": 210,
+     "furkapass heute": 70,
+     "gotthardpass offen heute": 390,
+     "nufenenpass offen": 590,
+     "ist der furkapass offen": 90,
+     "furkapass": 18100,
+     "oberalppass offen": 1600,
+     "furka passhöhe": 170,
+     "sustenpass aktuell": 210
+    }
+   },
+   "grimselpass offen": {
+    "volume": 2400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "grimselpass": 14800,
+     "grimselpass aktuell": 320,
+     "grimselpass offen 2025": 260,
+     "grimsel offen": 210,
+     "ist der grimselpass offen": 170,
+     "ist grimselpass offen": 170,
+     "grimselpass offen heute": 140,
+     "öffnung grimselpass": 90,
+     "nufenenpass offen": 590,
+     "alpenpässe schweiz offen": 480
+    }
+   },
+   "großglockner hochalpenstraße geöffnet": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passi alpini aperti": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passi svizzeri aperti oggi": 320,
+     "situazione passi alpini": 210,
+     "apertura passi alpini": 170,
+     "apertura passi svizzeri": 260,
+     "passi alpini svizzeri aperti": 90,
+     "passi alpini svizzeri": 170,
+     "passi aperti in svizzera": 260,
+     "passi svizzeri aperti": 260,
+     "passo spluga aperto": 140,
+     "passo della novena aperto o chiuso": 110
+    }
+   },
+   "passi aperti oggi": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo bernina aperto": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo bernina oggi": 90,
+     "apertura passo bernina": 110,
+     "passo del bernina aperto": 110,
+     "situazione passi alpini": 210,
+     "apertura passi alpini": 170,
+     "passo bernina apertura": 110,
+     "passo bernina aperto oggi": 70,
+     "passo del bernina apertura": 70,
+     "strada del bernina": 10,
+     "passi svizzeri aperti oggi": 320
+    }
+   },
+   "passo del maloja aperto": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo maloja ora": 320,
+     "situazione passi alpini": 210,
+     "passo maloja aperto": 170,
+     "passi svizzeri aperti oggi": 320,
+     "passo maloja oggi": 170,
+     "apertura passi alpini": 170,
+     "passi alpini aperti": 170,
+     "passo maloja aperto oggi": 110,
+     "passo maloja apertura": 170,
+     "sempione passo aperto": 170
+    }
+   },
+   "passo del san bernardino aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo del sempione aperto": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo del sempione": 1300,
+     "passo sempione": 1300,
+     "sempione passo": 1300,
+     "passo sempione aperto": 170,
+     "sempione passo aperto": 170,
+     "passo del sempione viabilità": 140,
+     "passo sempione aperto oggi": 140,
+     "passo sempione viabilità": 140,
+     "passo del sempione apertura": 170,
+     "passo sempione apertura": 170
+    }
+   },
+   "passo dello stelvio aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo dello stelvio apertura": {
+    "volume": 70,
+    "gruppo": "priorita-3-universo-o-riserva-senza-anno",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo stelvio apertura": 70,
+     "apertura passo stelvio": 70,
+     "passo stelvio aperto": 70,
+     "passo dello stelvio": 1600,
+     "stelvio passo": 1900,
+     "passo di stelvio": 70,
+     "stelvio pass": 3600,
+     "passo stelvio": 1600,
+     "meteo passo dello stelvio": 170,
+     "passo dello stelvio meteo": 110
+    }
+   },
+   "passo dello stelvio apertura 2027": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo gavia aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo rombo aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo san gottardo aperto": {
+    "volume": 320,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo del san gottardo": 6600,
+     "san gottardo passo": 6600,
+     "passo san gottardo": 720,
+     "passo del gottardo": 480,
+     "tunnel san gottardo orari oggi": 480,
+     "passo del san gottardo aperto": 320,
+     "tunnel san gottardo aperto o chiuso": 260,
+     "apertura passo san gottardo": 320,
+     "tunnel san gottardo oggi": 720,
+     "passo del gottardo aperto": 110
+    }
+   },
+   "passo spluga aperto": {
+    "volume": 140,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "situazione passi alpini": 210,
+     "apertura passi alpini": 170,
+     "passi alpini aperti": 170,
+     "passi svizzeri aperti oggi": 320,
+     "passo dello spluga aperto": 140,
+     "passo dello spluga apertura": 110,
+     "passo spluga": 880,
+     "passo dello spluga": 880,
+     "passo maloja ora": 320,
+     "passo maloja aperto": 170
+    }
+   },
+   "pässe offen schweiz": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "stelvio pass open": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "stilfser joch offen": {
+    "volume": 320,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "stilfser joch pass": 3600,
+     "stilfserjoch offen": 260,
+     "stelvio pass offen": 110,
+     "stilfser joch": 5400,
+     "stilfserjoch pass": 3600,
+     "stilfserjoch": 5400,
+     "stelvio pass": 3600,
+     "stilfser joch aktuell": 50,
+     "passo stelvio": 1600,
+     "alpenpässe wintersperre aktuell": 720
+    }
+   },
+   "sustenpass offen": {
+    "volume": 1300,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "alpenpässe offen": 1300,
+     "alpenpässe wintersperre aktuell": 720,
+     "sustenpass aktuell": 210,
+     "nufenenpass offen": 590,
+     "pässe schweiz offen karte": 210,
+     "alpenpässe schweiz offen": 480,
+     "ist der gotthardpass offen": 390,
+     "welche schweizer pässe sind offen": 390,
+     "ist der sustenpass offen": 70,
+     "ist der grimselpass offen": 170
+    }
+   },
+   "timmelsjoch offen": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "timmelsjoch hochalpenstraße": 260,
+     "timmelsjoch": 1300,
+     "timmelsjoch aktuell": 30,
+     "timmelsjoch pass": 50,
+     "timmelsjoch geöffnet": 90,
+     "timmelsjoch passhöhe": 50,
+     "webcam timmelsjoch": 320,
+     "strassenzustand pässe": 880,
+     "alpenpässe wintersperre aktuell": 720,
+     "stilfser joch offen": 320
+    }
+   }
+  },
+  "de": {
+   "alpenpässe offen": {
+    "volume": 720,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "offene alpenpässe": 480,
+     "alpenpässe offen aktuell": 90,
+     "offen pässe schweiz": 320,
+     "wintersperren alpenpässe": 320,
+     "alpenpässe wintersperre": 140,
+     "alpenpässe wintersperre aktuell": 720,
+     "wintersperre alpenpässe": 320,
+     "gesperrte alpenpässe": 210,
+     "nufenenpass offen": 50,
+     "alpenpässe aktuell": 210
+    }
+   },
+   "col du grand saint bernard ouvert": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "furkapass offen": {
+    "volume": 480,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 1.21,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "furkapass aktuell": 170,
+     "furkapass schweiz": 140,
+     "offen pässe schweiz": 320,
+     "furka pass": 9900,
+     "furkapass": 9900,
+     "furka passhöhe": 140,
+     "oberalppass offen": 70,
+     "nufenenpass offen": 50,
+     "furka": 390,
+     "furkapass karte": 140
+    }
+   },
+   "grimselpass offen": {
+    "volume": 320,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "grimselpass aktuell": 90,
+     "nufenenpass offen": 50,
+     "alpenpässe schweiz offen": 90,
+     "alpenpässe offen": 720,
+     "alpenpässe wintersperre aktuell": 720,
+     "offene alpenpässe": 480,
+     "offen pässe schweiz": 320,
+     "strassenzustand pässe": 140,
+     "grimselpass schweiz": 90,
+     "ofenpass gesperrt aktuell": 90
+    }
+   },
+   "großglockner hochalpenstraße geöffnet": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passi alpini aperti": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passi aperti oggi": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo bernina aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo del maloja aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo del san bernardino aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo del sempione aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo dello stelvio aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo dello stelvio apertura": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva-senza-anno"
+   },
+   "passo dello stelvio apertura 2027": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo gavia aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo rombo aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo san gottardo aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo spluga aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "pässe offen schweiz": {
+    "volume": 320,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "offen pässe schweiz": 320,
+     "offene alpenpässe": 480,
+     "nufenenpass offen": 50,
+     "übersicht alpenpässe": 90,
+     "alpenpässe schweiz offen": 90,
+     "ofenpass gesperrt aktuell": 90,
+     "ofenpass offen": 90,
+     "alpenpässe schweiz": 1600,
+     "oberalppass offen": 70,
+     "wintersperre alpenpässe schweiz": 70
+    }
+   },
+   "stelvio pass open": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "stilfser joch offen": {
+    "volume": 1300,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "stilfser joch offen aktuell": 70,
+     "stilfserjoch offen": 1300,
+     "stilfser joch geöffnet": 140,
+     "stilfser joch öffnungszeiten": 170,
+     "stilfser joch wintersperre": 140,
+     "stelvio pass offen": 90,
+     "wintersperre stilfser joch": 70,
+     "stilfser joch aktuell befahrbar": 590,
+     "stilfserjoch wintersperre": 140,
+     "öffnungszeiten stilfserjoch": 90
+    }
+   },
+   "sustenpass offen": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "offen pässe schweiz": 320,
+     "sustenpass schweiz": 50,
+     "sustenpass": 2900,
+     "pässe offen schweiz": 320,
+     "ofenpass gesperrt aktuell": 90,
+     "ofenpass offen": 90,
+     "oberalppass offen": 70,
+     "nufenenpass offen": 50,
+     "susten passhöhe": 320,
+     "susten offen": 10
+    }
+   },
+   "timmelsjoch offen": {
+    "volume": 2400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "ist das timmelsjoch geöffnet": 90,
+     "öffnung timmelsjoch": 70,
+     "timmelsjoch aktuell": 1900,
+     "timmelsjoch geöffnet": 260,
+     "timmelsjoch offen aktuell": 70,
+     "timmelsjoch": 27100,
+     "timmelsjoch hochalpenstraße": 8100,
+     "ist das timmelsjoch aktuell befahrbar": 320,
+     "timmelsjoch aktuell befahrbar": 320,
+     "timmelsjoch öffnungszeiten": 260
+    }
+   }
+  },
+  "it": {
+   "alpenpässe offen": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "col du grand saint bernard ouvert": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "furkapass offen": {
+    "volume": 30,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "furka pass offen": 30,
+     "gotthardpass offen heute": 30,
+     "wintersperre pässe": 10,
+     "oberalppass offen": 20,
+     "gotthard pass wintersperre": 10,
+     "klausenpass wintersperre": 10,
+     "offene alpenpässe schweiz tcs": 10,
+     "pässe schweiz offen": 140,
+     "klausenpass offen": 10,
+     "alpenpässe schweiz": 320
+    }
+   },
+   "grimselpass offen": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "großglockner hochalpenstraße geöffnet": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passi alpini aperti": {
+    "volume": 590,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "situazione passi alpini": 210,
+     "apertura passi alpini": 590,
+     "transitabilità passi alpini": 390,
+     "passi aperti": 140,
+     "apertura passi svizzeri": 480,
+     "passi svizzeri aperti": 480,
+     "passi svizzeri aperti oggi": 480,
+     "apertura passi alpini 2025": 170,
+     "passo bernina aperto": 170,
+     "viabilità passi alpini": 110
+    }
+   },
+   "passi aperti oggi": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo bernina aperto": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo del bernina aperto": 170,
+     "passo bernina apertura": 170,
+     "passo bernina è aperto": 170,
+     "apertura passo bernina": 170,
+     "passi alpini aperti": 590,
+     "apertura passi alpini": 590,
+     "situazione passi alpini": 210,
+     "passi aperti": 140,
+     "apertura passo forcola 2025": 110,
+     "passo bernina aperto oggi": 110
+    }
+   },
+   "passo del maloja aperto": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo maloja aperto": 140,
+     "maloja passo aperto": 170,
+     "apertura passo maloja": 140,
+     "passo maloja apertura": 140,
+     "passo maloja aperto oggi": 140,
+     "maloja pass aperto": 70,
+     "passi alpini aperti": 590,
+     "situazione passi alpini": 210,
+     "passi aperti": 140,
+     "apertura passi alpini": 590
+    }
+   },
+   "passo del san bernardino aperto": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo del sempione aperto": {
+    "volume": 390,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "sempione passo aperto": 390,
+     "passo del sempione aperto oggi": 110,
+     "passo sempione aperto": 390,
+     "passo del sempione apertura": 390,
+     "passo sempione apertura": 390,
+     "passo del sempione aperto o chiuso oggi": 70,
+     "apertura passo sempione": 390,
+     "passo del sempione chiuso oggi": 260,
+     "passo del sempione viabilità": 320,
+     "passo sempione viabilità": 320
+    }
+   },
+   "passo dello stelvio aperto": {
+    "volume": 1300,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo stelvio aperto": 1600,
+     "passo dello stelvio aperto oggi": 110,
+     "passo dello stelvio è aperto": 1300,
+     "apertura passo stelvio": 1300,
+     "viabilità passo stelvio oggi": 90,
+     "apertura passo dello stelvio": 1300,
+     "passo stelvio apertura": 1300,
+     "viabilita passo dello stelvio": 110,
+     "viabilità passo dello stelvio oggi": 110,
+     "passo dello stelvio apertura": 1300
+    }
+   },
+   "passo dello stelvio apertura": {
+    "volume": 1300,
+    "gruppo": "priorita-3-universo-o-riserva-senza-anno",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "apertura passo dello stelvio": 1300,
+     "passo stelvio apertura": 1300,
+     "apertura passo stelvio": 1300,
+     "passo dello stelvio apertura 2025": 320,
+     "passo stelvio aperto": 1600,
+     "passo dello stelvio aperto": 1300,
+     "apertura stelvio 2025": 260,
+     "passo dello stelvio aperto oggi": 110,
+     "quando apre il passo dello stelvio": 90,
+     "apertura passo stelvio 2025": 320
+    }
+   },
+   "passo dello stelvio apertura 2027": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "passo gavia aperto": {
+    "volume": 880,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo gavia è aperto": 880,
+     "apertura passo gavia": 880,
+     "passo gavia apertura": 880,
+     "passo del gavia apertura": 880,
+     "apertura passo gavia 2025": 480,
+     "passo gavia apertura 2025": 110,
+     "apertura passi alpini 2025": 170,
+     "apertura passi alpini": 590,
+     "passi alpini aperti": 590,
+     "situazione passi alpini": 210
+    }
+   },
+   "passo rombo aperto": {
+    "volume": 140,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo del rombo apertura": 140,
+     "passo rombo apertura": 140,
+     "passo rombo": 4400,
+     "passo del rombo": 4400,
+     "passo rombo oggi": 110,
+     "passo del rombo pedaggio": 90,
+     "passo rombo pedaggio": 90,
+     "timmelsjoch": 5400,
+     "timmelsjoch pass": 140,
+     "passo dello stelvio chiusura invernale": 140
+    }
+   },
+   "passo san gottardo aperto": {
+    "volume": 210,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.06,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo del san gottardo aperto": 210,
+     "passo san gottardo apertura": 210,
+     "passo del san gottardo apertura": 210,
+     "san gottardo passo apertura": 210,
+     "tunnel san gottardo oggi": 590,
+     "apertura passo san gottardo": 210,
+     "traffico gottardo": 1900,
+     "gottardo passo": 880,
+     "tunnel san gottardo orari oggi": 480,
+     "galleria san gottardo oggi": 260
+    }
+   },
+   "passo spluga aperto": {
+    "volume": 480,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "passo dello spluga aperto": 480,
+     "passo dello spluga apertura": 480,
+     "passo spluga apertura": 390,
+     "passo spluga aperto oggi": 110,
+     "apertura passo spluga": 480,
+     "apertura passo dello spluga": 390,
+     "passi alpini aperti": 590,
+     "transitabilità passi alpini": 390,
+     "passo bernina aperto": 170,
+     "passo bernina apertura": 170
+    }
+   },
+   "pässe offen schweiz": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "stelvio pass open": {
+    "volume": 90,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "stelvio pass": 5400,
+     "passo stelvio aperto": 1600,
+     "apertura passo dello stelvio": 1300,
+     "apertura passo stelvio": 1300,
+     "passo dello stelvio aperto": 1300,
+     "passo dello stelvio apertura": 1300,
+     "passo stelvio apertura": 1300,
+     "passo dello stelvio aperto oggi": 110,
+     "viabilità passo stelvio oggi": 90,
+     "passo stelvio oggi": 1600
+    }
+   },
+   "stilfser joch offen": {
+    "volume": 320,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "stilfserjoch offen": 320,
+     "stilfser joch aktuell befahrbar": 70,
+     "stilfser joch aktuell": 170,
+     "stilfserjoch aktuell": 170,
+     "stilfser joch geöffnet": 140,
+     "strassenzustand pässe": 90,
+     "stilfser joch passstraße": 90,
+     "grödner joch offen": 320,
+     "penser joch offen": 260,
+     "penser joch aktuell": 140
+    }
+   },
+   "sustenpass offen": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "timmelsjoch offen": {
+    "volume": 260,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "timmelsjoch aktuell befahrbar": 90,
+     "timmelsjoch öffnungszeiten": 90,
+     "timmelsjoch wintersperre": 110,
+     "timmelsjoch: wintersperre": 110,
+     "timmelsjoch geöffnet": 70,
+     "timmelsjoch aktuell": 480,
+     "timmelsjoch gesperrt aktuell": 140,
+     "timmelsjoch passhöhe": 140,
+     "timmelsjoch gefährlich": 110,
+     "timmelsjoch maut": 390
+    }
+   }
+  }
+ }
+}

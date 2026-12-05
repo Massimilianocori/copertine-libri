@@ -1,0 +1,6037 @@
+{
+ "_nota": "Volumi medi mensili di ricerca su Google (Google Ads) letti con api.seodata.dev /v1/keyword il 5/12/2026, ultimo giro prima della fine del piano senza limite (13/12/2026). «frasi» è divisa per Paese (codice a due lettere). volume null = la frase non è nel database dello strumento (risposta 404: vuol dire «non in archivio», non «zero ricerche»). «dato_del» = data del dato nello strumento (può essere vecchia di mesi). «simili» = frasi vicine restituite dallo strumento con il loro volume. «gruppo»: seconda-misura-sezioni-dal-14-11 e buchi-pagine-piu-viste = inizio del titolo della pagina in «pagina» (GoatCounter 5/11-5/12/2026 per le più viste); stagione-2027* = stagione d'esame; calendario-2027 = temi con data da gennaio a giugno 2027; «-senza-anno» = stessa frase senza anno o mese, chiesta perché la forma con l'anno non era in archivio; priorita-3-universo-o-riserva = universo di parole di un sito che non l'aveva o riga RISERVA senza volume. File grezzo: nessuna pagina lo legge.",
+ "misurato_il": "2026-12-05",
+ "strumento": "api.seodata.dev /v1/keyword",
+ "ricerche_usate": 1032,
+ "frasi_con_volume": 119,
+ "frasi": {
+  "ar": {
+   "certificado b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "certificado b1 italiano ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cils b1 ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana": {
+    "volume": 40500,
+    "gruppo": "stagione-2027-spagnolo-senza-anno",
+    "cpc": 0.69,
+    "competition": 0.55,
+    "dato_del": "2026-10-18",
+    "simili": {
+     "ciudadania italiana": 40500,
+     "ciudadania italiana hoy": 590,
+     "como sacar la ciudadania italiana": 480,
+     "como sacar la ciudadanía italiana": 480,
+     "como hacer ciudadania italiana": 390,
+     "como tramitar ciudadania italiana": 390,
+     "trámite ciudadanía italiana": 390,
+     "ciudadania italiana argentina": 260,
+     "tramitar ciudadania italiana": 260,
+     "tramitar ciudadanía italiana": 260
+    }
+   },
+   "ciudadanía italiana 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana nueva ley": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana por matrimonio": {
+    "volume": 880,
+    "gruppo": "stagione-2027-spagnolo",
+    "cpc": 0.2,
+    "competition": 0.6,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "ciudadania italiana por matrimonio": 880,
+     "permiso de residencia por matrimonio con ciudadano italiano": 90,
+     "ciudadania por matrimonio italiana": 880,
+     "ciudadanía por matrimonio italia": 110,
+     "ciudadania por matrimonio italia": 110,
+     "nacionalidad por matrimonio": 110,
+     "ciudadania italiana por matrimonio en argentina": 110,
+     "ciudadanía italiana por matrimonio en argentina": 110,
+     "ciudadania por matrimonio": 90,
+     "ciudadanía por matrimonio": 90
+    }
+   },
+   "ciudadanía italiana por matrimonio examen b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana por matrimonio requisitos": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "curso italiano b1 ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cuánto cuesta el examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "dante alighieri examen plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "donde rendir examen b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen b1 ciudadanía italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen b1 italiano": {
+    "volume": 140,
+    "gruppo": "stagione-2027-spagnolo",
+    "cpc": 0.25,
+    "competition": 0.39,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "b1 italiano examen": 140,
+     "italiano b1": 90,
+     "italiano nivel b1": 110,
+     "nivel b1 italiano": 90,
+     "examen b1 italiano ejemplo": 90,
+     "italiano niveles": 90
+    }
+   },
+   "examen b1 italiano ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen celi fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "examen celi fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils argentina": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils b1 pdf": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils buenos aires": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen de ciudadanía italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen de italiano b1 online": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen de italiano para ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen plida argentina": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen plida fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "examen plida fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "fechas examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "fechas examen cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "inscripción examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "modelo examen cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "nivel b1 italiano": {
+    "volume": 90,
+    "gruppo": "stagione-2027-spagnolo",
+    "cpc": 0.43,
+    "competition": 0.82,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italiano nivel b1": 110,
+     "examen b1 italiano ejemplo": 90,
+     "b1 italiano examen": 140,
+     "examen b1 italiano": 140,
+     "italiano b1": 90,
+     "niveles de italiano": 210
+    }
+   },
+   "plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "plida fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "plida fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "resultados cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   }
+  },
+  "au": {
+   "cils exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese-senza-anno"
+   },
+   "cils exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship by marriage": {
+    "volume": 110,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 0,
+    "competition": 0.03,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italian citizenship through marriage": 110,
+     "italy citizenship by marriage": 110,
+     "italian citizenship by marriage australia": 50,
+     "italian citizenship by marriage documents needed": 10,
+     "italian citizenship": 720,
+     "get italian citizenship": 110,
+     "applying for italian citizenship": 90,
+     "how to become an italian citizen": 70,
+     "citizenship with marriage": 50,
+     "getting italian citizenship": 30
+    }
+   },
+   "italian citizenship language test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   }
+  },
+  "br": {
+   "celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "certificado b1 italiano": {
+    "volume": 170,
+    "gruppo": "stagione-2027-portoghese",
+    "cpc": 0.62,
+    "competition": 0.64,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "nivel b1 italiano": 170,
+     "prova b1 italiano": 170,
+     "italiano nivel b1": 170,
+     "certificado b1 italiano online": 40,
+     "prova b1 italiano pdf": 210,
+     "certificado cidadania italiana": 260,
+     "simulado prova b1 italiano": 140,
+     "celi": 5400,
+     "nivel b1": 210
+    }
+   },
+   "certificado b1 italiano cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "certificação italiano b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana": {
+    "volume": 27100,
+    "gruppo": "stagione-2027-portoghese-senza-anno",
+    "cpc": 4.51,
+    "competition": 0.71,
+    "dato_del": "2026-10-17",
+    "simili": {
+     "italiano cidadania": 74000,
+     "empresa de cidadania italiana": 170,
+     "italiana cidadania": 27100,
+     "quem tem direito cidadania italiana": 1900,
+     "quem tem direito a cidadania italiana": 720,
+     "quem pode tirar cidadania italiana": 210,
+     "empresas cidadania italiana": 170,
+     "italia cidadania": 27100,
+     "nacionalidade italiana": 12100,
+     "tirar cidadania italiana": 590
+    }
+   },
+   "cidadania italiana 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana nova lei": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana por casamento": {
+    "volume": 1600,
+    "gruppo": "stagione-2027-portoghese",
+    "cpc": 1.13,
+    "competition": 0.53,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "cidadania italiana por matrimonio": 210,
+     "cidadania italiana casamento": 1600,
+     "cidadania italiana conjuge": 590,
+     "cidadania italiana para cônjuge": 590,
+     "casamento na italia cidadania": 1600,
+     "cidadania por casamento italiana": 1600,
+     "cidadania italiana cônjuge": 590,
+     "cidadania italiana para conjuge": 590,
+     "meu marido tem cidadania italiana eu tenho direito": 140,
+     "tenho cidadania italiana meu marido tem direito": 110
+    }
+   },
+   "cidadania italiana por casamento prova b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana por casamento requisitos": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cils b1 cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "curso italiano b1 cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "datas cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese-senza-anno"
+   },
+   "datas cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "exame b1 cidadania italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "exame celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "exame cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "exame plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "inscrição cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "modelo prova cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "nível b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "onde fazer prova b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova b1 italiano": {
+    "volume": 170,
+    "gruppo": "stagione-2027-portoghese",
+    "cpc": 0.29,
+    "competition": 0.34,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "certificado b1 italiano": 170,
+     "nivel b1 italiano": 170,
+     "prova b1 italiano pdf": 210,
+     "italiano nivel b1": 170,
+     "simulado prova b1 italiano": 140,
+     "cils b1 cittadinanza": 210,
+     "certificado b1 italiano online": 40,
+     "italiana modelo": 880,
+     "italiano b1 pdf": 10
+    }
+   },
+   "prova b1 italiano cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova b1 italiano online": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils brasil": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils são paulo": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova de cidadania italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova de italiano para cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "quanto custa a prova cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "resultado cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "simulado cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   }
+  },
+  "ca": {
+   "cils exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese-senza-anno"
+   },
+   "cils exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam": {
+    "volume": 10,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 0,
+    "competition": 0.21,
+    "dato_del": "2026-12-05",
+    "simili": {}
+   },
+   "italian citizenship by marriage": {
+    "volume": 140,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 1.98,
+    "competition": 0.06,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italian citizenship marriage": 140,
+     "italian citizenship": 1300,
+     "italy citizenship by marriage": 110,
+     "italian dual citizenship": 170,
+     "italian citizenship by descent": 1300,
+     "italy citizenship": 1300,
+     "italy citizenship by descent": 1000,
+     "how to get the italian citizenship": 590,
+     "italian citizenship law": 390,
+     "dual italian citizenship": 170
+    }
+   },
+   "italian citizenship language test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   }
+  },
+  "es": {
+   "certificado b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "certificado b1 italiano ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cils b1 ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana": {
+    "volume": 3600,
+    "gruppo": "stagione-2027-spagnolo-senza-anno",
+    "cpc": 2.49,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "nacionalidad italiana": 320,
+     "ciudadania italiana": 3600,
+     "nacionalidad italiana por descendencia": 140,
+     "ciudadano italiano": 10,
+     "requisitos para obtener ciudadania italiana": 10,
+     "ciudadania italiana argentina": 140,
+     "ciudadanía italiana argentina": 140,
+     "tramitacion ciudadania italiana": 20,
+     "abuelo italiano": 720,
+     "nacionalidad en italiano": 260
+    }
+   },
+   "ciudadanía italiana 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana nueva ley": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana por matrimonio": {
+    "volume": 110,
+    "gruppo": "stagione-2027-spagnolo",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "ciudadania italiana por matrimonio": 110,
+     "nacionalidad italiana por matrimonio": 110,
+     "soggiorno": 260
+    }
+   },
+   "ciudadanía italiana por matrimonio examen b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana por matrimonio requisitos": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "curso italiano b1 ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cuánto cuesta el examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "dante alighieri examen plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "donde rendir examen b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen b1 ciudadanía italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen b1 italiano": {
+    "volume": 170,
+    "gruppo": "stagione-2027-spagnolo",
+    "cpc": 1.22,
+    "competition": 0.07,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "b1 italiano examen": 170,
+     "b1 italiano": 260,
+     "nivel de italiano": 140,
+     "italiano b1": 110,
+     "examenes italiano b1": 210,
+     "test italiano b1": 20,
+     "examen italiano": 140,
+     "niveles de italiano": 140,
+     "test italiano": 110,
+     "examen italiano a2": 110
+    }
+   },
+   "examen b1 italiano ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen celi fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "examen celi fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils argentina": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils b1 pdf": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils buenos aires": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen de ciudadanía italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen de italiano b1 online": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen de italiano para ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen plida argentina": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen plida fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "examen plida fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "fechas examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "fechas examen cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "inscripción examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "modelo examen cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "nivel b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "plida fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "plida fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "resultados cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   }
+  },
+  "gb": {
+   "b1 citizenship exam results": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/b1-exam-results/"
+   },
+   "b1 exam dates in italy": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/b1-exam-dates/"
+   },
+   "b1 italian certificate": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "carta di soggiorno requirements": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/carta-di-soggiorno-requirements/"
+   },
+   "celi 2 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi b1 citizenship exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/celi/"
+   },
+   "celi b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ente/celi/"
+   },
+   "celi b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi exam sample": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cert.it b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ente/certit/"
+   },
+   "cert.it b1 exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/cert-it/"
+   },
+   "cert.it exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ente/cils/"
+   },
+   "cils b1 cittadinanza exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/cils/"
+   },
+   "cils b1 cittadinanza exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese-senza-anno"
+   },
+   "cils b1 cittadinanza exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils b1 practice test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils b1 sample exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam cost": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam london": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam new york": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam online": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam registration": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam results": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam uk": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam usa": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils or plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils sample test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils vs celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "family reunification italy": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/family-reunification-income/"
+   },
+   "how hard is italian b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "how much is the b1 citizenship exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/b1-exam-cost/"
+   },
+   "how to apply for italian citizenship by residence": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/apply-italian-citizenship-by-residence/"
+   },
+   "income requirement for italian citizenship": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/income-requirement-italian-citizenship/"
+   },
+   "italian b1 citizenship exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/"
+   },
+   "italian b1 citizenship practice test": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/b1-practice-test/"
+   },
+   "italian b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam cost": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese-senza-anno"
+   },
+   "italian b1 exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam for citizenship": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/italian-b1-exam-for-citizenship/"
+   },
+   "italian b1 exam in usa": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam london": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 level": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 practice test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 test": {
+    "volume": 170,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 6.88,
+    "competition": 0.23,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "b1 italian test": 170,
+     "b1 italian": 70,
+     "b1 level italian": 70,
+     "level b1 italian": 70,
+     "italian language test b1": 170,
+     "italian level b1": 70,
+     "italian b1 test example": 70,
+     "cils": 320,
+     "italian exam": 260,
+     "cils italian": 90
+    }
+   },
+   "italian b1 test online": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship": {
+    "volume": 1600,
+    "gruppo": "stagione-2027-inglese-senza-anno",
+    "cpc": 2.15,
+    "competition": 0.17,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "applying for italian citizenship in italy": 320,
+     "apply for italian citizenship": 320,
+     "apply for italian citizenship in italy": 320,
+     "applying for italian citizenship": 260,
+     "citizenship in italian": 1600,
+     "requirements for italian citizenship": 170,
+     "apply for italian citizenship online": 90,
+     "obtain an italian passport": 140,
+     "how to become an italian citizen": 70,
+     "how to get italian citizenship": 480
+    }
+   },
+   "italian citizenship 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship b1 requirement": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship by descent": {
+    "volume": 880,
+    "gruppo": "stagione-2027-inglese-senza-anno",
+    "cpc": 3.04,
+    "competition": 0.51,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "jure sanguinis italy": 70,
+     "documents needed for italian citizenship by descent": 90,
+     "apply for italian passport by descent uk": 70,
+     "italian passport by descent": 110,
+     "applying for italian citizenship in italy": 320,
+     "applying for italian citizenship": 260,
+     "apply for italian citizenship online uk": 70,
+     "italy citizenship by descent": 880,
+     "italian citizenship descent": 590,
+     "citizenship by descent italy": 880
+    }
+   },
+   "italian citizenship by descent 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship by descent new law": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship by marriage": {
+    "volume": 390,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 2.68,
+    "competition": 0.09,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "italian passport by marriage": 70,
+     "italian citizenship through marriage": 70,
+     "italy marriage citizenship": 390,
+     "italy citizenship by marriage": 70,
+     "citizenship in italian": 1600,
+     "italian citizenship by marriage uk": 40,
+     "applying for italian citizenship in italy": 320,
+     "apply for italian citizenship online": 90,
+     "apply for italian citizenship online uk": 70,
+     "apply for italian citizenship": 320
+    }
+   },
+   "italian citizenship by marriage b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship by marriage language requirement": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship income requirement": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship language test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian language certification": {
+    "volume": 70,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 6.36,
+    "competition": 0.39,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "certification of italian as a foreign language": 70,
+     "cils italian": 90,
+     "italian language certificate": 90,
+     "cils": 320,
+     "italian exams": 260,
+     "italian exam": 260,
+     "b1 italian test": 170,
+     "b1 italian": 70,
+     "level b1 italian": 70,
+     "celi": 390
+    }
+   },
+   "italian language exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian language test exemptions": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/language-test-exemptions/"
+   },
+   "italian language test for citizenship": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian proficiency test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italy citizenship application fee": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida b1 exam for citizenship": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/plida/"
+   },
+   "plida b1 per la cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ente/plida/"
+   },
+   "plida b1 sample test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam london": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam usa": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "where to take italian b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   }
+  },
+  "it": {
+   "accordo di integrazione test": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "ascolto b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/ascolto/"
+   },
+   "assegno sociale": {
+    "volume": 8100,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0.03,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "reddito assegno sociale": 210,
+     "requisiti assegno sociale": 2400,
+     "pensione assegno sociale": 210,
+     "pensione sociale": 18100,
+     "pensione sociale requisiti": 6600,
+     "importo pensione sociale": 5400,
+     "pensione sociale importi": 5400,
+     "assegno sociale requisiti": 2400,
+     "requisiti per assegno sociale": 2400,
+     "assegno sociale reddito": 210
+    }
+   },
+   "assegno sociale 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "assegno unico 2027 stranieri": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "assegno unico stranieri": {
+    "volume": 90,
+    "gruppo": "calendario-2027-senza-anno",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "assegno unico per stranieri": 210,
+     "assegno unico permesso di soggiorno scaduto": 170,
+     "assegno unico permesso di soggiorno": 70,
+     "bonus per extracomunitari": 90,
+     "assegni unico universale": 8100,
+     "assegno unico universale": 6600,
+     "assegno unico a chi spetta": 1300,
+     "auu": 1000,
+     "assegno unico e universale": 880,
+     "assegno unico requisiti": 880
+    }
+   },
+   "bonus stranieri": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "bonus stranieri 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "calendario celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "calendario celi 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "calendario cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "calendario cert it 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "calendario cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "calendario cert.it 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "calendario certit": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "calendario certit 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "calendario cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "calendario cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "calendario plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "calendario plida 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "carta di soggiorno": {
+    "volume": 4400,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/carta-di-soggiorno/",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-25",
+    "simili": {
+     "carta soggiorno stranieri": 110,
+     "carta de soggiorno": 110,
+     "carta di soggiorno italy": 110,
+     "carta soggiorno per stranieri": 110,
+     "carta soggiorno": 4400,
+     "carta di soggiorno per stranieri": 110,
+     "richiesta carta di soggiorno": 110,
+     "carta di soggiorno italia": 90,
+     "carta soggiorno requisiti": 720,
+     "permesso di soggiorno o carta di soggiorno": 480
+    }
+   },
+   "carta di soggiorno ue lungo periodo 2027 reddito": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "carta di soggiorno ue lungo periodo reddito": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "celi": {
+    "volume": 1600,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0.89,
+    "competition": 0.01,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "esame celi": 260,
+     "esami celi": 260,
+     "celi certificazione": 110,
+     "celi esame": 260,
+     "celi esami": 260,
+     "celi perugia": 110,
+     "certificazione celi": 70,
+     "celi risultati": 320,
+     "risultati esame b1 cittadinanza italiana perugia": 170,
+     "risultati celi": 320
+    }
+   },
+   "celi 2 e celi 2 i": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/celi-2/"
+   },
+   "celi 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi a2": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi a2 carta di soggiorno": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi aprile 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 ascolto": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 cittadinanza": {
+    "volume": 110,
+    "gruppo": "stagione-2027",
+    "cpc": 0.06,
+    "competition": 0.06,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "celi 2 b1 prove d'esame": 110,
+     "prove esame celi b1 cittadinanza": 210,
+     "certificazione celi": 70,
+     "certificazione b1 italiano": 320,
+     "esame b1 italiano per cittadinanza": 720,
+     "esame cittadinanza italiana": 390,
+     "certificato b1 italiano": 320,
+     "certificato di lingua italiana b1 per cittadinanza": 210,
+     "celi b1 prove d'esame pdf": 170,
+     "risultati esame b1 cittadinanza italiana perugia": 170
+    }
+   },
+   "celi b1 cittadinanza 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 costo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 date": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "celi b1 date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 difficile": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 esempi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 orale": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 pdf": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 produzione scritta": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 prove d'esame": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b1 punteggio": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi b2": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi date": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi date esami": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "celi date esami 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi giugno 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "celi iscrizione 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi maggio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi marzo 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi non superato": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi per cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi punteggio minimo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi risultati": {
+    "volume": 320,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "risultati celi": 320,
+     "risultati esami celi": 260,
+     "celi b1 cittadinanza risultati": 480,
+     "risultati esame b1 cittadinanza italiana perugia": 170,
+     "www cvcl it risultati": 880,
+     "esame celi": 260,
+     "cvcl area riservata ai candidati": 140,
+     "www cvcl it risultati 2025": 480,
+     "www cvcl it area riservata ai candidati": 390,
+     "celi esami": 260
+    }
+   },
+   "celi risultati dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi scadenza iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "celi sedi d'esame": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert it 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert it b1 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it b1 date": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert it b1 date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it date": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it date esami": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert it date esami 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert it iscrizione 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it risultati": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert it risultati dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert it scadenza iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert.it 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it a2": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it a2 carta di soggiorno": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it aprile 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 ascolto": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 cittadinanza 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 costo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 date": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert.it b1 date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 difficile": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 esempi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 esempio d'esame": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/certit/"
+   },
+   "cert.it b1 online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 orale": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 pdf": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 produzione scritta": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 prove d'esame": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b1 punteggio": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it b2": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it date": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it date esami": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert.it date esami 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it giugno 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert.it iscrizione 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it maggio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it marzo 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it non superato": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it per cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it punteggio minimo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it risultati": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cert.it risultati dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it scadenza iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cert.it sedi d'esame": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certificato b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certificato b1 italiano": {
+    "volume": 320,
+    "gruppo": "stagione-2027",
+    "cpc": 0.84,
+    "competition": 0.12,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "certificato b1 italiano per cittadinanza": 170,
+     "certificato di lingua italiana b1 per cittadinanza": 210,
+     "certificazione b1 italiano per cittadinanza": 170,
+     "esame b1 italiano per cittadinanza": 720,
+     "test italiano b1 per cittadinanza": 260,
+     "esame lingua italiana per cittadinanza": 170,
+     "test lingua italiana b1 per cittadinanza dove farlo": 480,
+     "esame cittadinanza italiana": 390,
+     "esame per cittadinanza italiana": 390,
+     "esame b1 italiano": 320
+    }
+   },
+   "certificato celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certificato celi b1": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/dopo-esame/celi/"
+   },
+   "certificato cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certificato cert.it b1 roma tre": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/dopo-esame/cert-it/"
+   },
+   "certificato cils": {
+    "volume": 140,
+    "gruppo": "stagione-2027",
+    "cpc": 0.49,
+    "competition": 0.03,
+    "dato_del": "2026-11-14",
+    "simili": {
+     "certificazione cils": 110,
+     "cils": 1900,
+     "cils universita di siena": 140,
+     "cils certificazione": 110,
+     "esame cils": 260,
+     "cils siena": 170,
+     "università di siena cils": 140,
+     "cils-unistrasi": 320,
+     "unistrasi cils": 320,
+     "cils esame": 260
+    }
+   },
+   "certificato cils b1": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/dopo-esame/cils/"
+   },
+   "certificato plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certificato plida b1": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/dopo-esame/plida/"
+   },
+   "certificazione b1 italiano": {
+    "volume": 320,
+    "gruppo": "stagione-2027",
+    "cpc": 0.88,
+    "competition": 0.09,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "certificato b1 italiano": 320,
+     "esame lingua italiana b1": 110,
+     "certificato b1 italiano per cittadinanza online": 70,
+     "esame di lingua italiana b1 per cittadinanza": 90,
+     "test lingua italiana b1 per cittadinanza": 90,
+     "certificazione b1 italiano per cittadinanza": 170,
+     "test lingua italiana b1 per cittadinanza online": 1300,
+     "esame b1 italiano per cittadinanza": 720,
+     "b1 di italiano": 320,
+     "esame italiano per cittadinanza": 260
+    }
+   },
+   "certificazione italiano b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "certit 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "certit b1 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit b1 date": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "certit b1 date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit date": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit date esami": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "certit date esami 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "certit iscrizione 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit risultati": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "certit risultati dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "certit scadenza iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cetățenie italiană și examenul b1": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/ro/"
+   },
+   "cils": {
+    "volume": 1900,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/confronto/",
+    "cpc": 1.73,
+    "competition": 0.04,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "certificazione cils": 110,
+     "certificato cils": 140,
+     "università di siena cils": 140,
+     "esame cils": 260,
+     "cils siena": 170,
+     "esami cils": 170,
+     "cils universita di siena": 140,
+     "cils certificazione": 110,
+     "cils esame": 260,
+     "università per stranieri di siena risultati esami cils": 110
+    }
+   },
+   "cils 18": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cils 18 febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils 3": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cils 3 dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils a2": {
+    "volume": 170,
+    "gruppo": "stagione-2027",
+    "cpc": 1.38,
+    "competition": 0.36,
+    "dato_del": "2026-11-14",
+    "simili": {
+     "cils a2 prove d'esame pdf": 210,
+     "esami a2": 170,
+     "esami di italiano per stranieri": 210,
+     "esami di lingua italiana": 210,
+     "test italiano a2 esempio": 110,
+     "italian test a2": 1600,
+     "italiano a2 test": 1600,
+     "esame italiano a2": 1300,
+     "simulazione test cittadinanza italiana b1 pdf": 1000,
+     "test italiano b1 online gratis": 1000
+    }
+   },
+   "cils a2 carta di soggiorno": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils aprile 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1": {
+    "volume": 260,
+    "gruppo": "stagione-2027",
+    "cpc": 1.17,
+    "competition": 0.41,
+    "dato_del": "2026-10-15",
+    "simili": {
+     "cils b1 cittadinanza": 1000,
+     "esame cils b1 cittadinanza": 260,
+     "sedi esami cils b1 cittadinanza": 110,
+     "esame b1 cittadinanza": 390,
+     "cils esame": 260,
+     "esame b1 per cittadinanza": 110,
+     "b1 cittadinanza": 320,
+     "esame b1 italiano": 320,
+     "esempio esame cils b1 cittadinanza": 260,
+     "unistrasi cils b1 cittadinanza": 210
+    }
+   },
+   "cils b1 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 ascolto": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 cittadinanza": {
+    "volume": 1000,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/cils/",
+    "cpc": 1.45,
+    "competition": 0.26,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "cils b1": 260,
+     "esame cils b1 cittadinanza": 260,
+     "esame b1 cittadinanza": 390,
+     "esami b1 cittadinanza": 390,
+     "b1 cittadinanza": 320,
+     "certificazione b1 italiano per cittadinanza": 170,
+     "test b1 cittadinanza": 140,
+     "esame b1 per cittadinanza": 110,
+     "sedi esami cils b1 cittadinanza": 110,
+     "esame b1 italiano per cittadinanza": 720
+    }
+   },
+   "cils b1 cittadinanza 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 costo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 date": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cils b1 date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 difficile": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 esempi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 orale": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 pdf": {
+    "volume": 40,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0.22,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "cils b1 prove d'esame pdf": 320,
+     "esempi di prove di esame cils b1": 140,
+     "cils b1 cittadinanza prove d'esame": 110,
+     "percorso cils b1 cittadinanza pdf": 90,
+     "italiano b1 pdf": 40
+    }
+   },
+   "cils b1 produzione scritta": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 prove d'esame": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 punteggio": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils b1 standard": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/cils-b1-standard/"
+   },
+   "cils b2": {
+    "volume": 320,
+    "gruppo": "stagione-2027",
+    "cpc": 1.67,
+    "competition": 0.34,
+    "dato_del": "2026-11-14",
+    "simili": {
+     "cils esame": 260,
+     "esame cils": 260,
+     "esami cils": 170,
+     "esame b2 italiano per cittadinanza": 110,
+     "cils": 1900,
+     "cils b1": 260,
+     "cils b2 prove d'esame pdf": 210,
+     "https online unistrasi it riscils asp": 2900,
+     "cils b1 cittadinanza": 1000,
+     "online unistrasi": 590
+    }
+   },
+   "cils date": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils date esami": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cils date esami 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils dicembre 2026 risultati": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils giugno 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "cils iscrizione 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils maggio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils marzo 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils non superato": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils per cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils punteggio minimo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils risultati": {
+    "volume": 1900,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "risultati cils": 1900,
+     "esame cils risultati": 880,
+     "cils risultati esame": 90,
+     "risultati esame cils": 880,
+     "risultati esami cils": 880,
+     "risultati esami cils b1 cittadinanza": 480,
+     "università per stranieri di siena risultati esami cils": 110,
+     "https online unistrasi it risultati": 480,
+     "https online unistrasi it riscils asp": 2900,
+     "online unistrasi it riscils asp": 590
+    }
+   },
+   "cils risultati dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils scadenza iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cils sedi d'esame": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cittadinanza italiana": {
+    "volume": 110000,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 2.24,
+    "competition": 0.01,
+    "dato_del": "2026-11-25",
+    "simili": {
+     "italiana cittadinanza": 170,
+     "cittadinanza": 27100,
+     "cittadinanza italiana per stranieri": 5400,
+     "italia cittadinanza": 170,
+     "richiesta cittadinanza italiana": 4400,
+     "la cittadinanza italiana": 590,
+     "la cittadinanza": 390,
+     "come si ottiene cittadinanza italiana": 720,
+     "cittadinanza in italia": 590,
+     "cittadino italiano": 590
+    }
+   },
+   "cittadinanza italiana 10 anni di residenza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cittadinanza italiana 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cittadinanza italiana novità": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "cittadinanza italiana novità 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "cittadinanza italiana per matrimonio": {
+    "volume": 5400,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cittadinanza-per-matrimonio/",
+    "cpc": 1.53,
+    "competition": 0.12,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "cittadinanza per matrimonio": 1600,
+     "domanda cittadinanza per matrimonio": 260,
+     "matrimonio cittadinanza italiana": 5400,
+     "matrimonio per cittadinanza italiana": 5400,
+     "cittadinanza matrimonio": 1600,
+     "richiesta cittadinanza italiana matrimonio": 590,
+     "domanda cittadinanza italiana per matrimonio": 170,
+     "domanda di cittadinanza italiana per matrimonio": 170,
+     "richiesta di cittadinanza per matrimonio": 140,
+     "richiesta cittadinanza italiana per matrimonio": 590
+    }
+   },
+   "cittadinanza italiana tempi di attesa": {
+    "volume": 140,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0.05,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "cittadinanza italiana tempo di attesa": 140,
+     "cittadinanza italiana i tempi di attesa": 140,
+     "tempi di attesa per cittadinanza italiana": 140,
+     "tempi di attesa per la cittadinanza italiana": 140,
+     "cittadinanza italiana tempi": 260,
+     "cittadinanza italiana per residenza tempi di attesa": 210,
+     "tempi di attesa cittadinanza italiana per residenza": 210,
+     "tempo per cittadinanza italiana": 260,
+     "tempi cittadinanza italiana": 110,
+     "tempistiche cittadinanza italiana": 90
+    }
+   },
+   "cittadinanza per residenza requisiti": {
+    "volume": 110,
+    "gruppo": "stagione-2027",
+    "cpc": 0.68,
+    "competition": 0.13,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "requisiti cittadinanza per residenza": 110,
+     "cittadinanza italiana per residenza": 1900,
+     "requisiti cittadinanza italiana per residenza": 320,
+     "cittadinanza italiana residenza": 1900,
+     "cittadinanza residenza": 590,
+     "cittadinanza italiana per residenza requisiti": 320,
+     "cittadinanza e residenza": 590,
+     "cittadinanza per residenza": 590,
+     "domanda cittadinanza per residenza": 210,
+     "domanda per cittadinanza italiana per residenza": 170
+    }
+   },
+   "cittadinanza prefettura di ancona": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/ancona/"
+   },
+   "cittadinanza prefettura di bergamo": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/bergamo/"
+   },
+   "cittadinanza prefettura di bologna": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/bologna/"
+   },
+   "cittadinanza prefettura di brescia": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/brescia/"
+   },
+   "cittadinanza prefettura di catania": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/catania/"
+   },
+   "cittadinanza prefettura di cuneo": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/cuneo/"
+   },
+   "cittadinanza prefettura di firenze": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/firenze/"
+   },
+   "cittadinanza prefettura di lecco": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/lecco/"
+   },
+   "cittadinanza prefettura di milano": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/milano/"
+   },
+   "cittadinanza prefettura di palermo": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/palermo/"
+   },
+   "cittadinanza prefettura di parma": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/parma/"
+   },
+   "cittadinanza prefettura di pavia": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/pavia/"
+   },
+   "cittadinanza prefettura di prato": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/prato/"
+   },
+   "cittadinanza prefettura di rimini": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/rimini/"
+   },
+   "cittadinanza prefettura di roma": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/roma/"
+   },
+   "cittadinanza prefettura di treviso": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/treviso/"
+   },
+   "cittadinanza prefettura di udine": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/udine/"
+   },
+   "cittadinanza prefettura di varese": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/varese/"
+   },
+   "cittadinanza prefettura di venezia": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/venezia/"
+   },
+   "cittadinanza prefettura di verona": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/verona/"
+   },
+   "click day": {
+    "volume": 2900,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "day click": 1600,
+     "click day significato": 140,
+     "clickday": 2900,
+     "click day inail": 320,
+     "click day guru": 110,
+     "click day oggi": 170,
+     "cliccabando": 110,
+     "cos'è il click day": 90,
+     "click day flussi 2025": 1600,
+     "decreto flussi 2025 open date": 1600
+    }
+   },
+   "click day 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "come iscriversi celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "come iscriversi cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "come iscriversi cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "come iscriversi certit": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "come iscriversi cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "come iscriversi plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "contributo cittadinanza 250 euro": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "corso b1 cittadinanza online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "corso celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "corso cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "corso cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "corso italiano b1 gratuito": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "corso plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "costo cittadinanza italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "costo cittadinanza italiana 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "costo esame celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "costo esame cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "costo esame cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "costo esame plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cpia": {
+    "volume": 18100,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/",
+    "cpc": 2.25,
+    "competition": 0.04,
+    "dato_del": "2026-11-14",
+    "simili": {
+     "centro provinciale per l'istruzione degli adulti": 1900,
+     "centro provinciale istruzione adulti": 1900,
+     "cpia centro provinciale per l'istruzione degli adulti": 390,
+     "centro provinciale di istruzione per gli adulti": 210,
+     "corso cpia": 90,
+     "corsi cpia": 90,
+     "cpia vicino a me": 880,
+     "cpia1": 590,
+     "centro provinciale istruzione adulti sede amministrativa": 110,
+     "centri provinciali istruzione adulti": 1900
+    }
+   },
+   "cpia 1 brescia": {
+    "volume": 4400,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/brescia-1/",
+    "cpc": 1.03,
+    "competition": 0.04,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia brescia": 720,
+     "cpia 1 brescia iscrizione online": 110,
+     "cpia 1": 1300,
+     "scuole di brescia": 720,
+     "cpia1": 590,
+     "istituto comprensivo centro 1 brescia": 390,
+     "ic centro 1 brescia": 320,
+     "istruzione brescia": 170,
+     "cpa1": 110,
+     "ovest 1 brescia": 110
+    }
+   },
+   "cpia 2 torino": {
+    "volume": 1600,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/torino-2/",
+    "cpc": 3.17,
+    "competition": 0.06,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia2 torino": 210,
+     "cpia torino": 880,
+     "cpia1 torino": 2400,
+     "cpia 1 torino": 720,
+     "cpia 3 torino": 590,
+     "cpia 5 torino": 480,
+     "cpa torino": 210,
+     "cpia5 torino": 480,
+     "cpia torino sedi": 170,
+     "via domodossola 54 torino": 260
+    }
+   },
+   "cpia esame b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cpia ferrara": {
+    "volume": 1900,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/ferrara/",
+    "cpc": 1.58,
+    "competition": 0.04,
+    "dato_del": "2026-11-20",
+    "simili": {}
+   },
+   "cpia iscrizioni": {
+    "volume": 90,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0,
+    "competition": 0.04,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia iscrizione": 90,
+     "cpia iscrizioni online": 320,
+     "iscrizione cpia": 210,
+     "iscrizioni cpia": 210,
+     "cpia iscrizione online": 140,
+     "licenza media online gratis": 90,
+     "terza media per stranieri online": 90,
+     "cpia milano iscrizione online": 260,
+     "cpia 5 milano iscrizioni": 140
+    }
+   },
+   "cpia iscrizioni 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "cpia milano": {
+    "volume": 2900,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/milano-5/",
+    "cpc": 4.41,
+    "competition": 0.01,
+    "dato_del": "2026-11-14",
+    "simili": {
+     "cpia milano vicino a me": 260,
+     "cpia 5 pontano provincial center for adult education": 1900,
+     "cpia 5 milano": 1000,
+     "cpia 5": 390,
+     "cpia milano sedi": 210,
+     "via pontano 43 milano": 260,
+     "cpia vicino a me": 880,
+     "cpia2 milano": 590,
+     "cpa di milano": 260,
+     "cpa milano": 260
+    }
+   },
+   "cpia modena": {
+    "volume": 1600,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/modena/",
+    "cpc": 3.19,
+    "competition": 0.09,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia 1 modena": 210,
+     "cpia1 modena": 110,
+     "cpia carpi": 210,
+     "cpia sassuolo": 110,
+     "cpia modena iscrizione online": 210,
+     "cpia verona": 5400,
+     "cpia catania 1": 1000,
+     "cpia reggio emilia": 480,
+     "cpia vignola": 140,
+     "www cpia 1 modena edu it": 90
+    }
+   },
+   "cpia novara": {
+    "volume": 1900,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/novara/",
+    "cpc": 3.73,
+    "competition": 0.15,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia 1 novara": 110,
+     "istruzione novara": 390,
+     "cpia borgomanero": 110,
+     "cpia novara test prefettura": 90,
+     "scuole serali novara": 90
+    }
+   },
+   "cpia padova": {
+    "volume": 1900,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/padova/",
+    "cpc": 0,
+    "competition": 0.01,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia padova iscrizioni online": 90,
+     "cpia monselice": 140,
+     "cpia": 18100,
+     "centri provinciali istruzione adulti": 1900,
+     "centro provinciale istruzione adulti": 1900,
+     "centro provinciale per l'istruzione degli adulti": 1900,
+     "cpia como centro provinciale per l'istruzione degli adulti": 480,
+     "cpia centro provinciale per l'istruzione degli adulti": 390,
+     "scuole per adulti": 390,
+     "centro provinciale di istruzione per gli adulti": 210
+    }
+   },
+   "cpia parma": {
+    "volume": 1300,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/parma/",
+    "cpc": 3.81,
+    "competition": 0.04,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia parma iscrizione": 110,
+     "cpia": 18100,
+     "si cpia": 110
+    }
+   },
+   "cpia rovigo": {
+    "volume": 1000,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/rovigo/",
+    "cpc": 2.45,
+    "competition": 0.03,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia pordenone": 720,
+     "cpia belluno": 590,
+     "cpia verona": 5400,
+     "istruzione rovigo": 880,
+     "cpia crotone": 480,
+     "cpia di verona": 390
+    }
+   },
+   "cpia savona": {
+    "volume": 1000,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/savona/",
+    "cpc": 0,
+    "competition": 0.03,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "istruzione savona": 880
+    }
+   },
+   "cpia verona": {
+    "volume": 5400,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/verona/",
+    "cpc": 2.52,
+    "competition": 0.1,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia di verona": 390,
+     "cpia modena": 1600,
+     "cpia catania 1": 1000,
+     "cpia reggio emilia": 480,
+     "cpia san bonifacio": 110,
+     "cpia verona borgo roma": 90,
+     "usp modena": 40500,
+     "usr siracusa": 40500,
+     "ravenna usp": 18100,
+     "usp ravenna": 18100
+    }
+   },
+   "cpia vicenza": {
+    "volume": 1600,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/cpia/vicenza/",
+    "cpc": 3.15,
+    "competition": 0.09,
+    "dato_del": "2026-11-20",
+    "simili": {
+     "cpia vicenza est": 140,
+     "cpia vicenza online": 110,
+     "cpia bassano del grappa": 90,
+     "cpia schio": 170,
+     "cpia vicenza iscrizione": 140,
+     "corsi per adulti vicenza": 110,
+     "cpia vicenza ovest": 110,
+     "via palemone 20 vicenza": 70
+    }
+   },
+   "date celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "date celi 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "date cert it 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "date cert.it 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date certit": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "date certit 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "date cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date esame b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "date esame b1 cittadinanza 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date esami celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date esami cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date esami cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date esami certit": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date esami cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date esami plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "date plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "date plida 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "decreto flussi": {
+    "volume": 14800,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/decreto-flussi-click-day/",
+    "cpc": 0.56,
+    "competition": 0.03,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "immigrazione flussi": 170,
+     "decreto flussi migratori": 110,
+     "decreto di flussi": 9900,
+     "procedure flussi": 590,
+     "decreto flussi domanda": 210,
+     "decreto flussi come funziona": 110,
+     "ministero dell'interno flussi": 1300,
+     "ministero interno decreto flussi": 390,
+     "ministero interno flussi": 260,
+     "decreto flussi cos'è": 210
+    }
+   },
+   "decreto flussi 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "decreto flussi 2027 click day date": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "decreto flussi 2027 date": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "decreto flussi click day date": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "decreto flussi date": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "ditals": {
+    "volume": 1000,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 1.91,
+    "competition": 0.15,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "dital": 5400,
+     "ditals certificazione": 390,
+     "certificazione ditals": 390,
+     "ditals esame": 110,
+     "ditals esami": 110,
+     "esame ditals": 110,
+     "ditals siena": 170,
+     "esami ditals": 90,
+     "certificazione insegnamento italiano per stranieri": 170,
+     "certificazione per insegnare italiano agli stranieri": 170
+    }
+   },
+   "ditals 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "documenti ricongiungimento familiare": {
+    "volume": 1300,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ricongiungimento-familiare-documenti/",
+    "cpc": 0.46,
+    "competition": 0.07,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "ricongiungimento familiare documenti necessari": 110,
+     "ricongiungimento familiare documenti": 1300,
+     "documenti per ricongiungimento familiare": 1600,
+     "documenti per il ricongiungimento familiare": 1600,
+     "documenti per ricongiungimento familiare pdf": 110,
+     "documenti necessari per ricongiungimento familiare": 110,
+     "modello s3 per ricongiungimento familiare": 880,
+     "domanda per ricongiungimento familiare": 320,
+     "s3 ricongiungimento": 260,
+     "modulo s3 ricongiungimento familiare pdf": 210
+    }
+   },
+   "domanda di cittadinanza": {
+    "volume": 1600,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/cittadinanza/",
+    "cpc": 2.34,
+    "competition": 0.06,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "domanda di cittadinanza italiana": 260,
+     "domanda cittadinanza": 2900,
+     "richiesta per la cittadinanza italiana": 4400,
+     "richiesta di cittadinanza italiana": 210,
+     "cittadinanza domanda": 2900,
+     "domanda cittadinanza italiana": 1600,
+     "richiesta di cittadinanza": 1300,
+     "richiedere cittadinanza italiana": 880,
+     "per richiedere cittadinanza italiana": 210,
+     "richieste di cittadinanza italiana": 170
+    }
+   },
+   "dopo l'esame b1": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/dopo-esame/"
+   },
+   "emersione": {
+    "volume": 390,
+    "gruppo": "calendario-2027-senza-anno",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "emersione significato": 260,
+     "domanda di emersione": 140
+    }
+   },
+   "emersione 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "esame a2 carta di soggiorno": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame a2 italiano esempio": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza": {
+    "volume": 390,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/come-funziona/",
+    "cpc": 0.25,
+    "competition": 0.09,
+    "dato_del": "2026-11-12",
+    "simili": {
+     "esami b1 cittadinanza": 390,
+     "esame b1 per cittadinanza": 110,
+     "esame b1 italiano per cittadinanza": 720,
+     "certificazione b1 italiano per cittadinanza": 170,
+     "iscrizione esame b1 per cittadinanza": 140,
+     "b1 cittadinanza": 320,
+     "esame italiano per cittadinanza": 260,
+     "test b1 cittadinanza": 140,
+     "esame cittadinanza italiana": 390,
+     "esame per cittadinanza italiana": 390
+    }
+   },
+   "esame b1 cittadinanza 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza a bari": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/bari/"
+   },
+   "esame b1 cittadinanza a belluno": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/belluno/"
+   },
+   "esame b1 cittadinanza a bergamo": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/bergamo/"
+   },
+   "esame b1 cittadinanza a bologna": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/bologna/"
+   },
+   "esame b1 cittadinanza a bolzano": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/bolzano/"
+   },
+   "esame b1 cittadinanza a brescia": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/brescia/"
+   },
+   "esame b1 cittadinanza a brindisi": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/brindisi/"
+   },
+   "esame b1 cittadinanza a busto arsizio": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/busto-arsizio/"
+   },
+   "esame b1 cittadinanza a cagliari": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/cagliari/"
+   },
+   "esame b1 cittadinanza a campobasso": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/campobasso/"
+   },
+   "esame b1 cittadinanza a caserta": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/caserta/"
+   },
+   "esame b1 cittadinanza a catania": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/catania/"
+   },
+   "esame b1 cittadinanza a chieti": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/chieti/"
+   },
+   "esame b1 cittadinanza a como": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/como/"
+   },
+   "esame b1 cittadinanza a cosenza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/cosenza/"
+   },
+   "esame b1 cittadinanza a crema": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/crema/"
+   },
+   "esame b1 cittadinanza a cremona": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/cremona/"
+   },
+   "esame b1 cittadinanza a cuneo": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/cuneo/"
+   },
+   "esame b1 cittadinanza a ferrara": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/ferrara/"
+   },
+   "esame b1 cittadinanza a firenze": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/firenze/"
+   },
+   "esame b1 cittadinanza a foggia": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/foggia/"
+   },
+   "esame b1 cittadinanza a forlì": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/forli/"
+   },
+   "esame b1 cittadinanza a frosinone": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/frosinone/"
+   },
+   "esame b1 cittadinanza a genova": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/genova/"
+   },
+   "esame b1 cittadinanza a grosseto": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/grosseto/"
+   },
+   "esame b1 cittadinanza a isernia": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/isernia/"
+   },
+   "esame b1 cittadinanza a l'aquila": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/l-aquila/"
+   },
+   "esame b1 cittadinanza a la spezia": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/la-spezia/"
+   },
+   "esame b1 cittadinanza a lecce": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/lecce/"
+   },
+   "esame b1 cittadinanza a lecco": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/lecco/"
+   },
+   "esame b1 cittadinanza a livorno": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/livorno/"
+   },
+   "esame b1 cittadinanza a lodi": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/lodi/"
+   },
+   "esame b1 cittadinanza a lucca": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/lucca/"
+   },
+   "esame b1 cittadinanza a macerata": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/macerata/"
+   },
+   "esame b1 cittadinanza a mantova": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/mantova/"
+   },
+   "esame b1 cittadinanza a massa": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/massa/"
+   },
+   "esame b1 cittadinanza a messina": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/messina/"
+   },
+   "esame b1 cittadinanza a milano": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/milano/"
+   },
+   "esame b1 cittadinanza a modena": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/modena/"
+   },
+   "esame b1 cittadinanza a monza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/monza/"
+   },
+   "esame b1 cittadinanza a napoli": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/napoli/"
+   },
+   "esame b1 cittadinanza a novara": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/novara/"
+   },
+   "esame b1 cittadinanza a padova": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/padova/"
+   },
+   "esame b1 cittadinanza a palermo": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/palermo/"
+   },
+   "esame b1 cittadinanza a parma": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/parma/"
+   },
+   "esame b1 cittadinanza a pavia": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/pavia/"
+   },
+   "esame b1 cittadinanza a perugia": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/perugia/"
+   },
+   "esame b1 cittadinanza a pesaro": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/pesaro/"
+   },
+   "esame b1 cittadinanza a pescara": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/pescara/"
+   },
+   "esame b1 cittadinanza a piacenza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/piacenza/"
+   },
+   "esame b1 cittadinanza a pisa": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/pisa/"
+   },
+   "esame b1 cittadinanza a pordenone": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/pordenone/"
+   },
+   "esame b1 cittadinanza a potenza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/potenza/"
+   },
+   "esame b1 cittadinanza a prato": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/prato/"
+   },
+   "esame b1 cittadinanza a ragusa": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/ragusa/"
+   },
+   "esame b1 cittadinanza a ravenna": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/ravenna/"
+   },
+   "esame b1 cittadinanza a reggio emilia": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/reggio-emilia/"
+   },
+   "esame b1 cittadinanza a rimini": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/rimini/"
+   },
+   "esame b1 cittadinanza a roma": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/roma/"
+   },
+   "esame b1 cittadinanza a rovigo": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/rovigo/"
+   },
+   "esame b1 cittadinanza a salerno": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/salerno/"
+   },
+   "esame b1 cittadinanza a sassari": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/sassari/"
+   },
+   "esame b1 cittadinanza a savona": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/savona/"
+   },
+   "esame b1 cittadinanza a siena": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/siena/"
+   },
+   "esame b1 cittadinanza a siracusa": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/siracusa/"
+   },
+   "esame b1 cittadinanza a taranto": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/taranto/"
+   },
+   "esame b1 cittadinanza a terni": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/terni/"
+   },
+   "esame b1 cittadinanza a torino": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/torino/"
+   },
+   "esame b1 cittadinanza a trapani": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/trapani/"
+   },
+   "esame b1 cittadinanza a trento": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/trento/"
+   },
+   "esame b1 cittadinanza a treviglio": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/treviglio/"
+   },
+   "esame b1 cittadinanza a treviso": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/treviso/"
+   },
+   "esame b1 cittadinanza a trieste": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/trieste/"
+   },
+   "esame b1 cittadinanza a udine": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/udine/"
+   },
+   "esame b1 cittadinanza a varese": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/varese/"
+   },
+   "esame b1 cittadinanza a venezia": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/venezia/"
+   },
+   "esame b1 cittadinanza a verona": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/verona/"
+   },
+   "esame b1 cittadinanza a vicenza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/vicenza/"
+   },
+   "esame b1 cittadinanza a viterbo": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/viterbo/"
+   },
+   "esame b1 cittadinanza ad alessandria": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/alessandria/"
+   },
+   "esame b1 cittadinanza ad ancona": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/ancona/"
+   },
+   "esame b1 cittadinanza ad arezzo": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/arezzo/"
+   },
+   "esame b1 cittadinanza ad arzignano": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/arzignano/"
+   },
+   "esame b1 cittadinanza ad ascoli piceno": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/ascoli-piceno/"
+   },
+   "esame b1 cittadinanza ad asti": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/asti/"
+   },
+   "esame b1 cittadinanza ad avellino": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/avellino/"
+   },
+   "esame b1 cittadinanza aprile 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza chi è esonerato": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza cosenza": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/citta/cosenza/"
+   },
+   "esame b1 cittadinanza costo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza date": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza difficile": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza dove farlo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza esempi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza firenze": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/citta/firenze/"
+   },
+   "esame b1 cittadinanza gennaio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza giugno 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza gratis": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza libro pdf": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza maggio 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "esame b1 cittadinanza marzo 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza milano": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "esame b1 cittadinanza milano 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza non superato": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza pdf": {
+    "volume": 10,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0.29,
+    "dato_del": "2026-12-05",
+    "simili": {}
+   },
+   "esame b1 cittadinanza quanto dura": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza reggio calabria": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/citta/reggio-calabria/"
+   },
+   "esame b1 cittadinanza risultati": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza roma": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "esame b1 cittadinanza roma 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 cittadinanza simulazione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame b1 non superato": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/dopo-esame/non-superato/"
+   },
+   "esame b1 online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame celi": {
+    "volume": 260,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0.03,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "celi": 1600,
+     "celi certificazione": 110,
+     "esami celi": 260,
+     "celi esame": 260,
+     "celi esami": 260,
+     "certificazione celi": 70,
+     "celi perugia": 110,
+     "celi risultati": 320,
+     "risultati esame b1 cittadinanza italiana perugia": 170,
+     "risultati celi": 320
+    }
+   },
+   "esame celi b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame cert.it b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame cils": {
+    "volume": 260,
+    "gruppo": "stagione-2027",
+    "cpc": 2.59,
+    "competition": 0.05,
+    "dato_del": "2026-11-25",
+    "simili": {
+     "esami cils": 170,
+     "cils esame": 260,
+     "certificazione cils": 110,
+     "università di siena cils": 140,
+     "cils": 1900,
+     "certificato cils": 140,
+     "cils certificazione": 110,
+     "iscrizioni cils": 210,
+     "unistrasi cils b1 cittadinanza": 210,
+     "cils siena": 170
+    }
+   },
+   "esame cils b1 cittadinanza": {
+    "volume": 260,
+    "gruppo": "stagione-2027",
+    "cpc": 0.33,
+    "competition": 0.15,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "b1 cittadinanza": 320,
+     "cils b1 cittadinanza": 1000,
+     "esami b1 cittadinanza": 390,
+     "esame b1 cittadinanza": 390,
+     "cils b1": 260,
+     "test b1 cittadinanza": 140,
+     "esame b1 per cittadinanza": 110,
+     "iscrizione esame b1 per cittadinanza": 140,
+     "esami cils b1": 110,
+     "sedi esami cils b1 cittadinanza": 110
+    }
+   },
+   "esame cittadinanza italiana domande": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame di italiano per stranieri": {
+    "volume": 210,
+    "gruppo": "stagione-2027",
+    "cpc": 0.19,
+    "competition": 0.07,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "esame italiano per stranieri": 210,
+     "esame di lingua italiana": 210,
+     "esami di italiano per stranieri": 210,
+     "test di italiano per stranieri": 260,
+     "test italiano per stranieri": 260,
+     "test italiano stranieri": 260,
+     "test di lingua italiana": 1000,
+     "test lingua italiana": 1000,
+     "test italiano a2 per carta di soggiorno": 590,
+     "esami lingua italiana": 210
+    }
+   },
+   "esame italiano a1": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/a1/"
+   },
+   "esame italiano a2": {
+    "volume": 1300,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/a2/",
+    "cpc": 1.08,
+    "competition": 0.04,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "livello a2 test lingua italiana per stranieri esempio": 140,
+     "a2 test italiano": 1900,
+     "esami a2 italiano": 880,
+     "test di lingua italiana livello a2 online": 140,
+     "test a2 italiano": 1900,
+     "test lingua italiana per stranieri esempio": 110,
+     "test italiano a2": 1600,
+     "test italiano a2 esempio": 110,
+     "test italiano a2 fac simile": 110,
+     "test italiano a2 fac-simile": 110
+    }
+   },
+   "esame italiano a2 online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame italiano b1": {
+    "volume": 110,
+    "gruppo": "stagione-2027",
+    "cpc": 6.58,
+    "competition": 0.09,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "test italiano livello b1": 90,
+     "esame b1 italiano": 320,
+     "test italiano b1 per cittadinanza": 260,
+     "examen b1 italiano": 140,
+     "esame b1 italiano per cittadinanza": 720,
+     "test lingua italiana b1 per cittadinanza online": 1300,
+     "test b1 italiano cittadinanza online": 210,
+     "test italiano b1": 210,
+     "certificazione b1 italiano per cittadinanza": 170,
+     "esame lingua italiana b1": 110
+    }
+   },
+   "esame italiano b2": {
+    "volume": 210,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/b2/",
+    "cpc": 8.7,
+    "competition": 0.06,
+    "dato_del": "2026-11-15",
+    "simili": {
+     "esame b2 italiano": 210,
+     "test b2 italiano": 320,
+     "b2 italiano": 170,
+     "test italiano b2": 260,
+     "italiano b2": 140,
+     "italiano livello b2": 140,
+     "livello b2 italiano": 140,
+     "livello italiano b2": 140,
+     "b2 italian test": 320,
+     "italian b2 test": 320
+    }
+   },
+   "esame italiano c1": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/c1/"
+   },
+   "esame italiano c2": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/c2/"
+   },
+   "esame italiano cittadinanza": {
+    "volume": 20,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0.27,
+    "dato_del": "2026-12-05",
+    "simili": {}
+   },
+   "esame plida": {
+    "volume": 210,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "plida esame": 210,
+     "plida esami": 210,
+     "plida b1": 140,
+     "plida esami 2025": 140,
+     "plida": 880,
+     "plida b1 cittadinanza": 170,
+     "esame plida b1 esercizi": 170,
+     "plida dante alighieri": 110,
+     "plida b2": 90,
+     "plida b1 pdf": 90
+    }
+   },
+   "esame plida b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esame terza media cpia": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "esame terza media cpia 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "esempi celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esempi cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esempi cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esempi plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esempio esame celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esempio esame celi b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/celi/"
+   },
+   "esempio esame cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esempio esame cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esempio esame plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "esonero test di italiano": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esonero-test-italiano/"
+   },
+   "idoneità alloggiativa": {
+    "volume": 8100,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/idoneita-alloggiativa/",
+    "cpc": 1.03,
+    "competition": 0.04,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "idoneità alloggiativa online": 880,
+     "richiesta idoneità alloggiativa": 480,
+     "attestato idoneità alloggiativa": 210,
+     "certificato idoneità alloggiativa": 1900,
+     "certificato di idoneità alloggiativa online": 210,
+     "idoneità alloggiativa richiesta online": 210,
+     "certificato di idoneità alloggiativa": 1900,
+     "idoneità abitativa": 390,
+     "certificato di idoneità abitativa": 140,
+     "certificato di idoneità alloggiativa rilasciato dal comune": 110
+    }
+   },
+   "iscrizione celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione cert it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione certit": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione certit b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione esame b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/iscrizione/"
+   },
+   "iscrizione esame celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione esame cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione esame cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione esame certit": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione esame cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione esame plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizione plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "iscrizioni cpia": {
+    "volume": 210,
+    "gruppo": "calendario-2027-senza-anno",
+    "cpc": 4.02,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "iscrizione cpia": 210,
+     "cpia iscrizioni online": 320,
+     "cpia iscrizione online": 140,
+     "cpia modena iscrizione online": 210,
+     "cpia iscrizione": 90,
+     "cpia iscrizioni": 90,
+     "cpia padova iscrizioni online": 90,
+     "iscrizioni online": 2900,
+     "cpia milano iscrizione online": 260,
+     "cpia 5 milano iscrizioni": 140
+    }
+   },
+   "iscrizioni cpia 2027/2028": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "iscrizioni scuola": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "iscrizioni scuola 2027/28": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "isee": {
+    "volume": 90500,
+    "gruppo": "calendario-2027-senza-anno",
+    "cpc": 0.36,
+    "competition": 0.02,
+    "dato_del": "2026-10-12",
+    "simili": {
+     "modello isee": 2400,
+     "certificato isee": 390,
+     "richiedere isee": 390,
+     "isee italia": 320,
+     "isee cos'e": 260,
+     "isee calcolo": 14800,
+     "isee cos'è": 4400,
+     "attestato isee": 2900,
+     "dichiarazioni isee": 1600,
+     "isee richiesta": 1600
+    }
+   },
+   "isee 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "kit postale permesso di soggiorno costo": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "kit postale permesso di soggiorno costo 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "legge di bilancio 2027 cittadinanza": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "legge di bilancio cittadinanza": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "libro celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "libro cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "libro cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "libro esame b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "libro plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "modele de examen b1 pentru cetățenia italiană": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/ro/modele-examen-b1/"
+   },
+   "nuova legge cittadinanza": {
+    "volume": 170,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0.41,
+    "competition": 0.02,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "nuova legge per la cittadinanza italiana": 140,
+     "nuova legge sulla cittadinanza": 170,
+     "nuova legge cittadinanza italiana 2025": 880,
+     "nuova legge per cittadinanza italiana": 210,
+     "nuova legge sulla cittadinanza italiana": 210,
+     "nuove regole cittadinanza italiana": 210,
+     "legge cittadinanza italiana 2025": 110,
+     "riforma cittadinanza": 210,
+     "nuovo decreto cittadinanza italiana": 140,
+     "riforma cittadinanza italiana": 140
+    }
+   },
+   "nuova legge cittadinanza 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "pagina non trovata": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/404.html/"
+   },
+   "permesso di soggiorno": {
+    "volume": 823000,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 1.13,
+    "competition": 0.01,
+    "dato_del": "2026-10-13",
+    "simili": {
+     "permesso di soggiorno pronto": 27100,
+     "permesso di": 720,
+     "soggiorno permesso": 260,
+     "permiso de soggiorno": 14800,
+     "permesso soggiorno": 12100,
+     "permesso": 8100,
+     "permesso di soggiorno stato": 4400,
+     "permesso online": 880,
+     "informazioni permesso di soggiorno": 110,
+     "permesso di soggiorno informazioni": 110
+    }
+   },
+   "permesso di soggiorno 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "permesso di soggiorno novità": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "permesso di soggiorno novità 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "permesso di soggiorno per motivi familiari e coesione": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/permesso-soggiorno-motivi-familiari/"
+   },
+   "plida": {
+    "volume": 880,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0.76,
+    "competition": 0.01,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "plida dante alighieri": 110,
+     "esame plida": 210,
+     "plida esame": 210,
+     "plida esami": 210,
+     "plida b1": 140,
+     "plida b2": 90,
+     "plida b1 cittadinanza": 170,
+     "plida esami 2025": 140,
+     "plida piacenza": 170,
+     "società dante alighieri milano": 140
+    }
+   },
+   "plida 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida a2": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida a2 carta di soggiorno": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida aprile 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1": {
+    "volume": 140,
+    "gruppo": "stagione-2027",
+    "cpc": 0.08,
+    "competition": 0.26,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "esame plida": 210,
+     "plida esame": 210,
+     "plida esami": 210,
+     "plida b1 cittadinanza": 170,
+     "esame plida b1 esercizi": 170,
+     "plida esami 2025": 140,
+     "plida dante alighieri": 110,
+     "plida": 880,
+     "plida b1 pdf": 90,
+     "plida b2": 90
+    }
+   },
+   "plida b1 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 ascolto": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 cittadinanza": {
+    "volume": 170,
+    "gruppo": "stagione-2027",
+    "cpc": 5.34,
+    "competition": 0.17,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "plida esame": 210,
+     "plida b1": 140,
+     "esame plida": 210,
+     "plida esami": 210,
+     "esame plida b1 esercizi": 170,
+     "plida esami 2025": 140,
+     "plida dante alighieri": 110,
+     "plida": 880,
+     "plida verona": 170,
+     "plida b2": 90
+    }
+   },
+   "plida b1 cittadinanza 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 costo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 date": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "plida b1 date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 difficile": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 esempi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 esempio": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/plida/"
+   },
+   "plida b1 online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 orale": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 pdf": {
+    "volume": 90,
+    "gruppo": "stagione-2027",
+    "cpc": 0.02,
+    "competition": 0.13,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "esame plida b1 esercizi": 170,
+     "plida b1": 140,
+     "plida esami 2025": 140,
+     "plida esami": 210,
+     "esame plida": 210,
+     "plida esame": 210,
+     "plida b1 cittadinanza": 170
+    }
+   },
+   "plida b1 produzione scritta": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 prove d'esame": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b1 punteggio": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida b2": {
+    "volume": 90,
+    "gruppo": "stagione-2027",
+    "cpc": 0.08,
+    "competition": 0.06,
+    "dato_del": "2026-11-15",
+    "simili": {
+     "plida": 880,
+     "esame plida": 210,
+     "plida esame": 210,
+     "plida esami": 210,
+     "plida b1": 140,
+     "plida b1 cittadinanza": 170,
+     "plida esami 2025": 140,
+     "plida dante alighieri": 110,
+     "esame plida b1 esercizi": 170,
+     "plida verona": 170
+    }
+   },
+   "plida date": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida date 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida date esami": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "plida date esami 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida giugno 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "plida iscrizione 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida maggio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida marzo 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida non superato": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida per cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida punteggio minimo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida risultati": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "plida risultati dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida scadenza iscrizione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "plida sedi d'esame": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "pratica di cittadinanza": {
+    "volume": 5400,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/pratica-cittadinanza/",
+    "cpc": 0.98,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "pratiche cittadinanza": 5400,
+     "pratica cittadinanza": 4400,
+     "cittadinanza italiana stato pratica": 260,
+     "cittadinanza italiana richiesta": 5400,
+     "cittadinanza italiana richiesta online": 390,
+     "consultare cittadinanza": 210,
+     "la mia pratica cittadinanza": 110,
+     "stato richiesta cittadinanza": 110,
+     "cittadinanza online pratica": 90,
+     "controllo cittadinanza": 8100
+    }
+   },
+   "prenotazione test italiano prefettura": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prossimo esame b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prossimo esame celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prossimo esame cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prossimo esame cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prossimo esame certit": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prossimo esame cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prossimo esame plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prova b1 cittadinanza online gratis": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/prova-b1-online/"
+   },
+   "prova orale b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/prova-orale/"
+   },
+   "prova scritta esame b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/prova-scritta/"
+   },
+   "prove celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prove cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prove cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "prove plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "quando escono i risultati celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "quando escono i risultati cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "quando escono i risultati cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "quando escono i risultati plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "quanto costa l'esame b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/costo/"
+   },
+   "reddito cittadinanza italiana": {
+    "volume": 170,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "reddito per cittadinanza italiana": 590,
+     "reddito per cittadinanza": 260,
+     "reddito per la cittadinanza italiana": 260,
+     "redditi cittadinanza italiana": 170,
+     "redditi per cittadinanza italiana": 590,
+     "reddito per cittadinanza italiana 2025": 260,
+     "cittadinanza italiana reddito": 260,
+     "reddito minimo cittadinanza italiana": 90,
+     "reddito minimo per cittadinanza italiana": 170,
+     "redditi cittadinanza requisiti": 140
+    }
+   },
+   "reddito cittadinanza italiana 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "reddito minimo cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "reddito minimo cittadinanza 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "reddito minimo cittadinanza italiana": {
+    "volume": 90,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/reddito-minimo-cittadinanza/",
+    "cpc": 0,
+    "competition": 0.02,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "reddito minimo per cittadinanza italiana": 170,
+     "reddito minimo per la cittadinanza italiana": 90,
+     "cittadinanza italiana reddito": 260,
+     "redditi cittadinanza italiana": 170,
+     "redditi per cittadinanza italiana": 590,
+     "reddito per la cittadinanza italiana": 260,
+     "reddito per cittadinanza": 260,
+     "reddito cittadinanza italiana": 170,
+     "reddito per cittadinanza italiana": 590,
+     "reddito per cittadinanza italiana 2025": 260
+    }
+   },
+   "reddito minimo permesso di soggiorno": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "reddito minimo permesso di soggiorno 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "reddito ricongiungimento familiare": {
+    "volume": 110,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/reddito-ricongiungimento-familiare/",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "redditi per ricongiungimento familiare": 390,
+     "reddito per ricongiungimento familiare": 390,
+     "ricongiungimento familiare redditi": 320,
+     "redditi ricongiungimento familiare": 110,
+     "ricongiungimento familiare reddito": 320,
+     "ricongiungimento familiare reddito per 3 persone": 110,
+     "ricongiungimento familiare reddito per 4 persone": 90,
+     "reddito ricongiungimento familiare 2025": 480,
+     "reddito per ricongiungimento familiare 2025": 590,
+     "cud per ricongiungimento familiare 2025": 170
+    }
+   },
+   "reddito ricongiungimento familiare 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "referendum cittadinanza": {
+    "volume": 60500,
+    "gruppo": "stagione-2027",
+    "cpc": 0.37,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "referendum cittadinanza it": 6600,
+     "cittadinanza referendum": 1900,
+     "referendum cittadinanza italiana": 2900,
+     "referendum per la cittadinanza": 210,
+     "referendum sulla cittadinanza": 1600,
+     "cittadinanza italiana referendum": 880,
+     "referendum cittadinanza quesito": 140,
+     "quesito referendum cittadinanza": 720,
+     "referendum cittadinanza votare": 480,
+     "scheda referendum cittadinanza": 90
+    }
+   },
+   "rezidența în italia pentru români": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/ro/rezidenta-italia-cetateni-ue/"
+   },
+   "ricongiungimento familiare": {
+    "volume": 9900,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ricongiungimento-familiare/",
+    "cpc": 0.94,
+    "competition": 0.03,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "ricongiungimento familiare moglie": 590,
+     "ricongiungimenti": 720,
+     "ricongiungimento": 720,
+     "ricongiungimento familiare permesso di soggiorno": 590,
+     "ricongiungimento familiare extracomunitari": 880,
+     "ricongiungimento familiare extracomunitario": 880,
+     "ricongiungimento familiare genitore": 260,
+     "ricongiungimento familiare per stranieri": 110,
+     "ricongiungimenti familiari": 90,
+     "permesso di soggiorno per ricongiungimento familiare": 590
+    }
+   },
+   "ricongiungimento familiare novità": {
+    "volume": null,
+    "gruppo": "calendario-2027-senza-anno"
+   },
+   "ricongiungimento familiare novità 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "risultati b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/risultati/"
+   },
+   "risultati celi": {
+    "volume": 320,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "celi risultati": 320,
+     "risultati esami celi": 260,
+     "risultati esame b1 cittadinanza italiana perugia": 170,
+     "www cvcl it risultati": 880,
+     "celi b1 cittadinanza risultati": 480,
+     "www cvcl it risultati 2025": 480,
+     "www cvcl it area riservata ai candidati": 390,
+     "cvcl area riservata ai candidati": 140,
+     "esame celi": 260,
+     "cvcl risultati": 210
+    }
+   },
+   "risultati celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati celi b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/risultati/celi/"
+   },
+   "risultati celi dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati celi febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati celi novembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cert it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cert.it b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/risultati/cert-it/"
+   },
+   "risultati cert.it dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cert.it febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cert.it novembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati certit": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati certit b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cils": {
+    "volume": 1900,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "cils risultati": 1900,
+     "esame cils risultati": 880,
+     "cils risultati esame": 90,
+     "università per stranieri di siena risultati esami cils": 110,
+     "risultati esame cils": 880,
+     "risultati esami cils": 880,
+     "risultati esami cils b1 cittadinanza": 480,
+     "unistrasi risultati": 140,
+     "www unistrasi it certificazione cils risultati esame cils": 140,
+     "https online unistrasi it risultati": 480
+    }
+   },
+   "risultati cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cils b1 cittadinanza": {
+    "volume": 90,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/risultati/cils/",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "unistrasi cils risultati": 90,
+     "online unistrasi cils": 140,
+     "www unistrasi it certificazione cils risultati esame cils": 140,
+     "università per stranieri di siena risultati esami cils": 110,
+     "risultati esame cils": 880,
+     "www unistrasi it cils": 210,
+     "cils risultati esame": 90,
+     "cils risultati": 1900,
+     "risultati cils": 1900,
+     "esame cils risultati": 880
+    }
+   },
+   "risultati cils dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cils febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati cils novembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati esame celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati esame cert it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati esame cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati esame certit": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati esame cils": {
+    "volume": 880,
+    "gruppo": "stagione-2027",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "esame cils risultati": 880,
+     "risultati esami cils": 880,
+     "cils risultati esame": 90,
+     "cils risultati": 1900,
+     "risultati esami cils b1 cittadinanza": 480,
+     "università per stranieri di siena risultati esami cils": 110,
+     "risultati cils": 1900,
+     "https online unistrasi it riscils asp": 2900,
+     "https online unistrasi it risultati": 480,
+     "unistrasi risultati": 140
+    }
+   },
+   "risultati esame plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati plida b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/risultati/plida/"
+   },
+   "risultati plida dicembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati plida febbraio 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "risultati plida novembre 2026": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "ritiro certificato celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "ritiro certificato cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "ritiro certificato cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "ritiro certificato plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "roma tre cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "sanatoria": {
+    "volume": 9900,
+    "gruppo": "calendario-2027-senza-anno",
+    "cpc": 0.71,
+    "competition": 0.07,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "sanatoria significato": 720,
+     "sanatoria edilizia": 2400,
+     "sanatoria edilizia tempi e costi": 320,
+     "documenti da presentare per sanatoria edilizia": 170,
+     "sanatoria immobile": 90,
+     "scia in sanatoria": 1900,
+     "sanatoria edilizia costi": 590,
+     "sanatorie edilizie costi": 590,
+     "quanto costa una sanatoria edilizia": 170,
+     "sanatoria casa": 170
+    }
+   },
+   "sanatoria 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "sedi celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "sedi cert.it": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "sedi cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "sedi plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "simulazione celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "simulazione cert.it b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "simulazione cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "simulazione esame b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/simulazione/"
+   },
+   "simulazione plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "società dante alighieri plida": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "tempi cittadinanza italiana": {
+    "volume": 110,
+    "gruppo": "stagione-2027-senza-anno",
+    "cpc": 1.08,
+    "competition": 0.02,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "tempo per cittadinanza italiana": 260,
+     "cittadinanza italiana tempi": 260,
+     "tempistiche cittadinanza italiana": 90,
+     "cittadinanza italiana quanto tempo": 210,
+     "cittadinanza italiana quanto tempo ci vuole": 110,
+     "cittadinanza italiana tempi di attesa": 140,
+     "cittadinanza italiana tempo di attesa": 140,
+     "quanto tempo per cittadinanza italiana": 90,
+     "cittadinanza italiana i tempi di attesa": 140,
+     "tempi di attesa per cittadinanza italiana": 140
+    }
+   },
+   "tempi cittadinanza italiana 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "test a2 italiano simulazione": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "test a2 permesso di soggiorno lungo periodo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "test b1 cittadinanza": {
+    "volume": 140,
+    "gruppo": "stagione-2027",
+    "cpc": 0.42,
+    "competition": 0.19,
+    "dato_del": "2026-11-15",
+    "simili": {
+     "esame b1 per cittadinanza": 110,
+     "b1 cittadinanza": 320,
+     "test italiano b1 per cittadinanza": 260,
+     "esame b1 italiano per cittadinanza": 720,
+     "esame b1 cittadinanza": 390,
+     "esame per cittadinanza italiana": 390,
+     "esami b1 cittadinanza": 390,
+     "certificato b1 italiano": 320,
+     "esame cils b1 cittadinanza": 260,
+     "certificazione b1 italiano per cittadinanza": 170
+    }
+   },
+   "test b1 italiano online": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "test di italiano a2 per la carta di soggiorno": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/test-italiano-a2/"
+   },
+   "test di italiano per stranieri": {
+    "volume": 260,
+    "gruppo": "stagione-2027",
+    "cpc": 1.61,
+    "competition": 0.17,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "test italiano per stranieri": 260,
+     "test di conoscenza della lingua italiana": 260,
+     "test italiano": 1600,
+     "test italiano stranieri": 260,
+     "test lingua italiana": 1000,
+     "lingua italiana test": 1000,
+     "test di lingua italiana": 1000,
+     "italia test": 480,
+     "test per italiano": 480,
+     "test conoscenza lingua italiana": 260
+    }
+   },
+   "test integrazione accordo": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "test italiano a2": {
+    "volume": 1600,
+    "gruppo": "calendario-2027-senza-anno",
+    "cpc": 0.44,
+    "competition": 0.05,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "esame a2 italiano": 590,
+     "test italiano livello a2": 90,
+     "test italiano a2 per stranieri": 390,
+     "test italiano per stranieri a2": 390,
+     "esami a2 italiano": 880,
+     "esame a2 italiano per stranieri": 140,
+     "test di lingua italiana a2": 140,
+     "test lingua italiana a2": 140,
+     "test di italiano a2": 90,
+     "test livello a2 italiano": 90
+    }
+   },
+   "test italiano a2 2027": {
+    "volume": null,
+    "gruppo": "calendario-2027"
+   },
+   "test italiano a2 prefettura": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "test italiano b1": {
+    "volume": 210,
+    "gruppo": "stagione-2027",
+    "cpc": 0.7,
+    "competition": 0.13,
+    "dato_del": "2026-11-25",
+    "simili": {
+     "test italiano livello b1": 90,
+     "test livello b1 italiano": 90,
+     "test italiano b1 online gratis": 1000,
+     "examen b1 italiano": 140,
+     "b1 italiano": 320,
+     "b1 italiano test": 320,
+     "esame b1 italiano": 320,
+     "test b1 italiano simulazione": 320,
+     "esame italiano b1": 110,
+     "test b1 italiano": 880
+    }
+   },
+   "test italiano carta di soggiorno": {
+    "volume": null,
+    "gruppo": "stagione-2027-senza-anno"
+   },
+   "test italiano carta di soggiorno 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "test italiano cittadinanza": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "test lingua italiana b1 per cittadinanza online": {
+    "volume": 1300,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/esempi/",
+    "cpc": 0.47,
+    "competition": 0.18,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "test b1 italiano cittadinanza online": 210,
+     "examen b1 italiano": 140,
+     "test italiano livello b1": 90,
+     "test lingua italiana b1 per cittadinanza": 90,
+     "test livello b1 italiano": 90,
+     "b1 di italiano": 320,
+     "test italiano b1 per cittadinanza": 260,
+     "esame italiano b1": 110,
+     "esame b1 italiano": 320,
+     "test per cittadinanza italiana": 260
+    }
+   },
+   "università per stranieri di perugia celi": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "università per stranieri di siena cils": {
+    "volume": null,
+    "gruppo": "stagione-2027"
+   },
+   "зразки іспиту b1 для громадянства італії": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/uk/zrazky-ispytu-b1/"
+   },
+   "іспит b1 з італійської для громадянства": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/uk/ispyt-b1-dlia-hromadianstva/"
+   }
+  },
+  "mx": {
+   "cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cils b1 ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana por matrimonio": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen b1 italiano ciudadanía": {
+    "volume": 10,
+    "gruppo": "stagione-2027-spagnolo",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "examen b1 italiano": 10
+    }
+   },
+   "examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "fechas examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "fechas examen cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "inscripción examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   }
+  },
+  "pe": {
+   "cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cils b1 ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana por matrimonio": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen b1 italiano ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "fechas examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "fechas examen cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "inscripción examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   }
+  },
+  "pt": {
+   "celi b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "certificado b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "certificado b1 italiano cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "certificação italiano b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana": {
+    "volume": 1300,
+    "gruppo": "stagione-2027-portoghese-senza-anno",
+    "cpc": 2.2,
+    "competition": 0.08,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "nacionalidade italiana": 480,
+     "italiana": 480
+    }
+   },
+   "cidadania italiana 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana nova lei": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana por casamento": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana por casamento prova b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cidadania italiana por casamento requisitos": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "cils b1 cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "curso italiano b1 cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "datas cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese-senza-anno"
+   },
+   "datas cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "exame b1 cidadania italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "exame celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "exame cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "exame plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "inscrição cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "modelo prova cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "nível b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "onde fazer prova b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova b1 italiano": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova b1 italiano cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova b1 italiano online": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils brasil": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova cils são paulo": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova de cidadania italiana": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova de italiano para cidadania": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "prova plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "quanto custa a prova cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "resultado cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   },
+   "simulado cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-portoghese"
+   }
+  },
+  "ro": {
+   "cetățenie italiană și examenul b1": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/ro/"
+   },
+   "modele de examen b1 pentru cetățenia italiană": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/ro/modele-examen-b1/"
+   },
+   "rezidența în italia pentru români": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/ro/rezidenta-italia-cetateni-ue/"
+   }
+  },
+  "ua": {
+   "зразки іспиту b1 для громадянства італії": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/uk/zrazky-ispytu-b1/"
+   },
+   "іспит b1 з італійської для громадянства": {
+    "volume": null,
+    "gruppo": "buchi-pagine-piu-viste",
+    "pagina": "/uk/ispyt-b1-dlia-hromadianstva/"
+   }
+  },
+  "us": {
+   "b1 citizenship exam results": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/b1-exam-results/"
+   },
+   "b1 exam dates in italy": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/b1-exam-dates/"
+   },
+   "b1 italian certificate": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "carta di soggiorno requirements": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/carta-di-soggiorno-requirements/"
+   },
+   "celi 2 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi b1 citizenship exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/celi/"
+   },
+   "celi b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ente/celi/"
+   },
+   "celi b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi exam": {
+    "volume": 40,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 12.76,
+    "competition": 0.04,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "celi exams": 40,
+     "celi italian exam": 40,
+     "celi test": 40,
+     "celi italian test": 40,
+     "what is celi": 40,
+     "celi exam results": 10,
+     "celi": 2400,
+     "certificate italian language": 170,
+     "certification italian language": 140,
+     "italian exam": 590
+    }
+   },
+   "celi exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "celi exam sample": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cert.it b1 cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ente/certit/"
+   },
+   "cert.it b1 exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/cert-it/"
+   },
+   "cert.it exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils b1 cittadinanza": {
+    "volume": 50,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ente/cils/",
+    "cpc": 11.71,
+    "competition": 0.13,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "cils b1 cittadinanza exam": 40,
+     "b1 italian test for citizenship": 50,
+     "italian citizenship test": 110,
+     "b1 italian language exam": 90,
+     "cils": 1000,
+     "italian language test for citizenship": 110,
+     "cils exam": 70,
+     "italian citizenship language test": 70,
+     "cils test": 10,
+     "cils italian": 210
+    }
+   },
+   "cils b1 cittadinanza exam": {
+    "volume": 40,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/cils/",
+    "cpc": 0,
+    "competition": 0.07,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "cils b1 cittadinanza": 50,
+     "cils exam": 70,
+     "cils test": 10,
+     "cils": 1000,
+     "cils italian": 210,
+     "b1 italian language exam": 90,
+     "italian language exams": 30,
+     "italian citizenship test": 110,
+     "italian language test for citizenship": 110,
+     "italian citizenship language test": 70
+    }
+   },
+   "cils b1 cittadinanza exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese-senza-anno"
+   },
+   "cils b1 cittadinanza exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils b1 practice test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils b1 sample exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam": {
+    "volume": 70,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 0,
+    "competition": 0.07,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "cils italian": 210,
+     "cils test": 10,
+     "italian language certificate": 210,
+     "what is cils": 30,
+     "cils": 1000,
+     "italian language certification": 210,
+     "certification of italian as a foreign language": 140,
+     "italian language certificates": 170,
+     "cils b1 cittadinanza exam": 40,
+     "certificate italian language": 170
+    }
+   },
+   "cils exam cost": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam london": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam new york": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam online": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam registration": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam results": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam uk": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils exam usa": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils or plida": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils sample test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "cils vs celi": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "family reunification italy": {
+    "volume": 40,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/family-reunification-income/",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "family reunification visa italy": 90,
+     "italy family reunification visa": 50,
+     "family reunion italy visa": 90,
+     "family reunion visa italy": 90,
+     "family visa italy": 70,
+     "italian family reunion": 40,
+     "italy family visa": 70,
+     "italy family reunion visa processing time": 30,
+     "family reunion in italy": 30,
+     "italy spouse visa requirements": 40
+    }
+   },
+   "how hard is italian b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "how much is the b1 citizenship exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/b1-exam-cost/"
+   },
+   "how to apply for italian citizenship by residence": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/apply-italian-citizenship-by-residence/"
+   },
+   "income requirement for italian citizenship": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/income-requirement-italian-citizenship/"
+   },
+   "italian b1 citizenship exam": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/"
+   },
+   "italian b1 citizenship practice test": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/b1-practice-test/"
+   },
+   "italian b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam cost": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese-senza-anno"
+   },
+   "italian b1 exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam for citizenship": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/italian-b1-exam-for-citizenship/"
+   },
+   "italian b1 exam in usa": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 exam london": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 level": {
+    "volume": 20,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 0,
+    "competition": 0.02,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "b1 italian language course": 20,
+     "b1 italian exam": 10,
+     "italian citizenship test practice": 10,
+     "what is b1 level italian": 40,
+     "b1 italian": 110,
+     "b1 language level italian": 30,
+     "italian language test b1": 210,
+     "b1 level italian": 140,
+     "italian level b1": 140,
+     "italian b1": 110
+    }
+   },
+   "italian b1 practice test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian b1 test": {
+    "volume": 210,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 1.32,
+    "competition": 0.08,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italian language test b1": 210,
+     "b1 italian test": 260,
+     "b1 italian language exam": 90,
+     "italian b1 language test": 90,
+     "b1 italian": 110,
+     "italian b1 test example": 110,
+     "italian citizenship language test": 70,
+     "italian b1": 110,
+     "b1 italian test for citizenship": 50,
+     "italian language test for citizenship": 110
+    }
+   },
+   "italian b1 test online": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship": {
+    "volume": 9900,
+    "gruppo": "stagione-2027-inglese-senza-anno",
+    "cpc": 2.15,
+    "competition": 0.35,
+    "dato_del": "2026-10-12",
+    "simili": {
+     "italy citizenship": 9900,
+     "italian nationality": 9900,
+     "get italian citizenship": 1900,
+     "obtain italian citizenship": 1000,
+     "citizenship italy": 8100,
+     "italian citizenship by descent": 14800,
+     "how to get italian citizenship": 5400,
+     "italian citizenship requirements": 2400,
+     "italian citizenship law": 1600,
+     "italian citizenship assistance": 1900
+    }
+   },
+   "italian citizenship 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship b1 requirement": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship by descent": {
+    "volume": 14800,
+    "gruppo": "stagione-2027-inglese-senza-anno",
+    "cpc": 2.79,
+    "competition": 0.49,
+    "dato_del": "2026-10-12",
+    "simili": {
+     "citizenship by descent italy": 14800,
+     "how to get italian citizenship by descent": 1600,
+     "italian citizenship": 9900,
+     "becoming an italian citizen by descent": 90,
+     "italian citizenship for descendants": 30,
+     "italy citizenship": 9900,
+     "obtain italian citizenship": 1000,
+     "get italian citizenship by descent": 590,
+     "italian ancestry citizenship": 480,
+     "italian descent citizenship": 260
+    }
+   },
+   "italian citizenship by descent 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship by descent new law": {
+    "volume": 140,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 2.17,
+    "competition": 0.25,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italian citizenship law": 1600,
+     "italian citizenship change": 110,
+     "italian citizenship new law": 110,
+     "italy citizenship by descent changes": 210,
+     "italian citizenship law changes": 110,
+     "new italian citizenship rules": 110,
+     "changes in italian citizenship by descent": 70,
+     "changes to italian citizenship law": 50,
+     "new italian citizenship laws": 480,
+     "italian citizenship law change": 170
+    }
+   },
+   "italian citizenship by marriage": {
+    "volume": 880,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 1.57,
+    "competition": 0.13,
+    "dato_del": "2026-10-12",
+    "simili": {
+     "can you get italian citizenship through marriage": 90,
+     "italian passport by marriage": 50,
+     "italian passport through marriage": 50,
+     "married to italian citizen": 50,
+     "marry italian citizen": 50,
+     "marrying italian citizen": 50,
+     "italian citizenship by marriage requirements": 30,
+     "how to get italian citizenship by marriage": 50,
+     "italian citizenship for spouse": 50,
+     "marrying an italian citizen": 50
+    }
+   },
+   "italian citizenship by marriage b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship by marriage language requirement": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship income requirement": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "italian citizenship language test": {
+    "volume": 70,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 0,
+    "competition": 0.03,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italian language test for citizenship": 110,
+     "italian citizenship test": 110,
+     "b1 italian test for citizenship": 50,
+     "italian b1 language test": 90,
+     "b1 italian language exam": 90,
+     "italian b1 test": 210,
+     "b1 italian test": 260,
+     "italian language test b1": 210,
+     "b1 italian": 110,
+     "italian citizenship language requirements": 50
+    }
+   },
+   "italian citizenship test": {
+    "volume": 110,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 0,
+    "competition": 0.07,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "italian citizenship language test": 70,
+     "italian language test for citizenship": 110,
+     "b1 italian test for citizenship": 50,
+     "b1 italian language exam": 90,
+     "italian b1 language test": 90,
+     "b1 italian test": 260,
+     "italian b1 test": 210,
+     "italian language test b1": 210,
+     "b1 italian": 110,
+     "b1 language test": 40
+    }
+   },
+   "italian language certification": {
+    "volume": 210,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 10.22,
+    "competition": 0.12,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italian language certificate": 210,
+     "italian certificate": 210,
+     "certification italian language": 140,
+     "italian certificates": 210,
+     "italian language certificate online": 30,
+     "certificate italian language": 170,
+     "italian language certificates": 170,
+     "italian language certifications": 170,
+     "certificate in italian language": 140,
+     "italian exams": 480
+    }
+   },
+   "italian language exam": {
+    "volume": 30,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 0,
+    "competition": 0.05,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italian exam": 590,
+     "exam italian language": 30,
+     "italian language exams": 30,
+     "italian exams": 480,
+     "italian language proficiency exam": 210,
+     "italian proficiency exam": 170,
+     "exam italian": 110,
+     "italian proficiency exams": 260,
+     "italian language test": 590,
+     "italian tests": 480
+    }
+   },
+   "italian language test exemptions": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/language-test-exemptions/"
+   },
+   "italian language test for citizenship": {
+    "volume": 110,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 5.71,
+    "competition": 0.02,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "italian citizenship language test": 70,
+     "italian citizenship test": 110,
+     "b1 italian test for citizenship": 50,
+     "italian citizenship language requirements": 50,
+     "b1 italian language exam": 90,
+     "italian b1 language test": 90,
+     "italian citizenship language requirement": 50,
+     "italian b1 test": 210,
+     "b1 italian test": 260,
+     "italian language test b1": 210
+    }
+   },
+   "italian proficiency test": {
+    "volume": 260,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 5.2,
+    "competition": 0.06,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italian language test": 590,
+     "italian language level test": 210,
+     "test italiano": 590,
+     "italian cefr test": 90,
+     "italian fluency test": 70,
+     "italian test level": 210,
+     "italian proficiency exam": 170,
+     "cefr italian test": 90,
+     "cefr test italian": 90,
+     "italian language test online": 40
+    }
+   },
+   "italy citizenship application fee": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida b1 exam for citizenship": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/en/plida/"
+   },
+   "plida b1 per la cittadinanza": {
+    "volume": null,
+    "gruppo": "seconda-misura-sezioni-dal-14-11",
+    "pagina": "/ente/plida/"
+   },
+   "plida b1 sample test": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam": {
+    "volume": 20,
+    "gruppo": "stagione-2027-inglese",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-13",
+    "simili": {
+     "plida": 110
+    }
+   },
+   "plida exam dates": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam dates 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam london": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "plida exam usa": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   },
+   "where to take italian b1 exam": {
+    "volume": null,
+    "gruppo": "stagione-2027-inglese"
+   }
+  },
+  "uy": {
+   "cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cils b1 ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana por matrimonio": {
+    "volume": 90,
+    "gruppo": "stagione-2027-spagnolo",
+    "cpc": 0,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "ciudadania por matrimonio italiana": 90,
+     "ciudadania italiana por matrimonio": 90,
+     "ciudadania italiana": 4400,
+     "ciudadanía italiana": 1600,
+     "ciudadania italiana en uruguay": 590,
+     "ciudadania italiana uruguay": 590,
+     "ciudadanía italiana en uruguay": 590,
+     "ciudadanía italiana uruguay": 590,
+     "ciudadanía italiana: requisitos": 110,
+     "ciudadania italiana requisitos": 90
+    }
+   },
+   "examen b1 italiano ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "fechas examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "fechas examen cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "inscripción examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   }
+  },
+  "ve": {
+   "cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "cils b1 ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "ciudadanía italiana por matrimonio": {
+    "volume": 140,
+    "gruppo": "stagione-2027-spagnolo",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "ciudadania italiana por matrimonio": 140,
+     "nacionalidad italiana por matrimonio": 50,
+     "ciudadania italiana por matrimonio en venezuela": 70,
+     "ciudadanía italiana por matrimonio en venezuela": 70,
+     "naturalizacion italiana por matrimonio": 10,
+     "ciudadanía italiana por matrimonio argentina": 10,
+     "ciudadanía italiana por matrimonio en italia": 10,
+     "como obtener ciudadania italiana por matrimonio": 10,
+     "nacionalidad por matrimonio": 40,
+     "requisitos para la nacionalidad italiana": 40
+    }
+   },
+   "examen b1 italiano ciudadanía": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils b1": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "examen cils fechas 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "fechas examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo-senza-anno"
+   },
+   "fechas examen cils 2027": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   },
+   "inscripción examen cils": {
+    "volume": null,
+    "gruppo": "stagione-2027-spagnolo"
+   }
+  }
+ }
+}

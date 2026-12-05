@@ -1,0 +1,302 @@
+{
+ "_nota": "Volumi medi mensili di ricerca su Google (Google Ads) letti con api.seodata.dev /v1/keyword il 5/12/2026, ultimo giro prima della fine del piano senza limite (13/12/2026). «frasi» è divisa per Paese (codice a due lettere). volume null = la frase non è nel database dello strumento (risposta 404: vuol dire «non in archivio», non «zero ricerche»). «dato_del» = data del dato nello strumento (può essere vecchia di mesi). «simili» = frasi vicine restituite dallo strumento con il loro volume. «gruppo»: seconda-misura-sezioni-dal-14-11 e buchi-pagine-piu-viste = inizio del titolo della pagina in «pagina» (GoatCounter 5/11-5/12/2026 per le più viste); stagione-2027* = stagione d'esame; calendario-2027 = temi con data da gennaio a giugno 2027; «-senza-anno» = stessa frase senza anno o mese, chiesta perché la forma con l'anno non era in archivio; priorita-3-universo-o-riserva = universo di parole di un sito che non l'aveva o riga RISERVA senza volume. File grezzo: nessuna pagina lo legge.",
+ "misurato_il": "2026-12-05",
+ "strumento": "api.seodata.dev /v1/keyword",
+ "ricerche_usate": 24,
+ "frasi_con_volume": 13,
+ "frasi": {
+  "it": {
+   "quiz abilitazione caccia": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz adr": {
+    "volume": 1300,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "adr quiz": 170,
+     "quiz per adr": 1300,
+     "quiz patente adr": 110,
+     "simulazione quiz adr": 140,
+     "patentino adr quiz": 110,
+     "quiz adr base": 320,
+     "quiz adr gratis": 140,
+     "quiz adr base più cisterna": 170,
+     "quiz rinnovo adr base": 140,
+     "quiz adr rinnovo": 210
+    }
+   },
+   "quiz carta di qualificazione del conducente": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz concorso": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.27,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "concorso quiz": 1900,
+     "quiz concorsi": 1900,
+     "quiz per concorsi": 1900,
+     "concorsi quiz": 1900,
+     "quiz concorsi pubblici": 1900,
+     "test concorsi pubblici": 480,
+     "simulazione quiz concorsi pubblici": 140,
+     "concorsi pubblici quiz": 1900,
+     "quiz per concorsi pubblici": 1900,
+     "test per concorsi pubblici": 480
+    }
+   },
+   "quiz cqc": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.59,
+    "competition": 0,
+    "dato_del": "2026-11-28",
+    "simili": {
+     "cqc quiz": 1900,
+     "cqc patente quiz": 260,
+     "patente cqc quiz": 480,
+     "quiz patente cqc": 1300,
+     "quiz cqc online": 140,
+     "quiz online cqc": 140,
+     "quiz patentati cqc": 1300,
+     "quiz cqc merci per argomento": 390,
+     "cqc merci quiz": 2900,
+     "quiz patente cqc merci": 210
+    }
+   },
+   "quiz drone a1 a3": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz esame avvocato": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz esame taxi roma": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz ministeriali patente b": {
+    "volume": 14800,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.07,
+    "competition": 0.04,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "quiz del ministero patente b": 14800,
+     "quiz patente b ministeriali": 14800,
+     "quiz patente b ministero": 14800,
+     "quiz patente b ufficiale": 880,
+     "quiz patente b ministeriale": 14800,
+     "patente b quiz": 12100,
+     "patente b quiz esame": 2400,
+     "quiz patente di guida b": 480,
+     "patenti b quiz": 12100,
+     "quiz patenti ministeriali": 6600
+    }
+   },
+   "quiz patente": {
+    "volume": 110000,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.06,
+    "competition": 0.05,
+    "dato_del": "2026-10-26",
+    "simili": {
+     "quiz p": 110,
+     "quiz della patente": 110000,
+     "patente online quiz": 390,
+     "www quiz patente": 260,
+     "patente quiz": 110000,
+     "quiz per patente": 110000,
+     "quiz patenti": 590,
+     "patente quiz online": 320,
+     "schede quiz patente": 320,
+     "patente test": 260
+    }
+   },
+   "quiz patente a": {
+    "volume": 1600,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.03,
+    "competition": 0.1,
+    "dato_del": "2026-11-18",
+    "simili": {
+     "patente quiz a": 1600,
+     "patente a test": 140,
+     "test patente a": 140,
+     "quiz patente a1": 12100,
+     "quiz per la patente a1": 12100,
+     "patente a1 quiz": 720,
+     "quiz a1": 390,
+     "quiz patente online a1": 90,
+     "quiz per patente": 110000,
+     "quiz sulla patente": 110000
+    }
+   },
+   "quiz patente am": {
+    "volume": 18100,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.04,
+    "competition": 0.05,
+    "dato_del": "2026-11-18",
+    "simili": {
+     "quiz patente a m": 18100,
+     "patente am quiz": 1900,
+     "quiz per patente am": 170,
+     "quiz am patente": 140,
+     "quiz am": 720,
+     "simulazione esame patente am": 260,
+     "quiz patente cinquantino": 90,
+     "patentino am quiz": 720,
+     "quiz esame patente am": 140,
+     "patente quiz am": 110
+    }
+   },
+   "quiz patente b": {
+    "volume": 246000,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.08,
+    "competition": 0.05,
+    "dato_del": "2026-10-26",
+    "simili": {
+     "patente b quiz": 12100,
+     "quiz patente macchina": 1600,
+     "test quiz patente b": 210,
+     "quiz patente ministero": 6600,
+     "quiz esame patente b": 2400,
+     "patente macchina quiz": 1600,
+     "quiz patente b ufficiale": 880,
+     "quiz guida patente b": 480,
+     "quiz patente auto": 320,
+     "www quiz patente b": 140
+    }
+   },
+   "quiz patente b 2027": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz patente c": {
+    "volume": 9900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.92,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "esame quiz patente c": 170,
+     "patente c quiz": 2900,
+     "quiz patente c ce": 210,
+     "quiz patente c-ce": 210,
+     "quiz patente superiore c": 170,
+     "quiz patente c gratis": 590,
+     "quiz patente ce": 480,
+     "quiz per patente c e": 480,
+     "quiz per patente ce": 480,
+     "patente c test": 210
+    }
+   },
+   "quiz patente nautica": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.42,
+    "competition": 0.07,
+    "dato_del": "2026-08-01",
+    "simili": {
+     "quiz nautica": 210,
+     "quiz online patente nautica": 110,
+     "patente nautica test": 210,
+     "test per patente nautica": 210,
+     "patente nautica quiz online": 110,
+     "quiz nautici": 210,
+     "quiz patente nautica online": 110,
+     "quiz ministeriali patente nautica": 90,
+     "quiz patente nautica oltre 12 miglia": 90,
+     "quiz patenti nautiche": 2400
+    }
+   },
+   "quiz patente nautica entro 12 miglia": {
+    "volume": 720,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.35,
+    "competition": 0.11,
+    "dato_del": "2026-11-21",
+    "simili": {
+     "patente nautica test": 210,
+     "test per patente nautica": 210,
+     "domande patente nautica": 110,
+     "patente nautica domande": 110,
+     "patente nautica quiz online": 110,
+     "patente nautica: quiz": 2400,
+     "quiz per patenti nautiche": 2400,
+     "quiz patente nautica entro le 12 miglia": 720,
+     "quiz per patente nautica entro le 12 miglia": 720,
+     "quiz patente nautica con soluzioni": 210
+    }
+   },
+   "quiz patentino fitosanitari": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz revisione patente": {
+    "volume": 590,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.13,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "quiz per revisione patente b": 1000,
+     "quiz patente revisione": 110,
+     "quiz per revisione della patente": 590,
+     "revisione patente quiz": 590,
+     "quiz patente b revisione": 140,
+     "quiz per revisione patente": 90,
+     "quiz revisione patente b": 1300,
+     "revisione patente b quiz": 110,
+     "quiz revisione patente b 30 domande": 140,
+     "quiz esame revisione patente b": 110
+    }
+   },
+   "quiz ruolo agenti immobiliari": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz taxi ncc": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz tolc": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "quiz ufficiali": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "simulazione esame patente": {
+    "volume": 390,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.02,
+    "competition": 0.16,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "test quiz patente": 140,
+     "patente test online": 140,
+     "quiz per patente": 110000,
+     "quiz patente esame": 880,
+     "quiz guida patente b": 480,
+     "schede patente": 390,
+     "patente di guida test": 320,
+     "esame patente test": 210,
+     "test quiz patente b": 210,
+     "patentato online quiz": 140
+    }
+   }
+  }
+ }
+}

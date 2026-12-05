@@ -1,0 +1,923 @@
+{
+ "_nota": "Volumi medi mensili di ricerca su Google (Google Ads) letti con api.seodata.dev /v1/keyword il 5/12/2026, ultimo giro prima della fine del piano senza limite (13/12/2026). «frasi» è divisa per Paese (codice a due lettere). volume null = la frase non è nel database dello strumento (risposta 404: vuol dire «non in archivio», non «zero ricerche»). «dato_del» = data del dato nello strumento (può essere vecchia di mesi). «simili» = frasi vicine restituite dallo strumento con il loro volume. «gruppo»: seconda-misura-sezioni-dal-14-11 e buchi-pagine-piu-viste = inizio del titolo della pagina in «pagina» (GoatCounter 5/11-5/12/2026 per le più viste); stagione-2027* = stagione d'esame; calendario-2027 = temi con data da gennaio a giugno 2027; «-senza-anno» = stessa frase senza anno o mese, chiesta perché la forma con l'anno non era in archivio; priorita-3-universo-o-riserva = universo di parole di un sito che non l'aveva o riga RISERVA senza volume. File grezzo: nessuna pagina lo legge.",
+ "misurato_il": "2026-12-05",
+ "strumento": "api.seodata.dev /v1/keyword",
+ "ricerche_usate": 60,
+ "frasi_con_volume": 45,
+ "frasi": {
+  "gb": {
+   "amsterdam tourist tax": {
+    "volume": 1000,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourist tax amsterdam": 1000,
+     "tourist tax in amsterdam": 1000,
+     "amsterdam city tax": 480,
+     "city tax amsterdam": 260,
+     "amsterdam city tax hotel": 170,
+     "amsterdam city tax hotels": 170,
+     "amsterdam hotel city tax": 170,
+     "amsterdam hotel tax": 170,
+     "city tax amsterdam hotel": 170,
+     "hotel tax amsterdam": 170
+    }
+   },
+   "bali tourist tax": {
+    "volume": 720,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 3.15,
+    "competition": 0.39,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "bali tourist levy": 390,
+     "bali tax": 170,
+     "bali tourist tax official website": 140,
+     "love bali tourist tax": 140,
+     "tourist levy bali": 140,
+     "tourist tax bali": 140,
+     "tourist levy": 70,
+     "love bali website": 50,
+     "bali tourism tax": 1000,
+     "tourism tax bali": 170
+    }
+   },
+   "barcelona tourist tax": {
+    "volume": 880,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 3.54,
+    "competition": 0,
+    "dato_del": "2026-10-17",
+    "simili": {
+     "barcelona tourism tax": 880,
+     "tourist tax barcelona": 880,
+     "tourist tax in barcelona": 880,
+     "barcelona city tax": 390,
+     "city tax barcelona": 390,
+     "city tax in barcelona": 390,
+     "barcelona tax": 90,
+     "tax in barcelona": 90,
+     "tourist tax barcelona 2025": 50,
+     "tax barcelona": 90
+    }
+   },
+   "berlin city tax": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "berlin tourist tax": 170,
+     "city tax berlin": 170,
+     "city tax in berlin": 170,
+     "tourist tax berlin": 170,
+     "tourist tax germany": 110,
+     "tourist tax in germany": 110,
+     "german tourist tax": 110,
+     "alexanderplatz": 22200,
+     "hotel hilton berlin": 8100,
+     "hotels berlin hilton": 8100
+    }
+   },
+   "budapest tourist tax": {
+    "volume": 140,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourist tax budapest": 140,
+     "budapest city tax": 110,
+     "city tax budapest": 110,
+     "croatia tourist tax": 210,
+     "croatian tourist tax": 210,
+     "tourist tax croatia": 210,
+     "tax in budapest": 110,
+     "hotel tax greece": 590,
+     "greece tourist tax calculator": 390,
+     "hotel room tax": 320
+    }
+   },
+   "city tax italy": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourism tax italy": 590,
+     "tourist tax in italy": 590,
+     "tourist tax italy": 590,
+     "tourist taxes in italy": 590,
+     "city tax in italy": 170,
+     "hotel tax italy": 70,
+     "city tax milan": 210,
+     "tourist tax italy 2025": 90,
+     "milan city tax": 210,
+     "tourist tax milan": 140
+    }
+   },
+   "city tax rome": {
+    "volume": 480,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "rome tourism tax": 590,
+     "rome tourist tax": 590,
+     "rome visitor tax": 590,
+     "tourist tax in rome": 590,
+     "tourist tax rome": 590,
+     "city tax in rome": 480,
+     "rome city tax": 480,
+     "rome city taxes": 480,
+     "rome city tax hotel": 70,
+     "rome hotel tax": 70
+    }
+   },
+   "croatia tourist tax": {
+    "volume": 210,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "croatian tourist tax": 210,
+     "tourist tax croatia": 210,
+     "tourist tax dubrovnik": 50,
+     "budapest tourist tax": 140,
+     "city tax budapest": 110,
+     "hotel tax greece": 590,
+     "greece tourist tax calculator": 390,
+     "spain tourist tax calculator": 260,
+     "greek holiday tax": 210,
+     "holiday tax greece": 210
+    }
+   },
+   "dubai tourism dirham fee": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "edinburgh tourist tax": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-10-17",
+    "simili": {
+     "tourist tax edinburgh": 1600,
+     "edinburgh city tax": 70,
+     "visitor levy edinburgh": 70,
+     "edinburgh visitor levy": 170,
+     "scotland tourist tax": 140,
+     "tourist tax scotland": 210,
+     "edinburgh tax": 140,
+     "tourism tax uk": 720,
+     "tourist tax in uk": 720,
+     "tourist tax uk": 720
+    }
+   },
+   "florence tourist tax": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "city tax florence": 110,
+     "city tax in florence": 110,
+     "florence city tax": 110,
+     "florence italy city tax": 110,
+     "tourist tax florence": 110,
+     "tourist tax in italy": 590,
+     "tourist tax in rome": 590,
+     "tourist tax italy": 590,
+     "tourist tax rome": 590,
+     "tourist taxes in italy": 590
+    }
+   },
+   "greece tourist tax": {
+    "volume": 4400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 4.28,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "greece tourism tax": 4400,
+     "greek tourism tax": 4400,
+     "greek tourist tax": 4400,
+     "tourist tax greece": 4400,
+     "tourist tax in greece": 4400,
+     "greek tourist tax 2025": 720,
+     "greece hotel tax": 590,
+     "greece tourist tax 2025": 590,
+     "hotel tax greece": 590,
+     "rhodes tourist tax": 480
+    }
+   },
+   "hotel tax italy": {
+    "volume": 70,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourism tax italy": 590,
+     "tourist tax in italy": 590,
+     "tourist tax italy": 590,
+     "tourist taxes in italy": 590,
+     "city tax in italy": 170,
+     "city tax italy": 170,
+     "tourist tax italy 2025": 90,
+     "italy hotel tax": 70,
+     "rome tourist tax": 590,
+     "rome visitor tax": 590
+    }
+   },
+   "japan accommodation tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "kyoto accommodation tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "lisbon tourist tax": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "portugal tourist tax": 1000,
+     "tourist tax in portugal": 1000,
+     "tourist tax portugal": 1000,
+     "lisbon city tax": 110,
+     "city tax portugal": 70,
+     "portugal city tax": 70,
+     "portugal hotel tax": 50,
+     "portugal tourism tax": 20,
+     "portugal tourist tax increase": 170,
+     "portugal tourist tax how to pay": 70
+    }
+   },
+   "mallorca tourist tax": {
+    "volume": 1300,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourist tax for majorca": 1300,
+     "4 star hotel tourist tax majorca": 390,
+     "4-star hotel tourist tax majorca": 390,
+     "tourist tax majorca 2025": 260,
+     "balearic islands tourist tax": 210,
+     "balearic tourist tax": 210,
+     "balearics tourist tax": 210,
+     "tourism tax balearic islands": 210,
+     "tourist tax balearics": 210,
+     "mallorca hotel tax": 170
+    }
+   },
+   "milan tourist tax": {
+    "volume": 140,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "city tax milan": 210,
+     "milan city tax": 210,
+     "tourist tax milan": 140,
+     "tourism tax italy": 590,
+     "tourist taxes in italy": 590,
+     "city tax italy": 170,
+     "tourist tax in italy": 590,
+     "city tax in italy": 170,
+     "hotel tax italy": 70,
+     "naples tourist tax": 50
+    }
+   },
+   "naples tourist tax": {
+    "volume": 50,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "naples city tax": 50,
+     "napoli city tax": 50,
+     "tourist tax milan": 140,
+     "tourist taxes in italy": 590,
+     "milan tourist tax": 140,
+     "tourist tax italy 2025": 90,
+     "hotel tax italy": 70,
+     "tourist tax italy": 590,
+     "city tax milan": 210,
+     "milan city tax": 210
+    }
+   },
+   "paris tourist tax": {
+    "volume": 480,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "city tax in paris": 480,
+     "city tax paris": 480,
+     "paris city tax": 480,
+     "tax in paris for tourists": 480,
+     "tourist tax paris": 480,
+     "city tax paris hotel": 170,
+     "hotel tax in paris": 170,
+     "paris city tax hotel": 170,
+     "paris hotel city tax": 170,
+     "paris hotel tax": 170
+    }
+   },
+   "prague tourist tax": {
+    "volume": 320,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourist tax prague": 320,
+     "city tax prague": 260,
+     "prague city tax": 260,
+     "tourist tax berlin": 170,
+     "budapest tourist tax": 140,
+     "tourist tax budapest": 140,
+     "budapest city tax": 110,
+     "city tax budapest": 110,
+     "tourist tax in germany": 110,
+     "tourist tax vienna": 70
+    }
+   },
+   "rome tourist tax": {
+    "volume": 590,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "rome tourism tax": 590,
+     "rome visitor tax": 590,
+     "tourist tax in rome": 590,
+     "tourist tax rome": 590,
+     "city tax in rome": 480,
+     "city tax rome": 480,
+     "rome city tax": 480,
+     "hotel tax rome": 70,
+     "rome city tax hotel": 70,
+     "rome hotel tax": 70
+    }
+   },
+   "spain tourist tax": {
+    "volume": 880,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "spanish tourism tax": 2400,
+     "spanish tourist tax": 2400,
+     "tax in spain for tourists": 2400,
+     "tourism tax spain": 2400,
+     "tourist tax for spain": 2400,
+     "tourist tax in spain": 2400,
+     "tourist tax spain": 2400,
+     "spain tourism tax": 880,
+     "hotel tax spain": 390,
+     "spanish hotel tax": 390
+    }
+   },
+   "tourist tax": {
+    "volume": 9900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 2.54,
+    "competition": 0,
+    "dato_del": "2026-10-17",
+    "simili": {
+     "tourism tax": 4400,
+     "tourist taxes": 50,
+     "holiday tax": 1000,
+     "what is tourist tax": 590,
+     "hotel taxes": 320,
+     "tax hotel": 320,
+     "resort tax": 210,
+     "tourism tax uk": 720,
+     "hotel room tax": 320,
+     "what countries charge tourist tax": 260
+    }
+   },
+   "tourist tax 2027": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "tourist tax calculator": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "tourist tax spain calculator": 40,
+     "tourist tax majorca calculator": 480,
+     "spain tourist tax calculator": 260,
+     "tenerife tourist tax calculator": 170,
+     "french tourist tax calculator": 70,
+     "tourist tax greece calculator": 90,
+     "menorca tourist tax calculator": 70,
+     "paris tourist tax calculator": 50,
+     "hotel room tax spain": 390,
+     "spanish hotel tax": 390
+    }
+   },
+   "tourist tax europe": {
+    "volume": 210,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "europe tourist tax": 210,
+     "european tourist tax": 210,
+     "tourist tax in europe": 170,
+     "tourist taxes in europe": 170,
+     "tourist taxes": 50,
+     "hotel taxes": 320,
+     "tax hotel": 320,
+     "what countries charge tourist tax": 260,
+     "holiday tax increase": 720,
+     "resort tax": 210
+    }
+   },
+   "tourist tax italy": {
+    "volume": 590,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "tourism tax italy": 590,
+     "tourist tax in italy": 590,
+     "tourist taxes in italy": 590,
+     "city tax in italy": 170,
+     "city tax italy": 170,
+     "hotel tax italy": 70,
+     "tourist tax italy 2025": 90,
+     "rome tourist tax": 590,
+     "how much is the tourist tax in italy": 140,
+     "italy tourist tax": 590
+    }
+   },
+   "venice tourist tax": {
+    "volume": 1300,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.68,
+    "competition": 0.05,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourism tax venice": 1300,
+     "tourist tax in venice": 1300,
+     "tourist tax venice": 1300,
+     "venice city tourist tax": 1300,
+     "city tax in venice": 390,
+     "city tax venice": 390,
+     "venice city tax": 390,
+     "venice tourist tax 2025": 170,
+     "venice tourist tax how to pay": 20,
+     "venice tourist tax how to pay online": 70
+    }
+   },
+   "vienna city tax": {
+    "volume": 50,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourist tax vienna": 70,
+     "vienna tourist tax": 70,
+     "tourist tax austria": 70,
+     "tourist tax in germany": 110,
+     "tourist tax croatia": 210,
+     "do you pay tourist tax in cyprus": 140,
+     "tourist tax budapest": 140,
+     "tourist tax madrid": 70,
+     "tourist tax slovenia": 50,
+     "tourist taxes": 50
+    }
+   }
+  },
+  "us": {
+   "amsterdam tourist tax": {
+    "volume": 90,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "amsterdam tourism tax": 90,
+     "tourist tax amsterdam": 90,
+     "tourist tax in amsterdam": 90,
+     "city tax amsterdam hotel": 50,
+     "hotel tax amsterdam": 50,
+     "amsterdam hotel tax": 50,
+     "amsterdam hotel city tax": 40,
+     "amsterdam hotel taxes": 40,
+     "amsterdam city tax": 50,
+     "amsterdam city tax hotel": 40
+    }
+   },
+   "bali tourist tax": {
+    "volume": 480,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 4.55,
+    "competition": 0.35,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "tourism levy bali": 50,
+     "tourist tax bali": 90,
+     "tourist levy bali": 50,
+     "bali tourism fee": 40,
+     "bali tourist fee": 40,
+     "how to pay bali tourist tax": 30,
+     "bali tourist levy": 260,
+     "bali tourist tax official website": 50,
+     "indonesia tourist tax": 30,
+     "bali tax": 210
+    }
+   },
+   "barcelona tourist tax": {
+    "volume": 320,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "city tax barcelona": 50,
+     "barcelona tourism tax": 320,
+     "barcelona city tax": 50,
+     "tourist tax barcelona": 320,
+     "city tax in barcelona": 50,
+     "tourist tax in barcelona": 320,
+     "hotel tax barcelona": 30,
+     "barcelona tax": 50,
+     "tax barcelona": 50,
+     "barcelona tourist tax airbnb": 50
+    }
+   },
+   "berlin city tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "budapest tourist tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "city tax italy": {
+    "volume": 40,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "city tax in italy": 40,
+     "italy tourist tax": 210,
+     "italian city tax": 40,
+     "italy city tax": 40,
+     "hotel tax italy": 30,
+     "tourist taxes in italy": 210,
+     "italian tourist tax": 140,
+     "tourist tax italy": 140,
+     "how much is the tourist tax in italy": 30,
+     "italy tourism tax": 210
+    }
+   },
+   "city tax rome": {
+    "volume": 170,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "rome city hotel tax": 40,
+     "rome city tax hotel": 40,
+     "city tax in rome": 210,
+     "rome city tourist tax": 110,
+     "tourist tax in rome": 110,
+     "tourist tax rome": 110,
+     "city tax in rome hotels": 40,
+     "city tax rome hotels": 40,
+     "hotel tax rome": 40,
+     "rome hotel tax": 40
+    }
+   },
+   "croatia tourist tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "dubai tourism dirham fee": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "edinburgh tourist tax": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "tourist tax edinburgh": 110,
+     "scotland tourist tax": 30,
+     "tourist tax uk": 50,
+     "uk tourist tax": 50,
+     "tourism tax uk": 50,
+     "tourism levy": 40,
+     "tax in edinburgh": 30
+    }
+   },
+   "florence tourist tax": {
+    "volume": 40,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "tourist tax florence": 40,
+     "florence italy city tax": 90,
+     "city tax in florence": 90,
+     "city tax florence": 90,
+     "florence city tax": 90,
+     "italy tourism tax": 210,
+     "tourist taxes in italy": 210,
+     "italy city tax": 40,
+     "how much is the tourist tax in italy": 30,
+     "italy hotel tax": 30
+    }
+   },
+   "greece tourist tax": {
+    "volume": 70,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "greek tourism tax": 70,
+     "greek tourist tax": 70,
+     "greece tourism tax": 70,
+     "tourist tax greece": 70,
+     "tourist tax in greece": 70,
+     "tourism tax greece": 70,
+     "tourist tax rhodes": 50,
+     "greece tax hotel": 30
+    }
+   },
+   "hotel tax italy": {
+    "volume": 30,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italy hotel tax": 30,
+     "tourist taxes in italy": 210,
+     "city tax italy": 40,
+     "italian tourist tax": 140,
+     "city tax in italy": 40,
+     "italian city tax": 40,
+     "italy city tax": 40,
+     "how much is the tourist tax in italy": 30,
+     "how much is tourist tax in italy": 30,
+     "italy tourist tax": 210
+    }
+   },
+   "japan accommodation tax": {
+    "volume": 70,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "accommodation tax japan": 70,
+     "accommodation tax tokyo": 70,
+     "tokyo accommodation tax": 70,
+     "hotel tax japan": 40,
+     "japan hotel tax": 40,
+     "tokyo hotel tax": 40,
+     "japan city tax hotel": 30,
+     "tokyo city tax hotel": 40,
+     "osaka hotel city tax": 20,
+     "tokyo hotel city tax": 30
+    }
+   },
+   "kyoto accommodation tax": {
+    "volume": 50,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "kyoto hotel tax": 30,
+     "kyoto tourist tax increase": 110,
+     "accommodation tax japan": 70,
+     "hotel tax japan": 40,
+     "japan accommodation tax": 70,
+     "tokyo city tax hotel": 40,
+     "japan city tax hotel": 30,
+     "accommodation tax tokyo": 70,
+     "tokyo accommodation tax": 70,
+     "tokyo hotel tax": 40
+    }
+   },
+   "lisbon tourist tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "mallorca tourist tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "milan tourist tax": {
+    "volume": 10,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "milan hotel city tax": 10,
+     "italian hotel tax": 30,
+     "city tax roma": 140,
+     "tourism tax rome": 50,
+     "italy tourist tax": 210,
+     "tourist tax in italy": 210,
+     "italian tourist tax": 140,
+     "tourist tax italy": 140,
+     "city tax italy": 40,
+     "rome city hotel tax": 40
+    }
+   },
+   "naples tourist tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "paris tourist tax": {
+    "volume": 140,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "tourist tax in paris": 140,
+     "tourist tax paris": 140,
+     "city tax in paris": 50,
+     "city tax paris": 50,
+     "tax in paris for tourists": 140,
+     "paris hotel city tax": 110,
+     "paris hotel tax": 110,
+     "paris city tax": 50,
+     "paris city hotel tax": 110,
+     "paris city tax hotel": 110
+    }
+   },
+   "prague tourist tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "rome tourist tax": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "tourist tax in rome": 110,
+     "tourist tax rome": 110,
+     "rome city tourist tax": 110,
+     "rome tourism tax": 110,
+     "hotel tax rome": 40,
+     "city tax in rome": 210,
+     "rome city tax": 170,
+     "rome visitor tax": 110,
+     "rome city hotel tax": 40,
+     "rome city tax hotel": 40
+    }
+   },
+   "spain tourist tax": {
+    "volume": 70,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "spain tourism tax": 70,
+     "tourist tax spain": 70,
+     "tourist tax for spain": 70,
+     "tourist tax in spain": 70,
+     "spanish tourist tax": 70,
+     "tax in spain for tourists": 70,
+     "tourist tax in barcelona": 320,
+     "hotel tax barcelona": 30,
+     "barcelona tourism tax": 320,
+     "barcelona tourist tax": 320
+    }
+   },
+   "tourist tax": {
+    "volume": 1600,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 8.44,
+    "competition": 0.01,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "tourism tax": 1600,
+     "tourist taxes": 70,
+     "tax tourism": 880,
+     "bed tax in florida": 90,
+     "hotel tax in florida": 480,
+     "state of florida tourist tax": 480,
+     "tourism tax florida": 480,
+     "resort tax florida": 90,
+     "tourism tax in florida": 480,
+     "tourist tax in florida": 480
+    }
+   },
+   "tourist tax 2027": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "tourist tax calculator": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "tourist tax europe": {
+    "volume": 140,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "european tourist tax": 140,
+     "europe tourist tax": 140,
+     "tourist tax in europe": 140,
+     "tourist taxes in europe": 140,
+     "eu tourist tax": 140,
+     "tourist tax eu": 10,
+     "european travel tax": 30,
+     "tourist tax": 1600,
+     "tourism tax": 1600,
+     "what countries charge tourist tax": 50
+    }
+   },
+   "tourist tax italy": {
+    "volume": 140,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "italy tourist tax": 210,
+     "tourism tax italy": 140,
+     "city tax in italy": 40,
+     "city tax italy": 40,
+     "italy tourism tax": 210,
+     "italian tourist tax": 140,
+     "how much is the tourist tax in italy": 30,
+     "how much is tourist tax in italy": 30,
+     "italy hotel tax": 30,
+     "tourist taxes in italy": 210
+    }
+   },
+   "venice tourist tax": {
+    "volume": 720,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 4.61,
+    "competition": 0.01,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "venice visitor tax": 590,
+     "tourist tax venice": 590,
+     "tourism tax venice": 590,
+     "venice tax": 210,
+     "venice tax for tourists": 10,
+     "venice city tourist tax": 590,
+     "venice city tax": 210,
+     "city tax in venice": 210,
+     "city tax venice": 210,
+     "venice italy city tax": 210
+    }
+   },
+   "vienna city tax": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   }
+  }
+ }
+}

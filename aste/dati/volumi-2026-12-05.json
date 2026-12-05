@@ -1,0 +1,407 @@
+{
+ "_nota": "Volumi medi mensili di ricerca su Google (Google Ads) letti con api.seodata.dev /v1/keyword il 5/12/2026, ultimo giro prima della fine del piano senza limite (13/12/2026). «frasi» è divisa per Paese (codice a due lettere). volume null = la frase non è nel database dello strumento (risposta 404: vuol dire «non in archivio», non «zero ricerche»). «dato_del» = data del dato nello strumento (può essere vecchia di mesi). «simili» = frasi vicine restituite dallo strumento con il loro volume. «gruppo»: seconda-misura-sezioni-dal-14-11 e buchi-pagine-piu-viste = inizio del titolo della pagina in «pagina» (GoatCounter 5/11-5/12/2026 per le più viste); stagione-2027* = stagione d'esame; calendario-2027 = temi con data da gennaio a giugno 2027; «-senza-anno» = stessa frase senza anno o mese, chiesta perché la forma con l'anno non era in archivio; priorita-3-universo-o-riserva = universo di parole di un sito che non l'aveva o riga RISERVA senza volume. File grezzo: nessuna pagina lo legge.",
+ "misurato_il": "2026-12-05",
+ "strumento": "api.seodata.dev /v1/keyword",
+ "ricerche_usate": 24,
+ "frasi_con_volume": 20,
+ "frasi": {
+  "it": {
+   "asta senza incanto": {
+    "volume": 1000,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.13,
+    "competition": 0.26,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "vendita all'asta senza incanto": 140,
+     "asta senza incanto come funziona": 110,
+     "aste senza incanto come funziona": 110,
+     "vendita senza incanto": 1000,
+     "asta con incanto senza incanto": 210,
+     "asta senza incanto: come funziona": 110,
+     "asta con incanto o senza": 1000,
+     "senza incanto": 590,
+     "senza incanto asta significato": 70,
+     "asta senza incanto significato": 1300
+    }
+   },
+   "aste fallimentari": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.47,
+    "competition": 0.23,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "aste di fallimenti": 1900,
+     "aste fallimenti": 2400,
+     "fallimenti aste giudiziarie": 110,
+     "immobili fallimentari": 90,
+     "vendite fallimentari": 90,
+     "aste legali": 2400,
+     "aste per fallimenti": 1900,
+     "sito ufficiale aste immobiliari": 210,
+     "vendite aste fallimenti": 210,
+     "aste tribunali": 140
+    }
+   },
+   "aste giudiziarie": {
+    "volume": 135000,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.08,
+    "competition": 0.08,
+    "dato_del": "2026-10-11",
+    "simili": {
+     "astegiudiziarie": 18100,
+     "sito ufficiale aste immobiliari": 210,
+     "aste legali": 2400,
+     "vendita aste giudiziarie": 320,
+     "aste giudiziarie sito ufficiale": 260,
+     "aste giudiziarie italia": 210,
+     "aste tribunali": 140,
+     "astegiudiziarie it": 6600,
+     "aste giudiziarie immobiliari": 2900,
+     "aste giudiziarie online": 880
+    }
+   },
+   "aste giudiziarie auto": {
+    "volume": 5400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.16,
+    "competition": 0.41,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "auto aste giudiziarie": 880,
+     "automobili asta giudiziaria": 1300,
+     "asta giudiziaria auto": 1000,
+     "aste giudiziarie veicoli": 260,
+     "macchine aste giudiziarie": 260,
+     "auto in vendita asta giudiziaria": 140,
+     "auto all'asta": 6600,
+     "asta giudiziaria per auto": 5400,
+     "aste auto giudiziarie": 5400,
+     "macchine all'asta": 1300
+    }
+   },
+   "aste giudiziarie bologna": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.36,
+    "competition": 0.17,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "asta giudiziaria bologna": 720,
+     "aste fallimentari bologna": 110,
+     "immobili asta giudiziaria bologna": 90,
+     "vendite giudiziarie bologna": 140,
+     "aste giudiziarie bologna immobili": 110,
+     "immobili aste giudiziarie bologna": 90,
+     "asta bologna": 1300,
+     "aste giudiziarie bologna e provincia": 170,
+     "aste giudiziarie provincia di bologna": 170,
+     "aste fallimentari a bologna": 110
+    }
+   },
+   "aste giudiziarie brescia": {
+    "volume": 4400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.2,
+    "competition": 0.17,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "aste pubbliche brescia": 140,
+     "vendite giudiziarie brescia": 210,
+     "asta brescia": 1600,
+     "aste brescia": 1600,
+     "astagiudiziaria brescia": 880,
+     "bresciaonline aste": 170,
+     "aste mobiliari brescia": 140,
+     "aste a brescia": 1600,
+     "asta giudiziaria brescia": 880,
+     "aste giudiziarie brescia immobili": 720
+    }
+   },
+   "aste giudiziarie firenze": {
+    "volume": 1600,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.21,
+    "competition": 0.21,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "asta giudiziaria firenze": 480,
+     "asta giudiziaria di firenze": 1600,
+     "firenze asta giudiziaria": 1600,
+     "aste firenze": 880,
+     "aste giudiziarie immobili firenze": 320,
+     "casa all'asta firenze": 880,
+     "aste immobiliari firenze": 720,
+     "case aste firenze": 720,
+     "aste immobili firenze": 390,
+     "aste giudiziarie auto firenze": 140
+    }
+   },
+   "aste giudiziarie milano": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.34,
+    "competition": 0.45,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "asta giudiziaria milano": 880,
+     "vendite giudiziarie milano": 170,
+     "aste milano": 2400,
+     "asta giudiziaria di milano": 1900,
+     "immobili aste giudiziarie milano": 320,
+     "asta milano": 2400,
+     "aste immobiliari a milano": 1300,
+     "aste tribunale milano": 880,
+     "tribunale milano aste": 880,
+     "aste giudiziarie milano e provincia": 480
+    }
+   },
+   "aste giudiziarie napoli": {
+    "volume": 1000,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.17,
+    "competition": 0.29,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "aste immobiliari napoli": 260,
+     "asta giudiziaria napoli": 320,
+     "aste napoli": 260,
+     "aste immobili napoli": 140,
+     "asta immobiliare napoli": 140,
+     "aste immobiliare napoli": 140,
+     "case all'asta napoli": 720,
+     "case asta napoli": 260,
+     "immobili asta napoli": 260,
+     "casa all asta napoli": 720
+    }
+   },
+   "aste giudiziarie ribasso": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "aste giudiziarie roma": {
+    "volume": 4400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.17,
+    "competition": 0.46,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "roma aste giudiziarie": 4400,
+     "astegiudiziarie roma": 320,
+     "astegiudiziarie.it roma": 320,
+     "astegiudiziarie it roma": 320,
+     "aste giudiziarie.it roma": 140,
+     "aste giudiziarie a roma": 4400,
+     "aste giudiziarie roma tribunale": 1000,
+     "aste giudiziarie tribunale di roma": 1000,
+     "aste immobiliari roma": 1000,
+     "asta giudiziaria roma": 880
+    }
+   },
+   "aste giudiziarie terreni": {
+    "volume": 320,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.14,
+    "competition": 0.17,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "aste giudiziarie: terreni": 320,
+     "aste giudiziarie terreno": 320,
+     "terreni asta giudiziaria": 320,
+     "terreni aste giudiziarie": 320,
+     "terreno aste giudiziarie": 320,
+     "aste fallimentari terreni agricoli": 140,
+     "aste giudiziarie terreni agricoli": 260,
+     "aste giudiziarie: terreni agricoli": 260,
+     "aste terreni edificabili": 210,
+     "terreno all asta": 720
+    }
+   },
+   "aste giudiziarie torino": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.23,
+    "competition": 0.28,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "torino aste giudiziarie": 1900,
+     "asta giudiziaria torino": 590,
+     "aste giudiziarie a torino": 1900,
+     "aste giudiziarie di torino": 1900,
+     "aste torino": 1300,
+     "aste giudiziarie immobili torino": 260,
+     "immobili asta giudiziaria torino": 260,
+     "torino aste immobiliari": 880,
+     "aste giudiziarie torino immobili": 260,
+     "aste giudiziarie torino e provincia": 110
+    }
+   },
+   "aste immobiliari": {
+    "volume": 18100,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.25,
+    "competition": 0.27,
+    "dato_del": "2026-10-11",
+    "simili": {
+     "aste case": 880,
+     "aste immobili": 6600,
+     "aste di immobili": 18100,
+     "immobili asta": 18100,
+     "asta immobiliari": 8100,
+     "asta immobili": 6600,
+     "aste giudiziarie immobili": 2900,
+     "aste immobiliari giudiziarie": 2900,
+     "immobiliare aste giudiziarie": 2900,
+     "aste vicino a me": 1300
+    }
+   },
+   "aste immobiliari tribunale": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.2,
+    "competition": 0.07,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "asta giudiziaria tribunale": 390,
+     "aste giudiziarie tribunale": 320,
+     "tribunali aste immobiliari": 90,
+     "aste e tribunali": 170,
+     "asta tribunale": 590,
+     "aste tribunale": 590,
+     "sito ufficiale aste giudiziarie": 320,
+     "tribunale aste giudiziarie": 320,
+     "esecuzioni giudiziarie": 90,
+     "tribunale aste": 590
+    }
+   },
+   "aste telematiche": {
+    "volume": 8100,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.8,
+    "competition": 0.03,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "asta telematica": 1000,
+     "aste giudiziarie telematiche": 110,
+     "astetelematiche": 3600,
+     "aste telematiche giudiziarie": 110,
+     "portale aste": 8100,
+     "portale aste immobiliari": 480,
+     "aste portale": 8100,
+     "aste giudiziarie online": 880,
+     "portali aste immobiliari": 480,
+     "portale delle aste": 9900
+    }
+   },
+   "case all'asta": {
+    "volume": 14800,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.2,
+    "competition": 0.36,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "case all asta": 14800,
+     "immobili all asta": 1600,
+     "casa vendita all asta": 170,
+     "casa all'asta": 14800,
+     "case asta": 2400,
+     "immobili all'asta": 1600,
+     "case in asta": 1000,
+     "appartamenti all asta": 720,
+     "asta casa": 590,
+     "case all'asta giudiziaria": 260
+    }
+   },
+   "case all'asta milano": {
+    "volume": 2400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.25,
+    "competition": 0.71,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "case all asta milano": 2400,
+     "case all asta a milano": 260,
+     "case all'asta a milano": 260,
+     "case asta milano": 1900,
+     "appartamenti all'asta milano": 260,
+     "casa all asta milano": 2400,
+     "immobili milano asta": 1300,
+     "aste appartamenti milano": 390,
+     "appartamento all'asta milano": 90,
+     "aste milano appartamenti": 390
+    }
+   },
+   "case all'asta roma": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.16,
+    "competition": 0.68,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "case all asta a roma": 320,
+     "case asta roma": 1300,
+     "immobili all'asta roma": 140,
+     "case all'asta a roma": 320,
+     "appartamenti all'asta roma": 210,
+     "immobili asta roma": 880,
+     "asta case roma": 110,
+     "casa asta roma": 1300,
+     "casa all'asta a roma": 320,
+     "appartamenti asta roma": 260
+    }
+   },
+   "come partecipare a un'asta giudiziaria": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "mutuo per asta giudiziaria": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 1.8,
+    "competition": 0.45,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "mutuo aste giudiziarie": 90,
+     "mutui aste giudiziarie": 90,
+     "mutui aste": 320,
+     "mutui per casa all'asta": 210,
+     "mutui casa all'asta": 140,
+     "comprare casa all'asta con mutuo": 90,
+     "mutuo per aste giudiziarie": 140,
+     "mutui in asta": 320,
+     "mutui asta giudiziaria": 140,
+     "mutuo asta giudiziaria": 140
+    }
+   },
+   "portale vendite pubbliche": {
+    "volume": 18100,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0.24,
+    "competition": 0.03,
+    "dato_del": "2026-11-27",
+    "simili": {
+     "portale vendite": 210,
+     "portale delle vendite pubbliche": 18100,
+     "portale vendita pubblica": 170,
+     "portale vendite pubbliche asta": 170,
+     "vendite pubbliche": 880,
+     "portale vendite giudiziarie": 720,
+     "portale vendite pubbliche giustizia": 260,
+     "portale vendite pubbliche accedi": 170,
+     "vendite pubbliche asta": 110,
+     "portale vendite pubbliche esito aste": 320
+    }
+   },
+   "prezzo base offerta minima": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "saldo prezzo asta": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   }
+  }
+ }
+}

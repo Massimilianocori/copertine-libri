@@ -1,0 +1,331 @@
+{
+ "_nota": "Volumi medi mensili di ricerca su Google (Google Ads) letti con api.seodata.dev /v1/keyword il 5/12/2026, ultimo giro prima della fine del piano senza limite (13/12/2026). «frasi» è divisa per Paese (codice a due lettere). volume null = la frase non è nel database dello strumento (risposta 404: vuol dire «non in archivio», non «zero ricerche»). «dato_del» = data del dato nello strumento (può essere vecchia di mesi). «simili» = frasi vicine restituite dallo strumento con il loro volume. «gruppo»: seconda-misura-sezioni-dal-14-11 e buchi-pagine-piu-viste = inizio del titolo della pagina in «pagina» (GoatCounter 5/11-5/12/2026 per le più viste); stagione-2027* = stagione d'esame; calendario-2027 = temi con data da gennaio a giugno 2027; «-senza-anno» = stessa frase senza anno o mese, chiesta perché la forma con l'anno non era in archivio; priorita-3-universo-o-riserva = universo di parole di un sito che non l'aveva o riga RISERVA senza volume. File grezzo: nessuna pagina lo legge.",
+ "misurato_il": "2026-12-05",
+ "strumento": "api.seodata.dev /v1/keyword",
+ "ricerche_usate": 20,
+ "frasi_con_volume": 16,
+ "frasi": {
+  "us": {
+   "fha approved condo list": {
+    "volume": 4400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 6.98,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos": 9900,
+     "fha approved condo lookup": 4400,
+     "fha condo approval list": 4400,
+     "fha condo lookup": 4400,
+     "fha-approved condo lookup": 4400,
+     "fha approved condos list": 3600,
+     "hud approved condo list": 1900,
+     "hud approved condos": 1900,
+     "fha condo approval": 8100,
+     "hud condo approval list": 1900
+    }
+   },
+   "fha approved condos": {
+    "volume": 9900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 5.51,
+    "competition": 0.03,
+    "dato_del": "2026-11-26",
+    "simili": {
+     "fha condo approval": 8100,
+     "fha approved condo list": 4400,
+     "fha approved condo lookup": 4400,
+     "fha condo approval list": 4400,
+     "fha condo lookup": 4400,
+     "fha-approved condo lookup": 4400,
+     "hud approved condo list": 1900,
+     "hud approved condos": 1900,
+     "fha-approved condos": 8100,
+     "fha approved condos list": 3600
+    }
+   },
+   "fha approved condos california": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "fha approved condos chicago": {
+    "volume": 40,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 1.45,
+    "competition": 0.51,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos in chicago": 40,
+     "chicago fha approved condos": 40,
+     "fha approved condos chicago il": 40,
+     "fha approved condo list": 4400,
+     "hud approved condo list": 1900,
+     "fha condo approval": 8100,
+     "fha approved condo lookup": 4400,
+     "fha condo approval list": 4400,
+     "fha condo lookup": 4400,
+     "fha-approved condo lookup": 4400
+    }
+   },
+   "fha approved condos florida": {
+    "volume": 50,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 4.06,
+    "competition": 0.12,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos": 9900,
+     "fha approved condo list": 4400,
+     "hud approved condos": 1900,
+     "fha condo approval list": 4400,
+     "fha approved condo lookup": 4400,
+     "hud approved condo list": 1900,
+     "fha condo lookup": 4400,
+     "fha-approved condo lookup": 4400,
+     "fha approved condos list": 3600,
+     "fha-approved condos florida": 50
+    }
+   },
+   "fha approved condos in massachusetts": {
+    "volume": 70,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0.02,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos boston": 10,
+     "fha condo approval list": 4400,
+     "fha condo lookup": 4400,
+     "fha approved condos in ma": 30,
+     "fha approved condos ma": 30,
+     "fha approved condos massachusetts": 30,
+     "hud condo approval list": 1900,
+     "fha townhouse approval list": 40,
+     "how do i know if a townhouse is fha-approved": 30,
+     "condo id lookup": 20
+    }
+   },
+   "fha approved condos las vegas": {
+    "volume": 30,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0.15,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha-approved condos las vegas": 30,
+     "fha approved condos in las vegas": 30,
+     "fha approved condos list": 3600,
+     "fha approved condo lookup": 4400,
+     "fha condo lookup": 4400,
+     "fha-approved condo lookup": 4400,
+     "hud approved condos": 1900,
+     "fha approved homes las vegas": 20,
+     "fha approved condo list": 4400,
+     "hud condo approval list": 1900
+    }
+   },
+   "fha approved condos near me": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "fha approved condos new jersey": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos": 9900,
+     "fha approved condo list": 4400,
+     "fha approved condo lookup": 4400,
+     "hud approved condos": 1900,
+     "fha condo approval list": 4400,
+     "fha-approved condo lookup": 4400,
+     "hud approved condo list": 1900,
+     "fha approved condos in nj": 110,
+     "fha condo lookup": 4400,
+     "fha condo approval": 8100
+    }
+   },
+   "fha approved condos texas": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "fha condo approval": {
+    "volume": 8100,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 4.69,
+    "competition": 0.02,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos": 9900,
+     "fha approved condo list": 4400,
+     "fha condo approval list": 4400,
+     "hud approved condos": 1900,
+     "hud approved condo list": 1900,
+     "hud condo approval": 1900,
+     "fha eligibility condo": 110,
+     "fha approved condo lookup": 4400,
+     "fha approved condominium": 30,
+     "fha approved condo requirements": 260
+    }
+   },
+   "fha condo approval expiration": {
+    "volume": null,
+    "gruppo": "priorita-3-universo-o-riserva"
+   },
+   "fha condo lookup": {
+    "volume": 4400,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 2.47,
+    "competition": 0,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos": 9900,
+     "fha approved condo list": 4400,
+     "fha approved condo lookup": 4400,
+     "fha condo approval list": 4400,
+     "fha-approved condo lookup": 4400,
+     "hud approved condo list": 1900,
+     "hud approved condos": 1900,
+     "hud condo approval list": 1900,
+     "fha condo look up": 170,
+     "fha approved condos list": 3600
+    }
+   },
+   "fha condo requirements": {
+    "volume": 140,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0.02,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha condo approval": 8100,
+     "fha condo approval requirements": 260,
+     "fha condo approval list": 4400,
+     "fha condo guidelines": 170,
+     "fha condominium requirements": 140,
+     "fha approved condos": 9900,
+     "hud approved condos": 1900,
+     "fha approved condo requirements": 260,
+     "fha condo loan requirements": 140,
+     "fha loan condominium requirements": 140
+    }
+   },
+   "fha single unit approval": {
+    "volume": 110,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 0,
+    "competition": 0.03,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "single unit approval fha": 40,
+     "single-unit approval fha": 40,
+     "fha single-unit approval": 110,
+     "fha condo single unit approval": 30,
+     "fha condo single-unit approval": 30,
+     "fha spot approval guidelines": 30,
+     "fha spot approval requirements": 70,
+     "fha spot approval": 390,
+     "fha condo spot approval": 210,
+     "fha spot condo approval": 210
+    }
+   },
+   "fha spot approval": {
+    "volume": 390,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 3.15,
+    "competition": 0.04,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "spot approval fha": 390,
+     "spot fha approval": 390,
+     "fha condo spot approval": 210,
+     "fha spot condo approval": 210,
+     "spot approval fha condo": 210,
+     "spot approval for fha condo": 210,
+     "fha spot approval requirements": 70,
+     "fha spot approval guidelines": 30,
+     "what is a spot approval": 30,
+     "fha single-unit approval": 110
+    }
+   },
+   "hud approved condos": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 3.53,
+    "competition": 0.01,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos": 9900,
+     "fha approved condo list": 4400,
+     "fha approved condo lookup": 4400,
+     "fha condo approval list": 4400,
+     "fha condo lookup": 4400,
+     "hud approved condo list": 1900,
+     "fha condo approval": 8100,
+     "fha-approved condo lookup": 4400,
+     "fha approved condos list": 3600,
+     "hud condo approval list": 1900
+    }
+   },
+   "is my condo fha approved": {
+    "volume": 90,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 15.99,
+    "competition": 0.07,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "fha approved condos": 9900,
+     "fha condo approval": 8100,
+     "fha approved condo list": 4400,
+     "fha approved condo lookup": 4400,
+     "fha condo approval list": 4400,
+     "hud approved condo list": 1900,
+     "hud approved condos": 1900,
+     "fha condo lookup": 4400,
+     "fha-approved condo lookup": 4400,
+     "how to know if a condo is fha approved": 90
+    }
+   },
+   "va approved condo list": {
+    "volume": 1900,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 11.56,
+    "competition": 0.03,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "va approved condo": 4400,
+     "va condo approval": 4400,
+     "va approved condos": 3600,
+     "va condo approved list": 1900,
+     "va condo approval list": 1900,
+     "va condo list": 140,
+     "condo approval va": 4400,
+     "va approved condo lookup": 260,
+     "va approved condo search": 260,
+     "va condo look up": 50
+    }
+   },
+   "va approved condos": {
+    "volume": 3600,
+    "gruppo": "priorita-3-universo-o-riserva",
+    "cpc": 12.38,
+    "competition": 0.07,
+    "dato_del": "2026-12-05",
+    "simili": {
+     "va approved condo": 4400,
+     "va condo approval": 4400,
+     "va approved condo list": 1900,
+     "va condo approved list": 1900,
+     "va condo approval list": 1900,
+     "va loans approved condos": 3600,
+     "va loan condo approval list": 1900,
+     "va condo list": 140,
+     "condo approval va": 4400,
+     "va approved condo projects": 70
+    }
+   }
+  }
+ }
+}
