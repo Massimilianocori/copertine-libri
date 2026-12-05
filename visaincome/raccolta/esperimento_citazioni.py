@@ -115,6 +115,15 @@ def impronte_controllo(G, slugs):
     return out
 
 
+def impronte_trattate(G, slugs):
+    """SHA-256 dei file delle pagine trattate (pagina e data.csv): il controllo 45 di verifica.py chiede che non cambino."""
+    out = {}
+    for s in slugs:
+        c = G.SITO / "visa-refusal-rates" / s
+        out[s] = {n: hashlib.sha256((c / n).read_bytes()).hexdigest() for n in ("index.html", "data.csv")}
+    return out
+
+
 def assegna(args):
     if FILE.exists() and not args.rifai:
         raise SystemExit(f"{FILE} esiste già: l'assegnazione si fa una volta sola (--rifai solo prima della pubblicazione).")
@@ -156,9 +165,10 @@ def impronte(args):
         if any(m in t for m in G.SEGNI_ESPERIMENTO):
             raise SystemExit(f"{s}: pagina di controllo con elementi del trattamento: correggere genera.py, non le impronte")
     d["impronte_controllo"] = impronte_controllo(G, d["controllo"])
+    d["impronte_trattate"] = impronte_trattate(G, d["trattate"])   # dal 5/12/2026 (controllo 45 di verifica.py)
     d["impronte_aggiornate"].append({"il": date.today().isoformat(), "motivo": args.motivo})
     FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Impronte di {len(d['controllo'])} pagine di controllo riscritte ({args.motivo}).")
+    print(f"Impronte di {len(d['controllo'])} pagine di controllo e di {len(d['trattate'])} trattate riscritte ({args.motivo}).")
 
 
 def mese_equivalente(n, giorni):

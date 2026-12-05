@@ -970,6 +970,156 @@
   {
    "il": "2026-12-04",
    "motivo": "Rigenerazione del 4/12/2026 con i file statistici riletti il 3/12 (Home Office, Eurostat, Australia, Nuova Zelanda: uguali per i due gruppi); nessun cambio al trattamento"
+  },
+  {
+   "il": "2026-12-05",
+   "motivo": "5/12/2026: formato esteso (riga «Updated on», dateModified, «Key figures») sulle pagine FUORI dall'esperimento (azioni V2 e V3 del piano del 29/11); le 72 pagine dell'esperimento sono identiche byte per byte a prima; aggiunte le impronte dei file delle 36 trattate (controllo 45)"
   }
- ]
+ ],
+ "impronte_trattate": {
+  "algeria": {
+   "index.html": "f9e1bedc5ef23b9d62b98a9d4628a7e2d1fd32b28cc41f344d038d7c77130882",
+   "data.csv": "4f0abe0457828c2800158e208f6ce16fc8cc4e2ec7602015bac43147006355ff"
+  },
+  "armenia": {
+   "index.html": "c4ecf6a4b525fe5093cca42191ae0d4d5d4ffe94f8a5555659aceebf0fac3f18",
+   "data.csv": "7db522f5fd7f38c374796cd2e5666eca253192d921e79ce6fe17a8ebadc08ddb"
+  },
+  "australia": {
+   "index.html": "73bacc76f4ffa12bed66c754e3a211130a0bd17749b820fbe2e4789f8be144cc",
+   "data.csv": "68cbb9054dcd4caf89b6e80eaa3712577064bdd199f17a7ea556594b941c81f0"
+  },
+  "bangladesh": {
+   "index.html": "6d730169792f2e1cc5682f0e5f22618e594e5b199d9ced5c0f31b2d788a70ea2",
+   "data.csv": "0864ae20c1adec8510f7b02dbd8a53f1c23030d3d47ebf0e2617bb0d6e7c471d"
+  },
+  "belarus": {
+   "index.html": "a5449484441cf12b02dfdc077f3f2005ea23643267a9551679de056877fc48b6",
+   "data.csv": "53ac178a10ac7a7f90f424f89957fbadf4360e1ae1846a3148785d63bc8b91f0"
+  },
+  "benin": {
+   "index.html": "98b55e066dd0963c05224d9fd00207839aa0026378808e5fda531fb6d587ab18",
+   "data.csv": "d5ccd3d178775259ca12df5d8302e60e28fe1b4f0ee8a98061c845dcf53250b9"
+  },
+  "canada": {
+   "index.html": "8f1bea0073d4d0a0f0a6dc889fa92d89b328fa20c9aafb18cba2c53450b81280",
+   "data.csv": "d95b1c66c386715bc3fc9b56ccd37fbe15615f8187fcc2b71cd8863d4753e3a9"
+  },
+  "cape-verde": {
+   "index.html": "7ce92dafa5bafbca348f4ae7424be3ade7aa896f8ec25c4db3ec1e4fdfd79d94",
+   "data.csv": "6c5038683ebae9a6e2a38ba20e369b4d2b219a2a4e9304d29e769e11ea60d758"
+  },
+  "china": {
+   "index.html": "99533ebca702dd912ce7d902558637740964bc85dafb858adc1ba6aa5032348c",
+   "data.csv": "ca1b6e9956b99996479b92430a83d51e87501725c8d32f35f4a44262386dd4d0"
+  },
+  "cote-d-ivoire": {
+   "index.html": "478b153ab1c466ace5c58bae93f874e790b1ae866107254446cfaf8354a24b0f",
+   "data.csv": "31e0fc67e1bf206705f9755cd3b0b321b268f43fe93f2c6bca1227d038b3a3d8"
+  },
+  "cyprus": {
+   "index.html": "ed0fd2199680de8c45cd3b3417bf5f52967bf23337ac5168c2827a1fefc31c00",
+   "data.csv": "bd5e5a0c557f80f40c49e40faac71619ac5cd8e0f78e1bbaa535ccf967eeca87"
+  },
+  "egypt": {
+   "index.html": "237a96f6a06918fed2ca79cbfb3765160da754fb1def074385240e9cbbe3606e",
+   "data.csv": "9a7166dae00f667c39c8688c864ab1b6fa920ece96d93075a5eb1d72e79fe572"
+  },
+  "gabon": {
+   "index.html": "a7ff66b0b73f9a40b2a0572da06aef0e4003b35b388b1a11040f10a6b50ee036",
+   "data.csv": "5b3c55d50f7cf0d1424a376daea1c9f51b6f28c5715a8cc49863cbbfac3b0855"
+  },
+  "georgia": {
+   "index.html": "0a9a20e76471b0fe581591a1b0b354622efb89d5a7a4b7f390a2d98e3696625a",
+   "data.csv": "8c6cc5e17b297fc7a1659868981c785d7affe7a9929136539403bf0c382cb6ad"
+  },
+  "ghana": {
+   "index.html": "84950000c7faeb36b9eef49f3fb293b405770af4a28ddf575bea88849633a878",
+   "data.csv": "339424b793efaa9f5322687ca5fe8bec9d2a5c64eed28a5e01b8945df4dd6f17"
+  },
+  "guinea": {
+   "index.html": "a0d0bf503e660322e173a68c7b7f39e8e5b4394e2b6fcac8846eccfdfc731070",
+   "data.csv": "346fb33671e2da32acfb389534223080fa2a25fda7f4d80c1ed7390d71bfce82"
+  },
+  "india": {
+   "index.html": "54abdce8d62f4ac0e24fde11c5cdf7d3f82a8bfbb8d5b6762c15113b54e83311",
+   "data.csv": "7738a673e35fd8eb11c0d57fc78cf4cb438400f985186d9c3aef6c80666b5de0"
+  },
+  "japan": {
+   "index.html": "49da0c527e7623fa9af33d0ebbf310e018b98f8c557c309d23b1c86b157a0e3f",
+   "data.csv": "42686b02933d428af9cbe1e9b15cb826809f0d0a011c7b76e960f5343cb81e40"
+  },
+  "jordan": {
+   "index.html": "28e855a8782a3f9ef6bf133666eaaac9254cd6da92c546ce9208e00b8316df83",
+   "data.csv": "c483a5a6610d8bb1fc91e28a37bdf24c0426b05aaede2331ae5445d1a7464b1b"
+  },
+  "kenya": {
+   "index.html": "80f126d52b745e7d437a4d7c1473cc78f2b5d69c853c2a52f4c9f5217ffba4fc",
+   "data.csv": "033ce6b8f1bf4e077d9d0b0026aa267fe87d08587b9d0fb6b469463b717b1bfd"
+  },
+  "kuwait": {
+   "index.html": "1bf710a1328c7125bf344d8081fb85065a40f85666927ea43c4053342775a974",
+   "data.csv": "cca54f620c54236c376d0733b69a0e9815798d6767dcec91ee18bd33ec541cf5"
+  },
+  "kyrgyzstan": {
+   "index.html": "06efe7d657e371670c1eced4c84cebac3523a87e55173679c893ed0eedeb43b1",
+   "data.csv": "4f5fd87bd77059250edbac9741df6f8e7b119d2002bfc1d734d492947a72e13e"
+  },
+  "libya": {
+   "index.html": "858d4930800fc86d8fc6ee8d20c014d686fbb7450b5b9f14e7a7e2ebcf255db5",
+   "data.csv": "0eceab719c88121405cfb71a57f50afa90b0f775e69535052040609a3a2937a2"
+  },
+  "mongolia": {
+   "index.html": "6be11e5a6b7c2c184468dc10b8ff684316bf15216566672097405b67023c9d15",
+   "data.csv": "babec7ba78632aebd48cdc8a1a79c3fbb1d8ace04dc8a1430e0827ed805e5290"
+  },
+  "oman": {
+   "index.html": "f5702e38e54361bf8e3f977ed4287ae9c62480909f13a1682039dc9dff1f625a",
+   "data.csv": "f8410abd46e61688516b13a87cde915469fc4d3a73e0e75df9226e2877b91685"
+  },
+  "pakistan": {
+   "index.html": "3630c4e90a3b8cfd8e51fb7b56b8649b23f8f735ac8e4506ec3ece002847b401",
+   "data.csv": "31ad6bebbf2b3f538e208ee2e527f5f14ed7a57f596619162e1c3c84058c4d6b"
+  },
+  "philippines": {
+   "index.html": "26fbc015a3b8f35338d3ac15301ff03dc677af4d49c1f8215332b0aa96413397",
+   "data.csv": "4d6f31eecb73740de082bd7b38b33e68a5d56529546858d529cbc9ab526a643f"
+  },
+  "republic-of-the-congo": {
+   "index.html": "ccb9ad5e22a2a1d01cefb870754ab926dd70821589c40079ce365591b4316edc",
+   "data.csv": "59f88046e23491bc9a7fe7722b6b578145a4f67369022fbffa53c603a19aa079"
+  },
+  "saudi-arabia": {
+   "index.html": "cc3ad0fa2a0a32669a4dbbcbf5ece26e0f39c92cebc285d6e56bcc76b899044b",
+   "data.csv": "a9b8634c14e4430b9a0808f1700732d8e0ee2a4e132a400e9c26642d11729935"
+  },
+  "singapore": {
+   "index.html": "52a51ed4bd3d472f6ba23d98a55b9363fa90145861e245c7a7b14160301eef08",
+   "data.csv": "3f912190873c98f2a71ef8f84f8dab607669e7cf51e0d4fad990402de36ba087"
+  },
+  "sri-lanka": {
+   "index.html": "4cf19367025f83c52d469b2742f6601fc46009be55421796f2cfbdc99c72d375",
+   "data.csv": "44a9108d25b7a653f1720221e43660f75e4b66d5f5ac4187eb83b399d3efb28b"
+  },
+  "tanzania": {
+   "index.html": "687065d66c2401de3e40d47e91f4c2ebc19330a2ad2c909162afdd71d6bbc478",
+   "data.csv": "8f37bf310a5a8181f0cc0ea0e9fac4787cd599b97a252fe72aba7b3d358cd000"
+  },
+  "togo": {
+   "index.html": "e09e86ee0e64a5018865f208b0dd7e174fcdb5cf3675ae73f13270a5c097ba15",
+   "data.csv": "96e3b5f869c191102e91d0b7ad9029a05b02295df8657b3a112d9b20c049af21"
+  },
+  "turkiye": {
+   "index.html": "01f305061d60a9e77e0ae4e2e61dc6020305cdf980cef5df7a592c097b946ded",
+   "data.csv": "bf016ebe53ed4a887f5ca7cca1a82f177c230647be92ff8d8a6c4af59c8ccf8a"
+  },
+  "uganda": {
+   "index.html": "c74e9d1ba2c1f552577aacc52eeb78a4e2aa44138e60999d8ecad92525ebbf6b",
+   "data.csv": "d073997875e8098cff911f53ec0cfee85ecc60658bfaebb702cd4fe9c8311c6d"
+  },
+  "uzbekistan": {
+   "index.html": "94816ac39a9c4c4949d5b68bd840d9e45efeac6710318fb74a7a6f2337cb3cbf",
+   "data.csv": "55b06535289b36d5fac149babe899ef1410041c3434c47a08197d43674399386"
+  }
+ }
 }

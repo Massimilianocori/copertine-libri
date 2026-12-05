@@ -189,6 +189,15 @@ Uso (dalla radice del repository, dopo python3 visaincome/genera.py):
     sitemap = conteggi di dati/sfoltimento.json, per sezione; nessuna sezione svuotata. Eccezioni scritte nell'elenco congelato (con
     motivo, al massimo 10): restano in indice. Tetti: uscite ≤ 30 % delle pagine in indice prima, fuori indice in tutto ≤ 60 % del sito. Con VISA_SFOLTIMENTO=0: nessuna pagina toccata.
     I controlli delle sezioni non chiedono sitemap, canonical e riquadri alle pagine uscite (SFOLTITE_V).
+45. (5/12/2026) Formato «facile da citare» fuori dall'esperimento (studio-business/PIANO-CHATGPT-2026-11-29.md, sez. 3.2, azioni V2 e V3;
+    genera.py, blocco "Formato esteso"). Elenco delle pagine rifatto qui. V2 (pagine «easiest Schengen visa», 4 hub, i 2 Paesi esclusi
+    dall'esperimento, indice dei rifiuti e visti a ingressi multipli): riga «Updated on» subito sotto l'H1 con la data del registro
+    lastmod, un nodo WebPage con lo stesso dateModified, nessun datePublished, riquadro «Key figures» in cima con 3-5 frasi complete
+    con l'anno, fonte con link e data di scaricamento, e NESSUNA cifra che la pagina non mostri già altrove; Paesi esclusi e classifiche
+    ricalcolati da dati/rifiuti.json. V3: /uk-english-test/ riga e dateModified = lastmod, senza riquadro; cerimonie: riga con la data di
+    pubblicazione della lista di Home Affairs, uguale al dateModified che avevano già. Mai sulle pagine fuori indice di questi gruppi.
+    Esperimento: le 36 pagine di controllo non hanno nessun elemento del formato e sono uguali byte per byte all'impronta salvata; le 36
+    trattate (index.html e data.csv) sono uguali byte per byte a impronte_trattate di dati/esperimento_citazioni.json.
 Il controllo 16 comprende dall'11/11/2026, sulle 4 pagine per livello: voto minimo = elenco ufficiale con i separatori uniformi e ripetuto
 sotto il nome del test (visibile solo sotto i 480 px, dove la colonna si nasconde), avviso con "aged 65 or over", tutti i fornitori dei test
 del livello in "How to book", frase del livello nel riquadro italki, Appendix FM E-ILRP.1.6 e Appendix KoLL 2.2(c)(ii) per il partner
@@ -3543,13 +3552,14 @@ def controlla_esperimento():
         if G.impronta_contenuto(t) != imp.get("contenuto"):
             errori.append(f"Esperimento {s} (controllo): contenuto cambiato rispetto all'impronta salvata il {E['creato_il']}")
         uguali_byte += hashlib.sha256(t.encode("utf-8")).hexdigest() == imp.get("file_sha256")
-    # nessun segno del trattamento fuori dalle pagine trattate, nessun segnaposto rimasto
+    # nessun segno del trattamento fuori dalle pagine trattate e da quelle del formato esteso (controllo 45), nessun segnaposto rimasto
+    estese = {(p if p.endswith(".html") else p + "index.html") for p in pagine_formato_esteso()[0]}
     for f in SITO.rglob("index.html"):
         r = f.relative_to(SITO).as_posix()
         tt = f.read_text(encoding="utf-8")
         if G.AGG_ISO in tt or G.AGG_TESTO in tt:
             errori.append(f"Esperimento: segnaposto della data rimasto in {r}")
-        if ('id="key-figures"' in tt or 'class="agg-t"' in tt) and r not in {f"visa-refusal-rates/{s}/index.html" for s in tratt}:
+        if ('id="key-figures"' in tt or 'class="agg-t"' in tt) and r not in {f"visa-refusal-rates/{s}/index.html" for s in tratt} | estese:
             errori.append(f"Esperimento: elementi del trattamento fuori dal gruppo trattato in {r}")
     return errori, len(tratt), n_csv, uguali_byte
 
@@ -6839,6 +6849,143 @@ def controlla_stessa_naz_lastmod():
     return errori, n_righe, n_link, provate, len(mossi)
 
 
+# ---------------------------------------------------------------- 45. Formato «facile da citare» fuori dall'esperimento (5/12/2026)
+def pagine_formato_esteso():
+    """Pagine che devono avere il formato esteso (elenco rifatto qui, non letto da genera.PAGINE_FMT): percorso -> gruppo.
+    Secondo valore: pagine degli stessi gruppi fuori indice (in scala o uscite con lo sfoltimento), che NON devono averlo."""
+    E = json.loads((SITO.parent / "dati" / "esperimento_citazioni.json").read_text(encoding="utf-8"))
+    rif = "visa-refusal-rates/"
+    attese = {f"{rif}{G.SLUG_RIF[p]}/easiest-schengen-visa/": "facile" for p in G.PAESI_FACILE}
+    attese.update({f"{rif}{h}/": "hub" for h in ("uk", "australia-visas", "new-zealand-visas", "canada-visas")})
+    attese.update({f"{rif}{s}/": "escluso" for s in E["escluse"]})
+    attese.update({rif: "generale", f"{rif}multiple-entry-schengen-visa/": "generale"})
+    for sez, g in (("uk-english-test/", "selt"), ("australian-citizenship-ceremony-wait-times/", "cer")):
+        for f in (SITO / sez).rglob("index.html"):
+            attese[f.relative_to(SITO).as_posix()[:-len("index.html")]] = g
+    sitemap = sitemap_completa()
+    dentro = {p: g for p, g in attese.items() if f"<loc>{G.URL_SITO}/{p}</loc>" in sitemap}
+    return dentro, {p: g for p, g in attese.items() if p not in dentro}
+
+
+def controlla_formato_esteso():
+    """45. Formato esteso (PIANO-CHATGPT-2026-11-29, azioni V2 e V3) presente dove deve, assente dal gruppo di controllo, e pagine
+    dell'esperimento identiche alle impronte salvate."""
+    import hashlib
+    errori = []
+    E = json.loads((SITO.parent / "dati" / "esperimento_citazioni.json").read_text(encoding="utf-8"))
+    reg = json.loads((SITO.parent / "dati" / "lastmod.json").read_text(encoding="utf-8"))["pagine"]
+    R = json.loads((SITO.parent / "dati" / "rifiuti.json").read_text(encoding="utf-8"))
+    C = json.loads((SITO.parent / "dati" / "cerimonie.json").read_text(encoding="utf-8"))
+    anni = sorted(R["schengen"], key=int)
+    a1, a0 = anni[-1], anni[-2]
+    slug_p = {G.SLUG_RIF[p]: p for p in G.PAESI_RIF}
+    dentro, fuori = pagine_formato_esteso()
+    conti = {}
+    for g in dentro.values():
+        conti[g] = conti.get(g, 0) + 1
+    if conti.get("facile", 0) < 30 or conti.get("hub") != 4 or conti.get("escluso") != len(E["escluse"]) or conti.get("generale") != 2:
+        errori.append(f"45: pagine del formato esteso (V2) in indice diverse dalle attese: {conti}")
+    if conti.get("selt", 0) < 20 or conti.get("cer", 0) < 20:
+        errori.append(f"45: poche pagine SELT o cerimonie in indice con il formato: {conti}")
+    esperimento = {f"visa-refusal-rates/{s}/" for s in E["trattate"] + E["controllo"]}
+    if esperimento & (set(dentro) | set(fuori)):
+        errori.append("45: una pagina dell'esperimento è nell'elenco del formato esteso")
+
+    def per_stato(anno, paese):   # Stato -> [domande, uniformi, LTV, non rilasciati]
+        out = {}
+        for r in R["schengen"][anno]:
+            if r[1] == paese:
+                v = out.setdefault(r[0], [0, 0, 0, 0])
+                for i in range(4):
+                    v[i] += r[3 + i]
+        return out
+
+    def pc(n, d):
+        return f"{n / d * 100:.1f}%"
+
+    for p, g in sorted(dentro.items()):
+        t = leggi(p + "index.html")
+        hero = re.search(r'<section class="hero">.*?</section>', t, re.S)
+        riga = re.search(r'<h1[^>]*>.*?</h1>\n<p class="agg">Updated on <time class="agg-t" datetime="(\d{4}-\d{2}-\d{2})">([^<]+)</time> · Data: [^<]{8,}</p>\n',
+                         hero.group(0) if hero else "", re.S)
+        if not riga or t.count('class="agg"') != 1 or riga.group(2) != G.data_lunga(riga.group(1)):
+            errori.append(f"45: {p}: riga «Updated on» mancante, doppia o non subito sotto l'H1")
+            continue
+        d = riga.group(1)
+        lds = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)]
+        date_ld = [x["dateModified"] for x in lds if "dateModified" in x]
+        if any("datePublished" in x for x in lds):
+            errori.append(f"45: {p}: datePublished aggiunto")
+        if g == "cer":
+            # la data è quella di pubblicazione della lista di Home Affairs (lo stesso dateModified di prima), mai la data di oggi
+            if d != C["lista"]["modificata"] or date_ld != [d]:
+                errori.append(f"45: {p}: data visibile {d} diversa dalla pubblicazione della lista ({C['lista']['modificata']}) o dal dateModified {date_ld}")
+        else:
+            wp = [x for x in lds if x.get("@type") == "WebPage"]
+            if d != reg.get(p, [None])[0] or len(wp) != 1 or wp[0].get("dateModified") != d or wp[0].get("url") != f"{G.URL_SITO}/{p}" or set(date_ld) != {d}:
+                errori.append(f"45: {p}: data visibile {d} o dateModified diversi dal lastmod del registro ({reg.get(p, [None])[0]})")
+        kf = re.search(r'<section class="card kf" id="key-figures".*?</section>', t, re.S)
+        if g in ("selt", "cer"):
+            if kf:
+                errori.append(f"45: {p}: riquadro Key figures non previsto in questa sezione")
+            continue
+        if not kf or t.count('id="key-figures"') != 1 or t.index('id="key-figures"') > t.index('class="card summary"'):
+            errori.append(f"45: {p}: riquadro Key figures mancante, doppio o non in cima")
+            continue
+        kf = kf.group(0)
+        frasi = re.findall(r"<li>(.*?)</li>", kf, re.S)
+        if not 3 <= len(frasi) <= 5 or any(not re.search(r"\b20\d\d\b", x) or not x.rstrip().endswith(".") or "<b>" not in x for x in frasi):
+            errori.append(f"45: {p}: il riquadro non ha 3-5 frasi complete con l'anno e una cifra")
+        fonte = re.search(r'<p class="fonte">Source: .*?</p>', kf, re.S)
+        if not fonte or 'href="http' not in fonte.group(0) or "downloaded on " not in fonte.group(0) or "data.csv" in kf:
+            errori.append(f"45: {p}: fonte del riquadro senza link o data di scaricamento, o link a un data.csv che non esiste")
+        # nessuna cifra nuova: ogni valore in grassetto del riquadro è già nel resto della pagina
+        resto = html.unescape(re.sub(r"<[^>]+>", " ", re.search(r'<main id="main">(.*?)</main>', t, re.S).group(1).replace(kf, "")))
+        nuove = [b for b in re.findall(r"<b>([^<]+)</b>", kf) if html.unescape(b) not in resto]
+        if nuove:
+            errori.append(f"45: {p}: cifre del riquadro che la pagina non mostra altrove: {nuove}")
+        # ricalcolo indipendente da dati/rifiuti.json per le pagine Paese e le classifiche
+        if g == "escluso":
+            st1, st0 = per_stato(a1, slug_p[p.split("/")[1]]), per_stato(a0, slug_p[p.split("/")[1]])
+            T1 = [sum(v[i] for v in st1.values()) for i in range(4)]
+            T0 = [sum(v[i] for v in st0.values()) for i in range(4)]
+            dec1, dec0 = sum(T1[1:]), sum(T0[1:])
+            attesi = [f"{T1[0]:,}", pc(T1[3], dec1), f"{T1[3]:,}", f"{dec1:,}", f"{T1[1]:,}"] + ([pc(T0[3], dec0)] if dec0 else [])
+            if re.findall(r"<b>([^<]+)</b>", kf) != attesi:
+                errori.append(f"45: {p}: numeri del riquadro diversi dal ricalcolo {attesi}")
+        elif g == "facile":
+            st = {s: v for s, v in per_stato(a1, slug_p[p.split("/")[1]]).items() if sum(v[1:]) >= G.SOGLIA_CLASSIFICA}
+            tassi = {s: v[3] / sum(v[1:]) for s, v in st.items()}
+            b = [html.unescape(x) for x in re.findall(r"<b>([^<]+)</b>", kf)]
+            for i, estremo in ((0, min(tassi.values())), (4, max(tassi.values()))):
+                s = b[i] if len(b) > i + 3 else None
+                if s not in st or tassi[s] != estremo or b[i + 1:i + 4] != [pc(st[s][3], sum(st[s][1:])), f"{st[s][3]:,}", f"{sum(st[s][1:]):,}"]:
+                    errori.append(f"45: {p}: Stato con il tasso {'più basso' if i == 0 else 'più alto'} o sue cifre diversi dal ricalcolo")
+            if f"among the {len(st)} Schengen countries" not in kf:
+                errori.append(f"45: {p}: numero degli Stati in classifica diverso dal ricalcolo ({len(st)})")
+    # pagine degli stessi gruppi fuori indice: senza formato
+    for p in sorted(fuori):
+        t = leggi(p + "index.html")
+        if 'class="agg"' in t or 'id="key-figures"' in t:
+            errori.append(f"45: {p}: pagina fuori indice con il formato esteso")
+    # esperimento: controllo senza formato e identico byte per byte; trattate identiche byte per byte all'impronta salvata
+    for s in E["controllo"]:
+        t = leggi(f"visa-refusal-rates/{s}/index.html")
+        if any(m in t for m in ('class="agg"', 'id="key-figures"', '"dateModified"', "Updated on", "Key figures")):
+            errori.append(f"45: {s} (controllo): elementi del formato")
+        if hashlib.sha256(t.encode("utf-8")).hexdigest() != E["impronte_controllo"].get(s, {}).get("file_sha256"):
+            errori.append(f"45: {s} (controllo): file diverso dall'impronta salvata (raccolta/esperimento_citazioni.py impronte, solo dopo un cambio voluto e uguale nei due gruppi)")
+    it = E.get("impronte_trattate", {})
+    if sorted(it) != sorted(E["trattate"]):
+        errori.append("45: impronte delle pagine trattate mancanti in dati/esperimento_citazioni.json (raccolta/esperimento_citazioni.py impronte)")
+    for s in E["trattate"]:
+        for nome in ("index.html", "data.csv"):
+            f = SITO / "visa-refusal-rates" / s / nome
+            if s in it and (not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != it[s].get(nome)):
+                errori.append(f"45: {s} (trattata): {nome} diverso dall'impronta salvata")
+    return errori, conti, len(fuori)
+
+
 # ---------------------------------------------------------------- 44. Sfoltimento del 4/12/2026 (STRATEGIA-RECUPERO.md, azione 7)
 # Rifatto qui con codice proprio (nessuna funzione di misura di genera.py): soglie, giorno e periodo sono scritti qui; se genera.py
 # cambia i suoi, i due file non coincidono più e il controllo fallisce.
@@ -7186,7 +7333,12 @@ def main():
           f"{c44['quota_fuori']:.1%} del sito (tetto {SF_MAX_FUORI:.0%}); in indice {c44['in_indice']} su {c44['prima']} (= sitemap), {c44['con_visite']} con visite; deboli rimaste in indice "
           f"{c44['deboli_rimaste']}; script AdSense su {c44['ads']} pagine; per sezione (escono/restano): "
           + ", ".join(f"{k} {e}/{r}" for k, (e, r) in c44["per_sezione"].items() if e) + f": {len(e44)} errori")
-    tutti = errori + e44 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
+    e45, c45, f45 = controlla_formato_esteso()
+    print(f"45. Formato «facile da citare» fuori dall'esperimento (5/12/2026: riga «Updated on» = data vera, dateModified, «Key figures» con le cifre "
+          f"già in pagina): {c45.get('facile', 0)} easiest, {c45.get('hub', 0)} hub, {c45.get('escluso', 0)} Paesi esclusi, {c45.get('generale', 0)} generali; "
+          f"{c45.get('selt', 0)} pagine SELT (riga e dateModified) e {c45.get('cer', 0)} cerimonie (riga = dateModified di prima); {f45} pagine fuori indice senza formato; "
+          f"{len(G.ESP.get('controllo', []))} di controllo senza formato e {len(G.ESP.get('trattate', []))} trattate, tutte uguali byte per byte alle impronte salvate: {len(e45)} errori")
+    tutti = errori + e44 + e45 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
     if AVVISI:  # fonti che rispondono non-200 o con una pagina anti-robot (controllo 28): non sono errori
         per_punto = {}
         for k, _ in AVVISI:
