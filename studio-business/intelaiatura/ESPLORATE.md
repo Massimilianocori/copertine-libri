@@ -1657,3 +1657,10 @@ Da `ricerca-2026-12-02-sera-segugio-incasso.md`. Misure: elenco pubblico di Apif
 | Elenchi a pagamento («directory»: OpenAlternative 6.500 $ al mese) | NO (3,5): dipende dalle visite | idem |
 | Fondi NLnet per software libero (fondo principale chiuso l'1/6/2026) | NO (3) | idem |
 | Concorsi singoli: Twilio Voice AI (30.000 $, 10 premi, 419 iscritti al 2° giorno, fino al 25/1/2027), Codegeist Atlassian (120.000 $, 6.980 iscritti, fino al 22/12/2026), RevenueCat Shipaton (740.000 $, serve un'app nei negozi), Google Deck the Pixels (Italia esclusa) | dentro la riserva dei concorsi | idem |
+| Pubblicità Amazon sul libro «Esame B1» (concorrente nuovo 2-4 copie al giorno; compenso 5,64 €) | RISERVA (6; −100 / 1.900 / 4.500): prova da 100 € a gennaio col sì di Massimiliano; passa 3.000 € con costo per copia < 3,30 € e 2,5 copie al giorno | ricerca-2026-12-05-pomeriggio-segugio |
+| Bando «Strategia Fotografia» come autore nel progetto di un ente (2 milioni €, 33 vincitori su 237) | RISERVA bassa (5; 0 / 1.700): contatto diretto e lavoro da fotografo; compenso dell'autore non letto | ricerca-2026-12-05-pomeriggio-segugio |
+| Voce italiana nella libreria ElevenLabs (prime 4 voci 613-1.646 milioni di caratteri l'anno; voci del 2026 8-43 milioni) | NO (4,5; 30 / 300 / 1.200): voce = dato personale | ricerca-2026-12-05-pomeriggio-segugio |
+| Video in prima persona per i robot (8-20 € l'ora) e parlato italiano per l'IA (18-26 € l'ora) | NO (3): ore vendute, casa e voce esposte | ricerca-2026-12-05-pomeriggio-segugio |
+| Voucher piccoli editori Invitalia (fino a 15.000 €) | NO (2): codice 58.11, Camera di Commercio e attività dal 1/1/2020 | ricerca-2026-12-05-pomeriggio-segugio |
+| Etsy digitale (regole IA del 22/10/2026), taglie di sicurezza (programmi chiusi, premi medi in calo), Merch on Demand (compenso dimezzato da giugno 2026) | NO (2-2,5) | ricerca-2026-12-05-pomeriggio-segugio |
+| Licenza dei libri all'IA (Created by Humans), Culture Moves Europe, bandi regionali per editori | NO (1,5-2) | ricerca-2026-12-05-pomeriggio-segugio |
