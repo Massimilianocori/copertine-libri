@@ -1470,3 +1470,11 @@ pubblicato: i 301 e i 404 si vedono solo dopo la pubblicazione, e vanno provati 
 Date: le 81 pagine toccate hanno solo parole tolte, quindi tengono la data di prima (`raccolta/lastmod_taglio.py` rilanciato sulla copia
 del sito di prima della revisione). Visite ricontate da GoatCounter giorno per giorno: 1.042 su 1.359 confermato; nessuna pagina uscita
 ha 5 o più visite negli ultimi 14 giorni (il massimo è 3, `available-in/starlink/zimbabwe/`, 13 parole proprie: resta fuori).
+
+## 5/12/2026 (sera): home senza schede «Coming soon» — non pubblicato, nessun commit
+
+Nel blocco «Is it available where you are going?» della home le 4 schede servizio × Paese non prendono più le pagine con stato «Coming soon»
+(erano Starlink in Saudi Arabia, Turkey e Cambodia). Ora: Germany (Yes), Afghanistan (No service shown), Mexico (Yes), China (No service shown).
+Le pagine restano, con i link dall'indice `available-in/starlink/` e dai blocchi «Related». Di riflesso cambia il blocco «Related» di 19 pagine
+Starlink (fuori dall'impronta: date ferme). `lastmod`: cambia solo l'impronta della home, già al 5/12. URL delle sitemap identici a HEAD (481).
+`verifica.py`: TUTTO OK (13 avvisi noti). `monetizzazione.py verifica beforeyoufly`: 0 errori.

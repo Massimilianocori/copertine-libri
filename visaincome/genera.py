@@ -658,7 +658,8 @@ tr:last-child td{border-bottom:0}
 .r-bar-info{flex:1;min-width:0;font-size:.85rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r-bar-go{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.85rem;color:#E0A526}
 @media (min-width:881px){.r-bar{display:none!important}}
-.cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+@media (max-width:880px){html:has(.r-bar:not([hidden])){scroll-padding-bottom:92px}}
+.cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
 .cat li{background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:14px;font-size:.88rem;color:var(--ink-2);box-shadow:var(--sh-1)}
 .cat strong{display:block;color:var(--ink);font-size:.97rem;margin-top:8px}
 .testo p,.testo li{max-width:760px}
@@ -687,7 +688,7 @@ footer strong{color:var(--on-navy)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer h2{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:4px 0 12px}
 footer .f-base{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;padding-top:16px;font-size:.82rem;max-width:none}
-@media (max-width:880px){.calc-grid{grid-template-columns:1fr}.calc-out{border-left:0;border-top:1px solid var(--line)}.band-deco{display:none}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:880px){.calc-grid{grid-template-columns:1fr}.calc-out{border-left:0;border-top:1px solid var(--line)}.band-deco{display:none}.cat{grid-template-columns:repeat(2,minmax(0,1fr))}.cat li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:1020px){nav.menu{display:none}.nav-m{display:block}}
 @media (max-width:760px){nav.menu{display:none}.nav-m{display:block}header.top .wrap{min-height:60px}
 .calc form,.calc-out{padding:18px}footer .f-grid{grid-template-columns:1fr}.band-in{padding-top:24px}.band{background:linear-gradient(180deg,var(--navy) 0,var(--navy-2) 80%,var(--bg) 80%)}}
@@ -2020,9 +2021,8 @@ def ultimo_controllo():
 
 
 CAT_HOME = [("laptop", "Digital nomad visas", "Spain, Portugal, Croatia, Hungary, Italy"),
-            ("sun", "Passive income visas", "Spain non-lucrative, Portugal D7"),
-            ("briefcase", "Work permits and Blue Cards", "Germany, Netherlands, France, Austria, Sweden, Denmark, Ireland, UK"),
-            ("family", "Family visas", "UK spouse visa")]
+            ("sun", "Passive income and family visas", "Spain non-lucrative, Portugal D7, UK spouse visa"),
+            ("briefcase", "Work permits and Blue Cards", "Germany, Netherlands, France, Austria, Sweden, Denmark, Ireland, UK")]
 
 
 def scheda(p, rel=""):
@@ -8487,6 +8487,10 @@ UMA_MX = LMX["uma_diaria"]
 GIORNI_MX = {"tr": (LMX["rt_reddito_giorni"], LMX["rt_saldo_giorni"]), "pr": (LMX["rp_reddito_giorni"], LMX["rp_saldo_giorni"]), "fam": LMX["familiare_giorni"]}
 TASSE_MX = {"1": LMX["a4_rt"]["1"], "2": LMX["a4_rt"]["2"], "3": LMX["a4_rt"]["3"], "4": LMX["a4_rt"]["4"], "pr": LMX["a4_rp"],
             "cambio": LMX["a4_cambio"], "repos": LMX["a4_repos"], "visa": LMX["a4_visa"]}
+# Visto consolare dal 1/1/2027 (5/12/2026): dati/mexico_2027.json, scritto da `raccolta/mexico.py --visa2027` (decreto DOF 13/11/2026 letto
+# con client semplice). Se il file non c'è la frase non esce. La cifra del 2026 resta quella della tabella fino al 31/12/2026.
+_F27 = DATI / "mexico_2027.json"
+MX27 = json.loads(_F27.read_text(encoding="utf-8")) if _F27.exists() else None
 _SWM = AFFILIATI.get("_safetywing_mexico", {})
 URL_SW_MX = _SWM.get("url", "")
 SIMBOLI_MX = {"USD": ("US$", ""), "CAD": ("C$", ""), "GBP": ("£", ""), "EUR": ("€", ""), "MXN": ("MXN ", "")}
@@ -8590,6 +8594,27 @@ def tabella_tasse_mx(dettaglio=False):
     return (f'<div class="tab compatta"><table id="t-tasse-mx"><caption class="sr">Mexico immigration fees 2026</caption><thead><tr><th scope="col">What you pay for</th>'
             f'<th scope="col" class="n">You pay ({ANNO})</th><th scope="col" class="n">Amount in the law</th><th scope="col" class="n">≈ USD</th><th scope="col" class="n">≈ EUR</th>{extra_th}'
             f'<th scope="col">Legal basis</th></tr></thead><tbody>{corpo}</tbody></table></div>')
+
+
+def visa_2027_mx_breve():
+    """Frase corta per le risposte delle FAQ (testo semplice)."""
+    if not MX27:
+        return ""
+    L27, f = MX27["letture"], MX27["fonte"]
+    return (f" From {data_lunga(L27['vigore']['valore'])} the amount in the law rises from {mxn(TASSE_MX['visa'][0])} to {mxn(L27['visa']['valore'])} "
+            f"(decree in the Diario Oficial of {data_lunga(f['data'])}); until 31 December 2026 the 2026 amount applies.")
+
+
+def visa_2027_mx_p():
+    """Paragrafo sotto la tabella dei costi: cuota del visto consolare dal 1/1/2027, con fonte e data di lettura."""
+    if not MX27:
+        return ""
+    L27, f = MX27["letture"], MX27["fonte"]
+    return (f'<p id="visa-2027"><strong>From {data_lunga(L27["vigore"]["valore"])}</strong> the fee for the visa at a consulate (Art. 22, III d) rises from '
+            f'{mxn(TASSE_MX["visa"][0])} to <strong>{mxn(L27["visa"]["valore"])}</strong> in the law. The {ANNO} amount in the table applies until 31 December {ANNO}. '
+            f'The decree sets the amount in the law; we have not yet read a 2027 annex with the rounded amounts to pay, and the resident card amounts above are the {ANNO} ones.</p>'
+            f'<p class="fonte">Source: <a href="{escape(f["url"])}" rel="noopener">{escape(f["editore"])}, {escape(f["titolo"])}</a>, article 22 and first transitory article. '
+            f'Read on {data_lunga(f["letto_il"])}.</p>')
 
 
 def cella_mx(C, tipo, cosa):
@@ -8714,7 +8739,7 @@ def domande_comuni_mx():
     tr1, tr4, pr = TASSE_MX["1"][1], TASSE_MX["4"][1], TASSE_MX["pr"][1]
     return [
         ("How much does it cost to get residency in Mexico?",
-         f"Two payments. The visa at a Mexican consulate (US$56 at the US consulates we read; {mxn(TASSE_MX['visa'][1])} in the law), then the resident card from the "
+         f"Two payments. The visa at a Mexican consulate (US$56 at the US consulates we read; {mxn(TASSE_MX['visa'][1])} in the {ANNO} fee table), then the resident card from the "
          f"National Migration Institute (INM) in Mexico: {mxn(tr1)} for a temporary resident card of up to one year, {mxn(tr4)} for four years, {mxn(pr)} for a permanent "
          f"resident card ({ANNO} amounts, Annex 4 of the Miscellaneous Tax Resolution)."),
         ("What is the income requirement for Mexican temporary residency?",
@@ -8773,6 +8798,7 @@ def pagina_mx_indice():
 <p>After the consulate issues the visa you have 30 days from arrival to apply for the resident card at the National Migration Institute (INM), as the consulate pages say (for example <a href="{escape(next(C for C in CONS_MX if C["id"] == "portland")["pagine"][0]["url"])}" rel="noopener">Portland</a>); the INM charges the fees of the Ley Federal de Derechos. The amounts below are the {ANNO} figures of Annex 4 of the Miscellaneous Tax Resolution: "you pay" is the rounded amount ("con ajuste"). Renewing a card costs the same as issuing it.</p>
 {tabella_tasse_mx()}
 {fonte_mx_p(("anexo4", "lfd", "decreto"), f"conversions at ECB reference rates of {data_lunga(CAMBI['data'])}")}
+{visa_2027_mx_p()}
 <p><a href="fees/">All {ANNO} fees, the 50% reduction and examples</a> · <a href="income-requirements/">Income requirements in detail</a></p>
 {box_assicurazione_mx(rel)}{box_wise(percorso)}
 <h2>Questions people ask</h2>
@@ -8874,7 +8900,7 @@ def pagina_mx_tasse():
         ("Can I pay less?",
          "The law gives 50% off the card to residents who show the INM that they are in Mexico for family unity, for a job offer from a registered employer, or invited by an organisation for unpaid activities."),
         ("How much is the visa at the consulate?",
-         f"The law sets {mxn(TASSE_MX['visa'][1])} for an ordinary visa; consulates charge it in their currency: US$56 at each of the US consulates we read."),
+         f"The {ANNO} fee for an ordinary visa is {mxn(TASSE_MX['visa'][1])} ({mxn(TASSE_MX['visa'][0])} in the law before rounding); consulates charge it in their currency: US$56 at each of the US consulates we read.{visa_2027_mx_breve()}"),
     ]
     corpo = f"""<section class="hero">{h1_diviso(f"Mexico residency fees {ANNO}: temporary and permanent resident cards")}
 <p class="lead">In {ANNO} a Mexican temporary resident card costs <strong>{mxn(t1)}</strong> for up to one year, {mxn(t2)} for two, {mxn(t3)} for three and {mxn(t4)} for four years, and a permanent resident card <strong>{mxn(tp)}</strong>, according to Annex 4 of the {ANNO} Miscellaneous Tax Resolution (Diario Oficial, 28 December 2025) read on {data_lunga(LETTO_MX)}. The visa at the consulate is a separate fee.</p></section>
@@ -8891,6 +8917,7 @@ def pagina_mx_tasse():
 <p>"You pay" is the rounded amount that Annex 4 lists for {ANNO} ("cuota con ajuste"); "amount in the law" is the figure written in the Ley Federal de Derechos. You pay in pesos in Mexico; the other currencies are only a guide.</p>
 {pila(tabella_tasse_mx(dettaglio=True))}
 {fonte_mx_p(("anexo4", "lfd", "decreto"), f"conversions at ECB reference rates of {data_lunga(CAMBI['data'])}")}
+{visa_2027_mx_p()}
 <h2>What a move costs in fees: examples</h2>
 <p>The visa at a US consulate (US$56 per application on the pages we read) plus the card at the INM. The card fee is per card; the examples use the full fee (if a partner comes through family unity, the 50% reduction below may apply to that card).</p>
 {tab_es}

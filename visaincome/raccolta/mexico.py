@@ -4,6 +4,7 @@ visaincome/dati/mexico.json (sezione "Mexico residency" del sito, dal 31/10/2026
 Uso (dalla radice del repository):
     python3 visaincome/raccolta/mexico.py              # rilegge le fonti e scrive il JSON (domanda: quella già salvata)
     python3 visaincome/raccolta/mexico.py --domanda    # rifà anche l'autocompletamento di Google (gl=us, circa 30 secondi)
+    python3 visaincome/raccolta/mexico.py --visa2027   # legge solo il decreto DOF 13/11/2026 e scrive dati/mexico_2027.json
 
 Fonti (lette A MANO il 31/10/2026; ogni valore in LETTURE ha il FRAMMENTO del testo ufficiale da cui viene)
 - Ley Federal de Derechos (LFD), testo vigente della Cámara de Diputados (PDF): art. 8 (documento migratorio: residente
@@ -281,30 +282,68 @@ def bloccata(t):
     return "Radware" in t[:400] or "your activity and behavior on this site made us think that you are a bot" in t
 
 
-def leggi(u, layout=False, oggi=""):
-    """Scarica u; se non si legge, usa la copia salvata in _grezzi (se c'è). -> (meta, testo) o (None, motivo)."""
+# Pagine che rispondono 200 senza il contenuto (5/12/2026: consulmex.sre.gob.mx dava intestazione, menu e un errore del server al posto
+# dell'articolo). Lo script del controllo dei bot (`__uzdbm_`) sta anche nelle pagine buone, quindi da solo non dice niente: conta il testo.
+SEGNI_VUOTA = ("JDatabaseException", "Stack trace: #0 /var/www/")
+BOT_SCRIPT = (b"__uzdbm_", b"captcha.perfdrive.com", b"validate.perfdrive.com")
+
+
+def senza_testo(b, t, attesi=()):
+    """Motivo per cui una risposta 200 NON è la pagina (stringa), oppure "" se è buona. `attesi`: frammenti che la pagina deve avere."""
+    if bloccata(t):
+        return "pagina di verifica del browser"
+    if any(x in t for x in SEGNI_VUOTA):
+        return "pagina di errore del server al posto del testo"
+    if attesi and not any(f in t for f in attesi):
+        bot = b[:4] != b"%PDF" and any(x in b for x in BOT_SCRIPT)
+        return "nessuno dei frammenti attesi" + (" e script del controllo dei bot" if bot else "")
+    if b[:4] != b"%PDF" and any(x in b for x in BOT_SCRIPT) and len(t) < 1500:
+        return "solo script del controllo dei bot, senza testo"
+    return ""
+
+
+def leggi(u, layout=False, oggi="", attesi=()):
+    """Scarica u; se non si legge, usa la copia salvata in _grezzi (se c'è). -> (meta, testo) o (None, motivo).
+    Una risposta 200 senza il testo atteso (pagina di verifica, errore del server, nessuno dei frammenti di `attesi`) vale come fonte
+    non raggiungibile: NON viene salvata e non sostituisce la copia buona. Se c'è almeno un frammento la pagina è quella vera e si
+    salva: un frammento che manca è allora un cambiamento del testo, e lo segnala main()."""
     GREZZI.mkdir(parents=True, exist_ok=True)
     nome = hashlib.md5(u.encode()).hexdigest()[:12]
     st, b = scarica(u)
     copia = False
+    motivo = ""
     if st == 200 and b:
         t, data, tipo = testo_di(b, layout)
-        if bloccata(t):
+        motivo = senza_testo(b, t, attesi)
+        if motivo:
             st, b = 0, b""
         else:
             (GREZZI / nome).write_bytes(b)
             (GREZZI / (nome + ".json")).write_text(json.dumps({"url": u, "scaricato_il": oggi}), encoding="utf-8")
     if not (st == 200 and b):
+        perche = f"risposta 200 scartata: {motivo}" if motivo else f"HTTP {st}"
         if not (GREZZI / nome).exists():
-            return None, f"non leggibile (HTTP {st}) e nessuna copia salvata: {u}"
+            return None, f"non leggibile ({perche}) e nessuna copia salvata: {u}"
         b = (GREZZI / nome).read_bytes()
         copia = json.loads((GREZZI / (nome + ".json")).read_text(encoding="utf-8"))["scaricato_il"]
+        t, data, tipo = testo_di(b, layout)
+        # una copia rovinata da un lancio vecchio (salvata senza controllo) non è una fonte
+        m2 = senza_testo(b, t, attesi)
+        if m2:
+            return None, f"non leggibile ({perche}) e la copia salvata del {copia} non ha il testo ({m2}): {u}"
         st = 200
-    t, data, tipo = testo_di(b, layout)
     meta = {"url": u, "http": st, "formato": tipo, "data_pagina": data, "sha256": hashlib.sha256(t.encode("utf-8")).hexdigest()}
     if copia:
         meta["copia_salvata"] = copia
     return meta, t
+
+
+def attesi_consolato(C, i):
+    """Frammenti che la pagina i del consolato C deve contenere (gli stessi che main() controlla)."""
+    voci = [C[tp][cosa] for tp in ("tr", "pr") if tp in C for cosa in ("reddito", "saldo") if cosa in C[tp]]
+    voci += [C["tassa"]] if "tassa" in C else []
+    voci += C.get("altre", [])
+    return [v["frammento"] for v in voci if v["p"] == i]
 
 
 def autocompleta(q, gl="us"):
@@ -326,12 +365,54 @@ def nuova_domanda():
     return {"data": date.today().isoformat(), "metodo": "https://suggestqueries.google.com/complete/search?client=firefox&gl=us&hl=en&q=…", "query": out}
 
 
+# ---------------------------------------------------------------- visto consolare dal 1/1/2027 (5/12/2026)
+# Il decreto DOF 13-11-2026 porta la cuota dell'art. 22, III d) a $1,639.80 dal 1/1/2027. Si legge da solo (`--visa2027`), perché il giro
+# completo si ferma quando i consolati non rispondono: scrive dati/mexico_2027.json, che genera.py usa per la frase sul 2027.
+# Solo client semplice: se il DOF non si legge o un frammento manca, il file NON viene scritto e la frase non esce.
+USCITA_2027 = RADICE / "dati" / "mexico_2027.json"
+DECRETO_2027 = {"url": "https://dof.gob.mx/nota_detalle.php?codigo=5803759&fecha=13/11/2026", "editore": "Diario Oficial de la Federación",
+                "titolo": "Decree amending the Ley Federal de Derechos (DOF, 13 November 2026)", "data": "2026-11-13"}
+LETTURE_2027 = {
+    "titolo": {"valore": True, "frammento": "DECRETO por el que se reforman, adicionan y derogan diversas disposiciones de la Ley Federal de Derechos"},
+    "data": {"valore": "2026-11-13", "frammento": "DOF: 13/11/2026"},
+    "visa": {"valore": 1639.80, "frammento": "Artículo 22 I. y II III a) a c) ... d) Por la recepción, estudio de la solicitud y, en su caso, la autorización y "
+                                             "expedición de las visas ordinarias en pasaportes extranjeros $1,639.80"},
+    "vigore": {"valore": "2027-01-01", "frammento": "Primero. El presente Decreto entrará en vigor a partir del 1 de enero de 2027."},
+    # tessere di residenza (art. 8, VI e VII): il decreto riscrive solo la fracción I
+    "art8": {"valore": True, "frammento": "Artículo 8o I. Visitante sin permiso para realizar actividades remuneradas $1,158.00 II. a VII"},
+}
+
+
+def visa_2027():
+    oggi = date.today().isoformat()
+    st, b = scarica(DECRETO_2027["url"])
+    if not (st == 200 and b):
+        print(f"ERRORE: decreto DOF 13-11-2026 non leggibile (HTTP {st}): file NON scritto")
+        sys.exit(1)
+    t, _, tipo = testo_di(b)
+    if senza_testo(b, t):
+        print(f"ERRORE: {senza_testo(b, t)} al posto del decreto: file NON scritto")
+        sys.exit(1)
+    mancanti = [k for k, v in LETTURE_2027.items() if v["frammento"] not in t]
+    if mancanti:
+        print("ERRORE: frammenti non trovati nel decreto:", ", ".join(mancanti), "- file NON scritto")
+        sys.exit(1)
+    fonte = dict(DECRETO_2027, http=st, formato=tipo, sha256=hashlib.sha256(t.encode("utf-8")).hexdigest(), letto_il=oggi)
+    USCITA_2027.write_text(json.dumps({
+        "_nota": "Generato da raccolta/mexico.py --visa2027: non modificare a mano. Cuota del visto consolare (LFD art. 22, III d) dal 1/1/2027, "
+                 "letta nel decreto pubblicato nel DOF il 13/11/2026.",
+        "letto_il": oggi, "fonte": fonte, "letture": LETTURE_2027}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    print(f"Scritto {USCITA_2027}: visto consolare {LETTURE_2027['visa']['valore']} pesos dal {LETTURE_2027['vigore']['valore']} (DOF {DECRETO_2027['data']}).")
+
+
 def main():
+    if "--visa2027" in sys.argv:
+        return visa_2027()
     oggi = date.today().isoformat()
     errori, avvisi = [], []
     fonti, testi = {}, {}
     for k, f in FONTI.items():
-        meta, t = leggi(f["url"], oggi=oggi)
+        meta, t = leggi(f["url"], oggi=oggi, attesi=[v["frammento"] for v in LETTURE.values() if v["fonte"] == k])
         if meta is None:
             errori.append(f"fonte {k}: {t}")
             continue
@@ -359,8 +440,8 @@ def main():
     vecchio = json.loads(USCITA.read_text(encoding="utf-8")) if USCITA.exists() else {}
     for C in CONSOLATI:
         pag, tx = [], []
-        for P in C["pagine"]:
-            meta, t = leggi(P["url"], P.get("layout", False), oggi)
+        for i, P in enumerate(C["pagine"]):
+            meta, t = leggi(P["url"], P.get("layout", False), oggi, attesi_consolato(C, i))
             if meta is None:
                 errori.append(f"{C['id']}: {t}")
                 meta, t = {"url": P["url"], "http": 0}, ""

@@ -10372,7 +10372,9 @@ def home():
     biglietti = scelte([sk(url_big(x["slug"]), escape(x["nome"]), escape(x["citta"])) for x in BIG_ATT], 12) if BIG else ""
     nomi_srv = (", ".join(S["nome"] for S in SERVIZI_SRV[:-1]) + " and " + SERVIZI_SRV[-1]["nome"]) if SERVIZI_SRV else ""
     servizi = scelte([sk(url_srv(S), f'Is {escape(S["nome"])} available in my country?', escape(S["titolo_fonte"])) for S in SERVIZI_SRV], 8)
-    servizi += scelte([sk(url_srv(S, c), f'{escape(S["nome"])} in {escape(frase_srv(c))}', escape(breve_srv(S, c))) for S in SERVIZI_SRV for c in pagine_srv(S)], 4)
+    servizi += scelte([sk(url_srv(S, c), f'{escape(S["nome"])} in {escape(frase_srv(c))}', escape(breve_srv(S, c))) for S in SERVIZI_SRV for c in pagine_srv(S)
+                       # 5/12/2026: in home niente schede «Coming soon» (dicono solo che il servizio non c'è ancora); le pagine restano
+                       if stato_srv(S, c)[0] != "in_arrivo"], 4)
     ingresso = fisse(
         [sk("passport-validity/", "British passport validity by destination", f"{len(PAESI)} destinations, a date checker for {auto} of them")]
         + [sk(f'{ESTERI[k]["base"]}/', f'{ESTERI[k]["agg"]} passport: entry rules by destination', f"{len(VOCI[k])} destinations in one table") for k in ESTERI if VOCI[k]]

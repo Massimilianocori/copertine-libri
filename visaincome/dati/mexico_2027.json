@@ -1,0 +1,36 @@
+{
+"_nota": "Generato da raccolta/mexico.py --visa2027: non modificare a mano. Cuota del visto consolare (LFD art. 22, III d) dal 1/1/2027, letta nel decreto pubblicato nel DOF il 13/11/2026.",
+"letto_il": "2026-12-05",
+"fonte": {
+"url": "https://dof.gob.mx/nota_detalle.php?codigo=5803759&fecha=13/11/2026",
+"editore": "Diario Oficial de la Federación",
+"titolo": "Decree amending the Ley Federal de Derechos (DOF, 13 November 2026)",
+"data": "2026-11-13",
+"http": 200,
+"formato": "html",
+"sha256": "85cb195bbd4883e15237259c00cbbe3c9ea776fe0ff02f75a423445c5ce83eda",
+"letto_il": "2026-12-05"
+},
+"letture": {
+"titolo": {
+"valore": true,
+"frammento": "DECRETO por el que se reforman, adicionan y derogan diversas disposiciones de la Ley Federal de Derechos"
+},
+"data": {
+"valore": "2026-11-13",
+"frammento": "DOF: 13/11/2026"
+},
+"visa": {
+"valore": 1639.8,
+"frammento": "Artículo 22 I. y II III a) a c) ... d) Por la recepción, estudio de la solicitud y, en su caso, la autorización y expedición de las visas ordinarias en pasaportes extranjeros $1,639.80"
+},
+"vigore": {
+"valore": "2027-01-01",
+"frammento": "Primero. El presente Decreto entrará en vigor a partir del 1 de enero de 2027."
+},
+"art8": {
+"valore": true,
+"frammento": "Artículo 8o I. Visitante sin permiso para realizar actividades remuneradas $1,158.00 II. a VII"
+}
+}
+}
