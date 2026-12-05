@@ -1,0 +1,168 @@
+{
+ "_nota": "Elenco congelato del 5/12/2026 (studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md): pagine livello tolte dal sito. Regola: pagina debole (meno di 200 parole proprie fuori dalle citazioni, oppure somiglianza di almeno 0,6 con un'altra pagina dello stesso contratto; misura sulle 79 pagine della sitemap online del 5/12) E al massimo 1 visita dal 12/11 al 5/12/2026 E nessuna visita negli ultimi 14 giorni. Il sito è online dal 12/11: 2 visite in 24 giorni valgono le 3 in 7 settimane dello studio. rinvio = arrivo del 301 (l'indice del contratto, che ha minimo e paga oraria di tutti i livelli). genera.py non scrive queste pagine, toglie i link interni e scrive sito/_redirects. Per rimettere una pagina: toglierla da qui dopo averla arricchita.",
+ "misurato_il": "2026-12-05",
+ "rimosse": {
+  "lavoro-domestico/livello-a/": {
+   "rinvio": "lavoro-domestico/",
+   "parole_proprie": 132,
+   "somiglianza": 0.652,
+   "visite": 0
+  },
+  "lavoro-domestico/livello-as/": {
+   "rinvio": "lavoro-domestico/",
+   "parole_proprie": 93,
+   "somiglianza": 0.652,
+   "visite": 0
+  },
+  "lavoro-domestico/livello-b/": {
+   "rinvio": "lavoro-domestico/",
+   "parole_proprie": 150,
+   "somiglianza": 0.596,
+   "visite": 0
+  },
+  "lavoro-domestico/livello-bs/": {
+   "rinvio": "lavoro-domestico/",
+   "parole_proprie": 170,
+   "somiglianza": 0.582,
+   "visite": 0
+  },
+  "lavoro-domestico/livello-c/": {
+   "rinvio": "lavoro-domestico/",
+   "parole_proprie": 130,
+   "somiglianza": 0.604,
+   "visite": 0
+  },
+  "lavoro-domestico/livello-d/": {
+   "rinvio": "lavoro-domestico/",
+   "parole_proprie": 144,
+   "somiglianza": 0.629,
+   "visite": 0
+  },
+  "lavoro-domestico/livello-ds/": {
+   "rinvio": "lavoro-domestico/",
+   "parole_proprie": 190,
+   "somiglianza": 0.629,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/1-livello/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 176,
+   "somiglianza": 0.578,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/3-livello-super/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 169,
+   "somiglianza": 0.554,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/4-livello-junior/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 175,
+   "somiglianza": 0.558,
+   "visite": 1
+  },
+  "logistica-trasporto-merci/livello-b3/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 143,
+   "somiglianza": 0.594,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/livello-d2/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 159,
+   "somiglianza": 0.595,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/livello-e2/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 142,
+   "somiglianza": 0.595,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/livello-i-primi-6-mesi/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 145,
+   "somiglianza": 0.612,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/livello-l-7-15-mesi/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 144,
+   "somiglianza": 0.62,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/livello-l/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 156,
+   "somiglianza": 0.62,
+   "visite": 0
+  },
+  "logistica-trasporto-merci/quadro/": {
+   "rinvio": "logistica-trasporto-merci/",
+   "parole_proprie": 153,
+   "somiglianza": 0.573,
+   "visite": 0
+  },
+  "metalmeccanici-industria/livello-a1/": {
+   "rinvio": "metalmeccanici-industria/",
+   "parole_proprie": 103,
+   "somiglianza": 0.681,
+   "visite": 0
+  },
+  "metalmeccanici-industria/livello-b1/": {
+   "rinvio": "metalmeccanici-industria/",
+   "parole_proprie": 109,
+   "somiglianza": 0.66,
+   "visite": 1
+  },
+  "metalmeccanici-industria/livello-b2/": {
+   "rinvio": "metalmeccanici-industria/",
+   "parole_proprie": 106,
+   "somiglianza": 0.674,
+   "visite": 0
+  },
+  "metalmeccanici-industria/livello-b3/": {
+   "rinvio": "metalmeccanici-industria/",
+   "parole_proprie": 106,
+   "somiglianza": 0.681,
+   "visite": 0
+  },
+  "metalmeccanici-industria/livello-c1/": {
+   "rinvio": "metalmeccanici-industria/",
+   "parole_proprie": 106,
+   "somiglianza": 0.665,
+   "visite": 0
+  },
+  "metalmeccanici-industria/livello-c3/": {
+   "rinvio": "metalmeccanici-industria/",
+   "parole_proprie": 121,
+   "somiglianza": 0.648,
+   "visite": 1
+  },
+  "metalmeccanici-industria/livello-d2/": {
+   "rinvio": "metalmeccanici-industria/",
+   "parole_proprie": 98,
+   "somiglianza": 0.651,
+   "visite": 0
+  },
+  "terziario-commercio/1-livello/": {
+   "rinvio": "terziario-commercio/",
+   "parole_proprie": 173,
+   "somiglianza": 0.554,
+   "visite": 0
+  },
+  "terziario-commercio/2-livello/": {
+   "rinvio": "terziario-commercio/",
+   "parole_proprie": 156,
+   "somiglianza": 0.554,
+   "visite": 1
+  },
+  "terziario-commercio/6-livello/": {
+   "rinvio": "terziario-commercio/",
+   "parole_proprie": 144,
+   "somiglianza": 0.547,
+   "visite": 1
+  }
+ }
+}

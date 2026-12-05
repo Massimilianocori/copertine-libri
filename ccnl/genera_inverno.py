@@ -182,7 +182,7 @@ def a_date(G, cid, nome, fn):
 
 DA_AGG = '<span class="small">da aggiornare</span>'
 NOTA_DA_AGG = ('<p class="small">«Da aggiornare»: per quel livello la tabella in vigore non ha ancora passato i nostri due controlli e l\'ultima cifra verificata è superata. '
-               'Su una cifra superata non calcoliamo importi: i dettagli sono nella pagina del livello.</p>')
+               'Su una cifra superata non calcoliamo importi: i dettagli sono nelle pagine dei livelli che ne hanno una.</p>')
 
 
 def e_c(G, c):
@@ -557,7 +557,7 @@ def pagina_preavviso(G, cid):
               '<li>il netto: tutte le cifre sono lorde.</li></ul>'
               f'<p>Questa pagina riporta il testo del contratto e fa conti dichiarati. Non è una consulenza: prima di firmare o di consegnare una lettera, {CONSULENTE} del lavoro, con il sindacato o con un patronato.</p></div>')
     corpo += (f'<h2 id="vedi">Vedi anche</h2><p>Quanto vale la tredicesima{" e la quattordicesima" if ha_14(G, cid) else ""} con questo contratto: '
-              f'<a href="/{p_tre(G, cid)}">tredicesima {G.h(BREVE[cid])}</a>. Il minimo, la paga oraria e gli aumenti di ogni livello:</p>' + G.lista_livelli(cid))
+              f'<a href="/{p_tre(G, cid)}">tredicesima {G.h(BREVE[cid])}</a>. Le pagine dei livelli, con il minimo, la paga oraria e gli aumenti:</p>' + G.lista_livelli(cid))
     corpo += '<h3>Il preavviso negli altri contratti</h3>' + altri_contratti(G, cid, p_pre, "Preavviso")
     corpo += fonti_box(G, rim, [p["fonte"]])
     titolo, h1, descr = {
@@ -768,7 +768,7 @@ def calcolatore(G, D, cid=None):
 <div class="chips" role="group" aria-label="Mesi lavorati">{"".join(f'<button type="button" data-mesi="{k}">{k} {"mese" if k == 1 else "mesi"}</button>' for k in (3, 6, 9, 12))}</div>
 <p class="small" data-err hidden style="margin:0;color:var(--warm-ink);font-weight:700"></p>
 </div><div class="calc-out" aria-live="polite">
-<div data-no hidden><p style="margin:0"><strong>Per questo livello oggi non facciamo il calcolo.</strong> La tabella in vigore non ha ancora passato i nostri due controlli e l'ultima cifra verificata è superata. I dettagli sono nella pagina del livello.</p></div>
+<div data-no hidden><p style="margin:0"><strong>Per questo livello oggi non facciamo il calcolo.</strong> La tabella in vigore non ha ancora passato i nostri due controlli e l'ultima cifra verificata è superata. I dettagli sono nelle pagine dei livelli che ne hanno una.</p></div>
 <div data-esito style="display:grid;gap:10px">
 <div class="esito"><span data-et-tred>Tredicesima lorda sul minimo</span><b data-out-tred>—</b></div>
 <div class="esito sec"><span>Un dodicesimo: quanto matura ogni mese</span><b data-out-rateo>—</b></div>
@@ -958,7 +958,7 @@ def pagina_tredicesima(G, cid, D):
               '<li>accordi aziendali che pagano la tredicesima a rate ogni mese.</li></ul>'
               f'<p>Sono informazioni generali prese dal testo del contratto. Per la tua busta paga, {CONSULENTE} del lavoro, con il sindacato o con un patronato.</p></div>')
     corpo += (f'<h2 id="vedi">Vedi anche</h2><p>Se stai per cambiare lavoro: <a href="/{p_pre(G, cid)}">giorni di preavviso {G.h(BREVE[cid])}</a>. '
-              'Il minimo, la paga oraria e gli aumenti di ogni livello:</p>' + G.lista_livelli(cid))
+              'Le pagine dei livelli, con il minimo, la paga oraria e gli aumenti:</p>' + G.lista_livelli(cid))
     corpo += '<h3>La tredicesima negli altri contratti</h3>' + altri_contratti(G, cid, p_tre, "Tredicesima")
     corpo += fonti_box(G, rim, [t["fonte"]] + [c["fonte"] for c in t["cit"].values() if c.get("fonte")])
     titolo, h1, descr = {

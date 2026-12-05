@@ -50,6 +50,12 @@ EST = carica("estratti.json")
 FJ = carica("fonti.json")
 FAQ = carica("faq.json")["faq"]
 DOM = carica("domanda.json")
+RIMOZIONE = carica("rimozione.json")["rimosse"]   # 5/12/2026: pagine livello tolte, pagina -> {"rinvio": arrivo del 301, ...}
+TOLTE = set(RIMOZIONE)
+
+
+def tolta(m, L):
+    return f"{m['slug']}/{L['slug']}/" in TOLTE
 # volumi misurati (Google Ads, Italia): file più recente di raccolta/volumi.py; frasi dirette con volume, poi le «simili» non già presenti
 FILE_VOLUMI = sorted(DATI.glob("volumi-*.json"))[-1]
 VOL = json.loads(FILE_VOLUMI.read_text(encoding="utf-8"))
@@ -290,6 +296,10 @@ def controlla_cifre():
             # pagina del livello
             cur, sosp = corrente(att, cid, L)
             pagina = SITO / m["slug"] / L["slug"] / "index.html"
+            if tolta(m, L):   # 5/12/2026: pagina tolta (dati/rimozione.json); la cifra resta nelle tabelle, controllate più sotto
+                if pagina.exists():
+                    errore(f"{cid}/{L['id']}: pagina tolta ma presente nel sito")
+                continue
             if cur and cur[1]:
                 if not pagina.exists():
                     errore(f"{cid}/{L['id']}: cifra pubblicabile ma pagina assente")
@@ -557,7 +567,7 @@ def pagina_faq(pid):
 def controlla_faq():
     sugg = {s for v in DOM["radici"].values() if isinstance(v, list) for s in v}
     pagine_valide = {"home", "colf-badanti"} | set(C) | {f"{c}/{L['id']}" for c in C for L in C[c]["livelli"]}
-    testi, n_mis, n_cit, n_rese = {}, 0, 0, 0
+    testi, n_mis, n_cit, n_rese, n_tolte = {}, 0, 0, 0, 0
     for x in FAQ:
         if x["ricerca"] in sugg and "volume" not in x:
             pass
@@ -583,6 +593,9 @@ def controlla_faq():
             if norm(c["frase"]) not in testi[c["fonte"]]:
                 errore(f"FAQ «{x['q'][:40]}»: citazione non trovata nel testo di {c['fonte']} («{c['frase'][:50]}»)")
         # risposta rifatta da zero e cercata nella pagina (o assente se non deve comparire)
+        if pagina_faq(x["pagina"]).parent.relative_to(SITO).as_posix() + "/" in TOLTE:
+            n_tolte += 1   # 5/12/2026: pagina livello tolta (dati/rimozione.json), la sua FAQ non si pubblica
+            continue
         vis = visibile(leggi_html(pagina_faq(x["pagina"])))
         try:
             atteso = norm(rendi_faq(x["a"]))
@@ -597,7 +610,7 @@ def controlla_faq():
         if re.search(r"\{[a-z]+/[a-z0-9_]+:[a-z0-9_]+\}", leggi_html(p)):
             errore(f"{p}: segnaposto non sostituito")
     print(f"FAQ: {len(FAQ)} domande da ricerche vere ({len(sugg)} suggerimenti salvati il {DOM['letto_il']}; {n_mis} da frasi misurate in "
-          f"{FILE_VOLUMI.name}); {n_rese} risposte ricalcolate e ritrovate in pagina, {n_cit} citazioni ritrovate nei testi ufficiali")
+          f"{FILE_VOLUMI.name}); {n_rese} risposte ricalcolate e ritrovate in pagina, {n_tolte} di pagine livello tolte (non pubblicate), {n_cit} citazioni ritrovate nei testi ufficiali")
 
 
 # titoli e h1 decisi dalle frasi misurate (dati/titoli_misurati.json, scritto da genera.py)
@@ -1027,7 +1040,7 @@ def controlla_annuncio():
             continue
         for (L, att), dl in zip(pubblicati, dc["l"]):
             passi = passi_attesi(cid, L, att)
-            if dl["p"] != passi or dl["n"] != L["nome"] or dl["s"] != L["slug"] or dl["g"] != L.get("gruppo_nome", ""):
+            if dl["p"] != passi or dl["n"] != L["nome"] or dl["s"] != ("" if tolta(m, L) else L["slug"]) or dl["g"] != L.get("gruppo_nome", ""):
                 errore(f"strumento {cid}/{L['id']}: cifre o date diverse dal ricalcolo ({dl['p']} invece di {passi})")
                 continue
             for p in passi:
@@ -1059,7 +1072,7 @@ def controlla_annuncio():
                 for modo, n in fuori:
                     CASI_ANNUNCIO.append((cid, L["id"], modo, n, g, "NULL", 0, 0, 0, ""))
                 # la riga a tempo pieno riporta le stesse cifre che si leggono nella pagina del livello
-                if g == oggi:
+                if g == oggi and not tolta(m, L):
                     vis_l = visibile(leggi_html(SITO / m["slug"] / L["slug"] / "index.html"))
                     _, mese, anno, _ = riga_attesa(cid, m, L, p, "conv" if cid == "domestico" else "pieno", 0, fonte)
                     for x in (euro(Decimal(mese) / 100), euro(Decimal(anno) / 100)):
@@ -1131,7 +1144,8 @@ def controlla_annuncio():
     for cid, m in C.items():
         attesi_riq[SITO / m["slug"] / "index.html"] = f"/annuncio-di-lavoro/?c={cid}"
         for d in dati["c"].get(cid, {}).get("l", []):
-            attesi_riq[SITO / m["slug"] / d["s"] / "index.html"] = f"/annuncio-di-lavoro/?c={cid}&amp;l={d['id']}"
+            if d["s"]:   # livello senza pagina (tolta): nessun riquadro
+                attesi_riq[SITO / m["slug"] / d["s"] / "index.html"] = f"/annuncio-di-lavoro/?c={cid}&amp;l={d['id']}"
     for p in pagine_html():
         t = leggi_html(p)
         riq = re.findall(r"<!--annuncio-->(.*?)<!--/annuncio-->", t, re.S)
@@ -1650,7 +1664,7 @@ def controlla_inverno():
                 # la tredicesima intera a tempo pieno è la cifra della pagina del livello e della tabella della pagina del contratto
                 if g == oggi:
                     x = e_cent(p["m"])
-                    if x not in visibile(leggi_html(SITO / m["slug"] / L["slug"] / "index.html")) or x not in visibile(html[f"{P_TRE}{m['slug']}/"]):
+                    if (not tolta(m, L) and x not in visibile(leggi_html(SITO / m["slug"] / L["slug"] / "index.html"))) or x not in visibile(html[f"{P_TRE}{m['slug']}/"]):
                         errore(f"tredicesima {cid}/{L['id']}: {x} non è nella pagina del livello o nella tabella del contratto")
     app = next((SITO / "assets").glob("app.*.js")).read_text(encoding="utf-8")
     prova = ("var fs=require('fs');var window={};var document={querySelector:function(){return null},querySelectorAll:function(){return []},getElementById:function(){return null}};\n"
@@ -1675,7 +1689,8 @@ def controlla_inverno():
         attesi_riq[SITO / m["slug"] / "index.html"] = m["slug"]
         for d in dati["c"][cid]["l"]:
             L = next(x for x in m["livelli"] if x["id"] == d["id"])
-            attesi_riq[SITO / m["slug"] / L["slug"] / "index.html"] = m["slug"]
+            if not tolta(m, L):
+                attesi_riq[SITO / m["slug"] / L["slug"] / "index.html"] = m["slug"]
     n_riq = 0
     for p in pagine_html():
         t = leggi_html(p)
@@ -1907,6 +1922,83 @@ def controlla_browser():
     print(f"Browser: {len(PAGINE_BROWSER)} pagine × 375/1280 px × chiaro/scuro, screenshot in {shot}")
 
 
+# ---------------------------------------------------------------- pagine tolte e cancello della pubblicità (5/12/2026)
+# Rifatto qui senza genera.py: elenco dati/rimozione.json, file del sito, _redirects, sitemap e misura delle parole proprie.
+def _misura_sito():
+    from collections import Counter
+    fuori = re.compile(r"<(nav|script|style|svg|select|blockquote|q)\b.*?</\1>", re.S | re.I)
+    par = {}
+    for f in pagine_html():
+        m = re.search(r"<main[^>]*>(.*?)</main>", leggi_html(f), re.S)
+        if m:
+            par[f] = re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", fuori.sub(" ", m.group(1)))).lower())
+    gr = {f: [tuple(w[i:i + 5]) for i in range(len(w) - 4)] for f, w in par.items()}
+    ins = {f: set(g) for f, g in gr.items()}
+    quante = Counter(g for s in ins.values() for g in s)
+    sez = lambda f: f.relative_to(SITO).parts[0] if len(f.relative_to(SITO).parts) > 2 else ""   # noqa: E731
+    out = {}
+    for f, w in par.items():
+        com = [False] * len(w)
+        for i, g in enumerate(gr[f]):
+            if quante[g] >= 3:
+                com[i:i + 5] = [True] * 5
+        sim = 0.0
+        for q, b in ins.items():
+            if q != f and sez(q) == sez(f) and ins[f] and b:
+                x = len(ins[f] & b)
+                sim = max(sim, x / (len(ins[f]) + len(b) - x))
+        out[f.relative_to(SITO).as_posix()] = (com.count(False), round(sim, 3))
+    return out
+
+
+def controlla_rimozione():
+    sm = set(re.findall(r"<loc>https://pagaccnl\.com/([^<]*)</loc>", (SITO / "sitemap.xml").read_text(encoding="utf-8")))
+    righe = (SITO / "_redirects").read_text(encoding="utf-8").splitlines()
+    tutti = {f"{C[c]['slug']}/{L['slug']}/" for c in C for L in C[c]["livelli"]}
+    for p, x in RIMOZIONE.items():
+        if p not in tutti:
+            errore(f"rimozione.json: {p} non è una pagina livello")
+        if (SITO / p / "index.html").exists() or p in sm:
+            errore(f"pagina tolta ancora nel sito o nella sitemap: /{p}")
+        a = x["rinvio"]
+        if a not in sm or a in TOLTE:
+            errore(f"rimozione.json: l'arrivo /{a} di /{p} non è una pagina in indice (301 in un salto solo)")
+        for r in (f"https://paga-ccnl.netlify.app/{p} https://pagaccnl.com/{a} 301!", f"/{p} /{a} 301"):
+            if r not in righe:
+                errore(f"_redirects: manca la riga «{r}»")
+    if len(righe) != 2 * len(RIMOZIONE):
+        errore(f"_redirects: {len(righe)} righe, attese {2 * len(RIMOZIONE)}")
+    for f in pagine_html():
+        html = leggi_html(f)
+        if f.name != "404.html" and 'content="noindex' in html:
+            errore(f"{f.relative_to(SITO)}: pagina noindex online (solo la 404 può esserlo)")
+        for href in re.findall(r'href="(?:https://pagaccnl\.com)?/([^"#?]*)', html):
+            if href in TOLTE:
+                errore(f"{f.relative_to(SITO)}: link verso la pagina tolta /{href}")
+        # strumento per l'annuncio: i livelli senza pagina hanno "s" vuoto (controllato in controlla_annuncio) e il link va all'indice del contratto
+        if f.relative_to(SITO).as_posix() == "annuncio-di-lavoro/index.html" and "(t.L.s?t.L.s+'/':'')" not in html:
+            errore("strumento per l'annuncio: il link alla pagina del livello non prevede i livelli senza pagina")
+    # cancello della pubblicità: script solo con almeno 200 parole proprie e somiglianza sotto 0,6; mai su privacy e 404
+    tag = MON.tag_adsense("ccnl")
+    reg = carica("cancello_pubblicita.json")
+    con = deboli = 0
+    for nome, (n, s_) in _misura_sito().items():
+        html = leggi_html(SITO / nome)
+        ha = bool(tag) and tag in html
+        con += ha
+        r = reg["pagine"].get(nome, {})
+        if r.get("parole_proprie") != n or r.get("somiglianza") != s_:
+            errore(f"cancello pubblicità: {nome} misura {n}/{s_}, nel registro {r}")
+        debole = n < 200 or s_ >= 0.6 or nome in ("privacy/index.html", "404.html")
+        deboli += debole and nome not in ("privacy/index.html", "404.html")
+        if ha and debole:
+            errore(f"cancello pubblicità: {nome} ha lo script AdSense con {n} parole proprie e somiglianza {s_}")
+        if 'rel="sponsored' in html and n < 200:
+            errore(f"{nome}: link di affiliazione in una pagina con {n} parole proprie")
+    print(f"Pagine tolte: {len(RIMOZIONE)} con 301 in un salto (dominio e vecchio indirizzo), nessun link interno verso di loro, nessuna noindex online; "
+          f"script AdSense su {con} pagine, {deboli} pagine in indice sotto le soglie senza script")
+
+
 def main():
     controlla_fonti()
     controlla_regole()
@@ -1920,6 +2012,7 @@ def main():
     controlla_js()
     controlla_annuncio()
     controlla_inverno()
+    controlla_rimozione()
     if "--rete" in sys.argv:
         controlla_rete()
     if "--browser" in sys.argv:

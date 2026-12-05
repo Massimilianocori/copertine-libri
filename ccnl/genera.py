@@ -42,6 +42,16 @@ SCRIPT_CONTATORE = ('<script>window.goatcounter={path:function(p){return locatio
 CHIAVE_INDEXNOW = "b5a26a844a465f58552debee2c8a0114"  # = CHIAVE in studio-business/strumenti/indexnow.py
 SITO_ID = "ccnl"  # nome del sito in monetizzazione.json
 MIN_PAROLE_ADSENSE = 400  # come EsameB1: niente pubblicità nelle pagine noindex o con poco testo
+# Qualità per AdSense (5/12/2026, studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md). Seconda soglia, misurata a sito finito
+# (cancello_pubblicita(), chiamata da main()): lo script resta solo nelle pagine con almeno MIN_PAROLE_PROPRIE_ADSENSE «parole proprie»
+# e con somiglianza sotto MAX_SOMIGLIANZA_ADSENSE con ogni altra pagina della stessa sezione. Una parola è propria se non sta in un
+# gruppo di 5 parole di fila presente in 3 o più pagine del sito e non sta dentro una citazione (<blockquote>, <q>); si conta il testo
+# del <main> senza briciole, menu, script, stili, icone e menu a tendina. Somiglianza = quota di gruppi di 5 parole in comune.
+# La privacy è una pagina di servizio: sempre senza script. Al posto dello script: MON.SEGNO_SENZA_ADSENSE.
+MIN_PAROLE_PROPRIE_ADSENSE = 200
+MAX_SOMIGLIANZA_ADSENSE = 0.6
+SENZA_PUBBLICITA = {"privacy/"}
+HOST_VECCHIO = "https://paga-ccnl.netlify.app"
 
 
 def carica(nome):
@@ -71,6 +81,39 @@ MIN_VOLUME = 100
 TITOLI_MISURATI = {}  # percorso -> titolo, h1, frase misurata e volume (scritto in dati/titoli_misurati.json, controllato da verifica.py)
 CONTROLLO = date.fromisoformat(META["controllato_il"])
 # CCNL_OGGI=2027-01-02 python3 ccnl/genera.py: prova di una data futura (solo per i controlli, non per pubblicare)
+# Pagine livello tolte il 5/12/2026 (stesso studio): deboli e mai o quasi mai visitate. ELENCO CONGELATO in dati/rimozione.json
+# (regola scritta lì). Il noindex non basta: chi rivede il sito per AdSense vede tutte le pagine online. Che cosa fa genera.py:
+#   - main() non scrive le pagine dell'elenco; le cifre di quei livelli restano nelle tabelle di home, contratto, preavviso,
+#     tredicesima e nello strumento per l'annuncio;
+#   - pagina() toglie da ogni pagina i link interni verso le pagine tolte (senza_link_tolti): la voce esce dagli elenchi dei livelli,
+#     nelle tabelle resta il nome senza link. Togliere un link non è un cambio di contenuto: il lastmod resta quello di prima se
+#     l'impronta della pagina CON i link è quella del registro (IMPRONTE_ALT, date_lastmod);
+#   - extra() scrive sito/_redirects: per ogni pagina tolta due righe 301 verso l'indice del contratto (vecchio indirizzo
+#     netlify.app -> arrivo, in un salto solo; dominio -> arrivo). Netlify legge _redirects prima delle regole di netlify.toml.
+RINVII = {p_: v_["rinvio"] for p_, v_ in carica("rimozione.json")["rimosse"].items()}   # pagina tolta -> arrivo del 301
+TOLTE = set(RINVII)
+IMPRONTE_ALT = {}   # percorso -> impronta della stessa pagina con i link verso le pagine tolte
+_RE_LISTA_LIVELLI = re.compile(r'(?:<h2 id="(?:altri|livelli)">[^<]*</h2>|<p>[^<]*(?:<a\b[^>]*>[^<]*</a>[^<]*)*</p>)?<ul class="livelli">(.*?)</ul>', re.S)
+_RE_VOCE_LISTA = re.compile(r'<li><a href="/([^"]*)"[^>]*>.*?</a></li>', re.S)
+_RE_A_INTERNO = re.compile(r'<a href="/([a-z0-9-]+/[a-z0-9-]+/)"[^>]*>(.*?)</a>', re.S)
+
+
+def ha_pagina(cid, L):
+    return f"{C[cid]['slug']}/{L['slug']}/" not in TOLTE
+
+
+def senza_link_tolti(testo):
+    """La pagina senza link interni verso le pagine tolte: negli elenchi dei livelli la voce esce (e se non resta nessun altro
+    livello esce tutto l'elenco con il suo titolo), altrove resta il testo senza link."""
+    def lista(m):
+        voci = [v.group(0) for v in _RE_VOCE_LISTA.finditer(m.group(1)) if v.group(1) not in TOLTE]
+        if not [v for v in voci if 'aria-current="page"' not in v]:
+            return ""
+        return m.group(0).replace(m.group(1), "".join(voci))
+    testo = _RE_LISTA_LIVELLI.sub(lista, testo)
+    return _RE_A_INTERNO.sub(lambda m: m.group(2) if m.group(1) in TOLTE else m.group(0), testo)
+
+
 OGGI = date.fromisoformat(os.environ["CCNL_OGGI"]) if os.environ.get("CCNL_OGGI") else date.today()
 ORDINE = ["terziario", "metalmeccanici", "multiservizi", "logistica", "domestico"]
 
@@ -255,7 +298,7 @@ def scatto_tabella(cid, pub, vs):
     if nuove:
         avv = dal_giorno(g, nota(f'<strong>Cifre da aggiornare dal {data_lunga(g)}.</strong> Per {len(nuove)} livelli la tabella del {data_lunga(g)} non passa i nostri '
                                  'controlli: le righe con l\'asterisco mostrano l\'ultimo minimo verificato e il minimo in vigore oggi è più alto. '
-                                 'I dettagli sono nella pagina del livello.', "", "alert"))
+                                 'I dettagli sono nelle pagine dei livelli che ne hanno una (nome con il link).', "", "alert"))
     return g, vs2, avv
 
 
@@ -416,7 +459,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
         bc = ('<nav class="briciole" aria-label="Percorso">' + " › ".join([f'<a href="/{p}">{h(n)}</a>' for n, p in briciole[:-1]] + [h(briciole[-1][0])]) + "</nav>")
     testata = testata.replace("{bc}", bc)
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    con_pub = indicizza and parole_principali(testata + corpo) >= MIN_PAROLE_ADSENSE
+    con_pub = indicizza and percorso not in SENZA_PUBBLICITA and parole_principali(testata + corpo) >= MIN_PAROLE_ADSENSE
     adsense = MON.script_adsense(SITO_ID, con_pub)
     corpo_tr = corpo + MON.riga_trasparenza(corpo, "it")
     contratti_piede = "".join(f'<li><a href="/{C[c]["slug"]}/">{h(C[c]["nome_breve"])}</a></li>' for c in ORDINE)
@@ -488,8 +531,12 @@ dei contratti sono nell'<a href="https://www.cnel.it/Archivio-Contratti" rel="no
 </body>
 </html>
 """
+    con_link = testo
+    testo = senza_link_tolti(testo)   # 5/12/2026: nessun link interno verso le pagine tolte (dati/rimozione.json)
     if indicizza:
         IMPRONTE[percorso] = impronta_contenuto(testo)
+        if con_link != testo:
+            IMPRONTE_ALT[percorso] = impronta_contenuto(con_link)
     dest = SITO / file
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(testo, encoding="utf-8")
@@ -530,7 +577,8 @@ def impronta_contenuto(testo):
 def date_lastmod():
     reg = json.loads(REGISTRO_LASTMOD.read_text(encoding="utf-8"))["pagine"] if REGISTRO_LASTMOD.exists() else {}
     oggi = OGGI.isoformat()
-    nuovo = {u: [reg[u][0] if u in reg and reg[u][1] == IMPRONTE[u] else oggi, IMPRONTE[u]] for u in URLS}
+    # 5/12/2026: tolti solo link verso pagine tolte -> il contenuto è quello di prima, la data non si muove (IMPRONTE_ALT)
+    nuovo = {u: [reg[u][0] if u in reg and reg[u][1] in (IMPRONTE[u], IMPRONTE_ALT.get(u)) else oggi, IMPRONTE[u]] for u in URLS}
     if not os.environ.get("CCNL_OGGI"):
         REGISTRO_LASTMOD.write_text(json.dumps({
             "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
@@ -1089,7 +1137,7 @@ def pagina_contratto(cid):
             corpo += nota(f'<strong>Cifre da aggiornare.</strong> Per {len(sosp)} livelli ({h(sosp[0][0].get("gruppo_nome") or "vedi la tabella").lower()}) la riga del '
                           f'{data_lunga(t0["dal"])} non passa i controlli: le voci sono uguali nel contratto e nelle tabelle del Ministero, ma il totale stampato '
                           'nel contratto non è la loro somma. Nella tabella resta l\'ultimo minimo verificato, segnato con un asterisco; il minimo in vigore oggi '
-                          'è più alto. Le voci sono nella pagina di ogni livello.', "", "alert")
+                          'è più alto. Le voci sono nelle pagine dei livelli che ne hanno una (nome con il link).', "", "alert")
         g_sc, vs2, avv_sc = scatto_tabella(cid, pub, vs)
         corpo += avv_sc
         gruppi = list(dict.fromkeys(L.get("gruppo_nome", "") for L in pub))
@@ -1232,7 +1280,7 @@ def colf_badanti():
               f'come paga oraria × ore a settimana × 52 ÷ 12.{rim.ref("cnel_245143")}</li></ul></div>')
     # calcolatore con scelta del livello: un riquadro di esempio (livello B) con link alle altre pagine
     corpo += calcolatore(vs["b"], "orario52", 13, "Colf di livello B a ore: il minimo al mese", "Ore a settimana (massimo 40)", 40,
-                         f'Esempio con il livello B ({euro(vs["b"]["oraria"])} l\'ora). Per un altro livello apri la sua pagina: ogni pagina ha lo stesso calcolo. Lordo, senza contributi.')
+                         f'Esempio con il livello B ({euro(vs["b"]["oraria"])} l\'ora). Lordo, senza contributi.')
     corpo += AD
     rr = [(f'<a href="/{pagina_url("domestico", L)}">{h(L["nome"])}</a>', euro(vs[L["id"]]["p"][10]), euro(vs[L["id"]]["p"][20]), euro(vs[L["id"]]["p"][30])) for L in pub]
     corpo += '<h3>Minimo mensile a ore, per livello</h3>' + tabella(["Livello", "10 ore", "20 ore", "30 ore"], rr)
@@ -1325,11 +1373,11 @@ def home():
     testata = banda("Minimi contrattuali 2026", "Tabelle retributive CCNL: paga oraria e minimo per livello",
                     f"Le cifre di <strong>{n} livelli</strong> di 5 contratti nazionali, ognuna confrontata al centesimo su due fonti ufficiali. Lordo, senza netto né stime.",
                     extra=cerca)
-    corpo = (f'<div class="card pull"><p style="margin:0">Scrivi il tuo contratto e il livello per filtrare la tabella. Ogni livello ha una pagina con le voci del minimo, '
-             f'la formula della paga oraria con l\'articolo del contratto, il calcolo per 20, 24, 30 ore e gli aumenti già firmati.</p></div>')
+    corpo = (f'<div class="card pull"><p style="margin:0">Scrivi il tuo contratto e il livello per filtrare la tabella. Dove il nome del livello è un link, la sua pagina ha le voci del minimo, '
+             f'la formula della paga oraria con l\'articolo del contratto, il calcolo per 20, 24, 30 ore e gli aumenti già firmati; per gli altri livelli le cifre sono in questa tabella.</p></div>')
     if da_agg:
         corpo += nota('<strong>Cifre da aggiornare.</strong> Le righe con l\'asterisco mostrano l\'ultimo minimo verificato: la tabella più recente del contratto '
-                      'non passa i nostri controlli e il minimo in vigore oggi è più alto. I dettagli sono nella pagina del livello.', "", "alert")
+                      'non passa i nostri controlli e il minimo in vigore oggi è più alto. I dettagli sono nelle pagine dei livelli che ne hanno una (nome con il link).', "", "alert")
     corpo += avvisi_sc
     corpo += nota_domestico()
     corpo += blocchi + '<p class="vuoto-ricerca" data-vuoto hidden>Nessun livello trovato. Prova con il nome del contratto (commercio, metalmeccanici, multiservizi, logistica, colf).</p>'
@@ -1480,6 +1528,59 @@ def pagina_404():
     pagina("", "Pagina non trovata | Paga CCNL", "Pagina non trovata.", corpo, testata.replace("{bc}", ""), indicizza=False, file="404.html")
 
 
+_RE_FUORI_MISURA = re.compile(r"<(nav|script|style|svg|select|blockquote|q)\b.*?</\1>", re.S | re.I)
+
+
+def misura_sito():
+    """{file: (parole proprie, somiglianza con la pagina più simile della stessa sezione)} per le pagine HTML di sito/
+    (misura dello studio del 5/12/2026, citazioni escluse). Sezione = prima cartella; le pagine di primo livello stanno insieme."""
+    from collections import Counter
+    parole = {}
+    for f in sorted(SITO.rglob("*.html")):
+        m = re.search(r"<main[^>]*>(.*?)</main>", f.read_text(encoding="utf-8"), re.S)
+        if m:
+            parole[f] = re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", _RE_FUORI_MISURA.sub(" ", m.group(1)))).lower())
+    gruppi = {f: [tuple(w[i:i + 5]) for i in range(len(w) - 4)] for f, w in parole.items()}
+    insiemi = {f: set(g) for f, g in gruppi.items()}
+    in_quante = Counter(g for gg in insiemi.values() for g in gg)
+    sezione = lambda f: f.relative_to(SITO).parts[0] if len(f.relative_to(SITO).parts) > 2 else ""   # noqa: E731
+    out = {}
+    for f, w in parole.items():
+        comune = [False] * len(w)
+        for i, g in enumerate(gruppi[f]):
+            if in_quante[g] >= 3:
+                comune[i:i + 5] = [True] * 5
+        simile = 0.0
+        for q, b in insiemi.items():
+            if q != f and sezione(q) == sezione(f) and insiemi[f] and b:
+                x = len(insiemi[f] & b)
+                simile = max(simile, x / (len(insiemi[f]) + len(b) - x))
+        out[f] = (comune.count(False), round(simile, 3))
+    return out
+
+
+def cancello_pubblicita():
+    """A sito finito: toglie lo script AdSense dalle pagine sotto MIN_PAROLE_PROPRIE_ADSENSE parole proprie o con somiglianza da
+    MAX_SOMIGLIANZA_ADSENSE in su (tocca solo quella riga del <head>: l'impronta del lastmod non la vede). Scrive
+    dati/cancello_pubblicita.json con la misura di ogni pagina. Restituisce [(pagina, parole proprie, somiglianza)] tolte."""
+    tag = MON.tag_adsense(SITO_ID)
+    misura, tolte = {}, []
+    for f, (n, s_) in misura_sito().items():
+        nome = f.relative_to(SITO).as_posix()
+        t = f.read_text(encoding="utf-8")
+        testa = t[:t.find("</head>")]
+        if tag and tag in testa and (n < MIN_PAROLE_PROPRIE_ADSENSE or s_ >= MAX_SOMIGLIANZA_ADSENSE):
+            f.write_text(t.replace("\n" + tag, "\n" + MON.SEGNO_SENZA_ADSENSE, 1), encoding="utf-8")
+            tolte.append((nome, n, s_))
+            testa = ""
+        misura[nome] = {"parole_proprie": n, "somiglianza": s_, "adsense": bool(tag) and tag in testa}
+    (DATI / "cancello_pubblicita.json").write_text(json.dumps({
+        "_nota": ("Scritto da genera.py (cancello_pubblicita): parole proprie (citazioni escluse) e somiglianza di ogni pagina, e se la pagina ha lo "
+                  "script AdSense. Sotto la soglia, privacy e 404: senza script. verifica.py rifà la misura. Non modificare a mano."),
+        "soglia_parole_proprie": MIN_PAROLE_PROPRIE_ADSENSE, "soglia_somiglianza": MAX_SOMIGLIANZA_ADSENSE, "pagine": misura}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return tolte
+
+
 def extra():
     (SITO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL_SITO}/sitemap.xml\n", encoding="utf-8")
     (SITO / f"{CHIAVE_INDEXNOW}.txt").write_text(CHIAVE_INDEXNOW, encoding="utf-8")
@@ -1487,6 +1588,10 @@ def extra():
     date_ = date_lastmod()
     voci = "".join(f"<url><loc>{URL_SITO}/{u}</loc><lastmod>{date_[u]}</lastmod></url>" for u in URLS)
     (SITO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{voci}</urlset>\n', encoding="utf-8")
+    righe = []   # 5/12/2026: 301 delle pagine tolte, prima il vecchio indirizzo (un salto solo), poi il dominio
+    for p_ in sorted(RINVII):
+        righe += [f"{HOST_VECCHIO}/{p_} {URL_SITO}/{RINVII[p_]} 301!", f"/{p_} /{RINVII[p_]} 301"]
+    (SITO / "_redirects").write_text("\n".join(righe) + "\n", encoding="utf-8")
     (SITO / "netlify.toml").write_text("""[build]
   publish = "."
   command = ""
@@ -1569,7 +1674,8 @@ def main():
     for cid in ORDINE:
         pagina_contratto(cid)
         for L in livelli_pubblicati(cid):
-            (pagina_domestico if cid == "domestico" else lambda x: pagina_livello(cid, x))(L)
+            if ha_pagina(cid, L):   # 5/12/2026: le pagine dell'elenco dati/rimozione.json non si scrivono più
+                (pagina_domestico if cid == "domestico" else lambda x: pagina_livello(cid, x))(L)
     colf_badanti()
     AN.genera(sys.modules[__name__])  # 27/11/2026: /annuncio-di-lavoro/, /annuncio-di-lavoro/cosa-scrivere/, /per-consulenti-e-aziende/, /api/
     INV.genera(sys.modules[__name__])  # 27/11/2026: /preavviso/ e /tredicesima/, indice più una pagina per contratto
@@ -1583,8 +1689,14 @@ def main():
                   f"{FILE_VOLUMI.name}). frase null = nessuna forma misurata per quella pagina: titolo con il modello del contratto o quello di prima. "
                   "verifica.py controlla che titolo e h1 siano quelli delle pagine e che la frase abbia quel volume nel file."),
         "file_volumi": FILE_VOLUMI.name, "min_volume": MIN_VOLUME, "pagine": TITOLI_MISURATI}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    n_liv = sum(len(livelli_pubblicati(c)) for c in ORDINE)
-    print(f"Sito generato in {SITO}: {len(URLS)} pagine indicizzabili + 404 ({n_liv} pagine livello). Fonti controllate il {data_lunga(CONTROLLO)}.")
+    non_esistono = sorted(p_ for p_ in TOLTE if p_ not in {pagina_url(c, L) for c in ORDINE for L in C[c]["livelli"]})
+    if non_esistono or any(a not in URLS for a in RINVII.values()):
+        raise SystemExit(f"rimozione.json: pagine sconosciute {non_esistono} oppure arrivo di un 301 che non è una pagina in indice")
+    tolte = cancello_pubblicita()
+    print(f"Pagine in indice senza AdSense (meno di {MIN_PAROLE_PROPRIE_ADSENSE} parole proprie o somiglianza da {MAX_SOMIGLIANZA_ADSENSE}): {len(tolte)}:"
+          + "".join(f" {u} ({n}; {s_})" for u, n, s_ in tolte))
+    n_liv = sum(1 for c in ORDINE for L in livelli_pubblicati(c) if ha_pagina(c, L))
+    print(f"Sito generato in {SITO}: {len(URLS)} pagine indicizzabili + 404 ({n_liv} pagine livello, {len(TOLTE)} tolte con 301). Fonti controllate il {data_lunga(CONTROLLO)}.")
 
 
 if __name__ == "__main__":

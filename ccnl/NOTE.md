@@ -240,3 +240,18 @@ Scheda: `studio-business/schede/2026-11-27-pagaccnl-inverno.md` (deviazioni in f
 - Commercio, ferie e malattia: citato l'art. 190 («Il periodo di malattia è considerato utile…»); sulle ferie la pagina dice che non c'è una frase negli artt. 251, 252, 256 e 162-168 (ricontrollato da `verifica.py`).
 - Riquadro delle fonti delle 12 pagine: una riga sola, «Articoli del contratto letti il 27 novembre 2026; minimi in euro del giro di controllo del 12 novembre 2026».
 
+
+## Pulizia per AdSense: 27 pagine livello tolte (5/12/2026, NON pubblicato, nessun commit)
+
+Metodo di `studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md` applicato a questo sito.
+
+- **Misura (sitemap online, 79 pagine):** le 53 pagine livello hanno da 93 a 322 parole proprie fuori dalle citazioni e somiglianza da 0,49 a 0,68 con un'altra pagina dello stesso contratto; 44 pagine sotto 200 parole proprie, 19 con somiglianza da 0,6 in su, e 78 pagine su 79 avevano lo script AdSense. 0 link di affiliazione, nessun blocco «rete di siti» nel piè di pagina, Chi siamo / Come lavoriamo (con modulo) / Privacy presenti.
+- **Visite (GoatCounter, 12/11–5/12; il sito è online dal 12/11):** 182 in tutto, 135 nella settimana migliore (dal 14/11), 18 negli ultimi 7 giorni. Ultimi 14 giorni: 33 pagine viste, di cui Google 9, assistenti di chat 6, dirette 8, il resto navigazione interna. 41 pagine su 79 mai visitate.
+- **Regola del taglio** (scritta in `dati/rimozione.json`, elenco congelato): pagina livello debole (meno di 200 parole proprie oppure somiglianza ≥ 0,6) con al massimo 1 visita in 24 giorni e nessuna negli ultimi 14. Tolte 27: lavoro domestico 7 (resta CS), logistica 10, metalmeccanici 7 (restano C2 e D1), commercio 3. Restano 26 pagine livello; sito da 79 a **52 pagine**. Visite tenute: 177 su 182, 33 su 33 negli ultimi 14 giorni.
+- **Le cifre non spariscono:** minimo e paga oraria di tutti i 53 livelli restano nelle tabelle di home, contratto, preavviso, tredicesima e nello strumento per l'annuncio. Con le pagine sono uscite 24 FAQ dei livelli tolti.
+- **Che cosa fa `genera.py`:** non scrive le pagine dell'elenco; `senza_link_tolti()` toglie i link interni (negli elenchi esce la voce, nelle tabelle resta il nome); `sito/_redirects` con due righe 301 per pagina verso l'indice del contratto (dominio e vecchio indirizzo netlify.app, un salto solo); lo strumento per l'annuncio porta all'indice del contratto per i livelli senza pagina. Le frasi che promettevano «una pagina per ogni livello» sono state corrette.
+- **Cancello della pubblicità** (`cancello_pubblicita()`, registro `dati/cancello_pubblicita.json`): script solo con almeno 200 parole proprie e somiglianza sotto 0,6, mai su privacy e 404. Oggi 37 pagine con lo script, 13 pagine livello visitate ma sottili senza. Nota: dopo il taglio le parole proprie delle pagine rimaste salgono, perché un gruppo di parole conta come comune solo se sta in 3 pagine.
+- **lastmod:** togliere solo un link non cambia la data (`IMPRONTE_ALT`); 16 pagine con testo cambiato hanno la data di oggi.
+- **`verifica.py`:** nuovo `controlla_rimozione()` (pagine tolte assenti da sito e sitemap, righe di `_redirects`, nessun link verso di loro, nessuna noindex online, misura del cancello rifatta); le FAQ e i riquadri dei livelli tolti non sono più attesi.
+- **Per rimettere una pagina:** arricchirla (testo proprio sul livello) e toglierla da `dati/rimozione.json`.
+- **Dal 1° gennaio 2027** la tabella della logistica ha righe sospese anche per 4 livelli senza pagina (Quadro, 1°, 3° Super, 4° Junior): la nota in home e nell'indice rimanda alle pagine «dei livelli che ne hanno una».

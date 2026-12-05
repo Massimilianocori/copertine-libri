@@ -75,7 +75,7 @@ def dati_strumento(G):
         m = G.C[cid]
         c[cid] = {"n": m["nome"], "b": m["nome_breve"], "k": m["codice_cnel"], "s": m["slug"], "mens": m["mensilita"]["valore"],
                   "ore": 40 if cid == "domestico" else m["ore"]["valore"], "dom": 1 if cid == "domestico" else 0, "f": A["fonte_breve"][cid],
-                  "l": [{"id": L["id"], "n": L["nome"], "s": L["slug"], "g": L.get("gruppo_nome", ""), "p": _passi(G, cid, L)}
+                  "l": [{"id": L["id"], "n": L["nome"], "s": L["slug"] if G.ha_pagina(cid, L) else "", "g": L.get("gruppo_nome", ""), "p": _passi(G, cid, L)}
                         for L in G.livelli_pubblicati(cid)]}
     return {"ctrl": G.data_lunga(G.CONTROLLO), "ordine": list(G.ORDINE), "c": c}
 
@@ -191,7 +191,7 @@ function avvia(){
   function azzera(){esito.hidden=true;no.hidden=true;err.hidden=true;vuoto.hidden=false;box.querySelectorAll('[data-copiato]').forEach(function(x){x.hidden=true;});}
   function sbaglio(t){err.hidden=false;err.textContent=t;}
   function crea(){var t=trova(D,sc.value,sl.value),off=t.c.dom?0:centesimi(inO.value);azzera();
-    var url='/'+t.c.s+'/'+t.L.s+'/';
+    var url='/'+t.c.s+'/'+(t.L.s?t.L.s+'/':'');
     // il campo numerico dà '' quando il valore non è un numero: si legge anche validity per dire «numero intero»
     var grezzo=(inN.validity&&inN.validity.badInput)?'x':inN.value;
     if(off!==off){sbaglio('Scrivi la retribuzione offerta in euro al mese, per esempio 2.000 oppure 2.000,50.');return;}
@@ -317,7 +317,7 @@ def strumento(G, D):
 </div><div class="calc-out" aria-live="polite">
 <p data-attesa style="margin:0">Scegli contratto, livello e orario, poi premi «Crea la riga». Il calcolo avviene nel tuo browser: non inviamo niente.</p>
 <div data-no hidden><p style="margin:0"><strong>Per questo livello oggi non diamo la riga.</strong> La tabella in vigore non ha ancora passato i nostri due controlli e la cifra
-verificata è superata: in un annuncio sarebbe sbagliata. I dettagli sono nella <a data-pagina-no href="/">pagina del livello</a>.</p></div>
+verificata è superata: in un annuncio sarebbe sbagliata. I dettagli sono nella <a data-pagina-no href="/">pagina del livello o del contratto</a>.</p></div>
 <div data-esito hidden style="display:grid;gap:10px">
 <div class="esito"><span>Retribuzione iniziale lorda al mese (minimo del contratto)</span><b data-out-mese>—</b></div>
 <div class="esito sec"><span>Lorda in un anno, con le mensilità del contratto</span><b data-out-anno>—</b></div>
@@ -359,7 +359,7 @@ verificata è superata: in un annuncio sarebbe sbagliata. I dettagli sono nella 
     corpo += '<h2 id="limiti">Cosa la riga non dice</h2><div class="testo"><ul>'
     corpo += ('<li>Non comprende superminimi, premi, indennità, buoni pasto e contratti aziendali o territoriali: se li offri, aggiungili tu.</li>'
               '<li>Non è il netto: sono importi lordi, prima di contributi e tasse.</li>'
-              '<li>Non sceglie il livello al posto tuo: il livello dipende dalle mansioni della posizione, e ogni pagina livello riporta la descrizione del contratto.</li>'
+              '<li>Non sceglie il livello al posto tuo: il livello dipende dalle mansioni della posizione, descritte per ogni livello nel testo del contratto.</li>'
               '<li>Non è un parere: la legge chiede «la retribuzione iniziale o la relativa fascia» e le «pertinenti disposizioni del contratto collettivo», '
               f'ma non dà un modello di frase. La nostra riga è un modo ordinato di scriverle; {CONSULENTE}.</li></ul></div>')
     corpo += '<h2 id="legge">Perché serve dal 7 giugno 2026</h2>'
