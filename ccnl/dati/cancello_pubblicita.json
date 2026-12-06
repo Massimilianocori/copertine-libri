@@ -5,7 +5,7 @@
  "pagine": {
   "404.html": {
    "parole_proprie": 52,
-   "somiglianza": 0.141,
+   "somiglianza": 0.14,
    "adsense": false
   },
   "annuncio-di-lavoro/cosa-scrivere/index.html": {
@@ -19,13 +19,13 @@
    "adsense": true
   },
   "api/index.html": {
-   "parole_proprie": 728,
+   "parole_proprie": 722,
    "somiglianza": 0.071,
    "adsense": true
   },
   "chi-siamo/index.html": {
-   "parole_proprie": 233,
-   "somiglianza": 0.141,
+   "parole_proprie": 237,
+   "somiglianza": 0.14,
    "adsense": false
   },
   "colf-badanti/index.html": {
@@ -37,6 +37,11 @@
    "parole_proprie": 846,
    "somiglianza": 0.099,
    "adsense": true
+  },
+  "contatti/index.html": {
+   "parole_proprie": 329,
+   "somiglianza": 0.111,
+   "adsense": false
   },
   "index.html": {
    "parole_proprie": 815,
@@ -169,7 +174,7 @@
    "adsense": true
   },
   "per-consulenti-e-aziende/index.html": {
-   "parole_proprie": 632,
+   "parole_proprie": 626,
    "somiglianza": 0.065,
    "adsense": true
   },
@@ -204,8 +209,8 @@
    "adsense": true
   },
   "privacy/index.html": {
-   "parole_proprie": 684,
-   "somiglianza": 0.062,
+   "parole_proprie": 790,
+   "somiglianza": 0.058,
    "adsense": false
   },
   "terziario-commercio/3-livello/index.html": {

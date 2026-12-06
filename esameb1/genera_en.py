@@ -432,7 +432,7 @@ def pagina_en(G, percorso, titolo, descrizione, corpo, it=None, jsonld=None):
 <div>
 <a class="logo" href="{rel}">{G.MARCHIO}<span class="logo-testo">Esame<b>B1</b></span></a>
 <ul class="piede-link">
-<li><a href="{rel}">EsameB1 in English</a></li>{guide_piede}{LG.link_piede_lingue("en", percorso, rel_root)}<li><a href="{rel_root}chi-siamo/" lang="it">About us (in Italian)</a></li><li><a href="{rel_root}come-lavoriamo/" lang="it">How we collect and check the data (in Italian)</a></li><li><a href="{rel}privacy/">Privacy</a></li>
+<li><a href="{rel}">EsameB1 in English</a></li>{guide_piede}{LG.link_piede_lingue("en", percorso, rel_root)}<li><a href="{rel_root}chi-siamo/" lang="it">About us (in Italian)</a></li><li><a href="{rel_root}come-lavoriamo/" lang="it">How we collect and check the data (in Italian)</a></li><li><a href="{rel_root}contatti/" hreflang="it">Contact (in Italian)</a></li><li><a href="{rel}privacy/">Privacy</a></li>
 </ul>
 </div>
 <div>

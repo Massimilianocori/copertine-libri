@@ -237,6 +237,9 @@ def controlli_scuole(err, sotto_soglia):
 
 SOGLIA_PAROLE_PROPRIE = 200  # la stessa di genera.py (MIN_PAROLE_PROPRIE_ADSENSE): qui è scritta a mano apposta, mai sotto 100
 SCRIPT_ADSENSE = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+SOGLIA_SOMIGLIANZA = 0.6  # la stessa di genera.py (MAX_SOMIGLIANZA_ADSENSE), scritta a mano apposta: mai sopra 0,6
+# Pagine che l'audit dal vivo del 6/12/2026 vuole senza script AdSense (somiglianza 0,60–0,63 misurata là), scritte a mano apposta
+SENZA_SCRIPT_AUDIT = ("esempi/c1/index.html", "esempi/c2/index.html", "cpia/torino-2/index.html", "cpia/brescia-1/index.html")
 
 
 def controlli_cancello(err):
@@ -244,7 +247,10 @@ def controlli_cancello(err):
     riquadro di affiliazione, briciole, script, stili, icone, menu a tendina) fuori da ogni gruppo di 5 parole presente in almeno
     3 pagine. Ogni pagina sotto la soglia: niente script AdSense e niente link rel="sponsored". Ogni pagina con lo script: sopra la
     soglia, in indice, non privacy. La home ha lo script. L'elenco coincide con dati/cancello_pubblicita.json.
-    Restituisce (pagine con script, pagine sotto la soglia, {pagina sotto la soglia: parole proprie})."""
+    Somiglianza (6/12/2026): indice di Jaccard dei gruppi di 5 parole dello stesso testo con la pagina più simile della stessa sezione
+    (prima cartella; primo livello insieme); da SOGLIA_SOMIGLIANZA in su niente script; le pagine di SENZA_SCRIPT_AUDIT senza script;
+    l'elenco «pagine_simili» di dati/cancello_pubblicita.json coincide con la misura rifatta qui.
+    Restituisce (pagine con script, pagine sotto la soglia, {pagina sotto la soglia: parole proprie}, {pagina simile senza script: somiglianza})."""
     testi = {}
     for f in sorted(SITO.rglob("*.html")):
         h = f.read_text(encoding="utf-8")
@@ -261,7 +267,17 @@ def controlli_cancello(err):
     for rel, (w, _) in testi.items():
         gruppi[rel] = [tuple(w[i:i + 5]) for i in range(len(w) - 4)]
         quante.update(set(gruppi[rel]))
-    sotto, con_script = {}, 0
+    insiemi = {rel: set(g) for rel, g in gruppi.items()}
+    sezione = lambda rel: rel.split("/")[0] if "/" in rel else ""  # noqa: E731
+    somiglianza = {}
+    for rel, a in insiemi.items():
+        meglio = 0.0
+        for q, b in insiemi.items():
+            if q != rel and sezione(q) == sezione(rel) and a and b:
+                x = len(a & b)
+                meglio = max(meglio, x / (len(a) + len(b) - x))
+        somiglianza[rel] = round(meglio, 3)
+    sotto, con_script, simili = {}, 0, {}
     for rel, (w, h) in testi.items():
         comune = [False] * len(w)
         for i, g in enumerate(gruppi[rel]):
@@ -279,6 +295,9 @@ def controlli_cancello(err):
             if script:
                 err.append(f"{rel}: script AdSense in una pagina privacy")
             continue
+        troppo_simile = somiglianza[rel] >= SOGLIA_SOMIGLIANZA or rel in SENZA_SCRIPT_AUDIT
+        if script and troppo_simile:
+            err.append(f"{rel}: script AdSense con somiglianza {somiglianza[rel]} (soglia {SOGLIA_SOMIGLIANZA}) o in SENZA_SCRIPT_AUDIT")
         if proprie < SOGLIA_PAROLE_PROPRIE:
             if script:
                 err.append(f"{rel}: script AdSense con {proprie} parole proprie (soglia {SOGLIA_PAROLE_PROPRIE})")
@@ -286,6 +305,9 @@ def controlli_cancello(err):
                 if re.search(r'<a\b[^>]*\brel="[^"]*\bsponsored\b', h) or "di affiliazione" in unescape(re.sub(r"<[^>]+>", " ", m_main(h))):
                     err.append(f"{rel}: link di affiliazione o riga di trasparenza in una pagina sotto la soglia")
                 sotto[rel] = proprie
+        elif troppo_simile:
+            if not noindex and rel != "404.html":
+                simili[rel] = somiglianza[rel]
         elif not script and not noindex and len(re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(form|script|style|svg)\b.*?</\1>", " ", m_main(h), flags=re.S))))) >= 400:
             err.append(f"{rel}: {proprie} parole proprie e testo sufficiente, ma senza script AdSense")
     if SCRIPT_ADSENSE not in (SITO / "index.html").read_text(encoding="utf-8").split("</head>")[0]:
@@ -296,10 +318,46 @@ def controlli_cancello(err):
     diverse = sorted((k, v, sotto.get(k)) for k, v in C["pagine"].items() if sotto.get(k) != v)
     if diverse:
         err.append(f"cancello della pubblicità: misura rifatta diversa da dati/cancello_pubblicita.json (pagina, là, qui): {diverse[:5]}")
-    return con_script, len(sotto), sotto
+    if SOGLIA_SOMIGLIANZA > 0.6 or C.get("soglia_somiglianza") != SOGLIA_SOMIGLIANZA:
+        err.append("cancello della pubblicità: soglia di somiglianza sopra 0,6 o diversa tra verifica.py e dati/cancello_pubblicita.json")
+    la = {k: v.get("somiglianza") for k, v in C.get("pagine_simili", {}).items()}
+    if la != simili:
+        err.append(f"cancello della pubblicità: pagine simili diverse da dati/cancello_pubblicita.json (là, qui): {sorted(la.items())[:5]}, {sorted(simili.items())[:5]}")
+    for rel in SENZA_SCRIPT_AUDIT:
+        if rel not in testi:
+            err.append(f"{rel}: pagina dell'audit del 6/12/2026 che non esiste più (togliere da SENZA_SCRIPT_AUDIT se è voluto)")
+    return con_script, len(sotto), sotto, simili
 
 
-def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia):
+ETICHETTE_CONTATTI = {"it": "Contatti", "en": "Contact (in Italian)", "uk": "Контакти (італійською)", "ro": "Contact (în italiană)"}
+
+
+def controlli_piede_contatti(err):
+    """6/12/2026 (audit dal vivo): il piè di pagina di ogni pagina, in tutte le lingue, ha il link alla pagina Contatti (/contatti/),
+    con l'etichetta della lingua della pagina. Restituisce {lingua: pagine controllate}."""
+    n = collections.Counter()
+    for f in sorted(SITO.rglob("*.html")):
+        h = f.read_text(encoding="utf-8")
+        piede = re.search(r'<footer class="piede">(.*?)</footer>', h, re.S)
+        if not piede:
+            continue
+        rel = f.relative_to(SITO)
+        lg = rel.parts[0] if rel.parts[0] in ("en", "uk", "ro") else "it"
+        ok = False
+        for href, etichetta in re.findall(r'<a href="([^"]*)"[^>]*>([^<]*)</a>', piede.group(1)):
+            if etichetta == ETICHETTE_CONTATTI[lg]:
+                destinazione = (f.parent / href).resolve() if not href.startswith("/") else (SITO / href.lstrip("/")).resolve()
+                ok = destinazione == (SITO / "contatti").resolve()
+                break
+        if not ok:
+            err.append(f"{rel}: nel piè di pagina manca il link «{ETICHETTE_CONTATTI[lg]}» alla pagina /contatti/")
+        n[lg] += 1
+    if not (SITO / "contatti" / "index.html").exists():
+        err.append("contatti/index.html: la pagina non esiste")
+    return n
+
+
+def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia, simili=()):
     """Formato «citabile» (27/11/2026, scheda studio-business/schede/2026-11-27-esameb1-citabile.md). Restituisce il numero di pagine controllate.
     a) il riquadro (id="dati-ufficiali") c'è una volta sola nelle pagine di dati/citabile.json e in nessun'altra; con "attivo": false in nessuna;
     b) «Pagina aggiornata il <data>», dateModified del nodo WebPage e lastmod (registro e sitemap) sono la stessa data; nessun segnaposto rimasto;
@@ -417,7 +475,7 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia):
             err.append(f"{rel}: riquadro del Pass assente, doppio o comparso dove non c'era")
         if rel not in ("esempi/a2/", "esempi/b2/") and 'data-libro-proprio="si"' not in h:  # A2 e B2 non hanno mai avuto il riquadro del libro
             err.append(f"{rel}: riquadro del libro sparito")
-        if rel not in sotto_soglia and "adsbygoogle" not in h[:h.find("</head>")]:
+        if rel not in sotto_soglia and rel + "index.html" not in simili and "adsbygoogle" not in h[:h.find("</head>")]:
             err.append(f"{rel}: script AdSense sparito da una pagina sopra la soglia")
     return len(attese)
 
@@ -646,14 +704,17 @@ def main():
     for k, v in doppi_d.items():
         err.append(f"description doppia «{k[:60]}»: {v}")
     n_cpia = controlli_cpia(err)
-    con_script, sotto, sotto_soglia = controlli_cancello(err)
+    n_piede = controlli_piede_contatti(err)
+    con_script, sotto, sotto_soglia, simili = controlli_cancello(err)
     n_schede = controlli_scuole(err, sotto_soglia)
-    n_cit = controlli_citabile(err, registro, dict(voci), sotto_soglia)
+    n_cit = controlli_citabile(err, registro, dict(voci), sotto_soglia, set(simili))
     riga_clic = controlli_clic_affiliati(err, sotto_soglia)
     n_cils = controlli_libro_cils(err, registro, sotto_soglia)
     print(f"cancello della pubblicità (misura rifatta qui, soglia {SOGLIA_PAROLE_PROPRIE} parole proprie): script AdSense su {con_script} pagine, "
-          f"{sotto} pagine in indice sotto la soglia senza script e senza link di affiliazione, privacy senza script, home con lo script")
+          f"{sotto} pagine in indice sotto la soglia senza script e senza link di affiliazione, {len(simili)} pagine con somiglianza da {SOGLIA_SOMIGLIANZA} "
+          f"o dell'audit del 6/12 senza script ({', '.join(f'{k} {v}' for k, v in sorted(simili.items()))}), privacy senza script, home con lo script")
     print(f"pagine CPIA controllate contro i dati: {n_cpia}")
+    print("link «Contatti» nel piè di pagina: " + ", ".join(f"{lg} {n_piede[lg]}" for lg in ("it", "en", "uk", "ro")) + " pagine")
     print(riga_clic)
     print(f"per le scuole: pagina, modulo «scuole», 3 eventi di clic, pulsante «Sei questa sede?» su {n_schede[0]} schede di {n_schede[1]} pagine città, fuori dall'impronta del lastmod")
     print(f"libro CILS in preparazione: riquadro solo su {n_cils} pagine CILS, evento esameb1.eu/clic/libro-cils, modulo «avvisami» con solo email e consenso (fonte=libro-cils), fuori dall'impronta del lastmod e dalla misura delle parole")

@@ -1,5 +1,5 @@
 {
- "_nota": "Scritto da genera.py (soglia_parole_proprie): pagine in indice sotto la soglia di parole proprie, senza script AdSense e senza link di affiliazione, con la loro misura. verifica.py rifà la misura e la confronta. Non modificare a mano.",
+ "_nota": "Scritto da genera.py (soglia_parole_proprie): pagine in indice sotto la soglia di parole proprie, senza script AdSense e senza link di affiliazione, con la loro misura; pagine con somiglianza da soglia_somiglianza in su (o tolte a mano, con il motivo), senza script AdSense. verifica.py rifà la misura e la confronta. Non modificare a mano.",
  "soglia_parole_proprie": 200,
  "pagine": {
   "citta/arzignano/index.html": 142,
@@ -41,5 +41,26 @@
   "cpia/savona/index.html": 152,
   "en/celi/index.html": 196,
   "en/cils/index.html": 187
+ },
+ "soglia_somiglianza": 0.6,
+ "pagine_simili": {
+  "cpia/brescia-1/index.html": {
+   "somiglianza": 0.565,
+   "pagina_piu_simile": "cpia/parma/index.html",
+   "motivo": "revisione del 6/12/2026: somiglianza 0,59 con misura indipendente, troppo vicina a 0,6"
+  },
+  "cpia/torino-2/index.html": {
+   "somiglianza": 0.578,
+   "pagina_piu_simile": "cpia/parma/index.html",
+   "motivo": "audit dal vivo del 6/12/2026: somiglianza 0,60–0,63 con altre pagine CPIA"
+  },
+  "esempi/c1/index.html": {
+   "somiglianza": 0.618,
+   "pagina_piu_simile": "esempi/c2/index.html"
+  },
+  "esempi/c2/index.html": {
+   "somiglianza": 0.618,
+   "pagina_piu_simile": "esempi/c1/index.html"
+  }
  }
 }

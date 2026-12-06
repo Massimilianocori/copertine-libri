@@ -146,8 +146,8 @@ sup.ref{font-size:max(11px,.72em);line-height:0;margin-left:2px;white-space:nowr
 .fonti-box li:target{background:var(--ochre-2);border-radius:6px}
 .disclaimer{margin:28px 0 0;font-size:.88rem;color:var(--ink-2);background:var(--mute);border-radius:var(--r-s);padding:12px 16px}
 .form{display:grid;gap:14px;max-width:760px}.form label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
-.form input[type=text],.form input[type=url],.form input[type=email],.form textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line-2);border-radius:var(--r-s);padding:10px 12px;width:100%;min-height:46px}
-.form input:focus,.form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.form input[type=text],.form input[type=url],.form input[type=email],.form textarea,.form select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line-2);border-radius:var(--r-s);padding:10px 12px;width:100%;min-height:46px}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
 .form .check{display:flex;font-weight:500}.form .btn{justify-self:start}
 .hp{position:absolute;left:-9999px}.ok{background:var(--accent-2);border:1px solid var(--accent);padding:14px;border-radius:var(--r-s);max-width:760px}.errore{color:var(--bad);font-weight:700;margin:0}
 .ad-slot{margin:24px 0}.ad-slot:empty{display:none}

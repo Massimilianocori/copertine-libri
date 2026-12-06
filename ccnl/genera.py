@@ -50,7 +50,7 @@ MIN_PAROLE_ADSENSE = 400  # come EsameB1: niente pubblicità nelle pagine noinde
 # La privacy è una pagina di servizio: sempre senza script. Al posto dello script: MON.SEGNO_SENZA_ADSENSE.
 MIN_PAROLE_PROPRIE_ADSENSE = 200
 MAX_SOMIGLIANZA_ADSENSE = 0.6
-SENZA_PUBBLICITA = {"privacy/"}
+SENZA_PUBBLICITA = {"privacy/", "contatti/"}  # pagine di servizio: sempre senza script AdSense (contatti/ dal 6/12/2026)
 HOST_VECCHIO = "https://paga-ccnl.netlify.app"
 
 
@@ -521,7 +521,7 @@ di un sindacato o di un'associazione di imprese.</p>
 <li><a href="/{AN.P_PRO}">Per consulenti e aziende</a></li><li><a href="/{AN.P_API}">API</a></li></ul>
 </div><div>
 <h2>Il sito</h2><ul><li><a href="/come-lavoriamo/">Come lavoriamo</a></li><li><a href="/come-lavoriamo/#segnala">Segnala un errore</a></li>
-<li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/privacy/">Privacy</a></li></ul>
+<li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/contatti/">Contatti</a></li><li><a href="/privacy/">Privacy</a></li></ul>
 </div></div>
 <p class="f-base">Importi lordi minimi, senza scatti, superminimi e integrativi. Informazioni generali, non consulenza del lavoro. I testi ufficiali
 dei contratti sono nell'<a href="https://www.cnel.it/Archivio-Contratti" rel="noopener">archivio del CNEL</a>.</p>
@@ -1478,6 +1478,49 @@ def come_lavoriamo():
            corpo, testata, briciole=[("Home", ""), ("Come lavoriamo", "come-lavoriamo/")])
 
 
+# Pagina «Contatti» (6/12/2026, revisione AdSense: il sito non aveva una pagina di contatto). Modulo Netlify «contatti» con lo stesso
+# schema di «Segnala un errore» (data-netlify, campo trappola bot-field, consenso obbligatorio, email facoltativa). Nessun indirizzo
+# email, telefono o nome in pagina. Pagina di servizio: in indice e in sitemap, sempre senza script AdSense (SENZA_PUBBLICITA).
+MODULO_CONTATTI = """<form name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form card" data-lista="contatti-ok" id="modulo">
+<input type="hidden" name="form-name" value="contatti">
+<p class="hp"><label>Lascia vuoto questo campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label>Di cosa si tratta<select name="motivo" required><option value="errore">Un errore in una cifra o in una pagina</option>
+<option value="domanda-dati">Una domanda sui dati o sulle fonti</option><option value="privacy">I miei dati personali</option>
+<option value="altro">Altro sul sito</option></select></label>
+<label>Il tuo messaggio<textarea name="messaggio" required rows="6" maxlength="3000"></textarea></label>
+<label>Pagina del sito (facoltativa)<input type="text" name="pagina" maxlength="300" placeholder="Per esempio /terziario-commercio/4-livello/"></label>
+<label>La tua email (facoltativa, solo se vuoi una risposta)<input type="email" name="email" maxlength="200" autocomplete="email"></label>
+<label class="check"><input type="checkbox" name="consenso" value="si" required><span>Accetto che il messaggio, e l'email se l'ho scritta, siano conservati per leggere e rispondere al messaggio (vedi la <a href="/privacy/#contatti">privacy</a>).</span></label>
+<p class="small" data-errore hidden style="margin:0;color:var(--warm-ink);font-weight:700">Invio non riuscito. Riprova tra poco.</p>
+<button type="submit" class="btn">Invia il messaggio</button>
+</form>
+<div class="nota ok" id="contatti-ok" tabindex="-1" hidden>""" + ico("check") + """<p><strong>Messaggio inviato.</strong> Leggiamo tutti i messaggi, ma non possiamo garantire una risposta.</p></div>"""
+
+
+def contatti():
+    corpo = ('<div class="card pull testo"><p><strong>Per scrivere a Paga CCNL usa il modulo di questa pagina.</strong> Il messaggio arriva a chi gestisce il sito: '
+             'non al CNEL, non al Ministero del Lavoro, non a un sindacato e non al tuo datore di lavoro.</p></div>'
+             '<h2 id="per-cosa">Per cosa puoi scriverci</h2><div class="testo"><ul>'
+             '<li><strong>Un errore</strong>: una cifra che non coincide con il documento ufficiale, un livello sbagliato, un link che non funziona. '
+             'Se puoi, scrivi la pagina e il link alla fonte: controlliamo sulla fonte ufficiale, non sul messaggio da solo.</li>'
+             '<li><strong>Una domanda sui dati</strong>: da quale documento viene una cifra, perché un contratto o un livello non c\'è, come calcoliamo la paga oraria. '
+             'Il metodo è spiegato in <a href="/come-lavoriamo/">Come lavoriamo</a>.</li>'
+             '<li><strong>I tuoi dati</strong>: se hai usato uno dei moduli del sito e vuoi sapere quali dati abbiamo o farli cancellare.</li></ul></div>'
+             '<h2 id="cosa-non">Cosa non possiamo fare</h2><div class="testo"><p>Paga CCNL dà informazioni generali sui minimi dei contratti. '
+             '<strong>Non è consulenza legale, né consulenza del lavoro o sulla busta paga</strong>: non controlliamo il tuo cedolino, non diciamo quale contratto o '
+             'livello vale nel tuo caso e non calcoliamo il netto. Per il tuo caso rivolgiti a un consulente del lavoro, a un patronato o al sindacato.</p></div>'
+             '<h2 id="risposta">La risposta</h2><div class="testo"><p>Leggiamo tutti i messaggi, ma <strong>non possiamo garantire una risposta</strong> né i tempi. '
+             'Se lasci l\'email la usiamo solo per rispondere a questo messaggio. Quando una segnalazione è giusta, correggiamo la pagina e lo scriviamo nella pagina stessa.</p></div>'
+             '<h2 id="scrivici">Scrivici</h2>' + MODULO_CONTATTI +
+             '<p class="small">Cosa succede ai dati del modulo e per quanto tempo li teniamo: <a href="/privacy/#contatti">privacy</a>. '
+             'Per una cifra sbagliata puoi usare anche il modulo <a href="/come-lavoriamo/#segnala">«Segnala un errore»</a>.</p>'
+             f'<script>{AN.JS_MODULI}</script>')  # invio senza cambiare pagina e messaggio «inviato» (senza JavaScript: invio normale di Netlify)
+    testata = banda("Contatti", "Contatti", "Un modulo per segnalare errori e fare domande sui dati del sito.", corta=True, icona="info")
+    pagina("contatti/", "Contatti | Paga CCNL",
+           "Come scrivere a Paga CCNL: il modulo per segnalare un errore o fare una domanda sui dati. Non è consulenza legale o sulla busta paga.",
+           corpo, testata, briciole=[("Home", ""), ("Contatti", "contatti/")])
+
+
 def chi_siamo():
     corpo = ('<div class="card pull testo"><p><strong>Paga CCNL è un sito informativo indipendente e gratuito.</strong> Mette in pagine semplici i minimi dei contratti '
              'collettivi nazionali, livello per livello, con la paga oraria calcolata come dice il contratto e il link ai documenti ufficiali.</p></div>'
@@ -1486,7 +1529,7 @@ def chi_siamo():
              'un sito all\'altro. Qui ogni cifra ha accanto le sue due fonti.</p></div>'
              '<h2>Cosa non siamo</h2><div class="testo"><ul><li>Non siamo il CNEL, il Ministero del Lavoro, un sindacato o un\'associazione di imprese, e non siamo '
              'legati a nessuno di loro.</li><li>Non facciamo consulenza del lavoro e non calcoliamo il netto in busta paga.</li><li>Non raccogliamo dati di chi legge, '
-             'a parte i moduli facoltativi: quello per segnalare un errore e quelli della lista d\'attesa per professionisti.</li></ul></div>'
+             'a parte i moduli facoltativi: quello per segnalare un errore, quello della pagina <a href="/contatti/">Contatti</a> e quelli della lista d\'attesa per professionisti.</li></ul></div>'
              '<h2>Come si sostiene</h2><div class="testo"><p>Il sito può mostrare pubblicità di Google AdSense. La pubblicità non cambia nessuna cifra e nessuno '
              'paga per comparire.</p><p>Stiamo valutando una versione a pagamento <a href="/per-consulenti-e-aziende/">per consulenti e aziende</a>: oggi non è in vendita, '
              'e le pagine dei livelli restano gratuite.</p><p>Paga CCNL fa parte di una piccola rete di siti informativi gratuiti dello stesso gestore. Come controlliamo le cifre: '
@@ -1496,12 +1539,16 @@ def chi_siamo():
            corpo, testata, briciole=[("Home", ""), ("Chi siamo", "chi-siamo/")])
 
 
+PRIVACY_AGGIORNATA = date(2026, 12, 6)  # ultima modifica del testo della privacy (6/12/2026: modulo della pagina Contatti)
+
+
 def privacy():
     cookie = MON.privacy_cookie("it", SITO_ID) or ('<h2>Cookie e contatore visite</h2><p>Per contare le visite usiamo GoatCounter, che non usa cookie. '
                                                   'Il sito non usa cookie di profilazione e non mostra pubblicità.</p>')
     corpo = ('<div class="card pull testo"><p>Questa pagina spiega quali dati tratta Paga CCNL (pagaccnl.com). In breve: pochissimi.</p></div>'
              '<div class="testo"><h2>Chi tratta i dati</h2><p>Titolare del trattamento è Massimiliano Cori (Italia), che gestisce Paga CCNL come progetto indipendente. '
-             'Puoi scriverci con il modulo <a href="/come-lavoriamo/#segnala">«Segnala un errore»</a>, anche per le richieste sui tuoi dati.</p>'
+             'Puoi scriverci con il modulo della pagina <a href="/contatti/">Contatti</a> o con il modulo <a href="/come-lavoriamo/#segnala">«Segnala un errore»</a>, '
+             'anche per le richieste sui tuoi dati.</p>'
              '<h2>Il calcolo in pagina</h2><p>Il calcolo per ore settimanali avviene nel tuo browser: le ore che scrivi non vengono inviate né salvate. '
              'Il sito ricorda nel browser solo la scelta del tema chiaro o scuro (memoria locale).</p>'
              f'{cookie}'
@@ -1511,10 +1558,14 @@ def privacy():
              'la tua email. Il modulo è gestito da Netlify Forms per nostro conto. Usiamo questi dati solo per controllare la segnalazione e, se hai lasciato l\'email, '
              'risponderti; li cancelliamo quando la segnalazione è chiusa. La base giuridica è il consenso dato con la casella del modulo (art. 6.1.a GDPR), che puoi ritirare quando vuoi: '
              'per chiedere la cancellazione basta un\'altra segnalazione. Non ci sono account né newsletter.</p>'
+             '<h2 id="contatti">Modulo della pagina «Contatti»</h2><p>Se usi il modulo della pagina <a href="/contatti/">Contatti</a> riceviamo l\'argomento che scegli, '
+             'il messaggio, la pagina che indichi e, solo se la scrivi, la tua email. Il modulo è gestito da Netlify Forms per nostro conto. Usiamo questi dati solo per '
+             'leggere il messaggio, controllare quello che segnali e, se hai lasciato l\'email, risponderti. Li cancelliamo quando la richiesta è chiusa, e comunque entro '
+             '12 mesi dall\'invio. La base giuridica è il consenso dato con la casella del modulo (art. 6.1.a GDPR), che puoi ritirare quando vuoi con un altro messaggio.</p>'
              f'{AN.PRIVACY}'
              '<h2>I tuoi diritti</h2><p>Puoi chiedere accesso, correzione, cancellazione, limitazione, portabilità e opposizione (artt. 15-22 GDPR) e fare reclamo al Garante per la protezione dei dati '
              'personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>'
-             f'<h2>Modifiche</h2><p>Aggiorniamo questa pagina quando il sito cambia. Ultimo aggiornamento: {data_lunga(max(CONTROLLO, AN.AGGIORNATO))}.</p></div>')
+             f'<h2>Modifiche</h2><p>Aggiorniamo questa pagina quando il sito cambia. Ultimo aggiornamento: {data_lunga(max(CONTROLLO, AN.AGGIORNATO, PRIVACY_AGGIORNATA))}.</p></div>')
     breve = MON.privacy_breve("it", SITO_ID) or "Cosa raccogliamo (pochissimo) e come funziona il contatore delle visite."
     testata = banda("Privacy", "Privacy", h(breve), corta=True, icona="lock")
     pagina("privacy/", "Privacy | Paga CCNL", "Privacy di Paga CCNL: calcolo nel browser, contatore delle visite senza cookie e pubblicità di Google solo con il tuo consenso.",
@@ -1681,6 +1732,7 @@ def main():
     INV.genera(sys.modules[__name__])  # 27/11/2026: /preavviso/ e /tredicesima/, indice più una pagina per contratto
     come_lavoriamo()
     chi_siamo()
+    contatti()
     privacy()
     pagina_404()
     extra()

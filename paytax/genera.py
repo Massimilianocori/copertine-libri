@@ -44,9 +44,10 @@ ADSENSE_HEAD = MON.script_adsense(SITO_ID)
 # senza briciole, menu, script, stili, icone e menu a tendina. Si misura a sito finito (cancello_pubblicita(), chiamata da
 # main()). La privacy e la 404 sono pagine di servizio: sempre senza script. Al posto dello script: MON.SEGNO_SENZA_ADSENSE.
 MIN_PAROLE_PROPRIE_ADSENSE = 200
-SENZA_PUBBLICITA = {"privacy/"}
+SENZA_PUBBLICITA = {"privacy/", "contact/"}  # pagine di servizio: sempre senza script AdSense (contact/ dal 6/12/2026)
 # lastmod onesto: la data dell'ultimo controllo delle fonti, oppure il giorno in cui il contenuto della pagina è cambiato dopo.
-MODIFICATE_IL = {"due-dates/": "2026-12-05", "vic/": "2026-12-05", "wa/": "2026-12-05", "tas/": "2026-12-05"}
+MODIFICATE_IL = {"due-dates/": "2026-12-05", "vic/": "2026-12-05", "wa/": "2026-12-05", "tas/": "2026-12-05",
+                 "contact/": "2026-12-06", "privacy/": "2026-12-06"}  # 6/12/2026: pagina Contact nuova, privacy con il modulo Contact
 
 
 def carica(nome):
@@ -226,7 +227,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
         ("calculator/", "Multi-state calculator"), ("interstate-wages/", "Interstate wages"), ("grouping/", "Grouping"),
         ("regional-rates/", "Regional rates"), ("thresholds-history/", "Thresholds history"), ("due-dates/", "Due dates"),
         ("what-changed-2026-27/", "What changed in 2026-27"), ("payday-super/", "Payday Super"), ("over-the-threshold/", "Registration"),
-        ("about/", "About"), ("how-we-check/", "How we check"), ("privacy/", "Privacy")])
+        ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
     testo = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -1302,6 +1303,49 @@ MODULO_CORREZIONI = """<form name="corrections" method="POST" data-netlify="true
 <p class="ok" data-ok hidden><strong>Thank you.</strong> We will check it against the official source.</p>"""
 
 
+# Pagina «Contact» (6/12/2026, revisione AdSense: il sito non aveva una pagina di contatto). Modulo Netlify «contact» con lo stesso
+# schema del modulo «corrections» (data-netlify, campo trappola bot-field, consenso obbligatorio, email facoltativa, invio con lo stesso
+# script data-correzioni). Nessun indirizzo email, telefono o nome in pagina. In indice e in sitemap, sempre senza AdSense (SENZA_PUBBLICITA).
+MODULO_CONTATTI = """<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form card" data-correzioni>
+<input type="hidden" name="form-name" value="contact">
+<p class="hp"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label>What is it about?<select name="topic" required><option value="error">An error in a figure or a page</option>
+<option value="data-question">A question about the data or the sources</option><option value="privacy">My personal data</option>
+<option value="other">Something else about the site</option></select></label>
+<label>Your message<textarea name="message" required rows="6" maxlength="3000"></textarea></label>
+<label>Page on this site (optional)<input type="text" name="page" maxlength="300" placeholder="For example /vic/ or the calculator"></label>
+<label>Your email (optional, only if you want a reply)<input type="email" name="email" maxlength="200" autocomplete="email"></label>
+<label class="check"><input type="checkbox" name="consent" value="yes" required><span>I agree that this message, and my email if I gave one, is stored to read and answer it (see <a href="/privacy/#contact">privacy</a>).</span></label>
+<p class="errore" data-errore hidden>The message was not sent. Please try again.</p>
+<button type="submit" class="btn">Send message</button>
+</form>
+<p class="ok" data-ok hidden><strong>Thank you.</strong> We read every message, but cannot promise a reply.</p>"""
+
+
+def contatti():
+    corpo = ('<div class="testo pull card">'
+             f'<p><strong>To write to {NOME}, use the form on this page.</strong> Your message goes to the people who run this site. '
+             'It does not go to the ATO, to a state or territory revenue office, or to any government agency.</p></div>'
+             '<h2 id="what-for">What you can write to us about</h2><ul class="testo">'
+             '<li><strong>An error</strong>: a rate or threshold that does not match the official page, a wrong result from the calculator, a broken link. '
+             'If you can, name the page and link the official source: we check every report against the official source, not against the message alone.</li>'
+             '<li><strong>A question about the data</strong>: which official page a figure comes from, why a rule is shown the way it is, how the calculator works. '
+             'Our method is on the <a href="/how-we-check/">How we check</a> page.</li>'
+             '<li><strong>Your personal data</strong>: if you used a form on this site and want to know what we hold or want it deleted.</li></ul>'
+             '<h2 id="not-advice">What we cannot do</h2><div class="testo"><p>This site gives general information about payroll tax. '
+             '<strong>It is not legal, tax or payroll advice</strong>: we cannot tell you whether your business must register, check your payroll or your returns, '
+             'or deal with a revenue office for you. For your own situation, contact the revenue office of the state or territory where you pay wages, or a registered tax agent.</p></div>'
+             '<h2 id="reply">Replies</h2><div class="testo"><p>We read every message, but <strong>we cannot promise a reply</strong> or say when it will come. '
+             'If you give your email, we use it only to answer this message. When a report is right, we correct the page.</p></div>'
+             '<h2 id="write">Write to us</h2>' + MODULO_CONTATTI +
+             '<p class="small">What happens to the data you send and how long we keep it: see the <a href="/privacy/#contact">privacy page</a>. '
+             'To report a wrong figure you can also use the <a href="/how-we-check/#corrections">corrections form</a>.</p>')
+    testata = banda("Contact", "Contact", "A form to report errors and ask questions about the data on this site.", corta=True, icona="info")
+    pagina("contact/", f"Contact | {NOME}",
+           f"How to contact {NOME}: a form to report an error or ask about the data and sources. General information only, not legal, tax or payroll advice.",
+           corpo, testata, briciole=[("Home", ""), ("Contact", "contact/")])
+
+
 def come_controlliamo():
     rim = Rimandi()
     lette = sum(1 for k, v in ESITI.items() if not FONTI[k].get("non_letta") and v.get("http") == 200)
@@ -1369,7 +1413,14 @@ def privacy():
              'and, only if you give it, your email address. The form is processed by Netlify Forms on our behalf. We use what you send only to check and answer the correction, and keep it only as long '
              'as that takes. The legal basis is your consent, given with the tick box; you can ask us to delete your message by sending another one through the form. '
              'There are no accounts or newsletters on this site.</p>'
-             f'<h2>Changes</h2><p>We update this page when the site changes. Last update: {data_lunga(CONTROLLO)}.</p></div>')
+             '<h2 id="contact">Contact form</h2><p>If you use the form on the <a href="/contact/">Contact</a> page, we receive the topic you choose, your message, the page you name '
+             'and, only if you give it, your email address. The form is processed by Netlify Forms on our behalf. We use what you send only to read your message, check what you report '
+             'and, if you gave your email, answer you. We delete it when your request is closed, and in any case within 12 months of sending. The legal basis is your consent, '
+             'given with the tick box; you can withdraw it at any time by sending another message.</p>'
+             '<h2 id="your-rights">Your rights</h2><p>You can ask us, through the <a href="/contact/">Contact</a> form, for access to the personal data we hold about you, '
+             'and to correct it, delete it, restrict or object to its use, or receive a copy of it (Articles 15 to 22 GDPR). Withdrawing consent does not affect what we did '
+             'before. You can also complain to a data protection authority, such as the one in the country where you live.</p>'
+             f'<h2>Changes</h2><p>We update this page when the site changes. Last update: {data_lunga(max(CONTROLLO.isoformat(), MODIFICATE_IL["privacy/"]))}.</p></div>')
     breve = MON.privacy_breve("en", SITO_ID, affiliati=ci_sono_affiliati()) or "What we collect (very little) and how the visit counter works."
     testata = banda("Privacy", "Privacy", h(breve), corta=True, icona="lock")
     pagina("privacy/", f"Privacy | {NOME}", f"Privacy at {NOME}: the calculator runs in your browser, a cookie-free visit counter, and Google AdSense advertising with consent.",
@@ -1521,6 +1572,7 @@ def main():
     oltre_soglia()
     about()
     come_controlliamo()
+    contatti()
     privacy()
     pagina_404()
     extra()

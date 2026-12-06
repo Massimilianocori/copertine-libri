@@ -501,7 +501,7 @@ def controlla_ricerche():
 
 
 # ---------------------------------------------------------------- 7. struttura
-SENZA_FONTI = {"about/", "privacy/", "404.html"}
+SENZA_FONTI = {"about/", "privacy/", "contact/", "404.html"}
 CONTEGGI = {}
 PAGINE_900 = {"payday-super/", "regional-rates/", "what-changed-2026-27/", "how-we-check/"}
 
@@ -647,14 +647,69 @@ def controlla_monetizzazione():
         con += ha
         if registro.get(nome, {}).get("parole_proprie") != n:
             errore(f"cancello pubblicità: {nome} misura {n}, nel registro {registro.get(nome)}")
-        if ha and (n < G.MIN_PAROLE_PROPRIE_ADSENSE or "noindex" in h_ or nome in ("privacy/index.html", "404.html")):
-            errore(f"cancello pubblicità: {nome} ha lo script AdSense con {n} parole proprie (o è privacy, 404, noindex)")
-        if tag and not ha and n >= G.MIN_PAROLE_PROPRIE_ADSENSE and nome not in ("privacy/index.html", "404.html"):
+        if ha and (n < G.MIN_PAROLE_PROPRIE_ADSENSE or "noindex" in h_ or nome in ("privacy/index.html", "contact/index.html", "404.html")):
+            errore(f"cancello pubblicità: {nome} ha lo script AdSense con {n} parole proprie (o è privacy, contact, 404, noindex)")
+        if tag and not ha and n >= G.MIN_PAROLE_PROPRIE_ADSENSE and nome not in ("privacy/index.html", "contact/index.html", "404.html"):
             errore(f"cancello pubblicità: {nome} è senza script con {n} parole proprie")
     if re.search(r"network of|our other sites", (SITO / "index.html").read_text(encoding="utf-8").split("<footer>")[-1], re.I):
         errore("piè di pagina: blocco della rete di siti")
-    print(f"   cancello pubblicità: script AdSense su {con} pagine con almeno {G.MIN_PAROLE_PROPRIE_ADSENSE} parole proprie; privacy e 404 senza.")
+    print(f"   cancello pubblicità: script AdSense su {con} pagine con almeno {G.MIN_PAROLE_PROPRIE_ADSENSE} parole proprie; privacy, contact e 404 senza.")
     print(MON.riepilogo(G.SITO_ID, info, err) + f"; riquadri affiliati {'accesi' if G.ci_sono_affiliati() else 'preparati e spenti (prova di resa superata)'}.")
+
+
+# ---------------------------------------------------------------- 8 bis. pagina Contact (6/12/2026)
+def controlla_contatti():
+    """Pagina «Contact» (revisione AdSense del 6/12/2026): in indice e in sitemap, senza script AdSense; modulo Netlify «contact» con
+    data-netlify, campo trappola, metodo POST, form-name e i soli campi previsti (email facoltativa, consenso obbligatorio); nessun
+    indirizzo email, telefono o nome; dice a cosa serve, che la risposta non è garantita e che non è consulenza; link alla privacy.
+    Ogni pagina ha nel piè di pagina il link «Contact». La privacy spiega il modulo e per quanto teniamo i dati."""
+    f = SITO / "contact" / "index.html"
+    if not f.exists():
+        errore("contact/index.html: la pagina non esiste")
+        return
+    t = f.read_text(encoding="utf-8")
+    testa = t[:t.find("</head>")]
+    if '<meta name="robots" content="noindex' in testa or f'<link rel="canonical" href="{G.URL_SITO}/contact/">' not in testa:
+        errore("contact/: noindex o canonical sbagliato")
+    if f"<loc>{G.URL_SITO}/contact/</loc>" not in (SITO / "sitemap.xml").read_text(encoding="utf-8"):
+        errore("contact/: assente dalla sitemap")
+    if "adsbygoogle" in t or "googlesyndication.com" in t or MON.SEGNO_SENZA_ADSENSE not in testa:
+        errore("contact/: script AdSense presente o segno «senza pubblicità» assente")
+    m = re.search(r'<form\b[^>]*\bname="contact"[^>]*>.*?</form>', t, re.S)
+    if not m:
+        errore("contact/: modulo «contact» assente")
+    else:
+        modulo = m.group(0)
+        apertura = modulo[:modulo.index(">")]
+        if 'data-netlify="true"' not in apertura or 'netlify-honeypot="bot-field"' not in apertura or 'method="POST"' not in apertura or "action=" in apertura:
+            errore("modulo «contact»: manca data-netlify, il campo trappola o il metodo POST, o ha un action")
+        if '<input type="hidden" name="form-name" value="contact">' not in modulo or '<input name="bot-field"' not in modulo:
+            errore("modulo «contact»: manca il campo form-name o il campo trappola")
+        campi = set(re.findall(r'<(?:input|select|textarea)\b[^>]*\bname="([^"]+)"', modulo))
+        if campi != {"form-name", "bot-field", "topic", "message", "page", "email", "consent"}:
+            errore(f"modulo «contact»: campi {sorted(campi)} diversi da quelli previsti")
+        if re.search(r'name="email"[^>]*required', modulo) or '<input type="checkbox" name="consent" value="yes" required>' not in modulo:
+            errore("modulo «contact»: email obbligatoria o consenso non obbligatorio")
+    if re.search(r"[\w.+-]+@[\w-]+\.\w+|mailto:|tel:|\+61|\b0[2-478] ?\d{4} ?\d{4}\b", t):
+        errore("contact/: indirizzo email o telefono nella pagina (i nomi li cerca controlla_parole)")
+    v = testo(t)
+    for frase in ("What you can write to us about", "we cannot promise a reply", "It is not legal, tax or payroll advice"):
+        if frase not in v:
+            errore(f"contact/: manca la frase «{frase}»")
+    if 'href="/privacy/#contact"' not in t:
+        errore("contact/: manca il link alla privacy")
+    priv = (SITO / "privacy" / "index.html").read_text(encoding="utf-8")
+    if 'id="contact"' not in priv or "in any case within 12 months of sending" not in testo(priv) or 'href="/contact/"' not in priv:
+        errore("privacy: manca la sezione sul modulo Contact con il tempo di conservazione")
+    n = 0
+    for p in pagine():
+        if re.fullmatch(r"google[0-9a-f]+\.html", p.name):
+            continue
+        piede = re.search(r"<footer>(.*?)</footer>", p.read_text(encoding="utf-8"), re.S)
+        if not piede or '<a href="/contact/">Contact</a>' not in piede.group(1):
+            errore(f"{p.relative_to(SITO)}: nel piè di pagina manca il link «Contact»")
+        n += 1
+    print(f"8 bis. Contact: pagina in sitemap senza AdSense, modulo Netlify «contact» con campo trappola, nessun dato personale, privacy con i tempi; link nel piè di {n} pagine.")
 
 
 # ---------------------------------------------------------------- 9. parole vietate
@@ -709,6 +764,7 @@ def main():
     controlla_ricerche()
     controlla_struttura()
     controlla_monetizzazione()
+    controlla_contatti()
     controlla_parole()
     if "--browser" in sys.argv:
         browser()

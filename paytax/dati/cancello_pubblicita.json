@@ -18,6 +18,10 @@
    "parole_proprie": 489,
    "adsense": true
   },
+  "contact/index.html": {
+   "parole_proprie": 361,
+   "adsense": false
+  },
   "due-dates/index.html": {
    "parole_proprie": 815,
    "adsense": true
@@ -31,7 +35,7 @@
    "adsense": true
   },
   "index.html": {
-   "parole_proprie": 976,
+   "parole_proprie": 970,
    "adsense": true
   },
   "interstate-wages/index.html": {
@@ -47,7 +51,7 @@
    "adsense": true
   },
   "over-the-threshold/index.html": {
-   "parole_proprie": 472,
+   "parole_proprie": 469,
    "adsense": true
   },
   "payday-super/index.html": {
@@ -55,7 +59,7 @@
    "adsense": true
   },
   "privacy/index.html": {
-   "parole_proprie": 561,
+   "parole_proprie": 735,
    "adsense": false
   },
   "qld/index.html": {

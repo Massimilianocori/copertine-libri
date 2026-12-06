@@ -957,8 +957,8 @@ def controlla_annuncio():
     nomi = []
     for p in pagine_html():
         nomi += re.findall(r'<form\b[^>]*\bname="([^"]+)"', leggi_html(p))
-    if sorted(nomi) != ["api", "pro", "segnalazioni"]:
-        errore(f"moduli del sito: {sorted(nomi)} invece di api, pro, segnalazioni (uno per pagina)")
+    if sorted(nomi) != ["api", "contatti", "pro", "segnalazioni"]:
+        errore(f"moduli del sito: {sorted(nomi)} invece di api, contatti, pro, segnalazioni (uno per pagina)")
     # 4. eventi GoatCounter
     if f'data-ev-calcolo="{EVENTI_ANN["calcolo"]}"' not in html["strumento"] or f'data-ev-copia="{EVENTI_ANN["copia"]}"' not in html["strumento"]:
         errore("strumento: mancano gli eventi del calcolo o della copia")
@@ -1167,7 +1167,7 @@ def controlla_annuncio():
     # 11. privacy: la frase sui due moduli
     priv = leggi_html(SITO / "privacy" / "index.html")
     if 'id="lista"' not in priv or "Avvisami all'apertura" not in visibile(priv) or "Chiedi una chiave di prova" not in visibile(priv) or "non è un acquisto" not in visibile(priv) \
-            or "comunque entro il 31 marzo 2027 se non apriamo" not in visibile(priv) or f"Ultimo aggiornamento: {data_lunga(max(META['controllato_il'], AN['aggiornato_il']))}" not in visibile(priv):
+            or "comunque entro il 31 marzo 2027 se non apriamo" not in visibile(priv) or f"Ultimo aggiornamento: {data_lunga(max(META['controllato_il'], AN['aggiornato_il'], PRIVACY_AGGIORNATA))}" not in visibile(priv):
         errore("privacy: manca la frase sui moduli «Avvisami all'apertura» e «Chiedi una chiave di prova»")
     controlla_lastmod(set(P_ANN.values()), AN["aggiornato_il"])
     print(f"Annuncio: {len(CASI_ANNUNCIO)} righe del browser = ricalcolo (ogni livello, tempo pieno, part time in ore e in percentuale, date future); "
@@ -1999,6 +1999,61 @@ def controlla_rimozione():
           f"script AdSense su {con} pagine, {deboli} pagine in indice sotto le soglie senza script")
 
 
+PRIVACY_AGGIORNATA = "2026-12-06"  # scritta a mano apposta, come in genera.py: ultima modifica del testo della privacy (modulo Contatti)
+
+
+def controlla_contatti():
+    """Pagina «Contatti» (6/12/2026, revisione AdSense): in indice e in sitemap, senza script AdSense; modulo Netlify «contatti» con
+    data-netlify, campo trappola, metodo POST, form-name e i soli campi previsti (email facoltativa, consenso obbligatorio); nessun
+    indirizzo email, telefono o nome; dice a cosa serve, che la risposta non è garantita e che non è consulenza; link alla privacy.
+    Ogni pagina ha nel piè di pagina il link «Contatti». La privacy spiega il modulo e per quanto teniamo i dati."""
+    f = SITO / "contatti" / "index.html"
+    if not f.exists():
+        errore("contatti/index.html: la pagina non esiste")
+        return
+    html = leggi_html(f)
+    testa = html[:html.find("</head>")]
+    if 'name="robots" content="noindex' in testa or '<link rel="canonical" href="https://pagaccnl.com/contatti/">' not in testa:
+        errore("contatti/: noindex o canonical sbagliato")
+    if "<loc>https://pagaccnl.com/contatti/</loc>" not in (SITO / "sitemap.xml").read_text(encoding="utf-8"):
+        errore("contatti/: assente dalla sitemap")
+    if "adsbygoogle" in html or "googlesyndication.com" in html or MON.SEGNO_SENZA_ADSENSE not in testa:
+        errore("contatti/: script AdSense presente o segno «senza pubblicità» assente")
+    modulo, campi = _campi_modulo(html, "contatti")
+    if not modulo:
+        errore("contatti/: modulo «contatti» assente")
+    else:
+        t = modulo[:modulo.index(">")]
+        if 'data-netlify="true"' not in t or 'netlify-honeypot="bot-field"' not in t or 'method="POST"' not in t or re.search(r'\baction="(?!/)', t):
+            errore("modulo «contatti»: manca data-netlify, il campo trappola o il metodo POST, o invia i dati fuori dal sito")
+        if '<input type="hidden" name="form-name" value="contatti">' not in modulo or '<input name="bot-field"' not in modulo:
+            errore("modulo «contatti»: manca il campo form-name o il campo trappola")
+        if campi != {"form-name", "bot-field", "motivo", "messaggio", "pagina", "email", "consenso"}:
+            errore(f"modulo «contatti»: campi {sorted(campi)} diversi da quelli previsti")
+        if re.search(r'name="email"[^>]*required|required[^>]*name="email"', modulo) or not re.search(r'<input type="checkbox" name="consenso" value="si" required', modulo):
+            errore("modulo «contatti»: email obbligatoria o consenso non obbligatorio")
+    v = visibile(html)
+    if re.search(r"[\w.+-]+@[\w-]+\.\w+|mailto:|tel:|\+39|\b\d{3}[ .]?\d{6,7}\b", html) or PERSONALI.search(html):
+        errore("contatti/: indirizzo email, telefono o nome nella pagina")
+    for frase in ("Per cosa puoi scriverci", "non possiamo garantire una risposta", "Non è consulenza legale, né consulenza del lavoro o sulla busta paga"):
+        if norm(frase) not in v:
+            errore(f"contatti/: manca la frase «{frase}»")
+    if 'href="/privacy/#contatti"' not in html:
+        errore("contatti/: manca il link alla privacy")
+    priv = leggi_html(SITO / "privacy" / "index.html")
+    if 'id="contatti"' not in priv or norm("comunque entro 12 mesi dall'invio") not in visibile(priv) or 'href="/contatti/"' not in priv:
+        errore("privacy: manca la sezione sul modulo Contatti con il tempo di conservazione")
+    n = 0
+    for p in pagine_html():
+        if re.fullmatch(r"google[0-9a-f]+\.html", p.name):
+            continue
+        piede = re.search(r"<footer>(.*?)</footer>", leggi_html(p), re.S)
+        if not piede or '<a href="/contatti/">Contatti</a>' not in piede.group(1):
+            errore(f"{p.relative_to(SITO)}: nel piè di pagina manca il link «Contatti»")
+        n += 1
+    print(f"Contatti: pagina in sitemap senza AdSense, modulo Netlify «contatti» con campo trappola, nessun dato personale, privacy con i tempi; link nel piè di {n} pagine")
+
+
 def main():
     controlla_fonti()
     controlla_regole()
@@ -2013,6 +2068,7 @@ def main():
     controlla_annuncio()
     controlla_inverno()
     controlla_rimozione()
+    controlla_contatti()
     if "--rete" in sys.argv:
         controlla_rete()
     if "--browser" in sys.argv:

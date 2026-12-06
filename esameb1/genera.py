@@ -74,6 +74,15 @@ MIN_PAROLE_ADSENSE = 400
 MIN_PAROLE_PROPRIE_ADSENSE = 200
 PAGINE_GRUPPO_COMUNE = 3
 GRUPPO_PAROLE = 5
+# Terza soglia (6/12/2026, audit dal vivo per la revisione AdSense): niente script nelle pagine con somiglianza da
+# MAX_SOMIGLIANZA_ADSENSE in su con un'altra pagina della stessa sezione (prima cartella; le pagine di primo livello stanno insieme).
+# Somiglianza = quota di gruppi di 5 parole in comune (indice di Jaccard), sullo stesso testo del <main> delle parole proprie
+# (_parole_main). È la misura di ccnl/genera.py e dello studio AdSense del 5/12. Si toglie solo lo script, non le affiliazioni.
+MAX_SOMIGLIANZA_ADSENSE = 0.6
+# Pagine senza script decise a mano, con il motivo. /cpia/torino-2/: l'audit dal vivo del 6/12/2026 la misura 0,60–0,63 (testo della
+# pagina online, con testata e riquadri); con la misura qui sopra sui file di oggi fa 0,578 (pagina più simile: /cpia/parma/).
+SENZA_ADSENSE_A_MANO = {"cpia/torino-2/index.html": "audit dal vivo del 6/12/2026: somiglianza 0,60–0,63 con altre pagine CPIA",
+                        "cpia/brescia-1/index.html": "revisione del 6/12/2026: somiglianza 0,59 con misura indipendente, troppo vicina a 0,6"}
 
 
 def parole_principali(corpo):
@@ -115,6 +124,35 @@ def _parole_main(html):
     return re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", t)).lower())
 
 
+def somiglianza_sito(cartella):
+    """{percorso del file: (somiglianza, pagina più simile)} per tutte le pagine HTML di cartella con <main>: indice di Jaccard dei gruppi
+    di 5 parole di fila (stesso testo di parole_proprie_sito) con la pagina più simile della stessa sezione (prima cartella; le pagine
+    di primo livello stanno insieme). Pagina più simile: percorso relativo a cartella, "" se non ce n'è."""
+    cartella = Path(cartella)
+    insiemi = {}
+    for f in sorted(cartella.rglob("*.html")):
+        w = _parole_main(f.read_text(encoding="utf-8"))
+        if w is not None:
+            insiemi[f] = {tuple(w[i:i + GRUPPO_PAROLE]) for i in range(len(w) - GRUPPO_PAROLE + 1)}
+    sezione = lambda f: f.relative_to(cartella).parts[0] if len(f.relative_to(cartella).parts) > 1 else ""  # noqa: E731
+    per_sezione = {}
+    for f in insiemi:
+        per_sezione.setdefault(sezione(f), []).append(f)
+    out = {}
+    for f, a in insiemi.items():
+        meglio, simile = 0.0, ""
+        for q in per_sezione[sezione(f)]:
+            b = insiemi[q]
+            if q == f or not a or not b:
+                continue
+            x = len(a & b)
+            j = x / (len(a) + len(b) - x)
+            if j > meglio:
+                meglio, simile = j, q.relative_to(cartella).as_posix()
+        out[f] = (round(meglio, 3), simile)
+    return out
+
+
 def parole_proprie_sito(cartella):
     """{percorso del file: numero di parole proprie} per tutte le pagine HTML di cartella (misura dell'audit AdSense del 26/11/2026)."""
     from collections import Counter
@@ -141,29 +179,38 @@ def _pagina_privacy(f):
 
 def soglia_parole_proprie():
     """A sito finito: toglie lo script AdSense (e mette MON.SEGNO_SENZA_ADSENSE) dalle pagine con meno di
-    MIN_PAROLE_PROPRIE_ADSENSE parole proprie e dalle informative privacy. Tocca solo quella riga del <head>:
+    MIN_PAROLE_PROPRIE_ADSENSE parole proprie, dalle pagine con somiglianza da MAX_SOMIGLIANZA_ADSENSE in su (o in
+    SENZA_ADSENSE_A_MANO) e dalle informative privacy. Tocca solo quella riga del <head>:
     l'impronta del lastmod (titolo, description, JSON-LD, <main>) non la vede. Restituisce [(percorso, parole proprie)]."""
     tag = MON.tag_adsense(SITO_ID)
     if not tag:
         return []
-    tolte, sotto = [], {}
+    tolte, sotto, simili = [], {}, {}
+    somiglianza = somiglianza_sito(SITO)  # misurata prima di togliere qualsiasi cosa: la misura non vede né lo script né le affiliazioni
     for f, n in sorted(parole_proprie_sito(SITO).items()):
+        rel = f.relative_to(SITO).as_posix()
         privacy = _pagina_privacy(f)
-        if n >= MIN_PAROLE_PROPRIE_ADSENSE and not privacy:
+        s_, simile = somiglianza.get(f, (0.0, ""))
+        troppo_simile = s_ >= MAX_SOMIGLIANZA_ADSENSE or rel in SENZA_ADSENSE_A_MANO
+        if n >= MIN_PAROLE_PROPRIE_ADSENSE and not privacy and not troppo_simile:
             continue
         t = f.read_text(encoding="utf-8")
         testa = t[:t.find("</head>")]
         if tag not in testa:
             continue  # già senza script: noindex, poco testo, 404
         nuovo = t.replace("\n" + tag, "\n" + MON.SEGNO_SENZA_ADSENSE, 1)
-        if not privacy:
+        if not privacy and n < MIN_PAROLE_PROPRIE_ADSENSE:
             nuovo = senza_affiliazioni(nuovo)  # sotto la soglia nemmeno link di affiliazione (revisione del 26/11/2026)
-            sotto[f.relative_to(SITO).as_posix()] = n
+            sotto[rel] = n
+        elif not privacy:
+            simili[rel] = {"somiglianza": s_, "pagina_piu_simile": simile, **({"motivo": SENZA_ADSENSE_A_MANO[rel]} if rel in SENZA_ADSENSE_A_MANO else {})}
         f.write_text(nuovo, encoding="utf-8")
-        tolte.append((f.relative_to(SITO).as_posix(), n))
+        tolte.append((rel, n))
     FILE_CANCELLO.write_text(json.dumps({"_nota": "Scritto da genera.py (soglia_parole_proprie): pagine in indice sotto la soglia di parole proprie, senza script "
-                                         "AdSense e senza link di affiliazione, con la loro misura. verifica.py rifà la misura e la confronta. Non modificare a mano.",
-                                         "soglia_parole_proprie": MIN_PAROLE_PROPRIE_ADSENSE, "pagine": sotto}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                                         "AdSense e senza link di affiliazione, con la loro misura; pagine con somiglianza da soglia_somiglianza in su (o "
+                                         "tolte a mano, con il motivo), senza script AdSense. verifica.py rifà la misura e la confronta. Non modificare a mano.",
+                                         "soglia_parole_proprie": MIN_PAROLE_PROPRIE_ADSENSE, "pagine": sotto,
+                                         "soglia_somiglianza": MAX_SOMIGLIANZA_ADSENSE, "pagine_simili": simili}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return tolte
 
 
@@ -6072,7 +6119,7 @@ def extra(urls):
            f'<div class="azioni"><a class="btn" href="/">{ic("cal")}Vedi tutte le date</a><a class="btn btn-2" href="/#citta">{ic("pin")}Sedi per città</a></div></section>',
            base="/")
     tolte = soglia_parole_proprie()  # a sito finito (dopo i blocchi «più usate»), 26/11/2026: via lo script AdSense dalle pagine con poche parole proprie e dalle privacy
-    print(f"Pagine senza AdSense per la soglia di {MIN_PAROLE_PROPRIE_ADSENSE} parole proprie o perché privacy: {len(tolte)}: "
+    print(f"Pagine senza AdSense per la soglia di {MIN_PAROLE_PROPRIE_ADSENSE} parole proprie, la somiglianza da {MAX_SOMIGLIANZA_ADSENSE} o perché privacy: {len(tolte)}: "
           + ", ".join(f"{u} ({n})" for u, n in tolte))
 
 

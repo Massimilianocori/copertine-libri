@@ -689,7 +689,7 @@ def pagina_l(G, lg, percorso, titolo, descrizione, corpo, jsonld=None):
 <div>
 <a class="logo" href="{rel}">{G.MARCHIO}<span class="logo-testo">Esame<b>B1</b></span></a>
 <ul class="piede-link">
-<li><a href="{rel}">{t["in_breve"]}</a></li>{guide_piede}{link_piede_lingue(lg, percorso, rel_root)}<li><a href="{rel_root}chi-siamo/" lang="it">{"Про нас (італійською)" if lg == "uk" else "Despre noi (în italiană)"}</a></li><li><a href="{rel_root}come-lavoriamo/" lang="it">{"Як ми збираємо і перевіряємо дані (італійською)" if lg == "uk" else "Cum colectăm și verificăm datele (în italiană)"}</a></li><li><a href="{rel_root}privacy.html" hreflang="it" lang="it">{t["privacy"]}</a> · <a href="{rel_root}en/privacy/" hreflang="en" lang="en">{t["privacy_en"]}</a></li>
+<li><a href="{rel}">{t["in_breve"]}</a></li>{guide_piede}{link_piede_lingue(lg, percorso, rel_root)}<li><a href="{rel_root}chi-siamo/" lang="it">{"Про нас (італійською)" if lg == "uk" else "Despre noi (în italiană)"}</a></li><li><a href="{rel_root}come-lavoriamo/" lang="it">{"Як ми збираємо і перевіряємо дані (італійською)" if lg == "uk" else "Cum colectăm și verificăm datele (în italiană)"}</a></li><li><a href="{rel_root}contatti/" hreflang="it">{"Контакти (італійською)" if lg == "uk" else "Contact (în italiană)"}</a></li><li><a href="{rel_root}privacy.html" hreflang="it" lang="it">{t["privacy"]}</a> · <a href="{rel_root}en/privacy/" hreflang="en" lang="en">{t["privacy_en"]}</a></li>
 </ul>
 </div>
 <div>
