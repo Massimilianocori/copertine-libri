@@ -2,16 +2,25 @@
 di ogni destinazione (sottosezioni "Visas and border measures", "Other formalities", "Passport") e scrive dati/passaporti_au.json.
 
 Uso (dalla radice del repository):
-    python3 -I beforeyoufly/raccolta/passaporti_au.py              # legge le pagine nuove o più vecchie di 20 ore (circa 180, 10-20 minuti)
+    python3 -I beforeyoufly/raccolta/passaporti_au.py              # legge le pagine nuove o più vecchie di 20 ore (circa 180, 8-15 minuti se il sito risponde)
     BYF_OFFLINE=1 python3 -I beforeyoufly/raccolta/passaporti_au.py   # rilegge solo la cache, senza rete
     BYF_CACHE_ORE=0 python3 -I beforeyoufly/raccolta/passaporti_au.py # rilegge tutto
 
-Lettura: smartraveller.gov.au chiude le richieste semplici (curl, urllib) e a volte anche il browser in HTTP/2; si legge con un browser vero
-(Playwright + Chromium in /opt, proxy da HTTPS_PROXY, user agent di un browser desktop, HTTP/2 spento, solo il documento HTML: immagini,
-font, stili e script bloccati), una pagina ogni 2-3 secondi,
-fino a 4 tentativi con attese crescenti. Le pagine HTML vanno in raccolta/.cache/au/ (fuori dal repository): se lo script si interrompe,
-al giro dopo riusa quelle lette da meno di BYF_CACHE_ORE ore e legge solo le altre (ripresa).
-Controllo minimo: se legge meno dell'80 % delle destinazioni dell'elenco, dati/passaporti_au.json NON viene sovrascritto (esce con 1).
+Lettura (dal 6/12/2026): SOLO client semplice (urllib, User-Agent «Python-urllib/3 (client semplice, nessun browser)»): nessun browser,
+nessun JavaScript, nessun blocco aggirato. Fino al 3/12/2026 lo script apriva Chromium con Playwright: non più ammesso.
+Una richiesta per pagina, una pagina ogni 2-3 secondi; nuovi tentativi solo per errori di rete, dentro una scadenza complessiva di
+SCADENZA_RICHIESTA secondi per pagina (tentativi e lettura compresi). Una pagina vale solo con HTTP 200 e con il testo atteso nell'HTML
+(«/destinations/» nell'elenco, «>Travel</h3>» in una destinazione); 403, pagina anti-robot, pagina senza quel testo (si carica con
+JavaScript), connessione chiusa, certificato, scadenza superata = [DA LEGGERE A MANO]: la copia salvata NON viene sovrascritta (patenti.py
+prende la data di lettura dalla data del file). Dopo MAX_RIFIUTI_DI_FILA rifiuti di fila lo script non insiste e non chiede le altre pagine.
+Esiti:
+  - elenco non letto, o meno dell'80 % delle destinazioni lette: testi e date di dati/passaporti_au.json NON cambiano; nel file si
+    scrivono solo «ultimo_tentativo_fallito» (oggi) e «ultimo_errore» (il motivo); esce con 1. Si legge a mano da un browser vero
+    (il titolare), mai aggirando il blocco;
+  - almeno l'80 % lette: si scrive il file; le destinazioni non lette tengono la voce di prima (testo e date) con «letto_il» vecchio e
+    «da_leggere_a_mano» col motivo; esce con 1 se ne manca anche una.
+Le pagine HTML lette vanno in raccolta/.cache/au/ (fuori dal repository): se lo script si interrompe, al giro dopo riusa quelle lette da
+meno di BYF_CACHE_ORE ore e legge solo le altre (ripresa).
 Le differenze di testo rispetto al file precedente vanno in dati/passaporti_au_cambi.json.
 
 Licenza (pagina https://www.smartraveller.gov.au/copyright, "Last Updated Friday, 17/11/2023", letta il 17/10/2026): tutto il materiale del sito,
@@ -31,11 +40,13 @@ import json
 import os
 import random
 import re
-import subprocess
+import ssl
 import sys
-import tempfile
+import threading
 import time
 import unicodedata
+import urllib.error
+import urllib.request
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -53,43 +64,10 @@ LICENZA_URL = "https://creativecommons.org/licenses/by/4.0/"
 COPYRIGHT_URL = SITO + "/copyright"
 ATTRIBUZIONE = "the Department of Foreign Affairs and Trade's Smartraveller website - www.smartraveller.gov.au"
 
-LETTORE_JS = r"""
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
-const fs = require('fs');
-const lista = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const attesa = ms => new Promise(r => setTimeout(r, ms));
-(async () => {
-  const pr = process.env.HTTPS_PROXY || process.env.https_proxy;
-  let b = null, ctx = null;
-  const apri = async () => {
-    if (b) { try { await b.close(); } catch (e) {} }
-    b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', proxy: pr ? { server: pr } : undefined,
-                                args: ['--disable-http2', '--disable-background-networking', '--disable-component-update'] });
-    ctx = await b.newContext({ userAgent: 'Python-urllib/3 (client semplice, nessun browser)',
-                               locale: 'en-AU', viewport: { width: 1366, height: 900 } });
-    // serve solo il documento HTML (il testo è già nella pagina): immagini, font, stili e script non si scaricano, una richiesta per pagina
-    await ctx.route('**/*', r => r.request().resourceType() === 'document' ? r.continue() : r.abort());
-  };
-  await apri();
-  for (const [url, file, segno] of lista) {
-    let ok = false;
-    for (let t = 0; t < 4 && !ok; t++) {
-      const p = await ctx.newPage();
-      try {
-        const r = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
-        await p.waitForTimeout(1200);
-        const html = await p.content();
-        if (r && r.status() === 200 && html.includes(segno)) { fs.writeFileSync(file, html); ok = true; console.log('OK ' + url); }
-        else console.log('KO ' + url + ' ' + (r && r.status()));
-      } catch (e) { console.log('ERR ' + url + ' ' + String(e).split('\n')[0].slice(0, 120)); }
-      try { await p.close(); } catch (e) {}
-      if (!ok) { await attesa(5000 * (t + 1)); if (t >= 1) await apri(); }
-    }
-    await attesa(2000 + Math.floor(Math.random() * 1000));
-  }
-  await b.close();
-})();
-"""
+UA = "Python-urllib/3 (client semplice, nessun browser)"
+TENTATIVI_RETE, SCADENZA_RICHIESTA, MAX_RIFIUTI_DI_FILA = 3, 60, 3
+ANTI_ROBOT = ("Just a moment", "Attention Required", "Pardon Our Interruption", "verify that you're not a robot", "Access Denied",
+              "Access Restricted", "You are being rate limited", "Enable JavaScript and cookies", "Request unsuccessful", "captcha")
 
 
 def nome_file(url):
@@ -100,24 +78,98 @@ def fresco(f):
     return f.exists() and (OFFLINE or time.time() - f.stat().st_mtime < CACHE_ORE * 3600)
 
 
-def leggi_con_browser(voci):
-    """voci = [(url, segno che deve esserci nella pagina)]; scrive in CACHE le pagine non fresche. Ritorna quante ne ha lette."""
-    da_fare = [[u, str(CACHE / nome_file(u)), s] for u, s in voci if not fresco(CACHE / nome_file(u))]
+def _tentativo(req, fine, out):
+    """Un tentativo: out = (stato, html, motivo). La lettura si ferma alla scadenza «fine» (time.monotonic())."""
+    try:
+        with urllib.request.urlopen(req, timeout=max(1.0, min(45.0, fine - time.monotonic()))) as r:
+            pezzi = []
+            while True:
+                if time.monotonic() > fine:
+                    out[:] = [0, "", f"nessuna risposta completa entro {SCADENZA_RICHIESTA} s"]
+                    return
+                x = r.read(65536)
+                if not x:
+                    break
+                pezzi.append(x)
+            out[:] = [r.status, b"".join(pezzi).decode("utf-8", "replace"), ""]
+    except urllib.error.HTTPError as e:
+        out[:] = [e.code, "", f"rinvii in giro (HTTP {e.code})" if 300 <= e.code < 400 else f"HTTP {e.code}"]
+    except (ssl.SSLError, ssl.CertificateError) as e:
+        out[:] = [0, "", f"errore di certificato ({e})"]
+    except urllib.error.URLError as e:
+        out[:] = [0, "", f"errore di certificato ({e.reason})" if isinstance(e.reason, ssl.SSLError) else f"rete: non raggiungibile ({e.reason})"]
+    except Exception as e:  # noqa: BLE001  (RemoteDisconnected, timeout...)
+        out[:] = [0, "", "rete: connessione chiusa senza risposta" if "RemoteDisconnected" in repr(e) else f"rete: {e!r}"]
+
+
+def chiedi(url):
+    """(stato, html, motivo o ""): client semplice, nuovi tentativi solo per errori di rete, scadenza complessiva SCADENZA_RICHIESTA s."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*", "Accept-Language": "en-AU,en;q=0.9"})
+    fine, motivo = time.monotonic() + SCADENZA_RICHIESTA, ""
+    for t in range(TENTATIVI_RETE):
+        if fine - time.monotonic() < 2:
+            break
+        out = [0, "", f"nessuna risposta entro {SCADENZA_RICHIESTA} s"]
+        th = threading.Thread(target=_tentativo, args=(req, fine, out), daemon=True)  # scadenza dura anche se il server risponde a gocce
+        th.start()
+        th.join(max(0.0, fine - time.monotonic()) + 1)
+        if th.is_alive():
+            return 0, "", f"nessuna risposta entro {SCADENZA_RICHIESTA} s (scadenza della richiesta)"
+        stato, html, motivo = out
+        if not motivo.startswith("rete:"):
+            return stato, html, motivo
+        time.sleep(min(5 * (t + 1), max(0.0, fine - time.monotonic())))
+    return 0, "", (motivo[len("rete: "):] if motivo.startswith("rete: ") else motivo) or f"nessuna risposta entro {SCADENZA_RICHIESTA} s"
+
+
+def esito(stato, html, motivo, segno):
+    """Motivo per cui la pagina non vale (da leggere a mano), o None."""
+    testo = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<script.*?</script>|<style.*?</style>", " ", html or "")))
+    if html and any(x.lower() in testo[:3000].lower() for x in ANTI_ROBOT) and len(testo) < 5000:
+        return f"pagina anti-robot ({motivo or f'HTTP {stato}'})"
+    if motivo:
+        return motivo
+    if stato != 200:
+        return f"HTTP {stato}"
+    if segno not in html:
+        return "pagina senza il testo atteso: si carica con JavaScript o è cambiata"
+    return None
+
+
+def leggi_semplice(voci):
+    """voci = [(url, segno che deve esserci nella pagina)]: chiede le pagine non fresche e salva in CACHE solo quelle valide.
+    Ritorna (lette ora, {url: motivo} delle pagine da leggere a mano). Dopo MAX_RIFIUTI_DI_FILA rifiuti di fila non chiede le altre."""
+    da_fare = [(u, s) for u, s in voci if not fresco(CACHE / nome_file(u))]
     if not da_fare or OFFLINE:
-        return 0
+        return 0, {}
     CACHE.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as d:
-        js, lista = Path(d, "lettore.js"), Path(d, "lista.json")
-        js.write_text(LETTORE_JS, encoding="utf-8")
-        lista.write_text(json.dumps(da_fare), encoding="utf-8")
-        r = subprocess.run(["node", str(js), str(lista)], capture_output=True, text=True, timeout=7200)
-    righe = r.stdout.splitlines()
-    for x in righe:
-        if not x.startswith("OK "):
-            print("  ", x)
-    if r.returncode != 0:
-        print("  errore del browser:", r.stderr[-500:])
-    return sum(1 for x in righe if x.startswith("OK "))
+    lette, falliti, di_fila = 0, {}, 0
+    for k, (u, segno) in enumerate(da_fare):
+        if di_fila >= MAX_RIFIUTI_DI_FILA:
+            for v, _ in da_fare[k:]:
+                falliti[v] = f"non chiesta: il sito ha rifiutato le {MAX_RIFIUTI_DI_FILA} richieste precedenti"
+            print(f"  [DA LEGGERE A MANO] {MAX_RIFIUTI_DI_FILA} rifiuti di fila: non chiedo le altre {len(da_fare) - k} pagine")
+            break
+        stato, html, motivo = chiedi(u)
+        m = esito(stato, html, motivo, segno)
+        if m:
+            falliti[u], di_fila = m, di_fila + 1
+            print(f"  [DA LEGGERE A MANO] {u}: {m}", flush=True)
+        else:
+            (CACHE / nome_file(u)).write_text(html, encoding="utf-8")
+            lette, di_fila = lette + 1, 0
+        time.sleep(2 + random.random())
+    return lette, falliti
+
+
+def segna_fallito(file, oggi, motivo):
+    """Testi e date del file restano quelli di prima: si scrivono solo il tentativo fallito e il motivo."""
+    if not file.exists():
+        return
+    raw = file.read_text(encoding="utf-8")
+    d = json.loads(raw)
+    d["ultimo_tentativo_fallito"], d["ultimo_errore"] = oggi, "richiesta semplice (urllib): " + motivo + "; da leggere a mano, nessun blocco aggirato"
+    file.write_text(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
 
 
 # ------------------------------------------------------------------ HTML -> blocchi
@@ -418,39 +470,49 @@ def elenco_destinazioni(html):
 
 def main():
     oggi = date.today().isoformat()
-    leggi_con_browser([(ELENCO, "/destinations/")])
+    file = DATI / "passaporti_au.json"
+    _, f0 = leggi_semplice([(ELENCO, "/destinations/")])
     f_elenco = CACHE / nome_file(ELENCO)
-    if not f_elenco.exists():
-        print("Elenco delle destinazioni non letto: dati/passaporti_au.json NON aggiornato.")
+    if ELENCO in f0 or not f_elenco.exists():
+        motivo = f"elenco {ELENCO}: {f0.get(ELENCO, 'nessuna copia salvata')}"
+        print(f"[DA LEGGERE A MANO] {motivo}\nElenco delle destinazioni non letto: testi e date di dati/passaporti_au.json NON cambiano.")
+        segna_fallito(file, oggi, motivo)
         sys.exit(1)
     urls = elenco_destinazioni(f_elenco.read_text(encoding="utf-8"))
     print(f"Destinazioni nell'elenco Smartraveller: {len(urls)}")
-    n_letti = leggi_con_browser([(u, ">Travel</h3>") for u in urls])
-    paesi, errori = [], []
+    n_letti, falliti = leggi_semplice([(u, ">Travel</h3>") for u in urls])
+    vecchio = json.loads(file.read_text(encoding="utf-8")) if file.exists() else None
+    prima = {p["slug_fonte"]: p for p in (vecchio or {}).get("paesi", [])}
+    paesi, errori, tenute = [], [], []
     for u in urls:
         f = CACHE / nome_file(u)
-        if not f.exists():
-            errori.append(u)
+        if u in falliti or not fresco(f):
+            q = prima.get(u.rstrip("/").rsplit("/", 1)[-1])
+            errori.append(f"{u}: {falliti.get(u, 'copia salvata vecchia')}")
+            if q:  # voce di prima, testo e date invariati
+                tenute.append({**q, "letto_il": q.get("letto_il") or vecchio["controllato_il"], "da_leggere_a_mano": falliti.get(u, "copia salvata vecchia")})
             continue
         p = leggi_paese(u, f.read_text(encoding="utf-8"))
         if not p["nome"] or not (p["passaporto"]["testo"] or p["visto"]["testo"]):
             errori.append(u + " (sezione Travel non trovata)")
             continue
+        p["letto_il"] = oggi if not OFFLINE else (prima.get(p["slug_fonte"], {}).get("letto_il") or (vecchio or {}).get("controllato_il") or oggi)
         paesi.append(p)
-    paesi.sort(key=lambda p: p["nome"].lower())
-    print(f"Destinazioni lette: {len(paesi)} su {len(urls)} (lette ora nel browser: {n_letti}); errori: {len(errori)}")
-    for e in errori:
-        print("  ERRORE", e)
+    print(f"Destinazioni lette: {len(paesi)} su {len(urls)} (lette ora: {n_letti}); da leggere a mano: {len(errori)}")
+    for e in errori[:20]:
+        print("  [DA LEGGERE A MANO]", e)
     if len(paesi) < QUOTA_MINIMA * len(urls):
-        print("Troppe destinazioni non lette: dati/passaporti_au.json NON aggiornato.")
+        print("Troppe destinazioni non lette: testi e date di dati/passaporti_au.json NON cambiano.")
+        segna_fallito(file, oggi, f"{len(errori)} destinazioni su {len(urls)} non lette ({errori[0].split(': ', 1)[-1] if errori else ''})")
         sys.exit(1)
-    file = DATI / "passaporti_au.json"
-    vecchio = json.loads(file.read_text(encoding="utf-8")) if file.exists() else None
+    paesi = sorted(paesi + tenute, key=lambda p: p["nome"].lower())
     nuovo = {"fonte": "Smartraveller – Australian Government, Department of Foreign Affairs and Trade", "fonte_url": ELENCO,
              "licenza": LICENZA, "licenza_url": LICENZA_URL, "copyright_url": COPYRIGHT_URL, "attribuzione": ATTRIBUZIONE,
-             "controllato_il": oggi, "pagine_indice": len(urls), "paesi": paesi}
+             "controllato_il": oggi if not OFFLINE else (vecchio or {}).get("controllato_il", oggi), "lettura": "client semplice (urllib)",
+             "pagine_indice": len(urls), "paesi": paesi}
+    if tenute:
+        nuovo["ultimo_tentativo_fallito"], nuovo["ultimo_errore"] = oggi, f"{len(tenute)} destinazioni non rilette: voce di prima, da leggere a mano"
     if vecchio:
-        prima = {p["slug_fonte"]: p for p in vecchio["paesi"]}
         cambi_file = DATI / "passaporti_au_cambi.json"
         storico = json.loads(cambi_file.read_text(encoding="utf-8")) if cambi_file.exists() else {"cambi": []}
         n = 0
@@ -469,6 +531,8 @@ def main():
     vv = sum(1 for p in paesi if p["visto"]["sintesi"])
     print(f"Validità: {va} riassunti, {len(paesi) - va} solo citazione (di cui {sum(1 for p in paesi if not p['passaporto']['frase'])} con il solo testo generico)")
     print(f"Visti: {vv} riassunti, {len(paesi) - vv} solo citazione")
+    if errori:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

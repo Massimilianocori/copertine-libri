@@ -165,7 +165,10 @@ def riquadro_aff(f):
 
 
 TOGLI_AFFILIATI_SOTTO_CANCELLO = True
-MIN_PROPRIE_AFFILIATI = 210  # 5/12/2026 (studio AdSense, B6): nessun riquadro di affiliazione sotto 200 parole proprie fuori dalle citazioni
+MIN_PROPRIE_AFFILIATI = 230  # 5/12/2026 (studio AdSense, B6): nessun riquadro di affiliazione sotto 200 parole proprie fuori dalle citazioni
+# 6/12/2026 sera: 230. Con 30 pagine deboli unite ai loro indici le pagine scendono a 218: a 210 i riquadri restavano su 70 pagine (32,1 %);
+# a 230 escono i 5 riquadri delle pagine tra 210 e 229 parole proprie (Alberta 213, WestJet 216, British Columbia 222, Italo 226,
+# Finlandia 226): 65 su 218, 29,8 %.
 # 6/12/2026: 210, un po' più severa della soglia dello script (200): con 5 pagine servizio × Paese unite ai loro indici le pagine
 # scendono a 248 e 75 pagine con affiliazioni sarebbero il 30,2 % (regola B6: sotto il 30 %); a 210 esce solo il riquadro di
 # tolls-rental-car/spain/ (201 parole proprie): 74 su 248, 29,8 %.
@@ -306,7 +309,9 @@ def cancello_pubblicita():
     pagine = pagine_del_sito()
     PAROLE_PROPRIE.update(parole_proprie(pagine, PAROLE_RIMOSSE))
     con_script = 0
-    indici = _con_pagine_sotto(URLS)
+    # 6/12/2026 sera: anche una pagina a cui sono state unite pagine del taglio (campo «a» di dati/taglio.json) è un indice: tiene le righe
+    # delle pagine unite (es. driving-abroad/uk-licence/ dopo l'unione delle ultime pagine Paese × patente)
+    indici = _con_pagine_sotto(URLS) | {x["a"] for x in RIMOSSE.values() if x.get("a")}
     for u in URLS:
         h = pagine[u]
         if u not in NOINDEX["senza_pubblicita"]:
@@ -2969,7 +2974,7 @@ def indice_liquidi():
 <h2>What governments say</h2>
 {contesto_html(rel)}
 <h2>Airports not included (yet)</h2>
-<p>We only publish an airport when we can read its official page and the rule on it is clear. Not included on {data_lunga(AER['controllato_il'])}:</p>
+<p>We only publish an airport when we can read its official page and the rule on it is clear. Not included (each line gives the date we last tried):</p>
 <ul>{esclusi}</ul>
 <p class="small">{periodo_liq()} Spotted a change? <a href="{rel}contact/?ref=liquids">Tell us</a>.</p>
 <p>Packing hand luggage? See the <a href="{rel}cabin-bags/">cabin bag size by airline</a>.</p>"""
@@ -3114,7 +3119,7 @@ function bfCompagnia(m,u,C){var es='no',q=null;C.b.forEach(function(b){var r=bfE
         if(r.borsa){var e=bfEntra(v,u,r.borsa);sp='Fits the '+esc(r.borsa.n)+' ('+(r.borsa.w==='sotto'?'under the seat':'overhead locker')+'): your bag '+tre(e.mis,e.u)+' against the limit '+tre(e.lim,e.u)+(e.u==='cm'&&!r.borsa.cu&&r.borsa.i?' (≈, official '+tre(r.borsa.i,'in')+')':'')+(e.tot?(', total '+n2(e.tot)+' '+e.u):'')+(r.borsa.p?' · weight limit: '+esc(r.borsa.p):'')+'.';}
         else{sp='Bigger than every size '+esc(C.n)+' publishes: '+C.b.map(function(b){var e=bfEntra(v,u,b);return esc(b.n)+' '+tre(e.lim,e.u)+(e.u==='cm'&&!b.cu&&b.i?' (≈, official '+tre(b.i,'in')+')':'')+(e.tot?(' (total '+n2(e.tot)+' '+e.u+')'):'');}).join('; ')+'.'+(C.ps?' '+esc(C.n)+' also allows a personal item but publishes no size for it.':'');}
         if(C.m)sp+=' <em>'+esc(C.m)+'</em>';
-        h+='<li data-slug="'+C.s+'">'+(C.l?'<a href="'+esc(box.dataset.base+C.s)+'/"><strong>'+esc(C.n)+'</strong></a>':'<strong>'+esc(C.n)+'</strong>')+' <span class="small">'+sp+'</span></li>';});
+        h+='<li data-slug="'+C.s+'">'+(C.l?'<a href="'+esc(box.dataset.base+C.s)+'/"><strong>'+esc(C.n)+'</strong></a>':'<strong>'+esc(C.n)+'</strong>'+(C.u?' <span class="small">(<a href="'+esc(C.u)+'" rel="noopener">official page</a>)</span>':''))+' <span class="small">'+sp+'</span></li>';});
       h+='</ul>';});
     out.innerHTML=h;}
   f.addEventListener('input',aggiorna);f.addEventListener('change',aggiorna);f.addEventListener('submit',function(e){e.preventDefault();aggiorna();});aggiorna();
@@ -3401,8 +3406,10 @@ def box_bagagli(C=None, misura=None):
 
 
 def dati_bag_client():
-    # "l": la pagina della compagnia è online (taglio del 5/12/2026): lo strumento linka solo quelle, le altre restano come nome
-    return [{"s": C["slug"], "n": C["nome"], "l": resta(f"{BAG_BASE}/{C['slug']}/"), "ps": bool(C.get("personale_senza_misura")), "m": " ".join(x for x in (C.get("nota_strumento"), nota_vecchio(C, html=False)) if x) or None,
+    # "l": la pagina della compagnia è online (taglio del 5/12/2026): lo strumento linka solo quelle; "u" (6/12/2026): per le compagnie
+    # senza pagina, la pagina ufficiale (prima fonte di dati/bagagli.json, la stessa della colonna «Source» dell'indice)
+    return [{"s": C["slug"], "n": C["nome"], "l": resta(f"{BAG_BASE}/{C['slug']}/"),
+             "u": None if resta(f"{BAG_BASE}/{C['slug']}/") else next(iter(C["fonti"].values()))["url"], "ps": bool(C.get("personale_senza_misura")), "m": " ".join(x for x in (C.get("nota_strumento"), nota_vecchio(C, html=False)) if x) or None,
              "b": [{"n": b["nome"], "w": b["tipo"], "c": b["cm"], "cu": bool(b["cm_ufficiali"]), "i": b.get("pollici"), "iu": bool(b.get("pollici_ufficiali")), "t": b.get("totale"),
                     "inc": b["incluso"], "p": b.get("peso")} for b in C["borse"]]} for C in COMPAGNIE]
 
@@ -3944,7 +3951,7 @@ def pagina_ue():
 <div class="tab tab-b"><table><thead><tr><th>Date</th><th>Step (European Parliament Legislative Observatory)</th></tr></thead><tbody>{iter_}</tbody></table></div>
 {cc("stato", "atto")}
 {fonte_ue(["oeil"])}
-<h2>The airlines on this site today</h2>
+<h2>How the airlines we list compare</h2>
 <p>With the sizes as we last checked them ({periodo_bag()}{vecchie_bag(breve=True)}), a 40 x 30 x 15 cm bag already fits the allowance included in every fare at {len(gia)} of the {len(COMPAGNIE)} airlines we list: {lista(gia)}. It does not fit a bag included in every fare at: {lista(non)}.</p>
 <p class="small">This is a size comparison, not a legal opinion. The regulation also accepts a personal item defined as a bag that “fits under the seat in front”, and it applies only to the flights covered by Regulation (EC) No 261/2004: we do not judge whether any airline's rules comply. Airlines may change their rules before 23 October 2027.</p>
 <p><a href="{rel}{BAG_BASE}/">Cabin bag size by airline</a> · <a href="{rel}{BAG_STRUMENTO}">Does my bag fit?</a></p>"""
@@ -5366,7 +5373,10 @@ def metodo_pat(k):
         return ("For Canadian licences we read the “Driving” part of the “Laws and culture” section of the Government of Canada travel advice for each destination, "
                 "through the official open data files. “Must carry an international driving permit” is “IDP needed”; “should carry” is “Recommended”.")
     return ("For Australian licences we read the driving paragraphs (“Driving permit” and similar) of the “Local travel” part of the Smartraveller advice for each "
-            "destination. Smartraveller blocks simple automated requests, so its pages are read in a browser.")
+            "destination. Smartraveller blocks simple automated requests: until 3 December 2026 we read its pages in a browser; since 6 December 2026 "
+            "we only use a plain reader" + (f", which Smartraveller did not answer on {data_lunga(ESTERI['au']['dati']['ultimo_tentativo_fallito'])}, so these rows "
+                                            "keep the text and the date of our last reading."
+                                            if ESTERI['au']['dati'].get('ultimo_tentativo_fallito', '') > ESTERI['au']['dati']['controllato_il'] else "."))
 
 
 def pagina_hub_pat():
@@ -5435,7 +5445,7 @@ def about_pat(rel):
         return ""
     g = PAT["fonti"]
     return f"""<h2 id="driving-abroad">Driving abroad: international driving permits</h2>
-<p>Sources: for UK licences, the GOV.UK guide “Driving abroad” (<a href="{escape(g['uk']['pagina_idp'])}" rel="noopener">check if you need an international driving permit</a>, page updated {data_lunga(g['uk']['guida_aggiornata'])}, {g['uk']['righe_tabella']} rows in the table) and the driving paragraphs of the FCDO travel advice for each country; for Canadian licences, the “Driving” part of the “Laws and culture” section of the Government of Canada travel advice (travel.gc.ca, through the official open data files) and its <a href="{escape(g['ca']['pagina_idp'])}" rel="noopener">International Driving Permit page</a>; for Australian licences, the driving paragraphs of the “Local travel” part of the Smartraveller advice for each destination, read in a browser. All read on {data_lunga(PAT['controllato_il'])}, except Smartraveller ({data_lunga(g['au']['letto_dal'])}{"" if g['au']['letto_dal'] == g['au']['letto_al'] else " to " + data_lunga(g['au']['letto_al'])}). Licences: Open Government Licence v3.0, Open Government Licence – Canada, CC BY 4.0.</p>
+<p>Sources: for UK licences, the GOV.UK guide “Driving abroad” (<a href="{escape(g['uk']['pagina_idp'])}" rel="noopener">check if you need an international driving permit</a>, page updated {data_lunga(g['uk']['guida_aggiornata'])}, {g['uk']['righe_tabella']} rows in the table) and the driving paragraphs of the FCDO travel advice for each country; for Canadian licences, the “Driving” part of the “Laws and culture” section of the Government of Canada travel advice (travel.gc.ca, through the official open data files) and its <a href="{escape(g['ca']['pagina_idp'])}" rel="noopener">International Driving Permit page</a>; for Australian licences, the driving paragraphs of the “Local travel” part of the Smartraveller advice for each destination, read in a browser until 3 December 2026 (since 6 December 2026 we only use a plain reader, and a page it cannot open keeps the date of its last reading). All read on {data_lunga(PAT['controllato_il'])}, except Smartraveller ({data_lunga(g['au']['letto_dal'])}{"" if g['au']['letto_dal'] == g['au']['letto_al'] else " to " + data_lunga(g['au']['letto_al'])}). Licences: Open Government Licence v3.0, Open Government Licence – Canada, CC BY 4.0.</p>
 <p>Rules: the answer comes only from the official sentence, which we quote on the page. An answer is “IDP needed” only when the official text says you must have one, “No IDP needed” only when it says you can drive with your licence (or that you do not need an IDP), “It depends” when it sets a condition (length of stay, hiring a car, a translation, the region), “Recommended” when it says you should carry one, and “Local permit needed” when it says you need a local licence or permit. When official pages disagree, we give the more cautious answer and quote both. Where the advice is silent we write “Not stated”. Most answers are read with fixed wording rules; the rest were read one by one on 28 October 2026 and are checked again whenever the official text changes. A page for a single country and licence exists only where people search for it. This is information, not legal advice.</p>"""
 
 
@@ -10505,7 +10515,7 @@ def about_esteri(rel):
 <p>Short labels: a passport validity label only when the official sentence matches a fixed wording (for example “Your passport must be valid for at least 6 months beyond the date you expect to leave …” or “… for the expected duration of your stay”) and names the destination ({np_} of {len(voci)} destinations); a visa label only when the first line of the “Visas” section is “Tourist visa: not required for stays up to N days”, “Tourist visa: not required” or “Tourist visa: required”, with no time limit or exception, and when nothing in the entry section mentions an electronic travel authorization (eTA/ETA), an e-visa, an arrival card, an online form or registration, a tourist card or a fee ({nv} destinations). For the Schengen countries whose page says that ETIAS will be required (“You will be required to apply online and pay for an ETIAS before you travel”), the label says so and adds, in the official words, that “Applications are not yet open”. A “Tourist visa: required” line is not summarised when the official text talks about a visa on arrival or an e-visa. Destinations whose official text has nothing specific on visas or passport validity get no page; the Canadian passport index links them to the official page.</p>""")
         else:
             out.append(f"""<h2>Australian passport (Smartraveller)</h2>
-<p>Source: the “Travel” section (“Visas and border measures” or “Visas”, “Other formalities”, “European Entry and Exit Systems”, “Passport” and the other entry subsections) of the Smartraveller travel advice for each destination (<a href="https://www.smartraveller.gov.au/destinations" rel="noopener">smartraveller.gov.au</a>, Australian Government, Department of Foreign Affairs and Trade), last checked on {data_lunga(D['controllato_il'])}. The site blocks simple automated requests, so we read it in a browser. Since 5 December 2026 there is one <a href="{rel}{ESTERI[k]['base']}/">table for all destinations</a> instead of one page for each: every row shows the “Updated” date of the official page and links to it.</p>
+<p>Source: the “Travel” section (“Visas and border measures” or “Visas”, “Other formalities”, “European Entry and Exit Systems”, “Passport” and the other entry subsections) of the Smartraveller travel advice for each destination (<a href="https://www.smartraveller.gov.au/destinations" rel="noopener">smartraveller.gov.au</a>, Australian Government, Department of Foreign Affairs and Trade), last checked on {data_lunga(D['controllato_il'])}. The site blocks simple automated requests: until 3 December 2026 we read it in a browser; since 6 December 2026 we only use a plain reader{f", which Smartraveller did not answer on {data_lunga(D['ultimo_tentativo_fallito'])}, so the table keeps the text and the dates of our last reading" if D.get('ultimo_tentativo_fallito', '') > D['controllato_il'] else ""}. Since 5 December 2026 there is one <a href="{rel}{ESTERI[k]['base']}/">table for all destinations</a> instead of one page for each: every row shows the “Updated” date of the official page and links to it.</p>
 <p>Licence: {licenza_estera(k)} Smartraveller's logos and trademarks are not used. Before You Fly is not an Australian Government site and is not endorsed by DFAT.</p>
 <p>Short labels: Smartraveller writes in prose and, for most destinations, gives only its general passport advice (the same on every page), which the table marks as general advice and never as a rule of the country. We add a label only when an official sentence matches a fixed wording and has no condition such as “usually”, “may” or “if you”, and (for visas) when nothing in the section mentions an eVisa, an electronic travel authority, an arrival card, an online form or registration, a visa on arrival, a tourist card or a fee: {nv} visa summaries and {np_} passport validity summaries for {len(voci)} destinations. A destination gets a row only if its Smartraveller text says something specific to it about visas, entry formalities or passport validity; the others ({len(SENZA_PAGINA_ESTERI[k])}, where the text is only general advice and contact details) are listed under the table with a link straight to Smartraveller.</p>""")
     return "".join(out)
@@ -11107,7 +11117,7 @@ def pagina_come_controlliamo():
 <p>Every rule on this site comes from an official source: a government, an EU institution, an airport operator, an airline, a transport operator, the attraction itself or the company that provides a service. We do not use blogs, forums, news sites or other travel sites as sources. Each page prints the name of the source, a link to the official page and the date we read it, and the rule itself is quoted word for word. If we cannot read an official page, or it is unclear, the page is not published or says so. The full list of sources, section by section, with the licences, is on the <a href="{rel}about/">About and sources</a> page.</p>
 <p>There are two kinds of source:</p>
 <ul><li><strong>Official data files and lists.</strong> The passport and visa pages for British passports are read from the GOV.UK Content API (FCDO foreign travel advice); the Canadian passport pages from the Government of Canada's open data files; the Australian passport pages from the Smartraveller destination pages; the <a href="{rel}{SRV_BASE}/">apps and services by country</a> pages from the lists of countries that the {n_srv} providers publish themselves; the <a href="{rel}{IN_BASE}/">India e-Visa fee</a> table from the fee table published by the Indian government.</li>
-<li><strong>Official pages read one by one.</strong> The <a href="{rel}liquids/">liquids rules</a> of {len(AER['aeroporti'])} airports, the <a href="{rel}cabin-bags/">cabin bag sizes</a> of {len(COMPAGNIE)} airlines, <a href="{rel}{BIG_BASE}/">ticket release dates</a>, <a href="{rel}{PET_BASE}/">pet travel</a>, tolls, winter tyres, public transport and train luggage rules: each official page was opened and read, and the sentences that state the rule were copied into our data files with the link and the date. Some sites load their text with JavaScript or refuse simple automated requests: we read those in a normal browser and say so.</li></ul>
+<li><strong>Official pages read one by one.</strong> The <a href="{rel}liquids/">liquids rules</a> of {len(AER['aeroporti'])} airports, the <a href="{rel}cabin-bags/">cabin bag sizes</a> of {len(COMPAGNIE)} airlines, <a href="{rel}{BIG_BASE}/">ticket release dates</a>, <a href="{rel}{PET_BASE}/">pet travel</a>, tolls, winter tyres, public transport and train luggage rules: each official page was opened and read, and the sentences that state the rule were copied into our data files with the link and the date. Some sites load their text with JavaScript or refuse simple automated requests: until early December 2026 we read those in a normal browser and said so on the page; since 6 December 2026 we only use a plain reader, so a page that does not open keeps the date of its last reading.</li></ul>
 <h2>2. How often we read the sources again</h2>
 <p>We do not promise a fixed timetable. What counts is the date printed on each page (“checked on”, “last checked”): it is the day that page's source was last read, and it only changes when the source really was read again. At present, lists that change often (the Starlink availability map, the India e-Visa fee table, the driving permit advice) are read again about once a week; passport and visa pages, airports and airlines about once a month; public transport and train luggage rules about every three months and when timetables or fares change; winter tyre rules before and during each winter season.</p>
 <h2>3. What happens when a source changes</h2>

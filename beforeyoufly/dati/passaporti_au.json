@@ -53306,5 +53306,7 @@
     }
    ]
   }
- ]
+ ],
+ "ultimo_tentativo_fallito": "2026-12-06",
+ "ultimo_errore": "richiesta semplice (urllib): elenco https://www.smartraveller.gov.au/destinations: TimeoutError('The read operation timed out'); da leggere a mano, nessun blocco aggirato"
 }

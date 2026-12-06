@@ -3,11 +3,11 @@
 "pagine": {
 "": [
 "2026-12-06",
-"b14c4e15044c5d459830"
+"90825842c78da750f69f"
 ],
 "about/": [
 "2026-12-06",
-"8291fa8966667f121e72"
+"60db849f20bd39a9ac32"
 ],
 "australian-passport/": [
 "2026-12-05",
@@ -15,7 +15,7 @@
 ],
 "available-in/": [
 "2026-12-05",
-"4eff3140fc55c351c14e",
+"493896131d035b952966",
 "2026-12-02"
 ],
 "available-in/apple-music/": [
@@ -25,17 +25,7 @@
 ],
 "available-in/apple-pay/": [
 "2026-12-03",
-"0f61ddb0c5539a8439fb",
-"2026-12-02"
-],
-"available-in/apple-pay/malaysia/": [
-"2026-10-28",
-"a95a7f6c07e9695a0471",
-"2026-12-02"
-],
-"available-in/apple-pay/pakistan/": [
-"2026-10-28",
-"e97e8e2b97ac1ec249cb",
+"e81a80e9843120b5f07e",
 "2026-12-02"
 ],
 "available-in/apple-tv/": [
@@ -70,17 +60,12 @@
 ],
 "available-in/spotify/": [
 "2026-12-05",
-"2edff6828c9e77869317",
-"2026-12-02"
-],
-"available-in/spotify/russia/": [
-"2026-12-02",
-"d504e5969cede473cc29",
+"8e6bbe1e6ef89a01c397",
 "2026-12-02"
 ],
 "available-in/starlink/": [
 "2026-12-02",
-"67da54b4c0bbdb6d2a9b",
+"05e078758cdb05d3a116",
 "2026-12-02"
 ],
 "available-in/starlink/afghanistan/": [
@@ -91,11 +76,6 @@
 "available-in/starlink/algeria/": [
 "2026-11-12",
 "f656bac021f6384ab821",
-"2026-12-02"
-],
-"available-in/starlink/aruba/": [
-"2026-11-12",
-"094d1dea29ccaaa286fe",
 "2026-12-02"
 ],
 "available-in/starlink/british-virgin-islands/": [
@@ -133,31 +113,6 @@
 "9e09cbd844b281732613",
 "2026-12-02"
 ],
-"available-in/starlink/guinea/": [
-"2026-11-12",
-"20b996fb06eff97e66f8",
-"2026-12-02"
-],
-"available-in/starlink/haiti/": [
-"2026-11-12",
-"cef533679970af907084",
-"2026-12-02"
-],
-"available-in/starlink/iran/": [
-"2026-10-28",
-"8c90cd92a4530a06934b",
-"2026-12-02"
-],
-"available-in/starlink/iraq/": [
-"2026-11-12",
-"c61a932f8aa6cbf76830",
-"2026-12-02"
-],
-"available-in/starlink/libya/": [
-"2026-11-12",
-"ae2ba8448065893a0bd3",
-"2026-12-02"
-],
 "available-in/starlink/mexico/": [
 "2026-10-28",
 "ec3394d3624f218f21c2",
@@ -188,19 +143,9 @@
 "5a2322e0f73e26704fce",
 "2026-12-02"
 ],
-"available-in/starlink/syria/": [
-"2026-10-28",
-"82feb2dcac5556a026b3",
-"2026-12-02"
-],
 "available-in/starlink/taiwan/": [
 "2026-10-28",
 "6d6f24989fe746987587",
-"2026-12-02"
-],
-"available-in/starlink/thailand/": [
-"2026-10-28",
-"337f15133274070c3e06",
 "2026-12-02"
 ],
 "available-in/starlink/turkey/": [
@@ -215,12 +160,7 @@
 ],
 "available-in/stripe/": [
 "2026-12-02",
-"ccd401ba40aea4cd1acf",
-"2026-12-02"
-],
-"available-in/stripe/nigeria/": [
-"2026-11-07",
-"b80a97ef535f900a28e7",
+"659d657fb30e8b95f044",
 "2026-12-02"
 ],
 "available-in/uber/": [
@@ -230,32 +170,17 @@
 ],
 "available-in/wise/": [
 "2026-11-07",
-"f1880d9b215f7f8b8ef8",
-"2026-12-02"
-],
-"available-in/wise/vietnam/": [
-"2026-11-07",
-"014f4d943144dab1fc22",
+"4b2d4b41f3bb725d271b",
 "2026-12-02"
 ],
 "available-in/youtube-premium/": [
 "2026-12-05",
-"2dd993ec39976bf51d95",
-"2026-11-25"
-],
-"available-in/youtube-premium/china/": [
-"2026-10-28",
-"4f0f01470b2b63faa52b",
+"563ef84271219e66acd8",
 "2026-11-25"
 ],
 "blue-badge-abroad/": [
 "2026-11-04",
-"5a68ce882657e4f92b1e",
-"2026-11-04"
-],
-"blue-badge-abroad/cyprus/": [
-"2026-11-04",
-"0997ca76ea30daefbc1b",
+"7dee7463f6c5f6a56c8b",
 "2026-11-04"
 ],
 "blue-badge-abroad/european-disability-card/": [
@@ -265,22 +190,22 @@
 ],
 "blue-badge-abroad/france/": [
 "2026-11-04",
-"cec4cc7e3caafe43d8fc",
+"bf604f2d74e3cdd3ce5d",
 "2026-11-04"
 ],
 "blue-badge-abroad/germany/": [
 "2026-11-04",
-"7aceaae9e34ec1a6e95b",
+"dce6101bae21080715a7",
 "2026-11-04"
 ],
 "blue-badge-abroad/italy/": [
 "2026-11-04",
-"19a914da501e19ae31e8",
+"cb654ef92747d159cb57",
 "2026-11-04"
 ],
 "blue-badge-abroad/spain/": [
 "2026-11-04",
-"ffec98651d1e2798c538",
+"0faade578d59f7239c9b",
 "2026-11-04"
 ],
 "cabin-bags/": [
@@ -289,27 +214,27 @@
 ],
 "cabin-bags/air-canada/": [
 "2026-11-04",
-"e212941230025fa4f058",
+"1c72fcb3572e3866ab2d",
 "2026-11-04"
 ],
 "cabin-bags/air-india/": [
 "2026-11-19",
-"e56723cd7c0ec36b0610",
+"12a40e2969454597f844",
 "2026-11-19"
 ],
 "cabin-bags/american-airlines/": [
 "2026-11-04",
-"b1a270cd871fa5e5dd02",
+"f5ae84da8b98105b3460",
 "2026-11-04"
 ],
 "cabin-bags/british-airways/": [
 "2026-11-04",
-"343bebdb00ec5fdc959d",
+"5f076bafc82e86080236",
 "2026-12-03"
 ],
 "cabin-bags/delta/": [
 "2026-11-04",
-"d9ace14880c461db6431",
+"d92db0860cae9ab0b9bb",
 "2026-11-04"
 ],
 "cabin-bags/does-my-bag-fit/": [
@@ -318,31 +243,31 @@
 ],
 "cabin-bags/easyjet/": [
 "2026-11-04",
-"62d8a93b94e5bc2f6a6f",
+"b07eca63fb051ab3ed60",
 "2026-12-06"
 ],
 "cabin-bags/eu-personal-item-rule/": [
 "2026-12-03",
-"3a8a4501984fc0ab5ba9"
+"d9f2ff1b3a0cd1c1ba49"
 ],
 "cabin-bags/frontier/": [
 "2026-12-06",
-"c08b142f768dc73a7f1a",
+"02e2b5f67b7aa1e942de",
 "2026-12-06"
 ],
 "cabin-bags/jet2/": [
 "2026-11-04",
-"d62e51cf376dabae12de",
+"5713700d4836893380a9",
 "2026-11-04"
 ],
 "cabin-bags/jetblue/": [
 "2026-11-04",
-"b798dc254809e2df098a",
+"2b4f277f0d4cf12378d1",
 "2026-12-06"
 ],
 "cabin-bags/jetstar/": [
 "2026-11-19",
-"02e538230e48c0f7051a",
+"e1dae80c331ceb027df5",
 "2026-12-06"
 ],
 "cabin-bags/power-banks/": [
@@ -351,27 +276,27 @@
 ],
 "cabin-bags/ryanair/": [
 "2026-12-03",
-"d9e272d8571da9a91ecd",
+"91b3ad56b8f8569c15ea",
 "2026-12-03"
 ],
 "cabin-bags/southwest/": [
 "2026-11-04",
-"e86b6c552cee6a790679",
+"40c1ede8a8a10669a0b8",
 "2026-11-04"
 ],
 "cabin-bags/united/": [
 "2026-11-04",
-"5c8753fb32f594a84d7c",
+"5aa835ebf51913c64cd4",
 "2026-11-04"
 ],
 "cabin-bags/westjet/": [
 "2026-12-03",
-"abe105591fcd671a30a0",
+"09d4a102302d06384048",
 "2026-12-06"
 ],
 "cabin-bags/wizz-air/": [
 "2026-11-04",
-"63af6fb0559a047d0687",
+"372f98c461639d4f5ef3",
 "2026-11-04"
 ],
 "canadian-passport/": [
@@ -398,18 +323,13 @@
 "2026-11-20"
 ],
 "driving-abroad/": [
-"2026-12-03",
-"b9fd04eca19ac95f1a4c",
+"2026-12-06",
+"acf2175e8ab378b665eb",
 "2026-12-03"
 ],
 "driving-abroad/australian-licence/": [
-"2026-12-03",
-"cb2dc609aab48431ad7a",
-"2026-12-03"
-],
-"driving-abroad/australian-licence/italy/": [
-"2026-11-10",
-"3e3231b2073bdd87b4a0",
+"2026-12-06",
+"b25d7236c6e2678286f8",
 "2026-12-03"
 ],
 "driving-abroad/canadian-licence/": [
@@ -419,17 +339,7 @@
 ],
 "driving-abroad/uk-licence/": [
 "2026-12-03",
-"78fd5017e6b14ce1dd1b",
-"2026-12-03"
-],
-"driving-abroad/uk-licence/india/": [
-"2026-11-16",
-"bbd86dcbff87112960a2",
-"2026-12-03"
-],
-"driving-abroad/uk-licence/thailand/": [
-"2026-11-16",
-"f2343ef3e5283128ab3f",
+"41238bf8ad2c793ae8e4",
 "2026-12-03"
 ],
 "ees-etias/": [
@@ -497,8 +407,8 @@
 "2026-10-31"
 ],
 "how-we-check/": [
-"2026-11-25",
-"8998c1527941181ca04e"
+"2026-12-06",
+"731d1de019963f8e961b"
 ],
 "india-e-arrival-card/": [
 "2026-11-10",
@@ -507,17 +417,17 @@
 ],
 "india-e-visa-fee/": [
 "2026-12-05",
-"c1eb9d4604031dd3256d",
+"607129172f89c38d50e6",
 "2026-11-10"
 ],
 "india-e-visa-fee/australia/": [
 "2026-12-05",
-"ca33b7f677fb93001fa6",
+"48d0573f8412c711c8ad",
 "2026-11-10"
 ],
 "india-e-visa-fee/canada/": [
 "2026-11-10",
-"04b2c5dff87aa49f4392",
+"9ac9ed880278f1c09ac8",
 "2026-11-10"
 ],
 "india-e-visa-fee/indien-e-visum-kosten/": [
@@ -527,17 +437,17 @@
 ],
 "india-e-visa-fee/japan/": [
 "2026-12-05",
-"723fffffbd5817cc1039",
+"f301724707d510ba1949",
 "2026-11-10"
 ],
 "india-e-visa-fee/new-zealand/": [
 "2026-12-05",
-"f4e1ba6a149e9d2c54f3",
+"f3906a3567f15dca162c",
 "2026-11-10"
 ],
 "india-e-visa-fee/philippines/": [
 "2026-12-05",
-"21ff0f7eb77881b69f2d",
+"8fd55abdac67cbc7978b",
 "2026-11-10"
 ],
 "india-e-visa-fee/prix-e-visa-inde/": [
@@ -547,17 +457,7 @@
 ],
 "india-e-visa-fee/singapore/": [
 "2026-12-05",
-"cfe539a35f1869377748",
-"2026-11-10"
-],
-"india-e-visa-fee/sri-lanka/": [
-"2026-12-05",
-"87fdbb60a44467b5f772",
-"2026-11-10"
-],
-"india-e-visa-fee/united-kingdom/": [
-"2026-12-05",
-"097ec4be9006a6f75084",
+"7acec57135ed1366cdb8",
 "2026-11-10"
 ],
 "india-visa-on-arrival/": [
@@ -566,128 +466,83 @@
 "2026-11-10"
 ],
 "liquids/": [
-"2026-11-05",
-"f58cc76ed3d5b81311ed",
+"2026-12-06",
+"e9f0684b548da0faf75a",
 "2026-11-27"
-],
-"liquids/alicante/": [
-"2026-11-05",
-"cb1020f261074ec07434",
-"2026-11-05"
 ],
 "liquids/barcelona/": [
 "2026-12-03",
-"7bb459560a3d51594666",
+"960fc32d5a62b495853e",
 "2026-12-02"
 ],
 "liquids/belfast-international/": [
 "2026-10-21",
-"2adab3e1f01f68ecc98e",
+"e73ae5a0ba4f883bcdee",
 "2026-11-25"
 ],
 "liquids/berlin/": [
 "2026-11-25",
-"33553c921da959329b4b",
-"2026-11-25"
-],
-"liquids/budapest/": [
-"2026-10-17",
-"85c76fa2b35b468fcaa1",
-"2026-11-25"
-],
-"liquids/dubai/": [
-"2026-11-04",
-"af1b198c2924e5fe915e",
-"2026-11-04"
-],
-"liquids/dublin/": [
-"2026-10-10",
-"1c79863897180c249de2",
-"2026-11-25"
-],
-"liquids/eindhoven/": [
-"2026-10-10",
-"93fe2dbd321d97f5fd96",
+"08ae93ff377f7e20b030",
 "2026-11-25"
 ],
 "liquids/frankfurt/": [
 "2026-10-10",
-"2f52246989ff4af8ff0c",
+"c5cafd942dde57c4ddb3",
 "2026-11-25"
-],
-"liquids/gothenburg-landvetter/": [
-"2026-10-10",
-"e36d346d2a7bc27e42d1",
-"2026-11-25"
-],
-"liquids/gran-canaria/": [
-"2026-11-05",
-"2a4f578a064f5aeba5b0",
-"2026-11-05"
 ],
 "liquids/hong-kong/": [
 "2026-10-10",
-"930e39b871c711f94478",
-"2026-11-25"
-],
-"liquids/leeds-bradford/": [
-"2026-10-21",
-"a8a23dfb3d23d5d75566",
+"f8f80b1e95f12163be05",
 "2026-11-25"
 ],
 "liquids/madrid/": [
 "2026-12-05",
-"2e9bd0afe269171da338",
+"0852676f858dbe94fb39",
 "2026-12-05"
 ],
 "liquids/malta/": [
 "2026-10-17",
-"989903d01f94df90a9ae",
+"24d8102562c758f45cfd",
 "2026-11-25"
-],
-"liquids/menorca/": [
-"2026-11-05",
-"9972d817ee96a0ac7734",
-"2026-11-05"
 ],
 "liquids/milan-linate/": [
 "2026-10-10",
-"70cd7701297aa0dada82",
+"f2203e5971f7f156b6cd",
 "2026-11-25"
 ],
 "liquids/milan-malpensa/": [
 "2026-10-10",
-"8b1cbc597d0a63e3fdf8",
+"efbfa0f54f18d5ca4538",
 "2026-11-25"
 ],
 "liquids/munich/": [
 "2026-10-10",
-"a0fbaf31b8766737c0dc",
+"bfaba21893221c8e5422",
 "2026-11-25"
 ],
 "liquids/stockholm-arlanda/": [
 "2026-10-10",
-"aed1d1132e678fb1eef4",
+"1e08175a0c897ce895f0",
 "2026-11-25"
 ],
 "liquids/tenerife-north/": [
 "2026-11-05",
-"6ac4a66d1f241637ce2a",
+"f6357f659619188fc8b8",
 "2026-11-05"
 ],
 "liquids/tenerife-south/": [
 "2026-11-05",
-"ebb10e27974561096f47",
+"85076c73cc976be7c1f0",
 "2026-11-05"
 ],
 "liquids/us-airports-tsa/": [
 "2026-10-10",
-"8463e509ba23654751fb",
+"0de996197464504e2dae",
 "2026-11-25"
 ],
 "liquids/vienna/": [
 "2026-10-10",
-"a9e5c7d48ac2d6beb2c4",
+"c308586f01bfeab97518",
 "2026-11-25"
 ],
 "passport-validity/": [
@@ -696,7 +551,7 @@
 ],
 "pets/": [
 "2026-12-05",
-"35bf315b489a76135f6d",
+"d91de9de5a180e50ac46",
 "2026-11-18"
 ],
 "pets/approved-routes-great-britain/": [
@@ -706,17 +561,12 @@
 ],
 "pets/date-calculator/": [
 "2026-12-05",
-"b1edd94eaee0aee10ad2",
+"76debf53d0998b0f871c",
 "2026-11-18"
 ],
 "pets/uk-pet-passport-2027/": [
 "2026-11-18",
 "700ff2f56b7659c93660",
-"2026-11-18"
-],
-"pets/uk-to-lithuania/": [
-"2026-11-18",
-"53053e9c297e1223213a",
 "2026-11-18"
 ],
 "privacy.html": [
@@ -790,7 +640,7 @@
 ],
 "public-transport-rules/milan/": [
 "2026-11-05",
-"b2309c4ebb3368611bad",
+"86d395b61c0e2c613058",
 "2026-11-05"
 ],
 "public-transport-rules/munich/": [
@@ -920,7 +770,7 @@
 ],
 "ticket-release-dates/imperial-palace-tour/": [
 "2026-11-14",
-"3a432c539e6adf03ff7d",
+"23319e91ad9c730025d1",
 "2026-11-14"
 ],
 "ticket-release-dates/last-supper-milan/": [
@@ -945,7 +795,7 @@
 ],
 "ticket-release-dates/nintendo-museum/": [
 "2026-11-14",
-"eb3ec105ae5622b6ba98",
+"c5cb7326a9940fedc016",
 "2026-11-14"
 ],
 "ticket-release-dates/palace-of-versailles/": [
@@ -1005,7 +855,7 @@
 ],
 "ticket-release-dates/washington-monument/": [
 "2026-11-14",
-"b5e58b220bf20416f58b",
+"a8f0403eeb9cc17213ed",
 "2026-11-14"
 ],
 "ticket-release-dates/white-house-tour/": [
@@ -1060,7 +910,7 @@
 ],
 "tolls-rental-car/italy/": [
 "2026-11-04",
-"86678ba64c4b2e857b37",
+"907f28aefe5852b7a5cd",
 "2026-11-04"
 ],
 "tolls-rental-car/norway/": [
@@ -1200,7 +1050,7 @@
 ],
 "winter-tyres-rental-car/italy/": [
 "2026-11-04",
-"280249a675adb6ec1302",
+"4393a0c6395fbb41c283",
 "2026-11-04"
 ],
 "winter-tyres-rental-car/norway/": [

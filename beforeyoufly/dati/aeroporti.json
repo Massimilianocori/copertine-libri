@@ -1,5 +1,5 @@
 {
- "_nota": "Regole sui liquidi lette A MANO sulla pagina ufficiale di ogni aeroporto (o del gestore/autorità indicati) il 10/10/2026 (38 aeroporti) il 17/10/2026 (14 aggiunti: AMS, ATH, MLA, ZRH, DUS, BRU, DXB, BUD e 6 aeroporti Aena; riletti nella revisione del 17/10 anche Praga e la pagina Aena) e il 21/10/2026 (11 aggiunti nel Regno Unito, Irlanda e Jersey: LCY, LPL, NCL, LBA, BFS, CWL, SOU, EXT, BOH, ORK, JER). 'intestazioni' = frasi che aprono un gruppo (titolo o frase da cui dipendono le seguenti): nelle FAQ restano unite; 'faq_salta' = domande che non si adattano alla pagina; 'etichetta' = etichetta breve diversa da quella della regola. Le frasi in 'citazioni' e 'eccezioni' sono copiate parola per parola. regola: '2l' = fino a 2 litri per contenitore ai controlli indicati; '100ml' = contenitori fino a 100 ml; 'dipende' = cambia per terminal/varco; 'contraddice' = due pagine ufficiali dicono cose diverse (mostrate entrambe). lettura: 'diretta' = pagina scaricata con richiesta HTTP normale (200); 'browser' = pagina letta con un browser automatico perché il sito blocca le richieste semplici o carica il testo con JavaScript. Il 5/11/2026 aggiunti 37 aeroporti (12 Aena, 14 Fraport Greece, BGY, BLQ, DBV, ZAD, AYT, KEF, INV, PIK, MME, GCI, NOC), tutti con lettura 'diretta' (HTTP 200 a una richiesta normale, nessun browser), 'http' 200, 'impronta' = sha256 (16 caratteri) del testo normalizzato della pagina dalla prima all'ultima frase citata (raccolta/liquidi.py la ricalcola), 'pagina_gestore' = pagina dell'aeroporto sul sito Aena; ricerche vere in dati/liquidi_domanda.json. Ricontrollo: mensile (raccolta/liquidi.py + lettura a mano).",
+ "_nota": "Regole sui liquidi lette A MANO sulla pagina ufficiale di ogni aeroporto (o del gestore/autorità indicati) il 10/10/2026 (38 aeroporti) il 17/10/2026 (14 aggiunti: AMS, ATH, MLA, ZRH, DUS, BRU, DXB, BUD e 6 aeroporti Aena; riletti nella revisione del 17/10 anche Praga e la pagina Aena) e il 21/10/2026 (11 aggiunti nel Regno Unito, Irlanda e Jersey: LCY, LPL, NCL, LBA, BFS, CWL, SOU, EXT, BOH, ORK, JER). 'intestazioni' = frasi che aprono un gruppo (titolo o frase da cui dipendono le seguenti): nelle FAQ restano unite; 'faq_salta' = domande che non si adattano alla pagina; 'etichetta' = etichetta breve diversa da quella della regola. Le frasi in 'citazioni' e 'eccezioni' sono copiate parola per parola. regola: '2l' = fino a 2 litri per contenitore ai controlli indicati; '100ml' = contenitori fino a 100 ml; 'dipende' = cambia per terminal/varco; 'contraddice' = due pagine ufficiali dicono cose diverse (mostrate entrambe). lettura: 'diretta' = pagina scaricata con richiesta HTTP normale (200); 'browser' = pagina letta con un browser automatico perché il sito blocca le richieste semplici o carica il testo con JavaScript. Il 5/11/2026 aggiunti 37 aeroporti (12 Aena, 14 Fraport Greece, BGY, BLQ, DBV, ZAD, AYT, KEF, INV, PIK, MME, GCI, NOC), tutti con lettura 'diretta' (HTTP 200 a una richiesta normale, nessun browser), 'http' 200, 'impronta' = sha256 (16 caratteri) del testo normalizzato della pagina dalla prima all'ultima frase citata (raccolta/liquidi.py la ricalcola), 'pagina_gestore' = pagina dell'aeroporto sul sito Aena; ricerche vere in dati/liquidi_domanda.json. Ricontrollo: mensile (raccolta/liquidi.py + lettura a mano). Il 6/12/2026 Cardiff (CWL) esce dalla tabella e va tra gli esclusi: la pagina ufficiale sulla sicurezza non esiste più (rimanda alla home del sito nuovo, senza pagina sulla sicurezza né frasi sui liquidi; letta con un client semplice il 6/12).",
  "controllato_il": "2026-11-05",
  "aeroporti": [
   {
@@ -1336,30 +1336,6 @@
    "nota": "The page says 'up to 2 litres' without saying whether the limit is per container. The answers in the page's 'Hand Luggage FAQ's' open on click and are not quoted."
   },
   {
-   "slug": "cardiff",
-   "iata": "CWL",
-   "nome": "Cardiff",
-   "citta": "Cardiff",
-   "paese": "United Kingdom",
-   "area": "UK and Ireland",
-   "regola": "100ml",
-   "sintesi": "Containers of 100 ml or less; liquids and electronics stay in your hand luggage (Next Generation Security)",
-   "citazioni": [
-    "Next Generation Security is now fully operational. The new technology allows passengers to leave liquids under 100ml in their hand luggage, along with all electronics, providing an enhanced customer experience.",
-    "All liquids must be in containers that are 100ml or less and placed inside your hand luggage"
-   ],
-   "eccezioni": [
-    "When travelling with a baby you’re allowed to take enough baby food, baby milk and sterilised water for the journey. There is no legal limit to how much you can take however check with your airport before you travel.",
-    "Individual containers of breast milk must hold no more than 2,000ml. Each container will need to be screened at the security point. Airport staff might need to open the containers to screen the liquids."
-   ],
-   "url": "https://cardiff-airport.com/airport-security-cwl/",
-   "titolo_fonte": "Cardiff Airport – Airport Security",
-   "lettura": "browser",
-   "controllato_il": "2026-10-21",
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib) il 6/12: airport-security-cwl/ rimanda a info.cardiff-airport.com/home (sito in rifacimento); nessuna pagina sulla sicurezza né frase sui liquidi nella home e nella sitemap nuova; da leggere a mano / decidere"
-  },
-  {
    "slug": "southampton",
    "iata": "SOU",
    "nome": "Southampton",
@@ -2565,6 +2541,10 @@
   {
    "nome": "Southend",
    "motivo": "Official security page not found (404), not reachable, empty, or with no liquids sentence readable (10 October 2026)."
+  },
+  {
+   "nome": "Cardiff",
+   "motivo": "Removed on 6 December 2026: the official security page we quoted (cardiff-airport.com/airport-security-cwl/) no longer exists. It now redirects to the home page of the airport's new website, which has no page on security and no sentence about liquids. We last read the old page on 21 October 2026."
   },
   {
    "nome": "Geneva, Warsaw",

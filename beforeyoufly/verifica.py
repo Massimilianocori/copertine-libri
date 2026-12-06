@@ -838,8 +838,9 @@ def controlla_liquidi_nuovi():
 
 
 # ---------------------------------------------------------------- 14. liquidi del 21/10/2026: titoli con la regola, FAQ JSON-LD valide, aeroporti nuovi, riquadro nelle pagine compagnie
-NUOVI_LIQ_2110 = ["london-city", "liverpool", "newcastle", "leeds-bradford", "belfast-international", "cardiff", "southampton", "exeter", "bournemouth", "cork", "jersey"]
-ESCLUSI_LIQ_2110 = ["Birmingham", "Glasgow", "Belfast City"]
+# 6/12/2026: Cardiff esce dalla tabella e va tra gli esclusi (la pagina ufficiale sulla sicurezza non esiste più)
+NUOVI_LIQ_2110 = ["london-city", "liverpool", "newcastle", "leeds-bradford", "belfast-international", "southampton", "exeter", "bournemouth", "cork", "jersey"]
+ESCLUSI_LIQ_2110 = ["Birmingham", "Glasgow", "Belfast City", "Cardiff"]
 
 
 def _faq_ld_valida(x):
@@ -2019,11 +2020,11 @@ def _pagine_estere():
 PAGINE_ESTERE_BROWSER = _pagine_estere()
 # 5/12/2026: dopo il taglio le pagine di prova sono quelle rimaste (stesse sezioni, altri Paesi); la sezione in italiano non c'è più
 PAGINE_IT_BROWSER = []
-PAGINE_SRV_BROWSER = ["/available-in/", "/available-in/starlink/", "/available-in/starlink/china/", "/available-in/spotify/russia/",
-                      "/available-in/youtube-premium/china/", "/available-in/google-wallet/", "/available-in/google-wallet/turkey/",
-                      "/available-in/wise/vietnam/"]
-PAGINE_PAT_BROWSER = ["/driving-abroad/", "/driving-abroad/uk-licence/", "/driving-abroad/uk-licence/india/", "/driving-abroad/uk-licence/thailand/",
-                      "/driving-abroad/australian-licence/italy/"]
+# 6/12/2026 sera: spotify/russia, youtube-premium/china, wise/vietnam e le 3 pagine Paese × patente unite ai loro indici: si provano gli indici
+PAGINE_SRV_BROWSER = ["/available-in/", "/available-in/starlink/", "/available-in/starlink/china/", "/available-in/spotify/",
+                      "/available-in/youtube-premium/", "/available-in/google-wallet/", "/available-in/google-wallet/turkey/",
+                      "/available-in/wise/", "/available-in/starlink/germany/"]
+PAGINE_PAT_BROWSER = ["/driving-abroad/", "/driving-abroad/uk-licence/", "/driving-abroad/canadian-licence/", "/driving-abroad/australian-licence/"]
 PAGINE_PED_BROWSER = ["/tolls-rental-car/", "/tolls-rental-car/portugal/", "/tolls-rental-car/austria/", "/tolls-rental-car/france/"]
 PAGINE_GOM_BROWSER = ["/winter-tyres-rental-car/", "/winter-tyres-rental-car/italy/", "/winter-tyres-rental-car/austria/", "/winter-tyres-rental-car/france/"]
 PAGINE_TR_BROWSER = ["/public-transport-rules/", "/public-transport-rules/prague/", "/public-transport-rules/milan/", "/public-transport-rules/budapest/"]
@@ -4366,7 +4367,8 @@ def controlla_treni_bagagli():
             conti["faq"] += 1
             if f"<h3>{escape(qd)}</h3><p>{escape(a)}</p>" not in t:
                 errori.append(f"{rel}: FAQ visibile diversa dal JSON-LD: {qd}")
-        if rel == G.url_tb(G.TB_PER["italo"]) + "index.html" and G.ITALO_TB:
+        # 6/12/2026 sera: il riquadro Italo segue la soglia dei riquadri (sotto SOGLIA_AFF_V parole proprie nessun link, come altrove)
+        if rel == G.url_tb(G.TB_PER["italo"]) + "index.html" and G.ITALO_TB and G.url_tb(G.TB_PER["italo"]) not in senza_aff():
             errori.extend(controlla_italo_tb(rel, t))
         elif G.MON.link_affiliati(t) or 'rel="sponsored' in t:
             errori.append(f"{rel}: link di affiliazione nella sezione")
@@ -5349,7 +5351,8 @@ srv.listen(0, async () => {
   await b.close(); srv.close(); console.log(JSON.stringify(out));
 });
 """
-PAGINE_IN_BROWSER = ["/india-e-visa-fee/", "/india-e-visa-fee/united-kingdom/", "/india-e-visa-fee/australia/", "/india-e-visa-fee/sri-lanka/",
+# 6/12/2026 sera: united-kingdom e sri-lanka unite all'indice: si provano japan e canada
+PAGINE_IN_BROWSER = ["/india-e-visa-fee/", "/india-e-visa-fee/japan/", "/india-e-visa-fee/australia/", "/india-e-visa-fee/canada/",
                      "/india-e-visa-fee/indien-e-visum-kosten/", "/india-e-visa-fee/prix-e-visa-inde/", "/india-visa-on-arrival/", "/india-e-arrival-card/"]
 
 
@@ -6449,6 +6452,7 @@ def sotto_cancello():
     # pagine sotto di sé (lette dai file), mai nelle sezioni dove il prodotto non c'entra con la domanda (passaporti, EES/ETIAS, liquidi)
     online = set(parole) - {"404.html"}
     indici = {u for u in online if u.endswith("/") and any(v != u and v.startswith(u) for v in online)}
+    indici |= {x["a"] for x in _TAGLIO_V["rimosse"].values() if x.get("a")} & online  # 6/12/2026: pagina che tiene le righe di pagine unite
     _CANCELLO["aff_regola"] = {u for u in online if u == "" or u in indici or u.startswith(SENZA_AFF_PREFISSI_V)}
     _CANCELLO["senza_aff"] = {u for u, x in C["parole_proprie"].items() if x < SOGLIA_AFF_V} | _CANCELLO["aff_regola"]
     return _CANCELLO["sotto"]
@@ -6467,7 +6471,7 @@ def senza_aff():
 # Soglie scritte QUI a mano, non lette da genera.py (5/12/2026: 100 parole proprie fuori dalle citazioni per lo script AdSense, 200 per i
 # riquadri di affiliazione; la regola delle citazioni del 3/12 è assorbita dalla misura, che le lascia fuori). 6/12/2026: script AdSense
 # da 200 parole proprie in su (come gli altri siti); SOGLIA_SCRIPT_MIN_V e PAGINE_SOTTO_200_V impediscono di tornare indietro.
-SOGLIA_SCRIPT_V, SOGLIA_AFF_V = 200, 210  # 6/12/2026: riquadri di affiliazione da 210 (vedi MIN_PROPRIE_AFFILIATI in genera.py)
+SOGLIA_SCRIPT_V, SOGLIA_AFF_V = 200, 230  # 6/12/2026 sera: riquadri di affiliazione da 230 (vedi MIN_PROPRIE_AFFILIATI in genera.py)
 SOGLIA_SCRIPT_MIN_V = 200
 # pagine che l'audit del 6/12 ha trovato con lo script e meno di 200 parole proprie: se sono online, mai con lo script
 PAGINE_SOTTO_200_V = ("liquids/stockholm-arlanda/", "liquids/berlin/", "liquids/hong-kong/", "liquids/belfast-international/",

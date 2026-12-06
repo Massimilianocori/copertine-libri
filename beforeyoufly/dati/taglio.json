@@ -24,7 +24,7 @@
 "tutte_le_pagine": 1359,
 "pagine_che_restano": 1042
 },
-"con_301": 666,
+"con_301": 696,
 "senza_regola_404": 948,
 "aggiunte_2026_12_06": {
 "deciso_il": "2026-12-06",
@@ -39,6 +39,46 @@
 "available-in/youtube-premium/turkey/"
 ],
 "visite_perse_28_giorni": 4
+},
+"aggiunte_2026_12_06_sera": {
+"deciso_il": "2026-12-06",
+"regola": "pagine in indice sotto 200 parole proprie: available-in/<servizio>/<paese>/ con al massimo 4 visite in 28 giorni, liquids/<aeroporto>/ con al massimo 2, india-e-visa-fee/<paese>/ con al massimo 2, più pets/uk-to-lithuania/, blue-badge-abroad/cyprus/ e le 3 pagine driving-abroad Paese × patente; 301 all'indice, che tiene la riga (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05). Limiti: pagine sotto 200 parole sotto il 25 % e visite perse sotto il 7 % delle 1.139 del sito",
+"unite": [
+"available-in/apple-pay/malaysia/",
+"available-in/apple-pay/pakistan/",
+"available-in/spotify/russia/",
+"available-in/starlink/aruba/",
+"available-in/starlink/guinea/",
+"available-in/starlink/haiti/",
+"available-in/starlink/iran/",
+"available-in/starlink/iraq/",
+"available-in/starlink/libya/",
+"available-in/starlink/syria/",
+"available-in/starlink/thailand/",
+"available-in/stripe/nigeria/",
+"available-in/wise/vietnam/",
+"available-in/youtube-premium/china/",
+"liquids/alicante/",
+"liquids/budapest/",
+"liquids/dubai/",
+"liquids/dublin/",
+"liquids/eindhoven/",
+"liquids/gothenburg-landvetter/",
+"liquids/gran-canaria/",
+"liquids/leeds-bradford/",
+"liquids/menorca/",
+"pets/uk-to-lithuania/",
+"blue-badge-abroad/cyprus/",
+"driving-abroad/australian-licence/italy/",
+"driving-abroad/uk-licence/india/",
+"driving-abroad/uk-licence/thailand/",
+"india-e-visa-fee/sri-lanka/",
+"india-e-visa-fee/united-kingdom/"
+],
+"pagine": 30,
+"visite_perse_28_giorni": 76,
+"visite_sito_28_giorni": 1139,
+"quota_visite_perse": 0.0667
 },
 "rimosse": {
 "australian-passport/albania/": {
@@ -1545,6 +1585,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/apple-pay/malaysia/": {
+"a": "available-in/apple-pay/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/apple-pay/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 4,
+"era_in_indice": true,
+"proprie": 3
+},
 "available-in/apple-pay/mexico/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -1576,6 +1624,14 @@
 "era_in_indice": true,
 "proprie": 8,
 "somiglianza": 0.686
+},
+"available-in/apple-pay/pakistan/": {
+"a": "available-in/apple-pay/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/apple-pay/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 4,
+"era_in_indice": true,
+"proprie": 3
 },
 "available-in/apple-pay/philippines/": {
 "a": null,
@@ -2369,6 +2425,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/spotify/russia/": {
+"a": "available-in/spotify/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/spotify/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 6
+},
 "available-in/spotify/saudi-arabia/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -2488,6 +2552,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/aruba/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/starlink/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 4,
+"era_in_indice": true,
+"proprie": 15
 },
 "available-in/starlink/australia/": {
 "a": null,
@@ -2885,11 +2957,27 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/guinea/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/starlink/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 13
+},
 "available-in/starlink/guyana/": {
 "a": null,
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/haiti/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/starlink/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 13
 },
 "available-in/starlink/honduras/": {
 "a": null,
@@ -2930,6 +3018,22 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/iran/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/starlink/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 18
+},
+"available-in/starlink/iraq/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/starlink/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 13
 },
 "available-in/starlink/ireland/": {
 "a": null,
@@ -3048,6 +3152,14 @@
 "era_in_indice": true,
 "proprie": 28,
 "somiglianza": 0.703
+},
+"available-in/starlink/libya/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/starlink/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 4,
+"era_in_indice": true,
+"proprie": 15
 },
 "available-in/starlink/lithuania/": {
 "a": null,
@@ -3487,6 +3599,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/syria/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/starlink/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 14
+},
 "available-in/starlink/tajikistan/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -3500,6 +3620,14 @@
 "era_in_indice": true,
 "proprie": 30,
 "somiglianza": 0.675
+},
+"available-in/starlink/thailand/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/starlink/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 6,
+"visite_28_giorni": 4,
+"era_in_indice": true,
+"proprie": 10
 },
 "available-in/starlink/timor-leste/": {
 "a": null,
@@ -3748,6 +3876,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/stripe/nigeria/": {
+"a": "available-in/stripe/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/stripe/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 4,
+"era_in_indice": true,
+"proprie": 3
 },
 "available-in/stripe/oman/": {
 "a": null,
@@ -4225,6 +4361,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/wise/vietnam/": {
+"a": "available-in/wise/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/wise/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 4,
+"era_in_indice": true,
+"proprie": 20
+},
 "available-in/wise/zimbabwe/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -4274,6 +4418,14 @@
 "era_in_indice": true,
 "proprie": 19,
 "somiglianza": 0.739
+},
+"available-in/youtube-premium/china/": {
+"a": "available-in/youtube-premium/",
+"motivo": "pagina servizio × Paese sotto 200 parole proprie con al massimo 4 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice available-in/youtube-premium/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 4
 },
 "available-in/youtube-premium/ethiopia/": {
 "a": null,
@@ -4442,6 +4594,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"blue-badge-abroad/cyprus/": {
+"a": "blue-badge-abroad/",
+"motivo": "pagina Paese sotto 200 parole proprie (scelta del 6/12 sera) in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice blue-badge-abroad/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 22
 },
 "blue-badge-abroad/denmark/": {
 "a": "blue-badge-abroad/",
@@ -6533,6 +6693,14 @@
 "proprie": 84,
 "somiglianza": 0.401
 },
+"driving-abroad/australian-licence/italy/": {
+"a": "driving-abroad/australian-licence/",
+"motivo": "pagina Paese × patente sotto 200 parole proprie (scelta del 6/12 sera) in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice driving-abroad/australian-licence/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 0,
+"era_in_indice": true,
+"proprie": 44
+},
 "driving-abroad/australian-licence/japan/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -7021,6 +7189,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"driving-abroad/uk-licence/india/": {
+"a": "driving-abroad/uk-licence/",
+"motivo": "pagina Paese × patente sotto 200 parole proprie (scelta del 6/12 sera) in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice driving-abroad/uk-licence/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 13
+},
 "driving-abroad/uk-licence/ireland/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -7112,6 +7288,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"driving-abroad/uk-licence/thailand/": {
+"a": "driving-abroad/uk-licence/",
+"motivo": "pagina Paese × patente sotto 200 parole proprie (scelta del 6/12 sera) in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice driving-abroad/uk-licence/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 3,
+"era_in_indice": true,
+"proprie": 45
 },
 "driving-abroad/uk-licence/turkey/": {
 "a": "driving-abroad/uk-licence/",
@@ -7267,6 +7451,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"india-e-visa-fee/sri-lanka/": {
+"a": "india-e-visa-fee/",
+"motivo": "pagina per nazionalità sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice india-e-visa-fee/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 2,
+"era_in_indice": true,
+"proprie": 70
+},
 "india-e-visa-fee/thailand/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -7278,6 +7470,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"india-e-visa-fee/united-kingdom/": {
+"a": "india-e-visa-fee/",
+"motivo": "pagina per nazionalità sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice india-e-visa-fee/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 2,
+"era_in_indice": true,
+"proprie": 187
 },
 "india-e-visa-fee/united-states/": {
 "a": null,
@@ -8615,6 +8815,14 @@
 "proprie": 78,
 "somiglianza": 0.611
 },
+"liquids/alicante/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 2,
+"era_in_indice": true,
+"proprie": 44
+},
 "liquids/almeria/": {
 "a": "liquids/",
 "motivo": "debole",
@@ -8695,6 +8903,14 @@
 "proprie": 74,
 "somiglianza": 0.683
 },
+"liquids/budapest/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 8,
+"visite_28_giorni": 1,
+"era_in_indice": true,
+"proprie": 50
+},
 "liquids/canada-airports-catsa/": {
 "a": "liquids/",
 "motivo": "debole",
@@ -8710,7 +8926,7 @@
 "era_in_indice": true,
 "proprie": 67,
 "somiglianza": 0.54,
-"nota_2026_12_06": "la pagina ufficiale della sicurezza (cardiff-airport.com/airport-security-cwl/) non c'è più: rimanda alla home del sito nuovo info.cardiff-airport.com, che non ha una pagina sulla sicurezza né frasi sui liquidi. Nessuna fonte ufficiale viva: la pagina resta unita all'indice liquids/ (301 dal 5/12, su tutti e due gli host); la riga dell'indice tiene la data del 21/10/2026 con la nota «Not re-checked since». Visite perse: 0 negli ultimi 28 giorni (2026-11-08 / 2026-12-05), 0 dal 17/10.",
+"nota_2026_12_06": "la pagina ufficiale della sicurezza (cardiff-airport.com/airport-security-cwl/) non c'è più: rimanda alla home del sito nuovo info.cardiff-airport.com, che non ha una pagina sulla sicurezza né frasi sui liquidi. Nessuna fonte ufficiale viva: la pagina resta unita all'indice liquids/ (301 dal 5/12, su tutti e due gli host); la riga dell'indice tiene la data del 21/10/2026 con la nota «Not re-checked since». Visite perse: 0 negli ultimi 28 giorni (2026-11-08 / 2026-12-05), 0 dal 17/10. Dalla sera del 6/12 Cardiff non ha più una riga nella tabella: è tra gli aeroporti esclusi (dati/aeroporti.json, «esclusi»).",
 "visite_28_giorni": 0
 },
 "liquids/chania/": {
@@ -8753,6 +8969,22 @@
 "proprie": 83,
 "somiglianza": 0.518
 },
+"liquids/dubai/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 7,
+"visite_28_giorni": 1,
+"era_in_indice": true,
+"proprie": 78
+},
+"liquids/dublin/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 2,
+"era_in_indice": true,
+"proprie": 37
+},
 "liquids/dubrovnik/": {
 "a": "liquids/",
 "motivo": "debole",
@@ -8784,6 +9016,14 @@
 "era_in_indice": true,
 "proprie": 53,
 "somiglianza": 0.561
+},
+"liquids/eindhoven/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 0,
+"era_in_indice": true,
+"proprie": 32
 },
 "liquids/exeter/": {
 "a": "liquids/",
@@ -8832,6 +9072,22 @@
 "era_in_indice": true,
 "proprie": 88,
 "somiglianza": 0.479
+},
+"liquids/gothenburg-landvetter/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 6,
+"visite_28_giorni": 2,
+"era_in_indice": true,
+"proprie": 46
+},
+"liquids/gran-canaria/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 6,
+"visite_28_giorni": 0,
+"era_in_indice": true,
+"proprie": 42
 },
 "liquids/granada/": {
 "a": "liquids/",
@@ -8969,6 +9225,14 @@
 "proprie": 56,
 "somiglianza": 0.804
 },
+"liquids/leeds-bradford/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 2,
+"era_in_indice": true,
+"proprie": 127
+},
 "liquids/lisbon/": {
 "a": "liquids/",
 "motivo": "debole",
@@ -9032,6 +9296,14 @@
 "era_in_indice": true,
 "proprie": 28,
 "somiglianza": 0.745
+},
+"liquids/menorca/": {
+"a": "liquids/",
+"motivo": "pagina aeroporto sotto 200 parole proprie con al massimo 2 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice liquids/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 3,
+"visite_28_giorni": 0,
+"era_in_indice": true,
+"proprie": 28
 },
 "liquids/milan-bergamo/": {
 "a": "liquids/",
@@ -10958,6 +11230,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"pets/uk-to-lithuania/": {
+"a": "pets/",
+"motivo": "pagina Paese sotto 200 parole proprie (scelta del 6/12 sera) in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): unita all'indice pets/ il 6/12/2026 sera (pagine sotto 200 parole dal 31 % a meno del 25 %); la riga resta nella tabella dell'indice",
+"visite": 4,
+"visite_28_giorni": 4,
+"era_in_indice": true,
+"proprie": 12
 },
 "pets/uk-to-malta/": {
 "a": null,

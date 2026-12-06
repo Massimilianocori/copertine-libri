@@ -9,7 +9,9 @@ nessun JavaScript, nessun blocco aggirato. Prima usava Chromium headless: non pi
 
 Per ogni compagnia di dati/bagagli.json (e per le pagine ufficiali UE della regola sull'oggetto personale) chiede ogni pagina ufficiale
 UNA volta e controlla che ogni frase citata sia ancora nel testo, parola per parola (spazi normalizzati). Nuovi tentativi solo per errori
-di rete (fino a 3, con attesa); una risposta 429 si rimette in coda e si richiede dopo una pausa lunga (fino a 2 giri). Esiti:
+di rete (fino a 3, con attesa), sempre dentro una scadenza complessiva di SCADENZA_RICHIESTA secondi per pagina (tentativi, attese e
+lettura del corpo compresi: un sito che risponde a gocce o tiene aperta la connessione non ferma il giro; dal 6/12/2026); una risposta 429
+si rimette in coda e si richiede dopo una pausa lunga (fino a 2 giri). Esiti:
   [OK]                    tutte le frasi presenti su tutte le pagine della compagnia: controllato_il = oggi, lettura «diretta»,
                           tolti ultimo_tentativo_fallito / ultimo_errore;
   [DA LEGGERE A MANO]     403 o altro errore HTTP, pagina anti-robot, pagina senza testo (si carica con JavaScript), rinvii in giro,
@@ -20,12 +22,14 @@ di rete (fino a 3, con attesa); una risposta 429 si rimette in coda e si richied
                           si rileggono misure, pesi e tariffe e si aggiorna dati/bagagli.json a mano (frasi, cm, pollici, incluso).
 Il testo delle pagine leggibili va in raccolta/.cache/bagagli/ (escluso da git); una pagina di blocco non sovrascrive la copia buona.
 La data generale controllato_il del file = giorno dell'ultimo giro completo. Esce con 1 se c'è qualcosa da controllare.
-Ci vogliono 5-20 minuti (le connessioni chiuse aspettano fino a 45 s per tentativo).
+Ci vogliono 5-15 minuti: al massimo SCADENZA_RICHIESTA (60 s) per pagina, 53 pagine con 2 s di pausa (al peggio circa 55 minuti, più
+2 giri da 5 minuti se ci sono risposte 429; il 6/12/2026 il giro completo ha preso 12 min 39 s, con 10 pagine ferme alla scadenza).
 """
 import json
 import re
 import ssl
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -39,6 +43,7 @@ DATI = RADICE / "dati" / "bagagli.json"
 CACHE = RADICE / "raccolta" / ".cache" / "bagagli"
 UA = "Python-urllib/3 (client semplice, nessun browser)"
 TENTATIVI_RETE, PAUSA_TRA_PAGINE, GIRI_429, PAUSA_429 = 3, 2, 2, 300
+SCADENZA_RICHIESTA = 60  # secondi in tutto per una pagina (6/12/2026): un solo sito non può fermare il giro
 MIN_TESTO = 500
 ANTI_ROBOT = ("Just a moment", "Attention Required", "Pardon Our Interruption", "verify that you're not a robot", "Access Denied",
               "Access Restricted", "You are being rate limited", "experiencing high demand", "Enable JavaScript and cookies",
@@ -82,31 +87,59 @@ def voci(d):
     return v
 
 
-def chiedi(u):
-    """(stato, url finale, html, motivo dell'errore o ""). Nuovi tentativi solo per errori di rete."""
-    req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "en-GB,en;q=0.9", "Accept": "text/html,*/*"})
-    motivo = ""
-    for t in range(TENTATIVI_RETE):
+def _tentativo(req, u, fine, out):
+    """Un tentativo: out = (stato, url finale, html, motivo con prefisso "rete:" se si può ritentare). Lettura a blocchi fino a «fine»."""
+    try:
+        with urllib.request.urlopen(req, timeout=max(1.0, min(45.0, fine - time.monotonic()))) as r:
+            pezzi = []
+            while True:
+                if time.monotonic() > fine:
+                    out[:] = [0, u, "", f"nessuna risposta completa entro {SCADENZA_RICHIESTA} s (scadenza della richiesta)"]
+                    return
+                x = r.read(65536)
+                if not x:
+                    break
+                pezzi.append(x)
+            out[:] = [r.status, r.geturl(), b"".join(pezzi).decode("utf-8", "replace"), ""]
+    except urllib.error.HTTPError as e:
         try:
-            with urllib.request.urlopen(req, timeout=45) as r:
-                return r.status, r.geturl(), r.read().decode("utf-8", "replace"), ""
-        except urllib.error.HTTPError as e:
-            try:
-                corpo = e.read().decode("utf-8", "replace")
-            except Exception:  # noqa: BLE001
-                corpo = ""
-            if 300 <= e.code < 400:
-                return e.code, u, corpo, f"rinvii in giro (HTTP {e.code})"
-            return e.code, u, corpo, f"HTTP {e.code}"
-        except (ssl.SSLError, ssl.CertificateError) as e:
-            return 0, u, "", f"errore di certificato ({e})"
-        except urllib.error.URLError as e:
-            if isinstance(e.reason, ssl.SSLError):
-                return 0, u, "", f"errore di certificato ({e.reason})"
-            motivo = f"non raggiungibile ({e.reason})"
-        except Exception as e:  # noqa: BLE001  (RemoteDisconnected, timeout...)
-            motivo = "connessione chiusa senza risposta" if "RemoteDisconnected" in repr(e) else f"errore di rete ({e!r})"
-        time.sleep(5 * (t + 1))
+            corpo = e.read().decode("utf-8", "replace")
+        except Exception:  # noqa: BLE001
+            corpo = ""
+        out[:] = [e.code, u, corpo, f"rinvii in giro (HTTP {e.code})" if 300 <= e.code < 400 else f"HTTP {e.code}"]
+    except (ssl.SSLError, ssl.CertificateError) as e:
+        out[:] = [0, u, "", f"errore di certificato ({e})"]
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, ssl.SSLError):
+            out[:] = [0, u, "", f"errore di certificato ({e.reason})"]
+        else:
+            out[:] = [0, u, "", f"rete:non raggiungibile ({e.reason})"]
+    except Exception as e:  # noqa: BLE001  (RemoteDisconnected, timeout...)
+        out[:] = [0, u, "", "rete:connessione chiusa senza risposta" if "RemoteDisconnected" in repr(e) else f"rete:errore di rete ({e!r})"]
+
+
+def chiedi(u):
+    """(stato, url finale, html, motivo dell'errore o ""). Nuovi tentativi solo per errori di rete; scadenza complessiva SCADENZA_RICHIESTA s
+    (il tentativo gira in un thread: se il server non chiude, si smette di aspettare alla scadenza)."""
+    req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "en-GB,en;q=0.9", "Accept": "text/html,*/*"})
+    fine, motivo, scaduta = time.monotonic() + SCADENZA_RICHIESTA, "", False
+    for t in range(TENTATIVI_RETE):
+        if fine - time.monotonic() < 2:
+            scaduta = True
+            break
+        out = [0, u, "", f"nessuna risposta entro {SCADENZA_RICHIESTA} s (scadenza della richiesta)"]
+        th = threading.Thread(target=_tentativo, args=(req, u, fine, out), daemon=True)
+        th.start()
+        th.join(max(0.0, fine - time.monotonic()) + 1)
+        if th.is_alive():
+            return 0, u, "", f"nessuna risposta entro {SCADENZA_RICHIESTA} s (scadenza della richiesta)"
+        stato, finale, html, motivo = out
+        if not motivo.startswith("rete:"):
+            return stato, finale, html, motivo
+        motivo = motivo[len("rete:"):]
+        time.sleep(min(5 * (t + 1), max(0.0, fine - time.monotonic())))
+    if scaduta:
+        motivo = (motivo + "; " if motivo else "") + f"nessuna risposta entro {SCADENZA_RICHIESTA} s (scadenza della richiesta)"
     return 0, u, "", motivo
 
 
