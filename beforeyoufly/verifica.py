@@ -2020,7 +2020,7 @@ PAGINE_ESTERE_BROWSER = _pagine_estere()
 # 5/12/2026: dopo il taglio le pagine di prova sono quelle rimaste (stesse sezioni, altri Paesi); la sezione in italiano non c'è più
 PAGINE_IT_BROWSER = []
 PAGINE_SRV_BROWSER = ["/available-in/", "/available-in/starlink/", "/available-in/starlink/china/", "/available-in/spotify/russia/",
-                      "/available-in/youtube-premium/turkey/", "/available-in/google-wallet/", "/available-in/google-wallet/turkey/",
+                      "/available-in/youtube-premium/china/", "/available-in/google-wallet/", "/available-in/google-wallet/turkey/",
                       "/available-in/wise/vietnam/"]
 PAGINE_PAT_BROWSER = ["/driving-abroad/", "/driving-abroad/uk-licence/", "/driving-abroad/uk-licence/india/", "/driving-abroad/uk-licence/thailand/",
                       "/driving-abroad/australian-licence/italy/"]
@@ -3629,6 +3629,16 @@ def controlla_biglietti():
     conti = {"attrazioni": 0, "fonti": 0, "citazioni": 0, "faq": 0, "date": 0, "eventi_ics": 0, "cache": "no", "link_esterni": 0}
     if not G.BIG:
         return ["dati/biglietti.json mancante (rilanciare raccolta/biglietti.py)"], conti
+    # 6/12/2026: nessuna cella «None» (testo di Python) nelle tabelle dei biglietti: senza giorno gratuito la cella dice «No free day»;
+    # nessuna data «prossima» già passata nel testo scritto alla generazione (la prima data di ogni data-prox è oggi o dopo)
+    for f_b in sorted((SITO / G.BIG_BASE).rglob("index.html")) if (SITO / G.BIG_BASE).exists() else []:
+        t_b = f_b.read_text(encoding="utf-8")
+        if re.search(r"<td[^>]*>\s*None\s*</td>", t_b):
+            errori.append(f"{f_b.relative_to(SITO).as_posix()}: cella «None» in una tabella (atteso «No free day» o la data)")
+        for js_b in re.findall(r'data-prox="([^"]+)"', t_b):
+            c_b = json.loads(unescape(js_b))
+            if c_b and c_b[0][0] < G.OGGI.isoformat():
+                errori.append(f"{f_b.relative_to(SITO).as_posix()}: data «prossima» già passata scritta nella pagina ({c_b[0][0]})")
     M = json.loads((SITO.parent / "dati" / "biglietti_manuali.json").read_text(encoding="utf-8"))
     escl_dati = [{k: v for k, v in x.items() if k not in ("http", "letto_il", "frasi_uscita")} for x in G.BIG["escluse"]]
     if M["attrazioni"] != G.BIG["attrazioni"] or M["escluse"] != escl_dati:
@@ -6455,8 +6465,13 @@ def senza_aff():
 
 
 # Soglie scritte QUI a mano, non lette da genera.py (5/12/2026: 100 parole proprie fuori dalle citazioni per lo script AdSense, 200 per i
-# riquadri di affiliazione; la regola delle citazioni del 3/12 è assorbita dalla misura, che le lascia fuori)
-SOGLIA_SCRIPT_V, SOGLIA_AFF_V = 100, 200
+# riquadri di affiliazione; la regola delle citazioni del 3/12 è assorbita dalla misura, che le lascia fuori). 6/12/2026: script AdSense
+# da 200 parole proprie in su (come gli altri siti); SOGLIA_SCRIPT_MIN_V e PAGINE_SOTTO_200_V impediscono di tornare indietro.
+SOGLIA_SCRIPT_V, SOGLIA_AFF_V = 200, 210  # 6/12/2026: riquadri di affiliazione da 210 (vedi MIN_PROPRIE_AFFILIATI in genera.py)
+SOGLIA_SCRIPT_MIN_V = 200
+# pagine che l'audit del 6/12 ha trovato con lo script e meno di 200 parole proprie: se sono online, mai con lo script
+PAGINE_SOTTO_200_V = ("liquids/stockholm-arlanda/", "liquids/berlin/", "liquids/hong-kong/", "liquids/belfast-international/",
+                      "liquids/us-airports-tsa/", "available-in/google-fi/")
 SIM_NUM_V, SIM_DEN_V = 6, 10                              # almeno 6/10 dei gruppi di parole in comune con un'altra pagina della sezione
 MAX_RIQUADRI_AFF_V = 1
 _QUALITA = {}
@@ -6503,7 +6518,7 @@ def qualita_v():
 
 def controlla_noindex():
     """Punto 33 (riscritto il 5/12/2026): nessuna pagina online fuori indice; script AdSense solo dove le parole proprie fuori dalle
-    citazioni sono almeno 100 e la pagina non è quasi uguale a un'altra della sezione; riquadri di affiliazione solo da 200 in su."""
+    citazioni sono almeno 200 (dal 6/12/2026; prima 100) e la pagina non è quasi uguale a un'altra della sezione; riquadri di affiliazione solo da 200 in su."""
     errori, c = [], {"fuori": 0, "indice": 0, "senza_ads": 0, "regole": 0}
     N = json.loads((SITO.parent / "dati" / "noindex.json").read_text(encoding="utf-8"))
     sm = leggi("sitemap.xml")
@@ -6519,6 +6534,16 @@ def controlla_noindex():
                       f"({SOGLIA_SCRIPT_V} parole per lo script, {SOGLIA_AFF_V} per i riquadri, somiglianza {SIM_NUM_V}/{SIM_DEN_V})")
     if not G.TOGLI_AFFILIATI_SOTTO_CANCELLO:
         errori.append("cancello della pubblicità: TOGLI_AFFILIATI_SOTTO_CANCELLO spento in genera.py")
+    # 6/12/2026: la soglia dello script non torna sotto 200 parole proprie (né qui né in genera.py né nel file dei numeri)
+    if min(SOGLIA_SCRIPT_V, G.MIN_PAROLE_PROPRIE, C["soglia_parole_proprie"]) < SOGLIA_SCRIPT_MIN_V:
+        errori.append(f"cancello della pubblicità: soglia dello script AdSense sotto {SOGLIA_SCRIPT_MIN_V} parole proprie "
+                      f"(verifica.py {SOGLIA_SCRIPT_V}, genera.py {G.MIN_PAROLE_PROPRIE}, cancello_pubblicita.json {C['soglia_parole_proprie']})")
+    for rel in PAGINE_SOTTO_200_V:
+        f6 = SITO / rel / "index.html"
+        if f6.exists():
+            t6 = f6.read_text(encoding="utf-8")
+            if "adsbygoogle" in t6 or "googlesyndication.com" in t6:
+                errori.append(f"{rel}: pagina con meno di {SOGLIA_SCRIPT_MIN_V} parole proprie all'audit del 6/12/2026, ma con lo script AdSense")
     if C["pagine"] != sotto:
         errori.append(f"cancello_pubblicita.json: l'elenco «pagine» non è quello delle pagine sotto {SOGLIA_SCRIPT_V} parole proprie di «parole_proprie»")
     qui, pj = _CANCELLO["qui"], C["parole_proprie"]

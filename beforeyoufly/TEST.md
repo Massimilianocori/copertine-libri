@@ -5,7 +5,7 @@ Data: 10 ottobre 2026 (rifatti dopo le correzioni della revisione indipendente).
 ```
 python3 -I beforeyoufly/raccolta/passaporti.py     # 226 pagine FCDO -> dati/passaporti.json
 python3 -I beforeyoufly/raccolta/eesetias.py       # frasi ufficiali EES/ETIAS -> dati/ees_etias.json
-BYF_BROWSER=1 python3 -I beforeyoufly/raccolta/liquidi.py   # ricontrollo delle frasi citate per i liquidi
+python3 -I beforeyoufly/raccolta/liquidi.py   # ricontrollo delle frasi citate per i liquidi (client semplice, nessun browser)
 python3 beforeyoufly/genera.py                     # sito in beforeyoufly/sito/
 python3 beforeyoufly/verifica.py                   # i controlli qui sotto (esce con 1 se qualcosa non va)
 ```

@@ -2,30 +2,27 @@
 
 Uso (dalla radice del repository):
     python3 -I beforeyoufly/raccolta/liquidi.py
-    BYF_BROWSER=1 python3 -I beforeyoufly/raccolta/liquidi.py   # usa anche un browser automatico (Playwright) per i siti che bloccano
+
+Dal 6/12/2026 solo un client semplice (urllib, User-Agent «Python-urllib/3 (client semplice, nessun browser)»): tolta la vecchia
+modalità BYF_BROWSER=1 (Chromium headless). Nessun browser, nessun JavaScript, nessun blocco aggirato.
 
 Per ogni aeroporto scarica la pagina ufficiale e controlla che ogni frase citata sia ancora presente, parola per parola; per gli aeroporti
 aggiunti dal 5/11/2026 (campo "impronta") controlla anche che il testo tra la prima e l'ultima frase citata non sia cambiato.
 NON modifica i dati: stampa un rapporto. Se una frase manca, la regola può essere cambiata: aprire la pagina, leggerla,
 aggiornare a mano dati/aeroporti.json (frasi, regola, data del controllo) e rigenerare il sito.
-I siti che bloccano le richieste semplici (lettura "browser") vanno controllati con BYF_BROWSER=1 o a mano.
+I siti che bloccano le richieste semplici o caricano il testo con JavaScript escono come «[DA LEGGERE A MANO]»: la data resta quella
+dell'ultima lettura buona; si leggono solo a mano da un browser vero, mai aggirando il blocco.
 """
 import hashlib
 import json
-import os
 import re
-import shutil
-import subprocess
 import sys
-import tempfile
 import urllib.request
 from html import unescape
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 UA = "Python-urllib/3 (client semplice, nessun browser)"
-PLAYWRIGHT = "/opt/node-tools/node_modules/playwright"
-CHROMIUM = "/opt/pw-browsers/chromium"
 
 
 def norm(s):
@@ -55,33 +52,6 @@ def diretta(url):
         return r.status, testo_html(r.read().decode("utf-8", "replace"))
 
 
-def browser(urls):
-    """Testo visibile delle pagine, letto con Chromium headless (se disponibile)."""
-    if not shutil.which("node") or not Path(PLAYWRIGHT).exists():
-        return {}
-    js = """const { chromium } = require(%s);
-(async () => { const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const b = await chromium.launch({ executablePath: %s, proxy: proxy ? { server: proxy } : undefined });
-  const ctx = await b.newContext({ locale: 'en-GB', userAgent: %s }); const out = {};
-  for (const u of %s) { const p = await ctx.newPage();
-    for (let t = 0; t < 3; t++) {  // altri tentativi se la pagina torna vuota o con il solo controllo anti-robot (Atene, Schiphol)
-      try { const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 45000 }); await p.waitForTimeout(6000 + 3000 * t);
-        out[u] = [r ? r.status() : 0, await p.evaluate(() => document.body ? document.body.innerText : '')]; }
-      catch (e) { out[u] = [0, '']; }
-      if (out[u][1].length > 500) break; }
-    await p.close(); }
-  await b.close(); console.log(JSON.stringify(out)); })();""" % (json.dumps(PLAYWRIGHT), json.dumps(CHROMIUM), json.dumps(UA), json.dumps(urls))
-    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
-        fh.write(js)
-    try:
-        r = subprocess.run(["node", fh.name], capture_output=True, text=True, timeout=90 * len(urls) + 60)
-        return {u: (s, norm(t)) for u, (s, t) in json.loads(r.stdout).items()}
-    except Exception:  # noqa: BLE001
-        return {}
-    finally:
-        os.unlink(fh.name)
-
-
 def main():
     d = json.loads((RADICE / "dati" / "aeroporti.json").read_text(encoding="utf-8"))
     voci = []
@@ -91,29 +61,25 @@ def main():
             voci.append({"iata": a.get("iata", "") + " (2)", "slug": a["slug"], "nome": a["nome"], "url": a["fonte2"]["url"],
                          "lettura": "diretta" if a.get("lettura") == "diretta" and a["fonte2"].get("impronta") else "browser",
                          "citazioni": a["fonte2"].get("citazioni", []), "impronta": a["fonte2"].get("impronta")})
-    risultati, da_browser = {}, []
+    risultati = {}
     for a in voci:
         try:
             s, t = diretta(a["url"])
             risultati[a["url"]] = (s, t)
         except Exception as e:  # noqa: BLE001
             risultati[a["url"]] = (getattr(e, "code", 0), "")
-    if os.environ.get("BYF_BROWSER") == "1":
-        da_browser = sorted({a["url"] for a in voci if not all(norm(q) in risultati[a["url"]][1] for q in a["citazioni"])})
-        risultati.update(browser(da_browser))
     problemi = 0
     for a in voci:
         s, t = risultati[a["url"]]
         mancano = [q for q in a["citazioni"] + a.get("eccezioni", []) if norm(q) not in t]
-        if a.get("lettura") == "browser" and os.environ.get("BYF_BROWSER") != "1" and (not t or mancano):
-            print(f"[SERVE IL BROWSER] {a.get('iata', a['slug'])} {a['nome']}: pagina letta con il browser il {a.get('controllato_il')}; "
-                  f"rilanciare con BYF_BROWSER=1 – {a['url']}")
-            problemi += 1
-        elif not t:
-            print(f"[DA CONTROLLARE A MANO] {a.get('iata', a['slug'])} {a['nome']}: pagina non leggibile (HTTP {s}) – {a['url']}")
+        if not t:
+            print(f"[DA LEGGERE A MANO] {a.get('iata', a['slug'])} {a['nome']}: pagina non leggibile con un client semplice (HTTP {s}); "
+                  f"data lasciata al {a.get('controllato_il')}, da leggere a mano senza aggirare il blocco – {a['url']}")
             problemi += 1
         elif mancano:
-            print(f"[CAMBIATA?] {a.get('iata', a['slug'])} {a['nome']}: {len(mancano)} frasi non trovate – {a['url']}")
+            print(f"[CAMBIATA?] {a.get('iata', a['slug'])} {a['nome']}: {len(mancano)} frasi non trovate"
+                  + (" (pagina letta col browser fino a novembre 2026: forse il testo si carica solo con JavaScript; da leggere a mano)"
+                     if a.get("lettura") == "browser" else "") + f" – {a['url']}")
             for q in mancano:
                 print("     -", q[:120])
             problemi += 1

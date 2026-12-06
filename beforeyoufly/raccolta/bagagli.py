@@ -1,95 +1,209 @@
 """Ricontrollo mensile del bagaglio a mano (Before You Fly).
 
 Uso (dalla radice del repository):
-    python3 -I beforeyoufly/raccolta/bagagli.py
+    python3 -I beforeyoufly/raccolta/bagagli.py            # legge e aggiorna dati/bagagli.json
+    python3 -I beforeyoufly/raccolta/bagagli.py --prova    # legge e stampa il rapporto, non scrive nulla
 
-Per ogni compagnia di dati/bagagli.json (e per le pagine ufficiali UE della regola sull'oggetto personale) apre la pagina ufficiale con
-Chromium headless (Playwright in /opt, proxy da HTTPS_PROXY, user agent di un browser desktop, HTTP/2 spento, una pagina alla volta con
-una pausa) e controlla che ogni frase citata sia ancora sulla pagina, parola per parola (spazi normalizzati). Il testo letto è salvato in
-raccolta/.cache/bagagli/ (escluso da git). Non modifica i dati: se una frase sparisce scrive [CAMBIATA?] o [DA CONTROLLARE A MANO] e
-esce con 1; allora si apre la pagina, la si rilegge e si aggiorna dati/bagagli.json (frasi, misure, controllato_il) a mano.
-Ci vogliono 20-30 minuti (circa 40 s per pagina).
+Dal 6/12/2026 solo un client semplice (urllib, User-Agent «Python-urllib/3 (client semplice, nessun browser)»): nessun browser,
+nessun JavaScript, nessun blocco aggirato. Prima usava Chromium headless: non più ammesso.
+
+Per ogni compagnia di dati/bagagli.json (e per le pagine ufficiali UE della regola sull'oggetto personale) chiede ogni pagina ufficiale
+UNA volta e controlla che ogni frase citata sia ancora nel testo, parola per parola (spazi normalizzati). Nuovi tentativi solo per errori
+di rete (fino a 3, con attesa); una risposta 429 si rimette in coda e si richiede dopo una pausa lunga (fino a 2 giri). Esiti:
+  [OK]                    tutte le frasi presenti su tutte le pagine della compagnia: controllato_il = oggi, lettura «diretta»,
+                          tolti ultimo_tentativo_fallito / ultimo_errore;
+  [DA LEGGERE A MANO]     403 o altro errore HTTP, pagina anti-robot, pagina senza testo (si carica con JavaScript), rinvii in giro,
+                          errore di certificato, connessione chiusa, 429 anche dopo i nuovi giri: controllato_il NON cambia (la pagina
+                          del sito continua a mostrare la data dell'ultima lettura buona), ultimo_tentativo_fallito = oggi e
+                          ultimo_errore = il motivo;
+  [CAMBIATA?]             pagina leggibile ma con frasi che mancano: controllato_il NON cambia, ultimo_errore lo dice; si apre la pagina,
+                          si rileggono misure, pesi e tariffe e si aggiorna dati/bagagli.json a mano (frasi, cm, pollici, incluso).
+Il testo delle pagine leggibili va in raccolta/.cache/bagagli/ (escluso da git); una pagina di blocco non sovrascrive la copia buona.
+La data generale controllato_il del file = giorno dell'ultimo giro completo. Esce con 1 se c'è qualcosa da controllare.
+Ci vogliono 5-20 minuti (le connessioni chiuse aspettano fino a 45 s per tentativo).
 """
 import json
 import re
-import subprocess
+import ssl
 import sys
-import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date
+from html import unescape
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
+DATI = RADICE / "dati" / "bagagli.json"
 CACHE = RADICE / "raccolta" / ".cache" / "bagagli"
 UA = "Python-urllib/3 (client semplice, nessun browser)"
-JS = r"""
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
-const fs = require('fs');
-(async () => { const pr = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', proxy: pr ? { server: pr } : undefined, args: ['--disable-http2'] });
-  const ctx = await b.newContext({ locale: 'en-GB', viewport: { width: 1366, height: 900 }, userAgent: process.argv[3] });
-  const urls = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const out = {};
-  for (const u of urls) { const p = await ctx.newPage(); out[u] = [0, ''];
-    for (let t = 0; t < 2; t++) {
-      try { const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(7000 + 4000 * t);
-        await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
-        const vis = await p.evaluate(() => document.body ? document.body.innerText : '');
-        const tc = await p.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,noscript').forEach(x => x.remove()); return c.textContent; });
-        out[u] = [r ? r.status() : 0, vis + '\n' + tc]; } catch (e) { out[u] = [0, '']; }
-      if (out[u][1].length > 1500) break; }
-    await p.close(); await new Promise(r => setTimeout(r, 2000)); }
-  await b.close(); fs.writeFileSync(process.argv[4], JSON.stringify(out)); })();
-"""
+TENTATIVI_RETE, PAUSA_TRA_PAGINE, GIRI_429, PAUSA_429 = 3, 2, 2, 300
+MIN_TESTO = 500
+ANTI_ROBOT = ("Just a moment", "Attention Required", "Pardon Our Interruption", "verify that you're not a robot", "Access Denied",
+              "Access Restricted", "You are being rate limited", "experiencing high demand", "Enable JavaScript and cookies",
+              "Request unsuccessful", "captcha")
 
 
 def norm(s):
-    return re.sub(r"\s+", " ", s.replace("\xa0", " ").replace("​", "")).strip()
+    return re.sub(r"\s+", " ", s.replace("\xa0", " ").replace("​", "").replace(" ", " ")).strip()
+
+
+def norm2(s):
+    """Anche senza lo spazio che i tag lasciano prima della punteggiatura."""
+    return re.sub(r" ([,.;:!?])", r"\1", norm(s))
+
+
+def testi(h):
+    """Varianti del testo della pagina (tag come spazio o come niente), senza script, stili e commenti."""
+    h = re.sub(r"(?is)<script.*?</script>|<style.*?</style>|<noscript.*?</noscript>|<!--.*?-->", " ", h)
+    a = norm(unescape(re.sub(r"<[^>]+>", " ", h)))
+    b = norm(unescape(re.sub(r"<[^>]+>", "", h)))
+    return [a, b, norm2(a), norm2(b)]
 
 
 def nome_file(u):
     return re.sub(r"[^a-zA-Z0-9]+", "_", re.sub(r"^https?://", "", u))[:120] + ".txt"
 
 
-def main():
-    d = json.loads((RADICE / "dati" / "bagagli.json").read_text(encoding="utf-8"))
-    voci = []  # (etichetta, url, [frasi])
-    for C in d["compagnie"]:
+def voci(d):
+    """[(chiave, etichetta, fonte, url, [frasi])]: chiave = indice della compagnia o "ue"."""
+    v = []
+    for i, C in enumerate(d["compagnie"]):
         cits = [c for b in C["borse"] for c in b["cit"]] + [c for t in C["tariffe"] for c in t["cit"]] + C["avvisi"] + C.get("extra", [])
         for k, f in C["fonti"].items():
-            voci.append((f"{C['nome']} ({k})", f["url"], sorted({norm(" ".join(c["righe"])) for c in cits if c["f"] == k})))
+            v.append((i, C["nome"], k, f["url"], sorted({norm(" ".join(c["righe"])) for c in cits if c["f"] == k})))
     U = d["ue"]
     for k, f in U["fonti"].items():
         frasi = {norm(" ".join(c["righe"])) for c in U["citazioni"] if c["f"] == k}
         if k == "oeil":
             frasi |= {f"{x['data'][8:10]}/{x['data'][5:7]}/{x['data'][:4]} {x['evento']}" for x in U["iter"]}
-        voci.append((f"UE ({k})", f["url"], sorted(frasi)))
-    urls = sorted({u for _, u, _ in voci})
-    CACHE.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        lista, uscita, script = Path(tmp) / "urls.json", Path(tmp) / "out.json", Path(tmp) / "leggi.js"
-        lista.write_text(json.dumps(urls))
-        script.write_text(JS)
+        v.append(("ue", "UE", k, f["url"], sorted(frasi)))
+    return v
+
+
+def chiedi(u):
+    """(stato, url finale, html, motivo dell'errore o ""). Nuovi tentativi solo per errori di rete."""
+    req = urllib.request.Request(u, headers={"User-Agent": UA, "Accept-Language": "en-GB,en;q=0.9", "Accept": "text/html,*/*"})
+    motivo = ""
+    for t in range(TENTATIVI_RETE):
         try:
-            subprocess.run(["node", str(script), str(lista), UA, str(uscita)], timeout=150 * len(urls) + 120, check=False)
-            letti = json.loads(uscita.read_text()) if uscita.exists() else {}
-        except subprocess.TimeoutExpired:
-            letti = {}
-    for u, (s, t) in letti.items():
-        (CACHE / nome_file(u)).write_text(f"STATUS {s}\nURL {u}\n\n{t}", encoding="utf-8")
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return r.status, r.geturl(), r.read().decode("utf-8", "replace"), ""
+        except urllib.error.HTTPError as e:
+            try:
+                corpo = e.read().decode("utf-8", "replace")
+            except Exception:  # noqa: BLE001
+                corpo = ""
+            if 300 <= e.code < 400:
+                return e.code, u, corpo, f"rinvii in giro (HTTP {e.code})"
+            return e.code, u, corpo, f"HTTP {e.code}"
+        except (ssl.SSLError, ssl.CertificateError) as e:
+            return 0, u, "", f"errore di certificato ({e})"
+        except urllib.error.URLError as e:
+            if isinstance(e.reason, ssl.SSLError):
+                return 0, u, "", f"errore di certificato ({e.reason})"
+            motivo = f"non raggiungibile ({e.reason})"
+        except Exception as e:  # noqa: BLE001  (RemoteDisconnected, timeout...)
+            motivo = "connessione chiusa senza risposta" if "RemoteDisconnected" in repr(e) else f"errore di rete ({e!r})"
+        time.sleep(5 * (t + 1))
+    return 0, u, "", motivo
+
+
+def esito(s, fin, h, err, u):
+    """(motivo per cui la pagina non è leggibile, o None; [varianti del testo])."""
+    tt = testi(h) if h else [""] * 4
+    t = tt[0]
+    if any(x.lower() in t[:3000].lower() for x in ANTI_ROBOT) and len(t) < 5000:
+        return f"pagina anti-robot ({err or f'HTTP {s}'})", tt
+    if err:
+        return err, tt
+    if s != 200:
+        return f"HTTP {s} (pagina anti-robot o non pronta)", tt
+    if len(t) < MIN_TESTO:
+        altro = urllib.parse.urlparse(fin).hostname != urllib.parse.urlparse(u).hostname
+        return "pagina senza testo: si carica con JavaScript" + (f" (rinvio a {urllib.parse.urlparse(fin).hostname})" if altro else ""), tt
+    return None, tt
+
+
+def main():
+    prova = "--prova" in sys.argv
+    oggi = date.today().isoformat()
+    raw = DATI.read_text(encoding="utf-8")
+    d = json.loads(raw)
+    V = voci(d)
+    urls = sorted({u for *_, u, _ in V})
+    letti, coda = {}, []
+    for u in urls:
+        letti[u] = chiedi(u)
+        print(f"  {letti[u][0]} {u} {letti[u][3]}", flush=True)
+        if letti[u][0] == 429:
+            coda.append(u)
+        time.sleep(PAUSA_TRA_PAGINE)
+    for giro in range(GIRI_429):  # 429: non è un blocco, si riprova più tardi
+        if not coda:
+            break
+        print(f"  {len(coda)} pagine con 429: nuovo giro tra {PAUSA_429} s", flush=True)
+        time.sleep(PAUSA_429)
+        ancora = []
+        for u in coda:
+            letti[u] = chiedi(u)
+            if letti[u][0] == 429:
+                ancora.append(u)
+            time.sleep(PAUSA_TRA_PAGINE)
+        coda = ancora
+    CACHE.mkdir(parents=True, exist_ok=True)
+    per_pagina = {}
+    for u, (s, fin, h, err) in letti.items():
+        if s == 429:
+            err = "HTTP 429 (troppe richieste) anche dopo i nuovi giri: rilanciare più tardi"
+        motivo, tt = esito(s, fin, h, err, u)
+        per_pagina[u] = (motivo, tt)
+        if not motivo:
+            (CACHE / nome_file(u)).write_text(f"STATUS {s}\nURL {u}\nFINALE {fin}\nLETTO {oggi} (urllib, client semplice)\n\n{tt[0]}", encoding="utf-8")
+    stato = {}  # chiave -> {"ok": bool, "motivi": [...], "cambiata": bool}
     problemi = 0
-    for etichetta, u, frasi in voci:
-        s, t = letti.get(u, [0, ""])
-        t = norm(t)
-        mancano = [q for q in frasi if q not in t]
-        if len(t) < 500 or (s >= 400 and len(mancano) == len(frasi)):  # es. 429 "You are being rate limited": non è un cambio della pagina
-            print(f"[DA CONTROLLARE A MANO] {etichetta}: pagina non leggibile o bloccata (HTTP {s}); rilanciare più tardi – {u}")
+    for chiave, etichetta, k, u, frasi in V:
+        motivo, tt = per_pagina[u]
+        st = stato.setdefault(chiave, {"ok": True, "motivi": [], "cambiata": False, "nome": etichetta})
+        if motivo:
+            print(f"[DA LEGGERE A MANO] {etichetta} ({k}): {motivo} – {u}")
+            st["ok"] = False
+            st["motivi"].append(f"fonte {k}: {motivo}")
             problemi += 1
-        elif mancano:
-            print(f"[CAMBIATA?] {etichetta}: {len(mancano)} frasi su {len(frasi)} non trovate – {u}")
+            continue
+        mancano = [q for q in frasi if not any(q in t or norm2(q) in t for t in tt)]
+        if mancano:
+            print(f"[CAMBIATA?] {etichetta} ({k}): {len(mancano)} frasi su {len(frasi)} non trovate – {u}")
             for q in mancano:
                 print("     -", q[:140])
+            st["ok"] = False
+            st["cambiata"] = True
+            st["motivi"].append(f"fonte {k}: pagina letta, {len(mancano)} frasi citate non trovate (rileggere a mano)")
             problemi += 1
         else:
-            print(f"[OK] {etichetta}: {len(frasi)} frasi presenti")
-    print(f"\n{len(voci) - problemi} pagine invariate su {len(voci)}; {problemi} da controllare. Testi in {CACHE}")
+            print(f"[OK] {etichetta} ({k}): {len(frasi)} frasi presenti")
+    for chiave, st in stato.items():
+        X = d["ue"] if chiave == "ue" else d["compagnie"][chiave]
+        if st["ok"]:
+            X["controllato_il"] = oggi
+            for f in X["fonti"].values():
+                if "lettura" in f:
+                    f["lettura"] = "diretta"
+            X.pop("ultimo_tentativo_fallito", None)
+            X.pop("ultimo_errore", None)
+        else:
+            X["ultimo_tentativo_fallito"] = oggi
+            X["ultimo_errore"] = ("richiesta semplice (urllib): " + "; ".join(st["motivi"])
+                                  + ("; da rileggere a mano" if st["cambiata"] else "; pagina non letta, da leggere a mano"))
+    d["controllato_il"] = oggi
+    a_mano = sorted(st["nome"] for st in stato.values() if not st["ok"])
+    ok = sum(1 for st in stato.values() if st["ok"])
+    print(f"\n{len(V) - problemi} pagine con tutte le frasi su {len(V)}; {problemi} da controllare. Compagnie (e UE) aggiornate a oggi: {ok}; "
+          f"con la data di prima: {len(a_mano)} ({', '.join(a_mano)}). Testi in {CACHE}")
+    if not prova:
+        DATI.write_text(json.dumps(d, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
+        print(f"Scritto {DATI}")
     sys.exit(1 if problemi else 0)
 
 

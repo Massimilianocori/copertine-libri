@@ -1,6 +1,6 @@
 {
  "_nota": "Bagaglio a mano per compagnia: misure lette sulle pagine ufficiali (righe = testo copiato parola per parola, nell'ordine della pagina). incluso: 'tutte' = con ogni tariffa, 'alcune' = solo con alcune tariffe, classi o rotte o a pagamento. cm/pollici nell'ordine della fonte; cm_ufficiali/pollici_ufficiali = la fonte li scrive (altrimenti conversione nostra, 1 in = 2,54 cm). Ricontrollo: raccolta/bagagli.py. escluse: compagnie provate e NON verificate (pagina ufficiale non leggibile da qui: nessun dato pubblicato, nessuna pagina); stato, provato_il e url_provati dicono cosa è stato tentato. Campi facoltativi (19/11/2026): h1 e descrizione scritti a mano ({anno} = anno corrente), chi_personale = soggetto della frase «… no size for it».",
- "controllato_il": "2026-10-18",
+ "controllato_il": "2026-12-06",
  "compagnie": [
   {
    "slug": "ryanair",
@@ -138,7 +138,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); fonte b: pagina anti-robot (HTTP 403); fonte c: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "easyjet",
@@ -149,10 +151,10 @@
     "a": {
      "url": "https://www.easyjet.com/en/help/baggage/cabin-bags",
      "titolo": "easyJet Help: Cabin bags",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "piccola",
@@ -368,7 +370,9 @@
    "nota": null,
    "misura": "Wizz Air's sizes do not include handles and wheels; wheels may add up to 5 cm (see the official note below). Enter the size of the bag body.",
    "personale_senza_misura": null,
-   "nota_strumento": "Wizz Air's limits exclude handles and wheels (wheels may add up to 5 cm): compare the bag body."
+   "nota_strumento": "Wizz Air's limits exclude handles and wheels (wheels may add up to 5 cm): compare the bag body.",
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 405; pagina non letta, da leggere a mano"
   },
   {
    "slug": "vueling",
@@ -472,7 +476,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "jet2",
@@ -574,7 +580,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; fonte b: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
   },
   {
    "slug": "british-airways",
@@ -694,7 +702,9 @@
    "nota": "The allowance for each cabin on this page gives no weight limit for the hand bag or the cabin bag. The page's baggage calculator, which shows the allowance for a specific trip, also contains the line “1 handbag or backpack (45 x 36 x 20cm)” (quoted below): use the calculator or Manage My Booking to see the allowance for your flight.",
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); pagina non letta, da leggere a mano"
   },
   {
    "slug": "lufthansa",
@@ -836,7 +846,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "klm",
@@ -949,7 +961,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
   },
   {
    "slug": "air-france",
@@ -1067,7 +1081,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
   },
   {
    "slug": "ita-airways",
@@ -1190,7 +1206,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "iberia",
@@ -1287,7 +1305,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "tap",
@@ -1298,10 +1318,10 @@
     "a": {
      "url": "https://www.flytap.com/en-gb/baggage/hand-baggage",
      "titolo": "TAP Air Portugal: Hand baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "personal",
@@ -1521,7 +1541,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "eurowings",
@@ -1633,7 +1655,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "volotea",
@@ -1778,7 +1802,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina senza testo: si carica con JavaScript; pagina non letta, da leggere a mano"
   },
   {
    "slug": "pegasus",
@@ -1789,15 +1815,15 @@
     "a": {
      "url": "https://www.flypgs.com/en/pegasus-baggage-allowance",
      "titolo": "Pegasus Airlines: Pegasus Baggage Allowance",
-     "lettura": "browser"
+     "lettura": "diretta"
     },
     "b": {
      "url": "https://www.flypgs.com/en/useful-info/info-about-flights/general-rules",
      "titolo": "Pegasus Airlines: General Rules",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "underseat",
@@ -1987,7 +2013,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: rinvii in giro (HTTP 302); pagina non letta, da leggere a mano"
   },
   {
    "slug": "emirates",
@@ -2067,7 +2095,9 @@
    "nota": "Flights boarding in India have a different rule: one carry-on bag whose length + width + height may not exceed 115 cm (quoted below). Our bag checker uses the 55 x 38 x 22 cm limit and does not check this sum.",
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": "Flights boarding in India: one carry-on, length + width + height up to 115 cm (not checked here)."
+   "nota_strumento": "Flights boarding in India: one carry-on, length + width + height up to 115 cm (not checked here).",
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
   },
   {
    "slug": "qatar-airways",
@@ -2132,7 +2162,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "qantas",
@@ -2143,10 +2175,10 @@
     "a": {
      "url": "https://www.qantas.com/gb/en/travel-info/baggage/carry-on-baggage.html",
      "titolo": "Qantas: Carry-on baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "overhead",
@@ -2381,7 +2413,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
   },
   {
    "slug": "american-airlines",
@@ -2486,7 +2520,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "delta",
@@ -2580,7 +2616,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": true,
-   "nota_strumento": "Delta Connection flights: personal items only on board."
+   "nota_strumento": "Delta Connection flights: personal items only on board.",
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 444); pagina non letta, da leggere a mano"
   },
   {
    "slug": "southwest",
@@ -2655,7 +2693,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": true,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina senza testo: si carica con JavaScript; pagina non letta, da leggere a mano"
   },
   {
    "slug": "jetblue",
@@ -2666,10 +2706,10 @@
     "a": {
      "url": "https://www.jetblue.com/help/carry-on-bags",
      "titolo": "JetBlue Help: Carry-On Bags",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "personal",
@@ -2758,15 +2798,15 @@
     "a": {
      "url": "https://www.flyfrontier.com/travel/travel-info/bag-options/",
      "titolo": "Frontier Airlines: Bag Options",
-     "lettura": "browser"
+     "lettura": "diretta"
     },
     "b": {
      "url": "https://faq.flyfrontier.com/help/bags-seats-general-info-what-are-the-sizes-and-weight-limits-for-bags",
      "titolo": "Frontier Airlines FAQ: What are the sizes and weight limits for bags?",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-04",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "personal",
@@ -2853,7 +2893,7 @@
     {
      "f": "a",
      "righe": [
-      "Personal item size will be checked during boarding"
+      "The size of your personal item will be checked during boarding. Items larger than the allowed dimensions are subject to an additional charge."
      ]
     }
    ],
@@ -2993,7 +3033,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "westjet",
@@ -3004,10 +3046,10 @@
     "a": {
      "url": "https://www.westjet.com/en-ca/baggage/carry-on",
      "titolo": "WestJet: Carry-on baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-03",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "personal",
@@ -3135,10 +3177,10 @@
     "a": {
      "url": "https://www.alaskaair.com/content/travel-info/fly-alaska/travel-tips",
      "titolo": "Alaska Airlines: Travel Tips",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "carry-on",
@@ -3303,7 +3345,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "breeze",
@@ -3449,7 +3493,9 @@
    "nota": "Breeze's pages do not agree on the bundles: the Carry-On Bags article says a carry-on is “included with all our bundles”, the Travel Tips page says “with Nicer and Nicest bundles”. Both are quoted below; check what your own booking includes.",
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); fonte b: pagina anti-robot (HTTP 403); fonte c: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "condor",
@@ -3460,10 +3506,10 @@
     "a": {
      "url": "https://www.condor.com/eu/flight-preparation/baggage-and-animals/carry-on.jsp",
      "titolo": "Condor: Carry-on Baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "small-bag",
@@ -3734,7 +3780,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "air-india",
@@ -3889,7 +3937,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; fonte b: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
   },
   {
    "slug": "indigo",
@@ -3981,7 +4031,9 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": "IndiGo's inch figures (22x16x9 in) do not match its centimetres: we use 55 x 35 x 25 cm and the 115 cm total.",
-   "h1": "IndiGo cabin bag size {anno}: one 55 x 35 x 25 cm bag, 7 kg"
+   "h1": "IndiGo cabin bag size {anno}: one 55 x 35 x 25 cm bag, 7 kg",
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
   },
   {
    "slug": "air-transat",
@@ -3992,15 +4044,15 @@
     "a": {
      "url": "https://www.airtransat.com/en-CA/general-information/general-information-baggage",
      "titolo": "Air Transat: General information on baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     },
     "b": {
      "url": "https://www.airtransat.com/en-CA/travel-information/fare-options",
      "titolo": "Air Transat: Our fare classes",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "personal",
@@ -4243,7 +4295,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "jetstar",
@@ -4254,15 +4308,15 @@
     "a": {
      "url": "https://www.jetstar.com/au/en/flights/baggage/carry-on-baggage",
      "titolo": "Jetstar: Carry-on baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     },
     "b": {
      "url": "https://www.jetstar.com/au/en/flights/baggage/carry-on-baggage-updated",
      "titolo": "Jetstar: Updates to carry-on baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "main-item",
@@ -4391,10 +4445,10 @@
     "a": {
      "url": "https://www.virginaustralia.com/au/en/travel-info/baggage/carry-on-baggage/",
      "titolo": "Virgin Australia: Carry-on baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-06",
    "borse": [
     {
      "id": "personal",
@@ -4629,7 +4683,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
   }
  ],
  "escluse": [
@@ -4862,6 +4918,8 @@
     "data": "2026-10-02",
     "evento": "Final act published in Official Journal"
    }
-  ]
+  ],
+  "ultimo_tentativo_fallito": "2026-12-06",
+  "ultimo_errore": "richiesta semplice (urllib): fonte reg: HTTP 202 (pagina anti-robot o non pronta); pagina non letta, da leggere a mano"
  }
 }

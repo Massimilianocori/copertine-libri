@@ -141,7 +141,9 @@ def fuori_indice(percorso):
 # riquadro eSIM, e la pagina non entra nel blocco «Most used pages» della home. Titolo, URL, canonical, robots, sitemap e lastmod NON
 # cambiano: la pagina resta in indice. cancello_pubblicita() gira in main() dopo l'ultima pagina e prima di recupero(); i numeri vanno
 # in dati/cancello_pubblicita.json; verifica.py (punto 33) rifà la misura sul sito finito.
-MIN_PAROLE_PROPRIE = 100
+# 6/12/2026 (audit dal vivo prima della revisione AdSense del 12/12): soglia da 100 a 200 parole proprie fuori dalle citazioni, la stessa
+# regola degli altri siti della rete. verifica.py (punto 33) si ferma se la soglia scende sotto 200.
+MIN_PAROLE_PROPRIE = 200
 GRUPPO_PAROLE, MIN_PAGINE_COMUNE = 5, 3
 E_INIZIO, E_FINE = "<!--riquadro-esim-->", "<!--/riquadro-esim-->"  # il riquadro eSIM: fuori dalla misura e dall'impronta del lastmod
 # 26/11/2026 (sera), criterio 5 dell'audit: NESSUN link di affiliazione sotto il cancello. Ogni altro riquadro di affiliazione (DiscoverCars,
@@ -163,7 +165,10 @@ def riquadro_aff(f):
 
 
 TOGLI_AFFILIATI_SOTTO_CANCELLO = True
-MIN_PROPRIE_AFFILIATI = 200  # 5/12/2026 (studio AdSense, B6): nessun riquadro di affiliazione sotto 200 parole proprie fuori dalle citazioni
+MIN_PROPRIE_AFFILIATI = 210  # 5/12/2026 (studio AdSense, B6): nessun riquadro di affiliazione sotto 200 parole proprie fuori dalle citazioni
+# 6/12/2026: 210, un po' più severa della soglia dello script (200): con 5 pagine servizio × Paese unite ai loro indici le pagine
+# scendono a 248 e 75 pagine con affiliazioni sarebbero il 30,2 % (regola B6: sotto il 30 %); a 210 esce solo il riquadro di
+# tolls-rental-car/spain/ (201 parole proprie): 74 su 248, 29,8 %.
 SENZA_AFFILIATI = {}  # percorso -> parole proprie, pagine a cui il cancello ha tolto i riquadri di affiliazione
 # 5/12/2026 (studio AdSense, B6: affiliazioni sotto il 30 % delle pagine) — un riquadro resta solo dove parla della stessa cosa della pagina:
 #  a) mai nella home né in una pagina indice (una pagina con altre pagine sotto di sé serve a scegliere il caso, non a comprare);
@@ -357,6 +362,25 @@ def riquadro_trasparenza(corpo, lingua="en"):
 NOME = "Before You Fly"
 ANNO = 2026
 OGGI = date.today()
+# 6/12/2026: un dato letto più di GIORNI_DATO_FRESCO giorni fa (la soglia di studio-business/strumenti/salute.py) è «vecchio». Le pagine
+# che lo mostrano lo dicono accanto alla data (nota_vecchio): sono le cifre di quel giorno, non riverificate, e perché. La nota cambia con
+# il calendario e sta tra M_INIZIO e M_FINE: fuori dall'impronta del lastmod (le cifre non sono cambiate).
+GIORNI_DATO_FRESCO = 45
+
+
+def dato_vecchio(X):
+    return bool(X.get("controllato_il")) and (OGGI - date.fromisoformat(X["controllato_il"])).days > GIORNI_DATO_FRESCO
+
+
+def nota_vecchio(X, html=True):
+    """Frase per un dato vecchio: «Not re-checked since …»; '' se il dato è recente."""
+    if not dato_vecchio(X):
+        return ""
+    t = X.get("ultimo_tentativo_fallito")
+    f = (f"Not re-checked since {data_lunga(X['controllato_il'])}: "
+         + (f"on {data_lunga(t)} we could not re-read the official page, so " if t else "")
+         + "these are the figures as they were then. Check the official page before you travel.")
+    return f'{M_INIZIO}<br><small class="vecchio">{escape(f)}</small>{M_FINE}' if html else f
 
 PASS = json.loads((DATI / "passaporti.json").read_text(encoding="utf-8"))
 AER = json.loads((DATI / "aeroporti.json").read_text(encoding="utf-8"))
@@ -2901,6 +2925,19 @@ def pagina_aeroporto(A, nazionale=False):
     GRUPPO_VICINE[f"liquids/{A['slug']}/"] = "liquidi:" + (A.get("paese") or "")
 
 
+def periodo_liq():
+    """6/12/2026: le date vere delle righe (dalla più vecchia alla più recente) e quante righe non sono state riverificate da più di
+    GIORNI_DATO_FRESCO giorni; tra M_INIZIO e M_FINE (date che cambiano a ogni rilettura)."""
+    tutte = [A for A in AER["aeroporti"] + AER["nazionali"] if A.get("controllato_il")]
+    dd = sorted(A["controllato_il"] for A in tutte)
+    vecchi = [A for A in tutte if dato_vecchio(A)]
+    f = f"Official pages checked between {data_lunga(dd[0])} and {data_lunga(dd[-1])} (each airport row shows its own date)."
+    if vecchi:
+        f += (f" {len(vecchi)} {'row is' if len(vecchi) == 1 else 'rows are'} older than {GIORNI_DATO_FRESCO} days because we could not re-read "
+              f"the official page ({', '.join(A['nome'] for A in vecchi)}): they show the rule as it was on that date and say so.")
+    return M_INIZIO + escape(f) + M_FINE
+
+
 def indice_liquidi():
     rel = "../"
     gruppi = {}
@@ -2912,11 +2949,11 @@ def indice_liquidi():
         if area not in gruppi:
             continue
         righe = "".join(f'<tr><td><a href="{rel}liquids/{A["slug"]}/">{escape(A["nome"])}</a> <span class="small">{A["iata"]}</span></td><td>{escape(A["paese"])}</td>'
-                        f'<td>{badge(A["regola"], A)}</td><td>{escape(A["sintesi"])}</td><td><a href="{escape(A["url"])}" rel="noopener">official</a>, {data_lunga(A["controllato_il"])}</td></tr>'
+                        f'<td>{badge(A["regola"], A)}</td><td>{escape(A["sintesi"])}</td><td><a href="{escape(A["url"])}" rel="noopener">official</a>, {data_lunga(A["controllato_il"])}{nota_vecchio(A)}</td></tr>'
                         for A in sorted(gruppi[area], key=lambda x: x["nome"]))
         tabelle.append(f'<h2>{escape(area)}</h2><div class="tab"><table><thead><tr><th>Airport</th><th>Country</th><th>Limit per container</th><th>Details</th><th>Source</th></tr></thead><tbody>{righe}</tbody></table></div>')
     naz = "".join(f'<tr><td><a href="{rel}liquids/{N["slug"]}/">{escape(N["nome"])}</a></td><td>{badge(N["regola"])}</td><td>{escape(N["sintesi"])}</td>'
-                  f'<td><a href="{escape(N["url"])}" rel="noopener">official</a>, {data_lunga(N["controllato_il"])}</td></tr>' for N in AER["nazionali"])
+                  f'<td><a href="{escape(N["url"])}" rel="noopener">official</a>, {data_lunga(N["controllato_il"])}{nota_vecchio(N)}</td></tr>' for N in AER["nazionali"])
     esclusi = "".join(f"<li><strong>{escape(E['nome'])}</strong>: {escape(E['motivo'])}</li>" for E in AER["esclusi"])
     corpo = f"""<section class="hero">{h1_diviso(f"Liquids rules by airport {ANNO}: 100 ml or 2 litres?")}
 <p class="lead">What is the liquid limit at your airport? Some airports with new CT scanners now let you carry liquids in containers of up to 2 litres; many still apply the 100 ml limit, and some only at certain checkpoints. Here is what each airport's official page says, quoted word for word, with the date we checked it.</p>
@@ -2934,7 +2971,7 @@ def indice_liquidi():
 <h2>Airports not included (yet)</h2>
 <p>We only publish an airport when we can read its official page and the rule on it is clear. Not included on {data_lunga(AER['controllato_il'])}:</p>
 <ul>{esclusi}</ul>
-<p class="small">Last checked: {data_lunga(AER['controllato_il'])} (each airport row shows its own date). Spotted a change? <a href="{rel}contact/?ref=liquids">Tell us</a>.</p>
+<p class="small">{periodo_liq()} Spotted a change? <a href="{rel}contact/?ref=liquids">Tell us</a>.</p>
 <p>Packing hand luggage? See the <a href="{rel}cabin-bags/">cabin bag size by airline</a>.</p>"""
     pagina("liquids/", f"Airport Liquid Rules {ANNO}: 100 ml or 2 Litres? ({len(AER['aeroporti'])} Airports)",
            f"The liquid limit at {len(AER['aeroporti'])} airports: which allow 2 litres and which keep 100 ml (Heathrow, Barcelona, Berlin, Prague, Palma…), plus US TSA rules. Official, dated.",
@@ -3087,6 +3124,19 @@ function bfCompagnia(m,u,C){var es='no',q=null;C.b.forEach(function(b){var r=bfE
 
 def n2(x):
     return f"{round(x, 2):g}"
+
+
+def vecchie_bag(breve=False):
+    """6/12/2026: le compagnie con il dato più vecchio di GIORNI_DATO_FRESCO giorni (non riverificate), tra M_INIZIO e M_FINE."""
+    vv = [C for C in COMPAGNIE if dato_vecchio(C)]
+    if not vv:
+        return ""
+    nomi = ", ".join(C["nome"] for C in vv)
+    if breve:
+        return M_INIZIO + escape(f"; {nomi}: not re-checked for more than {GIORNI_DATO_FRESCO} days") + M_FINE
+    return M_INIZIO + escape(f" {nomi}: not re-checked for more than {GIORNI_DATO_FRESCO} days, because we could not re-read the official "
+                             f"{'page' if len(vv) == 1 else 'pages'}; {'its row shows' if len(vv) == 1 else 'their rows show'} the sizes as they were "
+                             "on the date beside the airline.") + M_FINE
 
 
 def periodo_bag():
@@ -3352,7 +3402,7 @@ def box_bagagli(C=None, misura=None):
 
 def dati_bag_client():
     # "l": la pagina della compagnia è online (taglio del 5/12/2026): lo strumento linka solo quelle, le altre restano come nome
-    return [{"s": C["slug"], "n": C["nome"], "l": resta(f"{BAG_BASE}/{C['slug']}/"), "ps": bool(C.get("personale_senza_misura")), "m": C.get("nota_strumento"),
+    return [{"s": C["slug"], "n": C["nome"], "l": resta(f"{BAG_BASE}/{C['slug']}/"), "ps": bool(C.get("personale_senza_misura")), "m": " ".join(x for x in (C.get("nota_strumento"), nota_vecchio(C, html=False)) if x) or None,
              "b": [{"n": b["nome"], "w": b["tipo"], "c": b["cm"], "cu": bool(b["cm_ufficiali"]), "i": b.get("pollici"), "iu": bool(b.get("pollici_ufficiali")), "t": b.get("totale"),
                     "inc": b["incluso"], "p": b.get("peso")} for b in C["borse"]]} for C in COMPAGNIE]
 
@@ -3733,7 +3783,7 @@ def pagina_misura(sl, m):
         b = next((x for x in C["borse"] if x["id"] == q), None)
         dett = (f'{escape(b["nome"])} ({DOVE[b["tipo"]].lower()}), max {escape(misura_testo(b, C))}' if b else
                 "; ".join(f'{escape(x["nome"])} max {escape(misura_testo(x, C))}' for x in C["borse"]))
-        dett += (f' <em>{escape(C["nota_strumento"])}</em>' if C.get("nota_strumento") else "") + f' <span class="small">· checked {data_lunga(C["controllato_il"])}</span>'
+        dett += (f' <em>{escape(C["nota_strumento"])}</em>' if C.get("nota_strumento") else "") + f' <span class="small">· checked {data_lunga(C["controllato_il"])}</span>' + nota_vecchio(C)
         return (f'<tr data-esito="{k}" data-slug="{C["slug"]}"><td data-l="Airline"><a href="{rel}{BAG_BASE}/{C["slug"]}/">{escape(C["nome"])}</a></td>'
                 f'<td data-l="Result"><span class="badge b-{k}">{ESITO[k]}</span></td><td data-l="Allowance">{dett}</td></tr>')
     righe = "".join(riga(C, k) for k in ESITO for C in E[k])
@@ -3749,7 +3799,7 @@ def pagina_misura(sl, m):
 <p class="cifra">Free with every fare at <strong>{len(E["gratis"])} airline{"s" if len(E["gratis"]) != 1 else ""}</strong> <span class="nota-s">{escape(elenco("gratis"))}</span></p>
 <p class="cifra">Only with some fares or as a paid extra at <strong>{len(E["altre"])}</strong> <span class="nota-s">{escape(elenco("altre"))}</span></p>
 <p class="cifra">Too big for the cabin allowances at <strong>{len(E["no"])}</strong> <span class="nota-s">{escape(elenco("no"))}</span></p>
-<p class="fonte">Calculated from the official pages of each airline, checked {periodo_bag()} (the date is beside each airline).</p>
+<p class="fonte">Calculated from the official pages of each airline, checked {periodo_bag()} (the date is beside each airline).{vecchie_bag()}</p>
 </div></section>
 {AVVISO_BAG}
 <h2>Airline by airline</h2>
@@ -3805,7 +3855,7 @@ def indice_bagagli():
         righe = "".join(f'<tr data-voce><td data-l="Airline"><a href="{rel}{BAG_BASE}/{C["slug"]}/"><strong>{escape(C["nome"])}</strong></a></td>'
                         f'<td data-l="Free: under the seat">{cella(C, "sotto", "tutte")}</td><td data-l="Free: overhead">{cella(C, "sopra", "tutte")}</td>'
                         f'<td data-l="Some fares or paid">{cella(C, "sopra", "alcune") if cella(C, "sopra", "alcune") != "–" else cella(C, "sotto", "alcune")}</td>'
-                        f'<td data-l="Source"><a href="{escape(next(iter(C["fonti"].values()))["url"])}" rel="noopener">official</a>, <span style="white-space:nowrap">{data_lunga(C["controllato_il"])}</span></td></tr>'
+                        f'<td data-l="Source"><a href="{escape(next(iter(C["fonti"].values()))["url"])}" rel="noopener">official</a>, <span style="white-space:nowrap">{data_lunga(C["controllato_il"])}</span>{nota_vecchio(C)}</td></tr>'
                         for C in sorted(gruppi[area], key=lambda x: x["nome"].lower()))
         tabelle.append(f'<h2>{escape(area)}</h2><div class="tab tab-b"><table><thead><tr><th>Airline</th><th>Free with every fare: under the seat</th><th>Free with every fare: overhead</th>'
                        f'<th>Only some fares or paid</th><th>Source</th></tr></thead><tbody id="lista-{area.split()[0].lower()}">{righe}</tbody></table></div>')
@@ -3829,7 +3879,7 @@ def indice_bagagli():
 <h2>Airlines not included (yet)</h2>
 <p>We only publish an airline when we can read its official page and the sizes on it. Not included (the date of each attempt is in the reason):</p>
 <ul>{esclusi}</ul>
-<p class="small">Official pages checked {periodo_bag()} (the date is beside each airline). Spotted a change? <a href="{rel}contact/?ref=cabin-bags">Tell us</a>.</p>
+<p class="small">Official pages checked {periodo_bag()} (the date is beside each airline).{vecchie_bag()} Spotted a change? <a href="{rel}contact/?ref=cabin-bags">Tell us</a>.</p>
 {f'<p class="altri-pass">{ico("bag")}<span>Taking the train instead? <a href="{rel}{TB_BASE}/">Luggage rules on European trains</a>: Eurostar, TGV INOUI, OUIGO, Avlo, Italo, Deutsche Bahn and more</span></p>' if TB else ""}
 {box_bagagli()}"""
     pagina(f"{BAG_BASE}/", f"Cabin Bag Size by Airline {ANNO}: Free & Paid ({len(COMPAGNIE)} Airlines)",
@@ -3895,7 +3945,7 @@ def pagina_ue():
 {cc("stato", "atto")}
 {fonte_ue(["oeil"])}
 <h2>The airlines on this site today</h2>
-<p>Today (sizes checked {periodo_bag()}), a 40 x 30 x 15 cm bag already fits the allowance included in every fare at {len(gia)} of the {len(COMPAGNIE)} airlines we list: {lista(gia)}. It does not fit a bag included in every fare at: {lista(non)}.</p>
+<p>With the sizes as we last checked them ({periodo_bag()}{vecchie_bag(breve=True)}), a 40 x 30 x 15 cm bag already fits the allowance included in every fare at {len(gia)} of the {len(COMPAGNIE)} airlines we list: {lista(gia)}. It does not fit a bag included in every fare at: {lista(non)}.</p>
 <p class="small">This is a size comparison, not a legal opinion. The regulation also accepts a personal item defined as a bag that “fits under the seat in front”, and it applies only to the flights covered by Regulation (EC) No 261/2004: we do not judge whether any airline's rules comply. Airlines may change their rules before 23 October 2027.</p>
 <p><a href="{rel}{BAG_BASE}/">Cabin bag size by airline</a> · <a href="{rel}{BAG_STRUMENTO}">Does my bag fit?</a></p>"""
     pagina(BAG_UE, f"EU Free Personal Item Rule: 40x30x15 cm from 23 October 2027",
@@ -6724,7 +6774,7 @@ def pagina_indice_big():
                      f'<small>{escape(a["citta"])}</small></td>'
                      f'<td data-l="How tickets go on sale">{escape(regola_breve_big(a))}</td>'
                      f'<td data-l="Next release">{prox_big([(x["data"], quando_big(x, a)) for x in ee if x["tipo"] == "uscita"], "") if e else "Every day (rolling)" if any(r["tipo"] == "anticipo" for r in a["uscite"]) else "No exact date published"}</td>'
-                     f'<td data-l="Next free day">{prox_big([(x["data"], giorno_lungo(x["data"])) for x in ee if x["tipo"] == "gratis"], "") if g else escape((a.get("gratis_testo") or {}).get("titolo") or "None")}</td>'
+                     f'<td data-l="Next free day">{prox_big([(x["data"], giorno_lungo(x["data"])) for x in ee if x["tipo"] == "gratis"], "") if g else escape((a.get("gratis_testo") or {}).get("titolo") or "No free day")}</td>'
                      f'<td data-l="Next closing day">{prox_big([(x["data"], giorno_lungo(x["data"])) for x in ee if x["tipo"] == "chiusura"], "") if c else "None on the official list"}'
                      f'{f" <small>({escape(chiusura_sett_big(a))})</small>" if chiusura_sett_big(a) else ""}</td>'
                      f'<td data-l="Official tickets"><a href="{escape(B["url"])}" rel="noopener">{escape(B["nome"])}</a></td>'
@@ -10369,10 +10419,9 @@ def home():
                          for A in AER["aeroporti"] + AER["nazionali"] if A["regola"] != "2l"], 7))
     biglietti = scelte([sk(url_big(x["slug"]), escape(x["nome"]), escape(x["citta"])) for x in BIG_ATT], 12) if BIG else ""
     nomi_srv = (", ".join(S["nome"] for S in SERVIZI_SRV[:-1]) + " and " + SERVIZI_SRV[-1]["nome"]) if SERVIZI_SRV else ""
-    servizi = scelte([sk(url_srv(S), f'Is {escape(S["nome"])} available in my country?', escape(S["titolo_fonte"])) for S in SERVIZI_SRV], 8)
-    servizi += scelte([sk(url_srv(S, c), f'{escape(S["nome"])} in {escape(frase_srv(c))}', escape(breve_srv(S, c))) for S in SERVIZI_SRV for c in pagine_srv(S)
-                       # 5/12/2026: in home niente schede «Coming soon» (dicono solo che il servizio non c'è ancora); le pagine restano
-                       if stato_srv(S, c)[0] != "in_arrivo"], 4)
+    # 6/12/2026 (audit prima della revisione AdSense): in home nessuna scheda servizio × Paese (pagine di 15-20 parole proprie); al loro
+    # posto le pagine dei servizi (indici con la tabella di tutti i Paesi), fino a 12, le più visitate per prime
+    servizi = scelte([sk(url_srv(S), f'Is {escape(S["nome"])} available in my country?', escape(S["titolo_fonte"])) for S in SERVIZI_SRV], 12)
     ingresso = fisse(
         [sk("passport-validity/", "British passport validity by destination", f"{len(PAESI)} destinations, a date checker for {auto} of them")]
         + [sk(f'{ESTERI[k]["base"]}/', f'{ESTERI[k]["agg"]} passport: entry rules by destination', f"{len(VOCI[k])} destinations in one table") for k in ESTERI if VOCI[k]]
@@ -10496,9 +10545,9 @@ def about():
 {about_esteri(rel)}
 {about_it(rel)}
 <h2>Liquids rules</h2>
-<p>Each airport's official security page, last read by us on {data_lunga(AER['controllato_il'])} (the date is shown on each page). Some airport sites block simple automated requests or load their text with JavaScript: we read those in a browser and say so on the page. Spanish airports use the general hand-luggage page of Aena, which runs Spain's public airports (it lists no airport- or lane-specific exceptions, and it does not say that it applies at every airport: each Spanish airport page says so); Hong Kong uses the Civil Aviation Department page; the US and Canada each have one national rule (TSA, CATSA). See the full list and the airports we left out on the <a href="{rel}liquids/">liquids page</a>.</p>
+<p>Each airport's official security page; the date we last read it is in each row of the <a href="{rel}liquids/">liquids table</a> and on each page. Some airport sites block simple automated requests or load their text with JavaScript. Until November 2026 we read those in a browser and said so on the page; since 6 December 2026 we only use a plain reader, so when such a page does not open, the row keeps the date of its last reading and, once that date is more than {GIORNI_DATO_FRESCO} days old, says that it was not re-checked. Spanish airports use the general hand-luggage page of Aena, which runs Spain's public airports (it lists no airport- or lane-specific exceptions, and it does not say that it applies at every airport: each Spanish airport page says so); Hong Kong uses the Civil Aviation Department page; the US and Canada each have one national rule (TSA, CATSA). See the full list and the airports we left out on the <a href="{rel}liquids/">liquids page</a>.</p>
 <h2>Cabin bag sizes</h2>
-<p>Each airline's official baggage page, last read by us {periodo_bag()} (the date and the link are on each airline page). Most airline sites need JavaScript or block simple automated requests, so we read them in a browser. Every size is quoted word for word; the short labels (“Free with every fare”, “Only with some fares, cabins or as a paid extra”) and the conversions marked “≈” are ours. An airline is included only if its official page shows the sizes; the airlines we left out and why are listed on the <a href="{rel}cabin-bags/">cabin bags page</a>. The bag checker compares the sides sorted from longest to shortest; airlines may measure differently, and their rule decides. The <a href="{rel}cabin-bags/eu-personal-item-rule/">EU personal item page</a> quotes Regulation (EU) 2026/2202 (EUR-Lex), the European Parliament's Legislative Observatory and the European Commission.</p>
+<p>Each airline's official baggage page, last read by us {periodo_bag()} (the date and the link are on each airline page). Most airline sites need JavaScript or block simple automated requests. Until November 2026 we read them in a browser; since 6 December 2026 we only use a plain reader, so an airline whose page does not open keeps the date of its last reading, and the tables say when a date is more than {GIORNI_DATO_FRESCO} days old. Every size is quoted word for word; the short labels (“Free with every fare”, “Only with some fares, cabins or as a paid extra”) and the conversions marked “≈” are ours. An airline is included only if its official page shows the sizes; the airlines we left out and why are listed on the <a href="{rel}cabin-bags/">cabin bags page</a>. The bag checker compares the sides sorted from longest to shortest; airlines may measure differently, and their rule decides. The <a href="{rel}cabin-bags/eu-personal-item-rule/">EU personal item page</a> quotes Regulation (EU) 2026/2202 (EUR-Lex), the European Parliament's Legislative Observatory and the European Commission.</p>
 {about_srv(rel)}
 {about_pat(rel)}
 {about_ped(rel)}
@@ -10928,7 +10977,9 @@ def recupero():
 
     # 1) home: le pagine indicizzabili con più visite
     #    (26/11/2026: solo pagine che passano il cancello della pubblicità; una pagina debole rientra da sola quando viene arricchita)
-    top = [u for u in ordine if u not in SOTTO_CANCELLO][:N_USATE_HOME]
+    #    (6/12/2026: mai una pagina servizio × Paese «available-in/<servizio>/<paese>/»; con la soglia a 200 restano le pagine piene)
+    top = [u for u in ordine if u not in SOTTO_CANCELLO and u not in SENZA_SCRIPT_SOMIGLIANZA
+           and not (u.startswith(f"{SRV_BASE}/") and u.count("/") == 3)][:N_USATE_HOME]
     if top:
         h = pagine[""]
         assert h.count(SEGNO_USATE) == 1

@@ -24,8 +24,22 @@
 "tutte_le_pagine": 1359,
 "pagine_che_restano": 1042
 },
-"con_301": 661,
+"con_301": 666,
 "senza_regola_404": 948,
+"aggiunte_2026_12_06": {
+"deciso_il": "2026-12-06",
+"regola": "pagine «available-in/<servizio>/<paese>/» con meno di 3 visite in 28 giorni (GoatCounter, dominio nuovo + netlify.app, 2026-11-08 / 2026-12-05): 301 all'indice del servizio, che tiene la tabella completa dei Paesi",
+"pagine_misurate": 39,
+"restano": 34,
+"unite": [
+"available-in/apple-pay/botswana/",
+"available-in/starlink/angola/",
+"available-in/starlink/bangladesh/",
+"available-in/youtube-premium/armenia/",
+"available-in/youtube-premium/turkey/"
+],
+"visite_perse_28_giorni": 4
+},
 "rimosse": {
 "australian-passport/albania/": {
 "a": null,
@@ -1453,6 +1467,14 @@
 "proprie": 8,
 "somiglianza": 0.699
 },
+"available-in/apple-pay/botswana/": {
+"a": "available-in/apple-pay/",
+"motivo": "pagina servizio × Paese unita all'indice del servizio il 6/12/2026 (meno di 3 visite in 28 giorni, 2026-11-08 / 2026-12-05; la riga del Paese resta nella tabella dell'indice)",
+"visite": 0,
+"visite_28_giorni": 0,
+"era_in_indice": true,
+"proprie": 8
+},
 "available-in/apple-pay/canada/": {
 "a": "available-in/apple-pay/",
 "motivo": "debole",
@@ -2427,6 +2449,14 @@
 "proprie": 27,
 "somiglianza": 0.698
 },
+"available-in/starlink/angola/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese unita all'indice del servizio il 6/12/2026 (meno di 3 visite in 28 giorni, 2026-11-08 / 2026-12-05; la riga del Paese resta nella tabella dell'indice)",
+"visite": 2,
+"visite_28_giorni": 2,
+"era_in_indice": true,
+"proprie": 15
+},
 "available-in/starlink/anguilla/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -2488,6 +2518,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/bangladesh/": {
+"a": "available-in/starlink/",
+"motivo": "pagina servizio × Paese unita all'indice del servizio il 6/12/2026 (meno di 3 visite in 28 giorni, 2026-11-08 / 2026-12-05; la riga del Paese resta nella tabella dell'indice)",
+"visite": 2,
+"visite_28_giorni": 2,
+"era_in_indice": true,
+"proprie": 7
 },
 "available-in/starlink/barbados/": {
 "a": null,
@@ -4201,6 +4239,14 @@
 "proprie": 30,
 "somiglianza": 0.773
 },
+"available-in/youtube-premium/armenia/": {
+"a": "available-in/youtube-premium/",
+"motivo": "pagina servizio × Paese unita all'indice del servizio il 6/12/2026 (meno di 3 visite in 28 giorni, 2026-11-08 / 2026-12-05; la riga del Paese resta nella tabella dell'indice)",
+"visite": 0,
+"visite_28_giorni": 0,
+"era_in_indice": true,
+"proprie": 15
+},
 "available-in/youtube-premium/bahamas/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -4336,6 +4382,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/youtube-premium/turkey/": {
+"a": "available-in/youtube-premium/",
+"motivo": "pagina servizio × Paese unita all'indice del servizio il 6/12/2026 (meno di 3 visite in 28 giorni, 2026-11-08 / 2026-12-05; la riga del Paese resta nella tabella dell'indice)",
+"visite": 0,
+"visite_28_giorni": 0,
+"era_in_indice": true,
+"proprie": 5
 },
 "available-in/youtube-premium/united-arab-emirates/": {
 "a": null,
@@ -8655,7 +8709,9 @@
 "visite": 0,
 "era_in_indice": true,
 "proprie": 67,
-"somiglianza": 0.54
+"somiglianza": 0.54,
+"nota_2026_12_06": "la pagina ufficiale della sicurezza (cardiff-airport.com/airport-security-cwl/) non c'è più: rimanda alla home del sito nuovo info.cardiff-airport.com, che non ha una pagina sulla sicurezza né frasi sui liquidi. Nessuna fonte ufficiale viva: la pagina resta unita all'indice liquids/ (301 dal 5/12, su tutti e due gli host); la riga dell'indice tiene la data del 21/10/2026 con la nota «Not re-checked since». Visite perse: 0 negli ultimi 28 giorni (2026-11-08 / 2026-12-05), 0 dal 17/10.",
+"visite_28_giorni": 0
 },
 "liquids/chania/": {
 "a": "liquids/",

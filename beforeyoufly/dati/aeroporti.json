@@ -45,8 +45,8 @@
    "titolo_fonte": "London Gatwick – Security",
    "lettura": "diretta",
    "controllato_il": "2026-10-10",
-   "ultimo_tentativo_fallito": "2026-11-28",
-   "ultimo_errore": "richiesta semplice: 403, pagina di verifica Cloudflare; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib) il 6/12: 403, pagina di verifica Cloudflare («Just a moment...»); pagina non letta, da leggere a mano"
   },
   {
    "slug": "edinburgh",
@@ -70,8 +70,8 @@
    "titolo_fonte": "Edinburgh Airport – Liquids, food items and electricals",
    "lettura": "browser",
    "controllato_il": "2026-10-10",
-   "ultimo_tentativo_fallito": "2026-11-28",
-   "ultimo_errore": "richiesta semplice: 403, pagina di verifica Cloudflare; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib) il 6/12: 403, pagina di verifica Cloudflare («Just a moment...»); pagina non letta, da leggere a mano"
   },
   {
    "slug": "bristol",
@@ -337,8 +337,8 @@
    "titolo_fonte": "Aeroporti di Roma – Fiumicino security checks",
    "lettura": "browser",
    "controllato_il": "2026-10-10",
-   "ultimo_tentativo_fallito": "2026-11-28",
-   "ultimo_errore": "richiesta semplice: risposta 202 vuota (blocco dei programmi automatici); pagina non letta, da leggere a mano",
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib) il 6/12: risposta 202 con controllo anti-robot («verify that you're not a robot»); pagina non letta, da leggere a mano",
    "risposta": "Yes, with exceptions"
   },
   {
@@ -925,7 +925,9 @@
    "url": "https://www.aia.gr/en/traveller/procedures/security-airport",
    "titolo_fonte": "Athens International Airport – Security",
    "lettura": "browser",
-   "controllato_il": "2026-10-17"
+   "controllato_il": "2026-10-17",
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib) il 6/12: 403, pagina di verifica Cloudflare («Just a moment...»); pagina non letta, da leggere a mano"
   },
   {
    "slug": "malta",
@@ -1353,7 +1355,9 @@
    "url": "https://cardiff-airport.com/airport-security-cwl/",
    "titolo_fonte": "Cardiff Airport – Airport Security",
    "lettura": "browser",
-   "controllato_il": "2026-10-21"
+   "controllato_il": "2026-10-21",
+   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_errore": "richiesta semplice (urllib) il 6/12: airport-security-cwl/ rimanda a info.cardiff-airport.com/home (sito in rifacimento); nessuna pagina sulla sicurezza né frase sui liquidi nella home e nella sitemap nuova; da leggere a mano / decidere"
   },
   {
    "slug": "southampton",

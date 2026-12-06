@@ -2,12 +2,12 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultimo cambio del testo principale, impronta, data del dato se la pagina ne ha una]. Seme del 25-26/11/2026 da git e dalle date dei dati (raccolta/lastmod_seme.py). Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-05",
-"4ec35b1c1996b4ab794e"
+"2026-12-06",
+"b14c4e15044c5d459830"
 ],
 "about/": [
-"2026-12-05",
-"1418eed15119ab6cb8c9"
+"2026-12-06",
+"8291fa8966667f121e72"
 ],
 "australian-passport/": [
 "2026-12-05",
@@ -25,12 +25,7 @@
 ],
 "available-in/apple-pay/": [
 "2026-12-03",
-"a9b7af73d4658b164df7",
-"2026-12-02"
-],
-"available-in/apple-pay/botswana/": [
-"2026-10-28",
-"de0519563391f8f481fa",
+"0f61ddb0c5539a8439fb",
 "2026-12-02"
 ],
 "available-in/apple-pay/malaysia/": [
@@ -85,7 +80,7 @@
 ],
 "available-in/starlink/": [
 "2026-12-02",
-"6221afd4df69f1560a3f",
+"67da54b4c0bbdb6d2a9b",
 "2026-12-02"
 ],
 "available-in/starlink/afghanistan/": [
@@ -98,19 +93,9 @@
 "f656bac021f6384ab821",
 "2026-12-02"
 ],
-"available-in/starlink/angola/": [
-"2026-10-28",
-"423c7c4cd4167f854e57",
-"2026-12-02"
-],
 "available-in/starlink/aruba/": [
 "2026-11-12",
 "094d1dea29ccaaa286fe",
-"2026-12-02"
-],
-"available-in/starlink/bangladesh/": [
-"2026-10-28",
-"f3c20937213402ebfe0c",
 "2026-12-02"
 ],
 "available-in/starlink/british-virgin-islands/": [
@@ -255,22 +240,12 @@
 ],
 "available-in/youtube-premium/": [
 "2026-12-05",
-"42694f2d1913ecab0427",
-"2026-11-25"
-],
-"available-in/youtube-premium/armenia/": [
-"2026-10-28",
-"52dfd73bcb06e7e89f22",
+"2dd993ec39976bf51d95",
 "2026-11-25"
 ],
 "available-in/youtube-premium/china/": [
 "2026-10-28",
 "4f0f01470b2b63faa52b",
-"2026-11-25"
-],
-"available-in/youtube-premium/turkey/": [
-"2026-10-28",
-"ba4769567c9cd4f266f0",
 "2026-11-25"
 ],
 "blue-badge-abroad/": [
@@ -310,7 +285,7 @@
 ],
 "cabin-bags/": [
 "2026-12-03",
-"1c14736d35906b7fd327"
+"e5d093251fdf7060adca"
 ],
 "cabin-bags/air-canada/": [
 "2026-11-04",
@@ -343,17 +318,17 @@
 ],
 "cabin-bags/easyjet/": [
 "2026-11-04",
-"2ada90992e2102cca813",
-"2026-11-04"
+"62d8a93b94e5bc2f6a6f",
+"2026-12-06"
 ],
 "cabin-bags/eu-personal-item-rule/": [
 "2026-12-03",
-"5725bf4685f3319c7185"
+"3a8a4501984fc0ab5ba9"
 ],
 "cabin-bags/frontier/": [
-"2026-11-04",
-"1436318f0e6f4fdde66b",
-"2026-11-04"
+"2026-12-06",
+"c08b142f768dc73a7f1a",
+"2026-12-06"
 ],
 "cabin-bags/jet2/": [
 "2026-11-04",
@@ -362,13 +337,13 @@
 ],
 "cabin-bags/jetblue/": [
 "2026-11-04",
-"9134b135e3fe2098bef3",
-"2026-11-04"
+"b798dc254809e2df098a",
+"2026-12-06"
 ],
 "cabin-bags/jetstar/": [
 "2026-11-19",
-"e6b7c33188031240e89a",
-"2026-11-19"
+"02e538230e48c0f7051a",
+"2026-12-06"
 ],
 "cabin-bags/power-banks/": [
 "2026-11-20",
@@ -391,8 +366,8 @@
 ],
 "cabin-bags/westjet/": [
 "2026-12-03",
-"f143eb4c5785cb962096",
-"2026-12-03"
+"abe105591fcd671a30a0",
+"2026-12-06"
 ],
 "cabin-bags/wizz-air/": [
 "2026-11-04",
@@ -592,7 +567,7 @@
 ],
 "liquids/": [
 "2026-11-05",
-"cc66cb8c942116e3785a",
+"f58cc76ed3d5b81311ed",
 "2026-11-27"
 ],
 "liquids/alicante/": [
@@ -875,7 +850,7 @@
 ],
 "ticket-release-dates/": [
 "2026-12-06",
-"5536595b20a2d857298f",
+"52ab6df88c81871394a7",
 "2026-11-14"
 ],
 "ticket-release-dates/9-11-memorial-museum/": [
