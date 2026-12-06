@@ -139,9 +139,9 @@ Uso (dalla radice del repository, dopo python3 visaincome/genera.py):
     (visite misurate, prime 3 destinazioni per nazionalità, occupazioni H-1B delle ricerche salvate, India e Nigeria, Stati nominati nei
     suggerimenti generali) e uguale a quello di genera.py; ogni pagina fuori indice ha "noindex, follow", nessun canonical, nessuno script
     AdSense (c'è il segno di monetizzazione.py), non è in sitemap ed è linkata da almeno una pagina in indice; ogni altra pagina (tranne la
-    404) è in sitemap con il suo canonical e senza noindex; AdSense manca solo sotto le 110 parole proprie (26/11/2026: gruppi di 5 parole che non stanno in 3 o più pagine) e su privacy.html e contact/;
+    404) è in sitemap con il suo canonical e senza noindex; AdSense manca solo sotto le 200 parole proprie (110 fino al 6/12/2026) (26/11/2026: gruppi di 5 parole che non stanno in 3 o più pagine) e su privacy.html e contact/;
     la misura è rifatta da cancello_indipendente() con codice proprio (non con le funzioni di genera.py): errore se lo script sta su una
-    pagina sotto le 110 parole uniche, se una pagina in indice sotto la soglia ha un link di affiliazione o sponsorizzato, se lo script
+    pagina sotto le 200 parole uniche, se una pagina in indice sotto la soglia ha un link di affiliazione o sponsorizzato, se lo script
     sta su privacy o contact, se la home è senza script; il blocco «Most used pages» della home non linka pagine sotto il cancello (42); nessuna pagina dell'esperimento A/B,
     nessun indice, hub o pagina con visite è fuori indice; About dice chi gestisce il sito e come si paga, Contact spiega cosa scrivere.
     Dal 5/12/2026: nessuna pagina fuori indice resta online (una pagina «in scala» che la regola terrebbe fuori o è tolta dal sito, o è
@@ -193,7 +193,7 @@ Uso (dalla radice del repository, dopo python3 visaincome/genera.py):
     ha un 301 in sito/_redirects (due righe: vecchio host netlify.app in un salto, e dominio) verso una pagina che esiste ed è in indice,
     con l'ancora presente, oppure nessuna regola (404: Netlify non ha il 410 nelle regole di rinvio), e la scelta è rifatta qui (301 se
     1+ visite dal 17/10, o vecchio indirizzo noto, o in indice fino al 4/12, o pagina unita a un indice); sitemap = pagine in indice =
-    tutte le pagine tranne la 404; sitemap dei vecchi indirizzi solo con pagine che esistono; nessuno script AdSense sotto 110 parole
+    tutte le pagine tranne la 404; sitemap dei vecchi indirizzi solo con pagine che esistono; nessuno script AdSense sotto 200 parole
     proprie fuori dalle citazioni, o con somiglianza ≥ 0,6 con un'altra pagina della sezione, o sulle pagine rientrate in indice;
     esperimento delle citazioni chiuso, con il formato sulle 72 pagine.
     I controlli delle sezioni tolgono le pagine dell'elenco dalle pagine attese (TOLTE_V, tolta()) e non chiedono i link verso di loro.
@@ -3037,6 +3037,18 @@ def controlla_it(online=True):
             if "window.CALC_IT=C" not in t:
                 errori.append(f"Italia: script del calcolatore mancante in {percorso}")
     base_ps = L["ps_marca"] + L["ps_poste"] + L["ps_documento"]
+    # 6/12/2026: nessuna scadenza già passata presentata come aperta (termine dei visti 2026/27, stato «Open», «have until»)
+    from datetime import date as _oggi_d, datetime as _dt
+    ora = max(D["letto_il"], _oggi_d.today().isoformat())
+    for k_, (t_, main_, testo_, lead_, _) in P.items():
+        if L["visto_scadenza"] < ora and f"must reach the consulate by {G.data_lunga(L['visto_scadenza'])}" in testo_:
+            errori.append(f"Italia: study-in-italy/{k_}: termine dei visti del {L['visto_scadenza']} già passato presentato come aperto")
+        for d_ in re.findall(r"(\d{1,2} [A-Z][a-z]+ 20\d\d)(?:, [^<]*)? <span class=\"stato vigore\">Open</span>", main_):
+            if _dt.strptime(d_, "%d %B %Y").date().isoformat() < ora:
+                errori.append(f"Italia: study-in-italy/{k_}: scadenza del {d_} già passata segnata «Open»")
+        for d_ in re.findall(r"have until (\d{1,2} [A-Z][a-z]+ 20\d\d)", testo_):
+            if _dt.strptime(d_, "%d %B %Y").date().isoformat() < ora:
+                errori.append(f"Italia: study-in-italy/{k_}: «have until {d_}» con la data già passata")
     if "" in P:
         t, main, testo, lead, _ = P[""]
         for x in (e_(L["mezzi"]), e_(L["dsu_fs"]), e_(L["isee_max"]), e_(L["ispe_max"]), G.data_lunga(L["visto_scadenza"]), e_(round(base_ps + L["ps_contributo_1"], 2))):
@@ -6231,7 +6243,8 @@ def controlla_grow(online=True):
 # codice proprio, senza nessuna funzione, espressione regolare o costante di genera.py, come il punto 33 di Before You Fly e
 # controlli_cancello() di EsameB1. Soglia, gruppo, pagine di servizio e indirizzo dello script sono scritti qui: se genera.py cambia
 # i suoi, i due file non coincidono più e il controllo 34 fallisce.
-SOGLIA_PAROLE_UNICHE = 110            # sotto questa soglia: niente script AdSense e niente link di affiliazione
+SOGLIA_PAROLE_UNICHE = 200            # sotto questa soglia: niente script AdSense e niente link di affiliazione (6/12/2026: era 110)
+SOGLIA_MINIMA_ADSENSE = 200           # 6/12/2026: la soglia non può più scendere sotto 200 (stessa regola di EsameB1, PagaCCNL e Payroll)
 GRUPPO_UNICHE, PAGINE_COMUNI = 5, 3   # un gruppo di 5 parole di fila è «comune» se sta in almeno 3 pagine del sito
 SERVIZIO_SENZA_ADS = ("privacy.html", "contact/")
 SOGLIA_SOMIGLIANZA = 0.6              # 5/12/2026: da qui in su (con un'altra pagina in indice della sezione) niente script e niente affiliazioni
@@ -6352,12 +6365,17 @@ def cancello_indipendente():
                 link = [h for h in re.findall(r'<a\b[^>]*\bhref="([^"]+)"', t) if h.startswith("http") and G.MON.dominio_ammesso(h)]
                 if link or re.search(r'(?i)<a\b[^>]*\brel="[^"]*\bsponsored\b', t) or 'class="card aff-r"' in t or "aff-tag" in t[t.find("<main"):]:
                     errori.append(f"34 (cancello): {p or 'home'}: link o riquadro di affiliazione con {uniche[p]} parole uniche ({link[:1]})")
+    # 6/12/2026 (controllo dal vivo prima della revisione AdSense): ogni pagina, anche /es/ e /pt/, ha il link About nel piè di pagina
+    for p, t in testi.items():
+        pie = t.split("<footer>", 1)
+        if len(pie) < 2 or not re.search(r'<a href="(?:\./|/|(?:\.\./)*)about/"', pie[1]):   # «/about/» nella 404
+            errori.append(f"34 (cancello): {p or 'home'}: piè di pagina senza il link About")
     if "" not in testi or JS_ADSENSE not in testi[""][:testi[""].find("</head>")]:
         errori.append("34 (cancello): la home non ha lo script AdSense")
     if (G.MIN_PAROLE_PROPRIE_ADSENSE, G.GRUPPO_PAROLE_PROPRIE, G.PAGINE_GRUPPO_COMUNE, tuple(sorted(G.SENZA_PUBBLICITA))) != \
-            (SOGLIA_PAROLE_UNICHE, GRUPPO_UNICHE, PAGINE_COMUNI, tuple(sorted(SERVIZIO_SENZA_ADS))) or SOGLIA_PAROLE_UNICHE < 100 \
+            (SOGLIA_PAROLE_UNICHE, GRUPPO_UNICHE, PAGINE_COMUNI, tuple(sorted(SERVIZIO_SENZA_ADS))) or SOGLIA_PAROLE_UNICHE < SOGLIA_MINIMA_ADSENSE \
             or G.MAX_SOMIGLIANZA_ADSENSE != SOGLIA_SOMIGLIANZA or SOGLIA_SOMIGLIANZA > 0.6:
-        errori.append("34 (cancello): soglia, gruppo o pagine di servizio di genera.py diversi da quelli scritti in verifica.py (o soglia sotto 100)")
+        errori.append(f"34 (cancello): soglia, gruppo o pagine di servizio di genera.py diversi da quelli scritti in verifica.py (o soglia sotto {SOGLIA_MINIMA_ADSENSE}, o somiglianza sopra 0.6)")
     _CANCELLO["esito"] = (errori, uniche, sotto)
     return _CANCELLO["esito"]
 
@@ -7042,7 +7060,7 @@ def controlla_stessa_naz_lastmod():
         t = re.sub(r"<!--(stessa-naz|piu-usate)-->.*?<!--/\1-->", "", t, flags=re.S)
         t = re.sub(r'<time class="agg-t" datetime="[^"]*">[^<]*</time>', "", t)
         t = re.sub(r'"dateModified":\s*"[^"]*"', "", t)
-        t = r_data_es.sub(r"\1§", r_data.sub(r"\1§", t))
+        t = G.senza_date_lettura(t)   # 6/12/2026: le stesse date di lettura che genera.py toglie dall'impronta (anche la colonna «Source»)
         pezzi = [re.search(r"<title>(.*?)</title>", t, re.S), re.search(r'<meta name="description" content="(.*?)">', t, re.S),
                  re.search(r'<main id="main">(.*?)</main>', t, re.S)]
         return "\n".join(m.group(1) if m else "" for m in pezzi) + "\n".join(re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S))
@@ -7222,7 +7240,7 @@ def controlla_rimozione():
        (dati/vecchi_indirizzi.json), o era in indice fino al 4/12 (dati/sfoltimento_congelato.json), o è unita a un indice; altrimenti 404;
     d) sitemap = pagine in indice = tutte le pagine HTML tranne la 404 (nessun'altra pagina noindex); sitemap dei vecchi indirizzi solo
        con pagine che esistono; la regola generale del vecchio host resta in netlify.toml;
-    e) nessuno script AdSense su pagine con meno di 110 parole proprie fuori dalle citazioni, o simili (≥ 0,6) a un'altra pagina della
+    e) nessuno script AdSense su pagine con meno di 200 parole proprie fuori dalle citazioni, o simili (≥ 0,6) a un'altra pagina della
        sezione, o rientrate in indice (misura del cancello indipendente del controllo 34);
     f) pagine rientrate: fuori indice prima, con almeno 3 visite, ora in indice; pagine unite: solo cerimonie australiane e test d'inglese;
     g) esperimento delle citazioni chiuso (il formato su tutte le 72 pagine è nel controllo 25).

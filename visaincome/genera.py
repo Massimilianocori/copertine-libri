@@ -1060,7 +1060,9 @@ def entro(varianti, limite):
 # Nessun elenco a mano: una pagina nuova segue la regola da sola. A mano c'è solo SENZA_PUBBLICITA, per le pagine di servizio
 # (punto 5 dell'audit: niente annunci sulle pagine che non sono di contenuto, a prescindere dalle parole).
 # Lo script sta nel <head>: non entra in impronta_contenuto(), quindi toglierlo non sposta il lastmod.
-MIN_PAROLE_PROPRIE_ADSENSE = 110
+# 6/12/2026 (controllo dal vivo prima della revisione AdSense del 10/12): soglia portata da 110 a 200, la stessa di EsameB1, PagaCCNL
+# e Payroll. La regola della somiglianza (MAX_SOMIGLIANZA_ADSENSE, più sotto) resta. verifica.py (34) rifiuta una soglia sotto 200.
+MIN_PAROLE_PROPRIE_ADSENSE = 200
 GRUPPO_PAROLE_PROPRIE, PAGINE_GRUPPO_COMUNE = 5, 3
 SENZA_PUBBLICITA = {"privacy.html", "contact/"}   # contact/ era già senza script con la vecchia soglia delle 400 parole: resta così
 _RE_NON_TESTO = re.compile(r"<(script|style|svg|select)\b.*?</\1>", re.S | re.I)
@@ -1639,9 +1641,13 @@ _MESI_EN = "January|February|March|April|May|June|July|August|September|October|
 _RE_DATA_LETTURA = re.compile(r"\b((?:[Dd]ownloaded|[Rr]ead|[Cc]hecked|[Vv]erified)(?: on)? )\d{1,2} (?:" + _MESI_EN + r") \d{4}\b")
 _RE_DATA_LETTURA_ES = re.compile(r"\b((?:[Ll]e[ií]d[oa]s?|[Ll]id[oa]s?|[Cc]onsultad[oa]s?|[Dd]escargad[oa]s?|[Dd]escarregad[oa]s?) (?:el|em) )"
                                  r"\d{1,2} de [a-zç]+ de \d{4}\b")
+# 6/12/2026: anche la colonna «Source» delle tabelle di confronto (digital-nomad-visa-income-requirements/, work-visa-salary-thresholds/,
+# country/<paese>/) scrive la data di lettura (controllato_il) dopo il link: «official</a>, 6 December 2026». Rileggere i programmi spostava il lastmod.
+_RE_DATA_LETTURA_TAB = re.compile(r'(rel="noopener">official</a>, )\d{1,2} (?:' + _MESI_EN + r") \d{4}\b")
 
 
 def senza_date_lettura(testo):
+    testo = _RE_DATA_LETTURA_TAB.sub(r"\1§", testo)
     return _RE_DATA_LETTURA_ES.sub(r"\1§", _RE_DATA_LETTURA.sub(r"\1§", testo))
 
 
@@ -9070,6 +9076,10 @@ ENTI_IT = SI["enti"]
 NON_LETTI_IT = SI["non_letti"]
 POVERI_IT = SI["poveri"]
 LETTO_IT = SI["letto_il"]
+# 6/12/2026 (controllo dal vivo prima della revisione AdSense): una scadenza già passata il giorno della generazione non si presenta più come
+# aperta. ORA_IT = il più recente fra la lettura e oggi: decide «Open/Closed», «have/had» e il testo del termine dei visti (30/11/2026 per il
+# 2026/27; per il 2027/28 la stessa circolare dice 31/10/2027, letture visto_scadenza e visto_scadenza_27).
+ORA_IT = max(LETTO_IT, OGGI.isoformat())
 CAMBI_IT = SI["cambi_bdi"]["anni"]
 _SWI = AFFILIATI.get("_safetywing_italia", {})
 URL_SW_IT = _SWI.get("url", "")
@@ -9166,8 +9176,29 @@ def fs_testo(E):
     return eur(fs)
 
 
+def visto_chiuso_it():
+    """True quando il termine dei visti 2026/27 (lauree e AFAM) è già passato il giorno della generazione."""
+    return LIT["visto_scadenza"] < ORA_IT
+
+
+def termine_visto_it(con_anno):
+    """Frase sul termine della domanda di visto: aperto (2026/27, e 2027/28 tra parentesi se con_anno) o chiuso (2027/28 dalla stessa circolare)."""
+    if visto_chiuso_it():
+        return (f"the 2026/27 window for visa applications closed on {data_lunga(LIT['visto_scadenza'])}; for 2027/28 the same procedures say the "
+                f"application must reach the consulate by {data_lunga(LIT['visto_scadenza_27'])}")
+    return (f"the {'' if con_anno else '2026/27 '}visa application must reach the consulate by {data_lunga(LIT['visto_scadenza'])}"
+            + (f" (for 2027/28, by {data_lunga(LIT['visto_scadenza_27'])})" if con_anno else ""))
+
+
+def kpi_visto_it(etichetta):
+    if visto_chiuso_it():
+        return (f"<div><b>{data_lunga(LIT['visto_scadenza_27'])}</b><span>{etichetta}, 2027/28 bachelor's and master's degree courses "
+                f"(2026/27 closed on {data_lunga(LIT['visto_scadenza'])})</span></div>")
+    return f"<div><b>{data_lunga(LIT['visto_scadenza'])}</b><span>{etichetta}, 2026/27 bachelor's and master's degree courses</span></div>"
+
+
 def stato_scad(d):
-    return '<span class="stato sospesa">Closed</span>' if d < LETTO_IT else '<span class="stato vigore">Open</span>'
+    return '<span class="stato sospesa">Closed</span>' if d < ORA_IT else '<span class="stato vigore">Open</span>'
 
 
 AVVISO_IT = ('<p class="avviso"><strong>Not legal or immigration advice.</strong> This page reports what the Italian ministries and the regional '
@@ -9390,7 +9421,7 @@ def pagina_it_indice():
 <div class="s-top">{ico("passport")}<span>Study in Italy</span><span>read on {data_lunga(LETTO_IT)}</span></div>
 <div class="s-body">
 <p class="cifra"><span class="c-lab">Funds for the student visa, a year</span><span class="sr">: </span><strong>{eur(LIT["mezzi"])}</strong></p>
-<div class="kpi"><div><b>{eur(LIT["dsu_fs"])}</b><span>minimum DSU scholarship, off-campus student</span></div><div><b>{eur(LIT["isee_max"])}</b><span>highest ISEE limit allowed</span></div><div><b>{eur(LIT["ispe_max"])}</b><span>highest ISPE limit allowed</span></div><div><b>{data_lunga(LIT["visto_scadenza"])}</b><span>last day for visa applications, 2026/27 bachelor's and master's degree courses</span></div></div>
+<div class="kpi"><div><b>{eur(LIT["dsu_fs"])}</b><span>minimum DSU scholarship, off-campus student</span></div><div><b>{eur(LIT["isee_max"])}</b><span>highest ISEE limit allowed</span></div><div><b>{eur(LIT["ispe_max"])}</b><span>highest ISPE limit allowed</span></div>{kpi_visto_it("last day for visa applications")}</div>
 {fonte_it_p(("circolare", "dd175", "dd176"))}
 </div></section>
 {AVVISO_IT}
@@ -9401,7 +9432,7 @@ def pagina_it_indice():
 {tabella_enti_it("")}
 <p class="fonte">Source: the official call linked in each row, read on {data_lunga(LETTO_IT)}. Amounts are for the general case in the first year: STEM courses for women, students with disabilities and later years have other amounts in the calls.</p>
 <h2 id="visa">The visa: money, deadline and permit</h2>
-<p>The procedures for 2026/27 and 2027/28 set the funds at {eur(LIT["mezzi"])} a year, from legal and traceable sources, preferably your own or a relative's up to the fourth degree. A DSU scholarship counts only once it has been awarded. For bachelor's and master's degree courses (laurea, laurea magistrale, single-cycle) and AFAM academic diplomas, the visa application must reach the consulate by {data_lunga(LIT["visto_scadenza"])} (for 2027/28, by {data_lunga(LIT["visto_scadenza_27"])}); universities can set an earlier date, and other courses (university Master, PhD, Erasmus, single courses, foundation) have no fixed date but not after classes start. Within {LIT["permesso_giorni"]} working days of arrival you apply for the residence permit, which costs {eur(round(LIT["ps_marca"] + LIT["ps_poste"] + LIT["ps_documento"] + LIT["ps_contributo_1"], 2))} for up to one year.</p>
+<p>The procedures for 2026/27 and 2027/28 set the funds at {eur(LIT["mezzi"])} a year, from legal and traceable sources, preferably your own or a relative's up to the fourth degree. A DSU scholarship counts only once it has been awarded. For bachelor's and master's degree courses (laurea, laurea magistrale, single-cycle) and AFAM academic diplomas, {termine_visto_it(True)}; universities can set an earlier date, and other courses (university Master, PhD, Erasmus, single courses, foundation) have no fixed date but not after classes start. Within {LIT["permesso_giorni"]} working days of arrival you apply for the residence permit, which costs {eur(round(LIT["ps_marca"] + LIT["ps_poste"] + LIT["ps_documento"] + LIT["ps_contributo_1"], 2))} for up to one year.</p>
 {fonte_it_p(("circolare", "poste", "polizia"))}
 <p><a href="student-visa-funds/">Visa funds in your currency and the permit costs</a> · <a href="health-insurance/">Health insurance: SSN or a policy</a></p>
 <h2 id="isee">Income abroad: the ISEE parificato</h2>
@@ -9438,12 +9469,12 @@ def pagina_it_mezzi():
          f"{LIT['rinnovo_giorni']} days before it expires."),
     ]
     corpo = f"""<section class="hero"><h1>Italy student visa bank balance 2026/27: {eur(LIT["mezzi"])} a year</h1>
-<p class="lead">The Italian student visa for 2026/27 asks for <strong>{eur(LIT["mezzi"])}</strong> a year of means of support, according to the Ministry of University and Research and Foreign Ministry procedures (published on Universitaly, PDF dated {data_lunga(FIT["circolare"]["data"])}) read on {data_lunga(LETTO_IT)}. The same amount applies to 2027/28. For 2026/27 bachelor's and master's degree courses (laurea, laurea magistrale, single-cycle) and AFAM academic diplomas, the visa application must reach the consulate by {data_lunga(LIT["visto_scadenza"])}, or by an earlier date your university sets; other courses (university Master, PhD, Erasmus, single courses, foundation) have no fixed date but not after classes start.</p></section>
+<p class="lead">The Italian student visa for 2026/27 asks for <strong>{eur(LIT["mezzi"])}</strong> a year of means of support, according to the Ministry of University and Research and Foreign Ministry procedures (published on Universitaly, PDF dated {data_lunga(FIT["circolare"]["data"])}) read on {data_lunga(LETTO_IT)}. The same amount applies to 2027/28. For bachelor's and master's degree courses (laurea, laurea magistrale, single-cycle) and AFAM academic diplomas, {termine_visto_it(False)}, or by an earlier date your university sets; other courses (university Master, PhD, Erasmus, single courses, foundation) have no fixed date but not after classes start.</p></section>
 <section class="card summary" aria-label="Summary">
 <div class="s-top">{ico("wallet")}<span>Student visa (type D)</span><span>read on {data_lunga(LETTO_IT)}</span></div>
 <div class="s-body">
 <p class="cifra"><span class="c-lab">Means of support, a year</span><span class="sr">: </span><strong>{eur(LIT["mezzi"])}</strong></p>
-<div class="kpi"><div><b>{data_lunga(LIT["visto_scadenza"])}</b><span>visa deadline, 2026/27 bachelor's and master's degree courses</span></div><div><b>{LIT["permesso_giorni"]} working days</b><span>to apply for the residence permit after arrival</span></div><div><b>{eur(round(base + LIT["ps_contributo_1"], 2))}</b><span>residence permit up to 1 year</span></div><div><b>{eur(LIT["ssn_minimo"])}</b><span>minimum SSN registration a year</span></div></div>
+<div class="kpi">{kpi_visto_it("visa deadline")}<div><b>{LIT["permesso_giorni"]} working days</b><span>to apply for the residence permit after arrival</span></div><div><b>{eur(round(base + LIT["ps_contributo_1"], 2))}</b><span>residence permit up to 1 year</span></div><div><b>{eur(LIT["ssn_minimo"])}</b><span>minimum SSN registration a year</span></div></div>
 {fonte_it_p(("circolare",))}
 </div></section>
 {AVVISO_IT}
@@ -9471,7 +9502,7 @@ def pagina_it_mezzi():
 {link_tema_it("../", "student-visa-funds/")}"""
     titolo = f"Italy student visa bank balance 2026/27: {eur(LIT['mezzi'])} a year"
     descr = (f"Italian student visa 2026/27: {eur(LIT['mezzi'])} a year of funds (MUR procedures), in USD, INR, PKR, BDT, NGN and more; visa deadline "
-             f"{data_lunga(LIT['visto_scadenza'])}; residence permit {eur(round(base + LIT['ps_contributo_1'], 2))}.")
+             f"{data_lunga(LIT['visto_scadenza_27']) + ' (2027/28)' if visto_chiuso_it() else data_lunga(LIT['visto_scadenza'])}; residence permit {eur(round(base + LIT['ps_contributo_1'], 2))}.")
     pagina(percorso, titolo, descr, corpo, jsonld_extra=[ld_faq(domande)], briciole=[("Study in Italy", SEZ_IT), ("Student visa funds", percorso)])
 
 
@@ -9561,7 +9592,7 @@ def pagina_it_scadenze():
                f'<tbody>{righe}</tbody></table></div>')
     prima = min(ENTI_IT, key=lambda E: E["scadenza"]["valore"])
     ultima = max(ENTI_IT, key=lambda E: E["scadenza"]["valore"])
-    aperte = [E for E in ENTI_IT if E.get("estero_scadenza") and E["estero_scadenza"] >= LETTO_IT]
+    aperte = [E for E in ENTI_IT if E.get("estero_scadenza") and E["estero_scadenza"] >= ORA_IT]
     domande = [
         ("What is the DSU scholarship deadline for 2026/27?",
          f"It depends on the agency: from {scad_testo(prima, True)} ({prima['nome']}) to {scad_testo(ultima, True)} ({ultima['nome']}) in the calls we read. "
@@ -9709,7 +9740,7 @@ def pagina_it_ente(E):
     if E["metodo"] == "caf":
         estero = (f"Students whose family's income and assets are abroad need {escape(metodo_testo(E))}. You bring the official documents from your country "
                   f"(family composition, income, buildings with their area, savings), legalised and translated into Italian, and the CAF issues the "
-                  f"ISEE and ISPE parificato" + (f"; if you applied by the deadline, the call gives you until {data_lunga(sc)} to submit it" if sc else f", by the application deadline") + ".")
+                  f"ISEE and ISPE parificato" + (f"; if you applied by the deadline, the call {'gave' if sc < ORA_IT else 'gives'} you until {data_lunga(sc)} to submit it" if sc else f", by the application deadline") + ".")
     elif E.get("allegato1"):
         estero = (f"The University of Milan asks for income documents only from students whose family lives in one of the {len(SI['unimi_allegato1'])} countries of Annex 1 "
                   f"of its call (mostly high-income ones such as the United States, the United Kingdom, Canada, Japan, the Gulf states and EU countries) and calculates "
@@ -9726,7 +9757,7 @@ def pagina_it_ente(E):
         (f"How much is the {E['nome']} scholarship for off-campus students?",
          f"{fs_testo(E)[0].upper() + fs_testo(E)[1:]} with an ISEE up to {eur(E['fs']['fino_isee'])}; less above that."),
         (f"What was the {E['nome']} scholarship deadline for 2026/27?",
-         f"{scad_testo(E)}." + (f" International students with income abroad who applied in time {'had' if sc < LETTO_IT else 'have'} until {data_lunga(sc)} for the ISEE parificato or the documents." if sc else "")
+         f"{scad_testo(E)}." + (f" International students with income abroad who applied in time {'had' if sc < ORA_IT else 'have'} until {data_lunga(sc)} for the ISEE parificato or the documents." if sc else "")
          + " The 2027/28 call is not out yet."),
         (f"How do international students prove their income for {E['nome']}?",
          re.sub(r"<[^>]+>", "", estero)),
@@ -11924,6 +11955,7 @@ def piede_ee(l, rel):
     voci += (f'<li><a href="{rel}{l}/{"visados" if es else "vistos"}/">{"Visados de larga duración por nacionalidad" if es else "Vistos de longa duração (D7, D8, CPLP, estudante)"}</a></li>'
              f'<li><a href="{rel}{perc_ee(altro_ee(l), "hub")}" lang="{altro_ee(l)}" hreflang="{altro_ee(l)}">{"Em português" if es else "En español"}</a></li>'
              f'<li><a href="{rel}" lang="en" hreflang="en">{"English: visa income calculator" if es else "English: visa income calculator"}</a></li>'
+             f'<li><a href="{rel}about/">{"Quiénes somos (en inglés)" if es else "Quem somos (em inglês)"}</a></li>'   # 6/12/2026: link About anche qui
              f'<li><a href="{rel}how-it-works/">{"Cómo trabajamos (en inglés)" if es else "Como trabalhamos (em inglês)"}</a></li>'
              f'<li><a href="{rel}privacy.html">{"Privacidad (en inglés)" if es else "Privacidade (em inglês)"}</a></li>'
              f'<li><a href="{rel}contact/">{"Contacto (en inglés)" if es else "Contato (em inglês)"}</a></li>')
