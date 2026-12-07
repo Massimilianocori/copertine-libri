@@ -405,12 +405,16 @@ def controlla_stampati():
 
 # ---------------------------------------------------------------- 6. FAQ
 FILE_VOLUMI = RADICE / "dati" / "volumi-2026-11-13.json"
+FILE_VOLUMI_TUTTI = sorted((RADICE / "dati").glob("volumi-*.json"))  # 13/11/2026 e 7/12/2026 (super guarantee e scadenze del super)
 
 
 def volumi_au():
-    """Ricerche misurate in Australia con volume > 0 (api.seodata.dev, 13/11/2026)."""
-    d = json.loads(FILE_VOLUMI.read_text(encoding="utf-8"))
-    return {k: v["volume"] for k, v in d["au"].items() if (v.get("volume") or 0) > 0}
+    """Ricerche misurate in Australia con volume > 0 (api.seodata.dev, 13/11/2026 e misure successive in dati/volumi-*.json)."""
+    out = {}
+    for f in FILE_VOLUMI_TUTTI:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        out.update({k: v["volume"] for k, v in d["au"].items() if (v.get("volume") or 0) > 0})
+    return out
 
 
 def controlla_faq():
@@ -447,8 +451,18 @@ def controlla_faq():
                     errore(f"{f.relative_to(SITO)}: risposta JSON-LD diversa dal testo: {q['name']}")
     if n != len(G.FAQ):
         errore(f"FAQ: {n} domande nelle pagine, {len(G.FAQ)} in dati/faq.json")
+    # 7/12/2026: ogni citazione <q>…</q> di una pagina è parola per parola dentro una frase controllata e trovata di una fonte
+    frasi_ok = [c for i, f_ in G.FONTI.items() for c in f_.get("cerca", []) if esiti.get(i, {}).get("trovate", {}).get(c)]
+    nq = 0
+    for f in pagine():
+        for cit in re.findall(r"<q>(.*?)</q>", f.read_text(encoding="utf-8"), re.S):
+            nq += 1
+            c = unescape(re.sub(r"\s+", " ", cit))
+            if not any(c in fr for fr in frasi_ok):
+                errore(f"{f.relative_to(SITO)}: citazione <q> non trovata parola per parola nelle frasi controllate delle fonti: «{c}»")
     da_misura = sum(1 for x in G.FAQ if x["ricerca"] in misurate and x["ricerca"] not in tutte)
-    print(f"6. FAQ: {n} domande da ricerche vere (autocompletamento gl=au; {da_misura} da ricerche misurate in Australia); JSON-LD FAQPage uguale al testo visibile.")
+    print(f"6. FAQ: {n} domande da ricerche vere (autocompletamento gl=au; {da_misura} da ricerche misurate in Australia); JSON-LD FAQPage uguale al testo visibile; "
+          f"{nq} citazioni <q> nelle pagine, tutte parola per parola nelle fonti.")
 
 
 # ---------------------------------------------------------------- 6b. ricerche misurate -> titoli, h1, descrizioni
@@ -457,9 +471,10 @@ def parole(t):
 
 
 def controlla_ricerche():
-    grezzo = FILE_VOLUMI.read_text(encoding="utf-8")
-    if re.search("sd_" + "live|Bearer|Authorization", grezzo):  # prefisso della chiave spezzato: il grep di controllo resta vuoto
-        errore(f"{FILE_VOLUMI.name}: contiene una chiave o un'intestazione di autorizzazione")
+    for fv in FILE_VOLUMI_TUTTI:
+        grezzo = fv.read_text(encoding="utf-8")
+        if re.search("".join(["sd", "_live|Bearer|Authorization"]), grezzo):  # prefisso spezzato (anche nel .pyc, niente costante unita): il grep resta vuoto
+            errore(f"{fv.name}: contiene una chiave o un'intestazione di autorizzazione")
     misurate = volumi_au()
     titoli, descrizioni = {}, {}
     for f in pagine():
@@ -492,11 +507,11 @@ def controlla_ricerche():
         for i, r in enumerate(ricerche):
             n += 1
             if r not in misurate:
-                errore(f"/{p}: la ricerca «{r}» non ha volume misurato in {FILE_VOLUMI.name}")
+                errore(f"/{p}: la ricerca «{r}» non ha volume misurato in {', '.join(f.name for f in FILE_VOLUMI_TUTTI)}")
             manca = parole(r) - (parole(tit) if i == 0 else insieme)
             if manca:
                 errore(f"/{p}: «{r}» non coperta ({'titolo' if i == 0 else 'titolo, h1, descrizione, FAQ'}): mancano {sorted(manca)}")
-    print(f"6b. Ricerche misurate: {n} ricerche (volume > 0, Australia, {FILE_VOLUMI.name}) coperte da {len(G.RICERCHE_PAGINA)} pagine "
+    print(f"6b. Ricerche misurate: {n} ricerche (volume > 0, Australia, {', '.join(f.name for f in FILE_VOLUMI_TUTTI)}) coperte da {len(G.RICERCHE_PAGINA)} pagine "
           f"(la prima nel titolo); titoli e descrizioni unici, descrizioni ≤ 160.")
 
 

@@ -312,7 +312,50 @@ FONTI = {
                   "The employer’s administrative uplift amount for the QE day is equal to 60%", "definition of approved clearing house",
                   "period ending on the day before the current QE day", "general interest charge rate has the same meaning as in section 8AAD of the Taxation Administration Act 1953",
                   "Lodging a statement in the approved form can reduce the employer’s administrative uplift amount",
-                  "a day which is a public holiday for the whole of: (i) any State; or (ii) the Australian Capital Territory; or (iii) the Northern Territory"]},
+                  "a day which is a public holiday for the whole of: (i) any State; or (ii) the Australian Capital Territory; or (iii) the Northern Territory",
+                  # 7/12/2026: regole di passaggio (ultimo trimestre aprile-giugno 2026) per /payday-super/#due-dates
+                  "The new Act applies in relation to a QE day that is 1 July 2026 or a later day.",
+                  "the contribution is made on a day (the contribution day ) between 1 July 2026 and 28 July 2026",
+                  "for the employee for the quarter ending on 30 June 2026",
+                  "This means the late payment offset will not be available for the quarter ending on 30 June 2026"]},
+    # ---------------------------------------------------------------- aliquota del super guarantee (7/12/2026), /super-guarantee-rate/
+    # Superannuation Guarantee (Administration) Act 1992 sul Federal Register of Legislation, quattro versioni del testo:
+    # la compilazione in vigore dal 1/7/2026 (senza più la tabella per anno), la n. 77 (ultima con la tabella della s 19),
+    # quella del 2012 (9 % fisso e il calendario del 2012 non ancora in vigore) e il testo originale del 1992.
+    "super_rate_now": {
+        "url": "https://www.legislation.gov.au/C2004A04402/2026-07-01/2026-07-01/text/original/epub/OEBPS/document_1/document_1.html",
+        "titolo": "Superannuation Guarantee (Administration) Act 1992, Compilation No. 78 (in force from 1 July 2026)", "chi": "Federal Register of Legislation",
+        "cerca": ["Compilation No. 78", "Compilation date: 1 July 2026", "Includes amendments: Act No. 57, 2025", "charge percentage means 12.",
+                  "makes a payment of qualifying earnings to or for an employee on a particular day",
+                  "(a) the person’s ordinary time earnings; (b) all commissions payable to the person;",
+                  "is the following amount (rounded down to the nearest multiple of $10)",
+                  "concessional contributions cap is the basic concessional contributions cap"]},
+    "super_rate_table": {
+        "url": "https://www.legislation.gov.au/C2004A04402/2026-03-27/2026-03-27/text/original/epub/OEBPS/document_1/document_1.html",
+        "titolo": "Superannuation Guarantee (Administration) Act 1992, Compilation No. 77 (in force 27 March 2026 to 30 June 2026)", "chi": "Federal Register of Legislation",
+        "cerca": ["Compilation No. 77", "Compilation date: 27 March 2026",
+                  "(2) The charge percentage for a quarter in a year described in an item of the table is the number specified in column 2 of the item.",
+                  "1 Year starting on 1 July 2013 9.25 2 Year starting on 1 July 2014 9.5 3 Year starting on 1 July 2015 9.5 4 Year starting on 1 July 2016 9.5 "
+                  "5 Year starting on 1 July 2017 9.5 6 Year starting on 1 July 2018 9.5 7 Year starting on 1 July 2019 9.5 8 Year starting on 1 July 2020 9.5 "
+                  "9 Year starting on 1 July 2021 10 10 Year starting on 1 July 2022 10.5 11 Year starting on 1 July 2023 11 12 Year starting on 1 July 2024 11.5 "
+                  "13 Year starting on or after 1 July 2025 12",
+                  "within the period of 28 days after the end of the quarter", "quarterly salary or wages base"]},
+    "super_rate_2012": {
+        "url": "https://www.legislation.gov.au/C2004A04402/2012-06-30/2012-06-30/text/original/epub/OEBPS/document_1/document_1.html",
+        "titolo": "Superannuation Guarantee (Administration) Act 1992, compilation prepared on 1 August 2012 (in force 30 June 2012 to 10 December 2012)", "chi": "Federal Register of Legislation",
+        "cerca": ["This compilation was prepared on 1 August 2012", "(2) The charge percentage is 9.",
+                  "Superannuation Guarantee (Administration) Amendment Act 2012 (No. 22, 2012) The following amendments commence on 1 July 2013",
+                  "1 Year starting on 1 July 2013 9.25 2 Year starting on 1 July 2014 9.5 3 Year starting on 1 July 2015 10 4 Year starting on 1 July 2016 10.5 "
+                  "5 Year starting on 1 July 2017 11 6 Year starting on 1 July 2018 11.5 7 Year starting on or after 1 July 2019 12"]},
+    "super_rate_1992": {
+        "url": "https://www.legislation.gov.au/C2004A04402/asmade/1992-07-01/text/original/epub/OEBPS/document_1/document_1.html",
+        "titolo": "Superannuation Guarantee (Administration) Act 1992 (No. 111, 1992), as made", "chi": "Federal Register of Legislation",
+        "cerca": ["In this section, \"base year\" means the 1991-92 year.",
+                  "if an employer's annual national payroll for the base year exceeded $1,000,000",
+                  "if an employer's annual national payroll for the base year did not exceed $1,000,000",
+                  "Year Percentage 1992-93 (1 July-31 December) 4 1992-93 (1 January-30 June) 5 1993-94 5 1994-95 5 1995-96 6 1996-97 6 1997-98 6 1998-99 7 "
+                  "1999-2000 7 2000-01 8 2001-02 8 2002-03 and subsequent years 9",
+                  "Year Percentage 1992-93 3 1993-94 3 1994-95 4 1995-96 5 1996-97 6 1997-98 6 1998-99 7 1999-2000 7 2000-01 8 2001-02 8 2002-03 and subsequent years 9"]},
     "ato_payday": {
         "url": "https://www.ato.gov.au/businesses-and-organisations/super-for-employers/payday-super", "titolo": "Payday Super", "chi": "Australian Taxation Office", "cerca": [],
         "non_letta": True, "motivo": "answers 403 to our server; what we write comes from the Act itself"},

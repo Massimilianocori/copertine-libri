@@ -1,5 +1,5 @@
 {
- "_nota": "Ogni domanda nasce da una ricerca vera: autocompletamento (dati/domanda.json, gl=au) oppure ricerca con volume misurato in Australia (dati/volumi-2026-11-13.json, volume > 0); risposte solo dalle fonti indicate.",
+ "_nota": "Ogni domanda nasce da una ricerca vera: autocompletamento (dati/domanda.json, gl=au) oppure ricerca con volume misurato in Australia (dati/volumi-2026-11-13.json e dati/volumi-2026-12-07.json, volume > 0); risposte solo dalle fonti indicate.",
  "faq": [
   {
    "pagina": "home",
@@ -475,7 +475,7 @@
   {
    "pagina": "payday-super",
    "ricerca": "payday super due date",
-   "q": "When is super due under Payday Super?",
+   "q": "When are super payments due under Payday Super?",
    "a": "From 1 July 2026, contributions must be received by the employee's fund within 7 business days after the day you pay their qualifying earnings (the QE day). The first contribution for a new employee, or to a new fund, can take up to 20 business days.",
    "fonti": [
     "payday_act"
@@ -486,15 +486,6 @@
    "ricerca": "payday super penalties",
    "q": "What are the penalties under Payday Super?",
    "a": "If contributions arrive late or short you owe the superannuation guarantee charge for that payday. It includes the shortfall, a notional earnings component and an administrative uplift equal to 60% of the shortfall plus the notional earnings (regulations can reduce it), plus a choice loading if you did not follow the employee's choice of fund.",
-   "fonti": [
-    "payday_act"
-   ]
-  },
-  {
-   "pagina": "payday-super",
-   "ricerca": "superannuation rate 2026",
-   "q": "What is the super guarantee rate in 2026-27?",
-   "a": "12%. Under the Payday Super rules that start on 1 July 2026, the charge percentage is 12, so the super guarantee for each payday is 12% of the qualifying earnings you pay the employee that day.",
    "fonti": [
     "payday_act"
    ]
@@ -523,6 +514,93 @@
     "sa_register",
     "tas_register",
     "portal_rates"
+   ]
+  },
+  {
+   "pagina": "payday-super",
+   "ricerca": "super due dates",
+   "q": "What are the super due dates for 2026-27?",
+   "a": "There are no quarterly super due dates in 2026-27. The Payday Super rules apply to every payday from 1 July 2026: the contribution for each payday must reach the employee's fund within 7 business days, or 20 business days in some cases such as a new employee's first contribution. The last quarterly deadline was for April to June 2026: contributions made “between 1 July 2026 and 28 July 2026” were applied first to that quarter.",
+   "fonti": [
+    "payday_act"
+   ]
+  },
+  {
+   "pagina": "payday-super",
+   "ricerca": "super quarterly due dates",
+   "q": "Are there still quarterly super due dates?",
+   "a": "Not for wages paid from 1 July 2026. Before then, a contribution counted for a quarter if it was made “within the period of 28 days after the end of the quarter”. The quarter ending on 30 June 2026 was the last one under those rules; from 1 July 2026 each payday has its own deadline, 7 business days later.",
+   "fonti": [
+    "super_rate_table",
+    "payday_act"
+   ]
+  },
+  {
+   "pagina": "super-guarantee-rate",
+   "ricerca": "super guarantee rate",
+   "q": "What is the super guarantee rate?",
+   "a": "12%. Since 1 July 2026 the Superannuation Guarantee (Administration) Act 1992 sets it in one line: “charge percentage means 12.” The same 12 applied to the year starting on 1 July 2025, so 2025-26 and 2026-27 have the same rate.",
+   "fonti": [
+    "super_rate_now",
+    "super_rate_table"
+   ]
+  },
+  {
+   "pagina": "super-guarantee-rate",
+   "ricerca": "superannuation rate 2026",
+   "q": "What is the super guarantee rate in 2026-27?",
+   "a": "12%. Under the Payday Super rules that start on 1 July 2026, the charge percentage is 12, so the super guarantee for each payday is 12% of the qualifying earnings you pay the employee that day.",
+   "fonti": [
+    "payday_act",
+    "super_rate_now"
+   ]
+  },
+  {
+   "pagina": "super-guarantee-rate",
+   "ricerca": "superannuation rate 2025",
+   "q": "What was the superannuation rate in 2025?",
+   "a": "It depends on the month. For the financial year to 30 June 2025 the Act's table gives “Year starting on 1 July 2024 11.5”, and from 1 July 2025 “Year starting on or after 1 July 2025 12”. So the super guarantee was 11.5% from January to June 2025 and 12% from July 2025.",
+   "fonti": [
+    "super_rate_table"
+   ]
+  },
+  {
+   "pagina": "super-guarantee-rate",
+   "ricerca": "sgc rate",
+   "q": "Is the SGC rate the same as the super guarantee rate?",
+   "a": "Yes, it is the same number. The Act calls it the charge percentage, because it is the percentage used to work out the superannuation guarantee charge (SGC) an employer owes when contributions are short or late. It is 12 for 2025-26 and 2026-27; it was 11.5 for 2024-25.",
+   "fonti": [
+    "super_rate_now",
+    "super_rate_table"
+   ]
+  },
+  {
+   "pagina": "super-guarantee-rate",
+   "ricerca": "super guarantee rate history",
+   "q": "How has the super guarantee rate changed since 1992?",
+   "a": "The rates started in 1992-93 at 3% for smaller employers and 4% to 5% for employers whose 1991-92 payroll exceeded $1,000,000, and rose step by step to 9% in 2002-03. The rate stayed at 9 until 2012-13, then went to 9.25 in 2013-14, 9.5 from 2014-15 to 2020-21, 10 in 2021-22, 10.5 in 2022-23, 11 in 2023-24, 11.5 in 2024-25 and 12 from 1 July 2025.",
+   "fonti": [
+    "super_rate_1992",
+    "super_rate_2012",
+    "super_rate_table"
+   ]
+  },
+  {
+   "pagina": "super-guarantee-rate",
+   "ricerca": "super guarantee rate increase",
+   "q": "Will the super guarantee rate increase above 12%?",
+   "a": "Not under the law as it stands. The version of the Act in force from 1 July 2026 has no table of future years: it says the charge percentage is 12, with no end date. A higher rate would need Parliament to amend the Act.",
+   "fonti": [
+    "super_rate_now"
+   ]
+  },
+  {
+   "pagina": "super-guarantee-rate",
+   "ricerca": "super guarantee percentage",
+   "q": "What percentage of pay is the super guarantee?",
+   "a": "12% of the qualifying earnings you pay the employee on each payday from 1 July 2026. Qualifying earnings are mainly ordinary time earnings, plus commissions, payments to directors, some payments to contractors for their labour, and amounts the employee salary-sacrifices into super.",
+   "fonti": [
+    "super_rate_now"
    ]
   }
  ]

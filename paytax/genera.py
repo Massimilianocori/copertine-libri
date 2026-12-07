@@ -46,8 +46,10 @@ ADSENSE_HEAD = MON.script_adsense(SITO_ID)
 MIN_PAROLE_PROPRIE_ADSENSE = 200
 SENZA_PUBBLICITA = {"privacy/", "contact/"}  # pagine di servizio: sempre senza script AdSense (contact/ dal 6/12/2026)
 # lastmod onesto: la data dell'ultimo controllo delle fonti, oppure il giorno in cui il contenuto della pagina è cambiato dopo.
-MODIFICATE_IL = {"due-dates/": "2026-12-05", "vic/": "2026-12-05", "wa/": "2026-12-05", "tas/": "2026-12-05",
-                 "contact/": "2026-12-06", "privacy/": "2026-12-06"}  # 6/12/2026: pagina Contact nuova, privacy con il modulo Contact
+MODIFICATE_IL = {"vic/": "2026-12-05", "wa/": "2026-12-05", "tas/": "2026-12-05",
+                 "contact/": "2026-12-06", "privacy/": "2026-12-06",  # 6/12/2026: pagina Contact nuova, privacy con il modulo Contact
+                 "": "2026-12-07", "due-dates/": "2026-12-07", "payday-super/": "2026-12-07", "super-guarantee-rate/": "2026-12-07",
+                 "how-we-check/": "2026-12-07"}  # 7/12/2026: pagina del super guarantee, scadenze del super (prima: due-dates/ il 5/12)
 
 
 def carica(nome):
@@ -226,8 +228,8 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
     guide_piede = "".join(f'<li><a href="/{u}">{h(t)}</a></li>' for u, t in [
         ("calculator/", "Multi-state calculator"), ("interstate-wages/", "Interstate wages"), ("grouping/", "Grouping"),
         ("regional-rates/", "Regional rates"), ("thresholds-history/", "Thresholds history"), ("due-dates/", "Due dates"),
-        ("what-changed-2026-27/", "What changed in 2026-27"), ("payday-super/", "Payday Super"), ("over-the-threshold/", "Registration"),
-        ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
+        ("what-changed-2026-27/", "What changed in 2026-27"), ("payday-super/", "Payday Super"), ("super-guarantee-rate/", "Super guarantee rate"),
+        ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
     testo = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -530,6 +532,7 @@ GUIDE = [("calculator/", "Multi-state calculator", "All 8 jurisdictions at once,
          ("due-dates/", "Due dates", "Monthly returns and the 21 or 28 July annual return"),
          ("what-changed-2026-27/", "What changed in 2026-27", "New ACT brackets, NT 6.5% rate"),
          ("payday-super/", "Payday Super", "Super due within 7 business days of payday from 1 July 2026"),
+         ("super-guarantee-rate/", "Super guarantee rate", "12% for 2026-27, and every rate since 1992 from the Act"),
          ("over-the-threshold/", "Payroll tax registration", "When to register once you pass the threshold, state by state")]
 
 
@@ -775,7 +778,12 @@ RICERCHE_PAGINA = {
     "thresholds-history/": ["payroll tax thresholds", "payroll tax threshold vic 2025", "nsw payroll tax threshold 2025"],
     "due-dates/": ["payroll tax due dates", "nsw payroll tax due dates", "payroll tax annual reconciliation"],
     "grouping/": ["payroll tax grouping"],
-    "payday-super/": ["payday super", "payday superannuation", "superannuation rate 2026"],
+    # 7/12/2026 (dati/volumi-2026-12-07.json): super due dates 3.600, super payments due dates 1.300, super quarterly due dates 210
+    "payday-super/": ["payday super", "payday superannuation", "super due dates", "superannuation due dates", "super payments due dates", "super quarterly due dates"],
+    # 7/12/2026: super guarantee rate 5.400 (= rates, = superannuation guarantee rate), super guarantee percentage 6.600, superannuation rate 2025 9.900,
+    # super guarantee rate 2025 2.900, sgc rate 1.300, sgc rate 2025 1.000, super guarantee rate history 590, superannuation rate 2026 590, ... increase 320
+    "super-guarantee-rate/": ["super guarantee rate", "super guarantee rates", "superannuation guarantee rate", "super guarantee percentage", "super guarantee rate history",
+                              "superannuation rate 2025", "super guarantee rate 2025", "sgc rate", "sgc rate 2025", "superannuation rate 2026", "super guarantee rate increase"],
 }
 
 
@@ -863,7 +871,8 @@ def home():
     corpo += (f'<h2>What changed on 1 July 2026</h2><ul class="testo">'
               f'<li><strong>ACT</strong>: threshold down from $2,000,000 to $1,750,000; five rates from 6.75% to 8.75%, chosen by total wages and charged on all ACT wages above the threshold.{rim.ref(["act_det2026"])}</li>'
               f'<li><strong>Northern Territory</strong>: a 6.5% rate for employers and groups with Australian wages of $100 million or more; 5.5% and the $2.5m threshold unchanged for everyone else.{rim.ref(["portal_rates", "nt_act"])}</li>'
-              f'<li><strong>Payday Super</strong>: from 1 July 2026 employers must get super into the fund within 7 business days of each payday.{rim.ref(["payday_act"])} <a href="/payday-super/">What it means</a>.</li>'
+              f'<li><strong>Payday Super</strong>: from 1 July 2026 employers must get super into the fund within 7 business days of each payday, at the same 12% super guarantee rate.{rim.ref(["payday_act", "super_rate_now"])} <a href="/payday-super/">What it means</a> · '
+              f'<a href="/super-guarantee-rate/">super guarantee rate by year</a>.</li>'
               f'<li>NSW, Victoria, Queensland, WA, SA and Tasmania kept their 2025-26 thresholds and rates.{rim.ref(["portal_rates"])}</li></ul>'
               f'<p><a href="/what-changed-2026-27/">All changes for {ANNO}</a></p>')
     c = caso("nsw_interstate_900k")
@@ -1123,6 +1132,10 @@ def scadenze():
                    '<p>A due date is a deadline for both the return and the payment. If you lodge in more than one state, each office has its own return and its own date: '
                    'a business with staff in Sydney and Melbourne has a December return due on 14 January in NSW and on 7 January in Victoria. '
                    'The date printed on your own return in the office’s online system is the one to follow.</p></div>')
+    corpo += rim.t('<h2 id="super">Looking for super due dates?</h2><div class="testo"><p>Superannuation is a separate, federal obligation with its own dates. From 1 July 2026 there are no quarterly '
+                   'super due dates: under Payday Super the contribution for each payday must reach the fund within 7 business days.[[payday_act]] The last quarter under the old rules was April to June 2026, '
+                   'and the Act names its window, 1 July to 28 July 2026. <a href="/payday-super/#due-dates">Super due dates for 2026-27</a> · '
+                   '<a href="/super-guarantee-rate/">super guarantee rate by year (12% in 2026-27)</a>.[[super_rate_now]]</p></div>')
     cal = [("July 2026", "7 August 2026"), ("August 2026", "7 September 2026"), ("September 2026", "7 October 2026"), ("October 2026", "9 November 2026"),
            ("November 2026", "7 December 2026"), ("December 2026", "14 January 2027"), ("January 2027", "8 February 2027"), ("February 2027", "8 March 2027"),
            ("March 2027", "7 April 2027"), ("April 2027", "7 May 2027"), ("May 2027", "7 June 2027"), ("June 2027 and annual return", "21 July 2027 (QLD) · 28 July 2027 (NSW)")]
@@ -1213,6 +1226,26 @@ def payday():
     corpo += rim.t(f"<p>Payday Super is a federal change, separate from state payroll tax. The {PS['legge']} (assented to on {data_lunga(PS['assenso'])}) "
                    f"commenced on <strong>{data_lunga(PS['inizio'])}</strong>.[[payday_act]] Instead of paying super guarantee contributions quarterly, employers must make sure contributions reach each "
                    "employee's fund shortly after every payday.</p></div>")
+    # 7/12/2026: «super due dates 2026-27» (3.600 ricerche al mese): niente più scadenze trimestrali; l'ultimo trimestre e la sua finestra
+    # solo con le parole della legge (Payday Super Act, Sch 1 item 182 e 186; vecchio Act s 23(6), compilazione 77).
+    corpo += "<h2 id=\"due-dates\">Super due dates 2026-27: every payday, not every quarter</h2><div class=\"testo\">"
+    corpo += rim.t("<p>For 2026-27 there are <strong>no quarterly super due dates</strong>. The new rules apply <q>in relation to a QE day that is 1 July 2026 or a later day</q>: "
+                   "for each payday, the contribution must be received by the employee's fund by the seventh business day after it, or the 20th in the cases set out below.[[payday_act]] "
+                   "Your due dates follow your pay cycle: a weekly payroll has 52 or 53 a year, a fortnightly one 26 or 27, a monthly one 12.</p>"
+                   "<p>The quarterly system ended with the quarter from April to June 2026. Under the Act as it stood until then, a contribution counted for a quarter if it was made "
+                   "<q>within the period of 28 days after the end of the quarter</q>,[[super_rate_table]] and that old Act still governs every quarter that ended before 1 July 2026.[[payday_act]] "
+                   "For the last quarter the window closed on 28 July 2026. The Payday Super Act names it in a transitional rule for contributions made "
+                   "<q>between 1 July 2026 and 28 July 2026</q> by an employer with a shortfall <q>for the employee for the quarter ending on 30 June 2026</q>: they are applied to that "
+                   "quarter first, and only what is left over counts towards paydays from 1 July.[[payday_act]] One relief is gone for that quarter: "
+                   "<q>This means the late payment offset will not be available for the quarter ending on 30 June 2026</q>.[[payday_act]]</p></div>")
+    scad = [("April to June 2026 (the last quarter)", "Within 28 days after 30 June 2026, so by 28 July 2026", ["super_rate_table", "payday_act"]),
+            ("Each payday from 1 July 2026", "Received by the fund by the 7th business day after payday", ["payday_act"]),
+            ("A new employee's first contribution, and some other cases", "Received by the 20th business day after payday", ["payday_act"]),
+            ("July to September 2026 and later quarters", "No quarterly date: each payday in the quarter has its own", ["payday_act"])]
+    corpo += ('<div class="tab"><table class="dati stack"><thead><tr><th scope="col">Contributions for</th><th scope="col">Due</th></tr></thead><tbody>'
+              + "".join(f'<tr><td>{h(a)}</td><td data-l="Due">{h(b)}{rim.ref(f)}</td></tr>' for a, b, f in scad) + "</tbody></table></div>")
+    corpo += rim.t("<p class=\"small\">Business days leave out Saturdays, Sundays and any day that is a public holiday for the whole of a state, the ACT or the Northern Territory; "
+                   "the worked example below counts one payday in July 2026. The rate is 12% in both systems: <a href=\"/super-guarantee-rate/\">super guarantee rate by year</a>.[[payday_act]]</p>")
     for sez in PS["sezioni"]:
         corpo += f'<h2>{h(sez["titolo"])}</h2><div class="testo">' + "".join(f"<p>{rim.t(x)}</p>" for x in sez["paragrafi"]) + "</div>"
         if sez is PS["sezioni"][1]:
@@ -1228,11 +1261,114 @@ def payday():
               'See <a href="/over-the-threshold/">what to do when you go over the threshold</a>.</p></div>')
     faq_html, faq_ld = faq_blocco("payday-super", rim)
     corpo += faq_html + '<h2>Guides</h2>' + griglia_guide("payday-super/") + rim.elenco()
-    testata = banda("Payday Super · from 1 July 2026", "Payday Super: super due within 7 business days of payday",
-                    "What the Payday Superannuation Act 2025 requires of employers from 1 July 2026, read from the Act itself, with a worked example.", corta=True, icona="clock")
-    pagina("payday-super/", "Payday Super from 1 July 2026: 7 Business Days Rule",
-           "Payday Super from 1 July 2026: the 12% superannuation guarantee must reach the fund within 7 business days of payday, with the 20-day exception and the charge.",
+    testata = banda("Payday Super · from 1 July 2026", "Payday Super and super due dates 2026-27: 7 business days after payday",
+                    "What the Payday Superannuation Act 2025 requires of employers from 1 July 2026, read from the Act itself: the due dates, the last quarter, the charge and a worked example.", corta=True, icona="clock")
+    pagina("payday-super/", "Payday Super and Super Due Dates 2026-27: 7 Business Days",
+           "Super due dates for 2026-27: no quarterly dates, the 12% superannuation guarantee must reach the fund within 7 business days of payday from 1 July 2026.",
            corpo, testata, briciole=[("Home", ""), ("Payday Super", "payday-super/")], jsonld=[faq_ld] if faq_ld else None)
+
+
+# 7/12/2026: aliquota del super guarantee anno per anno, dal testo della legge (quattro versioni del Superannuation Guarantee
+# (Administration) Act 1992 sul Federal Register of Legislation, fonti super_rate_*). Le parti tra <q> sono parola per parola una
+# frase controllata (e trovata) delle fonti: verifica.py lo ricontrolla. Dal 1/7/2026 la legge non ha più la tabella per anno.
+SG_DAL_2013 = [("2013-14", "9.25"), ("2014-15", "9.5"), ("2015-16", "9.5"), ("2016-17", "9.5"), ("2017-18", "9.5"), ("2018-19", "9.5"), ("2019-20", "9.5"),
+               ("2020-21", "9.5"), ("2021-22", "10"), ("2022-23", "10.5"), ("2023-24", "11"), ("2024-25", "11.5"), ("2025-26", "12")]
+SG_1992 = [("1992-93, July to December 1992", "4", "3"), ("1992-93, January to June 1993", "5", "3"), ("1993-94", "5", "3"), ("1994-95", "5", "4"), ("1995-96", "6", "5"),
+           ("1996-97", "6", "6"), ("1997-98", "6", "6"), ("1998-99", "7", "7"), ("1999-2000", "7", "7"), ("2000-01", "8", "8"), ("2001-02", "8", "8"),
+           ("2002-03 and later years", "9", "9")]
+ESEMPIO_SG = 85000  # stipendio annuo dell'esempio nostro, pagato ogni due settimane (26 giorni di paga)
+
+
+def super_rate():
+    rim = Rimandi()
+    corpo = '<div class="testo pull card" style="margin-bottom:8px">'
+    corpo += rim.t("<p>The super guarantee rate for <strong>2026-27 is 12%</strong>. Since 1 July 2026 the Superannuation Guarantee (Administration) Act 1992 sets it in one line, "
+                   "<q>charge percentage means 12.</q>[[super_rate_now]] It was already 12 for the year that started on 1 July 2025: the last table of rates in the Act ends with "
+                   "<q>13 Year starting on or after 1 July 2025 12</q>.[[super_rate_table]] So 2025-26 and 2026-27 have the same rate; what changed on 1 July 2026 is what the 12% "
+                   "is worked out on and when it must be paid.</p></div>")
+    # tabella dal 2013-14 (compilazione 77) + 2026-27 (compilazione 78)
+    righe = [f'<tr><td>2026-27</td><td class="n"><strong>12</strong></td><td>s 17A(2), in force from 1 July 2026{rim.ref(["super_rate_now"])}</td></tr>']
+    for anno, tasso in reversed(SG_DAL_2013):
+        righe.append(f'<tr><td>{anno}</td><td class="n">{"<strong>" + tasso + "</strong>" if anno == "2025-26" else tasso}</td><td>s 19(2) table{rim.ref(["super_rate_table"])}</td></tr>')
+    corpo += ('<h2 id="table">Super guarantee rate by financial year, 2013-14 to 2026-27</h2>'
+              '<p class="small">The figure is the charge percentage in the Act, the same number as the super guarantee rate. Each financial year runs from 1 July to 30 June.</p>'
+              '<div class="tab"><table class="dati"><thead><tr><th scope="col">Financial year</th><th scope="col" class="n">Rate (%)</th>'
+              f'<th scope="col">Where the Act says it</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>')
+    corpo += "<h2>Where the rate is written</h2><div class=\"testo\">"
+    corpo += rim.t("<p>The Act does not use the words super guarantee rate. It calls the number the <strong>charge percentage</strong>, because it is the percentage used to work out the "
+                   "superannuation guarantee charge an employer owes when contributions fall short. That is also why people search for the SGC rate and the super guarantee rate and find the same figure.</p>"
+                   "<p>Until 30 June 2026 the rates sat in a table in section 19, which said: <q>(2) The charge percentage for a quarter in a year described in an item of the table is the number "
+                   "specified in column 2 of the item.</q>[[super_rate_table]] The version of the Act in force from 27 March 2026 to 30 June 2026 (Compilation No. 77) is the last one with that table. "
+                   "Its rows run from <q>1 Year starting on 1 July 2013 9.25</q> to <q>13 Year starting on or after 1 July 2025 12</q>.[[super_rate_table]]</p>"
+                   "<p>The Payday Super amendments rewrote the Act. Compilation No. 78, dated 1 July 2026, <q>Includes amendments: Act No. 57, 2025</q>, and the rate moved to section 17A: "
+                   "<q>charge percentage means 12.</q>[[super_rate_now]] There is no longer a column of years. The rate is 12 for every payday from 1 July 2026 until Parliament changes the Act, "
+                   "and no later year with a different number is written into it today.</p></div>")
+    # 1992-2013
+    r92 = "".join(f'<tr><td>{a}</td><td>{h(g)}</td><td>{p}</td></tr>' for a, g, p in SG_1992)
+    corpo += ('<h2 id="history">From 1992 to 2013: 3% to 9%</h2><div class="testo">'
+              + rim.t("<p>The Act as made in 1992 phased the guarantee in over ten years, with two scales that depended on the size of the employer's payroll in a base year. For an employer "
+                      "in business for the whole of 1991-92, <q>In this section, \"base year\" means the 1991-92 year.</q>[[super_rate_1992]] One scale applied "
+                      "<q>if an employer's annual national payroll for the base year exceeded $1,000,000</q>, the other "
+                      "<q>if an employer's annual national payroll for the base year did not exceed $1,000,000</q>.[[super_rate_1992]] Employers that started later had a base year of their own, with similar tables.</p></div>")
+              + '<div class="tab"><table class="dati"><thead><tr><th scope="col">Financial year</th><th scope="col">Payroll above $1m (%)</th>'
+              f'<th scope="col">Payroll $1m or less (%)</th></tr></thead><tbody>{r92}</tbody></table></div>'
+              + rim.t('<p class="small">From the 1992 Act, section 20: <q>Year Percentage 1992-93 3 1993-94 3 1994-95 4 1995-96 5 1996-97 6 1997-98 6 1998-99 7 1999-2000 7 2000-01 8 2001-02 8 '
+                      "2002-03 and subsequent years 9</q> for the smaller payrolls.[[super_rate_1992]] For the larger payrolls the Act set 5 for January to June 1993, but section 20(4) "
+                      "cut it to 4 if a regulation prescribing 5 was not made within 28 days of Royal Assent; we have not read that regulation, so the table shows the Act's figures.</p>")
+              + "<div class=\"testo\">"
+              + rim.t("<p>Both scales met at 9% in 2002-03, and 9 stayed the rate for eleven years, to 2012-13. The version of the Act in force from 30 June to 10 December 2012 says simply "
+                      "<q>(2) The charge percentage is 9.</q>[[super_rate_2012]]</p></div>"))
+    corpo += "<h2>2012: the first plan was 12% by 2019</h2><div class=\"testo\">"
+    corpo += rim.t("<p>The same 2012 version of the Act carries, in its notes, amendments that had been passed but were not yet in force: <q>Superannuation Guarantee (Administration) Amendment Act 2012 "
+                   "(No. 22, 2012) The following amendments commence on 1 July 2013</q>. Their table started at 9.25 in 2013-14, rose by half a point a year from 2014-15 and ended with "
+                   "<q>7 Year starting on or after 1 July 2019 12</q>.[[super_rate_2012]]</p>"
+                   "<p>That is not how it turned out. The table in force in 2026 keeps 9.5 for seven years, from 2014-15 to 2020-21, and only then climbs: 10, 10.5, 11, 11.5 and 12 from "
+                   "1 July 2025.[[super_rate_table]] Comparing the two tables, the 12% rate arrived six years after the date first written into the law.</p></div>")
+    # cosa cambia dal 1/7/2026: rimando a /payday-super/, senza ripeterla
+    corpo += "<h2 id=\"payday-super\">What changes from 1 July 2026</h2><div class=\"testo\">"
+    corpo += rim.t("<p>The rate stays at 12, but Payday Super changes two other things. First, the base: the 12% now applies to each payment of <strong>qualifying earnings</strong>. The section "
+                   "applies when an employer <q>makes a payment of qualifying earnings to or for an employee on a particular day</q>, the QE day.[[super_rate_now]] Qualifying earnings start with "
+                   "<q>(a) the person’s ordinary time earnings; (b) all commissions payable to the person;</q> and also cover payments to directors, some contractors and salary-sacrificed amounts.[[super_rate_now]] "
+                   "Under the old quarterly rules the shortfall was measured against a <q>quarterly salary or wages base</q>.[[super_rate_table]]</p>"
+                   "<p>Second, the timing: instead of a quarterly deadline, the contribution for each payday must reach the fund within 7 business days. "
+                   "<a href=\"/payday-super/\">Payday Super, explained from the Act</a> covers the 7- and 20-business-day periods, the charge for late payment and a worked example of one payday; "
+                   "<a href=\"/payday-super/#due-dates\">super due dates for 2026-27</a> covers the last quarterly deadline.</p>"
+                   "<p>The Act also caps the earnings on which the guarantee is required each payday, the <strong>maximum contributions base</strong>. It is worked out from the concessional "
+                   "contributions cap and the charge percentage, and <q>is the following amount (rounded down to the nearest multiple of $10)</q>.[[super_rate_now]] The dollar figure for the year "
+                   "is published by the ATO, whose website does not answer our checking server, so we do not print it here.[[ato_payday]]</p></div>")
+    # esempio nostro
+    per_paga = round(ESEMPIO_SG / 26, 2)
+    righe_es = [("Qualifying earnings per fortnightly payday ($85,000 ÷ 26)", soldi(per_paga, True))]
+    for anno, t in (("2026-27", 12), ("2024-25", 11.5), ("2014-15 to 2020-21", 9.5)):
+        righe_es.append((f"Super guarantee per payday at {t:g}% ({anno})", soldi(round(per_paga * t / 100, 2), True)))
+    annuo = {t: round(round(per_paga * t / 100, 2) * 26, 2) for t in (12, 11.5, 9.5)}
+    righe_es.append(("Over 26 paydays at 12%", soldi(annuo[12], True)))
+    righe_es.append(("Over 26 paydays at 11.5%", soldi(annuo[11.5], True)))
+    righe_es.append(("Over 26 paydays at 9.5%", soldi(annuo[9.5], True)))
+    corpo += ('<h2 id="example">Example: what 12% means on an $85,000 salary</h2>'
+              '<p class="small"><span class="etich">our calculation</span> An employee on $85,000 a year paid fortnightly, all of it qualifying earnings. We round each payday to the cent and '
+              'ignore the maximum contributions base, salary sacrifice and any award or agreement that requires more than the guarantee.</p>'
+              '<div class="tab"><table class="dati"><thead><tr><th scope="col">Step</th><th scope="col" class="n">Result</th></tr></thead><tbody>'
+              + "".join(f'<tr><td>{h(a)}</td><td class="n">{b}</td></tr>' for a, b in righe_es) + "</tbody></table></div>"
+              f'<div class="testo"><p>Moving from 11.5% to 12% adds {soldi(annuo[12] - annuo[11.5], True)} a year for this employee; compared with the 9.5% of 2014-15 to 2020-21 the difference is '
+              f'{soldi(annuo[12] - annuo[9.5], True)}. From 1 July 2026 the {soldi(round(per_paga * 0.12, 2), True)} for each payday has its own deadline, 7 business days later, rather than being '
+              'added up and paid once a quarter.</p></div>')
+    corpo += AD
+    corpo += "<h2>Rate, shortfall and charge: three different numbers</h2><div class=\"testo\">"
+    corpo += rim.t("<p>The rate is what you contribute when you pay on time: 12% of qualifying earnings. If a contribution is late or short, the amount you owe is no longer 12% of anything: "
+                   "it is the superannuation guarantee charge, made up of the shortfall, notional earnings at the general interest charge rate and an administrative uplift equal to 60% of the two, "
+                   "plus a choice loading in some cases.[[payday_act]] A business that searches for the SGC rate usually wants the 12; a business that has missed a payday needs the charge. "
+                   "<a href=\"/payday-super/\">How the charge is worked out</a>.</p>"
+                   "<p>Employer super contributions are also taxable wages for state payroll tax,[[nsw_register]] so a higher super rate adds to payroll tax for employers above a threshold. "
+                   "<a href=\"/over-the-threshold/\">When you have to register for payroll tax</a> and the <a href=\"/calculator/\">payroll tax calculator</a> cover that side.</p></div>")
+    faq_html, faq_ld = faq_blocco("super-guarantee-rate", rim)
+    corpo += faq_html + '<h2>Guides</h2>' + griglia_guide("super-guarantee-rate/") + rim.elenco()
+    testata = banda("Super guarantee · 2026-27", "Super guarantee rate 2026-27: 12%, and every rate since 1992",
+                    "The superannuation guarantee rate for each financial year, quoted from four versions of the 1992 Act on the Federal Register of Legislation, "
+                    "with what Payday Super changes from 1 July 2026.", corta=True, icona="trend")
+    pagina("super-guarantee-rate/", "Super Guarantee Rate 2026-27: 12% (History Since 1992)",
+           "The super guarantee rate is 12% for 2025-26 and 2026-27. Every superannuation guarantee rate since 1992, quoted from the Act, and what changes from July 2026.",
+           corpo, testata, briciole=[("Home", ""), ("Super guarantee rate", "super-guarantee-rate/")], jsonld=[faq_ld] if faq_ld else None)
 
 
 def oltre_soglia():
@@ -1359,13 +1495,14 @@ def come_controlliamo():
     corpo += rim.t("<li>The joint portal of the eight revenue offices, payrolltax.gov.au, for the current rates and thresholds of every state.[[portal_rates]]</li>"
                    "<li>The pages of Revenue NSW, the State Revenue Offices of Victoria and Tasmania, the Queensland Revenue Office, RevenueWA and RevenueSA.[[nsw_rates,vic_rates,qld_rates,wa_calc,sa_rates,tas_rates]]</li>"
                    "<li>The legislation itself where the formula matters: the payroll tax Acts of Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the Northern Territory, and the ACT 2026 determination.[[vic_act,qld_act,wa_act,sa_act,tas_act,act_act,act_det2026,nt_act]]</li>"
-                   "<li>The Federal Register of Legislation for Payday Super.[[payday_act]]</li></ul></div>")
+                   "<li>The Federal Register of Legislation for Payday Super and for the super guarantee rate, from four versions of the 1992 Act.[[payday_act,super_rate_now,super_rate_table,super_rate_2012,super_rate_1992]]</li></ul></div>")
     conteggio = {}
     for k in FONTI:
         pref = k.split("_")[0]
         conteggio[pref] = conteggio.get(pref, 0) + 1
     nomi = {"portal": "Joint revenue office portal", "nsw": "New South Wales", "vic": "Victoria", "qld": "Queensland", "wa": "Western Australia", "sa": "South Australia",
-            "tas": "Tasmania", "act": "Australian Capital Territory", "nt": "Northern Territory", "payday": "Payday Super (Commonwealth)", "ato": "Payday Super (Commonwealth)"}
+            "tas": "Tasmania", "act": "Australian Capital Territory", "nt": "Northern Territory", "payday": "Payday Super (Commonwealth)", "ato": "Payday Super (Commonwealth)",
+            "super": "Super guarantee rate (Commonwealth)"}
     agg = {}
     for k, n in conteggio.items():
         agg[nomi[k]] = agg.get(nomi[k], 0) + n
@@ -1569,6 +1706,7 @@ def main():
     scadenze()
     cambiamenti()
     payday()
+    super_rate()
     oltre_soglia()
     about()
     come_controlliamo()

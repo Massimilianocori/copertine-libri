@@ -23,7 +23,7 @@
    "adsense": false
   },
   "due-dates/index.html": {
-   "parole_proprie": 815,
+   "parole_proprie": 874,
    "adsense": true
   },
   "grouping/index.html": {
@@ -31,11 +31,11 @@
    "adsense": true
   },
   "how-we-check/index.html": {
-   "parole_proprie": 977,
+   "parole_proprie": 1003,
    "adsense": true
   },
   "index.html": {
-   "parole_proprie": 970,
+   "parole_proprie": 971,
    "adsense": true
   },
   "interstate-wages/index.html": {
@@ -43,19 +43,19 @@
    "adsense": true
   },
   "nsw/index.html": {
-   "parole_proprie": 503,
+   "parole_proprie": 502,
    "adsense": true
   },
   "nt/index.html": {
-   "parole_proprie": 384,
+   "parole_proprie": 382,
    "adsense": true
   },
   "over-the-threshold/index.html": {
-   "parole_proprie": 469,
+   "parole_proprie": 470,
    "adsense": true
   },
   "payday-super/index.html": {
-   "parole_proprie": 1031,
+   "parole_proprie": 1411,
    "adsense": true
   },
   "privacy/index.html": {
@@ -74,8 +74,12 @@
    "parole_proprie": 452,
    "adsense": true
   },
+  "super-guarantee-rate/index.html": {
+   "parole_proprie": 1673,
+   "adsense": true
+  },
   "tas/index.html": {
-   "parole_proprie": 483,
+   "parole_proprie": 484,
    "adsense": true
   },
   "thresholds-history/index.html": {
@@ -87,11 +91,11 @@
    "adsense": true
   },
   "wa/index.html": {
-   "parole_proprie": 475,
+   "parole_proprie": 473,
    "adsense": true
   },
   "what-changed-2026-27/index.html": {
-   "parole_proprie": 740,
+   "parole_proprie": 744,
    "adsense": true
   }
  }

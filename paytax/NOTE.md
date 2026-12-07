@@ -236,3 +236,58 @@ Metodo di `studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md` applicato a qu
 - **lastmod:** resta la data del controllo delle fonti (11/11), tranne le 4 pagine cambiate oggi (`MODIFICATE_IL` in `genera.py`).
 - **Avviso aperto:** payrolltax.gov.au/lodging dice «Last updated on: 29/11/2026»; riletta il 5/12, tutte le frasi ci sono.
 - **Da fare:** rifare il blocco delle prossime scadenze dopo il 14 gennaio 2027 (gennaio e febbraio 2027: attenzione alle feste di marzo, il calendario SA dà 9 marzo).
+
+## Aliquota del super guarantee e scadenze del super (7/12/2026, NON pubblicato, nessun commit)
+
+**Perché.** Domanda misurata oggi in Australia (`api.seodata.dev /v1/keyword`, `country=au`, 24 frasi, file nuovo `dati/volumi-2026-12-07.json`,
+chiave mai scritta): superannuation rate 2025 9.900 · super guarantee percentage 6.600 · super guarantee rate = rates = superannuation
+guarantee rate 5.400 (cpc 2,6 $) · super due dates = superannuation due dates 3.600 · super guarantee rate 2025 2.900 · super payments due
+dates 1.300 · sgc rate = super guarantee charge rate 1.300 · sgc rate 2025 1.000 · super guarantee rate history 590 · superannuation rate 2026
+590 · super guarantee rate increase 320 · when are super payments due 260 · super quarterly due dates 210 · what is the super guarantee rate 210 ·
+super guarantee rate 2026 110. Senza dati (0): current super guarantee rate, super rate history, super due dates 2026, super guarantee 12%.
+`verifica.py` ora legge tutti i file `dati/volumi-*.json` (6 e 6b) e cerca la chiave in ognuno.
+
+**Fonti nuove (lette il 7/12/2026 con `raccolta/fonti.py`, client semplice urllib, HTTP 200, tutte le frasi trovate).** Il testo della
+legge sul Federal Register of Legislation, in quattro versioni (la pagina `latest/text` è solo l'indice: il testo sta nel file
+`…/text/original/epub/OEBPS/document_1/document_1.html` della versione):
+- `super_rate_now`: Superannuation Guarantee (Administration) Act 1992, **Compilation No. 78**, 1/7/2026 (C2026C00272): s 17A «charge percentage
+  means 12.», qualifying earnings (s 10A), maximum contributions base. **Dal 1/7/2026 la legge non ha più la tabella per anno**: 12 senza data di fine.
+- `super_rate_table`: **Compilation No. 77**, in vigore 27/3/2026–30/6/2026 (C2026C00146), ultima con la tabella della s 19(2):
+  2013-14 9,25 · 2014-15→2020-21 9,5 · 2021-22 10 · 2022-23 10,5 · 2023-24 11 · 2024-25 11,5 · dal 1/7/2025 12; e la s 23(6) «within the period
+  of 28 days after the end of the quarter» (vecchia scadenza trimestrale).
+- `super_rate_2012`: compilazione dell'1/8/2012 (C2012C00615, in vigore 30/6–10/12/2012): «(2) The charge percentage is 9.» e, nelle note,
+  l'Amendment Act 2012 (No. 22, 2012) non ancora in vigore che portava al 12 dal 1/7/2019.
+- `super_rate_1992`: testo originale del 1992 (s 20): due scale per la payroll nazionale 1991-92 sopra/sotto 1 mln, da 3 % e 4-5 % nel 1992-93 a 9 dal 2002-03.
+  Il 5 di gennaio-giugno 1993 per le payroll grandi dipendeva da un regolamento (s 20(4)) che non abbiamo letto: la pagina lo dice.
+- `payday_act` (riletto, 200, stessa impronta): 4 frasi nuove dalle regole di passaggio (Sch 1 item 182 e 186): la legge nuova vale per i QE day
+  dal 1/7/2026; contributi versati «between 1 July 2026 and 28 July 2026» vanno prima al trimestre «ending on 30 June 2026»; niente late payment
+  offset per quel trimestre. **La data 28 luglio 2026 è scritta nella legge**, quindi compare nel sito.
+- `ato_payday`: riprovata oggi, **403** (non aggirata). Non scritto per questo: l'importo in dollari del maximum contributions base 2026-27,
+  la clearing house, le indicazioni pratiche dell'ATO. Revenue NSW oggi risponde 403 (non riletta: la frase «super = taxable wages» resta quella dell'11/11).
+Fonti: 71 lette con 200 + 3 non lette; 217 frasi controllate.
+
+**Pagine.**
+- **Nuova `/super-guarantee-rate/`** («Super Guarantee Rate 2026-27: 12% (History Since 1992)»): tabella 2013-14→2026-27 con la sezione della legge,
+  tabella 1992→2002 a due scale, il 9 fisso fino al 2012-13, il calendario del 2012 (12 nel 2019) arrivato sei anni dopo, cosa cambia dal 1/7/2026
+  (qualifying earnings, QE day, maximum contributions base) con rimando a `/payday-super/` senza ripeterla, esempio **nostro** dichiarato
+  (85.000 $ ogni due settimane: 392,31 $ a giorno di paga, 10.200,06 $ l'anno; +425,10 $ rispetto all'11,5 %, +2.124,98 $ rispetto al 9,5 %),
+  differenza tra aliquota e charge, 8 FAQ (7 nuove + «What is the super guarantee rate in 2026-27?» spostata da /payday-super/).
+  Ogni citazione della legge è in `<q>`: **`verifica.py` (6) controlla che ogni `<q>` del sito sia parola per parola dentro una frase controllata
+  e trovata** (23 citazioni oggi). Parole proprie 1.665 (le `<q>` non contano), somiglianza massima 0,14 (con /payday-super/).
+- **`/payday-super/`** (stessa pagina, niente pagina /super-due-dates/): titolo «Payday Super and Super Due Dates 2026-27: 7 Business Days», h1 e
+  descrizione nuovi; sezione `#due-dates` «Super due dates 2026-27: every payday, not every quarter» con tabella (ultimo trimestre aprile-giugno 2026:
+  entro 28 giorni, cioè entro il 28/7/2026; ogni giorno di paga: 7° giorno lavorativo; 20° nei casi previsti; trimestri dal luglio 2026: nessuna data);
+  2 FAQ nuove (super due dates, super quarterly due dates); la FAQ «When is super due…» diventa «When are super payments due under Payday Super?».
+  Parole proprie 1.411, somiglianza 0,17.
+- Collegamenti: home (voce Payday Super in «What changed»), `/due-dates/` (sezione `#super` «Looking for super due dates?»), griglia Guide e
+  piè di pagina «Guides» di tutte le pagine, sitemap (lastmod 7/12 per home, due-dates, payday-super, super-guarantee-rate, how-we-check),
+  how-we-check (fonti per giurisdizione: «Super guarantee rate (Commonwealth)»). `RICERCHE_PAGINA`: 11 ricerche sulla pagina nuova, 6 su /payday-super/.
+- AdSense: cancello rispettato (24 pagine, script su 21; pagina nuova sopra 200 parole proprie e sotto 0,6 di somiglianza).
+- Pulizia: in `verifica.py` il prefisso della chiave è spezzato con `"".join(...)` perché `"sd_" + "live…"` veniva unito nel `.pyc` e il grep lo trovava.
+
+**Controlli del 7/12:** `genera.py` → 23 pagine in indice + 404; `verifica.py` 0 errori (1 avviso vecchio: portal_lodging «Last updated 29/11/2026»);
+`monetizzazione.py verifica paytax` 0 errori; grep del prefisso della chiave su `paytax/` vuoto. Playwright non lanciato (controllo a 375 px da fare con
+`verifica.py --browser` prima di pubblicare: le tabelle nuove stanno in `.tab` con scorrimento interno).
+
+**Da fare:** al 1° luglio 2027 rileggere `super_rate_now` (se il Parlamento cambia il 12 la frase sparisce e `verifica.py` dà errore);
+riprovare l'ATO per il maximum contributions base; rimisurare «super due dates» dopo la pubblicazione.

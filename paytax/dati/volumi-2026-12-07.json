@@ -1,0 +1,1391 @@
+{
+ "_nota": "Volumi medi mensili Google in Australia (country=au), letti il 7/12/2026 con api.seodata.dev /v1/keyword (curl). Chiave mai scritta. volume 0 = frase senza dati. Usato da genera.py (RICERCHE_PAGINA) e verifica.py (6, 6b) insieme a volumi-2026-11-13.json.",
+ "fonte": "api.seodata.dev /v1/keyword",
+ "misurato_il": "2026-12-07",
+ "au": {
+  "super guarantee rate": {
+   "keyword": "super guarantee rate",
+   "volume": 5400,
+   "cpc": 2.62,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "what is the current superannuation guarantee rate",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "superannuation statutory rate",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "super guarantee rates",
+     "volume": 5400,
+     "cpc": 2.62,
+     "overlap": 14
+    },
+    {
+     "keyword": "superannuation guarantee rate",
+     "volume": 5400,
+     "cpc": 2.62,
+     "overlap": 14
+    },
+    {
+     "keyword": "current super rate australia",
+     "volume": 1600,
+     "cpc": 2.99,
+     "overlap": 14
+    },
+    {
+     "keyword": "current sg rate",
+     "volume": 210,
+     "cpc": 2.1,
+     "overlap": 14
+    },
+    {
+     "keyword": "super guarantee amount",
+     "volume": 140,
+     "cpc": 0.16,
+     "overlap": 14
+    },
+    {
+     "keyword": "how much is super guarantee",
+     "volume": 110,
+     "cpc": 2.35,
+     "overlap": 14
+    },
+    {
+     "keyword": "minimum super contribution australia",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "super rate now",
+     "volume": 110,
+     "cpc": 2.8,
+     "overlap": 14
+    }
+   ]
+  },
+  "super guarantee rates": {
+   "keyword": "super guarantee rates",
+   "volume": 5400,
+   "cpc": 2.62,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "superannuation statutory rate",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "australia super guarantee rate",
+     "volume": 50,
+     "cpc": 1.69,
+     "overlap": 17
+    },
+    {
+     "keyword": "current sg rate",
+     "volume": 210,
+     "cpc": 2.1,
+     "overlap": 16
+    },
+    {
+     "keyword": "super sg",
+     "volume": 90,
+     "cpc": 5.89,
+     "overlap": 16
+    },
+    {
+     "keyword": "sg super rate",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "sg superannuation rates",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "super australia rate",
+     "volume": 18100,
+     "cpc": 6.32,
+     "overlap": 15
+    },
+    {
+     "keyword": "super guarantee percentage",
+     "volume": 6600,
+     "cpc": 2.88,
+     "overlap": 15
+    },
+    {
+     "keyword": "rate of superannuation",
+     "volume": 1000,
+     "cpc": 5.26,
+     "overlap": 15
+    },
+    {
+     "keyword": "what is the super guarantee rate",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 15
+    }
+   ]
+  },
+  "sgc rate 2025": {
+   "keyword": "sgc rate 2025",
+   "volume": 1000,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "sg rates 2025",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "super rate 2025",
+     "volume": 8100,
+     "cpc": 4.96,
+     "overlap": 13
+    },
+    {
+     "keyword": "super guarantee 2025",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "superannuation guarantee 2025",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "super 2025 rate",
+     "volume": 210,
+     "cpc": 14.05,
+     "overlap": 13
+    },
+    {
+     "keyword": "superannuation rate 2025",
+     "volume": 9900,
+     "cpc": 5.98,
+     "overlap": 12
+    },
+    {
+     "keyword": "current sg rate",
+     "volume": 210,
+     "cpc": 2.1,
+     "overlap": 12
+    },
+    {
+     "keyword": "superannuation rate 2025 australia",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "super guarantee rate 2025",
+     "volume": 2900,
+     "cpc": 6.04,
+     "overlap": 11
+    },
+    {
+     "keyword": "current super rate australia",
+     "volume": 1600,
+     "cpc": 2.99,
+     "overlap": 11
+    }
+   ]
+  },
+  "superannuation rate 2026": {
+   "keyword": "superannuation rate 2026",
+   "volume": 590,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "super rate 2026",
+     "volume": 590,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "super guarantee rate 2026",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "super guarantee 2026",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "superannuation rate change",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 10
+    },
+    {
+     "keyword": "super guarantee changes",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 10
+    },
+    {
+     "keyword": "superannuation increase schedule",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 10
+    },
+    {
+     "keyword": "super guarantee rate 2025",
+     "volume": 2900,
+     "cpc": 6.04,
+     "overlap": 9
+    },
+    {
+     "keyword": "superannuation contribution increase",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 9
+    },
+    {
+     "keyword": "superannuation contributions increase",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 9
+    },
+    {
+     "keyword": "new superannuation rate",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 9
+    }
+   ]
+  },
+  "super due dates": {
+   "keyword": "super due dates",
+   "volume": 3600,
+   "cpc": 0.68,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "superannuation due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 19
+    },
+    {
+     "keyword": "super payments due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation payments due",
+     "volume": 260,
+     "cpc": 2.47,
+     "overlap": 18
+    },
+    {
+     "keyword": "when are super payments due",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "super quarterly due dates",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation quarterly due dates",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "super payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "when is superannuation due",
+     "volume": 880,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation guarantee due dates",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 17
+    }
+   ]
+  },
+  "superannuation due dates": {
+   "keyword": "superannuation due dates",
+   "volume": 3600,
+   "cpc": 0.68,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "super due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 19
+    },
+    {
+     "keyword": "super quarterly due dates",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 19
+    },
+    {
+     "keyword": "super payments due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation payments due",
+     "volume": 260,
+     "cpc": 2.47,
+     "overlap": 18
+    },
+    {
+     "keyword": "when are super payments due",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation quarterly due dates",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "monthly superannuation due dates",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "super payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "when is superannuation due",
+     "volume": 880,
+     "cpc": 0,
+     "overlap": 17
+    }
+   ]
+  },
+  "super payments due dates": {
+   "keyword": "super payments due dates",
+   "volume": 1300,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "superannuation payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 19
+    },
+    {
+     "keyword": "superannuation payments due",
+     "volume": 260,
+     "cpc": 2.47,
+     "overlap": 19
+    },
+    {
+     "keyword": "when are super payments due",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 19
+    },
+    {
+     "keyword": "when are superannuation payments due",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 19
+    },
+    {
+     "keyword": "super due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 18
+    },
+    {
+     "keyword": "super payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "super payments due",
+     "volume": 260,
+     "cpc": 0.68,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation quarterly due dates",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "super payments dates",
+     "volume": 1900,
+     "cpc": 4.38,
+     "overlap": 17
+    }
+   ]
+  },
+  "super guarantee rate 2026": {
+   "keyword": "super guarantee rate 2026",
+   "volume": 110,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "superannuation rate 2026",
+     "volume": 590,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "super rate 2026",
+     "volume": 590,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "super guarantee 2026",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 10
+    },
+    {
+     "keyword": "sgc rate 2025",
+     "volume": 1000,
+     "cpc": 0,
+     "overlap": 9
+    },
+    {
+     "keyword": "superannuation rate 2025",
+     "volume": 9900,
+     "cpc": 5.98,
+     "overlap": 8
+    },
+    {
+     "keyword": "super guarantee rate increase",
+     "volume": 320,
+     "cpc": 3.24,
+     "overlap": 8
+    },
+    {
+     "keyword": "super rate increase",
+     "volume": 320,
+     "cpc": 2.21,
+     "overlap": 8
+    },
+    {
+     "keyword": "superannuation rate 1 july 2025",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 8
+    },
+    {
+     "keyword": "super rate 2025",
+     "volume": 8100,
+     "cpc": 4.96,
+     "overlap": 7
+    },
+    {
+     "keyword": "current super rate australia",
+     "volume": 1600,
+     "cpc": 2.99,
+     "overlap": 7
+    }
+   ]
+  },
+  "super guarantee rate history": {
+   "keyword": "super guarantee rate history",
+   "volume": 590,
+   "cpc": 2.28,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "superannuation guarantee rate history",
+     "volume": 590,
+     "cpc": 2.28,
+     "overlap": 19
+    },
+    {
+     "keyword": "superannuation guarantee rates history",
+     "volume": 590,
+     "cpc": 3.56,
+     "overlap": 16
+    },
+    {
+     "keyword": "superannuation guarantee rates historical",
+     "volume": 590,
+     "cpc": 2.28,
+     "overlap": 14
+    },
+    {
+     "keyword": "what is the super rate in australia",
+     "volume": 1000,
+     "cpc": 6.64,
+     "overlap": 13
+    },
+    {
+     "keyword": "superannuation guarantee rate",
+     "volume": 5400,
+     "cpc": 2.62,
+     "overlap": 12
+    },
+    {
+     "keyword": "current superannuation rate australia",
+     "volume": 1600,
+     "cpc": 2.99,
+     "overlap": 12
+    },
+    {
+     "keyword": "what is the superannuation rate in australia",
+     "volume": 1000,
+     "cpc": 6.64,
+     "overlap": 12
+    },
+    {
+     "keyword": "what is the super guarantee rate",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "super australia rate",
+     "volume": 18100,
+     "cpc": 6.32,
+     "overlap": 11
+    },
+    {
+     "keyword": "superannuation australia rate",
+     "volume": 18100,
+     "cpc": 7.11,
+     "overlap": 11
+    }
+   ]
+  },
+  "superannuation guarantee rate": {
+   "keyword": "superannuation guarantee rate",
+   "volume": 5400,
+   "cpc": 2.62,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "current superannuation guarantee rate",
+     "volume": 260,
+     "cpc": 2.63,
+     "overlap": 16
+    },
+    {
+     "keyword": "what is the super guarantee rate",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "super guarantee amount",
+     "volume": 140,
+     "cpc": 0.16,
+     "overlap": 16
+    },
+    {
+     "keyword": "superannuation guarantee amount",
+     "volume": 140,
+     "cpc": 0.16,
+     "overlap": 16
+    },
+    {
+     "keyword": "current superannuation rate australia",
+     "volume": 1600,
+     "cpc": 2.99,
+     "overlap": 15
+    },
+    {
+     "keyword": "superannuation contribution guarantee",
+     "volume": 590,
+     "cpc": 9.94,
+     "overlap": 15
+    },
+    {
+     "keyword": "current sg rate",
+     "volume": 210,
+     "cpc": 2.1,
+     "overlap": 15
+    },
+    {
+     "keyword": "minimum superannuation rate",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "superannuation statutory rate",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "superannuation sg",
+     "volume": 90,
+     "cpc": 7.77,
+     "overlap": 15
+    }
+   ]
+  },
+  "current super guarantee rate": {
+   "keyword": "current super guarantee rate",
+   "volume": 0,
+   "cpc": 0,
+   "competition": 0
+  },
+  "super rate history": {
+   "keyword": "super rate history",
+   "volume": 0,
+   "cpc": 0,
+   "competition": 0
+  },
+  "super guarantee percentage": {
+   "keyword": "super guarantee percentage",
+   "volume": 6600,
+   "cpc": 2.88,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "what is super guarantee rate",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "super guarantee rates",
+     "volume": 5400,
+     "cpc": 2.62,
+     "overlap": 15
+    },
+    {
+     "keyword": "australia super guarantee rate",
+     "volume": 50,
+     "cpc": 1.69,
+     "overlap": 15
+    },
+    {
+     "keyword": "super australia rate",
+     "volume": 18100,
+     "cpc": 6.32,
+     "overlap": 14
+    },
+    {
+     "keyword": "superannuation australia percentage",
+     "volume": 2900,
+     "cpc": 3.03,
+     "overlap": 14
+    },
+    {
+     "keyword": "what is super rate",
+     "volume": 1600,
+     "cpc": 1.87,
+     "overlap": 14
+    },
+    {
+     "keyword": "what is the super guarantee rate",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "superannuation statutory rate",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "what is the current superannuation guarantee rate",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "superannuation sgc rate",
+     "volume": 20,
+     "cpc": 0,
+     "overlap": 14
+    }
+   ]
+  },
+  "super due dates 2026": {
+   "keyword": "super due dates 2026",
+   "volume": 0,
+   "cpc": 0,
+   "competition": 0
+  },
+  "super guarantee 12%": {
+   "keyword": "super guarantee 12%",
+   "volume": 0,
+   "cpc": 0,
+   "competition": 0
+  },
+  "sgc rate": {
+   "keyword": "sgc rate",
+   "volume": 1300,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "sgc rates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "sgc super rate",
+     "volume": 90,
+     "cpc": 7.81,
+     "overlap": 16
+    },
+    {
+     "keyword": "sgc super rates",
+     "volume": 90,
+     "cpc": 7.81,
+     "overlap": 16
+    },
+    {
+     "keyword": "sgc superannuation rate",
+     "volume": 90,
+     "cpc": 7.03,
+     "overlap": 16
+    },
+    {
+     "keyword": "sgc percentage",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "super sgc rates",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "sgc superannuation rates",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "super guarantee charge rate",
+     "volume": 1300,
+     "cpc": 2.35,
+     "overlap": 14
+    },
+    {
+     "keyword": "what is the sgc rate",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "super guarantee",
+     "volume": 6600,
+     "cpc": 11.07,
+     "overlap": 13
+    }
+   ]
+  },
+  "super payment due dates": {
+   "keyword": "super payment due dates",
+   "volume": 1300,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "superannuation payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 19
+    },
+    {
+     "keyword": "super payments due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "super due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 17
+    },
+    {
+     "keyword": "super payment dates",
+     "volume": 1900,
+     "cpc": 1.6,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation payments due",
+     "volume": 260,
+     "cpc": 2.47,
+     "overlap": 17
+    },
+    {
+     "keyword": "when are super payments due",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation quarterly due dates",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "monthly superannuation due dates",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation quarterly payment dates",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 17
+    }
+   ]
+  },
+  "super quarterly due dates": {
+   "keyword": "super quarterly due dates",
+   "volume": 210,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "superannuation due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 19
+    },
+    {
+     "keyword": "super due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation quarterly due dates",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "super payments due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "quarterly super due dates",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation payments due",
+     "volume": 260,
+     "cpc": 2.47,
+     "overlap": 17
+    },
+    {
+     "keyword": "when are super payments due",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "monthly superannuation due dates",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "super payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 16
+    }
+   ]
+  },
+  "when are super payments due": {
+   "keyword": "when are super payments due",
+   "volume": 260,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "super payments due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 19
+    },
+    {
+     "keyword": "superannuation payments due",
+     "volume": 260,
+     "cpc": 2.47,
+     "overlap": 19
+    },
+    {
+     "keyword": "super due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation due dates",
+     "volume": 3600,
+     "cpc": 0.68,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation payment due dates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation guarantee due dates",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "super payments due",
+     "volume": 260,
+     "cpc": 0.68,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation quarterly due dates",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "when are superannuation payments due",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "superannuation payable dates",
+     "volume": 1900,
+     "cpc": 4.38,
+     "overlap": 17
+    }
+   ]
+  },
+  "super guarantee rate 2025": {
+   "keyword": "super guarantee rate 2025",
+   "volume": 2900,
+   "cpc": 6.04,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "super rate 2025",
+     "volume": 8100,
+     "cpc": 4.96,
+     "overlap": 15
+    },
+    {
+     "keyword": "2025 super rate",
+     "volume": 590,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "super guarantee 2025",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "superannuation guarantee 2025",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "superannuation guarantee increase",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "superannuation rate change",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "super rate 2025 australia",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "superannuation rate 2025 australia",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "superannuation rate 2025",
+     "volume": 9900,
+     "cpc": 5.98,
+     "overlap": 13
+    },
+    {
+     "keyword": "sg rates 2025",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 13
+    }
+   ]
+  },
+  "superannuation rate 2025": {
+   "keyword": "superannuation rate 2025",
+   "volume": 9900,
+   "cpc": 5.98,
+   "competition": 0.02,
+   "similar": [
+    {
+     "keyword": "super rate 2025 australia",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation rate 2025 australia",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "super rate 2025",
+     "volume": 8100,
+     "cpc": 4.96,
+     "overlap": 15
+    },
+    {
+     "keyword": "2025 super rate",
+     "volume": 590,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "superannuation 2025 rate",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "superannuation rate 1 july 2025",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "super guarantee rate 2025",
+     "volume": 2900,
+     "cpc": 6.04,
+     "overlap": 13
+    },
+    {
+     "keyword": "superannuation guarantee 2025",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "new superannuation rate",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "australia superannuation rate",
+     "volume": 18100,
+     "cpc": 6.32,
+     "overlap": 12
+    }
+   ]
+  },
+  "what is the super guarantee rate": {
+   "keyword": "what is the super guarantee rate",
+   "volume": 210,
+   "cpc": 0,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "super australia rate",
+     "volume": 18100,
+     "cpc": 6.32,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation guarantee amount",
+     "volume": 140,
+     "cpc": 0.16,
+     "overlap": 17
+    },
+    {
+     "keyword": "superannuation guarantee rate",
+     "volume": 5400,
+     "cpc": 2.62,
+     "overlap": 16
+    },
+    {
+     "keyword": "super guarantee amount",
+     "volume": 140,
+     "cpc": 0.16,
+     "overlap": 16
+    },
+    {
+     "keyword": "superannuation statutory rate",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "superannuation sg",
+     "volume": 90,
+     "cpc": 7.77,
+     "overlap": 16
+    },
+    {
+     "keyword": "superannuation australia rate",
+     "volume": 18100,
+     "cpc": 7.11,
+     "overlap": 15
+    },
+    {
+     "keyword": "super guarantee rates",
+     "volume": 5400,
+     "cpc": 2.62,
+     "overlap": 15
+    },
+    {
+     "keyword": "super percentage",
+     "volume": 2900,
+     "cpc": 3.03,
+     "overlap": 15
+    },
+    {
+     "keyword": "current superannuation rate australia",
+     "volume": 1600,
+     "cpc": 2.99,
+     "overlap": 15
+    }
+   ]
+  },
+  "super guarantee charge rate": {
+   "keyword": "super guarantee charge rate",
+   "volume": 1300,
+   "cpc": 2.35,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "sgc super rate",
+     "volume": 90,
+     "cpc": 7.81,
+     "overlap": 17
+    },
+    {
+     "keyword": "what is the sgc rate",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "sgc rates",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "super guarantee charge rates",
+     "volume": 1300,
+     "cpc": 2.35,
+     "overlap": 16
+    },
+    {
+     "keyword": "sgc super rates",
+     "volume": 90,
+     "cpc": 7.81,
+     "overlap": 16
+    },
+    {
+     "keyword": "sgc superannuation rates",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "sgc superannuation rate",
+     "volume": 90,
+     "cpc": 7.03,
+     "overlap": 15
+    },
+    {
+     "keyword": "sgc percentage",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "super sgc rates",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "sgc rate",
+     "volume": 1300,
+     "cpc": 0,
+     "overlap": 14
+    }
+   ]
+  },
+  "super guarantee rate increase": {
+   "keyword": "super guarantee rate increase",
+   "volume": 320,
+   "cpc": 3.24,
+   "competition": 0.05,
+   "similar": [
+    {
+     "keyword": "superannuation guarantee rate increase",
+     "volume": 320,
+     "cpc": 2.21,
+     "overlap": 16
+    },
+    {
+     "keyword": "super rate increase",
+     "volume": 320,
+     "cpc": 2.21,
+     "overlap": 14
+    },
+    {
+     "keyword": "super guarantee increase",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "super guarantee increases",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "superannuation guarantee rate",
+     "volume": 5400,
+     "cpc": 2.62,
+     "overlap": 13
+    },
+    {
+     "keyword": "superannuation rate change",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "superannuation guarantee increase",
+     "volume": 260,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "superannuation rate changes",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "superannuation guarantee change",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "super guarantee rate",
+     "volume": 5400,
+     "cpc": 2.62,
+     "overlap": 11
+    }
+   ]
+  }
+ }
+}
