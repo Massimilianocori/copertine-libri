@@ -4,9 +4,9 @@ Uso (dalla radice del repository):
     python3 -I beforeyoufly/raccolta/stiva.py            ricontrollo: riapre le pagine ufficiali e cerca ogni frase citata
     python3 -I beforeyoufly/raccolta/stiva.py --domanda  misura i volumi di ricerca e riscrive dati/stiva_domanda.json
 
-Ricontrollo. Per ogni compagnia di dati/stiva.json apre le pagine ufficiali con Chromium headless (stesso metodo di raccolta/bagagli.py:
-Playwright in /opt, proxy da HTTPS_PROXY, user agent di un browser desktop, HTTP/2 spento, una pagina alla volta con una pausa, al massimo
-due caricamenti per pagina) e controlla che ogni frase citata sia ancora sulla pagina, parola per parola (spazi normalizzati). Il testo
+Ricontrollo. Per ogni compagnia di dati/stiva.json chiede le pagine ufficiali con il client semplice di raccolta/bagagli.py
+(urllib, User-Agent «Python-urllib/3 (client semplice, nessun browser)», una pagina alla volta con una pausa; dal 7/12/2026, prima con
+Chromium headless, non più ammesso; una pagina che si carica solo con JavaScript resta da leggere a mano) e controlla che ogni frase citata sia ancora sulla pagina, parola per parola (spazi normalizzati). Il testo
 letto è salvato in raccolta/.cache/stiva/ (fuori dal repository): verifica.py, punto 38, ricontrolla le frasi su quelle copie.
 Non modifica i dati: se una frase sparisce scrive [CAMBIATA?] o [DA CONTROLLARE A MANO] ed esce con 1; allora si apre la pagina, la si
 rilegge e si aggiorna dati/stiva.json a mano (frasi, numeri, controllato_il). Nessun blocco anti-robot o geografico viene aggirato: una
@@ -20,7 +20,6 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.parse
 from pathlib import Path
@@ -30,24 +29,6 @@ CACHE = RADICE / "raccolta" / ".cache" / "stiva"
 DATI = RADICE / "dati" / "stiva.json"
 DOMANDA = RADICE / "dati" / "stiva_domanda.json"
 UA = "Python-urllib/3 (client semplice, nessun browser)"
-JS = r"""
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
-const fs = require('fs');
-(async () => { const pr = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', proxy: pr ? { server: pr } : undefined, args: ['--disable-http2'] });
-  const ctx = await b.newContext({ locale: 'en-GB', viewport: { width: 1366, height: 900 }, userAgent: process.argv[3] });
-  const urls = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const out = {};
-  for (const u of urls) { const p = await ctx.newPage(); out[u] = [0, ''];
-    for (let t = 0; t < 2; t++) {
-      try { const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(7000 + 4000 * t);
-        await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
-        const vis = await p.evaluate(() => document.body ? document.body.innerText : '');
-        const tc = await p.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,noscript').forEach(x => x.remove()); return c.textContent; });
-        out[u] = [r ? r.status() : 0, vis + '\n' + tc]; } catch (e) { out[u] = [0, '']; }
-      if (out[u][1].length > 1500) break; }
-    await p.close(); await new Promise(r => setTimeout(r, 2000)); }
-  await b.close(); fs.writeFileSync(process.argv[4], JSON.stringify(out)); })();
-"""
 
 # Frasi misurate: {n} = nome come lo si cerca (campo "cerca" di dati/stiva.json), Paese = mercato della compagnia
 MODELLI = ["{n} baggage fees", "{n} checked bag", "{n} checked bag fee", "{n} checked baggage", "{n} baggage allowance", "{n} bag fees",
@@ -75,16 +56,21 @@ def citazioni(C):
     return out
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bagagli import chiedi, esito  # noqa: E402  client semplice di bagagli.py (urllib, nessun browser, nessun blocco aggirato)
+
+
 def leggi_pagine(urls):
-    with tempfile.TemporaryDirectory() as tmp:
-        lista, uscita, script = Path(tmp) / "urls.json", Path(tmp) / "out.json", Path(tmp) / "leggi.js"
-        lista.write_text(json.dumps(urls))
-        script.write_text(JS)
-        try:
-            subprocess.run(["node", str(script), str(lista), UA, str(uscita)], timeout=150 * len(urls) + 120, check=False)
-            return json.loads(uscita.read_text()) if uscita.exists() else {}
-        except subprocess.TimeoutExpired:
-            return {}
+    """{url: [stato, testo]} con il client semplice (dal 7/12/2026; prima Chromium headless, non più ammesso). Una pagina bloccata,
+    anti-robot, con errore o senza testo (si carica con JavaScript) torna con testo vuoto e resta da leggere a mano."""
+    out = {}
+    for n, u in enumerate(urls, 1):
+        s, fin, h, err = chiedi(u)
+        motivo, tt = esito(s, fin, h, err, u)
+        out[u] = [s, "" if motivo else "\n".join(dict.fromkeys(tt))]
+        print(f"  {n}/{len(urls)} {'non letta: ' + motivo if motivo else 'letta'} – {u}", flush=True)
+        time.sleep(2)
+    return out
 
 
 def ricontrollo():

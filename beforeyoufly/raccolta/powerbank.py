@@ -4,9 +4,9 @@ Uso (dalla radice del repository):
     python3 -I beforeyoufly/raccolta/powerbank.py            ricontrollo: riapre le pagine ufficiali e cerca ogni frase citata
     python3 -I beforeyoufly/raccolta/powerbank.py --domanda  misura i volumi di ricerca e riscrive dati/powerbank_domanda.json
 
-Ricontrollo. Per ogni compagnia di dati/powerbank.json apre le pagine ufficiali con Chromium headless (stesso metodo di raccolta/stiva.py e
-raccolta/bagagli.py: Playwright in /opt, proxy da HTTPS_PROXY, user agent di un browser desktop, HTTP/2 spento, una pagina alla volta con
-una pausa, al massimo due caricamenti per pagina) e controlla che ogni riga citata sia ancora sulla pagina, parola per parola (spazi
+Ricontrollo. Per ogni compagnia di dati/powerbank.json chiede le pagine ufficiali con il client semplice di
+raccolta/bagagli.py (urllib, User-Agent «Python-urllib/3 (client semplice, nessun browser)», una pagina alla volta con una pausa; dal
+7/12/2026, prima con Chromium headless, non più ammesso; una pagina che si carica solo con JavaScript resta da leggere a mano) e controlla che ogni riga citata sia ancora sulla pagina, parola per parola (spazi
 normalizzati; riga per riga, come verifica.py: le righe di una citazione non sono sempre una di seguito all'altra). Il testo letto è salvato in raccolta/.cache/powerbank/ (fuori dal repository): verifica.py, punto 39, ricontrolla le frasi
 su quelle copie. Non modifica i dati: se una frase sparisce scrive [CAMBIATA?] o [DA CONTROLLARE A MANO] ed esce con 1; allora si apre la
 pagina, la si rilegge e si aggiorna dati/powerbank.json a mano (frasi, riassunti, controllato_il). Nessun blocco anti-robot o geografico
@@ -21,7 +21,6 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 import time
 import urllib.parse
 from pathlib import Path
@@ -31,24 +30,6 @@ CACHE = RADICE / "raccolta" / ".cache" / "powerbank"
 DATI = RADICE / "dati" / "powerbank.json"
 DOMANDA = RADICE / "dati" / "powerbank_domanda.json"
 UA = "Python-urllib/3 (client semplice, nessun browser)"
-JS = r"""
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
-const fs = require('fs');
-(async () => { const pr = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', proxy: pr ? { server: pr } : undefined, args: ['--disable-http2'] });
-  const ctx = await b.newContext({ locale: 'en-GB', viewport: { width: 1366, height: 900 }, userAgent: process.argv[3] });
-  const urls = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const out = {};
-  for (const u of urls) { const p = await ctx.newPage(); out[u] = [0, ''];
-    for (let t = 0; t < 2; t++) {
-      try { const r = await p.goto(u, { waitUntil: 'domcontentloaded', timeout: 90000 }); await p.waitForTimeout(7000 + 4000 * t);
-        await p.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
-        const vis = await p.evaluate(() => document.body ? document.body.innerText : '');
-        const tc = await p.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style,noscript').forEach(x => x.remove()); return c.textContent; });
-        out[u] = [r ? r.status() : 0, vis + '\n' + tc]; } catch (e) { out[u] = [0, '']; }
-      if (out[u][1].length > 1500) break; }
-    await p.close(); await new Promise(r => setTimeout(r, 2000)); }
-  await b.close(); fs.writeFileSync(process.argv[4], JSON.stringify(out)); })();
-"""
 
 # Frasi misurate: {n} = nome come lo si cerca. Paese = mercato della compagnia (CERCA).
 MODELLI = ["{n} power bank", "power bank {n}", "can i bring a power bank on {n}", "{n} power bank rules", "{n} portable charger"]
@@ -84,30 +65,21 @@ def citazioni(C):
     return out + C.get("extra", [])
 
 
-LOTTO = 5  # pagine per processo del browser: un giro unico da 35 pagine non finiva (19/11/2026); a lotti ogni processo dura pochi minuti
-
-
-def leggi_lotto(urls):
-    with tempfile.TemporaryDirectory() as tmp:
-        lista, uscita, script = Path(tmp) / "urls.json", Path(tmp) / "out.json", Path(tmp) / "leggi.js"
-        lista.write_text(json.dumps(urls))
-        script.write_text(JS)
-        try:
-            subprocess.run(["node", str(script), str(lista), UA, str(uscita)], timeout=150 * len(urls) + 60, check=False)
-            return json.loads(uscita.read_text()) if uscita.exists() else {}
-        except subprocess.TimeoutExpired:
-            return {}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bagagli import chiedi, esito  # noqa: E402  client semplice di bagagli.py (urllib, nessun browser, nessun blocco aggirato)
 
 
 def leggi_pagine(urls):
-    """Legge le pagine a lotti di LOTTO indirizzi (un processo del browser per lotto): un lotto che non risponde non ferma gli altri."""
-    letti = {}
-    for i in range(0, len(urls), LOTTO):
-        lotto = urls[i:i + LOTTO]
-        r = leggi_lotto(lotto)
-        letti.update(r)
-        print(f"lotto {i // LOTTO + 1}/{(len(urls) + LOTTO - 1) // LOTTO}: {sum(1 for u in lotto if len(r.get(u, [0, ''])[1]) > 500)} pagine lette su {len(lotto)}", flush=True)
-    return letti
+    """{url: [stato, testo]} con il client semplice (dal 7/12/2026; prima Chromium headless, non più ammesso). Una pagina bloccata,
+    anti-robot, con errore o senza testo (si carica con JavaScript) torna con testo vuoto e resta da leggere a mano."""
+    out = {}
+    for n, u in enumerate(urls, 1):
+        s, fin, h, err = chiedi(u)
+        motivo, tt = esito(s, fin, h, err, u)
+        out[u] = [s, "" if motivo else "\n".join(dict.fromkeys(tt))]
+        print(f"  {n}/{len(urls)} {'non letta: ' + motivo if motivo else 'letta'} – {u}", flush=True)
+        time.sleep(2)
+    return out
 
 
 def ricontrollo():

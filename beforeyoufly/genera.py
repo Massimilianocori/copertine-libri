@@ -6030,7 +6030,6 @@ VIATOR_PER_ATTRAZIONE = {
     "alhambra": "https://www.viator.com/searchResults/all?text=Alhambra&pid=P00329132&mcid=42383&medium=link&campaign=byf-alhambra",
     "pompeii": "https://www.viator.com/searchResults/all?text=Pompeii&pid=P00329132&mcid=42383&medium=link&campaign=byf-pompei",
     "last-supper-milan": "https://www.viator.com/searchResults/all?text=Last+Supper+Milan&pid=P00329132&mcid=42383&medium=link&campaign=byf-cenacolo",
-    "anne-frank-house": "https://www.viator.com/searchResults/all?text=Anne+Frank+House&pid=P00329132&mcid=42383&medium=link&campaign=byf-annefrank",
 }
 
 

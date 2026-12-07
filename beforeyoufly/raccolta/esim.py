@@ -7,8 +7,9 @@ Uso (dalla radice del repository):
     python3 -I beforeyoufly/raccolta/esim.py --cache    # come sopra ma senza rete, dalle copie in raccolta/.cache/esim/
 
 Fonti (lette il 10/11/2026):
-  - Vodafone Travel eSIM: https://travel.vodafone.com/our-destinations, scheda «Countries» (pagina in JavaScript: si legge con il browser,
-    Playwright + Chromium in /opt come raccolta/passaporti_au.py, cookie «Reject All», una sola pagina). Ogni Paese ha «Plans from $…» o
+  - Vodafone Travel eSIM: https://travel.vodafone.com/our-destinations, scheda «Countries». Dal 7/12/2026 solo client semplice
+    (urllib, nessun browser): la scheda si carica con JavaScript, quindi di norma NON si legge e restano i Paesi dell'ultima lettura buona
+    (10/11/2026) con la loro data, più ultimo_tentativo_fallito; da leggere a mano. Ogni Paese ha «Plans from $…» o
     «See available plans». I nomi si portano ai codici ISO con dati/paesi_iso.json e ALIAS_VODAFONE (scritti a mano); i nomi che non sono
     un Paese ISO (es. «Netherlands Antilles») restano in 'non_mappati'.
   - Pocket eSIM: https://www.pocketesim.net/esim «Search eSIM Destinations» (HTML normale): ogni destinazione ha la bandiera
@@ -19,9 +20,8 @@ lettura buona). Copie in raccolta/.cache/esim/ (escluse da git).
 import hashlib
 import json
 import re
-import subprocess
 import sys
-import tempfile
+import urllib.error
 import urllib.request
 from datetime import date
 from html import unescape
@@ -46,25 +46,6 @@ ALIAS_VODAFONE = {"UK": "GB", "United Kingdom (UK)": "GB", "USA": "US", "United 
                   "Venezuela": "VE", "Taiwan": "TW", "Kosovo": "XK", "Reunion": "RE", "Curacao": "CW", "Eswatini": "SZ",
                   "Turks and Caicos": "TC", "British Virgin Islands": "VG", "Faroe Islands": "FO", "North Macedonia": "MK"}
 
-LETTORE_JS = r"""
-const { chromium } = require('/opt/node-tools/node_modules/playwright');
-const fs = require('fs');
-(async () => {
-  const pr = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', proxy: pr ? { server: pr } : undefined, args: ['--disable-http2'] });
-  const ctx = await b.newContext({ userAgent: 'Python-urllib/3 (client semplice, nessun browser)',
-                                   locale: 'en-GB', viewport: { width: 1366, height: 900 } });
-  const p = await ctx.newPage();
-  const r = await p.goto(process.argv[2], { waitUntil: 'networkidle', timeout: 90000 });
-  await p.waitForTimeout(2000);
-  try { await p.getByText('Reject All', { exact: true }).first().click({ timeout: 5000 }); } catch (e) {}
-  await p.waitForTimeout(800);
-  await p.getByText('Countries', { exact: true }).first().click({ timeout: 20000 });
-  await p.waitForTimeout(4000);
-  fs.writeFileSync(process.argv[3], 'HTTP ' + (r ? r.status() : 0) + '\n' + await p.innerText('body'));
-  await b.close();
-})();
-"""
 
 
 def nomi_iso():
@@ -76,26 +57,39 @@ def nomi_iso():
 
 
 def leggi_vodafone(rete):
+    """(http, nomi dei Paesi, testo, motivo se non letta). Dal 7/12/2026 solo il client semplice (prima Chromium headless, non più ammesso):
+    la pagina mostra l'elenco solo con JavaScript, quindi di solito NON si legge; allora restano i dati dell'ultima lettura buona."""
     f = CACHE / FONTI["vodafone"]["file"]
+    motivo = ""
     if rete:
         CACHE.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory() as d:
-            js = Path(d, "lettore.js")
-            js.write_text(LETTORE_JS, encoding="utf-8")
-            r = subprocess.run(["node", str(js), FONTI["vodafone"]["url"], str(f)], capture_output=True, text=True, timeout=600)
-        if r.returncode != 0:
-            print("  Vodafone: errore del browser:", r.stderr[-400:])
-    testo = f.read_text(encoding="utf-8")
-    http = int(re.match(r"HTTP (\d+)", testo).group(1))
+        req = urllib.request.Request(FONTI["vodafone"]["url"], headers={"User-Agent": UA, "Accept-Language": "en-GB,en;q=0.9",
+                                                                        "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                http, h = r.status, r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            http, h, motivo = e.code, "", f"HTTP {e.code}"
+        except Exception as e:  # noqa: BLE001  (certificato, rete): non si aggira nulla
+            http, h, motivo = 0, "", f"non raggiungibile ({e})"
+        h = re.sub(r"(?is)<script.*?</script>|<style.*?</style>|<noscript.*?</noscript>|<!--.*?-->", " ", h)
+        testo = "HTTP %d\n" % http + "\n".join(x.strip() for x in unescape(re.sub(r"<[^>]+>", "\n", h)).splitlines() if x.strip())
+    else:
+        testo = f.read_text(encoding="utf-8")
+        http = int(re.match(r"HTTP (\d+)", testo).group(1))
     righe = [x.strip() for x in testo.splitlines()]
-    inizio = righe.index("Countries") + 1
     nomi = []
-    for i in range(inizio, len(righe) - 2):
-        if righe[i] and re.fullmatch(r"Plans from \S+|See available plans", righe[i + 1] if righe[i + 1] else righe[i + 2] if i + 2 < len(righe) else ""):
-            nomi.append(righe[i])
-        if righe[i].startswith("Vodafone Global Connect"):
-            break
-    return http, nomi, testo
+    if "Countries" in righe:
+        for i in range(righe.index("Countries") + 1, len(righe) - 2):
+            if righe[i] and re.fullmatch(r"Plans from \S+|See available plans", righe[i + 1] if righe[i + 1] else righe[i + 2] if i + 2 < len(righe) else ""):
+                nomi.append(righe[i])
+            if righe[i].startswith("Vodafone Global Connect"):
+                break
+    if rete and len(nomi) >= MINIMO:
+        f.write_text(testo, encoding="utf-8")  # una pagina senza elenco non sovrascrive la copia buona
+    if not motivo and len(nomi) < MINIMO:
+        motivo = "elenco dei Paesi non nella pagina (si carica con JavaScript)"
+    return http, nomi, testo, motivo
 
 
 def leggi_pocket(rete):
@@ -104,9 +98,14 @@ def leggi_pocket(rete):
         CACHE.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(FONTI["pocket"]["url"], headers={"User-Agent": UA, "Accept-Language": "en-GB,en;q=0.9",
                                                                       "Accept": "text/html,application/xhtml+xml,*/*;q=0.8"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            http = r.status
-            f.write_bytes(r.read())
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                http, corpo = r.status, r.read()
+        except urllib.error.HTTPError as e:  # 403 e simili: la fonte non si usa, nessun aggiramento
+            return e.code, [], ""
+        except Exception:  # noqa: BLE001  (rete, certificato)
+            return 0, [], ""
+        f.write_bytes(corpo)
     else:
         http = 200
     html = f.read_text(encoding="utf-8", errors="replace")
@@ -124,31 +123,46 @@ def main():
                     "destinazioni, letti da raccolta/esim.py. Usato solo per l'ordine dei fornitori e per la frase «X lists plans for <Paese>». "
                     "Non modificare a mano: rilanciare lo script.", "letto_il": oggi, "fornitori": {}}
     problemi = []
-    http, nomi, testo = leggi_vodafone(rete)
-    paesi, non_mappati = {}, []
-    for n in nomi:
-        c = ALIAS_VODAFONE.get(n) or iso.get(n.casefold())
-        if c:
-            paesi[c] = n
-        else:
-            non_mappati.append(n)
-    out["fornitori"]["vodafone"] = {"nome": FONTI["vodafone"]["nome"], "url": FONTI["vodafone"]["url"], "http": http, "letto_il": oggi,
-                                    "paesi": dict(sorted(paesi.items())), "non_mappati": non_mappati,
-                                    "impronta": hashlib.sha256("\n".join(nomi).encode()).hexdigest()[:16]}
-    print(f"  vodafone: HTTP {http}, {len(nomi)} nomi, {len(paesi)} Paesi ISO, non mappati: {non_mappati}")
-    if http != 200 or len(paesi) < MINIMO:
-        problemi.append(f"vodafone: HTTP {http}, {len(paesi)} Paesi")
+    http, nomi, testo, motivo = leggi_vodafone(rete)
+    V = (vecchio.get("fornitori") or {}).get("vodafone")
+    if motivo and V:
+        # pagina non letta: restano i Paesi dell'ultima lettura buona con la loro data (letto_il del fornitore non cambia)
+        out["fornitori"]["vodafone"] = {**V, "ultimo_tentativo_fallito": oggi, "ultimo_errore": motivo}
+        print(f"  vodafone: NON LETTA ({motivo}): restano i Paesi dell'ultima lettura buona ({V['letto_il']}); da leggere a mano")
+    else:
+        paesi, non_mappati = {}, []
+        for n in nomi:
+            c = ALIAS_VODAFONE.get(n) or iso.get(n.casefold())
+            if c:
+                paesi[c] = n
+            else:
+                non_mappati.append(n)
+        out["fornitori"]["vodafone"] = {"nome": FONTI["vodafone"]["nome"], "url": FONTI["vodafone"]["url"], "http": http, "letto_il": oggi,
+                                        "paesi": dict(sorted(paesi.items())), "non_mappati": non_mappati,
+                                        "impronta": hashlib.sha256("\n".join(nomi).encode()).hexdigest()[:16]}
+        print(f"  vodafone: HTTP {http}, {len(nomi)} nomi, {len(paesi)} Paesi ISO, non mappati: {non_mappati}")
+        if http != 200 or len(paesi) < MINIMO:
+            problemi.append(f"vodafone: HTTP {http}, {len(paesi)} Paesi ({motivo or 'elenco corto'})")
     http, voci, _ = leggi_pocket(rete)
+    Vp = (vecchio.get("fornitori") or {}).get("pocket")
+    if http != 200 and Vp:
+        out["fornitori"]["pocket"] = {**Vp, "ultimo_tentativo_fallito": oggi, "ultimo_errore": f"HTTP {http}"}
+        print(f"  pocket: NON LETTA (HTTP {http}): restano i Paesi dell'ultima lettura buona ({Vp['letto_il']}); da leggere a mano")
+        if all("ultimo_tentativo_fallito" in F and F.get("ultimo_tentativo_fallito") == oggi for F in out["fornitori"].values()):
+            print("NON SCRITTO dati/esim.json: nessuna delle due pagine si legge oggi con il client semplice; restano i dati dell'ultima lettura buona")
+            sys.exit(1)
+        voci = None
     paesi = {}
-    for slug, cod, nome in voci:
+    for slug, cod, nome in voci or []:
         if cod in {v for v in iso.values()}:
             paesi[cod] = nome
-    out["fornitori"]["pocket"] = {"nome": FONTI["pocket"]["nome"], "url": FONTI["pocket"]["url"], "http": http, "letto_il": oggi,
-                                  "paesi": dict(sorted(paesi.items())),
-                                  "impronta": hashlib.sha256("\n".join(f"{c} {n}" for _, c, n in voci).encode()).hexdigest()[:16]}
-    print(f"  pocket: HTTP {http}, {len(voci)} destinazioni con bandiera, {len(paesi)} Paesi ISO")
-    if http != 200 or len(paesi) < MINIMO:
-        problemi.append(f"pocket: HTTP {http}, {len(paesi)} Paesi")
+    if voci is not None:
+        out["fornitori"]["pocket"] = {"nome": FONTI["pocket"]["nome"], "url": FONTI["pocket"]["url"], "http": http, "letto_il": oggi,
+                                      "paesi": dict(sorted(paesi.items())),
+                                      "impronta": hashlib.sha256("\n".join(f"{c} {n}" for _, c, n in voci).encode()).hexdigest()[:16]}
+        print(f"  pocket: HTTP {http}, {len(voci)} destinazioni con bandiera, {len(paesi)} Paesi ISO")
+        if http != 200 or len(paesi) < MINIMO:
+            problemi.append(f"pocket: HTTP {http}, {len(paesi)} Paesi")
     if problemi:
         print("NON SCRITTO dati/esim.json (restano i dati dell'ultima lettura buona):", problemi)
         sys.exit(1)

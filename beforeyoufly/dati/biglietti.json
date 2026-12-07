@@ -1267,6 +1267,7 @@
    "paese": "Netherlands",
    "fuso": "Europe/Amsterdam",
    "ora_locale": "Amsterdam time",
+   "viator": false,
    "chi": "the official Anne Frank House website",
    "sito": "https://www.annefrank.org/en/",
    "biglietteria": {
@@ -1980,6 +1981,7 @@
    "paese": "Japan",
    "fuso": "Asia/Tokyo",
    "ora_locale": "Japan time",
+   "viator": false,
    "area": "Japan",
    "chi": "the official Ghibli Museum website",
    "sito": "https://www.ghibli-museum.jp/en/",
