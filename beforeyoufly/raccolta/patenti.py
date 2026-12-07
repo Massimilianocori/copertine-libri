@@ -801,12 +801,21 @@ def main():
               "dati/patenti.json NON aggiornato.")
         sys.exit(1)
     manuali = json.loads(MANUALI_F.read_text(encoding="utf-8")) if MANUALI_F.exists() else {}
-    paesi = []
+    # Paesi canadesi non letti oggi per un errore di rete (7/12/2026: 17 «Connection reset»): resta la voce dell'ultima lettura buona,
+    # con il suo letto_il, invece di sparire dal sito
+    ca_falliti = {e.split(":")[0].split()[-1] for e in grezzi["errori"] if e.startswith("Canada ")}
+    prima = {q["iso2"]: q for q in json.loads((DATI / "patenti.json").read_text(encoding="utf-8"))["paesi"]} if (DATI / "patenti.json").exists() else {}
+    paesi, tenuti = [], []
     for iso in sorted(set(uk) | set(ca) | set(au), key=lambda c: chiave(ISO[c]["nome"])):
         p = {"iso2": iso, "nome": ISO[iso]["nome"]}
         for pat, src in (("uk", uk), ("ca", ca), ("au", au)):
             p[pat] = voce(pat, iso, src[iso], manuali, avvisi) if iso in src else None
+        if p["ca"] is None and iso in ca_falliti and (prima.get(iso) or {}).get("ca"):
+            p["ca"] = prima[iso]["ca"]
+            tenuti.append(iso)
         paesi.append(p)
+    if tenuti:
+        print(f"Canada: {len(tenuti)} Paesi non letti oggi, tenuta la voce dell'ultima lettura buona: {', '.join(tenuti)}")
     nuovo = {
         "_nota": "Guidare all'estero con la patente britannica, canadese o australiana: serve il permesso internazionale (IDP)? Scritto da "
                  "raccolta/patenti.py. 'esito': si / no / dipende / consigliato / locale (serve un permesso o una patente del posto) / non_detto "

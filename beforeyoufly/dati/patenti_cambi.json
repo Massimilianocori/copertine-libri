@@ -1,6 +1,14 @@
 {
  "cambi": [
   {
+   "rilevato_il": "2026-12-07",
+   "iso2": "GW",
+   "patente": "ca",
+   "esito_prima": "dipende",
+   "esito_dopo": "dipende",
+   "testo_cambiato": true
+  },
+  {
    "rilevato_il": "2026-12-03",
    "iso2": "CK",
    "patente": "au",
