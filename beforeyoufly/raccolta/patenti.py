@@ -61,7 +61,7 @@ CACHE_CA = QUI / ".cache" / "ca"
 CACHE_AU = QUI / ".cache" / "au"
 OFFLINE = os.environ.get("BYF_OFFLINE") == "1"
 CACHE_ORE = float(os.environ.get("BYF_CACHE_ORE", "20"))
-UA = "BeforeYouFly-raccolta/1.0 (+https://before-you-fly.com/about/)"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 QUOTA_MINIMA = 0.8
 LONDRA = ZoneInfo("Europe/London")
 
@@ -806,7 +806,8 @@ def main():
     ca_falliti = {e.split(":")[0].split()[-1] for e in grezzi["errori"] if e.startswith("Canada ")}
     prima = {q["iso2"]: q for q in json.loads((DATI / "patenti.json").read_text(encoding="utf-8"))["paesi"]} if (DATI / "patenti.json").exists() else {}
     paesi, tenuti = [], []
-    for iso in sorted(set(uk) | set(ca) | set(au), key=lambda c: chiave(ISO[c]["nome"])):
+    tenibili = {i for i in ca_falliti if i in ISO and (prima.get(i) or {}).get("ca")}  # anche i Paesi che esistono solo nella fonte canadese
+    for iso in sorted(set(uk) | set(ca) | set(au) | tenibili, key=lambda c: chiave(ISO[c]["nome"])):
         p = {"iso2": iso, "nome": ISO[iso]["nome"]}
         for pat, src in (("uk", uk), ("ca", ca), ("au", au)):
             p[pat] = voce(pat, iso, src[iso], manuali, avvisi) if iso in src else None

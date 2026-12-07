@@ -105,12 +105,14 @@ def leggi_pocket(rete):
             return e.code, [], ""
         except Exception:  # noqa: BLE001  (rete, certificato)
             return 0, [], ""
-        f.write_bytes(corpo)
+        html = corpo.decode("utf-8", "replace")
     else:
         http = 200
-    html = f.read_text(encoding="utf-8", errors="replace")
+        html = f.read_text(encoding="utf-8", errors="replace")
     voci = re.findall(r'<a href="/esim/([a-z0-9-]+)">\s*<div class="products__list__countries">.*?flags/([a-z]{2})\.svg.*?'
                       r'title="([^"]+)".*?From <span[^>]*>([\d.]+)</span> USD', html, re.S)
+    if rete and len(voci) >= MINIMO:
+        f.write_bytes(corpo)  # una pagina di blocco o senza elenco non sovrascrive la copia buona
     return http, [(slug, cod.upper(), unescape(nome)) for slug, cod, nome, _ in voci], html
 
 
