@@ -255,10 +255,10 @@ legge sul Federal Register of Legislation, in quattro versioni (la pagina `lates
 - `super_rate_table`: **Compilation No. 77**, in vigore 27/3/2026–30/6/2026 (C2026C00146), ultima con la tabella della s 19(2):
   2013-14 9,25 · 2014-15→2020-21 9,5 · 2021-22 10 · 2022-23 10,5 · 2023-24 11 · 2024-25 11,5 · dal 1/7/2025 12; e la s 23(6) «within the period
   of 28 days after the end of the quarter» (vecchia scadenza trimestrale).
-- `super_rate_2012`: compilazione dell'1/8/2012 (C2012C00615, in vigore 30/6–10/12/2012): «(2) The charge percentage is 9.» e, nelle note,
+- `super_rate_2012`: compilazione dell'1/8/2012 (C2012C00615): «(2) The charge percentage is 9.» e, nelle note,
   l'Amendment Act 2012 (No. 22, 2012) non ancora in vigore che portava al 12 dal 1/7/2019.
 - `super_rate_1992`: testo originale del 1992 (s 20): due scale per la payroll nazionale 1991-92 sopra/sotto 1 mln, da 3 % e 4-5 % nel 1992-93 a 9 dal 2002-03.
-  Il 5 di gennaio-giugno 1993 per le payroll grandi dipendeva da un regolamento (s 20(4)) che non abbiamo letto: la pagina lo dice.
+  Il 5 di gennaio-giugno 1993 per le payroll grandi dipendeva da un regolamento (s 20(4)), altrimenti 4: non sappiamo se la condizione si è avverata e la pagina lo dice in modo neutro.
 - `payday_act` (riletto, 200, stessa impronta): 4 frasi nuove dalle regole di passaggio (Sch 1 item 182 e 186): la legge nuova vale per i QE day
   dal 1/7/2026; contributi versati «between 1 July 2026 and 28 July 2026» vanno prima al trimestre «ending on 30 June 2026»; niente late payment
   offset per quel trimestre. **La data 28 luglio 2026 è scritta nella legge**, quindi compare nel sito.
@@ -291,3 +291,11 @@ Fonti: 71 lette con 200 + 3 non lette; 217 frasi controllate.
 
 **Da fare:** al 1° luglio 2027 rileggere `super_rate_now` (se il Parlamento cambia il 12 la frase sparisce e `verifica.py` dà errore);
 riprovare l'ATO per il maximum contributions base; rimisurare «super due dates» dopo la pubblicazione.
+
+**Correzioni dopo la revisione indipendente (7/12/2026, 8/10, nessun bloccante):** (1) «no quarterly super due dates in 2026-27» era inesatto
+(la finestra aprile-giugno 2026 chiude il 28/7/2026, dentro il 2026-27): ora «for wages paid from 1 July 2026» in /payday-super/ (testo, descrizione),
+FAQ «super due dates» e /due-dates/#super. (2) Tolta l'affermazione «employer super contributions are taxable wages» da /super-guarantee-rate/ e
+da /payday-super/ (citava nsw_register senza frase controllata; Revenue NSW e il Payroll Tax Act 2007 NSW su legislation.nsw.gov.au oggi danno 403,
+non aggirati): ora si rimanda all'ufficio di ogni Stato. Resta da rivedere la FAQ della home «Does payroll tax include superannuation?» (stessa
+fonte, scritta l'11/11). (3) s 20(4) del 1992 detta in modo neutro. (4) Titolo della fonte 2012 senza «to 10 December 2012». (5) «half a point a
+year from 2015-16» (nel 2014-15 l'aumento era 0,25). (6) Cifre della tabella 1992 allineate a destra.

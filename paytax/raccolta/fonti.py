@@ -342,7 +342,7 @@ FONTI = {
                   "within the period of 28 days after the end of the quarter", "quarterly salary or wages base"]},
     "super_rate_2012": {
         "url": "https://www.legislation.gov.au/C2004A04402/2012-06-30/2012-06-30/text/original/epub/OEBPS/document_1/document_1.html",
-        "titolo": "Superannuation Guarantee (Administration) Act 1992, compilation prepared on 1 August 2012 (in force 30 June 2012 to 10 December 2012)", "chi": "Federal Register of Legislation",
+        "titolo": "Superannuation Guarantee (Administration) Act 1992, compilation prepared on 1 August 2012", "chi": "Federal Register of Legislation",
         "cerca": ["This compilation was prepared on 1 August 2012", "(2) The charge percentage is 9.",
                   "Superannuation Guarantee (Administration) Amendment Act 2012 (No. 22, 2012) The following amendments commence on 1 July 2013",
                   "1 Year starting on 1 July 2013 9.25 2 Year starting on 1 July 2014 9.5 3 Year starting on 1 July 2015 10 4 Year starting on 1 July 2016 10.5 "
