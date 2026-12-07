@@ -1,6 +1,6 @@
 {
 "_nota": "Generato da raccolta/selt.py: non modificare a mano. centri.uk: [fornitore, nome del centro, città, indirizzo, disponibilità]; centri.estero: [fornitore, nome del centro, Paese, città, indirizzo, disponibilità]; test: [livello CEFR, tipo, test, fornitore, voto minimo, in vigore dal]. Fonte: Home Office, GOV.UK (Open Government Licence v3.0).",
-"generato_il": "2026-12-04",
+"generato_il": "2026-12-07",
 "impronta": "29885981fed30a7fff64",
 "fonti": {
 "pagina": {
@@ -8,7 +8,7 @@
 "editore": "Home Office (GOV.UK)",
 "url": "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt",
 "aggiornata": "2026-12-02",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "licenza": "Open Government Licence v3.0",
 "licenza_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
@@ -18,7 +18,7 @@
 "file": "List_of_approved_Secure_English_Language_Tests_taken_in_the_UK+_5_.ods",
 "byte": 5261,
 "sha256": "e9707e9ceee31019a5041bcb77b793e76b66863c579ccfa3dee3e1ca318fc8be",
-"scaricato_il": "2026-12-04",
+"scaricato_il": "2026-12-07",
 "http": 200,
 "data_elenco": "",
 "righe": 35
@@ -28,7 +28,7 @@
 "file": "List_of_approved_Secure_English_Language_Tests_taken_outside_the_UK+_1_.ods",
 "byte": 5300,
 "sha256": "b384ef433fbfef88f661f9129cc457725dfe80504e9776fa2ddfba60ffcb5fef",
-"scaricato_il": "2026-12-04",
+"scaricato_il": "2026-12-07",
 "http": 200,
 "data_elenco": "",
 "righe": 35
@@ -38,7 +38,7 @@
 "file": "List_of_approved_test_centres_in_the_UK_from_November_2026_27.11.2026.ods",
 "byte": 7959,
 "sha256": "427c3ffb86e11cf3c4f5b0ec40ed45d300654d06cc902640f87348984f355fed",
-"scaricato_il": "2026-12-04",
+"scaricato_il": "2026-12-07",
 "http": 200,
 "data_elenco": "2026-11-27",
 "righe": 85
@@ -48,7 +48,7 @@
 "file": "List_of_approved_test_centres_outside_the_UK_from_November_2026_27.11.2026.ods",
 "byte": 92806,
 "sha256": "36636a520e89998e6c5a9d8e67d5734a08b99f09eda5b2a3a52efc3a6d712e79",
-"scaricato_il": "2026-12-04",
+"scaricato_il": "2026-12-07",
 "http": 200,
 "data_elenco": "2026-11-27",
 "righe": 1280
@@ -59,7 +59,7 @@
 "memorandum": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026/explanatory-memorandum-to-the-statement-of-changes-in-the-immigration-rules-hc-1691-5-march-2026-accessible",
 "testo": "https://www.gov.uk/government/publications/statement-of-changes-to-the-immigration-rules-hc-1619-5-march-2026/statement-of-changes-to-the-immigration-rules-hc-1691-5-march-2026-accessible-version",
 "pubblicato": "2026-03-06",
-"letto_il": "2026-12-04",
+"letto_il": "2026-12-07",
 "http": 200,
 "in_vigore": "2027-03-26",
 "frasi_memorandum": [
@@ -77,7 +77,7 @@
 "titolo": "Immigration Rules Appendix KoLL",
 "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll",
 "aggiornata": "2026-03-26",
-"letto_il": "2026-12-04",
+"letto_il": "2026-12-07",
 "http": 200,
 "frasi": {
 "b1": "(i) where the date of application is before 26 March 2027, that the applicant has passed an English language test in speaking and listening, at a minimum level B1",
@@ -89,7 +89,7 @@
 "titolo": "Immigration Rules Appendix FM: family members",
 "url": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-fm-family-members",
 "aggiornata": "2026-10-08",
-"letto_il": "2026-12-04",
+"letto_il": "2026-12-07",
 "http": 200,
 "frasi": {
 "ilr_partner": "E-ILRP.1.6. The applicant must have demonstrated sufficient knowledge of the English language and sufficient knowledge about life in the United Kingdom in accordance with the requirements of Appendix KoLL of these Rules.",
@@ -144,7 +144,7 @@
 "url": "https://www.gov.uk/uk-family-visa/knowledge-of-english",
 "titolo": "Family visas: apply, extend or switch",
 "frase": "You must pass at least level A1 on the Common European Framework of Reference for Languages ( CEFR ) scale for your first visa application.",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -152,7 +152,7 @@
 "url": "https://www.gov.uk/uk-family-visa/knowledge-of-english",
 "titolo": "Family visas: apply, extend or switch",
 "frase": "level A1, you’ll need to pass at least level A2 in speaking and listening",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -160,7 +160,7 @@
 "url": "https://www.gov.uk/uk-family-visa/knowledge-of-english",
 "titolo": "Family visas: apply, extend or switch",
 "frase": "If you pass level B1 or higher, you can use your test result again when you apply for settlement after 5 years.",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -168,7 +168,7 @@
 "url": "https://www.gov.uk/english-language",
 "titolo": "Prove your knowledge of English for citizenship and settling",
 "frase": "You can prove it by having either: an English qualification at B1, B2, C1 or C2 level",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2014-12-01"
 },
@@ -176,7 +176,7 @@
 "url": "https://www.gov.uk/skilled-worker-visa/knowledge-of-english",
 "titolo": "Skilled Worker visa",
 "frase": "You must prove you can read, write, speak and understand English to at least level B2 on the Common European Framework of Reference for Languages ( CEFR ) scale .",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -184,7 +184,7 @@
 "url": "https://www.gov.uk/skilled-worker-visa/knowledge-of-english",
 "titolo": "Skilled Worker visa",
 "frase": "If you had this visa before 8 January 2026 and you’re applying to extend or update it, you need level B1 English.",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -192,7 +192,7 @@
 "url": "https://www.gov.uk/health-care-worker-visa/knowledge-of-english",
 "titolo": "Health and Care Worker visa",
 "frase": "You must prove you can read, write, speak and understand English to at least level B2 on the Common European Framework of Reference for Languages ( CEFR ) scale .",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -200,7 +200,7 @@
 "url": "https://www.gov.uk/student-visa/knowledge-of-english",
 "titolo": "Student visa",
 "frase": "Degree level or above Equivalent to CEFR level B2 Below degree level CEFR level B1",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-31"
 },
@@ -208,7 +208,7 @@
 "url": "https://www.gov.uk/high-potential-individual-visa/knowledge-of-english",
 "titolo": "High Potential Individual (HPI) visa",
 "frase": "You must prove you can read, write, speak and understand English to at least level B2 on the Common European Framework of Reference for Languages (CEFR) scale .",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-21"
 },
@@ -216,7 +216,7 @@
 "url": "https://www.gov.uk/scale-up-worker-visa/knowledge-of-english",
 "titolo": "Scale-up Worker visa",
 "frase": "You must prove you can read, write, speak and understand English to at least level B2 on the Common European Framework of Reference for Languages ( CEFR ) scale .",
-"letta_il": "2026-12-04",
+"letta_il": "2026-12-07",
 "http": 200,
 "aggiornata": "2024-10-21"
 }
