@@ -100,6 +100,8 @@ Pubblicato il 6/11/2026 alle 21:00 circa: ApprovedCondos (pannello solare da bal
 
 Pubblicato il 6/11/2026 alle 13:00 circa: Visa Income (infermieri, UK Ancestry, università, correzione creator), Tourist Tax (licenze Spagna), Before You Fly (Amazon UK/US nel bagaglio a mano, eSIM Roamable); IndexNow fatto. Nessun'altra pubblicazione di questi tre siti il 6/11.
 
+Pubblicato il 7/12/2026 in mattinata: EsameB1 (calendari e sedi riletti, CERT.IT 2027 uguale), Visa Income (SELT, Eurostat/IRCC/Home Office riletti, cambi BCE del 4/12), Before You Fly (servizi, patenti, biglietti riletti; Viator tolto da Anne Frank House e Ghibli Museum; revisione 8,5). IndexNow su tutti e tre. Da leggere a mano: Polizia (permessi), PDF CELI di unistrapg (certificato), MUR, integrazionemigranti, ambasciata thailandese (DTV), Wise, Vodafone e Pocket eSIM, YouTube.
+
 Pubblicato il 5/11/2026 alle 23:30 circa: EsameB1 (click day del decreto flussi) e Before You Fly (Blue Badge, Amsterdam, 37 aeroporti dei liquidi, riquadri DiscoverCars e Stay22); IndexNow fatto.
 
 Pubblicato il 5/11/2026 alle 2:30 circa: Visa Income (visti lunghi es/pt, 40 pagine) e Tourist Tax (Santiago de Compostela, Napoli).
