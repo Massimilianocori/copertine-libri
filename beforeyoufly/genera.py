@@ -6676,7 +6676,12 @@ def descrizione_big(a):
     if a.get("descrizione"):  # 14/11/2026 (revisione): descrizione propria dove non c'è un'uscita da promettere ("{d}" = data della lettura)
         return scegli([a["descrizione"].format(d=d)], LIMITE_DESCRIZIONE)
     e = prossimo_big(a, "uscita")
-    if e:
+    r0 = next((r for r in a["uscite"] if e and r["id"] == e["regola"]), {})
+    if e and r0.get("tipo") == "settimanale" and r0.get("indice"):  # 8/12/2026: la data della prossima uscita settimanale scade ogni settimana; la descrizione per Google dice la regola, la pagina aggiorna la data da sola
+        regola = r0["indice"] if "ticket" in r0["indice"].lower() else "tickets released " + r0["indice"]
+        cands = [f"{a['nome']}: {regola}, closures and free days, from the official website ({d}).",
+                 f"{a['nome']}: {regola}, closures and free days, from the official website."]
+    elif e:
         cands = [f"{a['nome']}: next ticket release {giorno_breve(e['data'])}{' at ' + e['ora'] if e['ora'] else ''}, closures and free days, from the official website ({d}).",
                  f"{a['nome']}: next ticket release {giorno_breve(e['data'])}, closures and free days, from the official website."]
     else:
