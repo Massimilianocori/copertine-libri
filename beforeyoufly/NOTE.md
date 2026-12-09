@@ -1576,3 +1576,45 @@ does not open keeps the date of its last reading» (`genera.py`, lastmod di how-
 affiliazione su 218); `salute.py` 0 errori (avvisi noti su aeroporti.json e bagagli.json). Playwright Chromium a 390 e 1280 px su home,
 `available-in/starlink/` (250 righe), `liquids/` (destinazione di liquids/cardiff/), strumento borse, Nintendo Museum; dopo l'unione anche
 driving-abroad/uk-licence/ (230 righe), india-e-visa-fee/ (176), pets/: nessuno scorrimento orizzontale, nessun errore JS.
+
+## 9/12/2026 — Indici rinforzati dopo l'indagine Google (azioni B2, B3, B4 di `studio-business/INDAGINE-GOOGLE-2026-12-09.md`)
+
+Nessuna pagina nuova, nessun noindex, titoli, descrizioni, H1, canonical e `_redirects` uguali. Da pubblicare (non ancora online).
+
+**B2 — 6 indici di servizio che salgono da Google** (`available-in/` apple-pay, spotify, apple-tv, starlink, stripe, wise; `genera.py`:
+`SRV_GUIDA`, `guida_srv`, `etichette_srv`, `unite_srv`, `faq_servizio_srv`).
+- In testa, dopo la fonte, il riquadro `#in-short`: che cosa risponde la lista a chi viaggia (o, per Stripe, a un'azienda), che cosa vogliono
+  dire le etichette, i conti delle etichette alla data della lettura («Labels on …»), da quando la lista non cambia. Solo conti e nomi di
+  `dati/servizi.json` (es. Starlink: le note dei 66 «Coming soon»; Wise: i 21 Paesi «Not supported» e le 8 righe con una condizione).
+- In fondo le domande (`#questions`, JSON-LD FAQPage): quanti Paesi, una domanda «Is … available in <Paese>?» per le pagine servizio × Paese
+  unite all'indice col taglio (le più visitate, al massimo 5: stessa frase fissa di prima, `risposta_srv`), una domanda sul viaggio con la
+  frase ufficiale. Ogni risposta ha fonte e data.
+- Parole proprie (misura del cancello): apple-pay 330 → 502, apple-tv 315 → 504, spotify 266 → 427, starlink 474 → 685, stripe 222 → 371,
+  wise 125 → 392. Wise passa la soglia dei 200: riprende lo script AdSense (169 → 170 pagine) ed entra da sola tra le «Most used» della
+  home (regola del 26/11), dove esce il Cenacolo; il riquadro di affiliazione Wise resta tolto (la pagina è un indice). Apple TV e Stripe
+  restano senza script per somiglianza (0,805 → 0,711 e 0,668 → 0,604).
+
+**B3 — indici dei passaporti** (`passport-validity/`, `canadian-passport/`, `australian-passport/`; `salti_unite`, `prima_riga_visto`,
+`cella_visto`).
+- Ogni riga ha un'ancora: `id` = slug della vecchia pagina (`canadian-passport/#thailand`); la riga aperta dall'ancora è evidenziata
+  (CSS `tr:target`). In testa il paragrafo `#old-pages` per chi arriva da un vecchio indirizzo, con i salti verso le pagine unite più aperte.
+- Colonna «Visa»: dove non c'è un riassunto nostro la cella cita la prima riga ufficiale (campo `frase` dei dati, tra `<q>`, al massimo
+  200 caratteri) e il motivo per cui non la riassumiamo (campo `motivo`: autorizzazione elettronica, e-visa, moduli, visto all'arrivo).
+  Righe con la citazione: canadese 123, australiano 162, britannico 85. Prima erano «Read the official visa text».
+- `_redirects` NON cambia: il 301 porta ancora all'indice senza ancora. Aggiungere `#slug` alla destinazione è possibile solo dopo aver
+  provato dal vivo che Netlify lo tiene (la documentazione letta il 9/12 non lo dice).
+
+**B4 — biglietti con uscita settimanale** (9/11 Museum, Anne Frank House, Cenacolo; `pagina_big`). Il riquadro in alto dice prima la regola
+fissa (campo `breve`: «Fixed weekly rule») e poi «Next release», con lo stesso `<span data-prox>` di sempre ma solo sulle date di quella
+regola; sotto, la nota `#every-week`. La descrizione dell'8/12 non è toccata.
+
+**lastmod.** Cambiano solo le 12 pagine toccate (6 indici di servizio, 3 indici dei passaporti, 3 biglietti): 9/12. Per 5 indici di servizio
+la regola del registro avrebbe scritto la data della lettura (7/12) invece del giorno del cambio del testo: data messa a mano nel registro
+(`dati/lastmod.json`, stessa impronta). Il CSS nuovo (`.punti`, `tr:target`, `.prox-riga`) è in ogni pagina ma non entra nell'impronta.
+
+**verifica.py.** Riga dell'indice canadese e australiano ricalcolata con ancora e prima riga ufficiale; punto 42 nuovo (riquadro e conti delle
+etichette = righe della tabella, domande = JSON-LD con fonte e data, ancore e salti dei passaporti, frasi FCDO citate nei dati, regola
+settimanale e prossima data non passata).
+
+**Controlli.** `genera.py --offline` (218 pagine in indice); `verifica.py --offline` TUTTO OK (61 avvisi noti); `monetizzazione.py verifica
+beforeyoufly` 0 errori; affiliazioni su 64 pagine su 218 (29 %), come prima. Nessun controllo nel browser.

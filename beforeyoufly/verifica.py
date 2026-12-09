@@ -258,6 +258,10 @@ ammessi solo verso i domini di monetizzazione.json, con rel="sponsored noopener"
 domini bloccati e link sponsorizzati verso altri domini sono errori; script AdSense, ads.txt e sezione privacy ci sono
 solo se AdSense è acceso per questo sito in monetizzazione.json.
 Esce con codice 1 se qualcosa non va.
+42. Indici rinforzati il 9/12/2026 (indagine Google, azioni B2-B4): riquadro in testa e domande con fonte e data nei 6 indici di servizio
+    che salgono da Google (conti delle etichette = righe della tabella, JSON-LD = testo visibile, domande sui Paesi solo per le pagine
+    unite all'indice); una riga con ancora per ogni destinazione nei 3 indici dei passaporti, salti in testa verso le pagine unite,
+    prima frase ufficiale citata presente nei dati; regola settimanale in alto e prossima data non passata nelle pagine dei biglietti.
 """
 import hashlib
 import json
@@ -1312,11 +1316,26 @@ def controlla_esteri():
             # c) 5/12/2026 (taglio): la pagina per destinazione non c'è più; la riga dell'indice ha il nome con il link alla pagina
             #    ufficiale, le due etichette brevi e la data della pagina ufficiale
             if not c_e(v["url_pag"]):
-                riga = (f'<tr data-voce><td><a href="{escape(p["url"])}" rel="noopener">{escape(v["nome"])}</a></td><td data-l="Passport">{escape(G.breve_validita_estera(v))}</td>'
-                        f'<td data-l="Visa">{escape(G.breve_visto_estero(v)[0].upper() + G.breve_visto_estero(v)[1:])}</td>'
+                # 9/12/2026: la riga ha un'ancora (id = slug della vecchia pagina) e, dove non c'è un riassunto nostro, la cella «Visa» cita
+                # la prima riga ufficiale (campo «frase») tra <q>, con il motivo dei dati; la cella attesa è ricalcolata qui, senza genera.py
+                f_v = (V.get("frase") or "").strip()
+                cita = bool(not V["sintesi"] and f_v and len(f_v.split()) >= 3 and len(f_v) <= 200
+                            and V.get("motivo") != "The first official sentence is not about this destination.")
+                if cita:
+                    mot = V.get("motivo") or ""
+                    nota_v = mot if re.search(r"also mentions|visa on arrival|condition|time limit|footnote|describes an electronic", mot) else "Read the full official text."
+                    cella_v = f'<q>{escape(f_v)}</q> <span class="small">{escape(nota_v)}</span>'
+                    if not any(f_v in b["x"] for b in V["testo"]):
+                        errori.append(f"{k} {v['slug']}: la prima riga ufficiale citata nell'indice non è nel testo ufficiale dei dati")
+                else:
+                    cella_v = escape(G.breve_visto_estero(v)[0].upper() + G.breve_visto_estero(v)[1:])
+                riga = (f'<tr data-voce id="{v["slug"]}"><td><a href="{escape(p["url"])}" rel="noopener">{escape(v["nome"])}</a></td><td data-l="Passport">{escape(G.breve_validita_estera(v))}</td>'
+                        f'<td data-l="Visa">{cella_v}</td>'
                         f'<td>{("Updated " + G.data_lunga(p["aggiornata"])) if p.get("aggiornata") else "–"}</td></tr>')
                 if riga not in t_ind:
-                    errori.append(f"{k} {v['slug']}: riga dell'indice diversa dai dati (nome con link ufficiale, etichette, data)")
+                    errori.append(f"{k} {v['slug']}: riga dell'indice diversa dai dati (ancora, nome con link ufficiale, etichette o prima riga ufficiale, data)")
+                if t_ind.count(f' id="{v["slug"]}"') != 1:
+                    errori.append(f"{k} {v['slug']}: l'ancora della riga manca o è doppia nell'indice")
                 if (SITO / v["url_pag"]).exists():
                     errori.append(f"{k} {v['slug']}: la pagina è uscita con il taglio ma la cartella esiste ancora")
                 continue
@@ -7030,6 +7049,149 @@ def controlla_taglio():
     return errori, c
 
 
+def controlla_indici_9_12():
+    """Punto 42 (9/12/2026, indagine Google del 9/12, azioni B2, B3 e B4), tutto riletto dai file del sito e dai dati, senza le funzioni di
+    genera.py che scrivono quei pezzi:
+    a) i 6 indici di servizio di G.SRV_GUIDA hanno il riquadro in testa (#in-short) prima della tabella, con la riga «Labels on <data>»
+       che dà gli stessi conti delle etichette contate qui sulle righe della tabella e la data di lettura dei dati; le domande in fondo
+       sono le stesse nel testo e nel JSON-LD, ogni risposta nomina la fonte e la data di lettura, e ogni domanda «Is … available in
+       <Paese>?» riguarda una pagina unita a quell'indice (dati/taglio.json) e dice l'etichetta della riga di quel Paese;
+    b) i 3 indici dei passaporti hanno una riga con ancora per ogni destinazione (id unico = slug della vecchia pagina), ogni pagina
+       unita con 301 trova la sua ancora, i salti in testa portano ad ancore che esistono e a pagine davvero unite; la prima frase FCDO
+       citata nell'indice britannico è nel testo ufficiale dei dati;
+    c) le pagine dei biglietti con un'uscita settimanale dicono in alto la regola dei dati e una prossima data non passata, nel giorno
+       della settimana della regola."""
+    errori, c = [], {"servizi": 0, "faq": 0, "unite": 0, "ancore": 0, "salti": 0, "citate_uk": 0, "settimanali": 0}
+    rim = _TAGLIO_V["rimosse"]
+    oggi = date.today().isoformat()
+    testo = lambda h: re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", h))).strip()  # noqa: E731
+    # a) indici di servizio
+    for S in G.SERVIZI_SRV:
+        if S["slug"] not in G.SRV_GUIDA:
+            continue
+        c["servizi"] += 1
+        u = f"available-in/{S['slug']}/"
+        t = leggi(u + "index.html")
+        d = G.data_lunga(S["letto_il"])
+        i, j = t.find('<h2 id="in-short">'), t.find("<tbody")
+        if not 0 < i < j:
+            errori.append(f"{u}: manca il riquadro in testa (#in-short) prima della tabella")
+            continue
+        guida = testo(t[i:t.index("</ul>", i)])
+        righe = re.findall(r'<tr data-voce id="([a-z]{2})">.*?<span class="badge b-[a-z]+">(.*?)</span>', t[j:t.index("</tbody>", j)], re.S)
+        conti = {}
+        for _, b in righe:
+            conti[unescape(b)] = conti.get(unescape(b), 0) + 1
+        if len(righe) != len(G.PAESI_ISO):
+            errori.append(f"{u}: righe della tabella lette {len(righe)}, attese {len(G.PAESI_ISO)}")
+        m = re.search(r"Labels on (\d{1,2} \w+ \d{4}): (.*?)\.(?: The list has not changed| A linked name|$)", guida)
+        if not m or m.group(1) != d:
+            errori.append(f"{u}: la riga «Labels on» manca o non ha la data di lettura dei dati ({d})")
+        else:
+            detti = {k: int(v) for k, v in re.findall(r"“([^”]+)” (\d+)", m.group(2))}
+            if detti != conti:
+                errori.append(f"{u}: conti delle etichette nel riquadro {detti} diversi dalle righe della tabella {conti}")
+        faq_ld = [x for x in (json.loads(y) for y in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t)) if x.get("@type") == "FAQPage"]
+        k = t.find('<section class="faq">')
+        if len(faq_ld) != 1 or k < j:
+            errori.append(f"{u}: domande assenti, doppie o prima della tabella")
+            continue
+        vis = [(testo(q), testo(a)) for q, a in re.findall(r"<h3>(.*?)</h3><p>(.*?)</p>", t[k:t.index("</section>", k)], re.S)]
+        ld = [(x["name"], x["acceptedAnswer"]["text"]) for x in faq_ld[0]["mainEntity"]]
+        if vis != [(re.sub(r"\s+", " ", q), re.sub(r"\s+", " ", a)) for q, a in ld]:
+            errori.append(f"{u}: le domande del JSON-LD non sono quelle visibili")
+        per_nome = {G.frase_srv(x): x for x in G.PAESI_ISO}
+        etichetta = {x.upper(): unescape(b) for x, b in righe}
+        for q, a in ld:
+            c["faq"] += 1
+            if f"checked on {d})" not in a:
+                errori.append(f"{u}: la risposta a «{q}» non nomina la fonte con la data di lettura")
+            m = re.match(rf"Is {re.escape(S['nome'])} available in (.+)\?$", q)
+            if m:
+                c["unite"] += 1
+                x = per_nome.get(m.group(1))
+                if not x or rim.get(f"{u}{G.slug_srv(x)}/", {}).get("a") != u:
+                    errori.append(f"{u}: la domanda «{q}» non riguarda una pagina unita a questo indice")
+                    continue
+                e = etichetta.get(x, "")
+                attesa = {"Yes": "Yes.", "Coming soon": "Not yet.", "No service shown": "No.", "By region": "It depends on the region.",
+                          "Not on the list": "No, not according to the official list.", "Not listed": "No.", "Not supported": "No.",
+                          "Not for holding money": "Not for holding money:"}.get(e)
+                if not attesa or not a.startswith(attesa):
+                    errori.append(f"{u}: la risposta a «{q}» non comincia come l'etichetta della riga («{e}»)")
+    for S in G.SERVIZI_SRV:
+        if S["slug"] not in G.SRV_GUIDA and 'id="in-short"' in leggi(f"available-in/{S['slug']}/index.html"):
+            errori.append(f"available-in/{S['slug']}/: riquadro in testa su un servizio fuori da SRV_GUIDA")
+    # b) indici dei passaporti
+    uk = json.loads((SITO.parent / "dati" / "passaporti.json").read_text(encoding="utf-8"))["paesi"]
+    uk = list(uk.values()) if isinstance(uk, dict) else uk
+    for base in ("passport-validity", "canadian-passport", "australian-passport"):
+        t = leggi(f"{base}/index.html")
+        ids = re.findall(r'\sid="([^"]+)"', t)
+        doppi = sorted({x for x in ids if ids.count(x) > 1})
+        if doppi:
+            errori.append(f"{base}/: id doppi nella pagina: {doppi[:5]}")
+        ancore = set(re.findall(r'<tr data-voce id="([^"]+)">', t))
+        c["ancore"] += len(ancore)
+        unite = {x[len(base) + 1:].strip("/") for x, v in rim.items() if x.startswith(base + "/") and v.get("a") == base + "/"}
+        senza = sorted(unite - ancore)
+        if senza:
+            errori.append(f"{base}/: {len(senza)} pagine unite con 301 senza la riga con l'ancora (es. {senza[:3]})")
+        i = t.find('id="old-pages"')
+        if unite and i < 0:
+            errori.append(f"{base}/: manca il paragrafo per chi arriva da un vecchio indirizzo (#old-pages)")
+        elif i > 0:
+            for s in re.findall(r'<a href="#([^"]+)">', t[i:t.index("</p>", i)]):
+                c["salti"] += 1
+                if s not in ancore or s not in unite:
+                    errori.append(f"{base}/: il salto #{s} non porta a una riga di una pagina unita")
+    t = leggi("passport-validity/index.html")
+    in_indice = {P["slug"] for P in G.PAESI}
+    for P in uk:
+        if P["slug"] not in in_indice:
+            continue
+        if f'<tr data-voce id="{P["slug"]}">' not in t:
+            errori.append(f"passport-validity/: manca la riga con l'ancora di {P['slug']}")
+            continue
+        riga = t[t.index(f'<tr data-voce id="{P["slug"]}">'):]
+        riga = riga[:riga.index("</tr>")]
+        V = P.get("visto") or {}
+        for q in re.findall(r"<q>(.*?)</q>", riga):
+            c["citate_uk"] += 1
+            if V.get("sintesi") or not any(unescape(q) in b["x"] for b in V.get("testo", [])):
+                errori.append(f"passport-validity/ {P['slug']}: la frase citata nella riga non è nel testo FCDO dei dati (o la riga ha già un riassunto)")
+    # c) biglietti con uscita settimanale
+    for a in G.BIG_ATT:
+        sett = [r for r in a["uscite"] if r["tipo"] == "settimanale"]
+        t = leggi(f"ticket-release-dates/{a['slug']}/index.html")
+        if not sett:
+            if "Fixed weekly rule" in t:
+                errori.append(f"biglietti {a['slug']}: «Fixed weekly rule» senza una regola settimanale nei dati")
+            continue
+        c["settimanali"] += 1
+        i = t.find('<div class="esito')
+        box = t[i:t.index("</div></div>", i)] if i > 0 else ""
+        r = next((r for r in sett if escape(r["breve"]) in box), None)
+        if "Fixed weekly rule" not in box or not r:
+            errori.append(f"biglietti {a['slug']}: il riquadro in alto non dice la regola settimanale dei dati")
+            continue
+        m = re.search(r'Next release: <span data-prox="([^"]*)">(.*?)</span>', box)
+        cands = json.loads(unescape(m.group(1))) if m else []
+        if not cands or cands[0][1] != unescape(m.group(2)):
+            errori.append(f"biglietti {a['slug']}: prossima uscita assente o diversa dal primo candidato")
+            continue
+        for iso, txt in cands[:-1]:
+            g = date.fromisoformat(iso)
+            if g.weekday() != r["giorno"] or f"at {r['ora']}" not in txt or G.GIORNI_SETT[r["giorno"]] not in txt:
+                errori.append(f"biglietti {a['slug']}: la data {iso} non è nel giorno e nell'ora della regola settimanale")
+                break
+        if cands[0][0] < oggi:
+            errori.append(f"biglietti {a['slug']}: la prossima uscita scritta nella pagina ({cands[0][0]}) è già passata")
+        if 'id="every-week"' not in t:
+            errori.append(f"biglietti {a['slug']}: manca la nota sulla regola fissa (#every-week)")
+    return errori, c
+
+
 def controlla_cani_volo():
     """Punto 37: dati = manuali; fonti ufficiali HTTP 200 con frasi, impronte, voli e prezzi di BARK Air, città e rotte di RetrievAir ricalcolati
     dalla copia salvata; pagine = dati; citazioni tutte dei dati; numeri nostri solo dalle citazioni (e dal catalogo per i prezzi); prima frase con
@@ -8093,9 +8255,14 @@ def main():
           f"(anche dal vecchio host) verso un indice che resta, {c41['senza']} senza regola (404); {c41['link']} link interni letti, nessuno verso una "
           f"pagina uscita o inesistente; sitemap = {c41['online']} pagine online = pagine in indice; visite del periodo su pagine rimaste: "
           f"{c41['visite_tenute']} su {c41['visite']} ({c41['visite_tenute'] * 100 // max(c41['visite'], 1)} %): {len(e41)} errori")
+    e42, c42 = controlla_indici_9_12()
+    print(f"42. Indici rinforzati il 9/12: {c42['servizi']} indici di servizio con il riquadro in testa (conti delle etichette = righe della tabella), "
+          f"{c42['faq']} domande (JSON-LD = testo visibile, fonte e data), di cui {c42['unite']} su Paesi con la pagina unita all'indice; passaporti: "
+          f"{c42['ancore']} righe con ancora nei 3 indici, {c42['salti']} salti in testa verso pagine unite, {c42['citate_uk']} prime frasi FCDO citate "
+          f"tutte nei dati; biglietti: {c42['settimanali']} pagine con uscita settimanale con la regola in alto e una prossima data non passata: {len(e42)} errori")
     e19, i19 = G.MON.controlla_sito(G.SITO_ID, SITO)  # controllo comune di monetizzazione (monetizzazione.py)
     print("19. " + G.MON.riepilogo(G.SITO_ID, i19, e19))
-    tutti = e1 + e2 + e3 + e4 + e5 + e6 + (e7 if info else []) + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e40 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e41
+    tutti = e1 + e2 + e3 + e4 + e5 + e6 + (e7 if info else []) + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e40 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e42 + e41
     if AVVISI:  # ricalcoli dalle copie salvati saltati (copia mancante, pagina di blocco, raccolta che non ha aggiornato il JSON): non sono errori
         per_punto = {}
         for k, _ in AVVISI:
