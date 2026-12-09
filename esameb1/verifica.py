@@ -23,12 +23,18 @@ Controlla, su tutte le pagine HTML:
 - formato «citabile» (27/11/2026, controlli_citabile, dati/citabile.json): riquadro dei dati ufficiali solo nelle pagine dell'elenco, una volta sola;
   data «Pagina aggiornata il» = dateModified = lastmod del registro e della sitemap, e fuori dall'impronta; ogni riga con link alla fonte
   ufficiale e data del controllo; cifre del riquadro uguali ai dati; titolo, H1 e description uguali a prima; Pass, libro e pubblicità al loro posto.
+- riquadri del 9/12/2026 (controlli_indagine, indagine sul calo delle visite da Google): «Prossimo esame e iscrizioni» subito sotto l'h1 nelle
+  12 città di CITTA_RIQUADRO e solo lì, con data visibile non passata, calendario ufficiale di dati/sessioni.json e giorno del controllo; sezione
+  «Iscriversi all'esame B1 a X» nelle città di dati/guida_citta.json con almeno 200 parole, fonti con data e nessun segnaposto rimasto; blocco
+  «in evidenza» su home e pagine dei risultati senza righe con data-via già passata.
 Nato dallo script di controllo usato nelle revisioni del 31/10-12/11/2026 (scratchpad), scritto qui il 13/11/2026.
 """
 import collections
 import json
+import os
 import re
 import sys
+from datetime import date
 from html import unescape
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -480,6 +486,68 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia, simili=()):
     return len(attese)
 
 
+# 9/12/2026: le stesse 12 città di genera.CITTA_RIQUADRO (GoatCounter, visite da Google 9-15/11/2026), scritte qui una seconda volta apposta
+CITTA_RIQUADRO = ("milano", "bologna", "torino", "brescia", "parma", "bari", "como", "verona", "monza", "lecco", "roma", "bergamo")
+MIN_PAROLE_GUIDA = 200
+
+
+def controlli_indagine(err):
+    """Riquadro «Prossimo esame e iscrizioni», sezione «Iscriversi all'esame B1 a X» e blocco «in evidenza» (vedi la testa del file).
+    Restituisce (pagine con il riquadro, {città: parole della sezione}, pagine con il blocco «in evidenza»)."""
+    oggi = date.fromisoformat(os.environ["ESAMEB1_OGGI"]) if os.environ.get("ESAMEB1_OGGI") else date.today()
+    dati = SITO.parent / "dati"
+    fonti_calendario = {s["fonte"] for s in json.loads((dati / "sessioni.json").read_text(encoding="utf-8"))}
+    guide = json.loads((dati / "guida_citta.json").read_text(encoding="utf-8"))["citta"]
+    con_riquadro, parole_guida = 0, {}
+    for f in sorted((SITO / "citta").glob("*/index.html")):
+        sl, h = f.parent.name, f.read_text(encoding="utf-8")
+        rel = f"citta/{sl}/index.html"
+        m = re.search(r'</h1>\s*<div class="risposta" id="prossimo-esame">(.*?)<p class="lead">', h, re.S)
+        if (sl in CITTA_RIQUADRO) != bool(m) or h.count('id="prossimo-esame"') != (1 if sl in CITTA_RIQUADRO else 0):
+            err.append(f"{rel}: riquadro «Prossimo esame e iscrizioni» {'assente o non subito sotto il titolo' if sl in CITTA_RIQUADRO else 'in una città fuori elenco'}")
+        if m:
+            con_riquadro += 1
+            slot = re.findall(r'<div class="slot" data-slot>(.*?)</div>\n(?=<div class="slot"|<div class="r-piede")', m.group(1), re.S)
+            if len(slot) != 2:
+                err.append(f"{rel}: il riquadro «Prossimo esame» non ha i due blocchi (esame, iscrizioni)")
+            for blocco in slot:
+                visibili = re.findall(r'<div data-fino="(\d{4}-\d\d-\d\d)">', blocco)
+                if len(visibili) > 1 or any(date.fromisoformat(x) < oggi for x in visibili):
+                    err.append(f"{rel}: nel riquadro «Prossimo esame» c'è una data passata in vista o più di una voce in vista")
+                if not visibili and not re.search(r"<p data-riserva[^>]*(?<! hidden)>", blocco):
+                    err.append(f"{rel}: riquadro «Prossimo esame» senza data e senza frase di riserva in vista")
+            if slot and not any(u in fonti_calendario for u in re.findall(r'href="([^"]+)"', unescape(slot[0]))):
+                err.append(f"{rel}: il riquadro «Prossimo esame» non ha il link al calendario ufficiale di sessioni.json")
+            if slot and not re.search(r"controllato (il |l')\d", unescape(slot[0])):
+                err.append(f"{rel}: il riquadro «Prossimo esame» non dice quando è stato controllato il calendario")
+        g = re.search(r'<section>\s*<h2 id="iscriversi">(.*?)</section>', h, re.S)
+        if (sl in guide) != bool(g):
+            err.append(f"{rel}: sezione «Iscriversi all'esame B1» {'assente' if sl in guide else 'in una città senza testo in guida_citta.json'}")
+        if g:
+            t = testo(re.sub(r'<p class="small">.*?</p>', " ", g.group(1), flags=re.S))
+            parole_guida[sl] = len(re.findall(r"\w+", t))
+            if parole_guida[sl] < MIN_PAROLE_GUIDA:
+                err.append(f"{rel}: sezione «Iscriversi all'esame B1» con {parole_guida[sl]} parole (minimo {MIN_PAROLE_GUIDA})")
+            if "{" in t or "}" in t:
+                err.append(f"{rel}: segnaposto non riempito nella sezione «Iscriversi all'esame B1»")
+            if not re.search(r"Fonti controllate (il |l')\d", unescape(g.group(1))):
+                err.append(f"{rel}: sezione «Iscriversi all'esame B1» senza fonti con data")
+    evidenza = 0
+    for rel in ["index.html", "risultati/index.html"] + [f"risultati/{f.parent.name}/index.html" for f in sorted((SITO / "risultati").glob("*/index.html"))]:
+        h = (SITO / rel).read_text(encoding="utf-8")
+        b = re.search(r'<section class="card" id="adesso">(.*?)</section>', h, re.S)
+        if not b:
+            err.append(f"{rel}: manca il blocco «in evidenza» (risultati attesi e iscrizioni)")
+            continue
+        evidenza += 1
+        for x in re.findall(r'data-via="(\d{4}-\d\d-\d\d)"', b.group(1)):
+            if date.fromisoformat(x) < oggi:
+                err.append(f"{rel}: nel blocco «in evidenza» una riga con data-via {x} già passata")
+        if not re.search(r"(lette|controllati) (il |l')\d", unescape(b.group(1))):
+            err.append(f"{rel}: blocco «in evidenza» senza fonti con data")
+    return con_riquadro, parole_guida, evidenza
+
+
 def escape_(u):
     return u.replace("&", "&amp;")
 
@@ -710,6 +778,7 @@ def main():
     n_cit = controlli_citabile(err, registro, dict(voci), sotto_soglia, set(simili))
     riga_clic = controlli_clic_affiliati(err, sotto_soglia)
     n_cils = controlli_libro_cils(err, registro, sotto_soglia)
+    n_riq, parole_guida, n_evid = controlli_indagine(err)
     print(f"cancello della pubblicità (misura rifatta qui, soglia {SOGLIA_PAROLE_PROPRIE} parole proprie): script AdSense su {con_script} pagine, "
           f"{sotto} pagine in indice sotto la soglia senza script e senza link di affiliazione, {len(simili)} pagine con somiglianza da {SOGLIA_SOMIGLIANZA} "
           f"o dell'audit del 6/12 senza script ({', '.join(f'{k} {v}' for k, v in sorted(simili.items()))}), privacy senza script, home con lo script")
@@ -719,6 +788,8 @@ def main():
     print(f"per le scuole: pagina, modulo «scuole», 3 eventi di clic, pulsante «Sei questa sede?» su {n_schede[0]} schede di {n_schede[1]} pagine città, fuori dall'impronta del lastmod")
     print(f"libro CILS in preparazione: riquadro solo su {n_cils} pagine CILS, evento esameb1.eu/clic/libro-cils, modulo «avvisami» con solo email e consenso (fonte=libro-cils), fuori dall'impronta del lastmod e dalla misura delle parole")
     print(f"formato citabile: {n_cit} pagine con riquadro dei dati ufficiali, data = dateModified = lastmod, fonte e data in ogni riga, titoli e H1 invariati")
+    print(f"indagine del 9/12: riquadro «Prossimo esame e iscrizioni» sotto il titolo in {n_riq} città; sezione «Iscriversi» in {len(parole_guida)} città ("
+          + ", ".join(f"{k} {v} parole" for k, v in parole_guida.items()) + f"); blocco «in evidenza» su {n_evid} pagine, nessuna data passata in vista")
     print(f"pagine {len(pagine)}, in sitemap {len(sitemap)}, link interni {n_link}, domande FAQ {n_faq}, errori {len(err)}")
     for e in err[:60]:
         print("ERRORE:", e)

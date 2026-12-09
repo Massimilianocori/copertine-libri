@@ -1,0 +1,247 @@
+{
+ "_nota": "Pagine città con una sezione di testo proprio «Iscriversi all'esame B1 a X» (9/12/2026, indagine sul calo delle visite da Google, azione E4). Testo scritto a mano, senza cifre: numeri, indirizzi, prezzi e nomi delle sedi entrano solo dai segnaposto {…}, che genera.py (guida_citta, _guida_paragrafo) riempie con i dati del sito e le loro fonti. Segnaposto: n, sedi, se, tuttein, sede, esiste, ind, noind, cap, comune, costo, fatto, ris, passo, nonscritto, come, plida_risultati, contributo, cpia, citta, link. Se un dato citato non c'è più, il paragrafo esce dalla pagina con un AVVISO.",
+ "citta": {
+  "milano": {
+   "titolo": "Iscriversi all'esame B1 a Milano: sedi, costi, tempi ed errori da evitare",
+   "blocchi": [
+    {
+     "titolo": "Quali sedi ci sono, a Milano e nei comuni vicini",
+     "paragrafi": [
+      "Fra Milano e la sua provincia gli elenchi ufficiali contano {n:tutte} sedi: {n:CILS} per il CILS, {n:CELI} per il CELI, {n:PLIDA} per il PLIDA e {n:CERT.IT} per il CERT.IT. Dentro il comune le sedi CILS sono {n:CILS@Milano}, molto diverse fra loro: scuole di lingua, patronati, fondazioni e uffici pubblici, come il {sede:CILS:Comune di Milano} in {ind:CILS:Comune di Milano} o il {sede:CILS:CPIA5 MILANO|CPIA 5 Milano} di {ind:CILS:CPIA5 MILANO}, che ha una sede associata in {ind:CILS:Sede associata CPIA 5 Milano} ({link:../../cpia/milano-5/|scheda del CPIA 5 Milano}).",
+      "I centri PLIDA della provincia sono tutti in città{tuttein:PLIDA:Milano}; uno è la scuola della {sede:PLIDA:Società Dante Alighieri} in {ind:PLIDA:Società Dante Alighieri}. Il CERT.IT ha un solo centro{se:CERT.IT=1}, {sede:CERT.IT:Future Job}, e non è a Milano ma a {comune:CERT.IT:Sesto San Giovanni}.",
+      "Chi abita fuori Milano non è obbligato a venire in città. Il CILS si fa anche a {comune:CILS:Legnano}, {comune:CILS:Rho}, {comune:CILS:Pioltello}, {comune:CILS:Rozzano}, {comune:CILS:San Giuliano Milanese} e {comune:CILS:Cinisello Balsamo}. A Cinisello lo stesso CPIA compare nell'elenco CILS e in quello CELI{esiste:CELI:C.P.I.A. 2}: quando lo contatti, chiedi quale dei due esami organizza nella sessione che ti interessa."
+     ]
+    },
+    {
+     "titolo": "Cosa serve per iscriversi",
+     "paragrafi": [
+      "Per le sedi milanesi nessun ente raccoglie le iscrizioni dal proprio sito: ti iscrivi sempre presso la sede.{come:CILS}{come:CELI}{come:PLIDA}{come:CERT.IT} Per il CILS contatti la sede e segui le sue istruzioni. Per il CELI consegni la scheda di iscrizione al centro, che ti dice la tassa e come pagarla. Per il PLIDA apri prima un account sul sito PLIDA, poi senti il centro.",
+      "Con così tante sedi conviene scrivere a più di una nello stesso giorno. Gli elenchi ufficiali non dicono quali sessioni organizza ogni sede, e per il PLIDA la Società Dante Alighieri avverte che alcuni centri partecipano solo ad alcune sessioni.{come:PLIDA} Nel messaggio fai tre domande: se la sede fa la data che ti interessa, qual è il suo ultimo giorno per iscriversi e quanto paghi in tutto.",
+      "Se fai il CILS e hai una difficoltà alle mani, alle braccia o all'udito, consegna i {passo:CILS:documenti medici} alla sede quando ti iscrivi: è la sede che li manda al Centro CILS, e le richieste spedite dal singolo candidato non vengono considerate."
+     ]
+    },
+    {
+     "titolo": "Quanto costa a Milano",
+     "paragrafi": [
+      "Il CILS B1 Cittadinanza costa {costo:CILS} in ogni sede: fra le {n:CILS} sedi CILS della provincia la tassa d'esame è la stessa. Per il CELI il prezzo lo decide il centro, e a Milano c'è un esempio pubblico. L'{sede:CELI:Università degli Studi di Milano}, in {ind:CELI:Università degli Studi di Milano}, nel bando per la sessione del {fatto:CELI:costo:18 febbraio 2026} chiedeva {fatto:CELI:costo:90 €} per il CELI 2 i cittadinanza: {fatto:CELI:costo:65 €} di tassa d'esame più {fatto:CELI:costo:25 €} di spese amministrative. È il prezzo di una sessione passata: per la prossima leggi il bando nuovo dell'ateneo.",
+      "Per il PLIDA e per il CERT.IT il prezzo te lo dice il centro. Gli {fatto:CERT.IT:costo:80 €} scritti sul sito di Roma Tre valgono per la sede di Roma, non per il centro di {comune:CERT.IT:Sesto San Giovanni}."
+     ]
+    },
+    {
+     "titolo": "Quando arrivano i risultati",
+     "paragrafi": [
+      "I tempi dipendono dall'ente, non dalla sede milanese che hai scelto. CILS: circa {fatto:CILS:risultati:3 mesi} dopo l'esame, online con il numero di matricola e la data di nascita; il certificato si ritira poi nella sede dove hai fatto la prova. CELI: circa {fatto:CELI:risultati:90 giorni lavorativi} da quando le prove arrivano a Perugia. PLIDA: il calendario scrive le date dei risultati sessione per sessione.{plida_risultati} CERT.IT: il sito di Roma Tre non indica i tempi, chiedili al centro.{nonscritto:CERT.IT:risultati} Se il certificato ti serve entro una certa data, fai questo conto prima di scegliere l'ente."
+     ]
+    },
+    {
+     "titolo": "Errori comuni a Milano",
+     "paragrafi": [
+      "Confondere due sedi con lo stesso indirizzo. In {ind:CILS:Acli Milano} l'elenco CILS riporta due voci, {sede:CILS:Acli Milano} e {sede:CILS:Patronato Acli}: chiedi a quale ufficio va la tua iscrizione. Il {sede:CILS:Centro Culturale Cinese} di {ind:CILS:Centro Culturale Cinese} è sede CILS e anche centro PLIDA{esiste:PLIDA:Centro culturale cinese}: di' subito quale esame vuoi, perché prove, date e prezzo non sono gli stessi.",
+      "Prendere il termine nazionale per la scadenza della sede. È l'ultimo giorno possibile, ma ogni sede può chiudere prima: la data che conta è quella che ti scrive la sede.",
+      "Iscriversi al PLIDA senza account. Risultato e certificato PLIDA si vedono online con email e password: apri l'account prima e {fatto:PLIDA:risultati:dai la tua email al centro}."
+     ]
+    }
+   ]
+  },
+  "torino": {
+   "titolo": "Esame B1 a Torino: dove farlo, come iscriversi e quanto costa",
+   "blocchi": [
+    {
+     "titolo": "Le sedi, in città e in provincia",
+     "paragrafi": [
+      "In provincia di Torino gli elenchi ufficiali riportano {n:tutte} sedi: {n:CILS} CILS, {n:CELI} CELI e {sedi:PLIDA} PLIDA. Il CERT.IT qui non ha centri.{se:CERT.IT=0} Delle sedi CILS, {n:CILS@Torino} sono a Torino: fra queste il Centro Interculturale della {sede:CILS:Citta di Torino|Città di Torino} in {ind:CILS:Citta di Torino}, l'{sede:CILS:Engim Torino} di {ind:CILS:Engim Torino} e le {sede:CILS:Acli Torino} in {ind:CILS:Acli Torino}. Le altre sono a {comune:CILS:Grugliasco}, {comune:CILS:Rivoli}, {comune:CILS:Moncalieri}, {comune:CILS:Pinerolo} e {comune:CILS:Ivrea}: chi abita da quelle parti può fare l'esame senza arrivare fino al capoluogo.",
+      "Nell'elenco di Perugia i centri CELI scritti sotto Torino sono {n:CELI@Torino}{se:CELI@Torino=4}: il Centro linguistico dell'{sede:CELI:Università degli Studi di Torino} in {ind:CELI:Università degli Studi di Torino}, {sede:CELI:L'italiano Porticando} in {ind:CELI:L'italiano Porticando}, l'{sede:CELI:Istituto Comprensivo Pacchiotti|Istituto Comprensivo Pacchiotti-Revel} e l'{sede:CELI:Istituto dei Sordi di Torino}. Un altro centro CELI è a {comune:CELI:San Francesco al Campo}."
+     ]
+    },
+    {
+     "titolo": "Cosa serve per iscriversi",
+     "paragrafi": [
+      "Ti iscrivi alla sede, non all'università che firma il certificato.{come:CILS}{come:CELI}{come:PLIDA} Per il CILS la sede ti dà le istruzioni su costi, documenti e scadenza. Per il CELI consegni al centro la scheda di iscrizione. Per il PLIDA serve prima un account sul sito PLIDA.",
+      "Il PLIDA ha un solo centro in tutta la provincia{se:PLIDA=1}: la {sede:PLIDA:Società Dante Alighieri} di {ind:PLIDA:Società Dante Alighieri}. La Dante scrive che alcuni centri partecipano solo ad alcune sessioni. Se quello di Torino non fa la data che ti serve, per il PLIDA devi cercare in un'altra provincia; oppure passi a CILS o CELI, che per la cittadinanza valgono allo stesso modo."
+     ]
+    },
+    {
+     "titolo": "Quanto costa",
+     "paragrafi": [
+      "Il CILS B1 Cittadinanza costa {costo:CILS}: la stessa tassa a Torino, a Ivrea o a Pinerolo. Per CELI e PLIDA non c'è un prezzo unico, lo fissa ogni centro. Qui non riportiamo i prezzi dei centri torinesi perché non li abbiamo letti in una fonte ufficiale. Per avere un'idea, un bando dell'Università degli Studi di Milano chiedeva {fatto:CELI:costo:90 €} per il CELI 2 i cittadinanza, spese amministrative comprese. A Torino può essere diverso: chiedi il totale prima di pagare."
+     ]
+    },
+    {
+     "titolo": "Risultati, e cosa succede se una prova va male",
+     "paragrafi": [
+      "CILS: il risultato esce circa {fatto:CILS:risultati:3 mesi} dopo l'esame. CELI: circa {fatto:CELI:risultati:90 giorni lavorativi} da quando le prove arrivano a Perugia. PLIDA: nelle date scritte nel calendario, sessione per sessione.{plida_risultati}",
+      "La differenza che pesa di più viene dopo, se una prova va male. Nel CILS B1 Cittadinanza non si recupera una sola parte: {fatto:CILS:nota:rifai tutto l'esame}. Nel CELI, entro un anno, rifai solo lo scritto o solo l'orale e paghi il {ris:CELI:ripeti:70%} della tassa. Nel PLIDA hai {ris:PLIDA:ripeti:18 mesi} per recuperare le abilità non superate, anche in un altro centro. Tienine conto quando scegli fra le sedi torinesi: non conta solo quale è più vicina a casa."
+     ]
+    },
+    {
+     "titolo": "Errori comuni a Torino",
+     "paragrafi": [
+      "Andare all'indirizzo sbagliato. L'{sede:CELI:Istituto dei Sordi di Torino} è nell'elenco CELI sotto Torino, ma l'indirizzo scritto è {ind:CELI:Istituto dei Sordi di Torino}: fuori città.",
+      "Non chiedere dove si fa la prova. Per la sede CILS di {comune:CILS:Ivrea}, una sede associata del CPIA, l'elenco non riporta la via{noind:CILS:Sede associata CPIA 4 Torino}: fattela dire quando chiami. A Moncalieri l'elenco CILS ha {n:CILS@Moncalieri} sedi con indirizzi diversi, {ind:CILS:Castello di Mirafiori} e {ind:CILS:Cpia TO 3}{se:CILS@Moncalieri=2}: segnati quale hai scelto.",
+      "Leggere la scadenza nazionale come se fosse quella della sede. Le sedi CILS e i centri CELI possono chiudere prima, e la data giusta te la dà solo chi raccoglie la tua iscrizione."
+     ]
+    }
+   ]
+  },
+  "napoli": {
+   "titolo": "Esame B1 a Napoli e provincia: iscrizione, sedi, prezzi e risultati",
+   "blocchi": [
+    {
+     "titolo": "Dove si fa l'esame, dalla città alle isole",
+     "paragrafi": [
+      "A Napoli e provincia ci sono sedi di tutti e quattro gli enti: {n:CILS} CILS, {n:CELI} CELI, {n:CERT.IT} CERT.IT e {sedi:PLIDA} PLIDA, {n:tutte} in tutto. In città trovi {n:CILS@Napoli} sedi CILS, fra cui il {sede:CILS:Centro Linguistico di Ateneo Università|Centro Linguistico dell'Università L'Orientale} in {ind:CILS:Centro Linguistico di Ateneo Università} e il {sede:CILS:Napoli Cpia Alessandro Lala|CPIA Alessandro Lala} di {ind:CILS:Napoli Cpia Alessandro Lala}; {n:CELI@Napoli} centri CELI; il centro PLIDA {sede:PLIDA:Centro Italiano} in {ind:PLIDA:Centro Italiano}; e per il CERT.IT il {sede:CERT.IT:Centro Linguistico di Ateneo dell'Università degli Studi Federico II|Centro Linguistico della Federico II} in {ind:CERT.IT:Centro Linguistico di Ateneo dell'Università degli Studi Federico II}.",
+      "Fuori città la scelta resta ampia. Il CILS si fa anche a {comune:CILS:Casavatore}, {comune:CILS:Giugliano in Campania} e {comune:CILS:Gragnano}, e sulle isole: a {comune:CILS:Ischia} e a {comune:CILS:Procida} la sede è una scuola superiore dell'isola. Il CELI ha un centro a {comune:CELI:Sorrento} e uno a {comune:CELI:Palma Campania}. I centri CERT.IT fuori Napoli sono a {comune:CERT.IT:Nola}, {comune:CERT.IT:Cicciano}, {comune:CERT.IT:Mariglianella} e {comune:CERT.IT:Villaricca}."
+     ]
+    },
+    {
+     "titolo": "Come ci si iscrive",
+     "paragrafi": [
+      "In tutte queste sedi l'iscrizione si fa presso la sede o il centro, non su un portale nazionale.{come:CILS}{come:CELI}{come:PLIDA}{come:CERT.IT} Vale anche per il CERT.IT: l'iscrizione online di Roma Tre riguarda la sede di Roma, mentre nei centri convenzionati ti iscrivi e paghi presso il centro. Per il PLIDA devi prima aprire un account sul sito PLIDA. Per il CELI consegni la scheda di iscrizione al centro.",
+      "Se vivi a Ischia o a Procida, prima di organizzare un viaggio chiedi alla scuola dell'isola se fa la sessione che ti serve{esiste:CILS:Iss Cristofaro Mennella}{esiste:CILS:Istituto di istruzione Secondaria Superiore Statale}: gli elenchi ufficiali dicono dove sono le sedi, non quali date organizza ognuna."
+     ]
+    },
+    {
+     "titolo": "Quanto costa",
+     "paragrafi": [
+      "Il CILS B1 Cittadinanza costa {costo:CILS} in tutte le {n:CILS} sedi, sulle isole come in città. Per il CERT.IT sul sito di Roma Tre si leggono {fatto:CERT.IT:costo:80 €}, ma è il prezzo della sede di Roma: nei {n:CERT.IT} centri della provincia di Napoli il prezzo lo dice il centro. Lo stesso vale per i centri CELI e per il centro PLIDA. Prima di pagare chiedi sempre la cifra finale."
+     ]
+    },
+    {
+     "titolo": "La prova CERT.IT e i tempi dei risultati",
+     "paragrafi": [
+      "Chi sceglie uno dei centri CERT.IT deve sapere due cose. Nelle sedi convenzionate lo scritto si fa {fatto:CERT.IT:nota:su carta}, mentre a Roma Tre si fa al computer; dura {fatto:CERT.IT:durata:90 minuti} in tutto, più {fatto:CERT.IT:durata:10 minuti} di orale. E il sito di Roma Tre non scrive dopo quanto tempo esce il risultato{nonscritto:CERT.IT:risultati}: domandalo al centro quando ti iscrivi.",
+      "Per gli altri enti i tempi sono scritti. CILS: circa {fatto:CILS:risultati:3 mesi} dopo l'esame. CELI: circa {fatto:CELI:risultati:90 giorni lavorativi} dall'arrivo delle prove a Perugia. PLIDA: nelle date del suo calendario.{plida_risultati} Quando hai il certificato, la domanda di cittadinanza si manda online e costa {contributo} di contributo."
+     ]
+    },
+    {
+     "titolo": "Errori comuni a Napoli",
+     "paragrafi": [
+      "Scambiare i due centri universitari. L'Orientale è sede CILS{esiste:CILS:Centro Linguistico di Ateneo Università}, la Federico II è centro CERT.IT{esiste:CERT.IT:Centro Linguistico di Ateneo dell'Università degli Studi Federico II}: sono esami diversi, con prove, date e prezzi diversi.",
+      "Aspettare una scadenza nazionale per il PLIDA. Non esiste: la decide il centro, e in provincia il centro PLIDA è uno solo{se:PLIDA=1}, quindi vale soltanto la sua data.",
+      "Arrivare all'esame CILS senza {fatto:CILS:documenti:penna nera}: matite e penne di altri colori non valgono. Serve anche un documento d'identità."
+     ]
+    }
+   ]
+  },
+  "genova": {
+   "titolo": "Esame B1 a Genova: sedi per ente, iscrizione, costi e tempi",
+   "blocchi": [
+    {
+     "titolo": "Le sedi: quasi tutte nel comune di Genova",
+     "paragrafi": [
+      "In provincia di Genova le sedi sono {n:tutte}, e {n:tutte@Genova} stanno nel comune di Genova. Le {n:CILS} sedi CILS sono tutte in città{tuttein:CILS:Genova}: fra queste il {sede:CILS:Centro Studi Italiani} in {ind:CILS:Centro Studi Italiani}, l'{sede:CILS:Istituto Linguistico il Mondo} in {ind:CILS:Istituto Linguistico il Mondo} e il {sede:CILS:CPIA Centro Levante} in {ind:CILS:CPIA Centro Levante}.",
+      "I centri CELI sono {n:CELI}{se:CELI=3}, anche loro a Genova{tuttein:CELI:Genova}: {sede:CELI:A Door to Italy} in {ind:CELI:A Door to Italy}, il {sede:CELI:CPIA Centro Ponente} in {ind:CELI:CPIA Centro Ponente} e {sede:CELI:Train Me|Universal Speaking} in {ind:CELI:Train Me}. Il CERT.IT ha {sedi:CERT.IT}, la {sede:CERT.IT:Camera del Lavoro Metropolitana di Genova} in {ind:CERT.IT:Camera del Lavoro Metropolitana di Genova}.",
+      "Per il PLIDA in città non c'è nessun centro{se:PLIDA@Genova=0}: l'unico della provincia{se:PLIDA=1} è il {sede:PLIDA:CPIA Levante Tigullio}, a {comune:PLIDA:Cogorno}, in {ind:PLIDA:CPIA Levante Tigullio}.",
+      "I due CPIA della città lavorano con enti diversi: il Centro Levante è sede CILS, il Centro Ponente è centro CELI.{esiste:CILS:CPIA Centro Levante}{esiste:CELI:CPIA Centro Ponente} Se frequenti un corso in uno dei due, l'esame che si fa lì non è quello dell'altro."
+     ]
+    },
+    {
+     "titolo": "Cosa serve per iscriversi e cosa portare",
+     "paragrafi": [
+      "Scegli prima l'ente, poi la sede, e contatta la sede: è lei che raccoglie l'iscrizione.{come:CILS}{come:CELI}{come:PLIDA}{come:CERT.IT} Al CILS la sede ti dice costi, documenti e scadenza. Al CELI consegni la scheda di iscrizione al centro. Alla Camera del Lavoro, come in ogni centro convenzionato CERT.IT, ti iscrivi e paghi presso il centro. Per il PLIDA di Cogorno apri prima un account sul sito PLIDA.",
+      "Il giorno dell'esame porta un documento d'identità valido. Al CILS serve una {fatto:CILS:documenti:penna nera}; al CELI va bene una {fatto:CELI:documenti:penna nera o blu}, e telefono, dizionario e libri si consegnano all'ingresso."
+     ]
+    },
+    {
+     "titolo": "Quanto costa a Genova",
+     "paragrafi": [
+      "CILS B1 Cittadinanza: {costo:CILS}, uguale in tutte le sedi genovesi. CELI: il prezzo lo decide ogni centro, quindi può cambiare da un centro all'altro della stessa città. CERT.IT: gli {fatto:CERT.IT:costo:80 €} del sito di Roma Tre sono il prezzo della sede di Roma; alla Camera del Lavoro il prezzo te lo dice il centro. PLIDA: lo dice il centro di Cogorno quando ti iscrivi. Questi prezzi locali non sono scritti nelle fonti che abbiamo letto: per questo qui non li trovi."
+     ]
+    },
+    {
+     "titolo": "Quando arrivano i risultati",
+     "paragrafi": [
+      "CILS: circa {fatto:CILS:risultati:3 mesi} dopo l'esame; li vedi online e poi ritiri il certificato nella sede genovese dove hai fatto la prova. CELI: circa {fatto:CELI:risultati:90 giorni lavorativi} da quando le prove arrivano a Perugia. {fatto:CELI:risultati:Il certificato digitale arriva al centro}, che te lo consegna. PLIDA: nelle date dei risultati scritte nel calendario.{plida_risultati} CERT.IT: il sito di Roma Tre non scrive i tempi{nonscritto:CERT.IT:risultati}, chiedili alla Camera del Lavoro."
+     ]
+    },
+    {
+     "titolo": "Errori comuni a Genova",
+     "paragrafi": [
+      "Cercare un centro PLIDA in città. Nell'elenco della Dante non c'è{se:PLIDA@Genova=0}: il centro della provincia è a {comune:PLIDA:Cogorno}.",
+      "Confondere le sedi di via XX Settembre. L'{sede:CILS:Istituto Linguistico il Mondo} ({ind:CILS:Istituto Linguistico il Mondo}) è sede CILS, {sede:CELI:Train Me|Universal Speaking} ({ind:CELI:Train Me}) è centro CELI: stessa strada, esami diversi.",
+      "Pagare prima di avere il totale. Per CELI, PLIDA e CERT.IT il prezzo cambia da centro a centro: fatti scrivere la cifra finale, con le eventuali spese, e solo dopo versa la tassa."
+     ]
+    }
+   ]
+  },
+  "parma": {
+   "titolo": "Esame B1 a Parma: le sedi, come iscriversi, costi e tempi",
+   "blocchi": [
+    {
+     "titolo": "Poche sedi, quasi tutte del CPIA",
+     "paragrafi": [
+      "In provincia di Parma le sedi d'esame sono {n:tutte}: {n:CILS} CILS e {n:PLIDA} PLIDA.{se:CILS=2}{se:PLIDA=2} Il CPIA di Parma compare in tutti e due gli elenchi, ma con indirizzi diversi: {ind:CILS:C.P.I.A Parma} nell'elenco CILS e {ind:PLIDA:CPIA Parma} in quello PLIDA. Quando ti iscrivi chiedi in quale edificio si fa la prova.",
+      "L'altra sede CILS è il {sede:CILS:Centro Territoriale Permanente di San Secondo Parmense|Centro Territoriale Permanente} di {comune:CILS:San Secondo Parmense}, in {ind:CILS:Centro Territoriale Permanente di San Secondo Parmense}, che nell'anagrafe del Ministero dell'Istruzione è una sede dello stesso CPIA{cpia:parma:SAN SECONDO PARMENSE} ({link:../../cpia/parma/|scheda del CPIA di Parma}). L'altro centro PLIDA è {sede:PLIDA:Interlinguae Parma}, in {ind:PLIDA:Interlinguae Parma}."
+     ]
+    },
+    {
+     "titolo": "CILS o PLIDA: cosa cambia per chi si iscrive a Parma",
+     "paragrafi": [
+      "Tutti e due i certificati valgono per la cittadinanza, ma l'iscrizione funziona in modo diverso.{come:CILS}{come:PLIDA} Il CILS ha un esame fatto apposta, il B1 Cittadinanza, con un termine nazionale per iscriversi; la sede può chiudere prima. Il PLIDA B1 è un esame generale e non ha un termine nazionale: la scadenza la decide il centro, e prima di iscriverti devi aprire un account sul sito PLIDA.",
+      "Anche le prove non sono uguali. Nel CILS B1 Cittadinanza la scrittura dura {fatto:CILS:durata:40 minuti} e l'orale circa {fatto:CILS:durata:10 minuti}; nel PLIDA B1 la scrittura dura {fatto:PLIDA:durata:60 minuti} e l'orale circa {fatto:PLIDA:durata:15 minuti}. Nel PLIDA superi ogni prova con almeno {fatto:PLIDA:durata:18 punti su 30}."
+     ]
+    },
+    {
+     "titolo": "Se vuoi il CELI o il CERT.IT",
+     "paragrafi": [
+      "In provincia non ci sono centri CELI né CERT.IT.{se:CELI=0}{se:CERT.IT=0} Nelle città vicine che hanno una pagina su questo sito, i centri CELI sono a {citta:CELI:reggio-emilia}, {citta:CELI:piacenza} e {citta:CELI:modena}; per il CERT.IT c'è {citta:CERT.IT:reggio-emilia}. Prima di metterti in viaggio ricorda che per la domanda di cittadinanza basta il B1 di uno qualsiasi degli enti riconosciuti: se una sede di Parma fa la data che ti serve, non hai bisogno di andare altrove."
+     ]
+    },
+    {
+     "titolo": "Costi e risultati",
+     "paragrafi": [
+      "Il CILS B1 Cittadinanza costa {costo:CILS}, a Parma come a San Secondo. Per il PLIDA il prezzo lo decide il centro: chiedilo sia al CPIA sia a Interlinguae, perché può non essere lo stesso.",
+      "I risultati: per il CILS circa {fatto:CILS:risultati:3 mesi} dopo l'esame, online con matricola e data di nascita; per il PLIDA nelle date che il calendario scrive per ogni sessione{plida_risultati}, online con l'email e la password del tuo account. Se non superi tutto, con il CILS B1 Cittadinanza {fatto:CILS:nota:rifai tutto l'esame}; con il PLIDA hai {ris:PLIDA:ripeti:18 mesi} per recuperare le abilità che mancano."
+     ]
+    },
+    {
+     "titolo": "Errori comuni a Parma",
+     "paragrafi": [
+      "Andare all'indirizzo dell'altro esame. Per il CPIA l'elenco CILS scrive {ind:CILS:C.P.I.A Parma}, quello PLIDA {ind:PLIDA:CPIA Parma}: controlla sulla conferma dell'iscrizione dove devi presentarti.",
+      "Credere che il corso valga come iscrizione all'esame. Frequentare un corso di italiano al CPIA e iscriversi a una sessione d'esame sono due cose separate: chiedi alla segreteria come ci si iscrive alla sessione.",
+      "Aspettare il termine nazionale del CILS per decidere. Se nel frattempo il centro PLIDA ha già chiuso le sue iscrizioni, ti resta una sola strada."
+     ]
+    }
+   ]
+  },
+  "bari": {
+   "titolo": "Esame B1 a Bari: sedi in città e in provincia, iscrizione e costi",
+   "blocchi": [
+    {
+     "titolo": "Le sedi, a Bari e negli altri comuni",
+     "paragrafi": [
+      "In provincia di Bari gli elenchi ufficiali contano {n:tutte} sedi: {n:CILS} CILS, {n:CELI} CELI e {sedi:PLIDA} PLIDA. Il CERT.IT non ha centri in provincia.{se:CERT.IT=0} A Bari città le sedi CILS sono {n:CILS@Bari}; fra queste il Centro Linguistico dell'{sede:CILS:Università degli Studi Aldo Moro} in {ind:CILS:Università degli Studi Aldo Moro}, il {sede:CILS:Patronato Acli} di {ind:CILS:Patronato Acli} e {sede:CILS:PASSAPORTO ITALIA|Passaporto Italia} in {ind:CILS:PASSAPORTO ITALIA}. In città ci sono anche un centro CELI, il {sede:CELI:Liceo Scientifico Statale|Liceo Scientifico Arcangelo Scacchi} di {ind:CELI:Liceo Scientifico Statale}, e il centro PLIDA, l'{sede:PLIDA:Associazione DICUNT} in {ind:PLIDA:Associazione DICUNT}.{se:CELI@Bari=1}{se:PLIDA=1}",
+      "Fuori Bari il CILS si fa a {comune:CILS:Corato}, {comune:CILS:Putignano}, {comune:CILS:Alberobello} e {comune:CILS:Sammichele di Bari}, dove le sedi sono {n:CILS@Sammichele di Bari}. A Putignano c'è un caso utile: allo stesso indirizzo, {ind:CILS:Associazione Quasar}, l'elenco CILS riporta l'Associazione Quasar e l'elenco CELI la {sede:CELI:Quasar Cooperativa Sociale}. Chi abita in quella zona può scegliere lì fra i due esami senza venire a Bari."
+     ]
+    },
+    {
+     "titolo": "Cosa serve per iscriversi",
+     "paragrafi": [
+      "Contatta la sede scelta: per tutti gli enti presenti in provincia l'iscrizione passa da lì.{come:CILS}{come:CELI}{come:PLIDA} Per il CILS segui le istruzioni della sede su costi, documenti e scadenza. Per il CELI consegni la scheda di iscrizione al centro, che ti dice la tassa e come pagare. Per il PLIDA apri un account sul sito PLIDA prima di contattare il centro: è lì che poi vedrai il risultato.",
+      "In città il CELI e il PLIDA hanno un solo centro ciascuno.{se:CELI@Bari=1}{se:PLIDA@Bari=1} Se quel centro non organizza la sessione che ti interessa, hai due possibilità: un'altra sede in provincia oppure il CILS, che a Bari ha più sedi."
+     ]
+    },
+    {
+     "titolo": "Quanto costa",
+     "paragrafi": [
+      "CILS B1 Cittadinanza: {costo:CILS} in ogni sede, da Bari a Corato. CELI e PLIDA: il prezzo lo decide il centro. Non abbiamo letto un prezzo pubblicato dai centri baresi, quindi non lo scriviamo. L'unico esempio con fonte che abbiamo riguarda un'altra città: l'Università degli Studi di Milano chiedeva {fatto:CELI:costo:90 €} per il CELI 2 i cittadinanza. Quando chiami, domanda se nel prezzo ci sono spese amministrative."
+     ]
+    },
+    {
+     "titolo": "Quando arrivano i risultati",
+     "paragrafi": [
+      "CILS: circa {fatto:CILS:risultati:3 mesi} dopo l'esame, nella pagina «Il mio risultato», con matricola e data di nascita. CELI: circa {fatto:CELI:risultati:90 giorni lavorativi} da quando le prove arrivano a Perugia, nell'area riservata del CVCL oppure al centro d'esame. PLIDA: nelle date del calendario{plida_risultati}, dentro il tuo account. Con il certificato mandi la domanda di cittadinanza online e paghi un contributo di {contributo}."
+     ]
+    },
+    {
+     "titolo": "Errori comuni a Bari",
+     "paragrafi": [
+      "Fidarsi solo del nome della città nell'elenco. La sede CILS {sede:CILS:Speak up} è scritta sotto Bari, in {ind:CILS:Speak up}, con il CAP {cap:CILS:Speak up}: fatti confermare dalla sede il luogo esatto dell'esame.",
+      "Confondere le due voci Quasar di Putignano. Stessa via, ma una è nell'elenco CILS e l'altra in quello CELI{esiste:CILS:Associazione Quasar}{esiste:CELI:Quasar Cooperativa Sociale}: di' subito quale esame vuoi fare.",
+      "Scegliere il CILS B1 Cittadinanza sperando di tenere buone le prove superate. Se ne sbagli una, {fatto:CILS:nota:rifai tutto l'esame}. Con il CELI, entro un anno, rifai solo lo scritto o solo l'orale."
+     ]
+    }
+   ]
+  }
+ }
+}

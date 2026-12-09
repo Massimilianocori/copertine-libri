@@ -12,7 +12,7 @@ import re
 import shutil
 import sys
 import unicodedata
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from html import escape, unescape
 from pathlib import Path
@@ -1901,6 +1901,119 @@ def scrivi_sitemap(urls, date_):
     (SITO / SITEMAP_VECCHI).write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {_XMLNS}>{voci}</urlset>\n')
 
 
+# ── 9/12/2026, indagine sul calo delle visite da Google, azione E3: in evidenza su home e pagine dei risultati (a) fino a quando
+# ci si iscrive alle sessioni del prossimo mese d'esame e (b) quando aspettarsi il risultato delle sessioni appena fatte.
+# Solo dati già nel sito: date e termini di dati/sessioni.json, tempi scritti dagli enti in dati/risultati.json; il conto
+# «3 mesi» / «90 giorni lavorativi» è quello di genera_dopo.py (pagine /dopo-esame/) e la pagina dice che è un nostro conto.
+# Niente date passate mostrate come future: tutto è scelto il giorno della generazione e ogni riga porta data-via, cioè il
+# giorno dopo il quale il JS la toglie (esame fatto, termine passato, data attesa del risultato passata).
+def sessioni_del_mese(prossime):
+    """Le sessioni future del mese della prima sessione con le iscrizioni non ancora chiuse (o senza termine scritto dall'ente)."""
+    p = next((s for s in prossime if not iscrizione_chiusa(s)), None)
+    return [s for s in prossime if s["data"][:7] == p["data"][:7]] if p else []
+
+
+def nome_mese(lista):
+    x = d(lista[0]["data"])
+    return f"{MESI[x.month - 1]} {x.year}"
+
+
+def frase_iscrizioni_mese(lista):
+    """(giorno fino a cui la frase è vera, frase): per ogni sessione del mese, ente, giorno e termine d'iscrizione come lo scrive l'ente."""
+    voci, aperti = [], []
+    for s in lista:
+        t = termine_iscrizione(s)
+        if s.get("scadenza"):
+            come = (f"iscrizioni entro {il(t)}{giorno_mese(t)}, termine nazionale" if d(t) >= OGGI
+                    else f"termine nazionale passato {il(t)}{giorno_mese(t)}: chiedi alla sede")
+        elif t:
+            come = (f"Roma Tre scrive: iscrizioni {dal_(s['iscrizioni_dal'])}{giorno_mese(s['iscrizioni_dal'])} {al_(t)}{giorno_mese(t)}" if d(t) >= OGGI
+                    else f"ultimo giorno scritto da Roma Tre passato {il(t)}{giorno_mese(t)}: chiedi al centro")
+        else:
+            come = "nessun termine nazionale, la scadenza la decide il centro"
+        if t and d(t) >= OGGI:
+            aperti.append(t)
+        voci.append(f'{eb(s["ente"])} <strong>{il(s["data"])}{d(s["data"]).day}</strong> ({come})')
+    fino = min(aperti) if aperti else lista[-1]["data"]
+    return fino, "; ".join(voci)
+
+
+def attese_risultati(sigle=None, giorni_noti=150, giorni_ignoti=100):
+    """[(sessione, giorno atteso ISO o None)] delle sessioni già fatte di cui si aspetta il risultato: quelle con un tempo scritto
+    dall'ente (CILS 3 mesi, CELI 90 giorni lavorativi, PLIDA date del calendario) finché il giorno atteso non è passato, le altre
+    (ente che non scrive i tempi) per giorni_ignoti giorni. Stesso conto di genera_dopo.attesa()."""
+    out = []
+    for s in sorted(sessioni, key=lambda s: (s["data"], s["ente"]), reverse=True):  # prima la sessione più recente
+        x = d(s["data"])
+        fa = (OGGI - x).days
+        if fa <= 0 or (sigle and s["ente"] not in sigle):
+            continue
+        if s["ente"] == "CILS":
+            atteso = DP.piu_mesi(x, 3)
+        elif s["ente"] == "CELI":
+            atteso = DP.piu_lavorativi(x, 90)
+        elif s.get("risultati_ordinari"):
+            atteso = d(s["risultati_ordinari"])
+        else:
+            atteso = None
+        if atteso and atteso >= OGGI and fa <= giorni_noti:
+            out.append((s, atteso.isoformat()))
+        elif atteso is None and fa <= giorni_ignoti:
+            out.append((s, None))
+    return out
+
+
+def riga_attesa(s, atteso, rel, con_link=True):
+    """Una riga «esame del … → risultato atteso intorno al …», con la regola dell'ente e il link alla guida dei risultati."""
+    e = s["ente"]
+    R = RISULTATI["enti"][e]
+    testa = f'{eb(e)} <strong>Esame {escape(e)} {del_(s["data"])}{data_breve(s["data"])}</strong> ({escape(", ".join(s["esami"]))}): '
+    link = f' <a href="{rel}{R["slug"]}/">Dove vedere i risultati {escape(e)}</a>.' if con_link else ""
+    if e == "CILS":
+        testo = (f'risultato atteso <strong>intorno {al_(atteso)}{data_breve(atteso)}</strong>. È il nostro conto sulla regola scritta '
+                 f"dall'Università per Stranieri di Siena ({escape(R['tabella']['tempi'])}): il Centro CILS non pubblica una data per ogni sessione.")
+    elif e == "CELI":
+        testo = (f'risultato atteso <strong>intorno {al_(atteso)}{data_breve(atteso)} o più tardi</strong>. È il nostro conto di 90 giorni lavorativi '
+                 f"dal giorno dell'esame; il Regolamento CELI li conta {escape(R['tabella']['tempi'].split('lavorativi ')[-1])}, quindi può servire più tempo.")
+    elif atteso:
+        testo = (f'risultati urgenti {il(s["risultati_urgenti"])}{data_breve(s["risultati_urgenti"])}, risultati ordinari '
+                 f'<strong>{il(atteso)}{data_breve(atteso)}</strong>: date scritte nel calendario {escape(e)}.')
+    else:
+        testo = f"per questa sessione {escape(e)} non scrive la data dei risultati: chiedi al centro dove hai fatto l'esame."
+    via = atteso or (d(s["data"]) + timedelta(days=100)).isoformat()  # senza data attesa la riga resta 100 giorni dopo l'esame
+    return f'<li data-via="{via}"><span>{testa}{testo}{link}</span></li>'
+
+
+def in_evidenza(prossime, rel_ris, rel_iscr, sigle=None, giorni_noti=150, giorni_ignoti=100):
+    """Blocco «in evidenza»: risultati attesi delle sessioni appena fatte e iscrizioni del prossimo mese d'esame. sigle: solo quegli enti.
+    "" se non c'è niente da dire."""
+    attese = attese_risultati(sigle, giorni_noti, giorni_ignoti)
+    mese = [s for s in sessioni_del_mese(prossime) if not sigle or s["ente"] in sigle]
+    if sigle and not mese and prossima_di(prossime, sigle):  # l'ente non ha sessioni in quel mese: la sua prossima
+        mese = [prossima_di(prossime, sigle)]
+    pezzi = []
+    if attese:
+        fonti = []
+        for e in ENTE:
+            if any(s["ente"] == e for s, _ in attese):
+                R = RISULTATI["enti"][e]
+                f = R["fonti"][R["fonte_risposta"]]
+                fonti.append(f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>')
+        pezzi.append(f'<h3 id="risultati-attesi">{ic("orologio")}Hai già fatto l\'esame? Quando aspettarsi il risultato</h3>'
+                     f'<ul class="uff">{"".join(riga_attesa(s, a, rel_ris, con_link=not sigle) for s, a in attese)}</ul>'
+                     f'<p class="small">{ic("doc")} Fonti: {", ".join(fonti)}, lette il {data_breve(RISULTATI["verificato_il"])}. '
+                     f'<a href="{rel_ris}../dopo-esame/">Il conto per tutte le sessioni e cosa fare dopo il risultato</a>.</p>')
+    if mese:
+        fino, frase = frase_iscrizioni_mese(mese)
+        controllo = data_breve(min(s["verificato_il"] for s in mese))
+        cal = ", ".join(dict.fromkeys(f'<a href="{escape(s["fonte"])}" rel="noopener">{escape(s["ente"])}</a>' for s in mese))
+        pezzi.append(f'<h3 id="iscrizioni-adesso">{ic("cal")}{"Devi rifare o fare l\'esame?" if attese and sigle else "Devi ancora iscriverti?"} Le prossime sessioni</h3>'
+                     f'<p data-via="{fino}"><strong>Sessioni di {nome_mese(mese)}:</strong> {frase}. Ogni sede può chiudere prima: chiedi conferma alla sede.</p>'
+                     f'<p class="small">{ic("doc")} Fonti: calendari ufficiali {cal}, controllati il {controllo}. '
+                     f'<a href="{rel_iscr}">{RIGA_ISCRIZIONE}</a>.</p>')
+    return f'<section class="card" id="adesso">{"".join(pezzi)}</section>' if pezzi else ""
+
+
 def home(prossime):
     faq = [  # (domanda, risposta in HTML): visibili in pagina e, senza tag, nel JSON-LD FAQPage
         ("Quale esame devo fare per la cittadinanza italiana?", f'Serve un certificato di italiano almeno di livello B1, rilasciato da un ente riconosciuto. I 4 enti principali, con sedi in tutta Italia, sono CILS (Università per Stranieri di Siena), CELI (Università per Stranieri di Perugia), PLIDA (Società Dante Alighieri) e CERT.IT (Università Roma Tre). Fonte: <a href="{PREFETTURA}" rel="noopener">Prefettura – Ministero dell\'Interno</a>. Il Vademecum del Ministero (2025) elenca anche l\'Università per Stranieri «Dante Alighieri» di Reggio Calabria. Per i casi particolari (titoli di studio italiani, esenzioni) leggi <a href="esonero-test-italiano/">chi è esonerato secondo la legge e il Ministero</a> e chiedi alla Prefettura.'),
@@ -1937,6 +2050,7 @@ dei 4 enti principali: le date sono uguali in tutta Italia, ci si iscrive presso
 <li>{ic("doc")}<span>dati presi dalle fonti ufficiali</span></li></ul>
 </section>
 {avviso(f'Ogni sede può avere una scadenza diversa da quella nazionale. <strong>Prima di iscriverti, chiedi sempre conferma alla sede.</strong> <a href="iscrizione/">{RIGA_ISCRIZIONE}</a>.')}
+{in_evidenza(prossime, "risultati/", "iscrizione/", giorni_noti=45, giorni_ignoti=0)}
 {segnaposto_piu_usate("home")}
 <div class="due">
 <section id="date">
@@ -2318,6 +2432,275 @@ def nota_sede(c):
             + f'<p class="small">{"Fonte" if len(n["fonti"]) == 1 else "Fonti"}: {fonti}.</p>')
 
 
+# ── 9/12/2026, indagine sul calo delle visite da Google (studio-business/INDAGINE-GOOGLE-2026-12-09.md, azioni E2 ed E4) ──────────
+# E2: nelle 12 pagine città con più visite da Google nella settimana 9-15/11/2026 (GoatCounter, fonte «Google», percorsi
+# /esameb1.eu/citta/…: Milano 29, Bologna 13, Torino 10, Brescia 8, Parma 7, Bari 6, Como 6, Verona 6, Monza 6, Lecco 6, Roma 5,
+# Bergamo 5; letto il 9/12/2026) torna subito sotto il titolo il riquadro «Prossimo esame e iscrizioni», tolto il 12/11/2026.
+# Solo queste 12: non è una modifica di massa. Il riquadro parla solo degli enti con sedi lì e si aggiorna come le altre schede
+# (data-slot / data-fino: il JS nasconde le voci passate anche tra una rigenerazione e l'altra).
+CITTA_RIQUADRO = ("milano", "bologna", "torino", "brescia", "parma", "bari", "como", "verona", "monza", "lecco", "roma", "bergamo")
+COME_ISCRIVERSI_LETTE = "2026-11-26"  # giorno in cui abbiamo letto le pagine ufficiali «come ci si iscrive» (COME_ISCRIVERSI, più sotto)
+
+
+def riquadro_prossimo(c, locali, mie):
+    """«Prossimo esame e iscrizioni a X»: la prossima data tra gli enti con sedi nella pagina (con ente, numero di sedi e calendario
+    ufficiale con il giorno del controllo) e la prossima scadenza scritta da un ente (termine nazionale di CILS e CELI, ultimo giorno
+    scritto da Roma Tre per il CERT.IT), con la pagina ufficiale «come iscriversi». locali: sessioni future degli enti con sedi qui."""
+    chiaro = ' style="color:var(--hero-ink-2)"'
+    dove_sedi = f"{a_(c)} e provincia" if c.get("capoluogo", True) else a_(c)
+    esami = []
+    for i, s in enumerate(locali[:3]):
+        x, e = d(s["data"]), s["ente"]
+        n = sum(1 for z in mie if z["ente"] == e)
+        esami.append(f"""<div data-fino="{s['data']}"{"" if i == 0 else " hidden"}>
+<div class="r-data"><time datetime="{s['data']}">{x.day} {MESI[x.month - 1]} <small>{x.year}</small></time></div>
+<div class="r-cosa">{eb(e)}<span>{escape(", ".join(s['esami']))}</span></div>
+<p style="margin:12px 0 0"><span class="conta {classe_conta(s['data'], 'esame')}" data-conta="{s['data']}" data-modo="esame">{testo_conta(s['data'], 'esame')}</span></p>
+<p class="r-nota"{chiaro}><a href="#sedi-{SLUG_ENTE[e]}"{chiaro}>{n_sedi(n)} {e} {dove_sedi}</a> · data del <a href="{escape(s['fonte'])}" rel="noopener"{chiaro}>calendario ufficiale {escape(e)}</a>, controllato il {data_breve(s['verificato_il'])}</p>
+</div>""")
+    con = sorted((s for s in locali if termine_iscrizione(s) and d(termine_iscrizione(s)) >= OGGI), key=lambda s: (termine_iscrizione(s), s["data"]))[:3]
+    scad = []
+    for i, s in enumerate(con):
+        t, e = termine_iscrizione(s), s["ente"]
+        if s.get("scadenza"):
+            nota = f"Termine nazionale scritto dall'{escape(ENTE[e]['ente'])}: la sede può chiudere prima, chiedi conferma."
+        else:
+            nota = (f"Ultimo giorno scritto da Roma Tre (iscrizioni aperte {dal_(s['iscrizioni_dal'])}{giorno_mese(s['iscrizioni_dal'])}): "
+                    "nei centri convenzionati chiedi al centro se ha un termine diverso.")
+        scad.append(f"""<div data-fino="{t}"{"" if i == 0 else " hidden"}>
+<div class="r-data"><small>entro {il(t).strip()}</small>{" " if il(t).endswith(" ") else ""}{data_breve(t)}</div>
+<div class="r-cosa">per l'esame {eb(e)} {del_(s['data'])}<strong>{giorno_mese(s['data'])}</strong></div>
+<p style="margin:12px 0 0"><span class="conta {classe_conta(t, 'scad')}" data-conta="{t}" data-modo="scad">{testo_conta(t, 'scad')}</span></p>
+<p class="r-nota">{nota} <a href="{COME_ISCRIVERSI[e][0]}" rel="noopener">Come ci si iscrive: pagina ufficiale {escape(e)}</a>.</p>
+</div>""")
+    senza = [e for e in ENTE if any(z["ente"] == e for z in mie) and not any(termine_iscrizione(s) for s in locali if s["ente"] == e)]
+    riserva = (f'<p data-riserva class="r-nota"{" hidden" if scad else ""}>In questo momento nessun ente con sedi {a_(c)} ha un termine aperto '
+               'nel calendario: chiedi alla sede fino a quando accetta le iscrizioni.</p>')
+    centro = (f'<p class="r-nota">{elenco_e(senza)}: nessun termine nazionale, la scadenza la decide ogni centro.</p>' if senza else "")
+    return f"""<div class="risposta" id="prossimo-esame">
+<div class="slot" data-slot><div class="r-et">{ic("cal")}Prossimo esame {a_(c)}</div>{"".join(esami)}
+<p data-riserva class="r-nota"{chiaro}{" hidden" if esami else ""}>Nessuna nuova data pubblicata per ora dagli enti con sedi {a_(c)}.</p></div>
+<div class="slot" data-slot><div class="r-et">{ic("orologio")}Iscrizioni: prossima scadenza</div>{"".join(scad)}{riserva}{centro}</div>
+<div class="r-piede"><a href="#sedi">Vedi {'la sede' if len(mie) == 1 else f'le {len(mie)} sedi'} {ic("freccia")}</a><span>{ic("info")}Ti iscrivi presso la sede, non su questo sito.</span></div>
+</div>"""
+
+
+# E4: testo proprio nelle 6 pagine città passate a zero visite da Google (Milano, Torino, Napoli, Genova, Parma, Bari): cosa serve
+# per iscriversi lì, quali sedi ci sono, quanto costa, quando arrivano i risultati, errori comuni. Il testo è scritto a mano in
+# dati/guida_citta.json e non contiene cifre: numeri, indirizzi, prezzi e nomi di sedi entrano solo dai segnaposto {…}, che li
+# prendono dai dati del sito (sedi.json, enti.json, risultati.json, sessioni.json, cittadinanza.json, cpia.json) e ne registrano la
+# fonte. Se un dato citato non c'è più (una sede tolta dall'elenco ufficiale, un prezzo cambiato) il paragrafo esce dalla pagina
+# con un AVVISO: non resta online una frase non più vera. Nessun dato nuovo, nessuna data d'esame nel testo (le date stanno nelle
+# schede in alto, che si aggiornano da sole).
+GUIDA_CITTA = json.loads((DATI / "guida_citta.json").read_text(encoding="utf-8"))["citta"]
+_RE_SEGNAPOSTO = re.compile(r"\{([^{}]+)\}")
+
+
+class _ParagrafoSaltato(Exception):
+    pass
+
+
+def _norma_nome(t):
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower())
+
+
+def controlla_guida_citta():
+    """Il testo scritto a mano non contiene cifre fuori dai segnaposto e parla solo di città del sito."""
+    errori = []
+    slug_citta = {c["slug"] for c in citta}
+    for sl, g in GUIDA_CITTA.items():
+        if sl not in slug_citta:
+            errori.append(f"guida_citta.json: {sl} non è una città del sito")
+        for blocco in g["blocchi"]:
+            for testo in [blocco["titolo"]] + blocco["paragrafi"]:
+                if re.search(r"\d", re.sub(r"\b(B1|A2|CELI 2 i)\b", "", _RE_SEGNAPOSTO.sub("", testo))):
+                    errori.append(f"guida_citta.json: {sl}: una cifra fuori dai segnaposto in «{testo[:60]}…»")
+    if errori:
+        raise SystemExit("\n".join(errori))
+
+
+def _guida_paragrafo(c, mie, testo, fonti):
+    """Il paragrafo con i segnaposto risolti (HTML). fonti: {chiave: (nome, url, giorno ISO)} delle fonti dei dati usati.
+    _ParagrafoSaltato se un dato citato non è (più) nei dati del sito."""
+    prov = c["provincia"]
+
+    def reg(nome, url, giorno):  # la stessa pagina citata due volte: resta il primo nome e il giorno di lettura più vecchio
+        fonti[url] = (fonti[url][0], url, min(fonti[url][2], giorno)) if url in fonti else (nome, url, giorno)
+
+    def lista(dove):  # "CILS", "CILS@Legnano", "tutte"
+        e, _, comune = dove.partition("@")
+        return [s for s in mie if (e == "tutte" or s["ente"] == e) and (not comune or s["citta"] == comune)]
+
+    def fonte_sedi(e):
+        if e != "tutte":
+            x = [s for s in mie if s["ente"] == e]
+            if x:
+                reg(f"elenco ufficiale delle sedi {e}", x[0].get("fonte_pagina") or ENTE[e]["pagina_sedi"], min(s["verificato_il"] for s in x))
+        else:
+            for z in ENTE:
+                fonte_sedi(z)
+
+    def trova(e, nome):
+        k = _norma_nome(nome)
+        x = [s for s in mie if s["ente"] == e and _norma_nome(s["nome"]).startswith(k)]
+        if not x:
+            raise _ParagrafoSaltato(f"la sede {e} «{nome}» non è più nell'elenco ufficiale ({prov})")
+        fonte_sedi(e)
+        return x[0]
+
+    def fonti_fatto(f, solo=None):
+        for x in f["fonti"]:
+            if solo is None or x["url"] == solo:
+                reg(x["nome"], x["url"], f["verificato_il"])
+
+    def uno(m):
+        tipo, _, resto = m.group(1).partition(":")
+        if tipo in ("n", "sedi"):  # {n:CILS} → 26; {sedi:PLIDA@Milano} → «5 sedi»
+            x = lista(resto)
+            if not x:
+                raise _ParagrafoSaltato(f"nessuna sede per {resto} ({prov})")
+            fonte_sedi(resto.partition("@")[0])
+            return str(len(x)) if tipo == "n" else n_sedi(len(x))
+        if tipo == "se":  # {se:PLIDA=1}: il paragrafo vale solo se il conto è questo
+            dove, _, quante = resto.partition("=")
+            if len(lista(dove)) != int(quante):
+                raise _ParagrafoSaltato(f"le sedi {dove} non sono più {quante} ({prov})")
+            return ""
+        if tipo == "tuttein":  # {tuttein:PLIDA:Milano}: il paragrafo vale solo se tutte le sedi dell'ente sono in quel comune
+            e, _, comune = resto.partition(":")
+            if not lista(e) or len(lista(e)) != len(lista(f"{e}@{comune}")):
+                raise _ParagrafoSaltato(f"le sedi {e} non sono più tutte a {comune}")
+            fonte_sedi(e)
+            return ""
+        if tipo in ("sede", "esiste", "ind", "noind", "cap"):  # {sede:CELI:Università degli Studi di Milano|testo da mostrare}
+            e, _, nome = resto.partition(":")
+            nome, _, mostra = nome.partition("|")
+            s = trova(e, nome)
+            if tipo == "sede":
+                return escape(mostra or nome)
+            if tipo == "esiste":  # solo il controllo: la sede è ancora nell'elenco
+                return ""
+            if tipo == "noind":
+                if s["indirizzo"].strip():
+                    raise _ParagrafoSaltato(f"la sede {e} «{nome}» ha ora un indirizzo nell'elenco ufficiale")
+                return ""
+            v = (s["indirizzo"] if tipo == "ind" else s.get("cap", "")).strip().rstrip(" ,-")
+            if not v:
+                raise _ParagrafoSaltato(f"la sede {e} «{nome}» non ha più {'indirizzo' if tipo == 'ind' else 'CAP'} nell'elenco ufficiale")
+            return escape(v[0].lower() + v[1:] if tipo == "ind" and re.match(r"(Via|Viale|Vico|Vicolo|Largo|Piazza|Piazzale|Corso|Strada|Parco) ", v) else v)
+        if tipo == "comune":  # {comune:CILS:Legnano}
+            e, _, nome = resto.partition(":")
+            if not lista(f"{e}@{nome}"):
+                raise _ParagrafoSaltato(f"nessuna sede {e} a {nome}")
+            fonte_sedi(e)
+            return escape(nome)
+        if tipo == "costo":  # {costo:CILS} → «100 €»
+            fonti_fatto(ENTE[resto]["fatti"]["costo"], ENTE[resto]["prezzo_url"])
+            return f'{ENTE[resto]["prezzo_eur"]} €'
+        if tipo in ("fatto", "ris", "passo"):  # {fatto:CELI:costo:90 €}: la cifra esce solo se è ancora nel testo con fonte di enti.json
+            e, _, r2 = resto.partition(":")
+            chiave, _, lettera = r2.partition(":")
+            if tipo == "fatto":
+                f = ENTE[e]["fatti"].get(chiave)
+                dentro = f and lettera in f["testo"]
+                if dentro:
+                    fonti_fatto(f)
+            elif tipo == "ris":  # {ris:CELI:ripeti:70%}: tabella di risultati.json
+                R = RISULTATI["enti"][e]
+                dentro = lettera in (R["tabella"].get(chiave) or "")
+                fr = R["fonti"][R["fonte_risposta"]]
+                reg(fr["nome"], fr["url"], fr.get("letta_il") or RISULTATI["verificato_il"])
+            else:  # {passo:CILS:documenti medici}: passi di iscrizione di enti.json (qui chiave è la frase)
+                lettera = r2
+                P = ENTE[e].get("iscrizione_passi") or {"passi": []}
+                dentro = False
+                for p_ in P["passi"]:
+                    if lettera in p_["x"]:
+                        dentro = True
+                        for x in p_["fonti"]:
+                            reg(x["nome"], x["url"], P["verificato_il"])
+            if not dentro:
+                raise _ParagrafoSaltato(f"«{lettera}» non è più nei dati con fonte di {e} ({chiave})")
+            return escape(lettera)
+        if tipo == "nonscritto":  # {nonscritto:CERT.IT:risultati}: l'ente non pubblica il dato
+            e, _, chiave = resto.partition(":")
+            if ENTE[e]["fatti"].get(chiave):
+                raise _ParagrafoSaltato(f"{e} ora pubblica «{chiave}»")
+            reg(f"sito ufficiale {e}", ENTE[e]["sito"], ENTE[e].get("fatti_assenti_verificato_il") or max(x["verificato_il"] for x in ENTE[e]["fatti"].values()))
+            return ""
+        if tipo == "come":  # {come:PLIDA}: registra la pagina ufficiale «come ci si iscrive»
+            reg(f"{COME_ISCRIVERSI[resto][1]}, come ci si iscrive", COME_ISCRIVERSI[resto][0], COME_ISCRIVERSI_LETTE)
+            return ""
+        if tipo == "plida_risultati":
+            x = [s for s in sessioni_con_risultati("PLIDA") if d(s["data"]) >= OGGI]
+            if not x:
+                raise _ParagrafoSaltato("il calendario PLIDA non ha date dei risultati per le sessioni future")
+            reg("calendario ufficiale PLIDA", x[0]["fonte"], min(s["verificato_il"] for s in x))
+            return ""
+        if tipo == "contributo":
+            F = CITT["fonti"]["domanda"]
+            reg(F["nome"], F["url"], F["verificato_il"])
+            return f'{CITT["contributo_eur"]} €'
+        if tipo == "cpia":  # {cpia:parma:SAN SECONDO PARMENSE}: il comune è tra le sedi del CPIA nell'anagrafe del Ministero
+            sl, _, comune = resto.partition(":")
+            dati_cpia = json.loads((DATI / "cpia.json").read_text(encoding="utf-8"))
+            voce = next((x for x in dati_cpia["cpia"] if x["slug"] == sl), None)
+            if not voce or not any(x["comune"] == comune for x in voce["sedi"]):
+                raise _ParagrafoSaltato(f"{comune} non è tra le sedi del CPIA {sl} nell'anagrafe")
+            A = dati_cpia["anagrafe"]
+            reg(A["nome"], A["pagina"], A["letta_il"])
+            return ""
+        if tipo == "citta":  # {citta:CELI:reggio-emilia}: link a un'altra pagina città che ha sedi di quell'ente
+            e, _, sl = resto.partition(":")
+            x = next((z for z in citta_in_indice() if z["slug"] == sl), None)
+            if not x or not any(s["ente"] == e for s in sedi_pagina(x)):
+                raise _ParagrafoSaltato(f"la pagina {sl} non ha (più) sedi {e}")
+            return f'<a href="../{sl}/#sedi-{SLUG_ENTE[e]}">{escape(x["nome"])}</a>'
+        if tipo == "link":  # {link:../../cpia/parma/|testo}
+            href, _, txt = resto.partition("|")
+            return f'<a href="{escape(href)}">{escape(txt)}</a>'
+        raise SystemExit(f"guida_citta.json: segnaposto sconosciuto {{{m.group(1)}}}")
+
+    pezzi, pos = [], 0
+    for m in _RE_SEGNAPOSTO.finditer(testo):
+        pezzi.append(escape(testo[pos:m.start()], quote=False))
+        pezzi.append(uno(m))
+        pos = m.end()
+    pezzi.append(escape(testo[pos:], quote=False))
+    return "".join(pezzi)
+
+
+def guida_citta(c, mie):
+    """Sezione «Iscriversi all'esame B1 a X» delle pagine in dati/guida_citta.json. "" per le altre città."""
+    g = GUIDA_CITTA.get(c["slug"])
+    if not g:
+        return ""
+    fonti, blocchi = {}, []
+    for b in g["blocchi"]:
+        paragrafi = []
+        for testo in b["paragrafi"]:
+            prova = dict(fonti)
+            try:
+                paragrafi.append(f"<p>{_guida_paragrafo(c, mie, testo, prova)}</p>")
+                fonti = prova
+            except _ParagrafoSaltato as e:
+                print(f"AVVISO: guida di {c['nome']}, paragrafo tolto dalla pagina ({e}): «{testo[:50]}…». Aggiorna dati/guida_citta.json.")
+        if paragrafi:
+            blocchi.append(f'<h3>{escape(b["titolo"], quote=False)}</h3>' + "".join(paragrafi))
+    if not blocchi:
+        return ""
+    per_giorno = {}
+    for n, u, g_ in fonti.values():
+        per_giorno.setdefault(g_, []).append(f'<a href="{escape(u)}" rel="noopener">{escape(n)}</a>')
+    # una frase per giorno di lettura, sempre con «controllate il…» davanti (resta fuori dall'impronta del lastmod: _RE_CONTROLLO)
+    elenco = " ".join(f'Fonti controllate {il_data(g_)}: {", ".join(v)}.' for g_, v in sorted(per_giorno.items(), reverse=True))
+    return f"""<section>
+<h2 id="iscriversi">{ic("matita")}{escape(g["titolo"], quote=False)}</h2>
+{"".join(blocchi)}
+<p class="small">{ic("doc")} Questa parte riassume, per {escape(c["nome"])}, dati che il sito ha già con la fonte: non aggiunge prezzi o date nostre. {elenco}</p>
+</section>"""
+
+
 def pagina_citta(c, prossime):
     qui = [s for s in sedi if s["provincia"] == c["provincia"]]
     in_citta = [s for s in qui if nel_capoluogo(s, c)]
@@ -2402,7 +2785,7 @@ def pagina_citta(c, prossime):
     corpo = f"""<section class="hero">
 {briciole(("EsameB1", "../../"), ("Città", "../../#citta"), (c["nome"], None))}
 <h1>Esame B1 per la cittadinanza {a_(c)}: date e sedi {anni(prossime)}</h1>
-<p class="lead">{dove} dove puoi fare l'esame di italiano B1 per la cittadinanza ({conteggio}).{in_piu}
+{riquadro_prossimo(c, locali, mie) if c["slug"] in CITTA_RIQUADRO else ""}<p class="lead">{dove} dove puoi fare l'esame di italiano B1 per la cittadinanza ({conteggio}).{in_piu}
 Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può cambiare da sede a sede.</p>
 <div id="date">
 <h2 id="per-ente">{ic("cal")}Prossime date {a_(c)}, ente per ente</h2>
@@ -2416,7 +2799,7 @@ Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può 
 {"".join(blocchi) or "<p>Nessuna sede trovata nelle fonti ufficiali.</p>"}
 {nota_mancano}{altri_enti_vicino(c, mancano, regione) if regione else ""}{nota_sede(c)}
 </section>
-<div class="due">
+{guida_citta(c, mie)}<div class="due">
 {passi_citta(c, enti_prov, locale, cap, len(in_prov))}
 <aside>
 {modulo(c['nome'])}
@@ -3086,6 +3469,7 @@ def pagina_risultati(prossime):
 <p class="lead">CILS e CELI pubblicano il risultato online con numero di matricola e data di nascita (CILS circa 3 mesi dopo l'esame, CELI circa 90 giorni lavorativi dopo l'arrivo delle prove a Perugia),
 PLIDA nel tuo account online, mentre il sito CERT.IT non spiega dove vederlo. Fonti: pagine ufficiali {fonti}, lette il {v}.</p>
 </section>
+{in_evidenza(prossime, "", "../iscrizione/")}
 <section>
 <h2 id="dove">{ic("ok")}Risposta rapida: dove vedi il risultato</h2>
 {tabella_risultati("", "dove")}
@@ -3188,6 +3572,7 @@ def pagina_risultati_ente(e, prossime):
 <p class="lead">{con_mail(escape(r["risposta"]))} Fonte: <a href="{escape(f0["url"])}" rel="noopener">{escape(f0["nome"])}</a>, letta il {v}.{fonte_calendario}</p>
 <div class="azioni"><a class="btn" href="{escape(bott["url"])}" rel="noopener">{ic("freccia")}{escape(bott["testo"])}</a><a class="btn btn-2" href="#date">{ic("cal")}Prossime date {escape(s)}</a></div>
 </section>
+{in_evidenza(prossime, "../", "../../iscrizione/", sigle=[s])}
 <section class="ris-sez" aria-label="In breve">{breve}</section>
 <section class="ris-sez">
 <h2 id="dove">{ic("web")}Dove e come vedi il risultato</h2>
@@ -6190,6 +6575,7 @@ def main():
     controlli_ricongiungimento()
     controlli_flussi()
     controlla_note_citta()
+    controlla_guida_citta()
     if SITO.exists():
         conserva = {p.name: p.read_bytes() for p in SITO.glob("google*.html")}  # verifica Search Console
         shutil.rmtree(SITO)
