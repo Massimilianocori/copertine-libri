@@ -1600,13 +1600,27 @@ Nessuna pagina nuova, nessun noindex, titoli, descrizioni, H1, canonical e `_red
   (CSS `tr:target`). In testa il paragrafo `#old-pages` per chi arriva da un vecchio indirizzo, con i salti verso le pagine unite più aperte.
 - Colonna «Visa»: dove non c'è un riassunto nostro la cella cita la prima riga ufficiale (campo `frase` dei dati, tra `<q>`, al massimo
   200 caratteri) e il motivo per cui non la riassumiamo (campo `motivo`: autorizzazione elettronica, e-visa, moduli, visto all'arrivo).
-  Righe con la citazione: canadese 123, australiano 162, britannico 85. Prima erano «Read the official visa text».
+  Righe con la citazione dopo la revisione della sera: canadese 122, australiano 118, britannico 75 (dopo la seconda revisione). Prima erano «Read the official visa text».
 - `_redirects` NON cambia: il 301 porta ancora all'indice senza ancora. Aggiungere `#slug` alla destinazione è possibile solo dopo aver
   provato dal vivo che Netlify lo tiene (la documentazione letta il 9/12 non lo dice).
 
 **B4 — biglietti con uscita settimanale** (9/11 Museum, Anne Frank House, Cenacolo; `pagina_big`). Il riquadro in alto dice prima la regola
 fissa (campo `breve`: «Fixed weekly rule») e poi «Next release», con lo stesso `<span data-prox>` di sempre ma solo sulle date di quella
 regola; sotto, la nota `#every-week`. La descrizione dell'8/12 non è toccata.
+
+**Revisione del 9/12 (sera).** (1) Colonna «Visa»: si cita solo una riga che parla di visti o d'ingresso (`riga_visto_ok`: visa, eTA, ESTA,
+permit, tourist card, «to enter»; non finisce con «:»; non è una frase generica, sull'area Schengen, sull'overstay o «strict entry
+requirements»); se la frase dei dati non passa si prende uno dei primi 3 paragrafi non generici del testo ufficiale che passa e che non
+dipende dalla riga prima («Otherwise…», «In other situations…») e che dice se il visto serve (need/require… visa, «without a visa», «visa on
+arrival», eTA/ESTA/eVisa), altrimenti torna «Read the official visa text». Il numero delle citazioni è nel punto 42.
+(2) Biglietti: se l'uscita di oggi è già passata nel fuso dell'attrazione, riquadro, prima frase, domande e indice partono dalla successiva
+(`gia_uscita_big`, `uscite_future_big`); tabella e calendario tengono la riga di oggi. (3) Nota breve «Also mentions an e-visa, online form or
+fee: read the full text.» al posto di quella lunga. (4) `tr:target`: sfondo uniforme su tutta la riga. (5) Descrizioni dei 3 biglietti
+settimanali senza data. Conto delle pagine: 218 indicizzabili; `monetizzazione.py` ne conta 219 perché legge anche la 404.
+
+**Seconda revisione del 9/12.** Nessuna citazione se la riga copre più territori e la frase ne nomina uno solo (UK «Cook Islands, Tokelau and
+Niue»), se la frase nomina l'area Schengen (tutti i Paesi Schengen uguali) o se dice solo che cosa non si può fare (Vietnam «can't get a
+visa on arrival»): la cella torna a «Read the official visa text». Gli stessi tre casi sono errori nel punto 42 di `verifica.py`.
 
 **lastmod.** Cambiano solo le 12 pagine toccate (6 indici di servizio, 3 indici dei passaporti, 3 biglietti): 9/12. Per 5 indici di servizio
 la regola del registro avrebbe scritto la data della lettura (7/12) invece del giorno del cambio del testo: data messa a mano nel registro

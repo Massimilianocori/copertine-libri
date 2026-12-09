@@ -8,27 +8,8 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
-UID:vatican-museums-chiusura-chiusure-2026-12-08@before-you-fly.com
-DTSTAMP:20261207T000000Z
-DTSTART;VALUE=DATE:20261208
-DTEND;VALUE=DATE:20261209
-SUMMARY:Vatican Museums: closed
-DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
- ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
-  and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 
- and 15 August 1 November 8\, 25 and 26 December”\nSource: https://www.mu
- seivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.h
- tml (checked on 14 November 2026)\nDate calculated by Before You Fly from 
- the official rule. Rules can change: check the official page before you bo
- ok.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-y
- ou-fly.com/ticket-release-dates/vatican-museums/
-URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2026-12-25@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Vatican Museums: closed
@@ -47,7 +28,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2026-12-26@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Vatican Museums: closed
@@ -66,7 +47,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2026-12-27@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Vatican Museums: free entry
@@ -89,7 +70,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-01-01@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Vatican Museums: closed
@@ -108,7 +89,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-01-06@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Vatican Museums: closed
@@ -127,7 +108,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2027-01-31@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Vatican Museums: free entry
@@ -150,7 +131,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-02-11@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:Vatican Museums: closed
@@ -169,7 +150,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2027-02-28@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Vatican Museums: free entry
@@ -192,7 +173,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-03-19@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Vatican Museums: closed
@@ -211,7 +192,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2027-04-25@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:Vatican Museums: free entry
@@ -234,7 +215,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-05-01@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Vatican Museums: closed
@@ -253,7 +234,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2027-05-30@before-you-fly.com
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 SUMMARY:Vatican Museums: free entry

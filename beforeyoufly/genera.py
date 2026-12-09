@@ -787,7 +787,7 @@ details.card>summary{cursor:pointer;min-height:44px;padding:6px 0;line-height:1.
 .faq h3{margin-top:18px}
 .punti li{margin:6px 0}
 .esito .prox-riga{display:block;font-size:.98rem;margin-top:2px}
-tr:target>td{background:var(--warn-2);box-shadow:inset 0 2px 0 var(--sign),inset 0 -2px 0 var(--sign)}
+tr:target,tr:target td{background:var(--warn-2)}
 tr[id]{scroll-margin-top:12px}
 .altri-pass{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:14px 0 0;font-size:.95rem;color:var(--ink-2)}
 .altri-pass .ico{color:var(--accent)}
@@ -1240,26 +1240,66 @@ def blocchi_html(bb):
 
 MAX_PRIMA_RIGA_VISTO = 200
 MOTIVI_SENZA_PRIMA_RIGA = ("The first official sentence is not about this destination.",)
+# 9/12/2026 (revisione): si cita solo una riga che parla davvero di visti o di ingresso, non una frase generica né una riga che introduce un elenco
+RE_RIGA_VISTO = re.compile(r"visa|\beta\b|\besta\b|permit|tourist card|to enter", re.I)
+RIGHE_VISTO_GENERICHE = ("entry and exit conditions can change", "make sure you meet all entry and exit conditions",
+                         "each country or territory decides", "schengen", "overstay", "strict entry requirements")
 
 
-def prima_riga_visto(V):
-    """Prima riga ufficiale sui visti (campo «frase» dei dati) da citare in un indice quando non c'è un riassunto nostro; None se manca,
-    se è solo un nome (meno di 3 parole), se è troppo lunga per una cella o se i dati dicono che non parla della destinazione."""
-    f = (V.get("frase") or "").strip()
-    if V.get("sintesi") or not f or len(f.split()) < 3 or len(f) > MAX_PRIMA_RIGA_VISTO or V.get("motivo") in MOTIVI_SENZA_PRIMA_RIGA:
+def riga_visto_ok(x):
+    """True se la riga ufficiale si può citare da sola nella colonna «Visa»: almeno 3 parole, al massimo MAX_PRIMA_RIGA_VISTO caratteri,
+    nomina un visto, un'autorizzazione (eTA, ESTA, eVisa), un permesso, una tourist card o l'ingresso («to enter»), non finisce con «:»
+    e non è una delle frasi generiche."""
+    x = (x or "").strip()
+    return bool(len(x.split()) >= 3 and len(x) <= MAX_PRIMA_RIGA_VISTO and not x.endswith(":") and RE_RIGA_VISTO.search(x)
+                and not any(g in x.lower() for g in RIGHE_VISTO_GENERICHE) and not solo_divieto_visto(x))
+
+
+def solo_divieto_visto(x):
+    """True se la riga dice solo che cosa NON si può fare («can't get a visa on arrival») senza dire che cosa serve."""
+    return bool(re.search(r"(?i)can.t |cannot |not possible|no longer possible", x) and not re.search(r"(?i)need|require|must|without a visa", x))
+
+
+def un_solo_territorio(nome, x):
+    """True se la riga dell'indice copre più territori («Cook Islands, Tokelau and Niue») e la frase ne nomina solo una parte."""
+    parti = [y.strip() for y in re.split(r",| and ", nome or "") if y.strip()]
+    detti = [y for y in parti if y.lower() in x.lower()]
+    return len(parti) > 1 and 0 < len(detti) < len(parti)
+
+
+def prima_riga_visto(V, nome=None):
+    """Riga ufficiale sui visti da citare in un indice quando non c'è un riassunto nostro: il campo «frase» dei dati se passa
+    riga_visto_ok(), altrimenti il primo paragrafo non generico di «testo» che lo passa; None se nessuno lo passa (la cella torna a
+    «Read the official visa text») o se i dati dicono che la prima frase non parla della destinazione."""
+    if V.get("sintesi") or V.get("motivo") in MOTIVI_SENZA_PRIMA_RIGA:
         return None
-    return f
+    if riga_visto_ok(V.get("frase")):
+        return None if un_solo_territorio(nome, V["frase"]) else V["frase"].strip()
+    if solo_divieto_visto(V.get("frase") or ""):
+        return None  # la prima frase è solo un divieto: nessuna riga di riserva, si rimanda al testo ufficiale
+    # riserva: solo tra i primi 3 paragrafi non generici, e mai una riga che dipende dalla precedente («Otherwise…», «However…», «It…»)
+    for x in [b["x"] for b in V.get("testo", []) if b["t"] == "p" and not b.get("generico")][:3]:
+        if (riga_visto_ok(x) and re.search(r"(?i)(need|require|must have|must get|must apply|must obtain)[^.]{0,60}\bvisa|without a visa|visa on arrival|\b(eta|esta|e-?visa)\b", x)
+                and not re.match(r"(?i)(otherwise|however|in other situations|this |it |they |you may|if you need|if you.re in |if you.re travelling|for more|contact|see |travellers)", x.strip())
+                and not re.search(r"(?i)for details about|\blevy\b|extend|aren.t part of", x) and not un_solo_territorio(nome, x)):
+            return x.strip()
+    return None
 
 
-def cella_visto(V, etichetta):
-    """Cella «Visa» degli indici dei passaporti (HTML, 9/12/2026). Con un riassunto, o senza una prima riga da citare: l'etichetta breve di
-    sempre. Altrimenti la prima riga ufficiale tra virgolette (<q>: testo del governo, non nostro) e il motivo per cui non la riassumiamo
-    (campo «motivo» dei dati: autorizzazione elettronica, e-visa, moduli, visto all'arrivo, condizioni); senza motivo: «Read the full official text.»."""
-    f = prima_riga_visto(V)
+NOTA_VISTO_ALTRO = "Also mentions an e-visa, online form or fee: read the full text."
+
+
+def cella_visto(V, etichetta, nome=None):
+    """Cella «Visa» degli indici dei passaporti (HTML, 9/12/2026). Con un riassunto, o senza una riga da citare: l'etichetta breve di
+    sempre. Altrimenti la riga ufficiale tra virgolette (<q>: testo del governo, non nostro) e una nota breve: NOTA_VISTO_ALTRO se i dati
+    dicono che il testo parla anche di autorizzazione elettronica, e-visa, moduli, tessere o tasse; il motivo dei dati per visto all'arrivo
+    e condizioni; altrimenti «Read the full official text.»."""
+    f = prima_riga_visto(V, nome)
     if not f:
         return escape(etichetta)
     m = V.get("motivo") or ""
-    nota = m if re.search(r"also mentions|visa on arrival|condition|time limit|footnote|describes an electronic", m) else "Read the full official text."
+    nota = (NOTA_VISTO_ALTRO if re.search(r"also mentions|describes an electronic", m) else
+            m if re.search(r"visa on arrival|condition|time limit|footnote", m) else "Read the full official text.")
     return f'<q>{escape(f)}</q> <span class="small">{escape(nota)}</span>'
 
 
@@ -1491,8 +1531,8 @@ def indice_passaporti():
     rel = "../"
     # 5/12/2026 (taglio): niente più pagine per destinazione; il nome porta alla pagina «Entry requirements» dell'FCDO
     righe = "".join(f'<tr data-voce id="{P["slug"]}"><td>{link_uk(P)}</td><td>{escape(breve_regola(P["regola"], P))}</td>'
-                    f'<td>{cella_visto(visto(P), visto_breve(P)[0].upper() + visto_breve(P)[1:])}</td><td>{data_lunga(P["aggiornata"])}</td></tr>' for P in PAESI)
-    n_cit = sum(1 for P in PAESI if prima_riga_visto(visto(P)))
+                    f'<td>{cella_visto(visto(P), visto_breve(P)[0].upper() + visto_breve(P)[1:], P["nome"])}</td><td>{data_lunga(P["aggiornata"])}</td></tr>' for P in PAESI)
+    n_cit = sum(1 for P in PAESI if prima_riga_visto(visto(P), P["nome"]))
     n_visti = sum(1 for P in PAESI if visto(P)["sintesi"])
     auto = sum(1 for P in PAESI if P["regola"])
     cambi = cambi_recenti()
@@ -1755,7 +1795,7 @@ def breve_visto_estero(v):
 def cella_visto_estero(v):
     """Cella «Visa» dell'indice canadese e australiano (HTML): vedi cella_visto()."""
     b = breve_visto_estero(v)
-    return cella_visto(v["p"]["visto"], b[0].upper() + b[1:])
+    return cella_visto(v["p"]["visto"], b[0].upper() + b[1:], v["nome"])
 
 
 def breve_validita_estera(v):
@@ -1954,7 +1994,7 @@ def indice_estero(k):
                     for v in voci)
     n_val = sum(1 for v in voci if v["p"]["passaporto"]["sintesi"])
     n_vis = sum(1 for v in voci if v["p"]["visto"]["sintesi"])
-    n_cit = sum(1 for v in voci if prima_riga_visto(v["p"]["visto"]))
+    n_cit = sum(1 for v in voci if prima_riga_visto(v["p"]["visto"], v["nome"]))
     senza = SENZA_PAGINA_ESTERI[k]
     senza_pagina = ""
     if senza:
@@ -1976,8 +2016,8 @@ def indice_estero(k):
         spiega = (f"Smartraveller writes its advice in prose, so we summarise very little: {n_vis} visa summaries and {n_val} passport validity summaries, only where the official "
                   "sentence matches a fixed wording. For most destinations Smartraveller gives only its general passport advice (“Many countries require your passport to be "
                   "valid for at least 6 months…”), which is general advice, not a rule of the country: the table says so. "
-                  f"Where we have no visa summary, the “Visa” column quotes the first sentence Smartraveller writes about visas for that destination ({n_cit} rows): "
-                  "it is the start of the official text, not the whole rule.")
+                  f"Where we have no visa summary, the “Visa” column quotes one sentence Smartraveller writes about visas or entry for that destination ({n_cit} rows): "
+                  "it is one line of the official text, not the whole rule.")
     # Giro dei titoli del 14/11/2026: "canadian passport visa free countries" 4.400 ricerche al mese in Canada. Il titolo lo dice solo dove la
     # tabella lo regge (Canada: decine di righe "Not required" ricavate dalla riga ufficiale "Tourist visa"; Australia: 3, il titolo resta).
     n_nr = sum(1 for v in voci if breve_visto_estero(v).startswith("Not required"))
@@ -6434,8 +6474,22 @@ def eventi_big(a):
     return sorted(ev, key=lambda e: (e["data"], ordine[e["tipo"]], e["ora"] or "", e["regola"]))
 
 
+def gia_uscita_big(a, e):
+    """True se l'uscita e è di oggi e la sua ora è già passata nel fuso dell'attrazione (9/12/2026, revisione): il testo fisso della pagina
+    (riquadro in alto, prima frase, descrizione, domande) parte allora dall'uscita successiva. La tabella e il calendario tengono la riga di oggi."""
+    if e.get("tipo") != "uscita" or not e.get("ora") or e["data"] != OGGI.isoformat():
+        return False
+    ora = datetime.now(ZoneInfo(a["fuso"]))
+    return ora.date() > OGGI or (ora.date() == OGGI and ora.strftime("%H:%M") >= e["ora"])
+
+
+def uscite_future_big(a):
+    """Le uscite calcolate, senza quella di oggi se la sua ora è già passata."""
+    return [e for e in eventi_big(a) if e["tipo"] == "uscita" and not gia_uscita_big(a, e)]
+
+
 def prossimo_big(a, tipo, regola=None):
-    return next((e for e in eventi_big(a) if e["tipo"] == tipo and (regola is None or e["regola"] == regola)), None)
+    return next((e for e in eventi_big(a) if e["tipo"] == tipo and (regola is None or e["regola"] == regola) and not gia_uscita_big(a, e)), None)
 
 
 def giorno_lungo(iso):
@@ -6502,7 +6556,7 @@ def risposta_big(a, html=False):
             t = giorno_lungo((OGGI + timedelta(days=g)).isoformat())
             return f'<span data-anticipo="{g}" data-fuso="{escape(a["fuso"])}">{escape(t)}</span>' if html else t
         if k in ("next", "visita", "per"):
-            ee = [e for e in eventi_big(a) if e["tipo"] == "uscita" and e["regola"] == r]
+            ee = [e for e in uscite_future_big(a) if e["regola"] == r]
             cands, vuoto = [(e["data"], quando_big(e, a) if k == "next" else e["per"] if k == "per" else giorno_lungo(e["visita"])) for e in ee], "not in the next six months"
         else:
             ee = [e for e in eventi_big(a) if e["tipo"] == ("gratis" if k == "next_free" else "chiusura")]
@@ -6536,7 +6590,7 @@ def frase_uscite_big(a, regola):
             return r["faq_calc"].format(oggi=data_lunga(OGGI.isoformat()), data=giorno_lungo((OGGI + timedelta(days=r["giorni"])).isoformat()))
         return (f"So today's release ({data_lunga(OGGI.isoformat())}) is for {giorno_lungo((OGGI + timedelta(days=r['giorni'])).isoformat())}: "
                 f"for any visit date, count back {r['giorni']} day{'s' if r['giorni'] != 1 else ''}.")
-    ee = [e for e in eventi_big(a) if e["tipo"] == "uscita" and e["regola"] == regola][:3]
+    ee = [e for e in uscite_future_big(a) if e["regola"] == regola][:3]
     if not ee:
         return "There is no release under this rule in the next six months."
     tz = a["ora_locale"]
@@ -6929,8 +6983,7 @@ def descrizione_big(a):
     r0 = next((r for r in a["uscite"] if e and r["id"] == e["regola"]), {})
     if e and r0.get("tipo") == "settimanale" and r0.get("indice"):  # 8/12/2026: la data della prossima uscita settimanale scade ogni settimana; la descrizione per Google dice la regola, la pagina aggiorna la data da sola
         regola = r0["indice"] if "ticket" in r0["indice"].lower() else "tickets released " + r0["indice"]
-        cands = [f"{a['nome']}: {regola}, closures and free days, from the official website ({d}).",
-                 f"{a['nome']}: {regola}, closures and free days, from the official website."]
+        cands = [f"{a['nome']}: {regola}, closures and free days, from the official website."]  # 9/12/2026: nessuna data nella descrizione
     elif e:
         cands = [f"{a['nome']}: next ticket release {giorno_breve(e['data'])}{' at ' + e['ora'] if e['ora'] else ''}, closures and free days, from the official website ({d}).",
                  f"{a['nome']}: next ticket release {giorno_breve(e['data'])}, closures and free days, from the official website."]
@@ -6946,7 +6999,7 @@ def pagina_big(a):
     altri = "".join(f'<a href="{rel}{url_big(b["slug"])}">{escape(b["nome"])}<small>{escape(b["citta"])}</small></a>' for b in BIG_ATT if b["slug"] != a["slug"])
     e = prossimo_big(a, "uscita")
     tutte = eventi_big(a)
-    cand_usc = [(x["data"], quando_big(x, a)) for x in tutte if x["tipo"] == "uscita"]
+    cand_usc = [(x["data"], quando_big(x, a)) for x in uscite_future_big(a)]
     ant = [r for r in a["uscite"] if r["tipo"] == "anticipo"]
     r0 = next((r for r in a["uscite"] if e and r["id"] == e["regola"]), {})
     esito = (f'{ico("calendar")}<strong>{escape("Next " + r0["etichetta"].lower() if r0.get("etichetta") else "Next ticket release")}: '
@@ -6958,7 +7011,7 @@ def pagina_big(a):
         # 9/12/2026 (indagine Google del 9/12, azione B4): nelle pagine con un'uscita ogni settimana (9/11 Museum, Anne Frank House, Cenacolo)
         # il riquadro in alto dice prima la regola fissa (campo «breve» dei dati, che non scade) e poi la prossima uscita di QUELLA regola,
         # con lo stesso meccanismo di sempre (<span data-prox>: il browser mostra la prima data non passata).
-        cand_sett = [(x["data"], quando_big(x, a)) for x in tutte if x["tipo"] == "uscita" and x["regola"] == r0["id"]]
+        cand_sett = [(x["data"], quando_big(x, a)) for x in uscite_future_big(a) if x["regola"] == r0["id"]]
         giorno_s = GIORNI_SETT[r0["giorno"]]
         esito = (f'{ico("calendar")}<div><span class="prox-riga">Fixed weekly rule</span><strong>{escape(r0["breve"])}</strong>'
                  f'<span class="prox-riga">Next release: {prox_big(cand_sett, "")}, {escape(a["ora_locale"])}</span></div>')
@@ -7005,7 +7058,7 @@ def regola_breve_big(a):
 
 def prima_frase_big(html=False):
     calc = [a for a in BIG_ATT if a["uscite"]]
-    prossimi = sorted(((e, a) for a in calc for e in eventi_big(a) if e["tipo"] == "uscita"), key=lambda x: (x[0]["data"], x[0]["ora"] or ""))
+    prossimi = sorted(((e, a) for a in calc for e in uscite_future_big(a)), key=lambda x: (x[0]["data"], x[0]["ora"] or ""))
     cands = list(dict.fromkeys((e["data"], f"{'' if "'s " in a['nome'] else 'the '}{a['nome']} on {quando_big(e, a)}"
                                 + (f" ({a['ora_locale']})" if e["ora"] else "")) for e, a in prossimi))
     aree = list(dict.fromkeys(a.get("area", "Europe") for a in BIG_ATT))
@@ -7049,7 +7102,7 @@ def pagina_indice_big():
         righe.append(f'<tr data-voce id="{a["slug"]}"><td data-l="Attraction"><a href="{rel}{url_big(a["slug"])}">{escape(a["nome"])}</a> '
                      f'<small>{escape(a["citta"])}</small></td>'
                      f'<td data-l="How tickets go on sale">{escape(regola_breve_big(a))}</td>'
-                     f'<td data-l="Next release">{prox_big([(x["data"], quando_big(x, a)) for x in ee if x["tipo"] == "uscita"], "") if e else "Every day (rolling)" if any(r["tipo"] == "anticipo" for r in a["uscite"]) else "No exact date published"}</td>'
+                     f'<td data-l="Next release">{prox_big([(x["data"], quando_big(x, a)) for x in uscite_future_big(a)], "") if e else "Every day (rolling)" if any(r["tipo"] == "anticipo" for r in a["uscite"]) else "No exact date published"}</td>'
                      f'<td data-l="Next free day">{prox_big([(x["data"], giorno_lungo(x["data"])) for x in ee if x["tipo"] == "gratis"], "") if g else escape((a.get("gratis_testo") or {}).get("titolo") or "No free day")}</td>'
                      f'<td data-l="Next closing day">{prox_big([(x["data"], giorno_lungo(x["data"])) for x in ee if x["tipo"] == "chiusura"], "") if c else "None on the official list"}'
                      f'{f" <small>({escape(chiusura_sett_big(a))})</small>" if chiusura_sett_big(a) else ""}</td>'

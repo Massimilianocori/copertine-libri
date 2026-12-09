@@ -1318,15 +1318,12 @@ def controlla_esteri():
             if not c_e(v["url_pag"]):
                 # 9/12/2026: la riga ha un'ancora (id = slug della vecchia pagina) e, dove non c'è un riassunto nostro, la cella «Visa» cita
                 # la prima riga ufficiale (campo «frase») tra <q>, con il motivo dei dati; la cella attesa è ricalcolata qui, senza genera.py
-                f_v = (V.get("frase") or "").strip()
-                cita = bool(not V["sintesi"] and f_v and len(f_v.split()) >= 3 and len(f_v) <= 200
-                            and V.get("motivo") != "The first official sentence is not about this destination.")
-                if cita:
+                f_v = _riga_visto_attesa(V, v["nome"])
+                if f_v:
                     mot = V.get("motivo") or ""
-                    nota_v = mot if re.search(r"also mentions|visa on arrival|condition|time limit|footnote|describes an electronic", mot) else "Read the full official text."
+                    nota_v = ("Also mentions an e-visa, online form or fee: read the full text." if re.search(r"also mentions|describes an electronic", mot) else
+                              mot if re.search(r"visa on arrival|condition|time limit|footnote", mot) else "Read the full official text.")
                     cella_v = f'<q>{escape(f_v)}</q> <span class="small">{escape(nota_v)}</span>'
-                    if not any(f_v in b["x"] for b in V["testo"]):
-                        errori.append(f"{k} {v['slug']}: la prima riga ufficiale citata nell'indice non è nel testo ufficiale dei dati")
                 else:
                     cella_v = escape(G.breve_visto_estero(v)[0].upper() + G.breve_visto_estero(v)[1:])
                 riga = (f'<tr data-voce id="{v["slug"]}"><td><a href="{escape(p["url"])}" rel="noopener">{escape(v["nome"])}</a></td><td data-l="Passport">{escape(G.breve_validita_estera(v))}</td>'
@@ -7049,6 +7046,47 @@ def controlla_taglio():
     return errori, c
 
 
+def _citabile_visto(x):
+    """Filtro delle righe ufficiali citate nella colonna «Visa» (scritto qui, senza genera.py): parla di visti o d'ingresso, non introduce
+    un elenco, non è una frase generica, sta in una cella."""
+    x = (x or "").strip()
+    if len(x.split()) < 3 or len(x) > 200 or x.endswith(":"):
+        return False
+    if not re.search(r"visa|\beta\b|\besta\b|permit|tourist card|to enter", x, re.I):
+        return False
+    return not any(g in x.lower() for g in ("entry and exit conditions can change", "make sure you meet all entry and exit conditions",
+                                            "each country or territory decides", "schengen", "overstay", "strict entry requirements")) and not _solo_divieto(x)
+
+
+def _solo_divieto(x):
+    """La frase dice solo che cosa non si può fare, senza dire che cosa serve."""
+    return bool(re.search(r"(?i)can.t |cannot |not possible|no longer possible", x) and not re.search(r"(?i)need|require|must|without a visa", x))
+
+
+def _parte_sola(nome, x):
+    """La riga copre più territori e la frase ne nomina solo una parte."""
+    parti = [y.strip() for y in re.split(r",| and ", nome or "") if y.strip()]
+    detti = [y for y in parti if y.lower() in x.lower()]
+    return len(parti) > 1 and 0 < len(detti) < len(parti)
+
+
+def _riga_visto_attesa(V, nome=None):
+    """Riga ufficiale attesa nella cella: la frase dei dati se passa il filtro, altrimenti il primo paragrafo non generico che lo passa."""
+    if V.get("sintesi") or V.get("motivo") == "The first official sentence is not about this destination.":
+        return None
+    if _citabile_visto(V.get("frase")):
+        return None if _parte_sola(nome, V["frase"]) else V["frase"].strip()
+    if _solo_divieto(V.get("frase") or ""):
+        return None
+    # riserva: solo tra i primi 3 paragrafi non generici, e mai una riga che dipende dalla precedente («Otherwise…», «However…», «It…»)
+    for x in [b["x"] for b in V.get("testo", []) if b["t"] == "p" and not b.get("generico")][:3]:
+        if (_citabile_visto(x) and re.search(r"(?i)(need|require|must have|must get|must apply|must obtain)[^.]{0,60}\bvisa|without a visa|visa on arrival|\b(eta|esta|e-?visa)\b", x)
+                and not re.match(r"(?i)(otherwise|however|in other situations|this |it |they |you may|if you need|if you.re in |if you.re travelling|for more|contact|see |travellers)", x.strip())
+                and not re.search(r"(?i)for details about|\blevy\b|extend|aren.t part of", x) and not _parte_sola(nome, x)):
+            return x.strip()
+    return None
+
+
 def controlla_indici_9_12():
     """Punto 42 (9/12/2026, indagine Google del 9/12, azioni B2, B3 e B4), tutto riletto dai file del sito e dai dati, senza le funzioni di
     genera.py che scrivono quei pezzi:
@@ -7158,8 +7196,25 @@ def controlla_indici_9_12():
         V = P.get("visto") or {}
         for q in re.findall(r"<q>(.*?)</q>", riga):
             c["citate_uk"] += 1
-            if V.get("sintesi") or not any(unescape(q) in b["x"] for b in V.get("testo", [])):
-                errori.append(f"passport-validity/ {P['slug']}: la frase citata nella riga non è nel testo FCDO dei dati (o la riga ha già un riassunto)")
+            if V.get("sintesi") or unescape(q) != _riga_visto_attesa(V, P["nome"]):
+                errori.append(f"passport-validity/ {P['slug']}: la frase citata nella riga non è quella attesa dal testo FCDO dei dati (o la riga ha già un riassunto)")
+    for base in ("passport-validity", "canadian-passport", "australian-passport"):
+        t_b = leggi(f"{base}/index.html")
+        coppie = [(re.search(r"<a [^>]*>(.*?)</a>", r).group(1), q) for r in re.findall(r'<tr data-voce id="[^"]+">(.*?)</tr>', t_b, re.S)
+                  for q in re.findall(r"<q>(.*?)</q>", r)]
+        if len(coppie) != t_b.count("<q>"):
+            errori.append(f"{base}/: citazioni fuori dalle righe della tabella")
+        for nome_r, q in coppie:
+            c["citate"] = c.get("citate", 0) + 1
+            q, nome_r = unescape(q), unescape(nome_r)
+            if not _citabile_visto(q):
+                errori.append(f"{base}/: citazione nella colonna «Visa» che non parla di visti o d'ingresso: «{q[:80]}»")
+            if "schengen" in q.lower():
+                errori.append(f"{base}/ {nome_r}: citazione che nomina l'area Schengen (i Paesi Schengen hanno tutti lo stesso trattamento)")
+            if _solo_divieto(q):
+                errori.append(f"{base}/ {nome_r}: citazione che dice solo che cosa non si può fare: «{q[:80]}»")
+            if _parte_sola(nome_r, q):
+                errori.append(f"{base}/ {nome_r}: la riga copre più territori e la citazione ne nomina uno solo")
     # c) biglietti con uscita settimanale
     for a in G.BIG_ATT:
         sett = [r for r in a["uscite"] if r["tipo"] == "settimanale"]
@@ -7185,8 +7240,13 @@ def controlla_indici_9_12():
             if g.weekday() != r["giorno"] or f"at {r['ora']}" not in txt or G.GIORNI_SETT[r["giorno"]] not in txt:
                 errori.append(f"biglietti {a['slug']}: la data {iso} non è nel giorno e nell'ora della regola settimanale")
                 break
-        if cands[0][0] < oggi:
-            errori.append(f"biglietti {a['slug']}: la prossima uscita scritta nella pagina ({cands[0][0]}) è già passata")
+        from zoneinfo import ZoneInfo
+        adesso = datetime.now(ZoneInfo(a["fuso"]))
+        if cands[0][0] < oggi or (cands[0][0] == adesso.date().isoformat() and adesso.strftime("%H:%M") >= r["ora"]):
+            errori.append(f"biglietti {a['slug']}: la prossima uscita scritta nella pagina ({cands[0][0]} alle {r['ora']}) è già passata")
+        dd = re.search(r'<meta name="description" content="([^"]*)"', t).group(1)
+        if re.search(r"\d{4}", dd):
+            errori.append(f"biglietti {a['slug']}: la descrizione della pagina con uscita settimanale contiene una data")
         if 'id="every-week"' not in t:
             errori.append(f"biglietti {a['slug']}: manca la nota sulla regola fissa (#every-week)")
     return errori, c
@@ -8258,8 +8318,8 @@ def main():
     e42, c42 = controlla_indici_9_12()
     print(f"42. Indici rinforzati il 9/12: {c42['servizi']} indici di servizio con il riquadro in testa (conti delle etichette = righe della tabella), "
           f"{c42['faq']} domande (JSON-LD = testo visibile, fonte e data), di cui {c42['unite']} su Paesi con la pagina unita all'indice; passaporti: "
-          f"{c42['ancore']} righe con ancora nei 3 indici, {c42['salti']} salti in testa verso pagine unite, {c42['citate_uk']} prime frasi FCDO citate "
-          f"tutte nei dati; biglietti: {c42['settimanali']} pagine con uscita settimanale con la regola in alto e una prossima data non passata: {len(e42)} errori")
+          f"{c42['ancore']} righe con ancora nei 3 indici, {c42['salti']} salti in testa verso pagine unite, {c42.get('citate', 0)} righe ufficiali citate nella colonna «Visa», tutte su visti o ingresso "
+          f"e tutte nei dati; biglietti: {c42['settimanali']} pagine con uscita settimanale con la regola in alto e una prossima data non passata: {len(e42)} errori")
     e19, i19 = G.MON.controlla_sito(G.SITO_ID, SITO)  # controllo comune di monetizzazione (monetizzazione.py)
     print("19. " + G.MON.riepilogo(G.SITO_ID, i19, e19))
     tutti = e1 + e2 + e3 + e4 + e5 + e6 + (e7 if info else []) + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e40 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e42 + e41
