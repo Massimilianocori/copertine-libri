@@ -1918,24 +1918,23 @@ def nome_mese(lista):
     return f"{MESI[x.month - 1]} {x.year}"
 
 
-def frase_iscrizioni_mese(lista):
-    """(giorno fino a cui la frase è vera, frase): per ogni sessione del mese, ente, giorno e termine d'iscrizione come lo scrive l'ente."""
-    voci, aperti = [], []
+def voci_iscrizioni_mese(lista):
+    """[(giorno fino a cui la voce è vera, HTML)]: per ogni sessione del mese, ente, giorno e termine d'iscrizione come lo scrive
+    l'ente. Con un termine ancora aperto la voce vale fino a quel giorno; senza termine (o già passato) fino al giorno dell'esame."""
+    voci = []
     for s in lista:
         t = termine_iscrizione(s)
+        aperto = bool(t) and d(t) >= OGGI
         if s.get("scadenza"):
-            come = (f"iscrizioni entro {il(t)}{giorno_mese(t)}, termine nazionale" if d(t) >= OGGI
+            come = (f"iscrizioni entro {il(t)}{giorno_mese(t)}, termine nazionale" if aperto
                     else f"termine nazionale passato {il(t)}{giorno_mese(t)}: chiedi alla sede")
         elif t:
-            come = (f"Roma Tre scrive: iscrizioni {dal_(s['iscrizioni_dal'])}{giorno_mese(s['iscrizioni_dal'])} {al_(t)}{giorno_mese(t)}" if d(t) >= OGGI
+            come = (f"Roma Tre scrive: iscrizioni {dal_(s['iscrizioni_dal'])}{giorno_mese(s['iscrizioni_dal'])} {al_(t)}{giorno_mese(t)}" if aperto
                     else f"ultimo giorno scritto da Roma Tre passato {il(t)}{giorno_mese(t)}: chiedi al centro")
         else:
             come = "nessun termine nazionale, la scadenza la decide il centro"
-        if t and d(t) >= OGGI:
-            aperti.append(t)
-        voci.append(f'{eb(s["ente"])} <strong>{il(s["data"])}{d(s["data"]).day}</strong> ({come})')
-    fino = min(aperti) if aperti else lista[-1]["data"]
-    return fino, "; ".join(voci)
+        voci.append((t if aperto else s["data"], f'{eb(s["ente"])} esame <strong>{il(s["data"])}{giorno_mese(s["data"])}</strong>: {come}.'))
+    return voci
 
 
 def attese_risultati(sigle=None, giorni_noti=150, giorni_ignoti=100):
@@ -1967,7 +1966,7 @@ def riga_attesa(s, atteso, rel, con_link=True):
     """Una riga «esame del … → risultato atteso intorno al …», con la regola dell'ente e il link alla guida dei risultati."""
     e = s["ente"]
     R = RISULTATI["enti"][e]
-    testa = f'{eb(e)} <strong>Esame {escape(e)} {del_(s["data"])}{data_breve(s["data"])}</strong> ({escape(", ".join(s["esami"]))}): '
+    testa = f'{eb(e)} <strong>Esame {escape(e)} {del_(s["data"])}{data_breve(s["data"])}</strong> – {escape(", ".join(s["esami"]))}: '
     link = f' <a href="{rel}{R["slug"]}/">Dove vedere i risultati {escape(e)}</a>.' if con_link else ""
     if e == "CILS":
         testo = (f'risultato atteso <strong>intorno {al_(atteso)}{data_breve(atteso)}</strong>. È il nostro conto sulla regola scritta '
@@ -1979,19 +1978,20 @@ def riga_attesa(s, atteso, rel, con_link=True):
         testo = (f'risultati urgenti {il(s["risultati_urgenti"])}{data_breve(s["risultati_urgenti"])}, risultati ordinari '
                  f'<strong>{il(atteso)}{data_breve(atteso)}</strong>: date scritte nel calendario {escape(e)}.')
     else:
-        testo = f"per questa sessione {escape(e)} non scrive la data dei risultati: chiedi al centro dove hai fatto l'esame."
+        testo = f"per questa sessione {escape(e)} non scrive la data dei risultati. Chiedi al centro dove hai fatto l'esame."
     via = atteso or (d(s["data"]) + timedelta(days=100)).isoformat()  # senza data attesa la riga resta 100 giorni dopo l'esame
     return f'<li data-via="{via}"><span>{testa}{testo}{link}</span></li>'
 
 
-def in_evidenza(prossime, rel_ris, rel_iscr, sigle=None, giorni_noti=150, giorni_ignoti=100):
+def in_evidenza(prossime, rel_ris, rel_iscr, rel_dopo, sigle=None, giorni_noti=150, giorni_ignoti=100):
     """Blocco «in evidenza»: risultati attesi delle sessioni appena fatte e iscrizioni del prossimo mese d'esame. sigle: solo quegli enti.
-    "" se non c'è niente da dire."""
+    "" se non c'è niente da dire. Ogni riga ha il suo data-via; titolo, righe e fonti di ogni parte stanno in un contenitore con il
+    data-via più lontano, e così tutta la scheda: quando l'ultima riga scade non restano titoli o fonti vuoti."""
     attese = attese_risultati(sigle, giorni_noti, giorni_ignoti)
     mese = [s for s in sessioni_del_mese(prossime) if not sigle or s["ente"] in sigle]
     if sigle and not mese and prossima_di(prossime, sigle):  # l'ente non ha sessioni in quel mese: la sua prossima
         mese = [prossima_di(prossime, sigle)]
-    pezzi = []
+    pezzi, vie = [], []
     if attese:
         fonti = []
         for e in ENTE:
@@ -1999,19 +1999,32 @@ def in_evidenza(prossime, rel_ris, rel_iscr, sigle=None, giorni_noti=150, giorni
                 R = RISULTATI["enti"][e]
                 f = R["fonti"][R["fonte_risposta"]]
                 fonti.append(f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>')
-        pezzi.append(f'<h3 id="risultati-attesi">{ic("orologio")}Hai già fatto l\'esame? Quando aspettarsi il risultato</h3>'
-                     f'<ul class="uff">{"".join(riga_attesa(s, a, rel_ris, con_link=not sigle) for s, a in attese)}</ul>'
+        righe = [(s, riga_attesa(s, a, rel_ris, con_link=not sigle)) for s, a in attese]
+        via_di = lambda r: re.search(r'data-via="([^"]+)"', r).group(1)
+        prime, altre, visti = [], [], set()  # in vista l'ultima sessione di ogni ente, le precedenti dietro «Mostra»
+        for s, r in righe:
+            (altre if s["ente"] in visti else prime).append(r)
+            visti.add(s["ente"])
+        via = max(via_di(r) for _, r in righe)
+        vie.append(via)
+        prima = (f'<details data-via="{max(via_di(r) for r in altre)}"><summary>Mostra anche le sessioni precedenti ({len(altre)})</summary>'
+                 f'<ul class="uff">{"".join(altre)}</ul></details>' if altre else "")
+        pezzi.append(f'<div data-via="{via}"><h3 id="risultati-attesi">{ic("orologio")}Hai già fatto l\'esame? Quando aspettarsi il risultato</h3>'
+                     f'<ul class="uff">{"".join(prime)}</ul>{prima}'
                      f'<p class="small">{ic("doc")} Fonti: {", ".join(fonti)}, lette il {data_breve(RISULTATI["verificato_il"])}. '
-                     f'<a href="{rel_ris}../dopo-esame/">Il conto per tutte le sessioni e cosa fare dopo il risultato</a>.</p>')
+                     f'<a href="{rel_dopo}">Il conto per tutte le sessioni e cosa fare dopo il risultato</a>.</p></div>')
     if mese:
-        fino, frase = frase_iscrizioni_mese(mese)
+        voci = voci_iscrizioni_mese(mese)
+        via = max(v for v, _ in voci)
+        vie.append(via)
         controllo = data_breve(min(s["verificato_il"] for s in mese))
         cal = ", ".join(dict.fromkeys(f'<a href="{escape(s["fonte"])}" rel="noopener">{escape(s["ente"])}</a>' for s in mese))
-        pezzi.append(f'<h3 id="iscrizioni-adesso">{ic("cal")}{"Devi rifare o fare l\'esame?" if attese and sigle else "Devi ancora iscriverti?"} Le prossime sessioni</h3>'
-                     f'<p data-via="{fino}"><strong>Sessioni di {nome_mese(mese)}:</strong> {frase}. Ogni sede può chiudere prima: chiedi conferma alla sede.</p>'
+        pezzi.append(f'<div data-via="{via}"><h3 id="iscrizioni-adesso">{ic("cal")}{"Devi rifare o fare l\'esame?" if attese and sigle else "Devi ancora iscriverti?"} Le prossime sessioni</h3>'
+                     f'<p><strong>Sessioni di {nome_mese(mese)}.</strong> Ogni sede può chiudere prima: chiedi conferma alla sede.</p>'
+                     f'<ul class="uff">{"".join(f"""<li data-via="{v}"><span>{h}</span></li>""" for v, h in voci)}</ul>'
                      f'<p class="small">{ic("doc")} Fonti: calendari ufficiali {cal}, controllati il {controllo}. '
-                     f'<a href="{rel_iscr}">{RIGA_ISCRIZIONE}</a>.</p>')
-    return f'<section class="card" id="adesso">{"".join(pezzi)}</section>' if pezzi else ""
+                     f'<a href="{rel_iscr}">{RIGA_ISCRIZIONE}</a>.</p></div>')
+    return f'<section class="card" id="adesso" data-via="{max(vie)}">{"".join(pezzi)}</section>' if pezzi else ""
 
 
 def home(prossime):
@@ -2050,7 +2063,7 @@ dei 4 enti principali: le date sono uguali in tutta Italia, ci si iscrive presso
 <li>{ic("doc")}<span>dati presi dalle fonti ufficiali</span></li></ul>
 </section>
 {avviso(f'Ogni sede può avere una scadenza diversa da quella nazionale. <strong>Prima di iscriverti, chiedi sempre conferma alla sede.</strong> <a href="iscrizione/">{RIGA_ISCRIZIONE}</a>.')}
-{in_evidenza(prossime, "risultati/", "iscrizione/", giorni_noti=45, giorni_ignoti=0)}
+{in_evidenza(prossime, "risultati/", "iscrizione/", "dopo-esame/", giorni_noti=45, giorni_ignoti=0)}
 {segnaposto_piu_usate("home")}
 <div class="due">
 <section id="date">
@@ -2449,7 +2462,7 @@ def riquadro_prossimo(c, locali, mie):
     chiaro = ' style="color:var(--hero-ink-2)"'
     dove_sedi = f"{a_(c)} e provincia" if c.get("capoluogo", True) else a_(c)
     esami = []
-    for i, s in enumerate(locali[:3]):
+    for i, s in enumerate(locali):  # tutte: le voci dopo la prima restano nascoste finché non tocca a loro (data-slot)
         x, e = d(s["data"]), s["ente"]
         n = sum(1 for z in mie if z["ente"] == e)
         esami.append(f"""<div data-fino="{s['data']}"{"" if i == 0 else " hidden"}>
@@ -2458,7 +2471,7 @@ def riquadro_prossimo(c, locali, mie):
 <p style="margin:12px 0 0"><span class="conta {classe_conta(s['data'], 'esame')}" data-conta="{s['data']}" data-modo="esame">{testo_conta(s['data'], 'esame')}</span></p>
 <p class="r-nota"{chiaro}><a href="#sedi-{SLUG_ENTE[e]}"{chiaro}>{n_sedi(n)} {e} {dove_sedi}</a> · data del <a href="{escape(s['fonte'])}" rel="noopener"{chiaro}>calendario ufficiale {escape(e)}</a>, controllato il {data_breve(s['verificato_il'])}</p>
 </div>""")
-    con = sorted((s for s in locali if termine_iscrizione(s) and d(termine_iscrizione(s)) >= OGGI), key=lambda s: (termine_iscrizione(s), s["data"]))[:3]
+    con = sorted((s for s in locali if termine_iscrizione(s) and d(termine_iscrizione(s)) >= OGGI), key=lambda s: (termine_iscrizione(s), s["data"]))
     scad = []
     for i, s in enumerate(con):
         t, e = termine_iscrizione(s), s["ente"]
@@ -2477,7 +2490,7 @@ def riquadro_prossimo(c, locali, mie):
     riserva = (f'<p data-riserva class="r-nota"{" hidden" if scad else ""}>In questo momento nessun ente con sedi {a_(c)} ha un termine aperto '
                'nel calendario: chiedi alla sede fino a quando accetta le iscrizioni.</p>')
     centro = (f'<p class="r-nota">{elenco_e(senza)}: nessun termine nazionale, la scadenza la decide ogni centro.</p>' if senza else "")
-    return f"""<div class="risposta" id="prossimo-esame">
+    return f"""<div class="risposta" id="prossimo-esame" style="margin-bottom:22px">
 <div class="slot" data-slot><div class="r-et">{ic("cal")}Prossimo esame {a_(c)}</div>{"".join(esami)}
 <p data-riserva class="r-nota"{chiaro}{" hidden" if esami else ""}>Nessuna nuova data pubblicata per ora dagli enti con sedi {a_(c)}.</p></div>
 <div class="slot" data-slot><div class="r-et">{ic("orologio")}Iscrizioni: prossima scadenza</div>{"".join(scad)}{riserva}{centro}</div>
@@ -3469,7 +3482,7 @@ def pagina_risultati(prossime):
 <p class="lead">CILS e CELI pubblicano il risultato online con numero di matricola e data di nascita (CILS circa 3 mesi dopo l'esame, CELI circa 90 giorni lavorativi dopo l'arrivo delle prove a Perugia),
 PLIDA nel tuo account online, mentre il sito CERT.IT non spiega dove vederlo. Fonti: pagine ufficiali {fonti}, lette il {v}.</p>
 </section>
-{in_evidenza(prossime, "", "../iscrizione/")}
+{in_evidenza(prossime, "", "../iscrizione/", "../dopo-esame/")}
 <section>
 <h2 id="dove">{ic("ok")}Risposta rapida: dove vedi il risultato</h2>
 {tabella_risultati("", "dove")}
@@ -3572,7 +3585,7 @@ def pagina_risultati_ente(e, prossime):
 <p class="lead">{con_mail(escape(r["risposta"]))} Fonte: <a href="{escape(f0["url"])}" rel="noopener">{escape(f0["nome"])}</a>, letta il {v}.{fonte_calendario}</p>
 <div class="azioni"><a class="btn" href="{escape(bott["url"])}" rel="noopener">{ic("freccia")}{escape(bott["testo"])}</a><a class="btn btn-2" href="#date">{ic("cal")}Prossime date {escape(s)}</a></div>
 </section>
-{in_evidenza(prossime, "../", "../../iscrizione/", sigle=[s])}
+{in_evidenza(prossime, "../", "../../iscrizione/", "../../dopo-esame/", sigle=[s])}
 <section class="ris-sez" aria-label="In breve">{breve}</section>
 <section class="ris-sez">
 <h2 id="dove">{ic("web")}Dove e come vedi il risultato</h2>

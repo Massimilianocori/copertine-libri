@@ -34,7 +34,7 @@
      ]
     },
     {
-     "titolo": "Errori comuni a Milano",
+     "titolo": "Errori da evitare a Milano",
      "paragrafi": [
       "Confondere due sedi con lo stesso indirizzo. In {ind:CILS:Acli Milano} l'elenco CILS riporta due voci, {sede:CILS:Acli Milano} e {sede:CILS:Patronato Acli}: chiedi a quale ufficio va la tua iscrizione. Il {sede:CILS:Centro Culturale Cinese} di {ind:CILS:Centro Culturale Cinese} è sede CILS e anche centro PLIDA{esiste:PLIDA:Centro culturale cinese}: di' subito quale esame vuoi, perché prove, date e prezzo non sono gli stessi.",
       "Prendere il termine nazionale per la scadenza della sede. È l'ultimo giorno possibile, ma ogni sede può chiudere prima: la data che conta è quella che ti scrive la sede.",
@@ -74,7 +74,7 @@
      ]
     },
     {
-     "titolo": "Errori comuni a Torino",
+     "titolo": "Errori da evitare a Torino",
      "paragrafi": [
       "Andare all'indirizzo sbagliato. L'{sede:CELI:Istituto dei Sordi di Torino} è nell'elenco CELI sotto Torino, ma l'indirizzo scritto è {ind:CELI:Istituto dei Sordi di Torino}: fuori città.",
       "Non chiedere dove si fa la prova. Per la sede CILS di {comune:CILS:Ivrea}, una sede associata del CPIA, l'elenco non riporta la via{noind:CILS:Sede associata CPIA 4 Torino}: fattela dire quando chiami. A Moncalieri l'elenco CILS ha {n:CILS@Moncalieri} sedi con indirizzi diversi, {ind:CILS:Castello di Mirafiori} e {ind:CILS:Cpia TO 3}{se:CILS@Moncalieri=2}: segnati quale hai scelto.",
@@ -114,7 +114,7 @@
      ]
     },
     {
-     "titolo": "Errori comuni a Napoli",
+     "titolo": "Errori da evitare a Napoli",
      "paragrafi": [
       "Scambiare i due centri universitari. L'Orientale è sede CILS{esiste:CILS:Centro Linguistico di Ateneo Università}, la Federico II è centro CERT.IT{esiste:CERT.IT:Centro Linguistico di Ateneo dell'Università degli Studi Federico II}: sono esami diversi, con prove, date e prezzi diversi.",
       "Aspettare una scadenza nazionale per il PLIDA. Non esiste: la decide il centro, e in provincia il centro PLIDA è uno solo{se:PLIDA=1}, quindi vale soltanto la sua data.",
@@ -155,7 +155,7 @@
      ]
     },
     {
-     "titolo": "Errori comuni a Genova",
+     "titolo": "Errori da evitare a Genova",
      "paragrafi": [
       "Cercare un centro PLIDA in città. Nell'elenco della Dante non c'è{se:PLIDA@Genova=0}: il centro della provincia è a {comune:PLIDA:Cogorno}.",
       "Confondere le sedi di via XX Settembre. L'{sede:CILS:Istituto Linguistico il Mondo} ({ind:CILS:Istituto Linguistico il Mondo}) è sede CILS, {sede:CELI:Train Me|Universal Speaking} ({ind:CELI:Train Me}) è centro CELI: stessa strada, esami diversi.",
@@ -195,10 +195,10 @@
      ]
     },
     {
-     "titolo": "Errori comuni a Parma",
+     "titolo": "Errori da evitare a Parma",
      "paragrafi": [
       "Andare all'indirizzo dell'altro esame. Per il CPIA l'elenco CILS scrive {ind:CILS:C.P.I.A Parma}, quello PLIDA {ind:PLIDA:CPIA Parma}: controlla sulla conferma dell'iscrizione dove devi presentarti.",
-      "Credere che il corso valga come iscrizione all'esame. Frequentare un corso di italiano al CPIA e iscriversi a una sessione d'esame sono due cose separate: chiedi alla segreteria come ci si iscrive alla sessione.",
+      "Credere che il corso valga come iscrizione all'esame. Se frequenti un corso al CPIA, chiedi alla segreteria se devi iscriverti a parte alla sessione d'esame.",
       "Aspettare il termine nazionale del CILS per decidere. Se nel frattempo il centro PLIDA ha già chiuso le sue iscrizioni, ti resta una sola strada."
      ]
     }
@@ -234,7 +234,7 @@
      ]
     },
     {
-     "titolo": "Errori comuni a Bari",
+     "titolo": "Errori da evitare a Bari",
      "paragrafi": [
       "Fidarsi solo del nome della città nell'elenco. La sede CILS {sede:CILS:Speak up} è scritta sotto Bari, in {ind:CILS:Speak up}, con il CAP {cap:CILS:Speak up}: fatti confermare dalla sede il luogo esatto dell'esame.",
       "Confondere le due voci Quasar di Putignano. Stessa via, ma una è nell'elenco CILS e l'altra in quello CELI{esiste:CILS:Associazione Quasar}{esiste:CELI:Quasar Cooperativa Sociale}: di' subito quale esame vuoi fare.",

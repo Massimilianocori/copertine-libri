@@ -502,7 +502,7 @@ def controlli_indagine(err):
     for f in sorted((SITO / "citta").glob("*/index.html")):
         sl, h = f.parent.name, f.read_text(encoding="utf-8")
         rel = f"citta/{sl}/index.html"
-        m = re.search(r'</h1>\s*<div class="risposta" id="prossimo-esame">(.*?)<p class="lead">', h, re.S)
+        m = re.search(r'</h1>\s*<div class="risposta" id="prossimo-esame"[^>]*>(.*?)<p class="lead">', h, re.S)
         if (sl in CITTA_RIQUADRO) != bool(m) or h.count('id="prossimo-esame"') != (1 if sl in CITTA_RIQUADRO else 0):
             err.append(f"{rel}: riquadro «Prossimo esame e iscrizioni» {'assente o non subito sotto il titolo' if sl in CITTA_RIQUADRO else 'in una città fuori elenco'}")
         if m:
@@ -535,7 +535,7 @@ def controlli_indagine(err):
     evidenza = 0
     for rel in ["index.html", "risultati/index.html"] + [f"risultati/{f.parent.name}/index.html" for f in sorted((SITO / "risultati").glob("*/index.html"))]:
         h = (SITO / rel).read_text(encoding="utf-8")
-        b = re.search(r'<section class="card" id="adesso">(.*?)</section>', h, re.S)
+        b = re.search(r'<section class="card" id="adesso"[^>]*>(.*?)</section>', h, re.S)
         if not b:
             err.append(f"{rel}: manca il blocco «in evidenza» (risultati attesi e iscrizioni)")
             continue

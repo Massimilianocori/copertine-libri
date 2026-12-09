@@ -2,8 +2,8 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-07",
-"cb51176ff34d9a193328"
+"2026-12-09",
+"145450eb1b06a23ffdd2"
 ],
 "carta-di-soggiorno/": [
 "2026-11-15",
@@ -22,24 +22,24 @@
 "bbe1eb94921c28ac525c"
 ],
 "citta/bari/": [
-"2026-12-05",
-"90f7cb9d1ef4d37f1e61"
+"2026-12-09",
+"f40eecd1de6ab6d0c959"
 ],
 "citta/bergamo/": [
-"2026-12-05",
-"271b705d081aed6259cb"
+"2026-12-09",
+"0d0c64cdee67cdb46b38"
 ],
 "citta/bologna/": [
-"2026-12-05",
-"1d32b84f8c4ccb5ebed1"
+"2026-12-09",
+"e4071c8ae815c1b10a46"
 ],
 "citta/bolzano/": [
 "2026-12-05",
 "55fc90d798c8480f28f0"
 ],
 "citta/brescia/": [
-"2026-12-05",
-"e4d374c67bb36f842c02"
+"2026-12-09",
+"22ba0b2742052c99adf2"
 ],
 "citta/brindisi/": [
 "2026-12-05",
@@ -66,8 +66,8 @@
 "40fe3fd218e9605cf8b0"
 ],
 "citta/como/": [
-"2026-12-05",
-"bd0a22019e3cd9005cf4"
+"2026-12-09",
+"a932c51c62513cabe840"
 ],
 "citta/cosenza/": [
 "2026-12-05",
@@ -94,8 +94,8 @@
 "6d45f8cc0d213240ac48"
 ],
 "citta/genova/": [
-"2026-12-05",
-"ae7537d796d4b2b69b8c"
+"2026-12-09",
+"0deaab6fc5c39cb9c079"
 ],
 "citta/l-aquila/": [
 "2026-12-05",
@@ -106,8 +106,8 @@
 "bfbf69a6aa2dc576de2d"
 ],
 "citta/lecco/": [
-"2026-12-05",
-"37bd4ff9b6eea9151bfa"
+"2026-12-09",
+"e0a7f8a899809936514d"
 ],
 "citta/lucca/": [
 "2026-12-05",
@@ -126,20 +126,20 @@
 "7e483d9804aff37eff8c"
 ],
 "citta/milano/": [
-"2026-12-05",
-"3299e35846fb60c7b8cf"
+"2026-12-09",
+"48ee5b02351363efac10"
 ],
 "citta/modena/": [
 "2026-12-05",
 "eb017613fe97a98e5cd4"
 ],
 "citta/monza/": [
-"2026-12-05",
-"a122b4cc77609d23ff66"
+"2026-12-09",
+"564a34386f46b5765f66"
 ],
 "citta/napoli/": [
-"2026-12-05",
-"ec8066ec77034ff020f3"
+"2026-12-09",
+"ac298726dc9ee580f13c"
 ],
 "citta/padova/": [
 "2026-12-05",
@@ -150,8 +150,8 @@
 "2bee2ae3627cd3060109"
 ],
 "citta/parma/": [
-"2026-12-05",
-"8d1cfbcee1c88cb0a28d"
+"2026-12-09",
+"3b5464ef7f61ec3730b2"
 ],
 "citta/pavia/": [
 "2026-12-05",
@@ -194,8 +194,8 @@
 "78854083b68116377c4a"
 ],
 "citta/roma/": [
-"2026-12-05",
-"9e628206e82f9e483e82"
+"2026-12-09",
+"304d4bdd10be55563d5a"
 ],
 "citta/salerno/": [
 "2026-12-05",
@@ -210,8 +210,8 @@
 "41a96ee56c25062de078"
 ],
 "citta/torino/": [
-"2026-12-05",
-"337046d6e14f26dbd093"
+"2026-12-09",
+"becd3dfe08041f77948a"
 ],
 "citta/treviglio/": [
 "2026-12-05",
@@ -238,8 +238,8 @@
 "dd5d61ff1e597f833ede"
 ],
 "citta/verona/": [
-"2026-12-05",
-"8ad16b207a233036e3eb"
+"2026-12-09",
+"5aa6887bec3a5207b517"
 ],
 "citta/vicenza/": [
 "2026-12-05",
@@ -442,8 +442,8 @@
 "bf09fb6f1905b798cf6b"
 ],
 "decreto-flussi-click-day/": [
-"2026-11-05",
-"45ee5eb9efa486abed5a"
+"2026-12-09",
+"b96e350baa1ea8774631"
 ],
 "dopo-esame/": [
 "2026-12-04",
@@ -658,8 +658,8 @@
 "7e29926aaaed8ce83db3"
 ],
 "iscrizione/": [
-"2026-12-05",
-"4e03f2477eff17a30110"
+"2026-12-09",
+"dc25a7d877191e10dde0"
 ],
 "per-le-scuole/": [
 "2026-11-27",
@@ -698,24 +698,24 @@
 "eef287ec2a24bb5f3fb1"
 ],
 "risultati/": [
-"2026-12-04",
-"c7127f9ea11a12648efb"
+"2026-12-09",
+"2b96f7648f9d286980f0"
 ],
 "risultati/celi/": [
-"2026-11-15",
-"81768f845f8e47252893"
+"2026-12-09",
+"349511f76d3d63bfbc03"
 ],
 "risultati/cert-it/": [
-"2026-11-26",
-"cf0c722ae15748edcf02"
+"2026-12-09",
+"0753327a02b271a9a5a9"
 ],
 "risultati/cils/": [
-"2026-12-04",
-"081782879b6b454a36d0"
+"2026-12-09",
+"bf0d43baf1503e5f72f1"
 ],
 "risultati/plida/": [
-"2026-11-19",
-"cb04a00102bcca814ab2"
+"2026-12-09",
+"ca8aa5ee92b4008a9a9b"
 ],
 "ro/": [
 "2026-12-04",
