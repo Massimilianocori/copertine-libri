@@ -1,6 +1,6 @@
 {
  "_nota": "Bagaglio a mano per compagnia: misure lette sulle pagine ufficiali (righe = testo copiato parola per parola, nell'ordine della pagina). incluso: 'tutte' = con ogni tariffa, 'alcune' = solo con alcune tariffe, classi o rotte o a pagamento. cm/pollici nell'ordine della fonte; cm_ufficiali/pollici_ufficiali = la fonte li scrive (altrimenti conversione nostra, 1 in = 2,54 cm). Ricontrollo: raccolta/bagagli.py. escluse: compagnie provate e NON verificate (pagina ufficiale non leggibile da qui: nessun dato pubblicato, nessuna pagina); stato, provato_il e url_provati dicono cosa è stato tentato. Campi facoltativi (19/11/2026): h1 e descrizione scritti a mano ({anno} = anno corrente), chi_personale = soggetto della frase «… no size for it».",
- "controllato_il": "2026-12-06",
+ "controllato_il": "2026-12-10",
  "compagnie": [
   {
    "slug": "ryanair",
@@ -139,7 +139,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); fonte b: pagina anti-robot (HTTP 403); fonte c: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -154,7 +154,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "piccola",
@@ -371,7 +371,7 @@
    "misura": "Wizz Air's sizes do not include handles and wheels; wheels may add up to 5 cm (see the official note below). Enter the size of the bag body.",
    "personale_senza_misura": null,
    "nota_strumento": "Wizz Air's limits exclude handles and wheels (wheels may add up to 5 cm): compare the bag body.",
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 405; pagina non letta, da leggere a mano"
   },
   {
@@ -477,7 +477,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -581,8 +581,8 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; fonte b: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); fonte b: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); pagina non letta, da leggere a mano"
   },
   {
    "slug": "british-airways",
@@ -703,8 +703,8 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 200); pagina non letta, da leggere a mano"
   },
   {
    "slug": "lufthansa",
@@ -847,7 +847,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
@@ -962,8 +962,8 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); pagina non letta, da leggere a mano"
   },
   {
    "slug": "air-france",
@@ -1082,8 +1082,8 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); pagina non letta, da leggere a mano"
   },
   {
    "slug": "ita-airways",
@@ -1207,7 +1207,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
@@ -1306,7 +1306,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
@@ -1321,7 +1321,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "personal",
@@ -1542,7 +1542,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
@@ -1656,7 +1656,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -1803,7 +1803,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina senza testo: si carica con JavaScript; pagina non letta, da leggere a mano"
   },
   {
@@ -1823,7 +1823,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "underseat",
@@ -2014,7 +2014,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: rinvii in giro (HTTP 302); pagina non letta, da leggere a mano"
   },
   {
@@ -2096,8 +2096,8 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": "Flights boarding in India: one carry-on, length + width + height up to 115 cm (not checked here).",
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); pagina non letta, da leggere a mano"
   },
   {
    "slug": "qatar-airways",
@@ -2163,7 +2163,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -2178,7 +2178,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "overhead",
@@ -2414,8 +2414,8 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); pagina non letta, da leggere a mano"
   },
   {
    "slug": "american-airlines",
@@ -2521,7 +2521,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -2617,7 +2617,7 @@
    "misura": null,
    "personale_senza_misura": true,
    "nota_strumento": "Delta Connection flights: personal items only on board.",
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 444); pagina non letta, da leggere a mano"
   },
   {
@@ -2694,7 +2694,7 @@
    "misura": null,
    "personale_senza_misura": true,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina senza testo: si carica con JavaScript; pagina non letta, da leggere a mano"
   },
   {
@@ -2709,7 +2709,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "personal",
@@ -2806,7 +2806,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "personal",
@@ -3034,7 +3034,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -3049,7 +3049,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "personal",
@@ -3180,7 +3180,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "carry-on",
@@ -3346,7 +3346,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
@@ -3494,7 +3494,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); fonte b: pagina anti-robot (HTTP 403); fonte c: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -3509,7 +3509,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "small-bag",
@@ -3781,7 +3781,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -3938,8 +3938,8 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; fonte b: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); fonte b: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); pagina non letta, da leggere a mano"
   },
   {
    "slug": "indigo",
@@ -4032,8 +4032,8 @@
    "personale_senza_misura": null,
    "nota_strumento": "IndiGo's inch figures (22x16x9 in) do not match its centimetres: we use 55 x 35 x 25 cm and the 115 cm total.",
    "h1": "IndiGo cabin bag size {anno}: one 55 x 35 x 25 cm bag, 7 kg",
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); pagina non letta, da leggere a mano"
   },
   {
    "slug": "air-transat",
@@ -4163,7 +4163,9 @@
    "nota": null,
    "misura": null,
    "personale_senza_misura": null,
-   "nota_strumento": null
+   "nota_strumento": null,
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); fonte b: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
    "slug": "porter",
@@ -4296,7 +4298,7 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
+   "ultimo_tentativo_fallito": "2026-12-10",
    "ultimo_errore": "richiesta semplice (urllib): fonte a: pagina anti-robot (HTTP 403); pagina non letta, da leggere a mano"
   },
   {
@@ -4316,7 +4318,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "main-item",
@@ -4448,7 +4450,7 @@
      "lettura": "diretta"
     }
    },
-   "controllato_il": "2026-12-06",
+   "controllato_il": "2026-12-10",
    "borse": [
     {
      "id": "personal",
@@ -4684,8 +4686,8 @@
    "misura": null,
    "personale_senza_misura": null,
    "nota_strumento": null,
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib): fonte a: connessione chiusa senza risposta; pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "richiesta semplice (urllib): fonte a: errore di rete (TimeoutError('The read operation timed out')); nessuna risposta entro 60 s (scadenza della richiesta); pagina non letta, da leggere a mano"
   }
  ],
  "escluse": [
@@ -4919,7 +4921,7 @@
     "evento": "Final act published in Official Journal"
    }
   ],
-  "ultimo_tentativo_fallito": "2026-12-06",
+  "ultimo_tentativo_fallito": "2026-12-10",
   "ultimo_errore": "richiesta semplice (urllib): fonte reg: HTTP 202 (pagina anti-robot o non pronta); pagina non letta, da leggere a mano"
  }
 }
