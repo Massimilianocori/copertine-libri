@@ -201,7 +201,7 @@
   "min_domestico_2026": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabella-lavoro-domestico-2026",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 759287,
    "sha256": "c986d5942940883dec0858242d501eba7192ea6a3fe0abf103757d436170ae91",
    "pagine": 1,
@@ -216,7 +216,7 @@
    "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1785330643970%2FVerbale%2011%20febbraio%202026%20e%20tabella%20rivalutazione%20minimo%20salariale%20lavoro%20domestico.pdf",
    "nome_file": "Verbale 11 febbraio 2026 e tabella rivalutazione minimo salariale lavoro domestico.pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 1101606,
    "sha256": "3a928a66fd0c31c674c1ab9597a449b94ae38c0c88fe0822ccceb12dc6a37ef1",
    "pagine": 2,
@@ -230,7 +230,7 @@
    "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1783334397682%2FCCNL%20sulla%20disciplina%20del%20rapporto%20di%20lavoro%20domestico%2028ott25_tab.pdf",
    "nome_file": "CCNL sulla disciplina del rapporto di lavoro domestico 28ott25_tab.pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 1011512,
    "sha256": "8c59b50bfaf8ba79951aa642f958102af2cf4741493794c69f759f6a6bf88d13",
    "pagine": 49,
@@ -251,7 +251,7 @@
    "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2026%2F1791210017491%2FTesto%20Unico%20di%20stesura%20del%20CCNL%20TDS_Confcommercio_3_febbraio_2026%20%281%29.pdf",
    "nome_file": "Testo Unico di stesura del CCNL TDS_Confcommercio_3_febbraio_2026 (1).pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 3489751,
    "sha256": "fe08f93d704e606da4f8ac3f25f3434dbabc0fee8212fece3d163441f781e77b",
    "pagine": 644,
@@ -276,7 +276,7 @@
   "filcams_minimi": {
    "url": "https://www.filcams.cgil.it/article/confcommercio_terziario/43d4ef3a-29a5-4ba3-9c2d-514d057c4bb9",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 264820,
    "sha256": "5acece90ffcf29c62f935abd1538eeb79cec6a5b33c48a133d86f910057a17db",
    "trovate": {
@@ -287,7 +287,7 @@
   "filcams_rinnovo2024": {
    "url": "https://www.filcams.cgil.it/GetMedia.aspx?id=fcbfb8411f16416da6954603be58d9f5&s=0",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 628460,
    "sha256": "d8b4813d33f2023f2469ee98ddefc6c7c921bb2966caa1a7cbb598d5a0cb0cd0",
    "pagine": 70,
@@ -300,7 +300,7 @@
   "min_dd94": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-94-del-26102026",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 372295,
    "sha256": "788bb31ba336d6523cb4ab7b312135be272aba3ba725e77fbc31efda45fc6130",
    "pagine": 3,
@@ -314,7 +314,7 @@
   "min_dd94_operai": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabelle-operai-all-dd-94-del-26102026",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 257484,
    "sha256": "371b9d3d84f45b97c62874818c8e96b97413fd41fab85487ffeabc7bb5e6eff4",
    "pagine": 1,
@@ -328,7 +328,7 @@
   "min_dd94_impiegati": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabelle-impiegati-all-dd-94-del-26102026",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 262906,
    "sha256": "4fc6ef9789a1708128cfddfcfa9860d9321a81997a3ba1fd425d50eeb33eae6b",
    "pagine": 1,
@@ -342,7 +342,7 @@
   "fm_accordo_2025": {
    "url": "https://www.federmeccanica.it/images/ipotesi_di_accordo_22_novembre_2025_1.pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 2369625,
    "sha256": "deed1534f303f85caba8b3f86fec3f623f0e7b9385dd428f5177ae5b15f54f53",
    "pagine": 51,
@@ -359,7 +359,7 @@
    "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2021%2F%2F19906.pdf",
    "nome_file": "19906.pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 2344444,
    "sha256": "620e18590c0ebe3a4cdc36c367a4005b9775eae60b359914e8b6f286a2479147",
    "pagine": 288,
@@ -375,7 +375,7 @@
   "min_dd25": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-n.-25-del-30",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 285121,
    "sha256": "d19281efd6c6f3cf5cf9992095b867b2fda0982fd062e9f506188b63bf96ccc2",
    "pagine": 3,
@@ -388,7 +388,7 @@
   "min_dd25_operai": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabelle-operai-2025-2029",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 4627205,
    "sha256": "b201fcb9a8faa158eb1d76745d5c85aeb3e78df4f42c85dd4af9eecd9bd3d0ca",
    "pagine": 248,
@@ -402,7 +402,7 @@
   "min_dd25_impiegati": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/tabelle-impiegati-2025-2029",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 4595269,
    "sha256": "a124e6f5e9ff9a9cb34b40d33c33d8ad15747a0677166273dc73a846b9351c0e",
    "pagine": 248,
@@ -417,7 +417,7 @@
    "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2025%2F81998ca2-e5ea-4f3b-ba0e-9c0464b723d7%2F20904.pdf",
    "nome_file": "20904.pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 442476,
    "sha256": "8f40d0cf7097274493e8baba4949ccc3aa6e4aff1756caf6eb84fa5a3d1c4e61",
    "pagine": 5,
@@ -436,7 +436,7 @@
    "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2025%2F35fb7a8b-fbde-4446-9dba-b20cf304e3c6%2F20903.pdf",
    "nome_file": "20903.pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 622123,
    "sha256": "c48ac1d26759f53553270b626d7acddcb35621707554d8a7e7306f48bf29976d",
    "pagine": 14,
@@ -454,7 +454,7 @@
    "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2011%2F%2F18857.pdf",
    "nome_file": "18857.pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 756131,
    "sha256": "e4be4aff27e6bd44f3d9bda9aa4ffceb42e2f80ba9af639cec99cdc42676e8f7",
    "pagine": 92,
@@ -472,7 +472,7 @@
    "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2025%2F720660c8-a432-4c32-8a2b-ee2ad03f02d8%2F20822.pdf",
    "nome_file": "20822.pdf",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 4585164,
    "sha256": "605e895b721adb4b01b1149f2242b86924eb8ac4f8efd54b8a34d86f55e21bb1",
    "pagine": 137,
@@ -491,7 +491,7 @@
   "min_dd135": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-135-del-19",
    "http": 200,
-   "letto_il": "2026-11-12",
+   "letto_il": "2026-12-10",
    "byte": 1557662,
    "sha256": "91858281e9567597b56506c663222e985f2387b607e7e257e5cf23dc60b3b9b5",
    "pagine": 27,
@@ -506,22 +506,22 @@
   "pagina_metalm": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita/rapporti-di-lavoro-e-relazioni-industriali/focus-on/Analisi-economiche-costo-lavoro/Pagine/Settore-metalmeccanico-industria",
    "http": 200,
-   "letto_il": "2026-11-12"
+   "letto_il": "2026-12-10"
   },
   "pagina_pulizia": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita/rapporti-di-lavoro-e-relazioni-industriali/focus-on/Analisi-economiche-costo-lavoro/Pagine/Settore-pulizia-e-multiservizi",
    "http": 200,
-   "letto_il": "2026-11-12"
+   "letto_il": "2026-12-10"
   },
   "pagina_logistica": {
    "url": "https://www.lavoro.gov.it/temi-e-priorita/rapporti-di-lavoro-e-relazioni-industriali/focus/settore-della-logistica-trasporto-merci-spedizione",
    "http": 200,
-   "letto_il": "2026-11-12"
+   "letto_il": "2026-12-10"
   },
   "cnel_archivio": {
    "url": "https://www.cnel.it/Archivio-Contratti",
    "http": 200,
-   "letto_il": "2026-11-12"
+   "letto_il": "2026-12-10"
   }
  }
 }

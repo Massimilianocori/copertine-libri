@@ -6,7 +6,7 @@
    "titolo": "Payroll tax rates and thresholds (all states and territories)",
    "chi": "Australian Revenue Offices (payrolltax.gov.au)",
    "cerca": [
-    "Last updated on: 28/10/2026",
+    "Last updated on: 30/11/2026",
     "6.75% more than $1.75 million but not more than $20 million",
     "8.75% more than $150 million",
     "Annual $1 750 000",
@@ -297,7 +297,7 @@
    "titolo": "Register for payroll tax",
    "chi": "Queensland Revenue Office",
    "cerca": [
-    "You must register within 7 days of the first month that your Australian wages (or your group’s Australian wages) exceed $25,000 a week"
+    "You must register within 7 days of the first month that your or your group’s Australian wages exceed $25,000 a week"
    ]
   },
   "qld_grouping": {
@@ -752,12 +752,12 @@
  "fonti": {
   "portal_rates": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "fa9e3ac09111747e55250c7e0388fa87febba198638cedccc9f28291d448c4b5",
-   "byte": 33629,
-   "aggiornata": "Last updated on: 28/10/2026",
+   "letto_il": "2026-12-10",
+   "sha256": "342c7c3ac8befd9da4eb06c4414b4fb95fc3587495110b8eb5453ff555ec7cd1",
+   "byte": 33900,
+   "aggiornata": "Last updated on: 30/11/2026",
    "trovate": {
-    "Last updated on: 28/10/2026": true,
+    "Last updated on: 30/11/2026": true,
     "6.75% more than $1.75 million but not more than $20 million": true,
     "8.75% more than $150 million": true,
     "Annual $1 750 000": true,
@@ -780,7 +780,7 @@
   },
   "portal_lodging": {
    "http": 200,
-   "letto_il": "2026-12-05",
+   "letto_il": "2026-12-10",
    "sha256": "7721e019354613317e08db627569f31353b5f05c7470785d4a6d56df2fb76e86",
    "byte": 47594,
    "aggiornata": "Last updated on: 29/11/2026",
@@ -793,7 +793,7 @@
   },
   "portal_registration": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "cad7ddf41e084f462b0b270cdd2916c44fa9a7c02f0d33b6967dc8a3468e3fe2",
    "byte": 47849,
    "aggiornata": "Last updated on: 10/07/2024",
@@ -816,7 +816,9 @@
     "2025-26 threshold $360,000": true,
     "$400,000 x (184 ÷ 365) = $201,643.84": true,
     "1 July 2022 – 30 June 2023 $1,200,000 5.45%": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "nsw_interstate": {
    "http": 200,
@@ -826,7 +828,9 @@
    "trovate": {
     "$400,000 = ($1,000,000 ÷ $3,000,000) x $1,200,000": true,
     "Your annual tax-free threshold would currently be $960,000": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "nsw_keydates": {
    "http": 200,
@@ -838,7 +842,9 @@
     "July monthly return 7 August 2026": true,
     "December monthly return 14 January 2027": true,
     "2027 Annual return 28 July 2027": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "nsw_register": {
    "http": 200,
@@ -848,7 +854,9 @@
    "aggiornata": "Last updated: 01 June 2026",
    "trovate": {
     "register for payroll tax within 7 days after the month when your total Australian wages go above the monthly threshold": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "nsw_grouping": {
    "http": 200,
@@ -857,20 +865,24 @@
    "byte": 66771,
    "trovate": {
     "group": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "nsw_calc": {
    "http": 200,
    "letto_il": "2026-11-11",
    "sha256": "9f6af70db584d2fce1a73cebecc178177b193d71e421b2fc833ce509ec88c65b",
    "byte": 9616,
-   "trovate": {}
+   "trovate": {},
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "vic_rates": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "cb398ec378d205e3a293fc5732ab7b30a114592f2522667379fe0060a8ffedb2",
-   "byte": 435955,
+   "letto_il": "2026-12-10",
+   "sha256": "051789ce14e0736208fec8c8b939dfa9707e8df0cc4ec429793c5ccffd0271d3",
+   "byte": 434415,
    "aggiornata": "Updated: 29 September 2026",
    "trovate": {
     "From 1 July 2025 onward $1,000,000 $83,333 4.85% 1.2125% for regional Victorian employers": true,
@@ -883,7 +895,7 @@
   },
   "vic_csv": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "95ac35e76868c455cd395da6debbce24a12d51a495993c158427414687bd827e",
    "byte": 183,
    "trovate": {
@@ -892,9 +904,9 @@
   },
   "vic_phase": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "e2349b3e77386d5b09e76147bdcae6bfd973707ac669024a7752fa55a51c5940",
-   "byte": 435886,
+   "letto_il": "2026-12-10",
+   "sha256": "69b87e9abd7e59a322fda460029f8443cd56e50c1416e2244c8bdba89a06f025",
+   "byte": 434816,
    "aggiornata": "Updated: 22 October 2026",
    "trovate": {
     "50% from the 2025-26 financial year onwards": true,
@@ -905,9 +917,9 @@
   },
   "vic_regional": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "1c10eaae963fc1d69b6a78b53c59b35c84e06ae6c26f4f8d10ecfeca62247b18",
-   "byte": 437249,
+   "letto_il": "2026-12-10",
+   "sha256": "78ac03c771b7c7fb74b5864a8abffa72ab44f3db8555a76d03719537a55f6ae4",
+   "byte": 436489,
    "aggiornata": "Updated: 22 October 2026",
    "trovate": {
     "the regional employer rate of payroll tax is 1.2125%": true,
@@ -916,9 +928,9 @@
   },
   "vic_surcharges": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "a15745e69f4833bf751d98bdef49a38b87f469188dcdbf742fdeefe36c67ec09",
-   "byte": 438856,
+   "letto_il": "2026-12-10",
+   "sha256": "53d68c1d1bb66b91d82efbdc26c739a3ad74c68c3a64cffe13722562343bb379",
+   "byte": 438096,
    "aggiornata": "Updated: 22 October 2026",
    "trovate": {
     "Over $10 million 0.5% 0.5% 1%": true,
@@ -930,9 +942,9 @@
   },
   "vic_hist": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "22f22bf57b3a1c0dd8685492942492da91e65f3ceb1920973a8368d0be2b08e2",
-   "byte": 434689,
+   "letto_il": "2026-12-10",
+   "sha256": "98a48d7b08e1db74c484ce22c6d433d195edf762a3ebfdd37b4d9e4a1fab49bb",
+   "byte": 433929,
    "aggiornata": "Updated: 29 September 2026",
    "trovate": {
     "1 July 2024 to 30 June 2025 900,000 75,000 4.85 1.2125 (regional)": true,
@@ -941,9 +953,9 @@
   },
   "vic_grouping": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "adf9a507666b5d8b81b47e3193a460d3c46849c6d15ae0003bff6e496b862404",
-   "byte": 450986,
+   "letto_il": "2026-12-10",
+   "sha256": "ea6af25d58470e3c61ec13d3dec100b732b7b0b8e6c38cbbe37567f7feb4a84f",
+   "byte": 449916,
    "aggiornata": "Updated: 22 October 2026",
    "trovate": {
     "Businesses may be grouped for payroll tax if they share ownership, control or employees": true
@@ -951,9 +963,9 @@
   },
   "vic_monthly": {
    "http": 200,
-   "letto_il": "2026-12-05",
+   "letto_il": "2026-12-10",
    "sha256": "169b6cabe2ead94a9939a83fc08476bd2aaf9f81e7a37e38b6af526ae648099f",
-   "byte": 432313,
+   "byte": 432331,
    "aggiornata": "Updated: 22 October 2026",
    "trovate": {
     "you must pay by the 7th of the next month": true,
@@ -962,9 +974,9 @@
   },
   "vic_annual": {
    "http": 200,
-   "letto_il": "2026-12-05",
+   "letto_il": "2026-12-10",
    "sha256": "d566bedb35aaab3eea6ac6fb973c25492505c7be783302795ff007b057f40e45",
-   "byte": 439192,
+   "byte": 439268,
    "aggiornata": "Updated: 22 October 2026",
    "trovate": {
     "You must lodge and pay your annual return by 21 July": true
@@ -972,9 +984,9 @@
   },
   "vic_register": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "369b555d8c9ca94bd93302c95f6ad275ce79ac892f67acfd5e4f2e290b6ceb49",
-   "byte": 434232,
+   "letto_il": "2026-12-10",
+   "sha256": "81e546e1749c6cb6b9d1677fcea32fe3abe9c126266b0e1665acd107e7dbb629",
+   "byte": 433472,
    "aggiornata": "Updated: 4 November 2026",
    "trovate": {
     "You must register for payroll tax if you pay wages in Victoria": true
@@ -982,9 +994,9 @@
   },
   "qld_rates": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "3a272246fab3d17061f7ba839dbf296ae1e1a340463256b0a716429af069b242",
-   "byte": 98090,
+   "letto_il": "2026-12-10",
+   "sha256": "61372a0fe899118f0e8b272d5a6024da2197788499cfd44f7fc7304605eb7609",
+   "byte": 98067,
    "aggiornata": "Last updated: 17 July 2024",
    "trovate": {
     "4.75% for employers or groups of employers who pay $6.5 million or less in Australian taxable wages": true,
@@ -995,9 +1007,9 @@
   },
   "qld_deductions": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "34809b7ce8bc598b979375a7de628b2cf7444b59c47a3454e9add11f82fb3cca",
-   "byte": 113805,
+   "letto_il": "2026-12-10",
+   "sha256": "988636916b47ac4b8ca8f4cf3ecf5c7060d6185d56541f8ef50714d645ab12f6",
+   "byte": 113774,
    "aggiornata": "Last updated: 17 September 2025",
    "trovate": {
     "the deduction reduces by $1 for every $7 of taxable wages over this amount": true,
@@ -1008,17 +1020,17 @@
   },
   "qld_deduction_example": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "a8670b7f20947583736a6a87d77c8ae6d553ad1813a97e2560472ab8daa6186c",
    "byte": 21694,
    "trovate": {}
   },
   "qld_regional": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "8397a846c0f712fe5dc05490b84d145b58d22c1a37a19edd2c8a409aa8b7c69a",
-   "byte": 104614,
-   "aggiornata": "Last updated: 11 November 2026",
+   "letto_il": "2026-12-10",
+   "sha256": "755257bd22e6fe80fb21b6a01a9e6a83d3f53a1ceb4f5e7e12424f6809ae8a7d",
+   "byte": 105377,
+   "aggiornata": "Last updated: 20 November 2026",
    "trovate": {
     "3.75% for employers or groups of employers who pay $6.5 million or less": true,
     "The discount does not apply for employers who pay more than $350 million": true,
@@ -1028,9 +1040,9 @@
   },
   "qld_mhl": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "694b4be796d3d8423ce291e636d62a8aeeb3ec7a93a6f1c9f54af1fd9679a58b",
-   "byte": 133063,
+   "letto_il": "2026-12-10",
+   "sha256": "eecf6ed400581ce513eb8a1e25b5a6621ab8f137ebf41d2fcc99174005e806cb",
+   "byte": 133044,
    "aggiornata": "Last updated: 11 August 2026",
    "trovate": {
     "$255,000 + $60,000 = $315,000": true,
@@ -1041,9 +1053,9 @@
   },
   "qld_calcs": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "689cb491858ca503e4a7d1a86b43ae7818e2d3879bb5521287baf52111518c35",
-   "byte": 99036,
+   "letto_il": "2026-12-10",
+   "sha256": "cd41b62961549212340b2e0ad2e3865fc6edfa4c534248d23547e1dd8ce30f0a",
+   "byte": 99015,
    "aggiornata": "Last updated: 3 July 2026",
    "trovate": {
     "(Total Queensland taxable wages – Deduction) × Payroll tax rate = Payroll tax liability": true
@@ -1051,9 +1063,9 @@
   },
   "qld_due": {
    "http": 200,
-   "letto_il": "2026-12-05",
-   "sha256": "28ca8d7f232656dfa733c7f1bae6a74fece43736bf372761deac86ab386d2658",
-   "byte": 100945,
+   "letto_il": "2026-12-10",
+   "sha256": "96d17b82e399e4ced67a8d317ef6f77fd134b7fe74940c1af2f7ba13a101067d",
+   "byte": 100931,
    "aggiornata": "Last updated: 5 August 2026",
    "trovate": {
     "7 August 2026 July 2026 monthly periodic": true,
@@ -1065,27 +1077,27 @@
   },
   "qld_register": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "c3948e85877ae49ac1573c9b5d36e52cddc4b94f3a5f4d01951753f980164663",
-   "byte": 115167,
-   "aggiornata": "Last updated: 15 April 2026",
+   "letto_il": "2026-12-10",
+   "sha256": "0a16dabac3ec4c84e274a4805e429196a9f4afdeb3bfb6949d52d6e94d03bb41",
+   "byte": 115210,
+   "aggiornata": "Last updated: 3 December 2026",
    "trovate": {
-    "You must register within 7 days of the first month that your Australian wages (or your group’s Australian wages) exceed $25,000 a week": true
+    "You must register within 7 days of the first month that your or your group’s Australian wages exceed $25,000 a week": true
    }
   },
   "qld_grouping": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "049811a8ef2ee3a8f9b40b71b3db52984f954d847b2145a7e5aef4c30e533efe",
-   "byte": 104540,
+   "letto_il": "2026-12-10",
+   "sha256": "cb95c1946ba5a5b8159c3ff329f50ef5838d2b7314cf50dd00e96699bf708a24",
+   "byte": 104417,
    "trovate": {
     "group": true
    }
   },
   "qld_amnesty": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "902a1149a0463aebe1bba96af155b0e7766580cecab62e801c63cf2630d37905",
+   "letto_il": "2026-12-10",
+   "sha256": "f9a9f40340b5ec39d12b1ce38ff782c618ea45b09d9e3d15050181e6fc0ea89b",
    "byte": 93845,
    "trovate": {
     "The amnesty period will last up until 31 December 2026": true
@@ -1093,7 +1105,7 @@
   },
   "qld_act": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "59ca016603ec7122d14c8ba7b9a45886c85d141b06350ba25376fa85e7c81fca",
    "byte": 1053459,
    "trovate": {
@@ -1104,16 +1116,16 @@
   },
   "qld_act_formula": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "86d3cd14a84b82a4fe271bcda92ca097a1c3209e0eb8abafa1d6d85600f117e5",
    "byte": 4589,
    "trovate": {}
   },
   "wa_calc": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "f030d30d4e1ef6fd81f93a6e234ae16b1f7c06a5692690d86e306168c209e77b",
-   "byte": 95736,
+   "letto_il": "2026-12-10",
+   "sha256": "d0531b170f29725eb3ce116ebf1d24c9ca1a04719ae0a65f58ace05348c15d61",
+   "byte": 108074,
    "aggiornata": "Last updated: 2 June 2026",
    "trovate": {
     "The payroll tax rate is 5.5% on the taxable wages paid by employers or groups of employers": true,
@@ -1126,9 +1138,9 @@
   },
   "wa_interstate": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "3042a2e123bfcd5dd6275db224adf677dbf69b236e891f0b4fbfdd1d15087446",
-   "byte": 83843,
+   "letto_il": "2026-12-10",
+   "sha256": "5ee3cae9ed0485ed98f7bae2deb6b38f317ba549769ee46b50560334fa2059a0",
+   "byte": 96058,
    "aggiornata": "Last updated: 2 June 2026",
    "trovate": {
     "$538,462 x 0.25 = $134,616": true,
@@ -1137,9 +1149,9 @@
   },
   "wa_local": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "356704e89e255eda301449cf29bd722a5c33e0b9bd801536dab274cb0d983354",
-   "byte": 84304,
+   "letto_il": "2026-12-10",
+   "sha256": "9c48a2086175f4ac1c7318b9fa1c7b8ed0ab5078c977f844509cc263045d068b",
+   "byte": 96509,
    "aggiornata": "Last updated: 2 June 2026",
    "trovate": {
     "$230,769 x 5.5% = $12,692.30": true
@@ -1147,9 +1159,9 @@
   },
   "wa_returns": {
    "http": 200,
-   "letto_il": "2026-12-05",
-   "sha256": "025e2ec207c16b7980746ec2cb0de259dde00d11cc5818a865f7b8a7b30e8745",
-   "byte": 98244,
+   "letto_il": "2026-12-10",
+   "sha256": "5d297a2d638894232d48d8bf24f69cfabc3740a74c70ffcdd464c2c44c382671",
+   "byte": 98560,
    "aggiornata": "Last updated: 14 March 2026",
    "trovate": {
     "The due date for lodging a return is the 7th day of the month immediately following the end of the period to which the return relates": true,
@@ -1159,9 +1171,9 @@
   },
   "wa_register": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "287957f26dca0852a79eb101110eaeb9938402481c6039884508bd0bf05062ed",
-   "byte": 87236,
+   "letto_il": "2026-12-10",
+   "sha256": "ce2c3bc3005e476558cd4cc96a7b5e0d0bf8689999e5e08bd20a6d9297df039a",
+   "byte": 99508,
    "aggiornata": "Last updated: 14 March 2026",
    "trovate": {
     "Register within seven days after the end of the month in which": true
@@ -1169,9 +1181,9 @@
   },
   "wa_grouping": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "441a917cd4476818bbca03b0f8954e74172a5b261bb8c0d96e94164a47fdf119",
-   "byte": 95330,
+   "letto_il": "2026-12-10",
+   "sha256": "15b0764d53dcf493c1232200105c1bd4db9228d60080d05ccf19472cb845fd1d",
+   "byte": 107594,
    "aggiornata": "Last updated: 14 March 2026",
    "trovate": {
     "group": true
@@ -1179,7 +1191,7 @@
   },
   "wa_act": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "9af5f84075c05ff9e40ab6392fb284b348f24cbb3441acde5e4fb9bfdd4f8e6a",
    "byte": 816112,
    "trovate": {
@@ -1193,7 +1205,9 @@
    "letto_il": "2026-11-11",
    "sha256": "92ecab05e670486798f04030ea57d5189e0d806dbc9a6d0ed049a0e66e12d92f",
    "byte": 6920,
-   "trovate": {}
+   "trovate": {},
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_rates": {
    "http": 200,
@@ -1204,7 +1218,9 @@
     "from 1 January 2019 nil variable from 0% to 4.95% 4.95%": true,
     "from 1 January 2019 $1,500,000 per annum (equivalent to $28,846 per week or $125,000 per month)": true,
     "from 1 July 2009 $600,000 $50,000": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_how": {
    "http": 200,
@@ -1214,7 +1230,9 @@
    "trovate": {
     "X 365 = Annualised wages of $1,729,857": true,
     "the employer would be eligible to claim an annual deduction entitlement of $200,000 in South Australia": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_table": {
    "http": 200,
@@ -1224,7 +1242,9 @@
    "trovate": {
     "Payroll Tax Rate Table - from 1 January 2019": true,
     "Rates provided in this table are an indication only": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_act": {
    "http": 200,
@@ -1236,7 +1256,9 @@
     "TA or threshold amount is $1 500 000": true,
     "R is 4.95%": true,
     "more than $1 700 000, R is 4.95%": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_returns": {
    "http": 200,
@@ -1246,7 +1268,9 @@
    "trovate": {
     "The due date for completion and lodgement of the annual reconciliation return is 28 July": true,
     "Annual Reconciliation 2026-27 Wednesday 28 July 2027": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_register": {
    "http": 200,
@@ -1255,7 +1279,9 @@
    "byte": 154993,
    "trovate": {
     "the weekly payroll tax threshold is $28,846": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_grouping": {
    "http": 200,
@@ -1264,7 +1290,9 @@
    "byte": 150342,
    "trovate": {
     "group": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_nexus": {
    "http": 200,
@@ -1273,20 +1301,24 @@
    "byte": 145544,
    "trovate": {
     "nexus": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "sa_calculator": {
    "http": 200,
    "letto_il": "2026-11-11",
    "sha256": "41f3ae9eb3738b309c186f3c88f75d16fc44989c38c22a7e919e3ba7cb1fd9e8",
    "byte": 17552,
-   "trovate": {}
+   "trovate": {},
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 403"
   },
   "tas_rates": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "b31caee8250bfdd5c93c58fa6d865a6730b56c2d30fa01067903838e9b015a54",
-   "byte": 108078,
+   "letto_il": "2026-12-10",
+   "sha256": "7d8f8b2e0eaa20ef7a37f91716d1e01c224dad8ea5528a20db9ebad25415c9a0",
+   "byte": 106704,
    "aggiornata": "Last published on: 29/06/2026",
    "trovate": {
     "0 to 1 250 000 0 1 250 001 to 2 000 000 4 2 000 001 and above 6.1": true,
@@ -1295,7 +1327,7 @@
   },
   "tas_guide": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "55dc4df0585117a8cf85599d0a6c5553ea4396d468cb434a44f6f965747babb8",
    "byte": 340439,
    "trovate": {
@@ -1310,8 +1342,8 @@
   },
   "tas_act": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "822c85b34fbc5209a627ad8f1871bec37692ebb98e647feec68e97d2cf3c40ed",
+   "letto_il": "2026-12-10",
+   "sha256": "d1bfea0fa25588bfead8f54fa987edcaf79dd63528f0c9e5247d33da6135cb09",
    "byte": 327848,
    "trovate": {
     "R 1 is 4%": true,
@@ -1322,16 +1354,16 @@
   },
   "tas_act_formula": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "7f7108c579b0dcd2986916512b1e0947ff4e1eda72a73849a815ff610fdcbb7a",
    "byte": 5241,
    "trovate": {}
   },
   "tas_lodge": {
    "http": 200,
-   "letto_il": "2026-12-05",
-   "sha256": "fdb9e760d2966b781ec2f0ba0569bfa7d560662110955d2ed6359b8c9d40630e",
-   "byte": 68434,
+   "letto_il": "2026-12-10",
+   "sha256": "d4b0297eaeebc77209701c6b6f1c8735f0bdcf646fb671175213ddb4de60e5d9",
+   "byte": 68442,
    "aggiornata": "Last published on: 18/07/2023",
    "trovate": {
     "Returns must be lodged by the 7th of the month following": true,
@@ -1340,9 +1372,9 @@
   },
   "tas_register": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "3b9c5cb2765d582b0b07c128da2f5f433740e6ad7e03fe1f387063f81ce3480b",
-   "byte": 76214,
+   "letto_il": "2026-12-10",
+   "sha256": "ab8fb6002101da5a2aa1d643382acc0595c8832e798cd740e72f7c87a69002f6",
+   "byte": 74816,
    "aggiornata": "Last published on: 28/08/2025",
    "trovate": {
     "$24 038.00 per week during a month": true
@@ -1350,9 +1382,9 @@
   },
   "tas_grouping": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "16bfb3bb24bcf4011c42d112fcfecdc45c8e94d3fd74756f35d3f245d93db3fc",
-   "byte": 93626,
+   "letto_il": "2026-12-10",
+   "sha256": "0777f087a53141ee54d258aabf7897cde403853d2485a23cca1d01c3f19775d4",
+   "byte": 92228,
    "aggiornata": "Last published on: 29/08/2024",
    "trovate": {
     "group": true
@@ -1360,9 +1392,9 @@
   },
   "tas_calculator": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "4e80dc7f713935ce099a5d1d0481e1ee63d857aa8cda6734810b55c66f514ba1",
-   "byte": 50533,
+   "letto_il": "2026-12-10",
+   "sha256": "8f3ca94ae6fff38c4826dd25bdad711cf13b1c57be8ab7e0a5d6adfbb117fc0f",
+   "byte": 50532,
    "trovate": {}
   },
   "act_det2026": {
@@ -1379,7 +1411,9 @@
     "more than $100 million but not more than $150 million 7.85 per cent": true,
     "more than $150 million 8.75 per cent": true,
     "capped at 6.85 per cent": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 999"
   },
   "act_act": {
    "http": 200,
@@ -1389,7 +1423,9 @@
    "trovate": {
     "TA (or threshold amount) means the amount determined under the Taxation Administration Act 1999, section 139 for this schedule": true,
     "within 28 days after the end of June": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 999"
   },
   "act_det2025": {
    "http": 200,
@@ -1399,7 +1435,9 @@
    "trovate": {
     "The annual threshold amount for the purposes of schedule 1 of the Act is $2 000 000": true,
     "more than $100 million 6.85 per cent 1.00 per cent": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 999"
   },
   "act_det2024": {
    "http": 200,
@@ -1408,7 +1446,9 @@
    "byte": 186173,
    "trovate": {
     "more than $100 million 6.85 per cent 0.50 per cent": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 999"
   },
   "act_det2016": {
    "http": 200,
@@ -1418,11 +1458,13 @@
    "trovate": {
     "is $2 000 000": true,
     "6.85%": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 999"
   },
   "act_revenue": {
    "http": 403,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "motivo": "answers 403 (Cloudflare check) to our server; figures taken from the joint portal and the ACT legislation register"
   },
   "nt_act": {
@@ -1439,16 +1481,18 @@
     "AD or annual deduction means": true,
     "within 21 days after the end of the month": true,
     "within 21 days after the end of each month (except June)": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 200, 230 byte"
   },
   "nt_treasury": {
    "http": 403,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "motivo": "answers 403 (Cloudflare check) to our server; figures taken from the joint portal and the Payroll Tax Act 2009"
   },
   "payday_act": {
    "http": 200,
-   "letto_il": "2026-12-07",
+   "letto_il": "2026-12-10",
    "sha256": "062c783478f0e8d1f37f4155df3eefdf976002520b2e6498d49103fa04d05eb2",
    "byte": 300579,
    "trovate": {
@@ -1473,7 +1517,7 @@
   },
   "ato_payday": {
    "http": 403,
-   "letto_il": "2026-12-07",
+   "letto_il": "2026-12-10",
    "motivo": "answers 403 to our server; what we write comes from the Act itself"
   },
   "act_es2026": {
@@ -1484,11 +1528,13 @@
    "trovate": {
     "Payroll tax is collected monthly, but it is an annual tax based on Australia-wide wages": true,
     "From 1 July 2026 the payroll tax surcharge, that applied for larger employers, has been incorporated into the general rate": true
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-10",
+   "ultimo_errore": "HTTP 999"
   },
   "vic_act": {
    "http": 200,
-   "letto_il": "2026-11-11",
+   "letto_il": "2026-12-10",
    "sha256": "9c4932947ed30496f860449f333b66bd4e182e801a1a1e3bdce7ca9b1c81a9e3",
    "byte": 1046012,
    "trovate": {
@@ -1501,9 +1547,9 @@
   },
   "qld_hoola": {
    "http": 200,
-   "letto_il": "2026-11-11",
-   "sha256": "0a76e37bb4cd2be06e59c2e00044e11440a0149f4f48513484ce75ec3c4f0791",
-   "byte": 96527,
+   "letto_il": "2026-12-10",
+   "sha256": "b02442ae07af07295dbb0fa2de8d590d3e298ad0484e89ce56acded098faa0ad",
+   "byte": 96491,
    "trovate": {
     "The Home Ownership and Other Legislation Amendment Act 2026 received Royal Assent on 22 October 2026": true,
     "Payroll Tax Act 1971 Confirms that the Commissioner of State Revenue may exclude a set of persons from a group": true
@@ -1511,7 +1557,7 @@
   },
   "portal_about": {
    "http": 200,
-   "letto_il": "2026-11-13",
+   "letto_il": "2026-12-10",
    "sha256": "e3f17438ed8d72b42e64973a126ba0eeab60bc2b7b753300cc158744fc0a5718",
    "byte": 16124,
    "trovate": {
@@ -1522,7 +1568,7 @@
   },
   "super_rate_now": {
    "http": 200,
-   "letto_il": "2026-12-07",
+   "letto_il": "2026-12-10",
    "sha256": "e014abe6d3569e09b6d9ea87cbf99a0ccd13145ec852f1eb35a9e2086acb471c",
    "byte": 732362,
    "trovate": {
@@ -1538,7 +1584,7 @@
   },
   "super_rate_table": {
    "http": 200,
-   "letto_il": "2026-12-07",
+   "letto_il": "2026-12-10",
    "sha256": "e0a49c4d889d872659784da3d28b78a25bdd4c48f0bc9cf46c2c02d6cf4060e0",
    "byte": 772426,
    "trovate": {
@@ -1552,7 +1598,7 @@
   },
   "super_rate_2012": {
    "http": 200,
-   "letto_il": "2026-12-07",
+   "letto_il": "2026-12-10",
    "sha256": "4601fb360e0d8d154cd7bbc55cbb2c7331d8bf96daba77ef73e50030d15f0965",
    "byte": 787519,
    "trovate": {
@@ -1564,7 +1610,7 @@
   },
   "super_rate_1992": {
    "http": 200,
-   "letto_il": "2026-12-07",
+   "letto_il": "2026-12-10",
    "sha256": "be310680cc7f782ad7c123361d9d2f3071bec3ef7ac0308cd68db24bb458623e",
    "byte": 244343,
    "trovate": {

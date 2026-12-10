@@ -1,9 +1,9 @@
 {
  "fonte": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/open-data?type=ARCHIVIO_CORRENTE",
- "letto_il": "2026-11-12",
+ "letto_il": "2026-12-10",
  "http": 200,
- "sha256": "646f882fd1b2692aa99cc4867182502123af8f8e23a3a0cb104bcc363e84cab3",
- "accordi_totali": 2330,
+ "sha256": "4730a926e544b63942dd8ee7ef0c15d84f96b9246cbaf41885685850027560a1",
+ "accordi_totali": 2332,
  "ultimo_deposito_archivio": "2026-11-06",
  "codici": {
   "H501": {

@@ -35,7 +35,7 @@ FONTI = {
     "portal_rates": {
         "url": "https://www.payrolltax.gov.au/resources",
         "titolo": "Payroll tax rates and thresholds (all states and territories)", "chi": "Australian Revenue Offices (payrolltax.gov.au)",
-        "cerca": ["Last updated on: 28/10/2026", "6.75% more than $1.75 million but not more than $20 million",
+        "cerca": ["Last updated on: 30/11/2026", "6.75% more than $1.75 million but not more than $20 million",
                   "8.75% more than $150 million", "Annual $1 750 000", "Monthly $145 833.33", "New South Wales 5.45% Annual $1 200 000",
                   "higher payroll tax rate of 6.5% for employers", "Annual $2 500 000 Monthly $208 333",
                   "4.75% $6 500 000 or less 4.95% more than $6 500 000", "1% discount on the rate until 30 June 2030",
@@ -159,7 +159,7 @@ FONTI = {
                   "If a due date is on a weekend or a public holiday, the due date is the next business day"]},
     "qld_register": {
         "url": "https://qro.qld.gov.au/payroll-tax/register/", "titolo": "Register for payroll tax", "chi": "Queensland Revenue Office",
-        "cerca": ["You must register within 7 days of the first month that your Australian wages (or your group’s Australian wages) exceed $25,000 a week"]},
+        "cerca": ["You must register within 7 days of the first month that your or your group’s Australian wages exceed $25,000 a week"]},
     "qld_grouping": {
         "url": "https://qro.qld.gov.au/payroll-tax/liability/grouping/", "titolo": "Grouping", "chi": "Queensland Revenue Office", "cerca": ["group"]},
     "qld_amnesty": {
@@ -432,6 +432,12 @@ def main(ids):
         if ids and fid not in ids:
             continue
         es = controlla(fid, f)
+        prima = esiti.get(fid) or {}
+        fallita = not f.get("non_letta") and (es["http"] != 200 or (es.get("byte") or 0) < 5000)
+        if fallita and prima.get("http") == 200 and (prima.get("byte") or 0) >= 5000:
+            # 10/12/2026: una lettura fallita (errore di rete, 403, pagina quasi vuota) non cancella l'ultima lettura buona
+            es = dict(prima, ultimo_tentativo_fallito=es["letto_il"],
+                      ultimo_errore=es.get("motivo") or f"HTTP {es['http']}, {es.get('byte')} byte")
         esiti[fid] = es
         mancano = [c for c, ok in es.get("trovate", {}).items() if not ok]
         print(f"{fid:24} {es['http']} {es.get('aggiornata', '')} {'MANCANO: ' + str(mancano) if mancano else ''}")
