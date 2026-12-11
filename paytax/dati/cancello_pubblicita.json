@@ -11,7 +11,7 @@
    "adsense": true
   },
   "act/index.html": {
-   "parole_proprie": 553,
+   "parole_proprie": 560,
    "adsense": true
   },
   "calculator/index.html": {
@@ -23,7 +23,7 @@
    "adsense": false
   },
   "due-dates/index.html": {
-   "parole_proprie": 874,
+   "parole_proprie": 873,
    "adsense": true
   },
   "grouping/index.html": {
@@ -31,23 +31,47 @@
    "adsense": true
   },
   "how-we-check/index.html": {
-   "parole_proprie": 994,
+   "parole_proprie": 1100,
    "adsense": true
   },
   "index.html": {
-   "parole_proprie": 970,
+   "parole_proprie": 1010,
    "adsense": true
   },
   "interstate-wages/index.html": {
    "parole_proprie": 639,
    "adsense": true
   },
+  "long-service-leave/index.html": {
+   "parole_proprie": 2303,
+   "adsense": true
+  },
+  "long-service-leave/nsw/index.html": {
+   "parole_proprie": 1050,
+   "adsense": true
+  },
+  "long-service-leave/qld/index.html": {
+   "parole_proprie": 825,
+   "adsense": true
+  },
+  "long-service-leave/tas/index.html": {
+   "parole_proprie": 812,
+   "adsense": true
+  },
+  "long-service-leave/vic/index.html": {
+   "parole_proprie": 943,
+   "adsense": true
+  },
+  "long-service-leave/wa/index.html": {
+   "parole_proprie": 860,
+   "adsense": true
+  },
   "nsw/index.html": {
-   "parole_proprie": 502,
+   "parole_proprie": 510,
    "adsense": true
   },
   "nt/index.html": {
-   "parole_proprie": 382,
+   "parole_proprie": 388,
    "adsense": true
   },
   "over-the-threshold/index.html": {
@@ -55,7 +79,7 @@
    "adsense": true
   },
   "payday-super/index.html": {
-   "parole_proprie": 1468,
+   "parole_proprie": 1466,
    "adsense": true
   },
   "privacy/index.html": {
@@ -63,7 +87,7 @@
    "adsense": false
   },
   "qld/index.html": {
-   "parole_proprie": 757,
+   "parole_proprie": 767,
    "adsense": true
   },
   "regional-rates/index.html": {
@@ -71,27 +95,27 @@
    "adsense": true
   },
   "sa/index.html": {
-   "parole_proprie": 452,
+   "parole_proprie": 459,
    "adsense": true
   },
   "super-guarantee-rate/index.html": {
-   "parole_proprie": 1657,
+   "parole_proprie": 1655,
    "adsense": true
   },
   "tas/index.html": {
-   "parole_proprie": 484,
+   "parole_proprie": 494,
    "adsense": true
   },
   "thresholds-history/index.html": {
-   "parole_proprie": 506,
+   "parole_proprie": 505,
    "adsense": true
   },
   "vic/index.html": {
-   "parole_proprie": 919,
+   "parole_proprie": 929,
    "adsense": true
   },
   "wa/index.html": {
-   "parole_proprie": 473,
+   "parole_proprie": 484,
    "adsense": true
   },
   "what-changed-2026-27/index.html": {
