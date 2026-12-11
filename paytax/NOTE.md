@@ -329,7 +329,7 @@ ogni numero mostrato con la frase della fonte, esempi ufficiali), funzioni `lsl_
 
 **Calcolatore.** Stato + anni e mesi → settimane, solo per i 5 Stati letti. NSW, WA, TAS: 8 2/3 settimane a 10 anni, 4 1/3 ogni 5 anni in più; pro rata 8 2/3 × anni ÷ 10
 (NSW da 5 anni, WA e TAS da 7). QLD: 8,6667 a 10 anni, poi in proporzione solo dopo altri 5 anni compiuti (s 95(2) alla lettera); pagamento proporzionale da 7 anni.
-VIC: 1/60 del periodo da 7 anni; **la conversione anni → settimane (365,25 ÷ 7) è nostra** e la pagina lo dice. Non toglie il congedo già preso, non calcola la paga.
+VIC: 1/60 del periodo da 7 anni; **la conversione anni → settimane (52 l'anno, 8,67 a 10 anni e 6,07 a 7) è nostra** e la pagina lo dice. Non toglie il congedo già preso, non calcola la paga.
 
 **Controlli nuovi (`verifica.py` 6c).** Stati letti/non letti coerenti (nessuna pagina, regola o cifra per SA, ACT, NT); ogni voce di `cifre` ha la frase tra quelle trovate nella fonte
 e il numero sta nella frase; **ogni numero scritto da noi** nelle 6 pagine (fuori dalle `<q>`, dall'elenco fonti, dal calcolatore e dai blocchi `data-nostro` con i calcoli nostri),
@@ -339,10 +339,12 @@ controllate dal punto 6. `verifica_browser.js` ora visita anche le pagine di sec
 
 **Esito dell'11/12.** `genera.py` → 29 pagine + 404; `verifica.py` 0 errori (4 avvisi vecchi sulle date delle pagine payroll tax); `monetizzazione.py verifica paytax` 0 errori.
 Playwright a 390 e 1280 px sulle 6 pagine nuove, `/nsw/`, `/sa/` e home (server locale, richieste esterne bloccate): nessuno scorrimento orizzontale dopo aver tolto il «nowrap» dalle
-intestazioni delle tabelle «our calculation», nessun errore JS, calcolatore provato (VIC 7 anni 6,09; QLD 8 anni e 6 mesi 0 / 7,37; WA 17 anni 13,00 / 14,73).
+intestazioni delle tabelle «our calculation», nessun errore JS, calcolatore provato (VIC 7 anni 6,07 dopo la revisione; QLD 8 anni e 6 mesi 0 / 7,37; WA 17 anni 13,00 / 14,73).
 Parole proprie (misura del cancello AdSense, citazioni escluse): indice 2.193, NSW 1.050, VIC 963, WA 860, QLD 815, TAS 812.
 
 **Limiti e da fare.** (1) Le righe SA, ACT, NT restano senza cifre finché le fonti non si leggono: riprovare a ogni `verifica.py --rete`. (2) La pagina NSW cita la guida dell'ufficio,
 non il testo della legge. (3) QLD: la legge non dice entro quanti giorni va pagato il saldo a fine rapporto, e la pagina lo dichiara. (4) Regimi portatili, award e accordi non letti:
 le pagine rimandano. (5) Il piè di pagina e l'avviso generale parlano ancora solo di payroll tax («not tax advice»): le pagine nuove hanno in più la loro nota «not legal or workplace advice».
 (6) Serve una revisione indipendente prima di pubblicare (tema di diritto del lavoro, molte eccezioni).
+
+**Dopo la revisione indipendente (11/12, voto 8,8, 7 punti minori corretti).** (1) Victoria: 52 settimane l'anno in calcolatore, tabelle e testo (8,67 a 10 anni, 6,07 a 7), con la frase «our conversion, not a figure in the Act»; non citiamo calcolatori ufficiali perché non li abbiamo letti. (2) Fasce condizionate (`cond` in `fasce`: NSW 5-10, QLD/WA/TAS 7-10): l'etichetta diventa «Paid out only if the conditions below are met». (3) NSW: riga «months are counted as twelfths» (`note_calcolo`). (4) «1 year» / «1 month»; con `?state=sa|act|nt` il calcolatore mostra «not checked by us» con il link alla fonte. (5) QLD, redundancy: «As we read section 95(4)(c)(ii) … usually». (6) Tabella QLD: aggiunto il caso «passing of time» di s 95(4)(d). (7) Note NSW/WA/TAS: «Leave already taken is not subtracted here». `verifica.py`: la tabella passa ora dallo stesso filtro dei numeri di articolo usato per le pagine. Esito: 0 errori, monetizzazione 0 errori, indice a 390 px senza scorrimento.

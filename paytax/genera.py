@@ -1407,14 +1407,16 @@ def lsl_risultato(stato, anni):
     """Risultato del calcolatore già scritto nella pagina (stessa forma di quello del JS)."""
     res, fa = LSL.calcola(stato, anni), LSL.fascia(stato, anni)
     return (f'<div class="tot"><div class="main"><span>Leave you can take while employed</span><b>{LSL.due(res["congedo"])} weeks</b></div></div><p class="small">{h(fa["congedo"])}</p>'
-            f'<div class="tot"><div class="main"><span>Paid out if employment ends now</span><b>{LSL.due(res["fine"])} weeks</b></div></div><p class="small">{h(fa["fine"])}</p>'
-            f'<p class="small">{h(LSL_S[stato]["nome"])}, {anni} years of continuous service. Source: <a href="/long-service-leave/{stato}/">{h(LSL_S[stato]["legge"])}</a>.</p>')
+            f'<div class="tot"><div class="main"><span>{"Paid out only if the conditions below are met" if fa.get("cond") else "Paid out if employment ends now"}</span><b>{LSL.due(res["fine"])} weeks</b></div></div><p class="small">{h(fa["fine"])}</p>'
+            + (f'<p class="small">{h(LSL_D["note_calcolo"][stato])}</p>' if stato in LSL_D["note_calcolo"] else "") +
+            f'<p class="small">{h(LSL_S[stato]["nome"])}, {anni} {"year" if anni == 1 else "years"} of continuous service. Source: <a href="/long-service-leave/{stato}/">{h(LSL_S[stato]["legge"])}</a>.</p>')
 
 
 def lsl_calcolatore(stato="nsw", anni=10):
     opz = "".join(f'<option value="{s}"{" selected" if s == stato else ""}>{h(LSL_S[s]["nome"])}</option>' for s in LSL.LETTI)
     dati = {"regole": LSL.REGOLE, "settimane_anno": LSL.SETT_ANNO, "fasce": LSL_D["fasce"],
-            "nomi": {s: LSL_S[s]["nome"] for s in LSL.LETTI}, "leggi": {s: LSL_S[s]["legge"] for s in LSL.LETTI}}
+            "nomi": {s: LSL_S[s]["nome"] for s in LSL.LETTI}, "leggi": {s: LSL_S[s]["legge"] for s in LSL.LETTI}, "note": LSL_D["note_calcolo"],
+            "non_letti": {s: {"nome": LSL_S[s]["nome"], "titolo": LSL.LINK_NON_LETTI[s][0][0], "url": LSL.LINK_NON_LETTI[s][0][1]} for s in LSL.NON_LETTI}}
     formule = "".join(f'<li><a href="/long-service-leave/{s}/">{h(LSL_S[s]["nome"])}</a>: {h(LSL.FORMULE[s])}</li>' for s in LSL.LETTI)
     return f"""<section class="card calc" id="lsl-calc" aria-labelledby="lsl-calc-h">
 <div class="calc-h"><h2 id="lsl-calc-h">{ico("calc")}Long service leave calculator</h2><span class="pill">weeks, not dollars</span></div>
@@ -1442,7 +1444,7 @@ def lsl_tabella_nostra(s):
     for a in (5, 7, 10, 12, 15, 20):
         r = LSL.calcola(s, a)
         righe += f'<tr><td>{a} years</td><td class="n">{LSL.due(r["congedo"])}</td><td class="n">{LSL.due(r["fine"])}</td></tr>'
-    nota = {"vic": " Victoria: years are turned into weeks at 365.25 ÷ 7 weeks a year, which is our conversion, not a figure in the Act.",
+    nota = {"vic": " Victoria: years are turned into weeks at 52 weeks a year, which is our conversion, not a figure in the Act.",
             "qld": " Queensland: after 10 years the second column moves only once a further 5 years are completed, as section 95(2) is written."}.get(s, "")
     return (f'<div class="esempio" data-nostro style="overflow-x:auto"><p><strong>{h(LSL_S[s]["nome"])}: weeks at common lengths of service</strong> <span class="etich">our calculation</span></p>'
             '<table class="dati"><thead><tr><th scope="col">Continuous service</th><th scope="col" style="text-align:right">Leave you can take (weeks)</th>'
@@ -1501,7 +1503,7 @@ def lsl_indice():
             corpo += ('<div class="esempio" data-nostro style="overflow-x:auto"><p><strong>At exactly 7 years of continuous service</strong> <span class="etich">our calculation</span></p>'
                       '<table class="dati"><thead><tr><th scope="col">State</th><th scope="col" style="text-align:right">Leave you can take (weeks)</th><th scope="col" style="text-align:right">Paid if employment ends (weeks)</th></tr></thead>'
                       f'<tbody>{celle}</tbody></table><p class="small">Worked out by us from each rule. The last column applies only when the conditions of that state are met; '
-                      'for Victoria years are turned into weeks at 365.25 ÷ 7 weeks a year.</p></div>')
+                      'for Victoria years are turned into weeks at 52 weeks a year, which is our conversion, not a figure in the Act.</p></div>')
     # Stati non letti: nessuna cifra, solo il link ufficiale
     corpo += '<h2 id="not-checked">South Australia, ACT and Northern Territory: not checked by us</h2><div class="testo">'
     corpo += f'<p>{h(T["non_letti"].format(data=lsl_letto("lsl_sa")))}{rim.ref(["lsl_sa", "lsl_act", "lsl_nt"])}</p><ul>'

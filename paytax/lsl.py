@@ -62,16 +62,18 @@ var out=f.querySelector('[data-lsl-out]');
 function render(){var s=f.elements.stato.value,a=Math.max(0,Math.min(70,parseInt(f.elements.anni.value,10)||0)),m=Math.max(0,Math.min(11,parseInt(f.elements.mesi.value,10)||0)),y=a+m/12,res=lslCalc(D,s,y),ff=D.fasce[s],fa=ff[0];
 for(var i=0;i<ff.length;i++){if(y>=ff[i].da)fa=ff[i];}
 out.innerHTML='<div class="tot"><div class="main"><span>Leave you can take while employed</span><b>'+due(res.congedo)+' weeks</b></div></div><p class="small">'+esc(fa.congedo)+'</p>'+
-'<div class="tot"><div class="main"><span>Paid out if employment ends now</span><b>'+due(res.fine)+' weeks</b></div></div><p class="small">'+esc(fa.fine)+'</p>'+
-'<p class="small">'+esc(D.nomi[s])+', '+a+' years'+(m?' and '+m+' months':'')+' of continuous service. Source: <a '+'href'+'="/long-service-leave/'+s+'/">'+esc(D.leggi[s])+'</a>.</p>';}
+'<div class="tot"><div class="main"><span>'+(fa.cond?'Paid out only if the conditions below are met':'Paid out if employment ends now')+'</span><b>'+due(res.fine)+' weeks</b></div></div><p class="small">'+esc(fa.fine)+'</p>'+
+(D.note[s]?'<p class="small">'+esc(D.note[s])+'</p>':'')+
+'<p class="small">'+esc(D.nomi[s])+', '+a+(a===1?' year':' years')+(m?' and '+m+(m===1?' month':' months'):'')+' of continuous service. Source: <a '+'href'+'="/long-service-leave/'+s+'/">'+esc(D.leggi[s])+'</a>.</p>';}
 var q=new URLSearchParams(location.search),qs=q.get('state');if(qs&&D.regole[qs]){f.elements.stato.value=qs;}
 var qy=parseInt(q.get('years'),10);if(qy>=0&&qy<=70){f.elements.anni.value=qy;}
-f.addEventListener('input',render);f.addEventListener('change',render);f.addEventListener('submit',function(e){e.preventDefault();});render();})();"""
+f.addEventListener('input',render);f.addEventListener('change',render);f.addEventListener('submit',function(e){e.preventDefault();});
+var nl=qs&&D.non_letti[qs];if(nl){out.innerHTML='<p><strong>'+esc(nl.nome)+': not checked by us.</strong> We could not read the official source for this state or territory, so the calculator has no rule for it. Read the official source: <a '+'href'+'="'+esc(nl.url)+'" rel="noopener">'+esc(nl.titolo)+'</a>.</p><p class="small">Choose one of the states in the list to see a result.</p>';}else{render();}})();"""
 
 
 FORMULE = {
     "nsw": "2 months at 10 years and one month for each additional 5 years; a month is 4 1/3 weeks. Pro rata: the same 2 months for 10 years, in proportion to total service.",
-    "vic": "1/60th of the total period of continuous employment, from 7 years. We turn years into weeks at 365.25 ÷ 7 weeks a year (our conversion).",
+    "vic": "1/60th of the total period of continuous employment, from 7 years. We turn years into weeks at 52 weeks a year: that conversion is ours, not a figure in the Act.",
     "qld": "8.6667 weeks at 10 years; once a further 5 years are completed, and for the proportionate payment, 8.6667 × years ÷ 10.",
     "wa": "8 2/3 weeks for 10 years, 4 1/3 weeks for each further 5 years; proportionate amount: 8 2/3 weeks × years ÷ 10.",
     "tas": "8 2/3 weeks for the first 10 years, 4 1/3 weeks for each additional 5 years; proportionate period: 8 2/3 weeks × years ÷ 10 (employees who are not mining employees).",
@@ -219,7 +221,7 @@ PAGINE = {
                 "The amount is defined in the same section: <q>proportionate payment means a payment equal to the employee’s full pay for a period that represents the same proportion of 8.6667 weeks that the employee’s period of continuous service bears to 10 years.</q>[[lsl_qld]]"]),
             ("ending", "Dismissal, redundancy, resignation, death", [
                 "<strong>Before 7 years</strong> the division gives no payment on termination, whatever the reason.",
-                "<strong>Between 7 and 10 years</strong> the reason decides. A redundancy is a dismissal for a reason other than conduct, capacity or performance, so it fits the list. A dismissal for conduct, capacity or performance pays nothing unless it is unfair. "
+                "<strong>Between 7 and 10 years</strong> the reason decides. As we read section 95(4)(c)(ii), a redundancy is usually a dismissal for a reason other than conduct, capacity or performance, so it would fit the list. A dismissal for conduct, capacity or performance pays nothing unless it is unfair. "
                 "An ordinary resignation, for example to change jobs, is not on the list; a resignation forced by illness or a domestic or other pressing necessity is. Death always qualifies.",
                 "<strong>From 10 years</strong> the list no longer applies: the proportionate payment is due on termination, worked out on the period of continuous service. "
                 "The division we read does not set a number of days for making the termination payment; for leave that is being taken, the amount is payable at a time agreed between employee and employer or, failing agreement, decided by the commission.[[lsl_qld]]"]),
@@ -359,7 +361,7 @@ INDICE = {
         ("read", "How to read the table", [
             "The second column is the leave itself: paid time off that can be taken while the job continues. The third is the continuous service with one employer needed before any of it can be taken. "
             "The fourth is what people usually mean by pro rata long service leave: payment for part of the entitlement when the employment ends before the first milestone or between two milestones.",
-            "Four of the five states we could read share one scale, 8⅔ weeks for 10 years. <span data-nostro>That is one sixtieth of the service: 10 years are 520 weeks, and 520 ÷ 60 is 8.67.</span> "
+            "Four of the five states we could read share one scale, 8⅔ weeks for 10 years. <span data-nostro>That is one sixtieth of the service: 10 years are 520 weeks, and 520 ÷ 60 is 8.67. For Victoria the table and the calculator use the same 52 weeks a year (8.67 weeks at 10 years, 6.07 at 7); the conversion from years to weeks is ours, not a figure in the Act.</span> "
             "Victoria writes the sixtieth straight into its Act and lets the entitlement start three years earlier, with no steps after that.[[lsl_vic]]",
             "The states differ most on who is paid when leaving before 10 years. Western Australia is the widest: from 7 years, any ending counts except a dismissal for serious misconduct.[[lsl_wa]] "
             "New South Wales, Queensland and Tasmania list the reasons that qualify, such as illness, a domestic or other pressing necessity, or a dismissal that is not for misconduct, and an ordinary resignation is not among them.[[lsl_nsw,lsl_qld,lsl_tas]] "

@@ -1,7 +1,7 @@
 {
- "_nota": "Sezione /long-service-leave/ (11/12/2026). Le fonti (url, data di lettura, frasi controllate parola per parola) stanno in dati/fonti.json con gli id lsl_*, scritte da raccolta/fonti.py. Qui: per ogni Stato la fonte, la regola del calcolatore (come la scrive la fonte), le note per fascia di anzianità, le celle della tabella e «cifre»: ogni numero mostrato nelle pagine («mostra») con la frase della fonte che lo contiene. verifica.py (6c) controlla che ogni frase sia tra quelle trovate nella fonte, che ogni numero di «mostra» stia nella frase e che ogni numero scritto nelle pagine abbia una voce qui. SA, ACT, NT: fonti ufficiali non leggibili (403), nessuna cifra. settimane_anno = 365,25 ÷ 7, conversione nostra usata solo per il sessantesimo del Victoria.",
+ "_nota": "Sezione /long-service-leave/ (11/12/2026). Le fonti (url, data di lettura, frasi controllate parola per parola) stanno in dati/fonti.json con gli id lsl_*, scritte da raccolta/fonti.py. Qui: per ogni Stato la fonte, la regola del calcolatore (come la scrive la fonte), le note per fascia di anzianità, le celle della tabella e «cifre»: ogni numero mostrato nelle pagine («mostra») con la frase della fonte che lo contiene. verifica.py (6c) controlla che ogni frase sia tra quelle trovate nella fonte, che ogni numero di «mostra» stia nella frase e che ogni numero scritto nelle pagine abbia una voce qui. SA, ACT, NT: fonti ufficiali non leggibili (403), nessuna cifra. settimane_anno = 52, conversione nostra usata solo per il sessantesimo del Victoria (10 anni = 520 settimane, 520 ÷ 60 = 8,67). «cond» nelle fasce: il pagamento a fine rapporto spetta solo a certe condizioni. «note_calcolo»: riga in più sotto il risultato.",
  "letto_il": "2026-12-11",
- "settimane_anno": 52.17857142857143,
+ "settimane_anno": 52,
  "ordine": [
   "nsw",
   "vic",
@@ -111,12 +111,13 @@
    {
     "da": 5,
     "congedo": "No leave to take yet: the first milestone is 10 years.",
-    "fine": "Paid only if the employer ends the employment for a reason other than serious and wilful misconduct, the worker resigns because of illness, incapacity or a domestic or other pressing necessity, or the worker dies."
+    "fine": "Paid only if the employer ends the employment for a reason other than serious and wilful misconduct, the worker resigns because of illness, incapacity or a domestic or other pressing necessity, or the worker dies.",
+    "cond": true
    },
    {
     "da": 10,
-    "congedo": "2 months at 10 years and one more month for each additional 5 years, less any leave already taken.",
-    "fine": "Paid if employment ends for any reason, in proportion to total service, less any leave already taken."
+    "congedo": "2 months at 10 years and one more month for each additional 5 years. Leave already taken is not subtracted here.",
+    "fine": "Paid if employment ends for any reason, in proportion to total service. Leave already taken is not subtracted here."
    }
   ],
   "vic": [
@@ -140,7 +141,8 @@
    {
     "da": 7,
     "congedo": "No leave to take yet: the entitlement to leave starts at 10 years.",
-    "fine": "Paid only on death, resignation because of illness or a domestic or other pressing necessity, dismissal for illness or for a reason other than conduct, capacity or performance, unfair dismissal, or the passing-of-time case in section 95(4)(d)."
+    "fine": "Paid only on death, resignation because of illness or a domestic or other pressing necessity, dismissal for illness or for a reason other than conduct, capacity or performance, unfair dismissal, or the passing-of-time case in section 95(4)(d).",
+    "cond": true
    },
    {
     "da": 10,
@@ -157,12 +159,13 @@
    {
     "da": 7,
     "congedo": "No leave to take yet: the entitlement to leave starts at 10 years.",
-    "fine": "Paid on death or on any termination except dismissal by the employer for serious misconduct."
+    "fine": "Paid on death or on any termination except dismissal by the employer for serious misconduct.",
+    "cond": true
    },
    {
     "da": 10,
-    "congedo": "8⅔ weeks for the first 10 years and 4⅓ weeks for each further 5 years completed, less any leave already taken.",
-    "fine": "On termination the years since the last milestone are added in proportion, unless the employer dismisses for serious misconduct; leave already earned at a milestone is paid in any case. Less any leave already taken."
+    "congedo": "8⅔ weeks for the first 10 years and 4⅓ weeks for each further 5 years completed. Leave already taken is not subtracted here.",
+    "fine": "On termination the years since the last milestone are added in proportion, unless the employer dismisses for serious misconduct; leave already earned at a milestone is paid in any case. Leave already taken is not subtracted here."
    }
   ],
   "tas": [
@@ -174,12 +177,13 @@
    {
     "da": 7,
     "congedo": "No leave to take yet: the entitlement to leave starts at 10 years.",
-    "fine": "Paid only to an employee who reaches the age for retirement, whose employment is ended for illness, who resigns because of incapacity or a domestic or other pressing necessity, who is dismissed for a reason other than serious and wilful misconduct, or who dies."
+    "fine": "Paid only to an employee who reaches the age for retirement, whose employment is ended for illness, who resigns because of incapacity or a domestic or other pressing necessity, who is dismissed for a reason other than serious and wilful misconduct, or who dies.",
+    "cond": true
    },
    {
     "da": 10,
-    "congedo": "8⅔ weeks for the first 10 years and 4⅓ weeks for each additional 5 years, less any leave already taken (rule for employees who are not mining employees).",
-    "fine": "On termination the years since the last milestone are added in proportion. Less any leave already taken."
+    "congedo": "8⅔ weeks for the first 10 years and 4⅓ weeks for each additional 5 years (rule for employees who are not mining employees). Leave already taken is not subtracted here.",
+    "fine": "On termination the years since the last milestone are added in proportion. Leave already taken is not subtracted here."
    }
   ]
  },
@@ -197,7 +201,7 @@
   "qld": {
    "quanto": "8.6667 weeks, then more in proportion once a further 5 years are completed",
    "dopo": "10 years",
-   "prorata": "From 7 years, a proportionate payment on death, resignation for illness or a domestic or other pressing necessity, dismissal not based on conduct, capacity or performance, or unfair dismissal. From 10 years, on termination."
+   "prorata": "From 7 years, a proportionate payment on death, resignation for illness or a domestic or other pressing necessity, dismissal not based on conduct, capacity or performance, unfair dismissal, or employment that ends by the passing of time when the employee reasonably expected it to continue to 10 years and was prepared to continue (section 95(4)(d)). From 10 years, on termination."
   },
   "wa": {
    "quanto": "8⅔ weeks, then 4⅓ weeks for each further 5 years",
@@ -582,5 +586,8 @@
     "(a) if the employee has completed 10 years continuous service—8.6667 weeks; and"
    ]
   }
- ]
+ ],
+ "note_calcolo": {
+  "nsw": "Months are counted here as twelfths of a year; the example in the NSW guidance counts days, so a result can differ in the last decimal."
+ }
 }

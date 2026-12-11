@@ -560,8 +560,8 @@ def controlla_lsl():
     for s in L.LETTI:
         for x in D["fasce"][s]:
             controlla_testo(f"long_service_leave.json fasce {s}", lsl_testo_citabile(x["congedo"] + " " + x["fine"]), permessi.get(s, set()))
-        controlla_testo(f"long_service_leave.json tabella {s}", " ".join(D["tabella"][s].values()), permessi.get(s, set()))
-        controlla_testo(f"lsl.py FORMULE {s}", L.FORMULE[s], permessi.get(s, set()) | {"365.25"})
+        controlla_testo(f"long_service_leave.json tabella {s}", lsl_testo_citabile(" ".join(D["tabella"][s].values())), permessi.get(s, set()))
+        controlla_testo(f"lsl.py FORMULE {s}", L.FORMULE[s], permessi.get(s, set()) | {"52"})  # 52 settimane l'anno: conversione nostra dichiarata (Victoria)
     indice = (SITO / "long-service-leave" / "index.html").read_text(encoding="utf-8") if (SITO / "long-service-leave" / "index.html").exists() else ""
     for s in L.NON_LETTI:
         riga = re.search(rf'<tr id="{s}">(.*?)</tr>', indice, re.S)
