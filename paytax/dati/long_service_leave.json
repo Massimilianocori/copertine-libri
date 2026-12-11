@@ -1,0 +1,586 @@
+{
+ "_nota": "Sezione /long-service-leave/ (11/12/2026). Le fonti (url, data di lettura, frasi controllate parola per parola) stanno in dati/fonti.json con gli id lsl_*, scritte da raccolta/fonti.py. Qui: per ogni Stato la fonte, la regola del calcolatore (come la scrive la fonte), le note per fascia di anzianità, le celle della tabella e «cifre»: ogni numero mostrato nelle pagine («mostra») con la frase della fonte che lo contiene. verifica.py (6c) controlla che ogni frase sia tra quelle trovate nella fonte, che ogni numero di «mostra» stia nella frase e che ogni numero scritto nelle pagine abbia una voce qui. SA, ACT, NT: fonti ufficiali non leggibili (403), nessuna cifra. settimane_anno = 365,25 ÷ 7, conversione nostra usata solo per il sessantesimo del Victoria.",
+ "letto_il": "2026-12-11",
+ "settimane_anno": 52.17857142857143,
+ "ordine": [
+  "nsw",
+  "vic",
+  "qld",
+  "wa",
+  "tas",
+  "sa",
+  "act",
+  "nt"
+ ],
+ "stati": {
+  "nsw": {
+   "nome": "New South Wales",
+   "breve": "NSW",
+   "fonte": "lsl_nsw",
+   "legge": "Long Service Leave Act 1955 (NSW)",
+   "tipo_fonte": "guidance and FAQs of NSW Industrial Relations"
+  },
+  "vic": {
+   "nome": "Victoria",
+   "breve": "VIC",
+   "fonte": "lsl_vic",
+   "legge": "Long Service Leave Act 2018 (Vic)",
+   "tipo_fonte": "text of the Act"
+  },
+  "qld": {
+   "nome": "Queensland",
+   "breve": "QLD",
+   "fonte": "lsl_qld",
+   "legge": "Industrial Relations Act 2016 (Qld)",
+   "tipo_fonte": "text of the Act"
+  },
+  "wa": {
+   "nome": "Western Australia",
+   "breve": "WA",
+   "fonte": "lsl_wa",
+   "legge": "Long Service Leave Act 1958 (WA)",
+   "tipo_fonte": "text of the Act"
+  },
+  "tas": {
+   "nome": "Tasmania",
+   "breve": "TAS",
+   "fonte": "lsl_tas",
+   "legge": "Long Service Leave Act 1976 (Tas)",
+   "tipo_fonte": "text of the Act"
+  },
+  "sa": {
+   "nome": "South Australia",
+   "breve": "SA",
+   "non_letta": "lsl_sa"
+  },
+  "act": {
+   "nome": "Australian Capital Territory",
+   "breve": "ACT",
+   "non_letta": "lsl_act"
+  },
+  "nt": {
+   "nome": "Northern Territory",
+   "breve": "NT",
+   "non_letta": "lsl_nt"
+  }
+ },
+ "regole": {
+  "nsw": {
+   "tipo": "scatti",
+   "base": 8.666666666666666,
+   "anni_base": 10,
+   "passo": 4.333333333333333,
+   "anni_passo": 5,
+   "min_fine": 5
+  },
+  "vic": {
+   "tipo": "sessantesimo",
+   "min": 7
+  },
+  "qld": {
+   "tipo": "proporzione",
+   "base": 8.6667,
+   "anni_base": 10,
+   "anni_passo": 5,
+   "min_fine": 7
+  },
+  "wa": {
+   "tipo": "scatti",
+   "base": 8.666666666666666,
+   "anni_base": 10,
+   "passo": 4.333333333333333,
+   "anni_passo": 5,
+   "min_fine": 7
+  },
+  "tas": {
+   "tipo": "scatti",
+   "base": 8.666666666666666,
+   "anni_base": 10,
+   "passo": 4.333333333333333,
+   "anni_passo": 5,
+   "min_fine": 7
+  }
+ },
+ "fasce": {
+  "nsw": [
+   {
+    "da": 0,
+    "congedo": "The NSW guidance shows no entitlement under 5 years of continuous service.",
+    "fine": "Nothing is paid for long service leave if employment ends now."
+   },
+   {
+    "da": 5,
+    "congedo": "No leave to take yet: the first milestone is 10 years.",
+    "fine": "Paid only if the employer ends the employment for a reason other than serious and wilful misconduct, the worker resigns because of illness, incapacity or a domestic or other pressing necessity, or the worker dies."
+   },
+   {
+    "da": 10,
+    "congedo": "2 months at 10 years and one more month for each additional 5 years, less any leave already taken.",
+    "fine": "Paid if employment ends for any reason, in proportion to total service, less any leave already taken."
+   }
+  ],
+  "vic": [
+   {
+    "da": 0,
+    "congedo": "Section 6 gives no entitlement before 7 years of continuous employment with one employer (leave in advance needs the employer's agreement).",
+    "fine": "Nothing is paid for long service leave if employment ends now."
+   },
+   {
+    "da": 7,
+    "congedo": "1/60th of the total period of continuous employment, less any long service leave already taken.",
+    "fine": "The full unused entitlement is due and payable on the day employment ends, whatever the reason."
+   }
+  ],
+  "qld": [
+   {
+    "da": 0,
+    "congedo": "Section 95 gives no leave and no proportionate payment before 7 years of continuous service.",
+    "fine": "Nothing is paid for long service leave if employment ends now."
+   },
+   {
+    "da": 7,
+    "congedo": "No leave to take yet: the entitlement to leave starts at 10 years.",
+    "fine": "Paid only on death, resignation because of illness or a domestic or other pressing necessity, dismissal for illness or for a reason other than conduct, capacity or performance, unfair dismissal, or the passing-of-time case in section 95(4)(d)."
+   },
+   {
+    "da": 10,
+    "congedo": "8.6667 weeks at 10 years; once a further 5 years are completed, more in the same proportion. Leave already taken is not subtracted here.",
+    "fine": "A proportionate payment is due on termination, worked out on the whole period of continuous service. Leave already taken is not subtracted here."
+   }
+  ],
+  "wa": [
+   {
+    "da": 0,
+    "congedo": "Section 8 gives no leave and no payment before 7 years of continuous employment.",
+    "fine": "Nothing is paid for long service leave if employment ends now."
+   },
+   {
+    "da": 7,
+    "congedo": "No leave to take yet: the entitlement to leave starts at 10 years.",
+    "fine": "Paid on death or on any termination except dismissal by the employer for serious misconduct."
+   },
+   {
+    "da": 10,
+    "congedo": "8⅔ weeks for the first 10 years and 4⅓ weeks for each further 5 years completed, less any leave already taken.",
+    "fine": "On termination the years since the last milestone are added in proportion, unless the employer dismisses for serious misconduct; leave already earned at a milestone is paid in any case. Less any leave already taken."
+   }
+  ],
+  "tas": [
+   {
+    "da": 0,
+    "congedo": "Section 8 gives no leave and no payment before 7 years of continuous employment.",
+    "fine": "Nothing is paid for long service leave if employment ends now."
+   },
+   {
+    "da": 7,
+    "congedo": "No leave to take yet: the entitlement to leave starts at 10 years.",
+    "fine": "Paid only to an employee who reaches the age for retirement, whose employment is ended for illness, who resigns because of incapacity or a domestic or other pressing necessity, who is dismissed for a reason other than serious and wilful misconduct, or who dies."
+   },
+   {
+    "da": 10,
+    "congedo": "8⅔ weeks for the first 10 years and 4⅓ weeks for each additional 5 years, less any leave already taken (rule for employees who are not mining employees).",
+    "fine": "On termination the years since the last milestone are added in proportion. Less any leave already taken."
+   }
+  ]
+ },
+ "tabella": {
+  "nsw": {
+   "quanto": "8.67 weeks (2 months), then 4.33 weeks (one month) for each additional 5 years",
+   "dopo": "10 years",
+   "prorata": "From 5 years, paid when employment ends by dismissal other than for serious and wilful misconduct, resignation for illness, incapacity or a domestic or other pressing necessity, or death. From 10 years, for any reason."
+  },
+  "vic": {
+   "quanto": "1/60th of the total period of continuous employment",
+   "dopo": "7 years",
+   "prorata": "No separate rule: after 7 years the whole unused entitlement is paid when employment ends. Nothing before 7 years."
+  },
+  "qld": {
+   "quanto": "8.6667 weeks, then more in proportion once a further 5 years are completed",
+   "dopo": "10 years",
+   "prorata": "From 7 years, a proportionate payment on death, resignation for illness or a domestic or other pressing necessity, dismissal not based on conduct, capacity or performance, or unfair dismissal. From 10 years, on termination."
+  },
+  "wa": {
+   "quanto": "8⅔ weeks, then 4⅓ weeks for each further 5 years",
+   "dopo": "10 years",
+   "prorata": "From 7 years, a proportionate amount on death or any termination other than dismissal for serious misconduct."
+  },
+  "tas": {
+   "quanto": "8⅔ weeks, then 4⅓ weeks for each additional 5 years (mining employees: 13 weeks for every 10 years)",
+   "dopo": "10 years",
+   "prorata": "From 7 years, in proportion, on reaching the age for retirement, termination for illness, resignation for incapacity or a domestic or other pressing necessity, dismissal other than for serious and wilful misconduct, or death."
+  }
+ },
+ "cifre": [
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "10 years 8.67 weeks (2 months) of paid long service leave",
+   "mostra": [
+    "10",
+    "8.67",
+    "2"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "Additional 4.33 weeks (one month) of paid long service leave",
+   "mostra": [
+    "4.33"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "entitles full-time, part-time and casual workers in NSW to 2 months paid long service leave on completion of 10 years continuous service and one month of paid leave for each additional 5 years' service.",
+   "mostra": [
+    "2",
+    "10",
+    "5"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "The LSL Act defines a month as 4 1/3 weeks (4.3333 recurring).",
+   "mostra": [
+    "4⅓",
+    "4.3333"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "20 years’ continuous service = 17.33 weeks (4 months) paid long service leave",
+   "mostra": [
+    "20",
+    "17.33",
+    "4"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "Less than 5 years No entitlement",
+   "mostra": [
+    "5"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "At least 5 years but less than 10 years of continuous service AND their employment ends because",
+   "mostra": [
+    "5",
+    "10"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "10+ years Entitled to pro-rata long service leave if employment ends for any reason",
+   "mostra": [
+    "10"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "Dean’s pro-rata entitlement is 4.76 weeks.",
+   "mostra": [
+    "4.76"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "An employer may ask a worker to take long service leave by giving the worker at least 1 months’ notice.",
+   "mostra": [
+    "1"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "An employer terminates a worker’s contract of employment and does not re-employ the worker within 2 months.",
+   "mostra": [
+    "2"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "The employer must keep these records for at least 6 years following the termination of the workers employment",
+   "mostra": [
+    "6"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "frase": "the employer is required to pay the worker any accrued and untaken long service leave provided the worker has continuous service with that employer for at least 5 years",
+   "mostra": [
+    "5"
+   ]
+  },
+  {
+   "stato": "vic",
+   "fonte": "lsl_vic",
+   "frase": "At any time after completing 7 years of continuous employment with one employer, an employee is entitled to an amount of long service leave on ordinary pay equal to 1/60th of the employee's total period of continuous employment less any period of long service leave taken during that period.",
+   "mostra": [
+    "7",
+    "1/60"
+   ]
+  },
+  {
+   "stato": "vic",
+   "fonte": "lsl_vic",
+   "frase": "An employee may make a request to the employee's employer to take long service leave for a period of not less than 1 day.",
+   "mostra": [
+    "1"
+   ]
+  },
+  {
+   "stato": "vic",
+   "fonte": "lsl_vic",
+   "frase": "An employer may direct an employee to take long service leave at a specified time and for a specified period by giving the employee at least 12 weeks' written notice.",
+   "mostra": [
+    "12"
+   ]
+  },
+  {
+   "stato": "vic",
+   "fonte": "lsl_vic",
+   "frase": "if the employee is re-employed by the employer within 12 weeks after the termination",
+   "mostra": [
+    "12"
+   ]
+  },
+  {
+   "stato": "vic",
+   "fonte": "lsl_vic",
+   "frase": "if a period of unpaid leave is less than or is 52 weeks, that period",
+   "mostra": [
+    "52"
+   ]
+  },
+  {
+   "stato": "qld",
+   "fonte": "lsl_qld",
+   "frase": "(a) if the employee has completed 10 years continuous service—8.6667 weeks; and",
+   "mostra": [
+    "10",
+    "8.6667"
+   ]
+  },
+  {
+   "stato": "qld",
+   "fonte": "lsl_qld",
+   "frase": "after 10 years service, if the employee has completed at least a further 5 years continuous service",
+   "mostra": [
+    "10",
+    "5"
+   ]
+  },
+  {
+   "stato": "qld",
+   "fonte": "lsl_qld",
+   "frase": "An employee who has completed at least 7 years continuous service is entitled to a proportionate payment for long service leave on the termination of the employee’s service.",
+   "mostra": [
+    "7"
+   ]
+  },
+  {
+   "stato": "qld",
+   "fonte": "lsl_qld",
+   "frase": "proportionate payment means a payment equal to the employee’s full pay for a period that represents the same proportion of 8.6667 weeks that the employee’s period of continuous service bears to 10 years.",
+   "mostra": [
+    "8.6667",
+    "10"
+   ]
+  },
+  {
+   "stato": "qld",
+   "fonte": "lsl_qld",
+   "frase": "give the employee at least 3 months written notice of the date on which the employee must take at least 4 weeks long service leave",
+   "mostra": [
+    "3",
+    "4"
+   ]
+  },
+  {
+   "stato": "qld",
+   "fonte": "lsl_qld",
+   "frase": "the continuous service ends if the employment is broken by more than 3 months between the end of 1 contract of employment and the start of the next contract of employment",
+   "mostra": [
+    "3",
+    "1"
+   ]
+  },
+  {
+   "stato": "wa",
+   "fonte": "lsl_wa",
+   "frase": "(a)in respect of 10 years so completed, 8 2 / 3 weeks;",
+   "mostra": [
+    "10",
+    "8⅔"
+   ]
+  },
+  {
+   "stato": "wa",
+   "fonte": "lsl_wa",
+   "frase": "(b)in respect of each 5 years’ continuous employment so completed after such 10 years, 4 1 / 3 weeks; and",
+   "mostra": [
+    "5",
+    "10",
+    "4⅓"
+   ]
+  },
+  {
+   "stato": "wa",
+   "fonte": "lsl_wa",
+   "frase": "Where an employee has completed at least 7 years but less than 10 years of continuous employment, and the employment is terminated",
+   "mostra": [
+    "7",
+    "10"
+   ]
+  },
+  {
+   "stato": "wa",
+   "fonte": "lsl_wa",
+   "frase": "(a)by the employee’s death; or (b)in any circumstances other than by the employer for serious misconduct, the amount of leave to which the employee is entitled is a proportionate amount on the basis of 8 2 / 3 weeks for 10 years of such continuous employment.",
+   "mostra": [
+    "8⅔",
+    "10"
+   ]
+  },
+  {
+   "stato": "wa",
+   "fonte": "lsl_wa",
+   "frase": "The employee is to give to the employer at least 2 weeks’ notice of the period during which the employee intends to take the long service leave.",
+   "mostra": [
+    "2"
+   ]
+  },
+  {
+   "stato": "wa",
+   "fonte": "lsl_wa",
+   "frase": "any period of long service leave to which the employee became entitled more than 12 months before that time",
+   "mostra": [
+    "12"
+   ]
+  },
+  {
+   "stato": "wa",
+   "fonte": "lsl_wa",
+   "frase": "each employment record is retained during the employment of the employee and for not less than 7 years after that",
+   "mostra": [
+    "7"
+   ]
+  },
+  {
+   "stato": "tas",
+   "fonte": "lsl_tas",
+   "frase": "8 2/3 weeks' long service leave in respect of the first 10 years' continuous employment with his employer; and",
+   "mostra": [
+    "8⅔",
+    "10"
+   ]
+  },
+  {
+   "stato": "tas",
+   "fonte": "lsl_tas",
+   "frase": "4 1/3 weeks' long service leave in respect of each additional 5 years' continuous employment with his employer; and",
+   "mostra": [
+    "4⅓",
+    "5"
+   ]
+  },
+  {
+   "stato": "tas",
+   "fonte": "lsl_tas",
+   "frase": "who has completed 7 years', but has not completed 10 years', continuous employment with his employer such period of long service leave as bears the same proportion to 8 2/3 weeks as the total period of the employee's continuous employment with his employer bears to 10 years.",
+   "mostra": [
+    "7",
+    "10",
+    "8⅔"
+   ]
+  },
+  {
+   "stato": "tas",
+   "fonte": "lsl_tas",
+   "frase": "13 weeks' long service leave in respect of every period of 10 years' continuous employment with his employer",
+   "mostra": [
+    "13",
+    "10"
+   ]
+  },
+  {
+   "stato": "tas",
+   "fonte": "lsl_tas",
+   "frase": "at least 7 years', but less than 10 years', continuous employment with that employer, the employer shall pay to the employee's personal representatives a sum equal to the amount of the employee's ordinary pay for a period equalling 1/60th of the period of his continuous employment.",
+   "mostra": [
+    "7",
+    "10",
+    "1/60"
+   ]
+  },
+  {
+   "stato": "tas",
+   "fonte": "lsl_tas",
+   "frase": "An employer and employee may agree that any accrued entitlement to long service leave shall be taken in 2 periods",
+   "mostra": [
+    "2"
+   ]
+  }
+ ],
+ "esempi_ufficiali": [
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "descr": "Dean, 1 November 2009 to 1 May 2015 (pro rata)",
+   "dal": "2009-11-01",
+   "al": "2015-05-01",
+   "voce": "fine",
+   "atteso": 4.76,
+   "frasi": [
+    "Dean started working at Blockbuster as a part time worker on 1 November 2009",
+    "The store Dean worked at closed down on 1 May 2015 and Dean’s employment was terminated.",
+    "Dean’s pro-rata entitlement is 4.76 weeks."
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "descr": "20 years of continuous service",
+   "anni": 20,
+   "voce": "congedo",
+   "atteso": 17.33,
+   "frasi": [
+    "20 years’ continuous service = 17.33 weeks (4 months) paid long service leave"
+   ]
+  },
+  {
+   "stato": "nsw",
+   "fonte": "lsl_nsw",
+   "descr": "10 years of continuous service",
+   "anni": 10,
+   "voce": "congedo",
+   "atteso": 8.67,
+   "frasi": [
+    "10 years 8.67 weeks (2 months) of paid long service leave"
+   ]
+  },
+  {
+   "stato": "qld",
+   "fonte": "lsl_qld",
+   "descr": "10 years of continuous service",
+   "anni": 10,
+   "voce": "congedo",
+   "atteso": 8.6667,
+   "frasi": [
+    "(a) if the employee has completed 10 years continuous service—8.6667 weeks; and"
+   ]
+  }
+ ]
+}

@@ -25,6 +25,7 @@ SITO = RADICE / "sito"
 sys.path.insert(0, str(RADICE))
 sys.path.append(str(RADICE.parent / "studio-business" / "strumenti"))
 import monetizzazione as MON  # noqa: E402
+import lsl as LSL  # noqa: E402
 import motore  # noqa: E402
 import stile  # noqa: E402
 
@@ -49,7 +50,11 @@ SENZA_PUBBLICITA = {"privacy/", "contact/"}  # pagine di servizio: sempre senza 
 MODIFICATE_IL = {"vic/": "2026-12-05", "wa/": "2026-12-05", "tas/": "2026-12-05",
                  "contact/": "2026-12-06", "privacy/": "2026-12-06",  # 6/12/2026: pagina Contact nuova, privacy con il modulo Contact
                  "": "2026-12-07", "due-dates/": "2026-12-07", "payday-super/": "2026-12-07", "super-guarantee-rate/": "2026-12-07",
-                 "how-we-check/": "2026-12-07"}  # 7/12/2026: pagina del super guarantee, scadenze del super (prima: due-dates/ il 5/12)
+                 "how-we-check/": "2026-12-11"}  # 7/12/2026: pagina del super guarantee, scadenze del super (prima: due-dates/ il 5/12)
+# 11/12/2026: sezione «Long service leave by state» (indice + 5 pagine); una riga nuova nella home e nelle 8 pagine Stato; how-we-check con le fonti nuove
+MODIFICATE_IL.update({"": "2026-12-11", "long-service-leave/": "2026-12-11"})
+MODIFICATE_IL.update({f"long-service-leave/{s}/": "2026-12-11" for s in LSL.LETTI})
+MODIFICATE_IL.update({f"{s}/": "2026-12-11" for s in ("nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt")})
 
 
 def carica(nome):
@@ -229,7 +234,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
         ("calculator/", "Multi-state calculator"), ("interstate-wages/", "Interstate wages"), ("grouping/", "Grouping"),
         ("regional-rates/", "Regional rates"), ("thresholds-history/", "Thresholds history"), ("due-dates/", "Due dates"),
         ("what-changed-2026-27/", "What changed in 2026-27"), ("payday-super/", "Payday Super"), ("super-guarantee-rate/", "Super guarantee rate"),
-        ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
+        ("long-service-leave/", "Long service leave"), ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
     testo = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -533,6 +538,7 @@ GUIDE = [("calculator/", "Multi-state calculator", "All 8 jurisdictions at once,
          ("what-changed-2026-27/", "What changed in 2026-27", "New ACT brackets, NT 6.5% rate"),
          ("payday-super/", "Payday Super", "Super due within 7 business days of payday from 1 July 2026"),
          ("super-guarantee-rate/", "Super guarantee rate", "12% for 2026-27, and every rate since 1992 from the Act"),
+         ("long-service-leave/", "Long service leave by state", "Weeks of leave, years of service and pro rata, from each state's official source"),
          ("over-the-threshold/", "Payroll tax registration", "When to register once you pass the threshold, state by state")]
 
 
@@ -784,6 +790,16 @@ RICERCHE_PAGINA = {
     # super guarantee rate 2025 2.900, sgc rate 1.300, sgc rate 2025 1.000, super guarantee rate history 590, superannuation rate 2026 590, ... increase 320
     "super-guarantee-rate/": ["super guarantee rate", "super guarantee rates", "superannuation guarantee rate", "super guarantee percentage", "super guarantee rate history",
                               "superannuation rate 2025", "super guarantee rate 2025", "sgc rate", "sgc rate 2025", "superannuation rate 2026", "super guarantee rate increase"],
+    # 11/12/2026 (dati/volumi-2026-12-11.json): long service leave 18.100, nsw 14.800, calculator 9.900, vic 8.100, qld 6.600, victoria 5.400,
+    # wa = western australia 3.600, pro rata 1.600, how long is 1.300, how much after 7 years 880, tasmania 720, queensland 390, after 7 years 170, tas 70.
+    # SA 2.900, ACT 3.600 e NT 390 sono misurate ma NON sono qui: le fonti ufficiali non si leggono, la pagina dà solo il link.
+    "long-service-leave/": ["long service leave", "long service leave calculator", "pro rata long service leave", "how long is long service leave",
+                            "how much long service leave after 7 years", "long service leave after 7 years"],
+    "long-service-leave/nsw/": ["long service leave nsw"],
+    "long-service-leave/vic/": ["long service leave vic", "long service leave victoria"],
+    "long-service-leave/qld/": ["long service leave qld", "long service leave queensland"],
+    "long-service-leave/wa/": ["long service leave wa", "long service leave western australia"],
+    "long-service-leave/tas/": ["long service leave tasmania", "long service leave tas"],
 }
 
 
@@ -842,6 +858,7 @@ def pagina_stato(s):
     corpo += (f'<h2 id="official">Official tools and pages</h2><ul class="testo">{uff}'
               f'<li><a href="{h(g["url_ufficio"])}" rel="noopener">{h(g["ufficio"])}: payroll tax</a></li>'
               f'<li><a href="https://www.payrolltax.gov.au/resources" rel="noopener">payrolltax.gov.au: rates and thresholds of all states</a>{rim.ref(["portal_rates"])}</li></ul>')
+    corpo += lsl_riga_stato(s)
     corpo += box_affiliati(s)
     faq_html, faq_ld = faq_blocco(s, rim, FAQ_TITOLO[s])
     corpo += faq_html
@@ -880,6 +897,9 @@ def home():
               f'Australian wages paid there. With $900,000 of NSW wages out of $3,000,000, your NSW threshold is $1,200,000 × 900,000 ÷ 3,000,000 = <strong>$360,000</strong>.{rim.ref([c["fonte"]])} '
               f'Victoria, Queensland, Western Australia and the Northern Territory also shrink the threshold as total wages grow, so the order in which you add wages matters less than the total.</p>'
               f'<p><a href="/interstate-wages/">How interstate wages work, with every official example</a></p></div>')
+    corpo += ('<h2>Long service leave by state</h2><div class="testo"><p>Long service leave is not payroll tax, but it is the other entitlement that changes at every state border. '
+              'We have read the official source of five states and set out weeks of leave, years of service and pro rata rules side by side, with a calculator in weeks: '
+              '<a href="/long-service-leave/">long service leave by state</a>.</p></div>')
     corpo += '<h2>Guides</h2>' + griglia_guide()
     faq_html, faq_ld = faq_blocco("home", rim)
     corpo += faq_html + rim.elenco()
@@ -1371,6 +1391,158 @@ def super_rate():
            corpo, testata, briciole=[("Home", ""), ("Super guarantee rate", "super-guarantee-rate/")], jsonld=[faq_ld] if faq_ld else None)
 
 
+# ---------------------------------------------------------------- long service leave (11/12/2026)
+# Sezione nuova: indice /long-service-leave/ e una pagina per ogni Stato con fonte ufficiale leggibile (NSW, VIC, QLD, WA, TAS).
+# Testi e calcolo in lsl.py, dati in dati/long_service_leave.json, fonti lsl_* in dati/fonti.json. SA, ACT, NT: fonti non leggibili
+# (403, non aggirate): solo una riga con il link ufficiale, nessuna cifra. verifica.py (6c) controlla cifre, citazioni e calcolo.
+LSL_D = LSL.DATI
+LSL_S = LSL_D["stati"]
+
+
+def lsl_letto(fid):
+    return data_lunga(ESITI[fid]["letto_il"])
+
+
+def lsl_risultato(stato, anni):
+    """Risultato del calcolatore già scritto nella pagina (stessa forma di quello del JS)."""
+    res, fa = LSL.calcola(stato, anni), LSL.fascia(stato, anni)
+    return (f'<div class="tot"><div class="main"><span>Leave you can take while employed</span><b>{LSL.due(res["congedo"])} weeks</b></div></div><p class="small">{h(fa["congedo"])}</p>'
+            f'<div class="tot"><div class="main"><span>Paid out if employment ends now</span><b>{LSL.due(res["fine"])} weeks</b></div></div><p class="small">{h(fa["fine"])}</p>'
+            f'<p class="small">{h(LSL_S[stato]["nome"])}, {anni} years of continuous service. Source: <a href="/long-service-leave/{stato}/">{h(LSL_S[stato]["legge"])}</a>.</p>')
+
+
+def lsl_calcolatore(stato="nsw", anni=10):
+    opz = "".join(f'<option value="{s}"{" selected" if s == stato else ""}>{h(LSL_S[s]["nome"])}</option>' for s in LSL.LETTI)
+    dati = {"regole": LSL.REGOLE, "settimane_anno": LSL.SETT_ANNO, "fasce": LSL_D["fasce"],
+            "nomi": {s: LSL_S[s]["nome"] for s in LSL.LETTI}, "leggi": {s: LSL_S[s]["legge"] for s in LSL.LETTI}}
+    formule = "".join(f'<li><a href="/long-service-leave/{s}/">{h(LSL_S[s]["nome"])}</a>: {h(LSL.FORMULE[s])}</li>' for s in LSL.LETTI)
+    return f"""<section class="card calc" id="lsl-calc" aria-labelledby="lsl-calc-h">
+<div class="calc-h"><h2 id="lsl-calc-h">{ico("calc")}Long service leave calculator</h2><span class="pill">weeks, not dollars</span></div>
+<form data-lsl class="calc-g" novalidate>
+<div class="calc-in">
+<div class="calc-2" style="grid-template-columns:1fr"><label>State<select name="stato">{opz}</select></label></div>
+<div class="calc-2">
+<label>Years of continuous service<input type="number" name="anni" value="{anni}" min="0" max="70" step="1" inputmode="numeric"></label>
+<label>Extra months<input type="number" name="mesi" value="0" min="0" max="11" step="1" inputmode="numeric"></label>
+</div>
+<p class="small">Service with one employer, counted as the law of that state counts it. South Australia, the ACT and the Northern Territory are not in the list: we could not read their official sources.</p>
+</div>
+<div class="calc-out"><div data-lsl-out id="lsl-risultato" aria-live="polite">{lsl_risultato(stato, anni)}</div></div>
+</form>
+<div class="calc-f">An estimate in weeks under the general state rule. It does not subtract leave already taken, does not work out pay, and cannot tell whether an award, agreement or industry scheme applies instead.
+<details><summary>Rules used, as each source writes them</summary><ol>{formule}</ol></details></div>
+<script type="application/json" id="lsl-dati">{json.dumps(dati, ensure_ascii=False)}</script>
+<script>{LSL.CALC_JS}</script>
+</section>"""
+
+
+def lsl_tabella_nostra(s):
+    """Settimane a varie anzianità, calcolate da noi con la regola della fonte (blocco data-nostro: fuori dal controllo delle cifre citate)."""
+    righe = ""
+    for a in (5, 7, 10, 12, 15, 20):
+        r = LSL.calcola(s, a)
+        righe += f'<tr><td>{a} years</td><td class="n">{LSL.due(r["congedo"])}</td><td class="n">{LSL.due(r["fine"])}</td></tr>'
+    nota = {"vic": " Victoria: years are turned into weeks at 365.25 ÷ 7 weeks a year, which is our conversion, not a figure in the Act.",
+            "qld": " Queensland: after 10 years the second column moves only once a further 5 years are completed, as section 95(2) is written."}.get(s, "")
+    return (f'<div class="esempio" data-nostro style="overflow-x:auto"><p><strong>{h(LSL_S[s]["nome"])}: weeks at common lengths of service</strong> <span class="etich">our calculation</span></p>'
+            '<table class="dati"><thead><tr><th scope="col">Continuous service</th><th scope="col" style="text-align:right">Leave you can take (weeks)</th>'
+            f'<th scope="col" style="text-align:right">Paid if employment ends (weeks)</th></tr></thead><tbody>{righe}</tbody></table>'
+            f'<p class="small">Worked out by us from the rule quoted above, before any leave already taken. The last column applies only when the conditions for a payment on termination are met.{nota}</p></div>')
+
+
+def lsl_avviso():
+    return f'<div class="nota">{ico("alert")}<p>{LSL.AVVISO}</p></div>'
+
+
+def lsl_griglia(escludi=""):
+    voci = "".join(f'<li><a href="/long-service-leave/{s}/"><b>{h(LSL_S[s]["breve"])}</b>{h(LSL_S[s]["nome"])}<small>{h(LSL_D["tabella"][s]["dopo"])} · {h(LSL_S[s]["legge"])}</small></a></li>'
+                   for s in LSL.LETTI if s != escludi)
+    return f'<ul class="griglia stati">{voci}</ul>'
+
+
+def lsl_riga_stato(s):
+    """Una riga nella pagina payroll tax dello Stato: verso la pagina long service leave dello Stato, o verso l'indice se la fonte non si legge."""
+    st = LSL_S[s]
+    if "fonte" in st:
+        return (f'<h2 id="long-service-leave">Long service leave in {h(st["nome"])}</h2><div class="testo"><p>A separate entitlement from payroll tax, set by the {h(st["legge"])}: '
+                f'<a href="/long-service-leave/{s}/">long service leave in {h(st["breve"])}, with the rule, pro rata and payment on termination</a>.</p></div>')
+    return (f'<h2 id="long-service-leave">Long service leave in {h(st["nome"])}</h2><div class="testo"><p>Not checked by us: the official {h(st["breve"])} sources refuse our checking server, so we print no figure. '
+            f'See <a href="/long-service-leave/#{s}">long service leave by state</a> for the official links and the states we could read.</p></div>')
+
+
+def lsl_indice():
+    rim = Rimandi()
+    T = LSL.INDICE
+    corpo = f'<div class="testo pull card" style="margin-bottom:8px">{rim.t(T["risposta"])}</div>'
+    # tabella per Stato: ogni riga con la sua fonte e la data di lettura
+    righe = []
+    for s in LSL_D["ordine"]:
+        st = LSL_S[s]
+        if "fonte" in st:
+            tb, fid = LSL_D["tabella"][s], st["fonte"]
+            righe.append(f'<tr><td><a href="/long-service-leave/{s}/">{h(st["nome"])}</a></td><td data-l="Leave">{h(tb["quanto"])}</td><td data-l="After">{h(tb["dopo"])}</td>'
+                         f'<td data-l="Pro rata when employment ends">{h(tb["prorata"])}</td>'
+                         f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(st["legge"])}</a>{rim.ref([fid])}<br><span class="small">{h(st["tipo_fonte"])}, read {lsl_letto(fid)}</span></td></tr>')
+        else:
+            fid = st["non_letta"]
+            righe.append(f'<tr id="{s}"><td>{h(st["nome"])}</td><td class="na" colspan="3" data-l="Leave, years and pro rata">Not checked by us: read the official source</td>'
+                         f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(FONTI[fid]["chi"])}</a>{rim.ref([fid])}<br><span class="small">refused our checking server on {lsl_letto(fid)}</span></td></tr>')
+    corpo += ('<h2 id="table">Long service leave by state and territory</h2>'
+              '<div class="tab"><table class="dati stack"><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">General state rules for employees not covered by a different award, agreement or industry scheme. '
+              'Each row comes from the source named in it, read on the date shown.</caption><thead><tr><th scope="col">State or territory</th><th scope="col">Leave</th><th scope="col">After</th>'
+              f'<th scope="col">Pro rata when employment ends</th><th scope="col">Source</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>')
+    corpo += lsl_avviso()
+    corpo += lsl_calcolatore()
+    corpo += AD
+    for id_, tit, par in T["sezioni"]:
+        corpo += f'<h2 id="{id_}">{h(tit)}</h2><div class="testo">' + "".join(f"<p>{rim.t(p)}</p>" for p in par) + "</div>"
+        if id_ == "seven-years":
+            celle = "".join(f'<tr><td>{h(LSL_S[s]["nome"])}</td><td class="n">{LSL.due(LSL.calcola(s, 7)["congedo"])}</td><td class="n">{LSL.due(LSL.calcola(s, 7)["fine"])}</td></tr>' for s in LSL.LETTI)
+            corpo += ('<div class="esempio" data-nostro style="overflow-x:auto"><p><strong>At exactly 7 years of continuous service</strong> <span class="etich">our calculation</span></p>'
+                      '<table class="dati"><thead><tr><th scope="col">State</th><th scope="col" style="text-align:right">Leave you can take (weeks)</th><th scope="col" style="text-align:right">Paid if employment ends (weeks)</th></tr></thead>'
+                      f'<tbody>{celle}</tbody></table><p class="small">Worked out by us from each rule. The last column applies only when the conditions of that state are met; '
+                      'for Victoria years are turned into weeks at 365.25 ÷ 7 weeks a year.</p></div>')
+    # Stati non letti: nessuna cifra, solo il link ufficiale
+    corpo += '<h2 id="not-checked">South Australia, ACT and Northern Territory: not checked by us</h2><div class="testo">'
+    corpo += f'<p>{h(T["non_letti"].format(data=lsl_letto("lsl_sa")))}{rim.ref(["lsl_sa", "lsl_act", "lsl_nt"])}</p><ul>'
+    for s in LSL.NON_LETTI:
+        link = " · ".join(f'<a href="{h(u)}" rel="noopener">{h(n)}</a>' for n, u in LSL.LINK_NON_LETTI[s])
+        corpo += f'<li><strong>{h(LSL_S[s]["nome"])}</strong>: not checked by us, read the official source: {link}</li>'
+    corpo += "</ul></div>"
+    corpo += '<h2 id="states">State by state, with the quoted text</h2>' + lsl_griglia()
+    faq_html, faq_ld = faq_blocco("long-service-leave", rim, "Long service leave: common questions")
+    corpo += faq_html + '<h2>Guides</h2>' + griglia_guide("long-service-leave/") + rim.elenco()
+    testata = banda("Long service leave · by state", T["h1"], h(T["sub"]), corta=True, icona="calendar")
+    pagina("long-service-leave/", T["titolo"], T["descrizione"], corpo, testata,
+           briciole=[("Home", ""), ("Long service leave", "long-service-leave/")], jsonld=[faq_ld] if faq_ld else None)
+
+
+def lsl_stato(s):
+    rim = Rimandi()
+    st, T = LSL_S[s], LSL.PAGINE[s]
+    fid = st["fonte"]
+    corpo = (f'<div class="testo pull card" style="margin-bottom:8px">{rim.t(T["risposta"])}'
+             f'<p class="small">Source: {h(st["legge"])}, {h(st["tipo_fonte"])}, read on {lsl_letto(fid)}. General rule only: an award, agreement or industry scheme can replace it.</p></div>')
+    for n, (id_, tit, par) in enumerate(T["sezioni"]):
+        corpo += f'<h2 id="{id_}">{h(tit)}</h2><div class="testo">' + "".join(f"<p>{rim.t(p)}</p>" for p in par) + "</div>"
+        if id_ == "pro-rata":
+            corpo += lsl_tabella_nostra(s)
+            corpo += (f'<p data-nostro>For other lengths of service use the <a href="/long-service-leave/?state={s}#lsl-calc">long service leave calculator</a>, which applies the same rule: '
+                      f'{h(LSL.FORMULE[s])}</p>')
+        if n == 2:
+            corpo += AD
+    corpo += lsl_avviso()
+    faq_html, faq_ld = faq_blocco(f"long-service-leave/{s}", rim, f"Long service leave in {st['breve']}: common questions")
+    corpo += faq_html
+    corpo += (f'<h2 id="other">Other states, and {h(st["breve"])} payroll tax</h2><div class="testo"><p>Compare the five states we could read in the <a href="/long-service-leave/#table">long service leave table</a>. '
+              f'For the tax on wages in this state see <a href="/{s}/">{h(st["nome"])} payroll tax</a>.</p></div>' + lsl_griglia(s))
+    corpo += rim.elenco()
+    testata = banda(f"Long service leave · {st['breve']}", T["h1"], h(T["sub"]), corta=True, icona="calendar")
+    pagina(f"long-service-leave/{s}/", T["titolo"], T["descrizione"], corpo, testata,
+           briciole=[("Home", ""), ("Long service leave", "long-service-leave/"), (st["nome"], f"long-service-leave/{s}/")],
+           jsonld=[faq_ld] if faq_ld else None)
+
+
 def oltre_soglia():
     rim = Rimandi()
     corpo = '<div class="testo pull card" style="margin-bottom:8px">'
@@ -1495,14 +1667,16 @@ def come_controlliamo():
     corpo += rim.t("<li>The joint portal of the eight revenue offices, payrolltax.gov.au, for the current rates and thresholds of every state.[[portal_rates]]</li>"
                    "<li>The pages of Revenue NSW, the State Revenue Offices of Victoria and Tasmania, the Queensland Revenue Office, RevenueWA and RevenueSA.[[nsw_rates,vic_rates,qld_rates,wa_calc,sa_rates,tas_rates]]</li>"
                    "<li>The legislation itself where the formula matters: the payroll tax Acts of Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the Northern Territory, and the ACT 2026 determination.[[vic_act,qld_act,wa_act,sa_act,tas_act,act_act,act_det2026,nt_act]]</li>"
-                   "<li>The Federal Register of Legislation for Payday Super and for the super guarantee rate, from four versions of the 1992 Act.[[payday_act,super_rate_now,super_rate_table,super_rate_2012,super_rate_1992]]</li></ul></div>")
+                   "<li>The Federal Register of Legislation for Payday Super and for the super guarantee rate, from four versions of the 1992 Act.[[payday_act,super_rate_now,super_rate_table,super_rate_2012,super_rate_1992]]</li>"
+                   "<li>For <a href=\"/long-service-leave/\">long service leave</a>: the guidance of NSW Industrial Relations and the long service leave legislation of Victoria, Queensland, Western Australia and Tasmania. "
+                   "The official websites of South Australia, the ACT and the Northern Territory refuse our checking server, so we print no long service leave figure for them.[[lsl_nsw,lsl_vic,lsl_qld,lsl_wa,lsl_tas,lsl_sa,lsl_act,lsl_nt]]</li></ul></div>")
     conteggio = {}
     for k in FONTI:
         pref = k.split("_")[0]
         conteggio[pref] = conteggio.get(pref, 0) + 1
     nomi = {"portal": "Joint revenue office portal", "nsw": "New South Wales", "vic": "Victoria", "qld": "Queensland", "wa": "Western Australia", "sa": "South Australia",
             "tas": "Tasmania", "act": "Australian Capital Territory", "nt": "Northern Territory", "payday": "Payday Super (Commonwealth)", "ato": "Payday Super (Commonwealth)",
-            "super": "Super guarantee rate (Commonwealth)"}
+            "super": "Super guarantee rate (Commonwealth)", "lsl": "Long service leave (state sources)"}
     agg = {}
     for k, n in conteggio.items():
         agg[nomi[k]] = agg.get(nomi[k], 0) + n
@@ -1707,6 +1881,9 @@ def main():
     cambiamenti()
     payday()
     super_rate()
+    lsl_indice()
+    for s in LSL.LETTI:
+        lsl_stato(s)
     oltre_soglia()
     about()
     come_controlliamo()

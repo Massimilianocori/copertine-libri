@@ -602,6 +602,177 @@
    "fonti": [
     "super_rate_now"
    ]
+  },
+  {
+   "pagina": "long-service-leave",
+   "ricerca": "how long is long service leave",
+   "q": "How long is long service leave?",
+   "a": "It depends on the state law that covers the job. In New South Wales, Western Australia and Tasmania the general rule is 8 2/3 weeks after 10 years with the same employer, which the NSW guidance writes as 8.67 weeks; Queensland writes 8.6667 weeks after 10 years; Victoria gives 1/60th of the whole period of continuous employment once 7 years are completed. An award, enterprise agreement or industry scheme can set a different entitlement.",
+   "fonti": [
+    "lsl_nsw",
+    "lsl_vic",
+    "lsl_qld",
+    "lsl_wa",
+    "lsl_tas"
+   ]
+  },
+  {
+   "pagina": "long-service-leave",
+   "ricerca": "how much long service leave after 7 years",
+   "q": "How much long service leave after 7 years?",
+   "a": "In Victoria, 1/60th of the 7 years of continuous employment, which can be taken as leave. In Queensland, Western Australia and Tasmania 7 years does not yet give leave to take: it opens a proportionate payment if the employment ends in the circumstances each Act lists, on the basis of 8 2/3 weeks for 10 years (8.6667 weeks in Queensland). In New South Wales the pro-rata payment starts at 5 years, again only for certain reasons.",
+   "fonti": [
+    "lsl_nsw",
+    "lsl_vic",
+    "lsl_qld",
+    "lsl_wa",
+    "lsl_tas"
+   ]
+  },
+  {
+   "pagina": "long-service-leave",
+   "ricerca": "pro rata long service leave",
+   "q": "What is pro rata long service leave?",
+   "a": "A payment for part of the long service leave entitlement when employment ends before the first milestone or between milestones. It starts at 5 years of service in New South Wales and at 7 years in Queensland, Western Australia and Tasmania, and before 10 years it is paid only for the reasons each law lists, such as death, illness or a dismissal that is not for misconduct. Victoria has no separate pro rata rule: after 7 years the whole unused 1/60th entitlement is paid when employment ends.",
+   "fonti": [
+    "lsl_nsw",
+    "lsl_vic",
+    "lsl_qld",
+    "lsl_wa",
+    "lsl_tas"
+   ]
+  },
+  {
+   "pagina": "long-service-leave",
+   "ricerca": "long service leave calculator",
+   "q": "How does the long service leave calculator work?",
+   "a": "Choose the state and enter years and months of continuous service with one employer. The calculator applies the rule written in the source for that state: 8 2/3 weeks for 10 years in NSW, WA and Tasmania, 8.6667 weeks for 10 years in Queensland, 1/60th of the period in Victoria. It shows weeks, not dollars, it does not subtract leave already taken, and it cannot tell whether an award, agreement or industry scheme applies instead.",
+   "fonti": [
+    "lsl_nsw",
+    "lsl_vic",
+    "lsl_qld",
+    "lsl_wa",
+    "lsl_tas"
+   ]
+  },
+  {
+   "pagina": "long-service-leave",
+   "ricerca": "long service leave after 7 years",
+   "q": "Can I take long service leave after 7 years?",
+   "a": "Under the Victorian Act, yes: the entitlement can be used at any time after 7 years of continuous employment with one employer. Under the NSW, Queensland, WA and Tasmanian rules we read, leave can be taken after 10 years. In NSW, Victoria and WA an employer may agree to leave in advance before that point.",
+   "fonti": [
+    "lsl_nsw",
+    "lsl_vic",
+    "lsl_qld",
+    "lsl_wa",
+    "lsl_tas"
+   ]
+  },
+  {
+   "pagina": "long-service-leave",
+   "ricerca": "long service leave",
+   "q": "Is long service leave the same in every state?",
+   "a": "No. Among the five states whose official source we could read, four give leave after 10 years of continuous service and Victoria after 7 years, and the rules on pro rata, cashing out and notice all differ. For South Australia, the ACT and the Northern Territory the official websites refuse our checking server, so we print no figure and link the official pages.",
+   "fonti": [
+    "lsl_nsw",
+    "lsl_vic",
+    "lsl_qld",
+    "lsl_wa",
+    "lsl_tas",
+    "lsl_sa",
+    "lsl_act",
+    "lsl_nt"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/nsw",
+   "ricerca": "long service leave nsw",
+   "q": "How much long service leave do you get in NSW?",
+   "a": "Under the Long Service Leave Act 1955, 2 months of paid leave after 10 years of continuous service with one employer, shown in the NSW guidance as 8.67 weeks, and one more month, 4.33 weeks, for each additional 5 years. The guidance gives 17.33 weeks for 20 years of service.",
+   "fonti": [
+    "lsl_nsw"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/nsw",
+   "ricerca": "long service leave nsw",
+   "q": "Can long service leave be cashed out in NSW?",
+   "a": "No. The NSW guidance says long service leave cannot be cashed out and that giving or receiving payment in place of the leave is an offence. It is paid out only when the employment ends, if the worker has reached 10 years of service, or 5 years and one of the listed reasons applies.",
+   "fonti": [
+    "lsl_nsw"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/vic",
+   "ricerca": "long service leave victoria",
+   "q": "How is long service leave calculated in Victoria?",
+   "a": "As 1/60th of the employee's total period of continuous employment with one employer, on ordinary pay, less any long service leave already taken. The entitlement starts once 7 years are completed and then keeps growing with the period of employment; there are no further milestones.",
+   "fonti": [
+    "lsl_vic"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/vic",
+   "ricerca": "long service leave vic",
+   "q": "Is long service leave paid out when you resign in VIC?",
+   "a": "Yes, once 7 years of continuous employment are complete. The Act treats any end of employment other than death the same way: the full unused entitlement is due and payable on the day the employment ends. Before 7 years the Act gives no entitlement to pay out.",
+   "fonti": [
+    "lsl_vic"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/qld",
+   "ricerca": "long service leave queensland",
+   "q": "How much long service leave do you get in Queensland?",
+   "a": "8.6667 weeks on full pay after 10 years of continuous service, under section 95 of the Industrial Relations Act 2016. After that, once at least a further 5 years are completed, the leave grows in the same proportion to the further service.",
+   "fonti": [
+    "lsl_qld"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/qld",
+   "ricerca": "long service leave qld",
+   "q": "Is long service leave paid out on resignation in QLD?",
+   "a": "After 10 years of continuous service, a proportionate payment is due on termination. Between 7 and 10 years a resignation brings a payment only if it is because of the employee's illness or a domestic or other pressing necessity; an ordinary resignation is not on the Act's list. Before 7 years nothing is paid.",
+   "fonti": [
+    "lsl_qld"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/wa",
+   "ricerca": "long service leave wa",
+   "q": "How much long service leave do you get in WA?",
+   "a": "Under the Long Service Leave Act 1958, 8 2/3 weeks on ordinary pay after 10 years of continuous employment with the same employer, and 4 1/3 weeks for each further 5 years completed.",
+   "fonti": [
+    "lsl_wa"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/wa",
+   "ricerca": "long service leave western australia",
+   "q": "Do you get pro rata long service leave if you resign in Western Australia?",
+   "a": "Yes, from 7 years of continuous employment. Between 7 and 10 years the Act gives a proportionate amount, on the basis of 8 2/3 weeks for 10 years, when the employment ends in any circumstances other than a dismissal by the employer for serious misconduct, so a resignation counts. Before 7 years nothing is paid.",
+   "fonti": [
+    "lsl_wa"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/tas",
+   "ricerca": "long service leave tasmania",
+   "q": "How much long service leave do you get in Tasmania?",
+   "a": "Under the Long Service Leave Act 1976, 8 2/3 weeks after 10 years of continuous employment with one employer and 4 1/3 weeks for each additional 5 years. Mining employees have their own scale of 13 weeks for every 10 years.",
+   "fonti": [
+    "lsl_tas"
+   ]
+  },
+  {
+   "pagina": "long-service-leave/tas",
+   "ricerca": "long service leave tas",
+   "q": "Is pro rata long service leave paid after 7 years in TAS?",
+   "a": "Only in listed cases. Between 7 and 10 years of continuous employment the Act gives a proportionate period to an employee who reaches the age for retirement, whose employment is ended for illness, who resigns because of incapacity or a domestic or other pressing necessity, or who is dismissed for a reason other than serious and wilful misconduct. If the employee dies, 1/60th of the period is paid to the personal representatives.",
+   "fonti": [
+    "lsl_tas"
+   ]
   }
  ]
 }

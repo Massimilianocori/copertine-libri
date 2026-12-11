@@ -1,0 +1,1231 @@
+{
+ "_nota": "Volumi medi mensili Google in Australia (country=au), letti l'11/12/2026 con api.seodata.dev /v1/keyword (curl), 18 chiamate. Chiave mai scritta. volume 0 = frase senza dati. Usato da genera.py (RICERCHE_PAGINA) e verifica.py (6, 6b) per la sezione /long-service-leave/.",
+ "fonte": "api.seodata.dev /v1/keyword",
+ "misurato_il": "2026-12-11",
+ "au": {
+  "long service leave vic": {
+   "keyword": "long service leave vic",
+   "volume": 8100,
+   "cpc": 5.22,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "long service leave victoria",
+     "volume": 5400,
+     "cpc": 3.91,
+     "overlap": 13
+    },
+    {
+     "keyword": "vic long service leave",
+     "volume": 8100,
+     "cpc": 2.62,
+     "overlap": 12
+    },
+    {
+     "keyword": "lsl victoria calculator",
+     "volume": 1600,
+     "cpc": 1.17,
+     "overlap": 12
+    },
+    {
+     "keyword": "lsl victoria",
+     "volume": 720,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "pro rata long service leave vic",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "vic long service leave calculator",
+     "volume": 2900,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "vic lsl calculator",
+     "volume": 2900,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave calculator victoria",
+     "volume": 1600,
+     "cpc": 1.17,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave victoria calculator",
+     "volume": 1600,
+     "cpc": 1.17,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave victoria entitlement",
+     "volume": 320,
+     "cpc": 2.17,
+     "overlap": 11
+    }
+   ]
+  },
+  "long service leave qld": {
+   "keyword": "long service leave qld",
+   "volume": 6600,
+   "cpc": 6.58,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "long service.leave qld",
+     "volume": 6600,
+     "cpc": 6.58,
+     "overlap": 18
+    },
+    {
+     "keyword": "long service leave in queensland",
+     "volume": 6600,
+     "cpc": 8.26,
+     "overlap": 17
+    },
+    {
+     "keyword": "long service leave queensland",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "what is long service leave qld",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "long service queensland",
+     "volume": 8100,
+     "cpc": 5.16,
+     "overlap": 16
+    },
+    {
+     "keyword": "qld long service leave",
+     "volume": 8100,
+     "cpc": 5.16,
+     "overlap": 16
+    },
+    {
+     "keyword": "long service leave entitlements qld",
+     "volume": 480,
+     "cpc": 9.14,
+     "overlap": 16
+    },
+    {
+     "keyword": "qld lsl",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "how does long service leave work qld",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "queensland long service leave",
+     "volume": 6600,
+     "cpc": 6.58,
+     "overlap": 15
+    }
+   ]
+  },
+  "long service leave wa": {
+   "keyword": "long service leave wa",
+   "volume": 3600,
+   "cpc": 4.23,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "long service leave western australia",
+     "volume": 3600,
+     "cpc": 4.23,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service leave in wa",
+     "volume": 3600,
+     "cpc": 4.23,
+     "overlap": 13
+    },
+    {
+     "keyword": "western australia long service leave",
+     "volume": 3600,
+     "cpc": 4.23,
+     "overlap": 12
+    },
+    {
+     "keyword": "wa long service leave",
+     "volume": 590,
+     "cpc": 20.57,
+     "overlap": 12
+    },
+    {
+     "keyword": "wa long service leave act",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "wa long service leave entitlement",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "wa long service leave entitlements",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "long service act wa",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "how long is long service leave wa",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave for casuals wa",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 11
+    }
+   ]
+  },
+  "long service leave sa": {
+   "keyword": "long service leave sa",
+   "volume": 2900,
+   "cpc": 5.12,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "sa long service leave",
+     "volume": 2900,
+     "cpc": 5.12,
+     "overlap": 16
+    },
+    {
+     "keyword": "south australia long service leave",
+     "volume": 2900,
+     "cpc": 8.06,
+     "overlap": 15
+    },
+    {
+     "keyword": "lsl sa",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service leave south australia",
+     "volume": 2900,
+     "cpc": 5.12,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave entitlements sa",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "sa lsl",
+     "volume": 2900,
+     "cpc": 0.82,
+     "overlap": 11
+    },
+    {
+     "keyword": "lsl act sa",
+     "volume": 390,
+     "cpc": 10.87,
+     "overlap": 11
+    },
+    {
+     "keyword": "sa long service leave act",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "sa lsl act",
+     "volume": 390,
+     "cpc": 10.87,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave act sa",
+     "volume": 390,
+     "cpc": 10.87,
+     "overlap": 10
+    }
+   ]
+  },
+  "long service leave tas": {
+   "keyword": "long service leave tas",
+   "volume": 70,
+   "cpc": 0,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "tas long service leave",
+     "volume": 720,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "tasmania long service leave",
+     "volume": 720,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "long service leave tasmania",
+     "volume": 720,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "long service leave act tasmania",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "pro rata long service leave tasmania",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service leave calculator tasmania",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "tasmania long service leave calculator",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave pro rata",
+     "volume": 1600,
+     "cpc": 0.69,
+     "overlap": 4
+    },
+    {
+     "keyword": "casual employee long service leave",
+     "volume": 260,
+     "cpc": 0.82,
+     "overlap": 4
+    },
+    {
+     "keyword": "calculation of long service leave",
+     "volume": 9900,
+     "cpc": 1.66,
+     "overlap": 3
+    }
+   ]
+  },
+  "long service leave act": {
+   "keyword": "long service leave act",
+   "volume": 3600,
+   "cpc": 4.74,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "act long service leave",
+     "volume": 3600,
+     "cpc": 2.97,
+     "overlap": 12
+    },
+    {
+     "keyword": "long service leave in the act",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave legislation",
+     "volume": 90,
+     "cpc": 0.22,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave act act",
+     "volume": 3600,
+     "cpc": 2.97,
+     "overlap": 9
+    },
+    {
+     "keyword": "lsl act",
+     "volume": 3600,
+     "cpc": 5.14,
+     "overlap": 9
+    },
+    {
+     "keyword": "act long service leave act",
+     "volume": 3600,
+     "cpc": 5.14,
+     "overlap": 8
+    },
+    {
+     "keyword": "long service leave in act",
+     "volume": 3600,
+     "cpc": 2.97,
+     "overlap": 8
+    },
+    {
+     "keyword": "long service leave in canberra",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 8
+    },
+    {
+     "keyword": "service leave",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 8
+    },
+    {
+     "keyword": "long service leave",
+     "volume": 18100,
+     "cpc": 2.72,
+     "overlap": 7
+    }
+   ]
+  },
+  "long service leave nt": {
+   "keyword": "long service leave nt",
+   "volume": 390,
+   "cpc": 2.32,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "nt long service leave",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 18
+    },
+    {
+     "keyword": "long service leave northern territory",
+     "volume": 390,
+     "cpc": 2.32,
+     "overlap": 16
+    },
+    {
+     "keyword": "northern territory long service leave",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "long service leave act nt",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "calculate long service leave sa",
+     "volume": 590,
+     "cpc": 10.12,
+     "overlap": 5
+    },
+    {
+     "keyword": "long service leave calculator sa",
+     "volume": 590,
+     "cpc": 0,
+     "overlap": 5
+    },
+    {
+     "keyword": "long service leave calculator south australia",
+     "volume": 590,
+     "cpc": 10.12,
+     "overlap": 5
+    },
+    {
+     "keyword": "how much long service leave per year",
+     "volume": 170,
+     "cpc": 0,
+     "overlap": 5
+    },
+    {
+     "keyword": "does long service leave include weekends",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 5
+    },
+    {
+     "keyword": "nt build long service leave",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 5
+    }
+   ]
+  },
+  "long service leave calculator": {
+   "keyword": "long service leave calculator",
+   "volume": 9900,
+   "cpc": 2.59,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "long service leave payout calculator",
+     "volume": 170,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "calculate long service leave",
+     "volume": 9900,
+     "cpc": 2.59,
+     "overlap": 15
+    },
+    {
+     "keyword": "long service leave calculator ato",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "long service leave accrual calculator",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "long service leave act calculator",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "long service leave calculation",
+     "volume": 9900,
+     "cpc": 2.59,
+     "overlap": 14
+    },
+    {
+     "keyword": "ato long service leave calculator",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "pro rata long service leave calculator",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "lsl calculator vic",
+     "volume": 2900,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave wa calculator",
+     "volume": 1300,
+     "cpc": 1.53,
+     "overlap": 13
+    }
+   ]
+  },
+  "long service leave after 7 years": {
+   "keyword": "long service leave after 7 years",
+   "volume": 170,
+   "cpc": 0,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "long service leave 7 years",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "long service leave at 7 years",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "how much long service leave at 7 years",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "what is long service leave",
+     "volume": 1000,
+     "cpc": 0.9,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave 10 years",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "how many weeks long service after 7 years",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "how much long service leave for 7 years",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "is long service leave compulsory",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "how much long service leave after 7 years",
+     "volume": 880,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "10 years long service leave",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 12
+    }
+   ]
+  },
+  "pro rata long service leave": {
+   "keyword": "pro rata long service leave",
+   "volume": 1600,
+   "cpc": 1.18,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "pro-rata long service leave",
+     "volume": 1600,
+     "cpc": 1.18,
+     "overlap": 16
+    },
+    {
+     "keyword": "what is pro rata long service leave",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "pro rata long service leave after 7 years",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "calculate pro rata long service leave",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service pay",
+     "volume": 110,
+     "cpc": 0.11,
+     "overlap": 11
+    },
+    {
+     "keyword": "calculating pro rata long service leave",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave 7 years pro rata",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave hours",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "pro rata entitlements",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave calculation nsw",
+     "volume": 2900,
+     "cpc": 0,
+     "overlap": 10
+    }
+   ]
+  },
+  "long service leave": {
+   "keyword": "long service leave",
+   "volume": 18100,
+   "cpc": 2.72,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "long service leave australia",
+     "volume": 1300,
+     "cpc": 4.06,
+     "overlap": 13
+    },
+    {
+     "keyword": "what is long service leave",
+     "volume": 1000,
+     "cpc": 0.9,
+     "overlap": 12
+    },
+    {
+     "keyword": "long term service leave",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "long service leave entitlements australia",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "how long is long service leave",
+     "volume": 1300,
+     "cpc": 0.42,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave in australia",
+     "volume": 1300,
+     "cpc": 4.06,
+     "overlap": 11
+    },
+    {
+     "keyword": "australia long service leave",
+     "volume": 260,
+     "cpc": 2.43,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave rules",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "government long service leave",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "is long service leave compulsory",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 11
+    }
+   ]
+  },
+  "long service leave nsw": {
+   "keyword": "long service leave nsw",
+   "volume": 14800,
+   "cpc": 6.46,
+   "competition": 0.03,
+   "similar": [
+    {
+     "keyword": "how long is long service leave nsw",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "long service calculator nsw",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "what is long service leave nsw",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "lsl nsw",
+     "volume": 1000,
+     "cpc": 3.85,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave entitlements nsw",
+     "volume": 720,
+     "cpc": 2.78,
+     "overlap": 11
+    },
+    {
+     "keyword": "nsw government long service leave",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave rules nsw",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "nsw long service leave",
+     "volume": 14800,
+     "cpc": 6.46,
+     "overlap": 10
+    },
+    {
+     "keyword": "long service leave act nsw",
+     "volume": 1000,
+     "cpc": 3.85,
+     "overlap": 10
+    },
+    {
+     "keyword": "nsw long service leave act",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 10
+    }
+   ]
+  },
+  "long service leave victoria": {
+   "keyword": "long service leave victoria",
+   "volume": 5400,
+   "cpc": 3.91,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "long service leave vic",
+     "volume": 8100,
+     "cpc": 5.22,
+     "overlap": 13
+    },
+    {
+     "keyword": "vic long service leave",
+     "volume": 8100,
+     "cpc": 2.62,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service entitlements victoria",
+     "volume": 320,
+     "cpc": 2.17,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave victoria entitlement",
+     "volume": 320,
+     "cpc": 2.17,
+     "overlap": 13
+    },
+    {
+     "keyword": "victoria long service leave entitlements",
+     "volume": 320,
+     "cpc": 2.17,
+     "overlap": 13
+    },
+    {
+     "keyword": "is long service leave 7 or 10 years in victoria",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave entitlements vic",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave in victoria",
+     "volume": 6600,
+     "cpc": 2.92,
+     "overlap": 12
+    },
+    {
+     "keyword": "lsl victoria",
+     "volume": 720,
+     "cpc": 0,
+     "overlap": 12
+    },
+    {
+     "keyword": "long service leave entitlements victoria",
+     "volume": 320,
+     "cpc": 2.17,
+     "overlap": 12
+    }
+   ]
+  },
+  "long service leave queensland": {
+   "keyword": "long service leave queensland",
+   "volume": 390,
+   "cpc": 0,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "long service leave in queensland",
+     "volume": 6600,
+     "cpc": 8.26,
+     "overlap": 17
+    },
+    {
+     "keyword": "long service leave qld",
+     "volume": 6600,
+     "cpc": 6.58,
+     "overlap": 17
+    },
+    {
+     "keyword": "long service.leave qld",
+     "volume": 6600,
+     "cpc": 6.58,
+     "overlap": 16
+    },
+    {
+     "keyword": "queensland long service leave",
+     "volume": 6600,
+     "cpc": 6.58,
+     "overlap": 16
+    },
+    {
+     "keyword": "long service leave entitlements qld",
+     "volume": 480,
+     "cpc": 9.14,
+     "overlap": 16
+    },
+    {
+     "keyword": "queensland long service leave entitlements",
+     "volume": 480,
+     "cpc": 9.14,
+     "overlap": 15
+    },
+    {
+     "keyword": "what is long service leave qld",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "qld lsl",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "how does long service leave work qld",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service queensland",
+     "volume": 8100,
+     "cpc": 5.16,
+     "overlap": 13
+    }
+   ]
+  },
+  "long service leave tasmania": {
+   "keyword": "long service leave tasmania",
+   "volume": 720,
+   "cpc": 0,
+   "competition": 0,
+   "similar": [
+    {
+     "keyword": "tas long service leave",
+     "volume": 720,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "tasmania long service leave",
+     "volume": 720,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "long service leave tas",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "pro rata long service leave tasmania",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "tasmania long service leave calculator",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service leave act tasmania",
+     "volume": 110,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave calculator tasmania",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 11
+    },
+    {
+     "keyword": "long service leave pro rata",
+     "volume": 1600,
+     "cpc": 0.69,
+     "overlap": 5
+    },
+    {
+     "keyword": "calculation of long service leave",
+     "volume": 9900,
+     "cpc": 1.66,
+     "overlap": 4
+    },
+    {
+     "keyword": "how to work out long service leave",
+     "volume": 1300,
+     "cpc": 1.01,
+     "overlap": 4
+    }
+   ]
+  },
+  "how much long service leave after 7 years": {
+   "keyword": "how much long service leave after 7 years",
+   "volume": 880,
+   "cpc": 0,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "how much long service leave for 7 years",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "how much long service leave at 7 years",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 17
+    },
+    {
+     "keyword": "how much long service after 7 years",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "pro rata long service leave after 7 years",
+     "volume": 390,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "how much lsl after 7 years",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "how many weeks for long service leave",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service leave 7 years",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "how much long service leave per year",
+     "volume": 170,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "how many weeks long service after 7 years",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service leave 7 years pro rata",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 14
+    }
+   ]
+  },
+  "long service leave western australia": {
+   "keyword": "long service leave western australia",
+   "volume": 3600,
+   "cpc": 4.23,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "western australia long service leave",
+     "volume": 3600,
+     "cpc": 4.23,
+     "overlap": 15
+    },
+    {
+     "keyword": "long service leave in wa",
+     "volume": 3600,
+     "cpc": 4.23,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service leave wa",
+     "volume": 3600,
+     "cpc": 4.23,
+     "overlap": 14
+    },
+    {
+     "keyword": "long service act wa",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "wa long service leave act",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "how long is long service leave wa",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "wa long service leave",
+     "volume": 590,
+     "cpc": 20.57,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave act wa",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "wa long service leave entitlement",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "wa long service leave entitlements",
+     "volume": 210,
+     "cpc": 0,
+     "overlap": 13
+    }
+   ]
+  },
+  "how long is long service leave": {
+   "keyword": "how long is long service leave",
+   "volume": 1300,
+   "cpc": 0.42,
+   "competition": 0.01,
+   "similar": [
+    {
+     "keyword": "how many years is long service leave",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 16
+    },
+    {
+     "keyword": "how does long service leave work in australia",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "how much leave is long service leave",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "what do you get for long service leave",
+     "volume": 50,
+     "cpc": 0,
+     "overlap": 15
+    },
+    {
+     "keyword": "how many weeks for long service leave",
+     "volume": 480,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "how long is long service leave in australia",
+     "volume": 140,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "long term service leave",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 14
+    },
+    {
+     "keyword": "australia long service leave",
+     "volume": 260,
+     "cpc": 2.43,
+     "overlap": 13
+    },
+    {
+     "keyword": "how to accrue long service leave",
+     "volume": 90,
+     "cpc": 0,
+     "overlap": 13
+    },
+    {
+     "keyword": "long service leave rate",
+     "volume": 70,
+     "cpc": 0,
+     "overlap": 13
+    }
+   ]
+  }
+ }
+}

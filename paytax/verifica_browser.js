@@ -32,7 +32,12 @@ function server() {
 
 function pagine() {
   const p = ['/'];
-  for (const d of fs.readdirSync(SITO)) if (fs.existsSync(path.join(SITO, d, 'index.html'))) p.push('/' + d + '/');
+  for (const d of fs.readdirSync(SITO)) {
+    if (!fs.existsSync(path.join(SITO, d, 'index.html'))) continue;
+    p.push('/' + d + '/');
+    // pagine di secondo livello (11/12/2026: /long-service-leave/nsw/ ecc.)
+    for (const e of fs.readdirSync(path.join(SITO, d))) if (fs.existsSync(path.join(SITO, d, e, 'index.html'))) p.push('/' + d + '/' + e + '/');
+  }
   p.push('/does-not-exist/');
   return p;
 }

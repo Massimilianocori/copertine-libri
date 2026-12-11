@@ -299,3 +299,50 @@ da /payday-super/ (citava nsw_register senza frase controllata; Revenue NSW e il
 non aggirati): ora si rimanda all'ufficio di ogni Stato. Resta da rivedere la FAQ della home «Does payroll tax include superannuation?» (stessa
 fonte, scritta l'11/11). (3) s 20(4) del 1992 detta in modo neutro. (4) Titolo della fonte 2012 senza «to 10 December 2012». (5) «half a point a
 year from 2015-16» (nel 2014-15 l'aumento era 0,25). (6) Cifre della tabella 1992 allineate a destra.
+
+## Sezione «Long service leave by state» (11/12/2026, NON pubblicato, nessun commit)
+
+**Perché.** Domanda misurata l'11/12 in Australia (`api.seodata.dev /v1/keyword`, `country=au`, 18 chiamate, file `dati/volumi-2026-12-11.json`, chiave mai scritta):
+long service leave 18.100 · nsw 14.800 (cpc 6,46 $) · calculator 9.900 · vic 8.100 · qld 6.600 · victoria 5.400 · wa = western australia 3.600 · act 3.600 · sa 2.900 ·
+pro rata long service leave 1.600 · how long is long service leave 1.300 · how much long service leave after 7 years 880 · tasmania 720 · nt 390 · queensland 390 ·
+long service leave after 7 years 170 · tas 70.
+
+**Fonti (lette l'11/12/2026 con `raccolta/fonti.py`, client semplice, nessun blocco aggirato; id `lsl_*` in `dati/fonti.json`).**
+- NSW `lsl_nsw`: pagina di NSW Industrial Relations su nsw.gov.au (guida e 55 FAQ sul Long Service Leave Act 1955), 200. legislation.nsw.gov.au dà 403: non usato.
+- VIC `lsl_vic`: Long Service Leave Act 2018, versione autorizzata 006 (PDF, modifiche al 12/12/2025), 200.
+- QLD `lsl_qld`: Industrial Relations Act 2016, testo intero in vigore (ss 93-110; s 95 è la regola), 200.
+- WA `lsl_wa`: Long Service Leave Act 1958, versione 04-n0-00 (in vigore dal 1/12/2026). L'indirizzo dato nel mandato (`main_mrtitle_558`) porta a un'altra legge:
+  quello giusto è `law_a468.html`, il testo è `RedirectURL?OpenAgent&query=mrdoc_50043.htm`. **Alla prossima versione il numero mrdoc cambia**: ripartire da `law_a468.html`.
+- TAS `lsl_tas`: Long Service Leave Act 1976, `view/whole/html/inforce/current/act-1976-095`, 200.
+- **Non lette (403, segnate `non_letta`): SA** (safework.sa.gov.au, legislation.sa.gov.au, sa.gov.au), **ACT** (worksafe.act.gov.au; legislation.act.gov.au 999), **NT** (nt.gov.au, legislation.nt.gov.au).
+  Per questi tre: nessuna cifra, nessuna pagina, solo la riga «Not checked by us: read the official source» con il link. Fair Work e ATO non usati.
+Fonti in tutto: 76 lette con 200 + 6 non lette; 319 frasi controllate.
+
+**Pagine (6 nuove, 29 in indice).** `/long-service-leave/` (tabella per Stato con fonte e data per riga, risposta in alto, calcolatore in settimane, «after 7 years», fine rapporto,
+cashing out, award/accordi/regole portatili, continuità e registri, Stati non letti, 6 FAQ) e `/long-service-leave/nsw|vic|qld|wa|tas/` (regola, pro rata, licenziamento/dimissioni/morte,
+pagamento a fine rapporto, come si prende il congedo, continuità, chi non è coperto, 2 FAQ ciascuna). Collegamenti: home (sezione prima delle Guide), griglia Guide, piè di pagina,
+una riga in ognuna delle 8 pagine Stato (SA, ACT, NT verso l'indice, con «Not checked by us»), how-we-check. `lastmod` 11/12 per le pagine nuove e per quelle toccate (`MODIFICATE_IL`).
+Nessuna affiliazione nuova.
+
+**File.** `lsl.py` (calcolo di riferimento, copia JS `CALC_JS`, testi delle pagine), `dati/long_service_leave.json` (regole, note per fascia, celle della tabella, `cifre`:
+ogni numero mostrato con la frase della fonte, esempi ufficiali), funzioni `lsl_*` in `genera.py`, 16 FAQ in `dati/faq.json`.
+
+**Calcolatore.** Stato + anni e mesi → settimane, solo per i 5 Stati letti. NSW, WA, TAS: 8 2/3 settimane a 10 anni, 4 1/3 ogni 5 anni in più; pro rata 8 2/3 × anni ÷ 10
+(NSW da 5 anni, WA e TAS da 7). QLD: 8,6667 a 10 anni, poi in proporzione solo dopo altri 5 anni compiuti (s 95(2) alla lettera); pagamento proporzionale da 7 anni.
+VIC: 1/60 del periodo da 7 anni; **la conversione anni → settimane (365,25 ÷ 7) è nostra** e la pagina lo dice. Non toglie il congedo già preso, non calcola la paga.
+
+**Controlli nuovi (`verifica.py` 6c).** Stati letti/non letti coerenti (nessuna pagina, regola o cifra per SA, ACT, NT); ogni voce di `cifre` ha la frase tra quelle trovate nella fonte
+e il numero sta nella frase; **ogni numero scritto da noi** nelle 6 pagine (fuori dalle `<q>`, dall'elenco fonti, dal calcolatore e dai blocchi `data-nostro` con i calcoli nostri),
+nella tabella, nelle note del calcolatore e nelle regole deve stare in `cifre`; le date devono essere la data di lettura o stare in una frase controllata; 4 esempi ufficiali ricalcolati
+(NSW Dean 4,76 settimane, 20 anni 17,33, 10 anni 8,67; QLD 8,6667); risultato stampato = `lsl.calcola`; JS della pagina = Python in 920 casi. Le 142 citazioni `<q>` del sito restano
+controllate dal punto 6. `verifica_browser.js` ora visita anche le pagine di secondo livello.
+
+**Esito dell'11/12.** `genera.py` → 29 pagine + 404; `verifica.py` 0 errori (4 avvisi vecchi sulle date delle pagine payroll tax); `monetizzazione.py verifica paytax` 0 errori.
+Playwright a 390 e 1280 px sulle 6 pagine nuove, `/nsw/`, `/sa/` e home (server locale, richieste esterne bloccate): nessuno scorrimento orizzontale dopo aver tolto il «nowrap» dalle
+intestazioni delle tabelle «our calculation», nessun errore JS, calcolatore provato (VIC 7 anni 6,09; QLD 8 anni e 6 mesi 0 / 7,37; WA 17 anni 13,00 / 14,73).
+Parole proprie (misura del cancello AdSense, citazioni escluse): indice 2.193, NSW 1.050, VIC 963, WA 860, QLD 815, TAS 812.
+
+**Limiti e da fare.** (1) Le righe SA, ACT, NT restano senza cifre finché le fonti non si leggono: riprovare a ogni `verifica.py --rete`. (2) La pagina NSW cita la guida dell'ufficio,
+non il testo della legge. (3) QLD: la legge non dice entro quanti giorni va pagato il saldo a fine rapporto, e la pagina lo dichiara. (4) Regimi portatili, award e accordi non letti:
+le pagine rimandano. (5) Il piè di pagina e l'avviso generale parlano ancora solo di payroll tax («not tax advice»): le pagine nuove hanno in più la loro nota «not legal or workplace advice».
+(6) Serve una revisione indipendente prima di pubblicare (tema di diritto del lavoro, molte eccezioni).

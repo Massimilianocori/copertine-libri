@@ -465,6 +465,146 @@ def controlla_faq():
           f"{nq} citazioni <q> nelle pagine, tutte parola per parola nelle fonti.")
 
 
+# ---------------------------------------------------------------- 6c. long service leave (11/12/2026)
+LSL_MESI = "January|February|March|April|May|June|July|August|September|October|November|December"
+LSL_NUM = re.compile(r"\d+[⅓⅔]|\d+(?:[.,]\d+)*(?:/\d+)?")
+
+
+def lsl_frazioni(t):
+    """«8 2/3», «8 2 / 3» -> 8⅔; «4 1/3» -> 4⅓ (le fonti scrivono la frazione in modi diversi)."""
+    t = re.sub(r"(\d+) 2 ?/ ?3(?!\d)", "\\1⅔", t)
+    return re.sub(r"(\d+) 1 ?/ ?3(?!\d)", "\\1⅓", t)
+
+
+def lsl_numeri(t):
+    return set(LSL_NUM.findall(lsl_frazioni(t)))
+
+
+def lsl_testo_citabile(html):
+    """Testo nostro di una pagina long service leave in cui ogni numero deve avere la sua frase: <main> senza citazioni <q>, rimandi,
+    elenco delle fonti, calcolatore, blocchi data-nostro (numeri calcolati da noi), griglie, avviso finale. Tolti anche gli anni nei
+    nomi delle leggi e i numeri degli articoli, che non sono cifre della regola."""
+    m = re.search(r"<main\b.*?</main>", html, re.S)
+    t = m.group(0) if m else html
+    for pat in (r"<script\b.*?</script>", r"<q>.*?</q>", r'<sup class="ref">.*?</sup>', r'<section class="fonti-box".*?</section>', r'<section class="card calc".*?</section>',
+                r"<(div|span|p)\b[^>]*\bdata-nostro\b[^>]*>.*?</\1>", r'<p class="disclaimer">.*?</p>', r'<ul class="griglia[^"]*">.*?</ul>', r"<nav\b.*?</nav>"):
+        t = re.sub(pat, " ", t, flags=re.S)
+    t = testo(t)
+    t = re.sub(r"\b(Act|Regulation|Award) (19|20)\d\d\b", r"\1", t)
+    t = re.sub(r"\bthe (19|20)\d\d Act\b", "the Act", t)
+    t = re.sub(r"\b[Ss]ections? \d+[A-Z]?(\(\w+\))*( (to|and|or) \d+[A-Z]?(\(\w+\))*)?", "section", t)
+    return t
+
+
+def controlla_lsl():
+    L = G.LSL
+    D = L.DATI
+    esiti = G.ESITI
+    lsl_fonti = [i for i in G.FONTI if i.startswith("lsl_")]
+    trovate = {i: [c for c in G.FONTI[i].get("cerca", []) if esiti.get(i, {}).get("trovate", {}).get(c)] for i in lsl_fonti}
+    # 1. Stati letti e non letti
+    for s in D["ordine"]:
+        st = D["stati"][s]
+        pag = SITO / "long-service-leave" / s / "index.html"
+        if "fonte" in st:
+            e = esiti.get(st["fonte"], {})
+            if G.FONTI[st["fonte"]].get("non_letta") or e.get("http") != 200 or not trovate[st["fonte"]]:
+                errore(f"long service leave {s}: la fonte {st['fonte']} non è letta con HTTP 200 e frasi trovate")
+            if not pag.exists():
+                errore(f"long service leave {s}: manca la pagina dello Stato")
+        else:
+            if not G.FONTI[st["non_letta"]].get("non_letta"):
+                errore(f"long service leave {s}: fonte {st['non_letta']} non segnata come non letta")
+            if pag.exists() or s in D["regole"] or s in D["fasce"] or s in D["tabella"] or s in L.PAGINE or any(c["stato"] == s for c in D["cifre"]):
+                errore(f"long service leave {s}: Stato con fonte non leggibile ma con pagina, regola o cifre")
+    # 2. ogni cifra ha la sua frase, trovata nella fonte, e il numero sta nella frase
+    permessi = {}
+    for c in D["cifre"]:
+        if c["fonte"] != D["stati"][c["stato"]].get("fonte") or c["frase"] not in trovate.get(c["fonte"], []):
+            errore(f"long service leave {c['stato']}: frase non controllata o non trovata nella fonte {c['fonte']}: «{c['frase'][:70]}»")
+            continue
+        nella_frase = lsl_numeri(c["frase"])
+        for n in c["mostra"]:
+            if n not in nella_frase:
+                errore(f"long service leave {c['stato']}: la cifra {n} non è nella frase «{c['frase'][:70]}»")
+            permessi.setdefault(c["stato"], set()).add(n)
+    tutti = set().union(*permessi.values()) if permessi else set()
+    # 3. ogni numero scritto da noi nelle pagine, nella tabella, nelle note del calcolatore e nelle regole ha la sua frase
+    date_ok = {G.data_lunga(esiti[i]["letto_il"]) for i in lsl_fonti if esiti.get(i, {}).get("letto_il")}
+    frasi_tutte = " ".join(c for i in lsl_fonti for c in trovate[i])
+
+    def controlla_testo(dove, t, ammessi):
+        for d in re.findall(rf"\b\d{{1,2}} (?:{LSL_MESI}) \d{{4}}\b", t):
+            if d not in date_ok and d not in frasi_tutte:
+                errore(f"{dove}: data «{d}» che non è la data di lettura di una fonte né sta in una frase controllata")
+        t = re.sub(rf"\b\d{{1,2}} (?:{LSL_MESI}) \d{{4}}\b", " ", t)
+        fuori = sorted(lsl_numeri(t) - ammessi)
+        if fuori:
+            errore(f"{dove}: numeri senza la loro frase nella fonte (dati/long_service_leave.json, cifre): {fuori}")
+        return len(lsl_numeri(t))
+
+    n_num = 0
+    pagine_lsl = {"": tutti}
+    pagine_lsl.update({s: permessi.get(s, set()) for s in L.LETTI})
+    for s, ammessi in pagine_lsl.items():
+        f = SITO / "long-service-leave" / s / "index.html" if s else SITO / "long-service-leave" / "index.html"
+        if not f.exists():
+            errore(f"long service leave: manca {f.relative_to(SITO)}")
+            continue
+        html_ = f.read_text(encoding="utf-8")
+        n_num += controlla_testo(str(f.relative_to(SITO)), lsl_testo_citabile(html_), ammessi)
+        if "General information, not legal or workplace advice" not in html_ or "award" not in html_ or "portable" not in html_:
+            errore(f"{f.relative_to(SITO)}: manca la nota «non è consulenza, contano award, accordi e regole portatili»")
+        if s and not re.search(r"read on \d{1,2} [A-Z][a-z]+ 20\d\d", testo(html_)):
+            errore(f"{f.relative_to(SITO)}: manca la data di lettura della fonte")
+    for s in L.LETTI:
+        for x in D["fasce"][s]:
+            controlla_testo(f"long_service_leave.json fasce {s}", lsl_testo_citabile(x["congedo"] + " " + x["fine"]), permessi.get(s, set()))
+        controlla_testo(f"long_service_leave.json tabella {s}", " ".join(D["tabella"][s].values()), permessi.get(s, set()))
+        controlla_testo(f"lsl.py FORMULE {s}", L.FORMULE[s], permessi.get(s, set()) | {"365.25"})
+    indice = (SITO / "long-service-leave" / "index.html").read_text(encoding="utf-8") if (SITO / "long-service-leave" / "index.html").exists() else ""
+    for s in L.NON_LETTI:
+        riga = re.search(rf'<tr id="{s}">(.*?)</tr>', indice, re.S)
+        if not riga or "Not checked by us: read the official source" not in riga.group(1) or lsl_numeri(testo(re.sub(r"<span class=\"small\">.*?</span>|<sup.*?</sup>", " ", riga.group(1), flags=re.S))):
+            errore(f"long service leave indice: la riga {s} deve dire «Not checked by us: read the official source» senza cifre")
+    for s in L.LETTI:
+        fid = D["stati"][s]["fonte"]
+        if f'href="{G.url_fonte(fid)}"' not in indice.replace("&amp;", "&") or f"read {G.lsl_letto(fid)}" not in indice:
+            errore(f"long service leave indice: la riga {s} non ha la fonte con la data di lettura")
+    # 4. calcolo: esempi ufficiali, risultato stampato, JS della pagina = Python
+    for e in D["esempi_ufficiali"]:
+        anni = e["anni"] if "anni" in e else L.anni_tra(e["dal"], e["al"])
+        v = L.calcola(e["stato"], anni)[e["voce"]]
+        if abs(v - e["atteso"]) > 0.006 or any(fr not in trovate.get(e["fonte"], []) for fr in e["frasi"]):
+            errore(f"long service leave: esempio ufficiale «{e['descr']}» atteso {e['atteso']}, calcolato {v:.4f} (o frase non trovata)")
+    if G.lsl_risultato("nsw", 10) not in indice:
+        errore("long service leave indice: il risultato stampato del calcolatore non è quello di lsl.calcola")
+    casi = [(s, a + m / 12) for s in L.LETTI for a in range(0, 46) for m in (0, 1, 6, 11)]
+    mjs = re.search(r"/\*lsl-inizio\*/(.*?)/\*lsl-fine\*/", indice, re.S)
+    mdati = re.search(r'<script type="application/json" id="lsl-dati">(.*?)</script>', indice, re.S)
+    diversi = None
+    if not mjs or not mdati:
+        errore("long service leave indice: calcolatore o dati del calcolatore assenti")
+    else:
+        prog = (mjs.group(1) + ";var D=" + mdati.group(1) + ";var casi=" + json.dumps(casi)
+                + ";console.log(JSON.stringify(casi.map(function(c){var r=lslCalc(D,c[0],c[1]);return [r.congedo,r.fine];})));")
+        r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, timeout=120)
+        if r.returncode:
+            errore("long service leave: il JS del calcolatore non gira: " + r.stderr.strip()[-300:])
+        else:
+            js = json.loads(r.stdout)
+            diversi = 0
+            for (s, a), (c, fi) in zip(casi, js):
+                py = L.calcola(s, a)
+                if abs(py["congedo"] - c) > 1e-9 or abs(py["fine"] - fi) > 1e-9 or c < 0 or fi < 0 or c > fi + 1e-9:
+                    diversi += 1
+            if diversi:
+                errore(f"long service leave: JS e Python diversi (o incoerenti) in {diversi} casi su {len(casi)}")
+    print(f"6c. Long service leave: {len(L.LETTI)} Stati con fonte letta ({', '.join(L.LETTI)}), {len(L.NON_LETTI)} senza cifre ({', '.join(L.NON_LETTI)}: fonte non leggibile); "
+          f"{len(D['cifre'])} cifre ognuna con la sua frase trovata nella fonte; {n_num} numeri diversi nei testi delle {len(pagine_lsl)} pagine, tutti coperti; "
+          f"{len(D['esempi_ufficiali'])} esempi ufficiali ricalcolati; calcolatore JS = Python in {len(casi)} casi.")
+
+
 # ---------------------------------------------------------------- 6b. ricerche misurate -> titoli, h1, descrizioni
 def parole(t):
     return set(re.findall(r"[a-z0-9]+", unescape(t).lower()))
@@ -777,6 +917,7 @@ def main():
     controlla_stampati()
     controlla_faq()
     controlla_ricerche()
+    controlla_lsl()
     controlla_struttura()
     controlla_monetizzazione()
     controlla_contatti()
