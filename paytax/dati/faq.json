@@ -1,5 +1,5 @@
 {
- "_nota": "Ogni domanda nasce da una ricerca vera: autocompletamento (dati/domanda.json, gl=au) oppure ricerca con volume misurato in Australia (dati/volumi-2026-11-13.json e dati/volumi-2026-12-07.json, volume > 0); risposte solo dalle fonti indicate.",
+ "_nota": "Ogni domanda nasce da una ricerca vera: autocompletamento (dati/domanda.json, gl=au) oppure ricerca con volume misurato in Australia (dati/volumi-2026-11-13.json e dati/volumi-2026-12-07.json, volume > 0); risposte solo dalle fonti indicate; dal 13/12/2026 anche dati/volumi-2026-12-13.json per le domande delle pagine /public-holidays/.",
  "faq": [
   {
    "pagina": "home",
@@ -772,6 +772,393 @@
    "a": "Only in listed cases. Between 7 and 10 years of continuous employment the Act gives a proportionate period to an employee who reaches the age for retirement, whose employment is ended for illness, who resigns because of incapacity or a domestic or other pressing necessity, or who is dismissed for a reason other than serious and wilful misconduct. If the employee dies, 1/60th of the period is paid to the personal representatives.",
    "fonti": [
     "lsl_tas"
+   ]
+  },
+  {
+   "pagina": "public-holidays",
+   "ricerca": "public holiday pay",
+   "q": "Do you get paid for a public holiday you do not work?",
+   "a": "Yes, if it falls on a day you would normally work. Under section 116 of the Fair Work Act an employee who is absent because of a public holiday is paid the base rate of pay for their ordinary hours on that day. An employee with no ordinary hours that day, such as a part-timer whose days do not include it or a casual who is not rostered on, is not paid for it.",
+   "fonti": [
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays",
+   "ricerca": "public holiday pay rates",
+   "q": "What are the public holiday pay rates in Australia?",
+   "a": "There is no single rate. The Fair Work Act sets the pay for being absent on a public holiday: the base rate for ordinary hours. The rate for working the day is a penalty rate in the modern award or enterprise agreement that covers the job, so it differs by industry, by classification and between permanent and casual employees. The pay guide of the award is the place to check it.",
+   "fonti": [
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays",
+   "ricerca": "working on a public holiday",
+   "q": "Can an employee refuse working on a public holiday?",
+   "a": "Yes, if the request is not reasonable or the refusal is reasonable. An employer may ask an employee to work on a public holiday when the request is reasonable. Section 114 of the Fair Work Act lists what must be weighed, including the nature of the workplace and of the work, the employee's personal circumstances and family responsibilities, whether penalty rates or other compensation apply, and how much notice was given.",
+   "fonti": [
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays",
+   "ricerca": "public holiday pay",
+   "q": "Do casuals get public holiday pay?",
+   "a": "Not for a public holiday they do not work. The Fair Work Act pays for absence only where the employee has ordinary hours on the day, and its own example of someone with no entitlement is a casual employee who is not rostered on for the public holiday. A casual who works the day is paid the public holiday rate that their award or agreement sets for casuals.",
+   "fonti": [
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays",
+   "ricerca": "public holiday pay",
+   "q": "Is Monday 28 December 2026 a public holiday?",
+   "a": "In New South Wales, Victoria, Queensland and Western Australia, yes: it is an additional public holiday because Boxing Day falls on a Saturday, and the Saturday stays a public holiday too. In Tasmania Monday 28 December 2026 is the Boxing Day holiday itself and the Saturday is not one. For the ACT, South Australia and the Northern Territory we could not confirm it from an official source.",
+   "fonti": [
+    "ph_nsw",
+    "ph_vic",
+    "ph_qld",
+    "ph_wa",
+    "ph_tas",
+    "ph_act"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nsw",
+   "ricerca": "public holidays nsw",
+   "q": "Is Boxing Day 2026 a public holiday in NSW?",
+   "a": "Yes. Saturday 26 December 2026 is a public holiday in NSW, and because it falls on a Saturday the NSW Government list adds Monday 28 December 2026 as an additional public holiday. Both days count.",
+   "fonti": [
+    "ph_nsw"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nsw",
+   "ricerca": "public holidays nsw",
+   "q": "Is Easter Saturday a public holiday in NSW?",
+   "a": "Yes. The NSW Government list has four public holidays at Easter. In 2027 they are Friday 26 March 2027 (Good Friday), Saturday 27 March 2027 (Easter Saturday), Sunday 28 March 2027 (Easter Sunday) and Monday 29 March 2027 (Easter Monday).",
+   "fonti": [
+    "ph_nsw"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nsw",
+   "ricerca": "public holidays nsw",
+   "q": "Is the Bank Holiday a public holiday in NSW?",
+   "a": "No. The NSW Government page says the Bank Holiday, on the first Monday in August, is not a declared public holiday: only retail bank branches and certain financial institutions are required to close. In 2027 it falls on Monday 2 August 2027.",
+   "fonti": [
+    "ph_nsw"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nsw",
+   "ricerca": "public holidays nsw",
+   "q": "Do NSW employees get paid for a public holiday that falls on a Saturday?",
+   "a": "Only employees whose ordinary hours include Saturday. The Fair Work Act pays an absent employee for the ordinary hours they would have worked on the holiday. For Boxing Day 2026 a Monday-to-Friday employee is not paid for Saturday 26 December 2026, but is paid for the additional public holiday on Monday 28 December 2026.",
+   "fonti": [
+    "ph_fwa",
+    "ph_nsw"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nsw",
+   "ricerca": "public holidays nsw",
+   "q": "Is there an extra public holiday for Anzac Day in NSW in 2027?",
+   "a": "Yes. The dated table on the NSW Government public holidays page lists Anzac Day on Sunday 25 April 2027 and an additional public holiday on Monday 26 April 2027.",
+   "fonti": [
+    "ph_nsw"
+   ]
+  },
+  {
+   "pagina": "public-holidays/vic",
+   "ricerca": "victoria public holidays",
+   "q": "Is Boxing Day 2026 a public holiday in Victoria?",
+   "a": "Yes. Saturday 26 December 2026 is a public holiday, and the Victorian Government dates file adds Monday 28 December 2026 as an additional public holiday because Boxing Day falls on a Saturday.",
+   "fonti": [
+    "ph_vic"
+   ]
+  },
+  {
+   "pagina": "public-holidays/vic",
+   "ricerca": "victoria public holidays",
+   "q": "When is the Melbourne Cup public holiday in 2027?",
+   "a": "Tuesday 2 November 2027. The Victorian Government dates file says Melbourne Cup Day is a public holiday across all of Victoria unless a non-metropolitan council has arranged an alternate local holiday.",
+   "fonti": [
+    "ph_vic"
+   ]
+  },
+  {
+   "pagina": "public-holidays/vic",
+   "ricerca": "victoria public holidays",
+   "q": "Is the Friday before the AFL Grand Final a public holiday in Victoria in 2027?",
+   "a": "It was a public holiday on Friday 25 September 2026. The Victorian Government dates file we read has no entry for 2027, so the 2027 date is not checked by us; Business Victoria publishes it.",
+   "fonti": [
+    "ph_vic",
+    "ph_vic_gov"
+   ]
+  },
+  {
+   "pagina": "public-holidays/vic",
+   "ricerca": "victoria public holidays",
+   "q": "Is there a Monday public holiday for Anzac Day 2027 in Victoria?",
+   "a": "No. Anzac Day is Sunday 25 April 2027, and the Victorian Government dates file says there is no replacement holiday when Anzac Day falls on a weekend.",
+   "fonti": [
+    "ph_vic"
+   ]
+  },
+  {
+   "pagina": "public-holidays/vic",
+   "ricerca": "victoria public holidays",
+   "q": "Is Easter Saturday a public holiday in Victoria?",
+   "a": "Yes. The Victorian Government dates file lists it as the Saturday before Easter Sunday, which is Saturday 27 March 2027, together with Good Friday, Easter Sunday and Easter Monday.",
+   "fonti": [
+    "ph_vic"
+   ]
+  },
+  {
+   "pagina": "public-holidays/qld",
+   "ricerca": "public holidays qld",
+   "q": "Is Christmas Eve a public holiday in QLD?",
+   "a": "Partly. Under the Holidays Act 1983 a public holiday is observed on 24 December from 6pm to midnight, and it counts for working out entitlements under industrial laws and instruments, including the Fair Work Act. In 2026 that is the evening of Thursday 24 December 2026.",
+   "fonti": [
+    "ph_qld"
+   ]
+  },
+  {
+   "pagina": "public-holidays/qld",
+   "ricerca": "public holidays qld",
+   "q": "Is Boxing Day 2026 a public holiday in QLD?",
+   "a": "Yes. Under the Holidays Act 1983, 26 December is always a public holiday, so Saturday 26 December 2026 is one, and because it is a Saturday Monday 28 December 2026 is a public holiday as well. There is no holiday on 27 December in 2026, because Christmas Day is a Friday.",
+   "fonti": [
+    "ph_qld"
+   ]
+  },
+  {
+   "pagina": "public-holidays/qld",
+   "ricerca": "public holidays qld",
+   "q": "When is the Anzac Day public holiday in QLD in 2027?",
+   "a": "Monday 26 April 2027. The Holidays Act 1983 moves the holiday to the following Monday when 25 April is a Sunday. In 2026 Anzac Day was a Saturday, which the Act does not move, so the holiday was Saturday 25 April 2026.",
+   "fonti": [
+    "ph_qld"
+   ]
+  },
+  {
+   "pagina": "public-holidays/qld",
+   "ricerca": "public holidays qld",
+   "q": "When are Labour Day and the King's Birthday in QLD in 2027?",
+   "a": "Labour Day is the first Monday in May, Monday 3 May 2027, and the King's Birthday holiday is the first Monday in October, Monday 4 October 2027. Both dates are worked out from the rules in the Holidays Act 1983.",
+   "fonti": [
+    "ph_qld"
+   ]
+  },
+  {
+   "pagina": "public-holidays/qld",
+   "ricerca": "public holidays qld",
+   "q": "Are show holidays public holidays in QLD?",
+   "a": "A holiday appointed for a district for an annual agricultural, horticultural or industrial show is a public holiday in that district under section 4 of the Holidays Act 1983. The dates are appointed district by district and published by the Queensland Government; we could not read that list, so this site does not print them.",
+   "fonti": [
+    "ph_qld",
+    "ph_qld_gov"
+   ]
+  },
+  {
+   "pagina": "public-holidays/wa",
+   "ricerca": "public holidays wa",
+   "q": "Is Boxing Day 2026 a public holiday in WA?",
+   "a": "Yes. The WA Government list has Saturday 26 December 2026 and Monday 28 December 2026 for Boxing Day: when Boxing Day falls on a Saturday the following Monday is also a public holiday.",
+   "fonti": [
+    "ph_wa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/wa",
+   "ricerca": "public holidays wa",
+   "q": "Is Easter Saturday a public holiday in WA?",
+   "a": "Not in 2026 or 2027. The WA Government table for those years lists Good Friday, Easter Sunday and Easter Monday only. The same page says Easter Saturday will be a public holiday under changes that commence in 2028.",
+   "fonti": [
+    "ph_wa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/wa",
+   "ricerca": "public holidays wa",
+   "q": "When is the King's Birthday public holiday in WA in 2027?",
+   "a": "Monday 27 September 2027 on the WA Government list. Some regional areas hold it on another date, and the page says the regional dates for 2027 will be published when known.",
+   "fonti": [
+    "ph_wa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/wa",
+   "ricerca": "public holidays wa",
+   "q": "When are Labour Day and WA Day in 2027?",
+   "a": "Labour Day is Monday 1 March 2027 and Western Australia Day is Monday 7 June 2027 on the WA Government list.",
+   "fonti": [
+    "ph_wa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/wa",
+   "ricerca": "public holidays wa",
+   "q": "Is there a Monday public holiday for Anzac Day 2027 in WA?",
+   "a": "Yes. The WA Government list has Sunday 25 April 2027 and Monday 26 April 2027: when Anzac Day falls on a Saturday or Sunday the following Monday is also a public holiday.",
+   "fonti": [
+    "ph_wa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/tas",
+   "ricerca": "public holiday pay",
+   "q": "Is there public holiday pay for working Saturday 26 December 2026 in Tasmania?",
+   "a": "Not under the Statutory Holidays Act 2000. When Boxing Day falls on a Saturday the Act makes the following Monday the public holiday, so the holiday is Monday 28 December 2026 and Saturday 26 December 2026 is an ordinary Saturday, unless the award or agreement that covers the job names 26 December itself.",
+   "fonti": [
+    "ph_tas"
+   ]
+  },
+  {
+   "pagina": "public-holidays/tas",
+   "ricerca": "working on a public holiday",
+   "q": "Is working on Easter Sunday in Tasmania working on a public holiday?",
+   "a": "From 2027, yes. Easter Sunday was added to the general list in the Statutory Holidays Act 2000 by an amendment applied from 9 October 2026, so Sunday 28 March 2027 is a public holiday. Easter Saturday is not on the list.",
+   "fonti": [
+    "ph_tas"
+   ]
+  },
+  {
+   "pagina": "public-holidays/tas",
+   "ricerca": "public holiday pay",
+   "q": "Who gets public holiday pay for a regional show day in Tasmania?",
+   "a": "Employees based in the area the Act names for that day. Schedule 1 of the Statutory Holidays Act 2000 makes each show day, the Royal Hobart Regatta and Recreation Day a public holiday for the full day in the listed area only, and the Fair Work Act looks at the place where the employee is based for work purposes.",
+   "fonti": [
+    "ph_tas",
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/tas",
+   "ricerca": "public holiday pay",
+   "q": "Is there public holiday pay for Monday 27 December 2027 in Tasmania?",
+   "a": "Yes, for employees whose ordinary hours include that Monday. Christmas Day 2027 is a Saturday: Saturday 25 December 2027 stays a public holiday and the Act adds the following Monday. Boxing Day moves to Tuesday 28 December 2027.",
+   "fonti": [
+    "ph_tas",
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/act",
+   "ricerca": "public holiday pay",
+   "q": "Is there public holiday pay for Monday 28 December 2026 in the ACT?",
+   "a": "Not checked by us. The ACT Government data file lists Boxing Day on Saturday 26 December 2026 and names no additional or substitute weekday, and the ACT Government public holidays page refused our checking server. Confirm the date on the official page before the pay run.",
+   "fonti": [
+    "ph_act",
+    "ph_act_gov"
+   ]
+  },
+  {
+   "pagina": "public-holidays/act",
+   "ricerca": "working on a public holiday",
+   "q": "Is working on Canberra Day working on a public holiday?",
+   "a": "Yes, for employees based in the ACT. The ACT Government data file lists Canberra Day on Monday 8 March 2027; it is held on the second Monday of March. Employees based in New South Wales follow the NSW list, which has no public holiday that day.",
+   "fonti": [
+    "ph_act",
+    "ph_nsw"
+   ]
+  },
+  {
+   "pagina": "public-holidays/act",
+   "ricerca": "public holiday pay",
+   "q": "Which days carry public holiday pay at Christmas 2027 in the ACT?",
+   "a": "The ACT Government data file says the Christmas Day public holiday is observed on Monday 27 December 2027 and the Boxing Day public holiday on Tuesday 28 December 2027. It also lists Saturday 25 December 2027 and Sunday 26 December 2027 under their own names without saying whether they remain public holidays, so check weekend staff against the official page.",
+   "fonti": [
+    "ph_act",
+    "ph_act_gov"
+   ]
+  },
+  {
+   "pagina": "public-holidays/act",
+   "ricerca": "public holiday pay",
+   "q": "When is Reconciliation Day 2027 in the ACT, and is it paid?",
+   "a": "Monday 31 May 2027, the first Monday on or after 27 May. An employee based in the ACT whose ordinary hours include that Monday is entitled to be absent on the base rate of pay; one who works it is paid under their award or agreement.",
+   "fonti": [
+    "ph_act",
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/sa",
+   "ricerca": "public holiday pay",
+   "q": "How does public holiday pay work in South Australia?",
+   "a": "The pay rule is federal. An employee whose ordinary hours fall on a public holiday may be absent and is paid the base rate for those hours; working the day is paid under the award or agreement. The South Australian dates, and the hours of any part-day holiday, are on the SafeWork SA list, which we could not read.",
+   "fonti": [
+    "ph_fwa",
+    "ph_sa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/sa",
+   "ricerca": "working on a public holiday",
+   "q": "How is working on a public holiday that starts in the evening paid?",
+   "a": "A part-day public holiday covers only the hours inside it. Ordinary hours worked before it starts are ordinary hours; hours worked after it starts are public holiday hours, paid under the award or agreement. An employee who is absent for that part is paid the base rate for the ordinary hours they would have worked in it.",
+   "fonti": [
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/sa",
+   "ricerca": "public holiday pay rates",
+   "q": "What are the public holiday pay rates in South Australia?",
+   "a": "No rate is set for the state as a whole. The penalty rate for working a public holiday is in the modern award or enterprise agreement that covers the job, and it differs by award and between permanent and casual employees. The Fair Work Act sets only the payment for being absent: the base rate for ordinary hours.",
+   "fonti": [
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/sa",
+   "ricerca": "public holiday pay",
+   "q": "Which public holidays apply in South Australia under federal law?",
+   "a": "The Fair Work Act itself names New Year's Day, Australia Day, Good Friday, Easter Monday, Anzac Day, the holiday for the birthday of the Sovereign, Christmas Day and Boxing Day for every state and territory. Any other day or part-day declared under South Australian law is added to them. The declared days for 2026 and 2027 are on the SafeWork SA list, not checked by us.",
+   "fonti": [
+    "ph_fwa",
+    "ph_sa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nt",
+   "ricerca": "public holiday pay",
+   "q": "How does public holiday pay work in the Northern Territory?",
+   "a": "As in the rest of Australia for national system employees: an employee whose ordinary hours fall on the public holiday may take the day off on the base rate of pay, and hours worked on the day are paid at the rate in the award or agreement. The Territory's dates are on the Northern Territory Government list, which we could not read.",
+   "fonti": [
+    "ph_fwa",
+    "ph_nt"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nt",
+   "ricerca": "working on a public holiday",
+   "q": "Can an employer in the Northern Territory insist on working on a public holiday?",
+   "a": "An employer can request it if the request is reasonable, and the employee can refuse if the request is not reasonable or the refusal is reasonable. The Fair Work Act lists the factors, among them the operational requirements of the workplace, the employee's personal circumstances, whether penalty rates apply and the notice given.",
+   "fonti": [
+    "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nt",
+   "ricerca": "public holiday pay",
+   "q": "Does a regional show day carry public holiday pay in the Northern Territory?",
+   "a": "If Territory law declares it a public holiday for a region, yes, for employees based in that region: the Fair Work Act counts days declared for a region of a state or territory. Which days and which regions are on the Northern Territory Government list, which we could not read.",
+   "fonti": [
+    "ph_fwa",
+    "ph_nt"
+   ]
+  },
+  {
+   "pagina": "public-holidays/nt",
+   "ricerca": "public holiday pay rates",
+   "q": "What are the public holiday pay rates in the Northern Territory?",
+   "a": "The Territory does not set them. The rate for working a public holiday comes from the modern award or enterprise agreement covering the employee, so two workers in the same town can be on different rates. For not working the day, the Fair Work Act gives the base rate for the employee's ordinary hours.",
+   "fonti": [
+    "ph_fwa"
    ]
   }
  ]

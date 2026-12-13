@@ -123,6 +123,7 @@ table.dati td.n,table.dati th.n{text-align:right;white-space:nowrap;font-variant
 table.dati th{background:var(--mute);font-size:.73rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);vertical-align:bottom}
 table.dati tbody tr:last-child td{border-bottom:0}table.dati td a{font-weight:700}
 table.dati td.na{color:var(--ink-3);font-style:italic}
+.scorri{display:none;margin:0 0 6px}table[data-ph-confronto] th:first-child{position:sticky;left:0;z-index:1;box-shadow:1px 0 0 var(--line)}
 table.dati th[scope=row]{vertical-align:top;background:var(--card);font-size:.95rem;text-transform:none;letter-spacing:0;color:var(--ink)}
 .vuoto ol{margin:8px 0 0;padding-left:20px}.vuoto li{margin-bottom:4px}
 .barre{display:grid;gap:8px;margin:6px 0 0;padding:0;list-style:none}
@@ -165,7 +166,7 @@ footer .f-base{border-top:1px solid rgba(255,255,255,.12);margin-top:24px;paddin
 @media (max-width:920px){.calc-g{grid-template-columns:1fr}.calc-in{border-right:0;border-bottom:1px solid var(--line)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.cols{grid-template-columns:1fr}footer .f-grid{grid-template-columns:1fr 1fr}footer .f-grid>div:first-child{grid-column:1/-1}}
 @media (max-width:920px){.anteprima{display:block}}
-@media (max-width:820px){nav.menu{display:none}.nav-m{display:block}header.top .wrap{min-height:60px}.band-in{padding-top:22px}}
+@media (max-width:820px){.scorri{display:block}nav.menu{display:none}.nav-m{display:block}header.top .wrap{min-height:60px}.band-in{padding-top:22px}}
 @media (max-width:560px){.salari{grid-template-columns:1fr 1fr}.salari label{grid-template-columns:minmax(0,1fr);gap:4px}
 table.stack thead{display:none}table.stack,table.stack tbody,table.stack tr,table.stack td,table.stack th{display:block;width:100%}
 table.stack tr{border-bottom:1px solid var(--line);padding:10px 12px}table.stack tbody tr:last-child{border-bottom:0}

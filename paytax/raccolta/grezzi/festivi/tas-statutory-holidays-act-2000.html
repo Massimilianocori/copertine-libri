@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>View - Tasmanian Legislation Online</title>
+  
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta data-server-time="20261213230325"/>
+  
+  
+  <meta name="keywords" content="PCO, Parliamentary Counsel's Office, QLD PCO,
+    QLD Parliamentary Counsel's Office, Legislation, Bills of Parliament,
+    Act, Acts, amendment, amendments, assent, Bill, Bills, by-law, by-laws,
+    legislative database, draft, legal drafting, drafts, electronic
+    legislation, explanatory notes, gazettal, Gazette, Government
+    Information Service, law, laws, legal advice, legal, legislation,
+    legislative, legal opinion, legal opinions, Parliament, Parliamentary,
+    PCO, principal, proclamation, proclamations, legislative publications,
+    legal publishing, regulations, statutory instruments, subordinate legislation" />
+
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+  
+  <link rel="stylesheet" href="/css/normalize.1685.css" type="text/css">
+  <link rel="stylesheet" href="/css/bootstrap.1685.css" type="text/css" media="screen" />
+  <link rel="stylesheet" href="/css/enact-boot.1685.css" type="text/css">
+  <link rel="stylesheet" href="/css/font-awesome.1685.css" type="text/css" />
+  <link rel="stylesheet" href="/css/datepicker3.1685.css" type="text/css" />
+  <link rel="stylesheet" href="/css/jquery-ui.1685.css" type="text/css" />
+  <link rel="stylesheet" href="/css/vis.1685.css" type="text/css" />
+                                <link rel="stylesheet" href="/css/fullview-boot.1685.css" type="text/css" />
+                                <link rel="stylesheet" href="/css/frag_view.1685.css" type="text/css" /><link rel="stylesheet" href="/css/DAL/DALTable.1685.css" type="text/css" />
+                                 <link rel="stylesheet" href="/css/DAL/datatables/dataTables.bootstrap.1685.css" type="text/css" />
+                                 <link rel="stylesheet" href="/css/DAL/datatables/responsive.bootstrap.1685.css" type="text/css" />
+                                 <link rel="stylesheet" href="/css/DAL/datatables/buttons.bootstrap.1685.css" type="text/css" />
+  
+  <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+  <!--[if lt IE 9]>
+    <script>
+     var g_ie8 = true;
+    </script>
+    <script src="/js/html5shiv.1685.js"></script>
+    <script src="/js/respond.min.1685.js"></script>
+  <![endif]-->
+  
+  <link rel="alternate" type="application/atom+xml" title="TAS Notifications" href="/feed?id=epub"/>
+<link rel="alternate" type="application/atom+xml" title="TAS new or updated Bills" href="/feed?id=nb"/>
+<link rel="alternate" type="application/atom+xml" title="TAS new or updated in force legislation" href="/feed?id=nif"/>
+<link rel="alternate" type="application/atom+xml" title="TAS new or updated As Made legislation" href="/feed?id=nam"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Legislation - What&#39;s New" href="/feed?id=whatsnew"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Legislation - Sitemap Feed" href="/feed?id=crawler"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Royal Assents for the last year" href="/feed?id=act-year"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Royal Assents for the last month" href="/feed?id=act-month"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Royal Assents for the last week" href="/feed?id=act-week"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Statutory Rules Gazetted in the last year" href="/feed?id=sr-year"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Statutory Rules Gazetted in the last month" href="/feed?id=sr-month"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Statutory Rules Gazetted in the last week" href="/feed?id=sr-week"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Laws repealed/rescinded/revoked/expired in the last year" href="/feed?id=repealed-year"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Laws repealed/rescinded/revoked/expired in the last month" href="/feed?id=repealed-month"/>
+<link rel="alternate" type="application/atom+xml" title="Tasmanian Laws repealed/rescinded/revoked/expired in the last week" href="/feed?id=repealed-week"/>
+<link rel="alternate" type="application/atom+xml" title="Uncommenced Tasmanian Laws" href="/feed?id=uncommenced-legislation"/>
+<link rel="alternate" type="application/atom+xml" title="Applied Tasmanian Laws" href="/feed?id=applied-laws"/>
+
+  <script src="/js/DAL/DALCore.1685.js"></script>
+  <script src="/js/DAL/DALAutoComplete.1685.js"></script>
+  <script src="/js/jquery.min.1685.js"></script>
+  <script src="/js/jquery-ui.1685.js"></script>
+  <script src="/js/bootstrap.1685.js"></script>
+  <script src="/js/jquery.address.1685.js"></script>
+  <script src="/js/consolelog.1685.js"></script>
+  <script src="/js/bootbox.min.1685.js"></script>
+  <script src="/js/website-commons.1685.js"></script>
+  <script src="/js/record-commons.1685.js"></script>
+  <script src="/js/vis-timeline-graph2d.min.1685.js"></script>
+                               <script src="/js/litsupport.1685.js"></script>
+                               <script src="/js/view.1685.js"></script>
+                               <script src="/js/bootstrap-datepicker.1685.js"></script><script src="/js/DAL/DALTable.1685.js"></script>
+                                <script src="/js/DAL/datatables/jquery.dataTables.1685.js"></script>
+                                <script src="/js/DAL/datatables/dataTables.bootstrap.1685.js"></script>
+                                <script src="/js/DAL/datatables/dataTables.buttons.1685.js"></script>
+                                <script src="/js/DAL/datatables/dataTables.responsive.1685.js"></script>
+                                <script src="/js/DAL/datatables/buttons.colVis.1685.js"></script>
+                                <script src="/js/DAL/datatables/buttons.bootstrap.1685.js"></script>
+</head>
+
+<body id="tas-gov-au">
+  <button type="button" id="skipStart" class="sr-only sr-only-focusable btn btn-default">Skip to main content</button>
+<div id="wrap">
+<div id="navbar">
+  <div class="container-fluid" id="header">
+      <div id="topLogo">
+        <a href="#">
+          <img alt="Tasmanian Government Logo" src="/images/taslogow.gif" width="75px" height="75px">
+        </a>
+      </div>
+      <h4 id="topText">
+        <strong>Tasmanian Legislation</strong><br />
+        <span id="topSlogan">Tasmania's consolidated legislation online</span>
+      </h4>
+  </div>
+  <nav class="navbar navbar-default" id="nav">
+    <div class="container-fluid">
+      <!-- Brand and toggle get grouped for better mobile display -->
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed btn-primary"  data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button>
+        <a class="navbar-brand" href="http://www.tas.gov.au">
+            www.tas.gov.au
+        </a>
+      </div>
+
+      <!-- Collect the nav links, forms, and other content for toggling -->
+      <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav">
+          <li><a href="/">Home<span class="sr-only">(current)</span></a></li>
+          <li><a href="/about" aria-label="About Tasmanian Legislation">About</a></li>
+          <li><a href="/links">Related Links</a></li>
+          <li><a href="/help">Help</a></li>
+          <li><a href="/search">Search</a></li>
+          <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Browse <span class="caret"></span></a>
+              <ul class="dropdown-menu">
+                  <li><a href="/browse/inforce">In Force Legislation</a></li>
+                  <li><a href="/browse/asmade">Legislation As Made</a></li>
+                  <li><a href="/browse/repealed">Repealed Legislation</a></li>
+                  <!--<li><a href="/browse/bills">Bills</a></li>-->
+              </ul>                    
+          </li>
+        </ul>
+        <div class="navbar-right">
+          <ul class="nav navbar-nav">
+            
+            <li><a href="/preferences"><span class="glyphicon glyphicon-cog"></span> Preferences</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="https://www.legislation.tas.gov.au/copyrightanddisclaimer">Copyright and Disclaimer</a></li>
+            <li><a href="mailto:OPC.Enquiries@dpac.tas.gov.au">Feedback</a></li>
+          </ul>
+          <form class="nav navbar-nav navbar-form" role="form">
+            <div class="form-group">
+              <input accesskey="5" id="quickQuery" type="text" class="form-control" placeholder="Search" aria-label="Search" required>
+            </div>
+            <button type="submit" class="btn btn-primary submit")>Submit</button>
+          </form>
+        </div>
+      </div><!-- /.navbar-collapse -->
+    </div><!-- /.container-fluid -->
+  </nav>
+</div>
+
+  	
+  	
+  <div id="main" class='container-fluid'>
+  <div id="view-row">
+    <div class="container-fluid" id="toc-col">
+	    <div class="navbar-header">
+	    	<div class="navbar-brand">Table Of Contents </div>
+		    <button type="button" class="navbar-toggle collapsed btn-primary"  data-toggle="collapse" data-target="#tocNav" aria-expanded="false">
+		      <span class="sr-only">Toggle navigation</span>
+		      <span class="icon-bar"></span>
+		      <span class="icon-bar"></span>
+		      <span class="icon-bar"></span>
+		    </button>
+	    </div>
+	    <nav class="collapse navbar-collapse" id="tocNav">
+	       <div id="toc">
+</div>
+
+	    </nav>
+    </div>
+    <div id="frag-col">
+       
+<div id="fragToolbar" class="well well-sm">
+<div class="btn-toolbar" role="toolbar">
+<div id="legBtnGroup" class="btn-group"><a href="/view/whole/html/inforce/current/act-2000-096" class="btn btn-default">
+<span class="fa fa-file-text"></span><span id="view-whole"> View whole Act
+</span></a><a href="/search/related?action=relatedsr&date=2026-12-13&title=Statutory%20Holidays%20Act%202000&query=Id%3D%22act-2000-096%22%20AND%20VersionSeriesId%3D%22652354DC-CA20-43D2-9B06-8F01D1B6D20D%22%20AND%20VersionDescId%3D%22D6B4D7A7-3DAF-4AF1-AFE6-F1B081B08DF7%22%20AND%20PublicationDate%3D20261014000000%20AND%20PrintType%3D%22act.reprint%22" class="btn btn-default">
+<span class="fa fa-sitemap"></span>
+Statutory Rules
+</a>
+
+<a href="/view/whole/html/inforce/current/act-2000-096/lh" class="btn btn-default">
+<span class="glyphicon glyphicon-calendar"></span>
+<span id="view-lh">Legislative history</span>
+</a>
+
+<div class="btn-group">
+<button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="glyphicon glyphicon-search"></span> Search <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-frag">
+<li>
+<a href="/search?query=VersionDescId%3D%22D6B4D7A7-3DAF-4AF1-AFE6-F1B081B08DF7%22%20AND%20VersionSeriesId%3D%22652354DC-CA20-43D2-9B06-8F01D1B6D20D%22%20AND%20PrintType%3D%22act.reprint%22&title=Statutory%20Holidays%20Act%202000&action=searchtitle">
+Search Act
+</a>
+</li>
+<li>
+<a id="compRefButton" href="/results/act/publication/current?query=RefToTargets%3D%22act-2000-096%23%22%20AND%20VersionSeriesId%20%3C%3E%20%22652354DC-CA20-43D2-9B06-8F01D1B6D20D%22&title=Statutory%20Holidays%20Act%202000&action=references">
+Find Component
+</a>
+</li>
+<li>
+<a href="/results/act/publication/current?query=RefToTitles%3D%22act-2000-096%22%20AND%20VersionSeriesId%20%3C%3E%20%22652354DC-CA20-43D2-9B06-8F01D1B6D20D%22&title=Statutory%20Holidays%20Act%202000&action=references">
+Find Legislation
+</a>
+</li>
+</ul>
+</div>
+<div class="btn-group">
+<button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-rss-square"></span> Atom Feeds <span class="caret"></span></button>
+<ul class="dropdown-menu dropdown-frag">
+<li> 
+<a class="btn-tooltip" target="_blank" href="/feed?id=title&amp;query=Id%3D%22act-2000-096%22%20AND%20Repealed%3DN%20AND%20PrintType%3D%22act.reprint%22%20AND%20PitValid%3D%40pointInTime(20261213000000)&amp;name=Statutory%20Holidays%20Act%202000&amp;desc=New%20or%20updated%20versions%20of%20Statutory%20Holidays%20Act%202000" data-toggle="tooltip" data-placement="bottom" data-container="body">
+<span class="btn-text">Current Document</span>
+</a>
+</li>
+<li>
+<a class="btn-tooltip" target="_blank" href="/feed?id=related&amp;query=amending%3D%22act-2000-096%22 AND PitValid%3D@pointInTime(%2220261213230325%22)
+&amp;name=Statutory%20Holidays%20Act%202000&amp;desc=Amending legislation for Statutory Holidays Act 2000" data-toggle="tooltip" data-placement="bottom" data-container="body">
+<span class="btn-text">Amendments</span>
+</a>
+</li>
+<li>
+<a class="btn-tooltip" target="_blank" href="/feed?id=related&amp;query=PrintType%3D%22reprint%22 AND enabling.acts%3D%22act-2000-096%22 AND PitValid%3D@pointInTime(%2220261213230325%22)
+&amp;name=Statutory%20Holidays%20Act%202000&amp;desc=Stat rules under Statutory Holidays Act 2000" data-toggle="tooltip" data-placement="bottom" data-container="body">
+<span class="btn-text">SRs</span>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="btn-group">
+<div class="btn-group">
+                          <button class="btn btn-default dropdown-toggle" data-toggle="dropdown">
+                            <span class="glyphicon glyphicon-check"></span> Authorised Versions <span class="caret"></span>
+                          </button>
+                          <div class="dropdown-menu dropdown-frag auth-dropdown">                    <div class="dropdown-header">2026-10-14</div>
+                    <div class="btn-group">                    <a class="btn btn-default btn-xs btn-tooltip" target="_blank" href="/view/whole/rtf/authorised/2026-10-09 2026-10-14/act-2000-096" data-toggle="tooltip" data-placement="bottom" data-container="body" title data-original-title="Download RTF (305KB)">
+                        <span class="fa fa-file-word-o"></span> RTF
+                    </a>
+                                        <a class="btn btn-default btn-xs btn-tooltip" target="_blank" href="/view/whole/pdf/authorised/2026-10-09 2026-10-14/act-2000-096" data-toggle="tooltip" data-placement="bottom" data-container="body" title data-original-title="View PDF (296KB)">
+                        <span class="fa fa-file-pdf-o"></span> PDF
+                    </a>
+                                        <a class="btn btn-default btn-xs btn-tooltip auth_version_html" target="_blank" href="/view/whole/html/authorised/2026-10-09 2026-10-14/act-2000-096" data-toggle="tooltip" data-placement="bottom" data-container="body" title data-original-title="View HTML">
+                        <span class="fa fa-file-code-o"></span> HTML
+                    </a>
+                    </div></div></div>
+</div>
+<!--<button id="lit-support-btn" type="button" class="btn btn-default btn-tooltip" data-toggle="tooltip" data-placement="bottom" data-container="body" title="Purchase a printed copy">
+<span class="fa fa-shopping-cart"></span>
+</button>-->
+
+<div class="btn-group">
+<button title="History notes on" id="history-notes-btn" type="button" class="btn btn-default btn-tooltip" data-placement="bottom" data-container="body">
+<span class="fa fa-bars"></span>
+</button>
+<button title="Hit highlighting on" id="hit-highlighting-btn" type="button" class="btn btn-default btn-tooltip" data-placement="bottom" data-container="body">
+<span class="glyphicon glyphicon-pencil"></span>
+</button>
+
+</div>
+<div id="access-toolbar" class="btn-group" style="float:right;">
+<button title="Print" type="button" class="btn btn-default btn-tooltip" data-placement="bottom" data-container="body">
+<span class="glyphicon glyphicon-print"></span>
+</button>
+<button title="Decrease font size" type="button" class="btn btn-default btn-tooltip" data-placement="bottom" data-container="body" id="resizeDown">
+<span>A</span>
+</button>
+<button title="Increase font size" type="button" class="btn btn-default btn-tooltip" data-placement="bottom" data-container="body" id="resizeUp">
+<span class="glyphicon glyphicon-font"></span>
+</button>
+</div>
+</div>
+</div>
+<div class="hidden-print"></div>
+<div class="nav-result" style="display: none;">
+<div class="nav-search-text">Results:  match 0 of 0 provisions</div>
+<div class="btn-toolbar" role="toolbar">
+<div id="hit-frag-btn-grp" class="btn-group">
+<a id="prev-hit-btn" 
+href="#" 
+class="btn btn-default btn-xs disabled btn-tooltip" 
+data-container="body" data-placement="bottom"
+title="Previous provision with hit(s)"><span class="glyphicon glyphicon-chevron-left"> </span> Previous Hit</a>
+<a id="next-hit-btn" 
+href="#" 
+class="btn btn-default btn-xs disabled btn-tooltip" 
+title="Next provision with hit(s)"
+data-container="body" data-placement="bottom">
+Next Hit <span class="glyphicon glyphicon-chevron-right"> </span></a>    
+</div>
+<div style="float: right"><a id="return-to-search" href="#"
+class="btn btn-default btn-xs btn-tooltip"
+data-container="body" data-placement="bottom"
+title="Return to search results">Return to search results</a>
+</div>
+<div class="btn-group hit-info-div" id="hit-count-div" style="display: none;">
+<span class="">0 hits in page:</span>
+</div>
+<div class="btn-group hit-btn-div" style="display: none;">
+<a id="first-hit-btn" 
+href="#H1" 
+class="btn btn-default btn-xs btn-tooltip"
+data-container="body" data-placement="bottom"
+title="Show first hit in document view"><span class="glyphicon glyphicon-step-backward"></span> First</a>
+<a id="last-hit-btn" href="#" 
+class="btn btn-default btn-xs btn-tooltip"
+data-container="body" data-placement="bottom"
+title="Show last hit in document view">Last <span class="glyphicon glyphicon-step-forward"></span></a>                           
+</div>
+</div>
+</div><hr/>
+<h1 class="title">Statutory Holidays Act 2000</h1>
+<div id="documentcontext">
+</div>
+<hr/><div id="crest" style="text-align:center; margin:20px;">
+<img src="/images/tas_coa.gif" alt="Tasmanian Crest"/>
+<hr/>    
+</div>
+<div id="statusinformation"></div><div id="fragview"><div class="content"><a name='AT@EN'></a><blockquote class='TopHeadingParagraph'><span class='TopHeadingSpan'>Statutory Holidays Act 2000</span></blockquote><a name='Cl@EN'></a><p class='LongTitleParagraph'>An Act to specify statutory holidays that are to be public holidays, to make certain days a holiday for certain persons and to repeal the  <A href="/view/html/inforce/2026-12-13/act-1919-008">Bank Holidays Act 1919</A> </p><span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS4@EN TARGET="_top" class="crossref"><I>[The long title&nbsp;Amended by No. 35 of 2010, s. 4, Applied:03 Dec 2010] </I></A></span><div class="RoyalAssent">[Royal Assent 13 December 2000]</div><P class="Paragraph"><A NAME="Cw@EN"></A>Be it enacted by His Excellency the Governor of Tasmania, by and with the advice and consent of the Legislative Council and House of Assembly, in Parliament assembled, as follows:</P><blockquote class="PartHeadingParagraph"><a name="HP1@EN"></a><b><span class="PartHeadingName">PART 1 - Preliminary</span></b></blockquote><P class="HeadingParagraph"><a name="GS1@EN"></a><B class="HeadingStyle">1.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Short title</B></P><BLOCKQUOTE class="FlatParagraph">This Act may be cited as the  <A href="/view/html/inforce/2026-12-13/act-2000-096">Statutory Holidays Act 2000</A> .</BLOCKQUOTE><P class="HeadingParagraph"><a name="GS2@EN"></a><B class="HeadingStyle">2.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Commencement</B></P><BLOCKQUOTE class="FlatParagraph">This Act commences on the day on which this Act receives the Royal Assent.</BLOCKQUOTE><P class="HeadingParagraph"><a name="GS3@EN"></a><B class="HeadingStyle">3.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Interpretation</B></P><BLOCKQUOTE class="FlatParagraph">
+<A name="GS3@Gs1@EN"></A><BLOCKQUOTE class="Paragraph">(1)&nbsp;  In this Act&#160;&#150;<blockquote class="FlatParagraph"><B><I>public notice</I></B> means a notice published&#160;&#150;<A name="GS3@Gs1@Nd36608498009259@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) in the <i>Gazette</i>; and</BLOCKQUOTE><A name="GS3@Gs1@Nd36608498009259@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) in one or more newspapers generally circulating in the State;</BLOCKQUOTE></BLOCKQUOTE></blockquote><blockquote class="FlatParagraph"><B><I>repealed Act</I></B> means the  <A href="/view/html/inforce/2026-12-13/act-1919-008">Bank Holidays Act 1919</A> ;</blockquote><blockquote class="FlatParagraph"><B><I>statutory holiday</I></B> means a day or part of a day specified in  <A href="#GS4@EN">sections&#160;4</A>  and  <A href="#GS5@EN">5</A> .</blockquote></BLOCKQUOTE>
+<A name="GS3@Gs2@EN"></A><BLOCKQUOTE class="Paragraph">(2)&nbsp;  Any reference to a public holiday, bank holiday or bank part holiday in any award or registered agreement under the  <A href="/view/html/inforce/2026-12-13/act-1984-021">Industrial Relations Act 1984</A> , any other agreement or any enactment of this State is taken to be a reference to a statutory holiday.</BLOCKQUOTE></BLOCKQUOTE><blockquote class="PartHeadingParagraph"><a name="HP2@EN"></a><b><span class="PartHeadingName">PART 2 - Statutory Holidays</span></b></blockquote><P class="HeadingParagraph"><a name="GS4@EN"></a><B class="HeadingStyle">4.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Statutory holidays</B></P><BLOCKQUOTE class="FlatParagraph"><span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS5@Hpa@EN TARGET="_top" class="crossref"><I>[Section 4&nbsp;Amended by No. 35 of 2010, s. 5, Applied:03 Dec 2010] </I></A></span>The following are statutory holidays to be observed as public holidays generally:<A name="GS4@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) New Year's Day (1 January), unless that day falls on a Saturday or Sunday, in which case the Monday following New Year's Day;</BLOCKQUOTE><A name="GS4@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) Australia Day (26 January), unless that day falls on a Saturday or Sunday, in which case the following Monday;</BLOCKQUOTE><A name="GS4@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) the second Monday in March, known as Eight Hours Day or Labour Day;</BLOCKQUOTE><A name="GS4@Hpd@EN"></A><BLOCKQUOTE class="Paragraph">(d) Good Friday;</BLOCKQUOTE><A name="GS4@Hpda@EN"></A><BLOCKQUOTE class="Paragraph">(da) <span class="view-history-note history-note"><A href=/view/html/inforce/2026-10-09/act-2026-018#GS4@EN TARGET="_top" class="crossref"><I>[Section 4&nbsp;Amended by No. 18 of 2026, s. 4, Applied:09 Oct 2026] </I></A></span>Easter Sunday;</BLOCKQUOTE><A name="GS4@Hpe@EN"></A><BLOCKQUOTE class="Paragraph">(e) Easter Monday;</BLOCKQUOTE><A name="GS4@Hpf@EN"></A><BLOCKQUOTE class="Paragraph">(f) <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS5@Hpb@EN TARGET="_top" class="crossref"><I>[Section 4&nbsp;Amended by No. 35 of 2010, s. 5, Applied:03 Dec 2010] </I></A></span>.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;</BLOCKQUOTE><A name="GS4@Hpg@EN"></A><BLOCKQUOTE class="Paragraph">(g) Anzac Day (25 April);</BLOCKQUOTE><A name="GS4@Hph@EN"></A><BLOCKQUOTE class="Paragraph">(h) the second Monday in June, for the anniversary of the birthday of the Sovereign;</BLOCKQUOTE><A name="GS4@Hpha@EN"></A><BLOCKQUOTE class="Paragraph">(ha) <span class="view-history-note history-note"><A href=/view/html/inforce/2022-09-11/act-2022-024#GS4@EN TARGET="_top" class="crossref"><I>[Section 4&nbsp;Amended by No. 24 of 2022, s. 4, Applied:11 Sep 2022] </I></A></span><span class="view-history-note history-note"><A href=/view/html/inforce/2022-12-31/act-2022-024#GS5@EN TARGET="_top" class="crossref"><I>[Section 4&nbsp;Amended by No. 24 of 2022, s. 5, Applied:31 Dec 2022] </I></A></span>.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;</BLOCKQUOTE><A name="GS4@Hpi@EN"></A><BLOCKQUOTE class="Paragraph">(i) <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS5@Hpc@EN TARGET="_top" class="crossref"><I>[Section 4&nbsp;Amended by No. 35 of 2010, s. 5, Applied:03 Dec 2010] </I></A></span>Christmas Day (25&#160;December);</BLOCKQUOTE><A name="GS4@Hpia@EN"></A><BLOCKQUOTE class="Paragraph">(ia) <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS5@Hpc@EN TARGET="_top" class="crossref"><I>[Section 4&nbsp;Amended by No. 35 of 2010, s. 5, Applied:03 Dec 2010] </I></A></span>if Christmas Day falls on a Saturday, the Monday following Christmas Day;</BLOCKQUOTE><A name="GS4@Hpib@EN"></A><BLOCKQUOTE class="Paragraph">(ib) <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS5@Hpc@EN TARGET="_top" class="crossref"><I>[Section 4&nbsp;Amended by No. 35 of 2010, s. 5, Applied:03 Dec 2010] </I></A></span>if Christmas Day falls on a Sunday, the Tuesday following Christmas Day;</BLOCKQUOTE><A name="GS4@Hpj@EN"></A><BLOCKQUOTE class="Paragraph">(j) Boxing Day (26 December), unless that day falls on a Saturday or Sunday, in which case&#160;&#150;<A name="GS4@Hpj@Hqi@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(i)  the Monday following Boxing Day, if that day falls on a Saturday; or</BLOCKQUOTE><A name="GS4@Hpj@Hqii@EN"></A><BLOCKQUOTE class="Paragraph">(ii)  the Tuesday following Boxing Day, if that day falls on a Sunday.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE><P class="HeadingParagraph"><a name="GS5@EN"></a><B class="HeadingStyle">5.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Local statutory holidays</B></P><BLOCKQUOTE class="FlatParagraph">
+<A name="GS5@Gs1@EN"></A><BLOCKQUOTE class="Paragraph">(1)&nbsp;  <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS6@Hpa@EN TARGET="_top" class="crossref"><I>[Section 5&nbsp;Subsection (1) amended by No. 35 of 2010, s. 6, Applied:03 Dec 2010] </I></A></span>The days specified in column 1 of  <A href="#JS1@HS1@EN">Part 1 of Schedule 1</A>  are statutory holidays to be observed as public holidays for the full day in respect of the occasions specified in column 2 of that Part for the areas of the State specified in column 3 of that Part.</BLOCKQUOTE>
+<A name="GS5@Gs2@EN"></A><BLOCKQUOTE class="Paragraph">(2)&nbsp;  <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS6@Hpb@EN TARGET="_top" class="crossref"><I>[Section 5&nbsp;Subsection (2) omitted by No. 35 of 2010, s. 6, Applied:03 Dec 2010] </I></A></span>.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;</BLOCKQUOTE>
+<A name="GS5@Gs3@EN"></A><BLOCKQUOTE class="Paragraph">(3)&nbsp;  The Minister, by public notice, may amend  <A href="#JS1@EN">Schedule 1</A>  by&#160;&#150;<A name="GS5@Gs3@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) amending an item; and</BLOCKQUOTE><A name="GS5@Gs3@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) omitting an item; and</BLOCKQUOTE><A name="GS5@Gs3@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) inserting an item.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS5@Gs4@EN"></A><BLOCKQUOTE class="Paragraph">(4)&nbsp;  Before the Minister exercises any power referred to in  <A href="#GS5@Gs3@EN">subsection&#160;(3)</A> , the Minister is to consult with&#160;&#150;<A name="GS5@Gs4@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) the Tasmanian Trades and Labor Council; and</BLOCKQUOTE><A name="GS5@Gs4@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) the Tasmanian Chamber of Commerce and Industry; and</BLOCKQUOTE><A name="GS5@Gs4@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) any employer and any other organisation the Minister considers appropriate.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS5@Gs5@EN"></A><BLOCKQUOTE class="Paragraph">(5)&nbsp;  If the Minister amends  <A href="#JS1@EN">Schedule&#160;1</A>  by public notice under  <A href="#GS5@Gs3@EN">subsection&#160;(3)</A> , the Minister is to table the notice in each House of Parliament within 5 sitting days after it is published.</BLOCKQUOTE>
+<A name="GS5@Gs6@EN"></A><BLOCKQUOTE class="Paragraph">(6)&nbsp;  <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS6@Hpc@EN TARGET="_top" class="crossref"><I>[Section 5&nbsp;Subsection (6) inserted by No. 35 of 2010, s. 6, Applied:03 Dec 2010] </I></A></span>A notice under  <A href="#GS5@Gs3@EN">subsection&#160;(3)</A>  that amends, omits or inserts an item that relates to a day is of no effect unless&#160;&#150;<A name="GS5@Gs6@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) it is published in the <i>Gazette</i> not less than 14 days before the day; and</BLOCKQUOTE><A name="GS5@Gs6@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) a draft of the notice has been approved by each House of Parliament.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS5@Gs7@EN"></A><BLOCKQUOTE class="Paragraph">(7)&nbsp;  <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS6@Hpc@EN TARGET="_top" class="crossref"><I>[Section 5&nbsp;Subsection (7) inserted by No. 35 of 2010, s. 6, Applied:03 Dec 2010] </I></A></span>For the purposes of  <A href="#GS5@Gs6@EN">subsection&#160;(6)</A> , a House of Parliament is taken to have approved the draft notice if the draft has been laid on the table of that House and&#160;&#150;<A name="GS5@Gs7@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) the draft is approved by that House; or</BLOCKQUOTE><A name="GS5@Gs7@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) at the expiration of 5 sitting-days after the draft was laid on the table of that House, no notice has been given of a motion to disapprove the draft or if such a notice has been given, it has been withdrawn or the motion has been negatived; or</BLOCKQUOTE><A name="GS5@Gs7@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) any notice of motion to disallow the draft given during the period of 5 sitting-days after the draft was laid on the table of the House is, after those 5 sitting-days, withdrawn or the motion is negatived.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS5@Gs8@EN"></A><BLOCKQUOTE class="Paragraph">(8)&nbsp;  <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS6@Hpc@EN TARGET="_top" class="crossref"><I>[Section 5&nbsp;Subsection (8) inserted by No. 35 of 2010, s. 6, Applied:03 Dec 2010] </I></A></span>A notice under  <A href="#GS5@Gs3@EN">subsection&#160;(3)</A>  is not a statutory rule within the meaning of the  <A href="/view/html/inforce/2026-12-13/act-1953-050">Rules Publication Act 1953</A> .</BLOCKQUOTE></BLOCKQUOTE><P class="HeadingParagraph"><a name="GS6@EN"></a><B class="HeadingStyle">6.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Easter Tuesday to be observed by certain persons</B></P><BLOCKQUOTE class="FlatParagraph"><span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS7@EN TARGET="_top" class="crossref"><I>[Section 6&nbsp;Substituted by No. 35 of 2010, s. 7, Applied:03 Dec 2010] </I></A></span>
+<A name="GS6@Gs1@EN"></A><BLOCKQUOTE class="Paragraph">(1)&nbsp;  This section applies to a person who is a member of a class of persons referred to in  <A href="/view/html/inforce/2026-12-13/act-2009-088#GS6@EN">section 6 of the  <A href="/view/html/inforce/2026-12-13/act-2009-088">Industrial Relations (Commonwealth Powers) Act 2009</A> </A> .</BLOCKQUOTE>
+<A name="GS6@Gs2@EN"></A><BLOCKQUOTE class="Paragraph">(2)&nbsp;  A person to whom this section applies is entitled, without loss of pay, to the following:<A name="GS6@Gs2@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) a holiday on Easter Tuesday;</BLOCKQUOTE><A name="GS6@Gs2@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) if he or she would, apart from this section, be working in a part of the State specified in column 3 of  <A href="#JS2@HS1@EN">Part&#160;1</A>  of  <A href="#JS2@EN">Schedule&#160;2</A> , a full day's holiday on the day specified in column 1 of that Part, in respect of the occasion specified in column 2 of that Part;</BLOCKQUOTE><A name="GS6@Gs2@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) if he or she would, apart from this section, be working in a part of the State specified in column 3 of  <A href="#JS2@HS2@EN">Part&#160;2</A>  of  <A href="#JS2@EN">Schedule&#160;2</A> , a holiday from 11.00 a.m. on a day specified opposite in column 1 of that Part in respect of the occasion specified opposite in column 2 of that Part.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS6@Gs3@EN"></A><BLOCKQUOTE class="Paragraph">(3)&nbsp;  A person to whom this section applies who ordinarily does not work on a Tuesday is not entitled to any payment in respect of, or time off in lieu of, Easter Tuesday, unless he or she works on that day.</BLOCKQUOTE>
+<A name="GS6@Gs4@EN"></A><BLOCKQUOTE class="Paragraph">(4)&nbsp;  A person to whom this section applies who&#160;&#150;<A name="GS6@Gs4@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) would, apart from this section, be working in a part of the State specified in column 3 of  <A href="#JS2@HS1@EN">Part&#160;1</A>  of  <A href="#JS2@EN">Schedule&#160;2</A> ; and</BLOCKQUOTE><A name="GS6@Gs4@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) would, apart from this section, be working on the day specified in column 1 opposite that part of the State&#160;&#150;</BLOCKQUOTE></BLOCKQUOTE>is not entitled to any payment in respect of, or time off in lieu of, that day, unless he or she works on that day.</BLOCKQUOTE>
+<A name="GS6@Gs5@EN"></A><BLOCKQUOTE class="Paragraph">(5)&nbsp;  A person to whom this section applies who&#160;&#150;<A name="GS6@Gs5@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) would, apart from this section, be working in a part of the State specified in column 3 of  <A href="#JS2@HS2@EN">Part&#160;2</A>  of  <A href="#JS2@EN">Schedule&#160;2</A> ; and</BLOCKQUOTE><A name="GS6@Gs5@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) would, apart from this section, be working after 11.00 a.m. on a day specified in column 1 opposite that part of the State&#160;&#150;</BLOCKQUOTE></BLOCKQUOTE>is not entitled to any payment in respect of, or time off in lieu of, the part of that day after 11.00 a.m., unless he or she works after 11.00 a.m. on that day.</BLOCKQUOTE>
+<A name="GS6@Gs6@EN"></A><BLOCKQUOTE class="Paragraph">(6)&nbsp;  Subject to  <A href="#GS6@Gs7@EN">subsection&#160;(7)</A> , this section applies despite any provision to the contrary made by or under any other Act or by any contract of employment or other agreement relating to employment in relation to a person to whom this section applies. </BLOCKQUOTE>
+<A name="GS6@Gs7@EN"></A><BLOCKQUOTE class="Paragraph">(7)&nbsp;  Nothing in this section affects a provision made by or under any Act, or contract of employment or other agreement relating to employment, requiring a person who is entitled to a holiday on Easter Tuesday to work on that day on any terms and conditions specified in the provision.</BLOCKQUOTE>
+<A name="GS6@Gs8@EN"></A><BLOCKQUOTE class="Paragraph">(8)&nbsp;  The Minister, by public notice, may amend  <A href="#JS2@EN">Schedule&#160;2</A>  by&#160;&#150;<A name="GS6@Gs8@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) amending an item; and</BLOCKQUOTE><A name="GS6@Gs8@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) omitting an item; and</BLOCKQUOTE><A name="GS6@Gs8@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) inserting an item.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS6@Gs9@EN"></A><BLOCKQUOTE class="Paragraph">(9)&nbsp;  Before the Minister exercises any power referred to in  <A href="#GS6@Gs8@EN">subsection&#160;(8)</A> , the Minister is to consult with&#160;&#150;<A name="GS6@Gs9@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) the Tasmanian Trades and Labor Council; and</BLOCKQUOTE><A name="GS6@Gs9@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) the Tasmanian Chamber of Commerce and Industry; and</BLOCKQUOTE><A name="GS6@Gs9@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) any employer and any other organisation the Minister considers appropriate. </BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS6@Gs10@EN"></A><BLOCKQUOTE class="Paragraph">(10)&nbsp;  If the Minister amends  <A href="#JS2@EN">Schedule&#160;2</A>  by public notice under  <A href="#GS6@Gs8@EN">subsection&#160;(8)</A> , the Minister is to table the notice in each House of Parliament within 5 sitting-days after it is published.</BLOCKQUOTE>
+<A name="GS6@Gs11@EN"></A><BLOCKQUOTE class="Paragraph">(11)&nbsp;  A notice under  <A href="#GS6@Gs8@EN">subsection&#160;(8)</A>  that amends, omits or inserts an item that relates to a day is of no effect unless&#160;&#150;<A name="GS6@Gs11@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) it is published in the <i>Gazette</i> not less than 14 days before the day; and</BLOCKQUOTE><A name="GS6@Gs11@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) a draft of the notice has been approved by each House of Parliament.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS6@Gs12@EN"></A><BLOCKQUOTE class="Paragraph">(12)&nbsp;  For the purposes of  <A href="#GS6@Gs11@EN">subsection&#160;(11)</A> , a House of Parliament is taken to have approved the draft notice if the draft has been laid on the table of that House and&#160;&#150;<A name="GS6@Gs12@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) the draft is approved by that House; or</BLOCKQUOTE><A name="GS6@Gs12@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) at the expiration of 5 sitting-days after the draft was laid on the table of that House, no notice has been given of a motion to disapprove the draft or if such a notice has been given, it has been withdrawn or the motion has been negatived; or</BLOCKQUOTE><A name="GS6@Gs12@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) any notice of motion to disallow the draft given during the period of 5 sitting-days after the draft was laid on the table of the House is, after those 5 sitting-days, withdrawn or the motion is negatived.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE>
+<A name="GS6@Gs13@EN"></A><BLOCKQUOTE class="Paragraph">(13)&nbsp;  A notice under  <A href="#GS6@Gs8@EN">subsection&#160;(8)</A>  is not a statutory rule within the meaning of the  <A href="/view/html/inforce/2026-12-13/act-1953-050">Rules Publication Act 1953</A> .</BLOCKQUOTE></BLOCKQUOTE><P class="HeadingParagraph"><a name="GS6A@EN"></a><B class="HeadingStyle">6A.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Act does not affect entitlements</B></P><BLOCKQUOTE class="FlatParagraph"><span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS7@EN TARGET="_top" class="crossref"><I>[Section 6A&nbsp;Inserted by No. 35 of 2010, s. 7, Applied:03 Dec 2010] </I></A></span>
+<A name="GS6A@Gs1@EN"></A><BLOCKQUOTE class="Paragraph">(1)&nbsp;  This Act does not affect any existing entitlement of any employee in respect of any Saturday, Sunday, statutory holiday, public holiday, bank holiday, or bank part holiday, under any award or registered agreement under the  <A href="/view/html/inforce/2026-12-13/act-1984-021">Industrial Relations Act 1984</A> , any other agreement or any enactment of this State.</BLOCKQUOTE>
+<A name="GS6A@Gs2@EN"></A><BLOCKQUOTE class="Paragraph">(2)&nbsp;  This section is of no effect to the extent that it is inconsistent with&#160;&#150;<A name="GS6A@Gs2@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) the <i>Fair Work Act 2009</i> of the Commonwealth; or</BLOCKQUOTE><A name="GS6A@Gs2@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) any instrument given effect to by that Act; or</BLOCKQUOTE><A name="GS6A@Gs2@Hpc@EN"></A><BLOCKQUOTE class="Paragraph">(c) any instrument given continuing effect to by the <i>Fair Work (Transitional Provisions and Consequential Amendments) Act 2009</i> of the Commonwealth.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE><blockquote class="PartHeadingParagraph"><a name="HP3@EN"></a><b><span class="PartHeadingName">PART 3 - Miscellaneous</span></b></blockquote><P class="HeadingParagraph"><a name="GS7@EN"></a><B class="HeadingStyle">7.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Savings and transitional provisions</B></P><BLOCKQUOTE class="FlatParagraph">
+<A name="GS7@Gs1@EN"></A><BLOCKQUOTE class="Paragraph">(1)&nbsp;  In any Act, <blockquote class="FlatParagraph"><B><I>bank holiday</I></B> or <B><I>bank part holiday</I></B> is taken to mean a statutory holiday.</blockquote></BLOCKQUOTE>
+<A name="GS7@Gs2@EN"></A><BLOCKQUOTE class="Paragraph">(2)&nbsp;  Any day appointed by the Governor as a bank holiday or the part of any day appointed by the Governor as a bank part holiday under the repealed Act is taken to be a statutory holiday.</BLOCKQUOTE></BLOCKQUOTE><P class="HeadingParagraph"><a name="GS8@EN"></a><B class="HeadingStyle">8.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Bank trading</B></P><BLOCKQUOTE class="FlatParagraph">For the purpose of the <i>Bills of Exchange Act 1909</i> of the Commonwealth, the following days are bank holidays:<A name="GS8@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) <span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS8@EN TARGET="_top" class="crossref"><I>[Section 8&nbsp;Amended by No. 35 of 2010, s. 8, Applied:03 Dec 2010] </I></A></span>the days specified in  <A href="#GS4@EN">sections&#160;4</A> ,  <A href="#GS5@EN">5</A>  and  <A href="#GS6@EN">6</A> ;</BLOCKQUOTE><A name="GS8@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) Saturdays.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE><P class="HeadingParagraph"><a name="GS9@EN"></a><B class="HeadingStyle">9.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle">Administration of Act</B></P><BLOCKQUOTE class="FlatParagraph">Until provision is made in relation to this Act by order under  <A href="/view/html/inforce/2026-12-13/act-1990-004#GS4@EN">section 4</A>  of the  <A href="/view/html/inforce/2026-12-13/act-1990-004">Administrative Arrangements Act 1990</A> &#160;&#150;<A name="GS9@Hpa@EN"></A><BLOCKQUOTE class="FlatParagraph"><BLOCKQUOTE class="Paragraph">(a) the administration of this Act is assigned to the Minister for Infrastructure, Energy and Resources; and </BLOCKQUOTE><A name="GS9@Hpb@EN"></A><BLOCKQUOTE class="Paragraph">(b) the department responsible to the Minister for Infrastructure, Energy and Resources in relation to the administration of this Act is the Department of Infrastructure, Energy and Resources.</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE><P class="HeadingParagraph"><a name="GS10@EN"></a><B class="HeadingStyle">10.</B>&nbsp;&nbsp;&nbsp;<B class="HeadingStyle"> <A href="/view/html/inforce/2026-12-13/act-1919-008">Bank Holidays Act 1919</A>  repealed</B></P><BLOCKQUOTE class="FlatParagraph">The  <A href="/view/html/inforce/2026-12-13/act-1919-008">Bank Holidays Act 1919</A>  is repealed.</BLOCKQUOTE><blockquote class="PartHeadingParagraph"><a name="JS1@EN"></a><b><span class="HeadingName">SCHEDULE 1 - Statutory Holidays</span></b></blockquote><P style="text-align:right"> <A href="#GS5@EN">Section&#160;5</A> </P><blockquote class="PartHeadingParagraph"><a name="JS1@HS1@EN"></a><b><span class="HeadingName">PART 1 - All Day</span></b></blockquote><span class="view-history-note history-note"><A href=/view/html/inforce/2002-04-11/act-2000-096#GS5@Gs3@Hpc@EN TARGET="_top" class="crossref"><I>[Part 1 of Schedule 1&nbsp;Amended by No. 96 of 2000, s. 5, Applied:11 Apr 2002] </I></A></span><span class="view-history-note history-note"><A href=/view/html/inforce/2003-11-26/act-2000-096#GS5@Gs1@EN TARGET="_top" class="crossref"><I>[Part 1 of Schedule 1&nbsp;Amended by No. 96 of 2000, s. 5, Applied:26 Nov 2003] </I></A></span><span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS9@Hpa@EN TARGET="_top" class="crossref"><I>[Part 1 of Schedule 1&nbsp;Amended by No. 35 of 2010, s. 9, Applied:03 Dec 2010] </I></A></span><div class="table-responsive"><table class="border-none" width="95%" cellspacing="0" cellpadding="2">
+<td class="table-cell " width="6%" align="left" valign="">&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column 1</b></td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column 2</b></td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column 3</b></td></TR><td class="table-cell  border-bottom" width="6%" align="left" valign="">&nbsp;</td><td class="table-cell border-right border-bottom" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;">Day</td><td class="table-cell border-right border-bottom" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;">Occasion</td><td class="table-cell  border-bottom" width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;">Area of State</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">1.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Second Monday in February</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Royal Hobart Regatta</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">All that part of Tasmania south of and including Oatlands and Swansea excluding Bronte Park, Catagunya, Strathgordon, Tarraleah, Wayatinah and the West Coast</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">3.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">First Tuesday in March</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">King Island Show</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Municipal area of King Island</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">4.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Friday preceding first Saturday in October</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Burnie Show</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Municipal areas of Burnie, Waratah-Wynyard and West Coast</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">5.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Thursday preceding second Saturday in October</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Royal Launceston Show</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Municipal areas of Break O'Day, Dorset, George Town, Launceston, Meander Valley, Northern Midlands and West Tamar</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">6.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Friday preceding third Saturday in October</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Flinders Island Show</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Municipal area of Flinders</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">7.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Thursday preceding fourth Saturday in October</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Royal Hobart Show</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">All that part of Tasmania south of and including Oatlands and Swansea, also Bronte Park, Strathgordon, Tarraleah and Wayatinah, excluding the West Coast</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">8.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">First Monday in November</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Recreation Day</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">All parts of Tasmania in which a statutory holiday is not observed for the Royal Hobart Regatta</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">9.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Friday nearest last day in November, but not later than first day in December</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Devonport Show</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Municipal areas of Devonport, Kentish and Latrobe</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">10.&nbsp;</td><td class="table-cell border-right" width="17%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Friday following the first Thursday in May</td><td class="table-cell border-right" width="19%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Agfest</td><td class="table-cell " width="53%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Municipal Area of Circular Head</td></TR></table></div><blockquote class="PartHeadingParagraph"><a name="JS1@HS2@EN"></a><strong>PART 2</strong></blockquote><span class="view-history-note history-note"><A href=/view/html/inforce/2003-11-26/act-2000-096#GS5@Gs2@EN TARGET="_top" class="crossref"><I>[Part 2 of Schedule 1&nbsp;Amended by No. 96 of 2000, s. 5, Applied:26 Nov 2003] </I></A></span><span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS9@Hpb@EN TARGET="_top" class="crossref"><I>[Part 2 of Schedule 1&nbsp;Repealed by No. 35 of 2010, s. 9, Applied:03 Dec 2010] </I></A></span>.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;.&nbsp;&nbsp;<blockquote class="PartHeadingParagraph"><a name="JS2@EN"></a><b><span class="HeadingName">SCHEDULE 2 - Government Holidays</span></b></blockquote><span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS10@EN TARGET="_top" class="crossref"><I>[Schedule 2&nbsp;Inserted by No. 35 of 2010, s. 10, Applied:03 Dec 2010] </I></A></span><span class="view-history-note history-note"><A href=/view/html/inforce/2010-12-03/act-2010-035#GS9@Hpa@EN TARGET="_top" class="crossref"><I>[Part 1 of Schedule 1&nbsp;Amended by No. 35 of 2010, s. 9, Applied:03 Dec 2010] </I></A></span><P style="text-align:right"> <A href="#GS6@EN">Section&#160;6</A> </P><blockquote class="PartHeadingParagraph"><a name="JS2@HS1@EN"></a><b><span class="HeadingName">PART 1 - All Day</span></b></blockquote><div class="table-responsive"><table class="border-top border-bottom" width="95%" cellspacing="0" cellpadding="2">
+<td class="table-cell border-right" width="6%" align="left" valign="">&nbsp;</td><td class="table-cell border-right" width="35%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column  1</b></td><td class="table-cell border-right" width="22%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column  2</b></td><td class="table-cell " width="32%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column  3</b></td></TR><td class="table-cell border-right border-bottom" width="6%" align="left" valign="">&nbsp;</td><td class="table-cell border-right border-bottom" width="35%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Day</b></td><td class="table-cell border-right border-bottom" width="22%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Occasion</b></td><td class="table-cell  border-bottom" width="32%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Area of State</b></td></TR><td class="table-cell border-right border-bottom" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">1.&nbsp;</td><td class="table-cell border-right border-bottom" width="34%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Last Wednesday in February</td><td class="table-cell border-right border-bottom" width="22%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Launceston Cup</td><td class="table-cell  border-bottom" width="32%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Municipal areas of Break O'Day, Dorset, George Town, Glamorgan-Spring Bay (north of and including Cranbrook), Launceston excluding Launceston City centre and suburbs specified in item 2 of  <A href="#JS2@HS2@EN">Part&#160;2</A> , Meander Valley excluding suburbs specified in item 2 of  <A href="#JS2@HS2@EN">Part&#160;2</A> , Northern Midlands, Southern Midlands north of but not including Oatlands, West Tamar excluding townships specified in item 2 of  <A href="#JS2@HS2@EN">Part&#160;2</A> .</td></TR></table></div><blockquote class="PartHeadingParagraph"><a name="JS2@HS2@EN"></a><b><span class="HeadingName">PART 2 - Part Day</span></b></blockquote><div class="table-responsive"><table class="border-top border-bottom" width="95%" cellspacing="0" cellpadding="2">
+<td class="table-cell border-right" width="6%" align="left" valign="">&nbsp;</td><td class="table-cell border-right" width="35%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column  1</b></td><td class="table-cell border-right" width="22%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column  2</b></td><td class="table-cell " width="32%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Column  3</b></td></TR><td class="table-cell border-right border-bottom" width="6%" align="left" valign="">&nbsp;</td><td class="table-cell border-right border-bottom" width="35%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Day</b></td><td class="table-cell border-right border-bottom" width="22%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Occasion</b></td><td class="table-cell  border-bottom" width="32%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.923077em;"><b>Area of State</b></td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">1.&nbsp;</td><td class="table-cell border-right" width="35%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Wednesday not earlier than fifth and not later than eleventh of January</td><td class="table-cell border-right" width="22%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Devonport Cup</td><td class="table-cell " width="32%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Municipal area of Devonport</td></TR><td class="table-cell border-right" width="6%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">2.&nbsp;</td><td class="table-cell border-right" width="35%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Last Wednesday in February</td><td class="table-cell border-right" width="22%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Launceston Cup</td><td class="table-cell " width="32%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Launceston City centre and the following suburbs and townships:</td></TR><td class="table-cell border-right border-bottom" width="6%" align="left" valign="">&nbsp;</td><td class="table-cell border-right border-bottom" width="35%" align="left" valign="">&nbsp;</td><td class="table-cell border-right border-bottom" width="22%" align="left" valign="">&nbsp;</td><td class="table-cell  border-bottom" width="32%" align="left" valign=""><P class="tParagraph" align="justify" style="margin-left:0.000000em; font-size: 0.846154em;">Alanvale, Blackstone Heights, East Launceston, Elphin, Franklin Village, Glen Dhu, Inveresk, Invermay, Killafaddy, Kings Meadows, Mayfield, Mowbray, Mowbray Heights, Newnham, Newstead, North Riverside, Norwood, Prospect, Prospect Vale, Punchbowl, Ravenswood, Riverside, Rocherlea, St Leonards, Sandhill, South Launceston, Summerhill, Trevallyn, Vermont, Waverley, West Launceston, West Riverside, Youngtown.</td></TR></table></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- The two lines below is required for a sticky footer -->
+  <div id="push"></div>
+</div> <!-- close <div id='wrap'> from top.html -->
+<!-- /The two lines below is required for a sticky footer -->
+
+  
+  <div id="top-link-block">
+    <a href="#" class="well well-sm" aria-label="Return to the top of the page">
+      <span class="glyphicon glyphicon-chevron-up"></span>
+    </a>
+  </div>
+
+  <footer class="navbar navbar-default" id="footer">
+      <div class="container" id="footerSlogan">
+        <div>
+          You are directed to information on how your <a href="http://www.tas.gov.au/stds/pip.htm">personal information</a> is protected. You are directed to a <a href="https://www.legislation.tas.gov.au/copyrightanddisclaimer">disclaimer and copyright notice</a> governing the information provided.<br/>
+          ©The State of Tasmania (The Department of Premier and Cabinet) 2026 (Ver. 6.0.76 Rev. 1685)
+        </div>
+        <div>
+
+        </div>
+      </div>
+    </footer>
+   
+   
+  
+</body>
+</html>

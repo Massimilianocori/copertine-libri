@@ -21,6 +21,11 @@ Cosa controlla:
  6b. Ricerche misurate (genera.RICERCHE_PAGINA): ogni ricerca ha volume > 0 nel file misurato; la prima di ogni pagina ha
     tutte le parole nel titolo, le altre in titolo + h1 + descrizione + FAQ della pagina; titoli e descrizioni unici,
     descrizioni ≤ 160 caratteri; il file misurato non contiene chiavi.
+ 6d. Public holidays (dati/public_holidays.json): ogni riga ha fonte letta con HTTP 200, indirizzo, data di lettura e la frase
+    della fonte da cui viene; il giorno della settimana scritto dalla fonte e quello atteso per nome coincidono con il calendario;
+    le righe «rule» escono di nuovo dalle regole di festivi.py; Good Friday uguale in tutti gli Stati e al calcolo della Pasqua;
+    ogni <time> e ogni data scritta nei testi delle pagine è una riga di quello Stato; gli Stati senza fonte letta (SA, NT) non
+    mostrano date; il riquadro «next public holiday» è quello calcolato sui dati.
  7. Struttura: canonical, titoli, descrizioni, link interni e ancore, sitemap = pagine con canonical, file accessori,
     contatore GoatCounter in ogni pagina, fonti con data di controllo in ogni pagina di contenuto; parole del contenuto proprio
     (solo <main>, senza calcolatore, fonti, griglie e avviso): almeno 500, almeno 900 per payday-super, regional-rates,
@@ -606,6 +611,223 @@ def controlla_lsl():
 
 
 # ---------------------------------------------------------------- 6b. ricerche misurate -> titoli, h1, descrizioni
+# ---------------------------------------------------------------- 6d. public holidays (13/12/2026)
+PH_GIORNI = "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday"
+PH_DATA = re.compile(r"(?:\b(" + PH_GIORNI + r") )?\b(\d{1,2}) (" + LSL_MESI + r") (20\d\d)\b")
+# giorno della settimana atteso per nome (0 = lunedì); i nomi con una data fissa stanno in PH_FISSE
+PH_ATTESO = {"Good Friday": 4, "Easter Saturday": 5, "Saturday before Easter Sunday": 5, "The day after Good Friday (Easter Saturday)": 5, "Easter Sunday": 6, "Easter Monday": 0,
+             "Labour Day": 0, "Eight Hours Day (Labour Day)": 0, "King's Birthday": 0, "King's Birthday (Birthday of the Sovereign)": 0, "Western Australia Day": 0, "Canberra Day": 0,
+             "Reconciliation Day": 0, "Bank Holiday": 0, "Melbourne Cup Day": 1, "Friday before the AFL grand final": 4, "Royal Hobart Regatta": 0, "Recreation Day": 0,
+             "King Island Show": 1, "Agfest": 4, "Burnie Show": 4, "Royal Launceston Show": 3, "Flinders Island Show": 4, "Royal Hobart Show": 3, "Devonport Show": 4}
+PH_FISSE = {"New Year's Day": (1, 1), "Australia Day": (1, 26), "Anzac Day": (4, 25), "Christmas Day": (12, 25), "Boxing Day": (12, 26), "Christmas Eve, 6pm to midnight": (12, 24)}
+
+
+def ph_principale(html):
+    """Il <main> di una pagina delle festività senza l'elenco delle fonti, gli script e la griglia delle guide (testi di altre sezioni)."""
+    m = re.search(r"<main\b.*?</main>", html, re.S)
+    t = m.group(0) if m else html
+    for pat in (r"<script\b.*?</script>", r'<section class="fonti-box".*?</section>', r'<h2>Guides</h2>\s*<ul class="griglia">.*?</ul>'):
+        t = re.sub(pat, " ", t, flags=re.S)
+    return t
+
+
+def controlla_festivi():
+    PH = G.PH
+    D = PH.DATI
+    esiti = G.ESITI
+    oggi = date.today()
+
+    def trovate(fid):
+        return {c for c in G.FONTI[fid].get("cerca", []) if esiti.get(fid, {}).get("trovate", {}).get(c)}
+
+    righe = D["righe"]
+    letture = {e["letto_il"] for i, e in esiti.items() if i.startswith("ph_")} | {D["letto_il"], G.OGGI.isoformat()}
+    # 1. ogni riga: fonte letta, indirizzo, data di lettura, frase trovata nella fonte, giorno della settimana coerente
+    chiavi = set()
+    venerdi = {int(a): date.fromisoformat(v) for a, v in D["venerdi_santo"].items()}
+    calcolate = {("qld", a): PH.righe_qld(a, venerdi[a]) for a in D["anni"]}
+    calcolate.update({("tas", a): PH.righe_tas(a, venerdi[a]) for a in D["anni"]})
+    for r in righe:
+        nome = f"public holidays {r['stato']} {r['data']} «{r['nome']}»"
+        d = date.fromisoformat(r["data"])
+        fid = r.get("fonte")
+        if fid not in G.FONTI or G.FONTI[fid].get("non_letta") or esiti.get(fid, {}).get("http") != 200:
+            errore(f"{nome}: fonte {fid} assente o non letta con HTTP 200")
+            continue
+        if not str(r.get("url", "")).startswith("https://") or r["url"] != G.FONTI[fid]["url"]:
+            errore(f"{nome}: indirizzo della fonte assente o diverso da quello di {fid}")
+        try:
+            letta = date.fromisoformat(r.get("checked_on") or "")
+            if not date(2026, 12, 13) <= letta <= oggi:
+                errore(f"{nome}: data di lettura {letta} fuori dall'intervallo")
+        except ValueError:
+            errore(f"{nome}: checked_on assente o non valido")
+        if r["frase"] not in trovate(fid):
+            errore(f"{nome}: la frase della riga non è tra le frasi controllate e trovate di {fid}")
+        if r["anno"] != d.year or d.year not in D["anni"] or r["stato"] not in PH.LETTI:
+            errore(f"{nome}: anno o Stato non coerenti")
+        if r["ambito"] not in PH.AMBITI or r["origine"] not in PH.ORIGINI:
+            errore(f"{nome}: ambito o origine sconosciuti")
+        if r.get("giorno_fonte") and r["giorno_fonte"] != PH.giorno(d):
+            errore(f"{nome}: la fonte scrive {r['giorno_fonte']}, il calendario dice {PH.giorno(d)}")
+        k = (r["stato"], r["data"], r["nome"])
+        if k in chiavi:
+            errore(f"{nome}: riga doppia")
+        chiavi.add(k)
+        # la data deve stare nella frase (listed) oppure uscire di nuovo dalla regola della legge (rule, easter)
+        if r["origine"] == "listed":
+            forme = [f"{PH.giorno(d)} {d.day} {PH.MESI[d.month - 1]}", f"{d.day}/{d.month:02d}/{d.year}", r["data"]]
+            if not any(x in r["frase"] for x in forme):
+                errore(f"{nome}: la data non si legge nella frase della fonte «{r['frase']}»")
+        else:
+            attese = calcolate.get((r["stato"], r["anno"]), [])
+            if not any(x["data"] == r["data"] and x["nome"] == r["nome"] and x["ambito"] == r["ambito"] and x["frase"] == r["frase"] for x in attese):
+                errore(f"{nome}: la riga non esce dalla regola della legge in festivi.py")
+            if r["origine"] == "easter" and set(r.get("fonte_data", [])) != {"ph_nsw", "ph_wa"}:
+                errore(f"{nome}: giorno di Pasqua senza le fonti della data")
+        # giorno atteso per nome, o data fissa (anche per gli additional/substitute: entro 3 giorni dopo un fine settimana)
+        base = r.get("per") or r["nome"]
+        if r["ambito"] in ("additional", "substitute") and (r.get("per") or r["nome"] in PH_FISSE or "Additional" in r["nome"]):
+            if d.weekday() not in (0, 1):
+                errore(f"{nome}: giorno aggiunto o spostato che non è lunedì o martedì")
+            fisse = [date(d.year, *PH_FISSE[n]) for n in PH_FISSE if n in r["nome"] or n == base]
+            if fisse and not any(f.weekday() >= 5 and 0 < (d - f).days <= 3 for f in fisse):
+                errore(f"{nome}: giorno aggiunto o spostato senza una festa di sabato o domenica nei 3 giorni prima")
+        elif r["nome"] in PH_ATTESO:
+            if d.weekday() != PH_ATTESO[r["nome"]]:
+                errore(f"{nome}: cade di {PH.giorno(d)}, atteso {PH.GIORNI[PH_ATTESO[r['nome']]]}")
+        elif r["nome"] in PH_FISSE:
+            if (d.month, d.day) != PH_FISSE[r["nome"]]:
+                errore(f"{nome}: data diversa da quella fissa")
+        else:
+            errore(f"{nome}: nome senza regola di controllo del giorno (aggiungerlo a PH_ATTESO o PH_FISSE)")
+    for anno in D["anni"]:
+        gf = {r["data"] for r in righe if r["nome"] == "Good Friday" and r["anno"] == anno}
+        if gf != {venerdi[anno].isoformat()} or len([r for r in righe if r["nome"] == "Good Friday" and r["anno"] == anno]) != len(PH.LETTI):
+            errore(f"public holidays: Good Friday {anno} non uguale in tutti gli Stati letti: {gf}")
+        if PH.pasqua_calcolata(anno) - venerdi[anno] != date(2000, 1, 3) - date(2000, 1, 1):
+            errore(f"public holidays: Good Friday {anno} delle fonti diverso dal calcolo della Pasqua (controllo incrociato)")
+    for x in D["non_controllate"]:
+        if not x["url"].startswith("https://") or x["fonte"] not in G.FONTI or not x.get("checked_on") or x["stato"] not in D["ordine"]:
+            errore(f"public holidays: riga non controllata incompleta: {x['cosa'][:60]}")
+    # tutte le frasi delle regole delle due leggi devono essere ancora nel testo
+    for fid, frasi in (("ph_qld", list(PH.QLD_ACT.values())), ("ph_tas", list(PH.TAS_ACT.values()) + [x[0] for x in PH.TAS_LOCALI])):
+        for f in frasi:
+            if f not in trovate(fid):
+                errore(f"public holidays: frase della legge non trovata in {fid}: {f[:70]}")
+    # 2. pagine: Stati letti e non letti, <time>, date scritte nei testi, riquadro «next public holiday»
+    tutte_le_date = {r["data"] for r in righe}
+    altre = set(PH.ALTRE_DATE) | letture
+    nt = 0
+    for s in D["ordine"] + [""]:
+        f = SITO / "public-holidays" / s / "index.html" if s else SITO / "public-holidays" / "index.html"
+        nome = f"public-holidays/{s}"
+        if not f.exists():
+            errore(f"{nome}: pagina mancante")
+            continue
+        html = f.read_text(encoding="utf-8")
+        t = ph_principale(html)
+        st = D["stati"].get(s, {})
+        dello_stato = [r for r in righe if r["stato"] == s]
+        date_stato = {r["data"] for r in dello_stato} if s else tutte_le_date
+        non_festivi = set(re.findall(r'data-non-festivo="([\d-]+)"', t))
+        non_controllate = set(re.findall(r'data-non-controllata="([\d-]+)"', t))
+        nel_file = {x["data_nel_file"] for x in D["non_controllate"] if x.get("data_nel_file") and x["stato"] == s}
+        tempi = re.findall(r'<time datetime="([\d-]+)">(.*?)</time>', t)
+        if s and "fonte" not in st:
+            fid = st["non_letta"]
+            if not G.FONTI[fid].get("non_letta"):
+                errore(f"{nome}: fonte {fid} non segnata come non letta")
+            if dello_stato or tempi or "data-ph-tabella" in t or "data-prossima" in t:
+                errore(f"{nome}: Stato senza fonte letta ma con righe, date o riquadri")
+            if "Not checked by us" not in t or f'href="{unescape(G.FONTI[fid]["url"])}"' not in unescape(t):
+                errore(f"{nome}: manca la riga «Not checked by us» con il link ufficiale")
+            date_stato = set()
+        elif s:
+            fid = st["fonte"]
+            if G.FONTI[fid].get("non_letta") or esiti.get(fid, {}).get("http") != 200 or not dello_stato:
+                errore(f"{nome}: fonte {fid} non letta o Stato senza righe")
+            for r in dello_stato:  # ogni riga è nella tabella dell'anno con la fonte e la data di lettura
+                if not re.search(r'<td data-l="Date"><time datetime="' + r["data"] + r'">[^<]*</time></td><td data-l="Holiday">' + re.escape(G.h(r["nome"])) + "</td>", t):
+                    errore(f"{nome}: la riga {r['data']} «{r['nome']}» non è nella tabella")
+            n_righe = len(re.findall(r'<tr data-ambito="', t))
+            if n_righe != len(dello_stato):
+                errore(f"{nome}: {n_righe} righe nelle tabelle, {len(dello_stato)} nei dati")
+            # fonte e data di lettura scritte una volta sopra ogni tabella; tutte le righe dello Stato hanno proprio quella fonte e quella data
+            for anno in D["anni"]:
+                sopra = re.search(rf'<p class="small" data-ph-fonte="{s}-{anno}">(.*?)</p>', t, re.S)
+                if not sopra or f'href="{unescape(G.FONTI[fid]["url"])}"' not in unescape(sopra.group(1)) or f"read on {G.data_lunga(D['letto_il'])}" not in sopra.group(1):
+                    errore(f"{nome}: sopra la tabella {anno} mancano la fonte o la data di lettura")
+            if any(r["url"] != G.FONTI[fid]["url"] or r["checked_on"] != D["letto_il"] for r in dello_stato):
+                errore(f"{nome}: righe con fonte o data di lettura diverse da quelle scritte sopra la tabella")
+            # date in dubbio prima della quarta festa del riquadro: il riquadro deve nominarle
+            future = [r["data"] for r in PH.righe_stato(s, ambiti=PH.GIORNO_INTERO) if date.fromisoformat(r["data"]) >= G.OGGI][:4]
+            box = re.search(r'<div class="esempio" data-prossima=.*?</div>', t, re.S)
+            for x in D["non_controllate"]:
+                if x["stato"] == s and x.get("dubbia") and future and G.OGGI.isoformat() <= x["dubbia"] <= future[-1] and (not box or f'data-non-controllata="{x["dubbia"]}"' not in box.group(0)):
+                    errore(f"{nome}: il riquadro «next public holiday» tace la data non controllata {x['dubbia']}")
+            pr = PH.prossima(s, G.OGGI)
+            m = re.search(r'data-prossima="([\d-]+)" data-calcolata="([\d-]+)"', t)
+            if (pr is None) != (m is None) or (m and (m.group(1) != pr["data"] or m.group(2) != G.OGGI.isoformat())):
+                errore(f"{nome}: riquadro «next public holiday» diverso dal calcolo sui dati")
+            if pr and (date.fromisoformat(pr["data"]) < G.OGGI or pr["ambito"] not in PH.GIORNO_INTERO):
+                errore(f"{nome}: la prossima festività è nel passato o non è una giornata intera")
+        # conteggi: numero uguale ai dati; dove l'anno ha voci non controllate o righe «unclear» il numero non può sembrare un totale
+        conte = re.findall(r'<span data-ph-conta="([a-z]+)-(\d{4})-(\d+)"( data-incompleta)?>([^<]*)</span>', html)
+        if (s == "" and len(conte) < 2 * 2 * len(PH.LETTI)) or (s and len(conte) < 2 * (len(PH.LETTI) - (s in PH.LETTI))):
+            errore(f"{nome}: conteggi dei giorni per Stato mancanti ({len(conte)})")
+        for cs, ca, cn, inc, scritto in conte:
+            incompleto = G.ph_incompleto(cs, int(ca))
+            if int(cn) != G.ph_conta(cs, int(ca)) or cn not in scritto:
+                errore(f"{nome}: conteggio {cs} {ca} diverso dai dati")
+            if incompleto != bool(inc) or incompleto != ("list incomplete" in scritto and "dated by us" in scritto):
+                errore(f"{nome}: conteggio {cs} {ca}: elenco incompleto non dichiarato (o dichiarato a torto)")
+        if re.search(r"\d+ days in 20\d\d", re.sub(r'<span data-ph-conta=.*?</span>', " ", html)):
+            errore(f"{nome}: un conteggio di giorni scritto fuori dai segni controllati")
+        for iso, scritto in tempi:
+            nt += 1
+            if scritto != PH.lunga(iso):
+                errore(f"{nome}: <time {iso}> scritto «{scritto}», il calendario dice «{PH.lunga(iso)}»")
+            if iso not in date_stato:
+                errore(f"{nome}: <time {iso}> non è una riga di questo Stato")
+        for iso in non_festivi:
+            if any(r["data"] == iso and r["ambito"] in PH.GIORNO_INTERO for r in dello_stato):
+                errore(f"{nome}: {iso} è detto giorno normale ma nei dati è festa")
+        dubbie = {x["dubbia"] for x in D["non_controllate"] if x.get("dubbia") and x["stato"] == s}
+        if non_controllate - dubbie:
+            errore(f"{nome}: date dette non controllate ma non previste nei dati: {sorted(non_controllate - dubbie)}")
+        for g, n, mese, a in PH_DATA.findall(testo(t)):
+            d = date(int(a), PH.MESI.index(mese) + 1, int(n))
+            if g and g != PH.giorno(d):
+                errore(f"{nome}: «{g} {n} {mese} {a}» ma quel giorno è {PH.giorno(d)}")
+            if d.isoformat() not in date_stato | non_festivi | non_controllate | nel_file | altre:
+                errore(f"{nome}: data scritta nel testo senza riga nei dati: {n} {mese} {a}")
+    # 3. tabella di confronto dell'indice: SA e NT senza date; ogni cella piena ha la sua riga
+    ind = (SITO / "public-holidays" / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"<table class=\"dati\" data-ph-confronto>.*?</table>", ind, re.S)
+    if not m:
+        errore("public-holidays/: manca la tabella di confronto")
+    else:
+        for iso, resto in re.findall(r'<tr><th scope="row"><time datetime="([\d-]+)">[^<]*</time></th>(.*?)</tr>', m.group(0), re.S):
+            celle = re.findall(r"<td([^>]*)>(.*?)</td>", resto, re.S)
+            if len(celle) != len(D["ordine"]):
+                errore(f"public-holidays/: riga {iso} della tabella di confronto con {len(celle)} celle")
+            for s, (attr, contenuto) in zip(D["ordine"], celle):
+                ha = any(r["stato"] == s and r["data"] == iso and r["ambito"] != "restricted" for r in righe)
+                if s in PH.NON_LETTI and contenuto != "not checked":
+                    errore(f"public-holidays/: {s} {iso}: Stato non letto con una cella diversa da «not checked»")
+                if s in PH.LETTI and ha != ("data-stato" in attr):
+                    errore(f"public-holidays/: {s} {iso}: cella della tabella di confronto diversa dai dati")
+    # 4. collegamenti: home, pagine Stato e long service leave verso la sezione
+    for p in [""] + [f"{s}/" for s in D["ordine"]] + ["long-service-leave/"] + [f"long-service-leave/{s}/" for s in G.LSL.LETTI]:
+        if 'href="/public-holidays/' not in ph_principale((SITO / p / "index.html").read_text(encoding="utf-8")):
+            errore(f"/{p}: manca il collegamento a /public-holidays/")
+    per_stato = ", ".join(f"{s.upper()} {sum(1 for r in righe if r['stato'] == s)}" for s in PH.LETTI)
+    print(f"6d. Public holidays: {len(righe)} righe ({per_stato}), ognuna con fonte letta, indirizzo, data di lettura e frase trovata; giorni della settimana coerenti; "
+          f"Good Friday uguale in {len(PH.LETTI)} Stati e al calcolo; {nt} date <time> e le date dei testi tutte nei dati; {', '.join(x.upper() for x in PH.NON_LETTI)} senza date; "
+          f"riquadro «next public holiday» = calcolo del {G.data_lunga(G.OGGI)}.")
+
+
 def parole(t):
     return set(re.findall(r"[a-z0-9]+", unescape(t).lower()))
 
@@ -702,7 +924,10 @@ def controlla_struttura():
         if m and p not in SENZA_FONTI:
             if 'class="fonti-box"' not in t or not re.search(r"checked \d{1,2} [A-Z][a-z]+ 20\d\d", testo(t)):
                 errore(f"{nome}: pagina di contenuto senza elenco delle fonti con data di controllo")
-        if "General information, not tax advice" not in t:
+        if p.startswith("public-holidays/"):  # hanno il loro avviso; quello sul payroll tax lì non deve comparire
+            if "General information, not legal or workplace advice" not in t or "General information, not tax advice" in t:
+                errore(f"{nome}: avviso delle festività mancante, o avviso del payroll tax presente")
+        elif "General information, not tax advice" not in t:
             errore(f"{nome}: manca l'avviso «General information, not tax advice»")
         for href in re.findall(r'href="([^"]+)"', t):
             href = unescape(href)
@@ -732,6 +957,7 @@ def controlla_struttura():
         errore(f"sitemap ≠ pagine con canonical: in più {sorted(sm - canonici)[:5]}, mancano {sorted(canonici - sm)[:5]}")
     attese = ["", "calculator/"] + [f"{s}/" for s in motore.ORDINE] + ["interstate-wages/", "grouping/", "regional-rates/", "thresholds-history/", "due-dates/",
                                                                        "what-changed-2026-27/", "payday-super/", "over-the-threshold/", "about/", "how-we-check/", "privacy/"]
+    attese += ["public-holidays/"] + [f"public-holidays/{s}/" for s in G.PH.ORDINE]  # 13/12/2026
     for p in attese:
         if f"{G.URL_SITO}/{p}" not in canonici:
             errore(f"pagina richiesta dal piano mancante: /{p}")
@@ -918,6 +1144,7 @@ def main():
     controlla_faq()
     controlla_ricerche()
     controlla_lsl()
+    controlla_festivi()
     controlla_struttura()
     controlla_monetizzazione()
     controlla_contatti()

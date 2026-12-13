@@ -25,6 +25,7 @@ SITO = RADICE / "sito"
 sys.path.insert(0, str(RADICE))
 sys.path.append(str(RADICE.parent / "studio-business" / "strumenti"))
 import monetizzazione as MON  # noqa: E402
+import festivi as PH  # noqa: E402
 import lsl as LSL  # noqa: E402
 import motore  # noqa: E402
 import stile  # noqa: E402
@@ -55,6 +56,13 @@ MODIFICATE_IL = {"vic/": "2026-12-05", "wa/": "2026-12-05", "tas/": "2026-12-05"
 MODIFICATE_IL.update({"": "2026-12-11", "long-service-leave/": "2026-12-11"})
 MODIFICATE_IL.update({f"long-service-leave/{s}/": "2026-12-11" for s in LSL.LETTI})
 MODIFICATE_IL.update({f"{s}/": "2026-12-11" for s in ("nsw", "vic", "qld", "wa", "sa", "tas", "act", "nt")})
+# 13/12/2026: sezione «Public holidays by state» (indice + 8 pagine); una riga nuova nella home, nelle 8 pagine Stato e nelle pagine
+# long service leave; how-we-check con le fonti nuove
+_OGGI_PH = "2026-12-13"
+MODIFICATE_IL.update({"": _OGGI_PH, "how-we-check/": _OGGI_PH, "public-holidays/": _OGGI_PH, "long-service-leave/": _OGGI_PH})
+MODIFICATE_IL.update({f"public-holidays/{s}/": _OGGI_PH for s in PH.ORDINE})
+MODIFICATE_IL.update({f"long-service-leave/{s}/": _OGGI_PH for s in LSL.LETTI})
+MODIFICATE_IL.update({f"{s}/": _OGGI_PH for s in PH.ORDINE})
 
 
 def carica(nome):
@@ -135,7 +143,7 @@ class Rimandi:
         """Sostituisce i segni [[id,id]] con i rimandi numerati (il testo è HTML scritto da noi)."""
         return re.sub(r"\[\[([a-z0-9_, ]+)\]\]", lambda m: self.ref(m.group(1)), testo)
 
-    def elenco(self):
+    def elenco(self, festivi=False):
         if not self.ordine:
             return ""
         voci = []
@@ -150,6 +158,10 @@ class Rimandi:
             else:
                 stato = f"last check failed (HTTP {h(es.get('http'))})"
             voci.append(f'<li id="f{n}"><a href="{h(f["url"])}" rel="noopener">{h(f["titolo"])}</a> · {h(f["chi"])}. <span class="small">{stato}</span></li>')
+        if festivi:
+            return (f'<section class="fonti-box" aria-labelledby="fonti-h"><h2 id="fonti-h">{ico("doc")}Sources</h2>'
+                    f'<ol>{"".join(voci)}</ol><p class="small">The dates and rules on this page come from the official sources above, read on the days shown. '
+                    f'<a href="/how-we-check/">How we check</a>.</p></section>')
         return (f'<section class="fonti-box" aria-labelledby="fonti-h"><h2 id="fonti-h">{ico("doc")}Sources</h2>'
                 f'<ol>{"".join(voci)}</ol><p class="small">Every figure on this page comes from the official pages above. We re-read them with '
                 f'<a href="/how-we-check/">the checks described here</a>; if a page changes, the figure is re-checked before it stays on the site.</p></section>')
@@ -192,8 +204,9 @@ def ico(nome, cls="ico"):
 URLS = []
 AD = '<div class="ad-slot" aria-hidden="true"></div>'
 MENU = [("calculator/", "Calculator"), ("#stati", "States"), ("interstate-wages/", "Interstate"), ("due-dates/", "Due dates"),
-        ("payday-super/", "Payday Super")]
-MENU_M = [("calculator/", "Calculator"), ("interstate-wages/", "Interstate wages"), ("due-dates/", "Due dates"), ("payday-super/", "Payday Super")]
+        ("payday-super/", "Payday Super"), ("public-holidays/", "Public holidays")]
+MENU_M = [("calculator/", "Calculator"), ("interstate-wages/", "Interstate wages"), ("due-dates/", "Due dates"), ("payday-super/", "Payday Super"),
+          ("public-holidays/", "Public holidays")]
 DISCLAIMER = ("<strong>General information, not tax advice.</strong> Figures and formulas are taken from the official revenue office pages and legislation "
               "linked on each page. Payroll tax depends on facts this site cannot check (what counts as wages, exemptions, grouping, contractors). "
               "Confirm your liability with the revenue office of each state where you pay wages, or with a registered tax agent.")
@@ -228,13 +241,15 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
     testata = testata.replace("{bc}", bc)
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     corpo_tr = corpo + MON.riga_trasparenza(corpo, "en")
+    # le pagine delle festività hanno il loro avviso (PH.AVVISO): quello sul payroll tax lì non c'entra
+    avviso_piede = "" if percorso.startswith("public-holidays/") else f'<p class="disclaimer">{DISCLAIMER}</p>'
     adsense = MON.script_adsense(SITO_ID, indicizza and percorso not in SENZA_PUBBLICITA)
     stati_piede = "".join(f'<li><a href="/{s}/">{h(J[s]["nome"])}</a></li>' for s in ORDINE)
     guide_piede = "".join(f'<li><a href="/{u}">{h(t)}</a></li>' for u, t in [
         ("calculator/", "Multi-state calculator"), ("interstate-wages/", "Interstate wages"), ("grouping/", "Grouping"),
         ("regional-rates/", "Regional rates"), ("thresholds-history/", "Thresholds history"), ("due-dates/", "Due dates"),
         ("what-changed-2026-27/", "What changed in 2026-27"), ("payday-super/", "Payday Super"), ("super-guarantee-rate/", "Super guarantee rate"),
-        ("long-service-leave/", "Long service leave"), ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
+        ("long-service-leave/", "Long service leave"), ("public-holidays/", "Public holidays"), ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
     testo = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -275,7 +290,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
 {testata}
 <div class="wrap">
 {corpo_tr}
-<p class="disclaimer">{DISCLAIMER}</p>
+{avviso_piede}
 </div>
 </main>
 <footer><div class="wrap">
@@ -283,7 +298,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
 <a class="logo" href="/">{LOGO}<span>Payroll Tax <b>by State</b></span></a>
 <p><strong>{NOME}</strong> compares Australian payroll tax in all eight states and territories and estimates your tax with the formulas published by
 the revenue offices and in the payroll tax Acts. It is an independent site, not a government website and not linked to any revenue office.</p>
-<p>Rates for the {ANNO} financial year (1 July 2026 to 30 June 2027). Official sources checked on {data_lunga(CONTROLLO)}.</p>
+<p>Rates for the {ANNO} financial year (1 July 2026 to 30 June 2027). Payroll tax sources checked on {data_lunga(CONTROLLO)}; other pages show their own dates.</p>
 </div><div>
 <h2>States and territories</h2><ul>{stati_piede}</ul>
 </div><div>
@@ -539,6 +554,7 @@ GUIDE = [("calculator/", "Multi-state calculator", "All 8 jurisdictions at once,
          ("payday-super/", "Payday Super", "Super due within 7 business days of payday from 1 July 2026"),
          ("super-guarantee-rate/", "Super guarantee rate", "12% for 2026-27, and every rate since 1992 from the Act"),
          ("long-service-leave/", "Long service leave by state", "Weeks of leave, years of service and pro rata, from each state's official source"),
+         ("public-holidays/", "Public holidays by state", "2026 and 2027 dates from official sources, and public holiday pay for employers"),
          ("over-the-threshold/", "Payroll tax registration", "When to register once you pass the threshold, state by state")]
 
 
@@ -800,6 +816,13 @@ RICERCHE_PAGINA = {
     "long-service-leave/qld/": ["long service leave qld", "long service leave queensland"],
     "long-service-leave/wa/": ["long service leave wa", "long service leave western australia"],
     "long-service-leave/tas/": ["long service leave tasmania", "long service leave tas"],
+    # 13/12/2026 (dati/volumi-2026-12-13.json): victoria public holidays 74.000, public holidays nsw 60.500, public holidays qld 60.500,
+    # public holidays wa 49.500, public holiday pay rates 1.900, public holiday pay 1.000, working on a public holiday 320.
+    "public-holidays/": ["public holiday pay", "public holiday pay rates", "working on a public holiday"],
+    "public-holidays/nsw/": ["public holidays nsw"],
+    "public-holidays/vic/": ["victoria public holidays"],
+    "public-holidays/qld/": ["public holidays qld"],
+    "public-holidays/wa/": ["public holidays wa"],
 }
 
 
@@ -859,6 +882,7 @@ def pagina_stato(s):
               f'<li><a href="{h(g["url_ufficio"])}" rel="noopener">{h(g["ufficio"])}: payroll tax</a></li>'
               f'<li><a href="https://www.payrolltax.gov.au/resources" rel="noopener">payrolltax.gov.au: rates and thresholds of all states</a>{rim.ref(["portal_rates"])}</li></ul>')
     corpo += lsl_riga_stato(s)
+    corpo += ph_riga_stato(s)
     corpo += box_affiliati(s)
     faq_html, faq_ld = faq_blocco(s, rim, FAQ_TITOLO[s])
     corpo += faq_html
@@ -900,6 +924,11 @@ def home():
     corpo += ('<h2>Long service leave by state</h2><div class="testo"><p>Long service leave is not payroll tax, but it is the other entitlement that changes at every state border. '
               'We have read the official source of five states and set out weeks of leave, years of service and pro rata rules side by side, with a calculator in weeks: '
               '<a href="/long-service-leave/">long service leave by state</a>.</p></div>')
+    r_ph = PH.prossima("nsw", OGGI)
+    corpo += ('<h2>Public holidays by state</h2><div class="testo"><p>Public holidays change at the state border too, and so does the day that is added or moved when one falls on a weekend. '
+              'We set out the 2026 and 2027 dates of each state from an official source, with what an employer owes for the day under the Fair Work Act: '
+              '<a href="/public-holidays/">public holidays by state</a>.'
+              + (f' Counted from {data_lunga(OGGI)}, the next public holiday in New South Wales is {ph_time(r_ph["data"])}.' if r_ph else "") + '</p></div>')
     corpo += '<h2>Guides</h2>' + griglia_guide()
     faq_html, faq_ld = faq_blocco("home", rim)
     corpo += faq_html + rim.elenco()
@@ -1089,7 +1118,7 @@ def storico_pagina():
     rim = Rimandi()
     corpo = '<div class="testo pull card" style="margin-bottom:8px">'
     corpo += rim.t("<p>Annual thresholds and rates for each financial year since 2021-22, from the historical tables of the revenue offices and the ACT legislation register. Where we could not read an official "
-                   "figure for a year we leave the cell empty rather than fill it from memory.</p></div>")
+                   "figure for a year we leave the cell empty rather than fill it from unofficial tables.</p></div>")
     corpo += tabella_storico(ORDINE, rim)
     corpo += "<h2>The main changes, year by year</h2><div class=\"testo\"><ul>"
     corpo += rim.t("<li><strong>2022-23</strong>: Queensland widened its deduction range so that the deduction reaches zero at $10.4 million instead of $6.5 million, from 1 January 2023.[[qld_deductions]]</li>"
@@ -1512,6 +1541,8 @@ def lsl_indice():
         corpo += f'<li><strong>{h(LSL_S[s]["nome"])}</strong>: not checked by us, read the official source: {link}</li>'
     corpo += "</ul></div>"
     corpo += '<h2 id="states">State by state, with the quoted text</h2>' + lsl_griglia()
+    corpo += ('<h2 id="public-holidays">Public holidays during long service leave</h2><div class="testo"><p>Whether a public holiday that falls inside a period of long service leave lengthens the leave is one of the points '
+              'the state rules settle, and the state pages above quote it where the source does. The dates of the holidays themselves are on <a href="/public-holidays/">public holidays by state</a>.</p></div>')
     faq_html, faq_ld = faq_blocco("long-service-leave", rim, "Long service leave: common questions")
     corpo += faq_html + '<h2>Guides</h2>' + griglia_guide("long-service-leave/") + rim.elenco()
     testata = banda("Long service leave · by state", T["h1"], h(T["sub"]), corta=True, icona="calendar")
@@ -1537,11 +1568,249 @@ def lsl_stato(s):
     faq_html, faq_ld = faq_blocco(f"long-service-leave/{s}", rim, f"Long service leave in {st['breve']}: common questions")
     corpo += faq_html
     corpo += (f'<h2 id="other">Other states, and {h(st["breve"])} payroll tax</h2><div class="testo"><p>Compare the five states we could read in the <a href="/long-service-leave/#table">long service leave table</a>. '
-              f'For the tax on wages in this state see <a href="/{s}/">{h(st["nome"])} payroll tax</a>.</p></div>' + lsl_griglia(s))
+              f'For the tax on wages in this state see <a href="/{s}/">{h(st["nome"])} payroll tax</a>; for the dates of the days off, '
+              f'<a href="/public-holidays/{s}/">{h(st["breve"])} public holidays</a>.</p></div>' + lsl_griglia(s))
     corpo += rim.elenco()
     testata = banda(f"Long service leave · {st['breve']}", T["h1"], h(T["sub"]), corta=True, icona="calendar")
     pagina(f"long-service-leave/{s}/", T["titolo"], T["descrizione"], corpo, testata,
            briciole=[("Home", ""), ("Long service leave", "long-service-leave/"), (st["nome"], f"long-service-leave/{s}/")],
+           jsonld=[faq_ld] if faq_ld else None)
+
+
+# ---------------------------------------------------------------- public holidays by state (13/12/2026)
+# Testi e regole in festivi.py, dati in dati/public_holidays.json (scritto da raccolta/festivi.py), fonti ph_* in dati/fonti.json.
+# Ogni riga ha la sua fonte e la data di lettura; il giorno della settimana lo calcola il codice. SA e NT: fonti non leggibili
+# (403, non aggirate), nessuna data. verifica.py (6d) controlla righe, giorni, date scritte nei testi e riquadro «next public holiday».
+PH_S = PH.STATI
+
+
+def ph_letto(fid):
+    return data_lunga(ESITI[fid]["letto_il"])
+
+
+def ph_time(iso):
+    return f'<time datetime="{iso}">{PH.lunga(iso)}</time>'
+
+
+def ph_dubbie(s):
+    return {x["dubbia"] for x in PH.DATI["non_controllate"] if x["stato"] == s and x.get("dubbia")}
+
+
+def ph_conta(s, anno):
+    return len({r["data"] for r in PH.righe_stato(s, anno, PH.GIORNO_INTERO)})
+
+
+def ph_incompleto(s, anno):
+    """Vero se per quello Stato e anno c'è qualcosa che non abbiamo potuto datare: il conteggio allora non è un totale."""
+    return (any(x["stato"] == s and x["anno"] == anno for x in PH.DATI["non_controllate"])
+            or any(r["ambito"] == "unclear" for r in PH.righe_stato(s, anno)))
+
+
+def ph_conta_html(s, anno, forma):
+    """Il conteggio di un anno; dove l'elenco è incompleto lo dice («dated by us (list incomplete)») invece di sembrare un totale."""
+    n = ph_conta(s, anno)
+    if ph_incompleto(s, anno):
+        return f'<span data-ph-conta="{s}-{anno}-{n}" data-incompleta>{forma.format(n=f"{n} dated by us", a=anno)} (list incomplete)</span>'
+    return f'<span data-ph-conta="{s}-{anno}-{n}">{forma.format(n=n, a=anno)}</span>'
+
+
+def ph_testo(t, rim, stato=None):
+    """Segni dei testi di festivi.py: {d:[stato:]data} riga dello Stato; {n:data} giorno che non è festa; {x:data} giorno non controllato; {conta:anno}."""
+    def data(m):
+        s, iso = (m.group(2) or stato), m.group(3)
+        if m.group(1) == "d":
+            PH.riga(s, iso)
+            return ph_time(iso)
+        if m.group(1) == "n":
+            if any(r["data"] == iso and r["ambito"] in PH.GIORNO_INTERO for r in PH.righe_stato(s)):
+                raise SystemExit(f"public holidays {s}: il testo dice che {iso} non è festa, ma nei dati lo è")
+            return f'<span data-non-festivo="{iso}">{PH.lunga(iso)}</span>'
+        if iso not in ph_dubbie(s):
+            raise SystemExit(f"public holidays {s}: {iso} non è tra le date non controllate")
+        return f'<span data-non-controllata="{iso}">{PH.lunga(iso)}</span>'
+    t = re.sub(r"\{([dnx]):(?:([a-z]+):)?(\d{4}-\d\d-\d\d)\}", data, t)
+    t = re.sub(r"\{conta:(\d{4})\}", lambda m: str(ph_conta(stato, int(m.group(1)))), t)
+    if "{" in re.sub(r"<script\b.*?</script>", "", t, flags=re.S):
+        raise SystemExit(f"public holidays {stato}: segno non risolto nel testo: {t[max(0, t.find('{') - 40):t.find('{') + 40]}")
+    return rim.t(t)
+
+
+def ph_paragrafi(par, rim, stato=None):
+    return "".join(ph_testo(p, rim, stato) if p.startswith(("<ol", "<ul")) else f"<p>{ph_testo(p, rim, stato)}</p>" for p in par)
+
+
+def ph_avviso():
+    return f'<div class="nota">{ico("alert")}<p>{PH.AVVISO}</p></div>'
+
+
+def ph_non_controllata(x, rim, colonne=3):
+    f = FONTI[x["fonte"]]
+    dove = (f"refused our checking server on {ph_letto(x['fonte'])}" if f.get("non_letta") else "on separate pages that we did not read")
+    return (f'<tr class="non-controllata"><td class="na" colspan="{colonne}" data-l="Not checked by us"><strong>Not checked by us.</strong> {h(x["cosa"])}.</td>'
+            f'<td data-l="Official source">See <a href="{h(x["url"])}" rel="noopener">{h(f["titolo"])}</a> ({h(f["chi"])}){rim.ref([x["fonte"]])}<br><span class="small">{dove}</span></td></tr>')
+
+
+def ph_tabella(s, anno, rim):
+    st = PH_S[s]
+    righe = []
+    for r in PH.righe_stato(s, anno):
+        fonti = [r["fonte"]] + r.get("fonte_data", [])
+        if r["url"] != url_fonte(st["fonte"]) or r["checked_on"] != PH.DATI["letto_il"]:
+            raise SystemExit(f"public holidays {s}: la riga {r['data']} ha fonte o data di lettura diverse da quelle scritte sopra la tabella")
+        cosa = f'<strong>{h(r.get("etichetta") or PH.AMBITI[r["ambito"]])}</strong>' + (f'. {h(r["dettaglio"])}' if r["dettaglio"] else "")
+        righe.append(f'<tr data-ambito="{r["ambito"]}"><td data-l="Date">{ph_time(r["data"])}</td><td data-l="Holiday">{h(r["nome"])}</td><td data-l="What it is">{cosa}{rim.ref(fonti)}</td></tr>')
+    righe += [ph_non_controllata(x, rim, 2) for x in PH.DATI["non_controllate"] if x["stato"] == s and x["anno"] == anno]
+    sopra = (f'<p class="small" data-ph-fonte="{s}-{anno}">Source for every dated row: <a href="{h(url_fonte(st["fonte"]))}" rel="noopener">{h(st["tipo_fonte"])}</a>{rim.ref([st["fonte"]])}, '
+             f'read on {data_lunga(PH.DATI["letto_il"])}. {h(st["come"])} The day of the week is worked out by our code from the date.</p>')
+    return (sopra + f'<div class="tab"><table class="dati stack" data-ph-tabella="{s}-{anno}">'
+            '<thead><tr><th scope="col">Date</th><th scope="col">Holiday</th><th scope="col">What it is</th></tr></thead>'
+            f'<tbody>{"".join(righe)}</tbody></table></div>')
+
+
+def ph_prossima(s):
+    """Riquadro «next public holiday», calcolato il giorno in cui il sito è generato (la data è scritta nel riquadro)."""
+    st = PH_S[s]
+    future = [r for r in PH.righe_stato(s, ambiti=PH.GIORNO_INTERO) if date.fromisoformat(r["data"]) >= OGGI]
+    if not future:
+        return ""
+    r = future[0]
+    giorni = (date.fromisoformat(r["data"]) - OGGI).days
+    quando = "today" if giorni == 0 else "tomorrow" if giorni == 1 else f"in {giorni} days"
+    poi = "; ".join(f'{ph_time(x["data"])}, {h(x["nome"])}' for x in future[1:4])
+    # date che la fonte lascia in dubbio dentro l'intervallo mostrato: il riquadro le nomina, senza darle per feste
+    dubbie = sorted(d for d in ph_dubbie(s) if OGGI.isoformat() <= d <= future[:4][-1]["data"])
+    dubbio = (" Not checked by us in the same span: " + ", ".join(f'<span data-non-controllata="{d}">{PH.lunga(d)}</span>' for d in dubbie)
+              + "; see the table below." if dubbie else "")
+    return (f'<div class="esempio" data-prossima="{r["data"]}" data-calcolata="{OGGI.isoformat()}"><p><strong>Next public holiday in {h(st["breve"])}</strong> '
+            f'<span class="etich">counted from {data_lunga(OGGI)}</span></p><p>{ph_time(r["data"])}: {h(r["nome"])}, {quando}.'
+            + (f' After that: {poi}.' if poi else "") + dubbio + '</p><p class="small">Whole-day holidays for the whole state or territory only; regional and part-day holidays are in the tables below.</p></div>')
+
+
+def ph_griglia(escludi=""):
+    voci = ""
+    for s in PH.ORDINE:
+        if s == escludi:
+            continue
+        st = PH_S[s]
+        sotto = (ph_conta_html(s, 2026, "{n} days in {a}" if not ph_incompleto(s, 2026) else "{n} in {a}") + " · " + ph_conta_html(s, 2027, "{n} in {a}")
+                 if "fonte" in st else "Official link and pay rules; dates not checked by us")
+        voci += f'<li><a href="/public-holidays/{s}/"><b>{h(st["breve"])}</b>{h(st["nome"])}<small>{sotto}</small></a></li>'
+    return f'<ul class="griglia stati">{voci}</ul>'
+
+
+def ph_riga_stato(s):
+    """Una riga nella pagina payroll tax dello Stato, verso la pagina delle festività dello Stato."""
+    st = PH_S[s]
+    if "fonte" in st:
+        r = PH.prossima(s, OGGI)
+        prossima = f" The next one, counted from {data_lunga(OGGI)}, is {ph_time(r['data'])} ({h(r['nome'])})." if r else ""
+        return (f'<h2 id="public-holidays">Public holidays in {h(st["nome"])}</h2><div class="testo"><p>Dates for 2026 and 2027 from the {h(st["tipo_fonte"])}, with the pay rules for employers: '
+                f'<a href="/public-holidays/{s}/">{h(st["breve"])} public holidays 2026 and 2027</a>.{prossima}</p></div>')
+    return (f'<h2 id="public-holidays">Public holidays in {h(st["nome"])}</h2><div class="testo"><p>Not checked by us: the official {h(st["breve"])} list refuses our checking server, so we print no dates. '
+            f'The <a href="/public-holidays/{s}/">{h(st["breve"])} public holidays page</a> has the official link and the federal pay rules.</p></div>')
+
+
+def ph_confronto(rim):
+    """Tabella di confronto dell'indice: da Natale 2026 a Pasqua 2027, una colonna per Stato."""
+    da, a = PH.CONFRONTO
+    date_ = sorted({r["data"] for r in PH.RIGHE if da <= r["data"] <= a and r["ambito"] != "restricted"})
+    testa = "".join(f'<th scope="col"><a href="/public-holidays/{s}/">{h(PH_S[s]["breve"])}</a></th>' for s in PH.ORDINE)
+    corpo = ""
+    for iso in date_:
+        celle = ""
+        for s in PH.ORDINE:
+            st = PH_S[s]
+            if "fonte" not in st:
+                celle += f'<td class="na" data-l="{h(st["breve"])}">not checked</td>'
+                continue
+            rr = [r for r in PH.righe_stato(s) if r["data"] == iso and r["ambito"] != "restricted"]
+            if rr:
+                voci = []
+                for r in rr:
+                    nome = r["nome"].replace("Additional public holiday for ", "Additional day for ").replace(" public holiday (observed day)", " (observed day)")
+                    voci.append({"regional": "Regional: ", "part-day": "Part-day: "}.get(r["ambito"], "") + nome + ("" if r["ambito"] != "substitute" or "observed" in nome else " (listed on this day)" if r.get("etichetta") else " (moved day)"))
+                celle += f'<td data-l="{h(st["breve"])}" data-stato="{s}">{h("; ".join(voci))}</td>'
+            elif iso in ph_dubbie(s):
+                celle += f'<td class="na" data-l="{h(st["breve"])}">not checked</td>'
+            else:
+                celle += f'<td class="na" data-l="{h(st["breve"])}">–</td>'
+        corpo += f'<tr><th scope="row">{ph_time(iso)}</th>{celle}</tr>'
+    return ('<p class="small scorri">Scroll the table sideways for all eight states →</p><div class="tab"><table class="dati" data-ph-confronto>'
+            f'<thead><tr><th scope="col">Date</th>{testa}</tr></thead><tbody>{corpo}</tbody></table></div>'
+            f'<p class="small">Public holidays from {PH.lunga(da, False)} to {PH.lunga(a, False)}, regional and part-day ones included. A dash: the source we read lists no public holiday that day. '
+            'Not checked: we have no official source for it. Sources and reading dates are in the list of states below.</p>')
+
+
+def ph_elenco_stati(rim):
+    righe = ""
+    for s in PH.ORDINE:
+        st = PH_S[s]
+        if "fonte" in st:
+            fid = st["fonte"]
+            righe += (f'<tr><td><a href="/public-holidays/{s}/">{h(st["nome"])}</a></td><td data-l="Days in 2026 and 2027">{ph_conta_html(s, 2026, "{a}: {n}")}<br>{ph_conta_html(s, 2027, "{a}: {n}")}</td>'
+                      f'<td data-l="Worth knowing">{h(PH.DISTINTIVO[s])}</td>'
+                      f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(st["tipo_fonte"])}</a>{rim.ref([fid])}<br><span class="small">{h(st["come"])} Read {ph_letto(fid)}</span></td></tr>')
+        else:
+            fid = st["non_letta"]
+            righe += (f'<tr id="{s}"><td><a href="/public-holidays/{s}/">{h(st["nome"])}</a></td><td class="na" colspan="2" data-l="Dates">Not checked by us: read the official source</td>'
+                      f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(FONTI[fid]["chi"])}</a>{rim.ref([fid])}<br><span class="small">refused our checking server on {ph_letto(fid)}</span></td></tr>')
+    return ('<div class="tab"><table class="dati stack"><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">Days counted are whole-day public holidays for the whole state or territory, '
+            'additional and moved days included; regional and part-day holidays are on each state page. «List incomplete» means the source left something out for that year that we could not date, so the number is not a total.</caption>'
+            '<thead><tr><th scope="col">State or territory</th><th scope="col">Days in 2026 and 2027</th><th scope="col">Worth knowing</th><th scope="col">Source</th></tr></thead>'
+            f'<tbody>{righe}</tbody></table></div>')
+
+
+def ph_indice():
+    rim = Rimandi()
+    T = PH.INDICE
+    corpo = f'<div class="testo pull card" style="margin-bottom:8px">{ph_testo(T["risposta"], rim)}</div>'
+    corpo += '<h2 id="table">Christmas 2026 to Easter 2027, state by state</h2>' + ph_confronto(rim)
+    corpo += '<h2 id="states">All of 2026 and 2027 for each state and territory</h2>' + ph_elenco_stati(rim)
+    corpo += ph_avviso()
+    for n, (id_, tit, par) in enumerate(T["sezioni"]):
+        corpo += f'<h2 id="{id_}">{h(tit)}</h2><div class="testo">{ph_paragrafi(par, rim)}</div>'
+        if n == 1:
+            corpo += AD
+    faq_html, faq_ld = faq_blocco("public-holidays", rim, "Public holidays and public holiday pay: common questions")
+    corpo += faq_html + '<h2 id="state-pages">Public holidays by state and territory</h2>' + ph_griglia()
+    corpo += '<h2>Guides</h2>' + griglia_guide("public-holidays/") + rim.elenco(festivi=True)
+    testata = banda("Public holidays · by state", T["h1"], h(T["sub"]), corta=True, icona="calendar")
+    pagina("public-holidays/", T["titolo"], T["descrizione"], corpo, testata,
+           briciole=[("Home", ""), ("Public holidays", "public-holidays/")], jsonld=[faq_ld] if faq_ld else None)
+
+
+def ph_stato(s):
+    rim = Rimandi()
+    st, T = PH_S[s], PH.PAGINE[s]
+    letto = "fonte" in st
+    fid = st["fonte"] if letto else st["non_letta"]
+    corpo = f'<div class="testo pull card" style="margin-bottom:8px">{ph_testo(T["risposta"], rim, s)}'
+    if letto:
+        corpo += f'<p class="small">Source: {h(st["tipo_fonte"])}, read on {ph_letto(fid)}. {h(st["come"])}</p></div>'
+        corpo += ph_prossima(s)
+        for anno in PH.DATI["anni"]:
+            corpo += f'<h2 id="dates-{anno}">{h(st["breve"])} public holidays {anno}</h2>' + ph_tabella(s, anno, rim)
+        generali = [x for x in PH.DATI["non_controllate"] if x["stato"] == s and x["anno"] is None]
+    else:
+        corpo += f'<p class="small">Official source: {h(FONTI[fid]["chi"])}. It refused our checking server on {ph_letto(fid)}.</p></div>'
+        generali = [x for x in PH.DATI["non_controllate"] if x["stato"] == s]
+    if generali:
+        corpo += (f'<h2 id="not-checked">Not checked by us</h2><div class="tab"><table class="dati stack"><thead><tr><th scope="col" colspan="3">What is missing</th><th scope="col">Official source</th></tr></thead>'
+                  f'<tbody>{"".join(ph_non_controllata(x, rim) for x in generali)}</tbody></table></div>')
+    for n, (id_, tit, par) in enumerate(T["sezioni"]):
+        corpo += f'<h2 id="{id_}">{h(tit)}</h2><div class="testo">{ph_paragrafi(par, rim, s)}</div>'
+        if n == 1:
+            corpo += AD
+    corpo += ph_avviso()
+    faq_html, faq_ld = faq_blocco(f"public-holidays/{s}", rim, f"{st['breve']} public holidays: common questions")
+    corpo += faq_html
+    lsl_link = (f' and <a href="/long-service-leave/{s}/">long service leave in {h(st["breve"])}</a>' if s in LSL.LETTI else "")
+    corpo += (f'<h2 id="other">Other states and territories</h2><div class="testo"><p>The <a href="/public-holidays/#table">comparison table</a> sets the states side by side from Christmas 2026 to Easter 2027, '
+              f'and the <a href="/public-holidays/#entitlement">main page</a> has the full pay rules. Also for {h(st["nome"])}: <a href="/{s}/">payroll tax</a>{lsl_link}.</p></div>' + ph_griglia(s))
+    corpo += rim.elenco(festivi=True)
+    testata = banda(f"Public holidays · {st['breve']}", T["h1"], h(T["sub"]), corta=True, icona="calendar")
+    pagina(f"public-holidays/{s}/", T["titolo"], T["descrizione"], corpo, testata,
+           briciole=[("Home", ""), ("Public holidays", "public-holidays/"), (st["nome"], f"public-holidays/{s}/")],
            jsonld=[faq_ld] if faq_ld else None)
 
 
@@ -1671,14 +1940,18 @@ def come_controlliamo():
                    "<li>The legislation itself where the formula matters: the payroll tax Acts of Victoria, Queensland, Western Australia, South Australia, Tasmania, the ACT and the Northern Territory, and the ACT 2026 determination.[[vic_act,qld_act,wa_act,sa_act,tas_act,act_act,act_det2026,nt_act]]</li>"
                    "<li>The Federal Register of Legislation for Payday Super and for the super guarantee rate, from four versions of the 1992 Act.[[payday_act,super_rate_now,super_rate_table,super_rate_2012,super_rate_1992]]</li>"
                    "<li>For <a href=\"/long-service-leave/\">long service leave</a>: the guidance of NSW Industrial Relations and the long service leave legislation of Victoria, Queensland, Western Australia and Tasmania. "
-                   "The official websites of South Australia, the ACT and the Northern Territory refuse our checking server, so we print no long service leave figure for them.[[lsl_nsw,lsl_vic,lsl_qld,lsl_wa,lsl_tas,lsl_sa,lsl_act,lsl_nt]]</li></ul></div>")
+                   "The official websites of South Australia, the ACT and the Northern Territory refuse our checking server, so we print no long service leave figure for them.[[lsl_nsw,lsl_vic,lsl_qld,lsl_wa,lsl_tas,lsl_sa,lsl_act,lsl_nt]]</li>"
+                   "<li>For <a href=\"/public-holidays/\">public holidays</a>: the government pages of New South Wales and Western Australia,[[ph_nsw,ph_wa]] the data files published by the governments of Victoria and the ACT,[[ph_vic,ph_act]] "
+                   "and the holidays Acts of Queensland and Tasmania, whose rules our code turns into dates;[[ph_qld,ph_tas]] the pay rules come from the Fair Work Act.[[ph_fwa]] The official lists of South Australia and the Northern Territory "
+                   "refuse our checking server, so those two have no dates on this site.[[ph_sa,ph_nt]] The government lists of Queensland, Tasmania, Victoria and the ACT refuse it as well, "
+                   "and for those four the dates are read from the alternative official source named on each page.[[ph_qld_gov,ph_tas_gov,ph_vic_gov,ph_act_gov]]</li></ul></div>")
     conteggio = {}
     for k in FONTI:
         pref = k.split("_")[0]
         conteggio[pref] = conteggio.get(pref, 0) + 1
     nomi = {"portal": "Joint revenue office portal", "nsw": "New South Wales", "vic": "Victoria", "qld": "Queensland", "wa": "Western Australia", "sa": "South Australia",
             "tas": "Tasmania", "act": "Australian Capital Territory", "nt": "Northern Territory", "payday": "Payday Super (Commonwealth)", "ato": "Payday Super (Commonwealth)",
-            "super": "Super guarantee rate (Commonwealth)", "lsl": "Long service leave (state sources)"}
+            "super": "Super guarantee rate (Commonwealth)", "lsl": "Long service leave (state sources)", "ph": "Public holidays (state sources and the Fair Work Act)"}
     agg = {}
     for k, n in conteggio.items():
         agg[nomi[k]] = agg.get(nomi[k], 0) + n
@@ -1886,6 +2159,9 @@ def main():
     lsl_indice()
     for s in LSL.LETTI:
         lsl_stato(s)
+    ph_indice()
+    for s in PH.ORDINE:
+        ph_stato(s)
     oltre_soglia()
     about()
     come_controlliamo()

@@ -1,0 +1,35 @@
+{
+ "_nota": "Volumi medi mensili Google in Australia misurati il 13/12/2026 dalla sessione principale e passati nel mandato della sezione /public-holidays/ (solo frase e volume: cpc e frasi simili non sono stati passati; lo strumento di misura non è indicato nel mandato). Nessuna chiamata fatta da qui, nessuna chiave scritta. Usato da genera.py (RICERCHE_PAGINA) e verifica.py (6, 6b).",
+ "fonte": "misura della sessione principale, cifre riportate nel mandato del 13/12/2026",
+ "misurato_il": "2026-12-13",
+ "au": {
+  "victoria public holidays": {
+   "keyword": "victoria public holidays",
+   "volume": 74000
+  },
+  "public holidays nsw": {
+   "keyword": "public holidays nsw",
+   "volume": 60500
+  },
+  "public holidays qld": {
+   "keyword": "public holidays qld",
+   "volume": 60500
+  },
+  "public holidays wa": {
+   "keyword": "public holidays wa",
+   "volume": 49500
+  },
+  "public holiday pay rates": {
+   "keyword": "public holiday pay rates",
+   "volume": 1900
+  },
+  "public holiday pay": {
+   "keyword": "public holiday pay",
+   "volume": 1000
+  },
+  "working on a public holiday": {
+   "keyword": "working on a public holiday",
+   "volume": 320
+  }
+ }
+}

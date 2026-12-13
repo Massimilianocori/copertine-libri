@@ -348,3 +348,57 @@ le pagine rimandano. (5) Il piè di pagina e l'avviso generale parlano ancora so
 (6) Serve una revisione indipendente prima di pubblicare (tema di diritto del lavoro, molte eccezioni).
 
 **Dopo la revisione indipendente (11/12, voto 8,8, 7 punti minori corretti).** (1) Victoria: 52 settimane l'anno in calcolatore, tabelle e testo (8,67 a 10 anni, 6,07 a 7), con la frase «our conversion, not a figure in the Act»; non citiamo calcolatori ufficiali perché non li abbiamo letti. (2) Fasce condizionate (`cond` in `fasce`: NSW 5-10, QLD/WA/TAS 7-10): l'etichetta diventa «Paid out only if the conditions below are met». (3) NSW: riga «months are counted as twelfths» (`note_calcolo`). (4) «1 year» / «1 month»; con `?state=sa|act|nt` il calcolatore mostra «not checked by us» con il link alla fonte. (5) QLD, redundancy: «As we read section 95(4)(c)(ii) … usually». (6) Tabella QLD: aggiunto il caso «passing of time» di s 95(4)(d). (7) Note NSW/WA/TAS: «Leave already taken is not subtracted here». `verifica.py`: la tabella passa ora dallo stesso filtro dei numeri di articolo usato per le pagine. Esito: 0 errori, monetizzazione 0 errori, indice a 390 px senza scorrimento.
+
+## Sezione «Public holidays by state» 2026 e 2027 (13/12/2026, NON pubblicato, nessun commit)
+
+**Domanda (misurata il 13/12 dalla sessione principale, ricerche al mese in Australia, trascritta in `dati/volumi-2026-12-13.json` senza nuove chiamate).** «victoria public holidays» 74.000,
+«public holidays nsw» 60.500, «public holidays qld» 60.500, «public holidays wa» 49.500, «public holiday pay rates» 1.900, «public holiday pay» 1.000, «working on a public holiday» 320.
+
+**Fonti lette il 13/12 (client semplice, stesso User-Agent di `raccolta/fonti.py`, nessun blocco aggirato).** Tutte 200, tutte le frasi trovate:
+`ph_nsw` nsw.gov.au (tabella 2026-2027); `ph_wa` wa.gov.au (tabella); `ph_vic` file «Important Dates» del governo del Victoria su discover.data.vic.gov.au (righe `PUBLIC_HOLIDAY`);
+`ph_act` file del governo dell'ACT su data.act.gov.au (festivi e trimestri scolastici); `ph_qld` Holidays Act 1983 su legislation.qld.gov.au; `ph_tas` Statutory Holidays Act 2000
+su legislation.tas.gov.au; `ph_fwa` Fair Work Act 2009 (ss 114-116) su legislation.gov.au.
+**Rifiutate (registrate come `non_letta`).** business.vic.gov.au 403; vic.gov.au/public-holidays 404; qld.gov.au 403; safework.sa.gov.au, sa.gov.au, legislation.sa.gov.au, cbs.sa.gov.au 403;
+worksafe.tas.gov.au e tas.gov.au 403; cmtedd.act.gov.au e act.gov.au 403, legislation.act.gov.au 999; nt.gov.au 403, legislation.nt.gov.au solo pagina di manutenzione;
+fairwork.gov.au e oir.qld.gov.au nessuna risposta. Il dataset dei festivi su data.gov.au si legge, ma è del Commonwealth e non è stato usato.
+
+**Dati (`dati/public_holidays.json`, scritto da `raccolta/festivi.py`, grezzi in `raccolta/grezzi/festivi/`).** 174 righe: NSW 29, VIC 28, QLD 27, WA 27, TAS 38, ACT 25, SA 0, NT 0.
+Ogni riga: Stato, anno, data, nome, ambito (statewide, additional, substitute, part-day, regional, restricted, unclear), origine, fonte, indirizzo, `checked_on`, frase della fonte.
+Tre origini: `listed` (data stampata dalla fonte: NSW, WA, VIC, ACT), `rule` (data calcolata dal codice con la regola della legge: QLD, TAS), `easter` (la legge nomina il giorno; la data
+del Venerdì santo viene dalle pagine NSW e WA, 3/4/2026 e 26/3/2027, e il calcolo della Pasqua la conferma). Il giorno della settimana lo calcola sempre il codice.
+`non_controllate`: tutto SA e NT; elenco del governo QLD, show holidays e sostituzioni ministeriali; elenco del governo TAS; festivi locali NSW; venerdì della finale AFL 2027 (assente dal file);
+scambi comunali della Melbourne Cup; ACT: tre righe 2026 del file (Reconciliation Day, King's Birthday, Labour Day) cadono di martedì contro la loro stessa descrizione e non sono mostrate come
+date; il file non elenca un giorno aggiuntivo per Boxing Day 2026 (lunedì 28/12 «not checked»); 25 e 26/12/2027 hanno ambito `unclear` (il file li dice osservati lunedì e martedì).
+
+**Pagine (9 nuove, 38 in indice).** `/public-holidays/` (confronto tra Stati dal 24/12/2026 al 29/3/2027, regole di paga, elenco Stati, 5 FAQ) e `/public-holidays/nsw|vic|qld|wa|sa|tas|act|nt/`
+(riquadro «next public holiday» calcolato alla data di generazione, tabelle 2026 e 2027, giorni sostitutivi spiegati, note regionali e di mezza giornata, parte per il datore di lavoro, 4-5 FAQ).
+SA e NT: nessuna data, riga «Not checked by us» con il collegamento ufficiale e le regole federali. Paga: solo le regole del Fair Work Act (assenza pagata alla paga base per le ore ordinarie,
+richiesta ragionevole di lavorare, rifiuto ragionevole); nessuna maggiorazione scritta, si rimanda all'award o all'accordo. Collegamenti: menu (sesta voce), piè di pagina, griglia Guide, home,
+una riga in ogni pagina Stato, indice e pagine Stato del long service leave, how-we-check. Nessuna affiliazione nuova; AdSense come nel resto del sito.
+
+**File.** Nuovi: `festivi.py` (regole QLD e TAS, testi, segni `{d:}` data con riga, `{n:}` giorno dichiarato non festivo, `{x:}` data non controllata), `raccolta/festivi.py`,
+`dati/public_holidays.json`, `dati/volumi-2026-12-13.json`, `raccolta/grezzi/festivi/` (6 file, circa 970 KB; il testo del Fair Work Act, 2 MB, non è conservato).
+Modificati: `raccolta/fonti.py` e `dati/fonti.json` (13 fonti `ph_*`), `dati/faq.json` (41 FAQ nuove, 118 in tutto), `genera.py` (funzioni `ph_*`, menu, home, collegamenti), `verifica.py` (6d).
+
+**Controllo nuovo (`verifica.py` 6d).** Ogni riga ha indirizzo uguale a quello della fonte registrata, `checked_on` valido, frase tra quelle trovate; anno e Stato coerenti; giorno della
+settimana scritto dalla fonte uguale al calendario; date fisse al loro giorno; righe `rule` ricalcolate; ogni `<time>` delle pagine corrisponde a una riga dello Stato e ogni data scritta
+nel testo ha la sua riga; SA e NT senza righe, date o riquadri. Provato guastando i dati quattro volte (data spostata, indirizzo e `checked_on` vuoti, riga aggiunta a SA, giorno della fonte
+sbagliato): ogni volta la generazione o il controllo si fermano con l'errore giusto.
+
+**Esito del 13/12.** `genera.py` → 38 pagine + 404, nessuna sotto la soglia AdSense; `verifica.py` 0 errori (4 avvisi vecchi sulle date delle pagine payroll tax); `monetizzazione.py verifica paytax`
+0 errori; `verifica.py --browser` 156 viste, pagine nuove a posto a 375 e 1280 px, chiaro e scuro. Parole proprie (misura del cancello): indice 1.853, NSW 1.101, VIC 1.042, QLD 1.510,
+WA 1.020, TAS 1.923, ACT 1.491, SA 909, NT 868.
+
+**Limiti e da fare.** (1) QLD e TAS: date calcolate dalle leggi, non lette dagli elenchi dei governi (rifiutati); una sostituzione decisa dal ministro non la vediamo. (2) VIC e ACT vengono da file
+di dati dei governi, non dalle pagine dei festivi; l'ACT ha i buchi detti sopra. (3) NSW: la tabella elenca il lunedì aggiuntivo per Anzac Day nei due anni, mentre una risposta della stessa
+pagina dice altro; seguiamo la tabella. (4) TAS: la regola del Devonport Show è una nostra lettura dello Schedule. (5) Il riquadro «next public holiday» vale alla data di generazione, che la pagina
+scrive. (6) Il piè di pagina dice ancora «fonti controllate l'11 November 2026» (data globale del payroll tax). (7) Serve una revisione indipendente prima di pubblicare.
+
+**Dopo la revisione indipendente (13/12, voto 7,5, 1 punto bloccante e 12 minori corretti).** (1) Conteggi: dove un anno ha voci non controllate o righe `unclear` (VIC 2027, ACT 2026 e 2027) la griglia e la
+tabella dell'indice scrivono «N dated by us (list incomplete)» (`ph_incompleto`, `ph_conta_html`); `verifica.py` 6d controlla numero e dichiarazione, provato guastando la pagina. (2) Il riquadro «next public holiday»
+nomina le date non controllate dentro l'intervallo (ACT: lunedì 28/12/2026). (3) ACT: etichetta `unclear` neutra; il lunedì 26/4/2027 ha `etichetta` «Public holiday» e la nota «Listed by the source…». (4) Piè di pagina:
+«Payroll tax sources checked on…; other pages show their own dates». (5) Le pagine delle festività non portano più l'avviso «not tax advice» né la frase sul ricontrollo delle cifre. (6) NSW Anzac Day: il testo dice
+chiaro che la tabella aggiunge il lunedì nei due anni; la FAQ comincia con «Yes.». (7) «Christmas 2026» al posto di «this Christmas»; H1 dell'indice «how public holiday pay works»; niente «;» prima del punto nelle
+citazioni; «unofficial calendars» al posto di «from memory». (8) Fonte e data di lettura una volta sopra ogni tabella (le righe restano con fonte e `checked_on` nei dati; il controllo pretende che coincidano).
+(9) Tabella di confronto: prima colonna fissa e invito a scorrere sotto gli 820 px. Esito: `genera.py` 38 pagine, `verifica.py --browser` 0 errori (4 avvisi vecchi), `monetizzazione.py verifica paytax` 0 errori.
+Parole proprie dopo le correzioni: indice 1.906, NSW 1.130, VIC 1.042, QLD 1.355, WA 1.019, TAS 1.721, ACT 1.480, SA 909, NT 864.
