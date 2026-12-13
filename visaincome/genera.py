@@ -99,6 +99,33 @@ OGGI = date.today()
 _D = json.loads((DATI / "programmi.json").read_text(encoding="utf-8"))
 INDICI = _D["indici"]
 PROG = _D["programmi"]
+
+# 13/12/2026 — cifre 2027. Un indice può avere 'prossimo' (valore ufficiale già pubblicato, in vigore dalla data 'dal') e/o 'proposta'
+# (cifra solo proposta, scritta così da una fonte ufficiale: mai nei calcoli). Il cambio avviene da solo per data di generazione:
+# fino al giorno prima di 'dal' il motore usa il valore di oggi e la pagina mostra anche quello nuovo; da 'dal' il motore usa quello nuovo
+# e la pagina mostra anche quello vecchio. INDICI resta il dato grezzo del file (lo usano le sezioni es/pt, che citano tabelle e pagine
+# consolari con la loro data: si aggiornano a mano a gennaio, vedi NOTE.md); il motore dei 17 calcolatori usa IND.
+# VIC_DATA_INDICI=AAAA-MM-GG serve solo a provare il cambio prima della data (non usarlo per pubblicare).
+GIORNO_INDICI = date.fromisoformat(os.environ["VIC_DATA_INDICI"]) if os.environ.get("VIC_DATA_INDICI") else OGGI
+CAMPI_PROSSIMO = ("nome", "valore", "calcolo", "in_vigore", "ricontrollo", "fonti", "decreto_es")
+
+
+def _versione_indice(I, quale):
+    base = {k: v for k, v in I.items() if k != "prossimo"}
+    if quale == "dopo" and I.get("prossimo"):
+        base.update({k: I["prossimo"][k] for k in CAMPI_PROSSIMO})
+    return base
+
+
+CAMBIATI = {k for k, I in INDICI.items() if I.get("prossimo") and GIORNO_INDICI.isoformat() >= I["prossimo"]["dal"]}
+IND_PRIMA = {k: _versione_indice(I, "prima") for k, I in INDICI.items()}
+IND_DOPO = {k: _versione_indice(I, "dopo") for k, I in INDICI.items()}
+IND = {k: (IND_DOPO if k in CAMBIATI else IND_PRIMA)[k] for k in INDICI}
+
+
+def indici_di(quale=None):
+    """Indici per il motore: None = in vigore alla data di generazione, 'prima' / 'dopo' = prima o dopo il cambio."""
+    return IND if quale is None else (IND_PRIMA if quale == "prima" else IND_DOPO)
 CAMBI = json.loads((DATI / "cambi.json").read_text(encoding="utf-8"))
 AFFILIATI = json.loads((DATI / "affiliati.json").read_text(encoding="utf-8")) if (DATI / "affiliati.json").exists() else {}
 
@@ -248,7 +275,7 @@ def cifre_prog(P):
     vv = sorted({x[chiave] for x in oo})
     c = soldi(o[chiave], val) + per
     r = soldi(vv[0], val) + (f" to {soldi(vv[-1], val)}" if len(vv) > 1 else "") + per
-    return {"Y": ANNO, "c": c, "r": r, "rmin": soldi(vv[0], val), "a": soldi(o["annuale"], val),
+    return {"Y": anno_prog(P), "c": c, "r": r, "rmin": soldi(vv[0], val), "a": soldi(o["annuale"], val),
             "a2": soldi(oo[1]["annuale"], val) if len(oo) > 1 else "", "x": riassunto(P)}
 
 
@@ -271,10 +298,10 @@ def nome_prog(P):
 
 
 # ---------------------------------------------------------------- motore di calcolo (uguale al JS)
-def unita(V):
-    """(valore, valuta, periodo, pagamenti all'anno) della base di una variante."""
+def unita(V, quale=None):
+    """(valore, valuta, periodo, pagamenti all'anno) della base di una variante. quale: vedi indici_di()."""
     b = V["base"]
-    src = INDICI[b["indice"]] if "indice" in b else b
+    src = indici_di(quale)[b["indice"]] if "indice" in b else b
     per = src["periodo"]
     return src["valore"], src["valuta"], per, (src.get("pagamenti", 12) if per == "month" else 12)
 
@@ -291,7 +318,7 @@ def limita(nome, x):
     return max(lo, min(hi, x))
 
 
-def calcola(P, vid, adulti, figli):
+def calcola(P, vid, adulti, figli, quale=None):
     """Importo minimo per richiedente + familiari.
 
     adulti = adulti compreso il richiedente (>= 1); figli = figli sotto i 18 anni.
@@ -300,7 +327,7 @@ def calcola(P, vid, adulti, figli):
     mensile12 (annuale / 12), familiari_ignorati (bool), motivo, tetto (bool).
     """
     V = next(v for v in P["varianti"] if v["id"] == vid)
-    u, val, per, npag = unita(V)
+    u, val, per, npag = unita(V, quale)
     adulti = limita("adulti", adulti)
     figli = limita("figli", figli)
     righe = []
@@ -406,7 +433,7 @@ def etichetta_fattore(V, f):
     b = V["base"]
     u, val, per, npag = unita(V)
     if "indice" in b:
-        I = INDICI[b["indice"]]
+        I = IND[b["indice"]]
         quando = ("a month" + (f" × {npag} payments" if npag != 12 else "")) if per == "month" else "a year"
         parte = f"{num(f)} × the {I['nome_breve']}" if f >= 1 else f"{num(round(f * 100, 6))}% of the {I['nome_breve']}"
         return f"{parte} ({soldi(u, val)} {quando})"
@@ -469,6 +496,178 @@ def riassunto(P):
         return f"{soldi(o['mensile'], val)} a month"
     return f"{soldi(o['annuale'], val)} a year"
 
+# ---------------------------------------------------------------- cifre 2027 (13/12/2026): ufficiali ('prossimo') e proposte ('proposta')
+def indici_prossimi(P):
+    """Chiavi degli indici con un valore ufficiale successivo usati dal programma."""
+    return [k for k in dict.fromkeys(V["base"].get("indice") for V in P["varianti"]) if k and INDICI[k].get("prossimo")]
+
+
+def data_corta(iso):
+    """'31 Dec 2026': intestazioni strette (tabella «Until / From» a 390 px)."""
+    d = date.fromisoformat(iso)
+    return f"{d.day} {MESI[d.month - 1][:3]} {d.year}"
+
+
+def anno_nomadi():
+    """Anno nel titolo della pagina di confronto dei visti per nomadi e redditi passivi e nei link verso di lei: segue gli indici in vigore."""
+    return max(anno_prog(P) for P in PROG if P["categoria"] in ("digital-nomad", "passive-income"))
+
+
+def anno_prog(P):
+    """Anno mostrato nel titolo del calcolatore: quello dell'indice in vigore alla data di generazione."""
+    return max([ANNO] + [INDICI[k]["prossimo"]["anno"] for k in indici_prossimi(P) if k in CAMBIATI])
+
+
+def cifre_cambio(P, quale):
+    """Importi della prima variante prima o dopo il cambio, dal motore: unità, richiedente, anno, anno/12, righe dei familiari."""
+    V0 = P["varianti"][0]
+    o = calcola(P, V0["id"], 1, 0, quale)
+    fam = {}
+    for ad, fi in ((2, 0), (3, 0), (1, 1)):
+        for r in calcola(P, V0["id"], ad, fi, quale)["righe"][1:]:
+            fam.setdefault(r[0], r[2])
+    return {"o": o, "unita": o["unita"], "fam": fam}
+
+
+def applica_prossimi():
+    """Dal giorno del cambio i testi del programma con cifre scritte a mano (regola, note) passano alla versione 'prossimo',
+    con i segnaposto riempiti dal motore."""
+    for P in PROG:
+        N = P.get("prossimo")
+        kk = indici_prossimi(P)
+        if not N or not kk or any(k not in CAMBIATI for k in kk):
+            continue
+        c = cifre_cambio(P, "dopo")
+        o, val = c["o"], c["o"]["valuta"]
+        seg = {"m": soldi(o["mensile"], val), "a": soldi(o["annuale"], val), "m12": soldi(o["mensile12"], val), "smi": soldi(c["unita"], val),
+               "p": soldi(c["fam"].get("first", c["fam"].get("adult", 0)), val), "q": soldi(c["fam"].get("other", c["fam"].get("child", 0)), val)}
+        P["_prima"] = {"note": P["note"], "nota_pagamenti": P.get("nota_pagamenti")}
+        P["note"] = [t.format(**seg) for t in N["note"]]
+        if N.get("nota_pagamenti"):
+            P["nota_pagamenti"] = N["nota_pagamenti"].format(**seg)
+        for V in P["varianti"]:
+            if V["id"] in N.get("regola", {}):
+                V["regola"] = N["regola"][V["id"]].format(**seg)
+
+
+applica_prossimi()
+
+ETICHETTE_FAM = {"first": "First family member, a month", "other": "Each further family member, a month", "adult": "Each further adult, a month",
+                 "child": "Each child, a month", "firstchild": "First child, a month", "otherchild": "Each further child, a month"}
+
+
+def fonte_2027(f):
+    return (f'<p class="fonte">Source: <a href="{escape(f["url"])}" rel="noopener">{escape(f["titolo"])}</a> – {escape(f["editore"])}, {escape(f["formato"])}, '
+            f'read on {data_lunga(f["controllato_il"])}.</p>')
+
+
+def blocco_ufficiale_2027(P):
+    """Cifra ufficiale già pubblicata che cambia a una data: tabella 'fino al' / 'dal', calcolata dal motore; il testo segue la data."""
+    kk = indici_prossimi(P)
+    if not kk:
+        return ""
+    k = kk[0]
+    I, N = INDICI[k], INDICI[k]["prossimo"]
+    dal = date.fromisoformat(N["dal"])
+    fino = data_lunga((dal - timedelta(days=1)).isoformat())
+    da = data_lunga(N["dal"])
+    a, b = cifre_cambio(P, "prima"), cifre_cambio(P, "dopo")
+    oa, ob, val = a["o"], b["o"], a["o"]["valuta"]
+    pag = f" × {oa['pagamenti']} payments" if oa["pagamenti"] != 12 else ""
+    righe = [(f"{I['nome_breve']}, {periodo_testo(I['periodo'])}{pag}", soldi(a["unita"], val), soldi(b["unita"], val))]
+    if oa["periodo"] == "month":
+        righe.append((f"Main applicant, a month{pag}", soldi(oa["mensile"], val), soldi(ob["mensile"], val)))
+    righe.append(("Main applicant, a year", soldi(oa["annuale"], val), soldi(ob["annuale"], val)))
+    if oa["pagamenti"] != 12:
+        righe.append(("Main applicant, a month if spread over 12 payments", soldi(oa["mensile12"], val), soldi(ob["mensile12"], val)))
+    for t in a["fam"]:
+        righe.append((ETICHETTE_FAM[t] + pag, soldi(a["fam"][t], val), soldi(b["fam"][t], val)))
+    # stile sulle celle e non nel CSS comune (che sta dentro ogni pagina: una regola nuova cambierebbe tutti i file del sito)
+    corpo = "".join(f'<tr><th scope="row" style="white-space:normal;text-transform:none;letter-spacing:0">{escape(x)}</th><td class="n">{y}</td><td class="n">{z}</td></tr>'
+                    for x, y, z in righe)
+    fino_c, da_c = data_corta((dal - timedelta(days=1)).isoformat()), data_corta(N["dal"])
+    tab = (f'<div class="tab compatta"><table id="t-cambio"><caption class="sr">{escape(nome_prog(P))}: amounts until {fino} and from {da}</caption><thead><tr><th scope="col" style="white-space:normal">Amount</th>'
+           f'<th scope="col" class="n" style="white-space:normal">Until {fino_c}</th><th scope="col" class="n" style="white-space:normal">From {da_c}</th></tr></thead><tbody>{corpo}</tbody></table></div>')
+    decreto = f'{escape(N["decreto"])}, published on {data_lunga(N["pubblicato"])}'
+    if k in CAMBIATI:
+        tit = f'{escape(nome_prog(P))} income requirement in {N["anno"]}: what changed on {da}'
+        testo = (f'<p><strong>Since {da}</strong> the {escape(I["nome_breve"])} is <strong>{soldi(b["unita"], val)} {periodo_testo(I["periodo"])}{pag}</strong> '
+                 f'({decreto}); until {fino} it was {soldi(a["unita"], val)}. The rule is the same, so the minimum for the main applicant is now '
+                 f'{figura_testo(ob)}. The figures at the top of this page and the calculator use the {N["anno"]} amount. '
+                 f'Until {fino} the minimum was {figura_testo(oa, forte=False)}.</p>')
+    else:
+        tit = f'{escape(nome_prog(P))} income requirement from {da}'
+        testo = (f'<p><strong>From {da}</strong> the {escape(I["nome_breve"])} rises from {soldi(a["unita"], val)} to <strong>{soldi(b["unita"], val)} '
+                 f'{periodo_testo(I["periodo"])}{pag}</strong> ({decreto}). The rule stays the same, so the minimum for the main applicant becomes '
+                 f'{figura_testo(ob)}. The figures at the top of this page and the calculator use the {dal.year - 1} amount, which applies until {fino}.</p>')
+    cons_t = P.get("prossimo", {}).get("consolati_dopo" if k in CAMBIATI else "consolati")
+    cons = f'<p class="small">{escape(cons_t)}</p>' if cons_t else ""
+    return (f'<h2 id="from-{N["anno"]}">{tit}</h2>{testo}{tab}{cons}{fonte_2027(N["fonti"][0])}'
+            f'<p class="fonte">Both columns are calculated from the rule above.</p>')
+
+
+def importi_proposta(P):
+    """[(nome della categoria, importo, periodo)] con la cifra proposta: mai usati dal calcolatore."""
+    X = P.get("proposta")
+    out = []
+    if X:  # base proposta × fattore per categoria
+        for V in P["varianti"]:
+            if V["id"] in X["fattori"]:
+                out.append((V["nome"][0].lower() + V["nome"][1:], r2(X["base"]["valore"] * X["fattori"][V["id"]]), X["base"]["periodo"], X["base"]["valuta"]))
+        return X, out
+    for V in P["varianti"]:
+        k = V["base"].get("indice")
+        if k and INDICI[k].get("proposta"):
+            X = INDICI[k]["proposta"]
+            I = INDICI[k]
+            out.append(("main applicant" if len(P["varianti"]) == 1 else V["nome"][0].lower() + V["nome"][1:], r2(X["valore"] * V["fattore"]), I["periodo"], I["valuta"]))
+            fam = V["famiglia"]
+            if fam["tipo"] == "per_eta":
+                out.append(("each further adult", r2(X["valore"] * fam["adulto"]), I["periodo"], I["valuta"]))
+                out.append(("each child", r2(X["valore"] * fam["figlio"]), I["periodo"], I["valuta"]))
+    return X, out
+
+
+def blocco_proposta_2027(P):
+    """Cifra solo proposta o concordata (fonte ufficiale): detta chiaramente come non ufficiale, con la fonte e la data di lettura."""
+    X, imp = importi_proposta(P)
+    if not X or not imp:
+        return ""
+    da = data_lunga(X["dal"])
+    passato = GIORNO_INDICI.isoformat() >= X["dal"]
+    V0 = P["varianti"][0]
+    o = calcola(P, V0["id"], 1, 0)
+    oggi_txt = soldi(o["mensile"] if o["periodo"] == "month" else o["annuale"], o["valuta"]) + " " + periodo_testo(o["periodo"])
+    if len(P["varianti"]) > 1:
+        oggi_txt += ", " + escape(V0["nome"][0].lower() + V0["nome"][1:])
+    voci = "; ".join(f'<strong>{soldi(v, val)}</strong> {periodo_testo(per)} ({escape(n)})' for n, v, per, val in imp)
+    et = X.get("etichetta", "Proposed")
+    if passato:
+        apre = f'<strong>{X["anno"]} amount not confirmed yet.</strong> Status when we last read the sources: {escape(X["stato"])}.'
+        chiude = (f'<p>If it is adopted as written, the {X["anno"]} minimum would be {voci}, applying from {da}. '
+                  f'The amount on this page ({oggi_txt}) is the {X["anno"] - 1} amount; we have not yet read the official {X["anno"]} text.</p>')
+    else:
+        apre = f'<strong>{escape(et)}, not yet official</strong> ({escape(X["stato"])}).'
+        chiude = (f'<p>If it is adopted as written, the minimum from {da} would be {voci}. '
+                  f'Until an official text is published, the only official amount is the one on this page ({oggi_txt}), and the calculator uses it.</p>')
+    return (f'<h2 id="proposed-{X["anno"]}">{escape(nome_prog(P))} {X["anno"]}: {escape(et.lower())} amount, not yet official</h2>'
+            f'<div class="indice"><p>{apre} {escape(X["testo"])}</p>{chiude}'
+            + "".join(fonte_2027(f) for f in X["fonti"]) + "</div>")
+
+
+def blocco_2027(P):
+    return blocco_ufficiale_2027(P) or blocco_proposta_2027(P)
+
+
+def riga_cambio_hero(P):
+    """Nel riquadro in alto, solo prima del cambio: la cifra ufficiale successiva (calcolata) con il link alla sezione."""
+    kk = [k for k in indici_prossimi(P) if k not in CAMBIATI]
+    if not kk:
+        return ""
+    N = INDICI[kk[0]]["prossimo"]
+    o = cifre_cambio(P, "dopo")["o"]
+    return f'<p class="small"><a href="#from-{N["anno"]}">From {data_lunga(N["dal"])}: {figura_testo(o, forte=False)}</a> – see below.</p>\n'
+
 
 def fonti_prog(P):
     """Fonti del programma + fonti degli indici usati (senza doppioni)."""
@@ -479,7 +678,7 @@ def fonti_prog(P):
             visti.add(f["url"])
     for V in P["varianti"]:
         if "indice" in V["base"]:
-            for f in INDICI[V["base"]["indice"]]["fonti"]:
+            for f in IND[V["base"]["indice"]]["fonti"]:
                 if f["url"] not in visti:
                     out.append(f)
                     visti.add(f["url"])
@@ -1008,7 +1207,7 @@ def blocco_dati():
                    "varianti": [{k: V[k] for k in campi_v if k in V} for V in P["varianti"]],
                    "fonti": [{k: P["fonti"][0][k] for k in ("titolo", "url", "controllato_il")}]},
                   **{k: P[k] for k in campi_p if k in P}) for P in PROG]
-    ind = {k: {c: v[c] for c in ("valore", "valuta", "periodo", "nome_breve", "pagamenti") if c in v} for k, v in INDICI.items()}
+    ind = {k: {c: v[c] for c in ("valore", "valuta", "periodo", "nome_breve", "pagamenti") if c in v} for k, v in IND.items()}
     d = {"programmi": progs, "indici": ind, "cambi": {"data": CAMBI["data"], "tassi": CAMBI["tassi"]},
          "nomi_valute": {k: v[0] for k, v in VALUTE.items()}, "url_cambi": URL_CAMBI_LIVE,
          "bandiere": {P["paese"]: bandiera(P["paese"]) for P in PROG}}
@@ -1913,7 +2112,7 @@ def tabella_valute(P, V):
 def blocco_indice(V):
     if "indice" not in V["base"]:
         return ""
-    I = INDICI[V["base"]["indice"]]
+    I = IND[V["base"]["indice"]]
     pag = f" × {I['pagamenti']} payments" if I.get("pagamenti", 12) != 12 else ""
     return (f'<div class="indice"><strong>{escape(I["nome"])}: {soldi(I["valore"], I["valuta"])} {periodo_testo(I["periodo"])}{pag}</strong>'
             f'<br>{escape(I["calcolo"])}<br><span class="small">In force: {escape(I["in_vigore"])}. {escape(I["ricontrollo"])}</span>'
@@ -1957,13 +2156,13 @@ def pagina_programma(P):
 <div class="s-body">
 <p class="cifra"><span class="c-lab">Minimum for the main applicant{(' (' + escape(V0['nome'].lower()) + ')') if len(P['varianti']) > 1 else ''}</span><span class="sr">: </span>{figura}</p>
 {fonte_breve(P)}
-{eur_eq}{riga_salute(P, rel)}{link_de(P['paese'], rel)}
+{riga_cambio_hero(P)}{eur_eq}{riga_salute(P, rel)}{link_de(P['paese'], rel)}
 <p class="lead">{escape(P['descrizione'])} Official name: <em>{escape(P['nome_ufficiale'])}</em>.</p>
 </div>
 </section>
 <h2>How the amount is calculated</h2>
 <p class="formula"><strong>Rule:</strong> {escape(V0['regola'])}</p>
-{blocco_indice(V0)}
+{blocco_indice(V0)}{blocco_2027(P)}
 <p class="small"><strong>Income that counts:</strong> {escape(P['reddito'])}</p>
 {('<p class="avviso">' + escape(P['condizioni']) + '</p>') if P.get('condizioni') else ''}
 <h2>Calculator</h2>
@@ -1984,7 +2183,7 @@ def pagina_programma(P):
 {box_affiliati()}{box_al(P['slug'] + '/')}{box_wise(P['slug'] + '/')}
 {link_sorelle}
 {link_simili}
-<p><a href="{rel}country/{P['paese_slug']}/">All visa income requirements in {escape(P['paese'])}</a> · <a href="{rel}digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {ANNO}</a> · <a href="{rel}work-visa-salary-thresholds/">Work visa salary thresholds {ANNO}</a></p>
+<p><a href="{rel}country/{P['paese_slug']}/">All visa income requirements in {escape(P['paese'])}</a> · <a href="{rel}digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {anno_nomadi()}</a> · <a href="{rel}work-visa-salary-thresholds/">Work visa salary thresholds {ANNO}</a></p>
 {link_rifiuti(P['paese'], rel)}
 {link_selt(P, rel)}{link_graduate(P, rel)}{link_studio_it(P, rel)}{link_flat7_it(P, rel)}"""
     pagina(f"{P['slug']}/", titolo, descr, corpo, calcolatore=True,
@@ -2023,7 +2222,7 @@ def pagina_paese(slug):
 
 
 def ultimo_controllo():
-    date_ = [f["controllato_il"] for P in PROG for f in P["fonti"]] + [f["controllato_il"] for I in INDICI.values() for f in I["fonti"]]
+    date_ = [f["controllato_il"] for P in PROG for f in P["fonti"]] + [f["controllato_il"] for I in IND.values() for f in I["fonti"]]
     return data_lunga(max(date_))
 
 
@@ -2035,6 +2234,17 @@ CAT_HOME = [("laptop", "Digital nomad visas", "Spain, Portugal, Croatia, Hungary
 def scheda(p, rel=""):
     return (f'<a href="{rel}{p["slug"]}/"><span class="ic f">{bandiera(p["paese"])}<span class="mini">{ico(ICONA_CATEGORIA[p["categoria"]])}</span></span>'
             f'<span>{escape(nome_prog(p))}<small>{escape(riassunto(p))}</small></span></a>')
+
+
+def frase_indici_home():
+    """Esempio della Spagna nella home: testo di sempre prima del cambio dello SMI, cifre in vigore (dal motore) dopo."""
+    if "es_smi" not in CAMBIATI:
+        return (f"With the {ANNO} indices, on {data_lunga('2026-10-10')}: Spain's digital nomad visa is 200% of the {ANNO} minimum wage, €2,442 a month over 14 payments "
+                "(€34,188 a year, the same as €2,849 a month over 12 payments)")
+    N = INDICI["es_smi"]["prossimo"]
+    o = calcola(per_slug("spain-digital-nomad-visa"), "std", 1, 0)
+    return (f"With the indices in force since {data_lunga(N['dal'])}: Spain's digital nomad visa is 200% of the {N['anno']} minimum wage, {soldi(o['mensile'], 'EUR')} a month over 14 payments "
+            f"({soldi(o['annuale'], 'EUR')} a year, the same as {soldi(o['mensile12'], 'EUR')} a month over 12 payments)")
 
 
 def home():
@@ -2113,7 +2323,7 @@ def home():
 <p class="lead">The official minimum income for {len(PROG)} visas and permits in {len(PAESI)} countries, calculated from the official base (minimum wage, IPREM, average salary, legal salary thresholds) for you and each family member, and converted into your currency with the latest European Central Bank reference rates.</p>
 <ul class="cat">{cat}</ul>
 <div class="griglia">{lista}</div>
-<p>Side by side: <a href="digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {ANNO}</a> (with passive income visas) · <a href="work-visa-salary-thresholds/">EU Blue Card and work visa salary thresholds {ANNO}</a>{paese_unico}</p>
+<p>Side by side: <a href="digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {anno_nomadi()}</a> (with passive income visas) · <a href="work-visa-salary-thresholds/">EU Blue Card and work visa salary thresholds {ANNO}</a>{paese_unico}</p>
 <h3>Income and money rules outside the calculator</h3>
 <div class="griglia">{altre_soglie}</div>
 <h2>Visa refusal rates</h2>
@@ -2128,7 +2338,7 @@ def home():
 <p class="lead">Fees, deadlines and thresholds from the official page of each scheme. Since {data_lunga(FRH["regola"]["effective_on"])} the H-1B lottery enters each person 1 to 4 times by wage level; OPT costs {usd(vo("tassa_online"))} online or {usd(vo("tassa_carta"))} on paper (Form I-765, USCIS); the UK Graduate visa lasts 2 years if you apply by 31 December 2026 and 18 months from 1 January 2027 (GOV.UK); the Italian student visa for 2026/27 asks for {eur(LIT["mezzi"])} a year (Ministry of University and Research).</p>
 <div class="griglia">{studio_lavoro}</div>
 <h2>Why our numbers can differ from other sites</h2>
-<p>Many thresholds are a percentage of an index that changes every year (a minimum wage, an average salary), so pages that still show last year's figure are out of date. With the {ANNO} indices, on {data_lunga('2026-10-10')}: Spain's digital nomad visa is 200% of the {ANNO} minimum wage, €2,442 a month over 14 payments (€34,188 a year, the same as €2,849 a month over 12 payments); Croatia's is 2.5 × the 2025 average net salary, €3,622.50 a month; Portugal's D8 is 4 × €920 = €3,680 a month. We recalculate from the official index and show the source and the date under every figure.</p>
+<p>Many thresholds are a percentage of an index that changes every year (a minimum wage, an average salary), so pages that still show last year's figure are out of date. {frase_indici_home()}; Croatia's is 2.5 × the 2025 average net salary, €3,622.50 a month; Portugal's D8 is 4 × €920 = €3,680 a month. We recalculate from the official index and show the source and the date under every figure.</p>
 {box_affiliati()}"""
     pagina("", f"Visa Income Checker {ANNO}: minimum income for digital nomad, retirement and work visas (calculator)",
            f"How much income do you need? Official {ANNO} minimum income for {len(PROG)} visas (Spain, Portugal, Croatia, Italy, Hungary, Blue Cards, UK) for you and your family, in USD, GBP, INR, PHP and more.",
@@ -2157,7 +2367,7 @@ def pagina_confronto_nomadi():
              '<th class="n">Main applicant in USD</th><th>Source</th></tr></thead>')
     dn = sorted((riga_confronto(P, V, rel) for P in PROG if P["categoria"] == "digital-nomad" for V in P["varianti"]), key=lambda x: x[0])
     pi = sorted((riga_confronto(P, V, rel) for P in PROG if P["categoria"] == "passive-income" for V in P["varianti"]), key=lambda x: x[0])
-    corpo = f"""<section class="hero">{h1_diviso(f"Digital nomad visa countries {ANNO}: the income each one requires")}
+    corpo = f"""<section class="hero">{h1_diviso(f"Digital nomad visa countries {anno_nomadi()}: the income each one requires")}
 <p class="lead">The official minimum monthly income for each digital nomad visa country we cover, for a single applicant, a couple and a family of four, calculated from the official rule. Sorted from the lowest to the highest.</p></section>
 <div class="tab"><table>{testa}<tbody>{''.join(r[1] for r in dn)}</tbody></table></div>
 <p class="fonte">{cambi_nota()}</p>
@@ -2173,9 +2383,9 @@ def pagina_confronto_nomadi():
 <p>{ico("passport")} <strong>Mexico:</strong> the temporary resident visa asks for a net income above {intero(GIORNI_MX["tr"][0])} days of UMA ({mxn(pesos_uma(GIORNI_MX["tr"][0]))} a month in {ANNO}), and each consulate publishes it in its own currency. See <a href="{rel}{SEZ_MX}">Mexico residency: fees and income requirements by consulate</a>.</p>
 <p>{ico("passport")} <strong>Thailand (DTV):</strong> the Destination Thailand Visa asks for savings (usually 500,000 baht in the bank, see <a href="{rel}{SEZ_DTV}proof-of-funds/">DTV proof of funds</a>), not a monthly income, and each Thai embassy sets its own fee and residence rule. See <a href="{rel}{SEZ_DTV}">Thailand DTV visa by embassy: fees and who can apply where</a>, <a href="{rel}{SEZ_DTV}requirements/">DTV requirements</a> and <a href="{rel}{SEZ_DTV}dtv-vs-ltr-elite-retirement/">DTV compared with the LTR and other long-stay visas</a>.</p>{box_wise("digital-nomad-visa-income-requirements/")}"""
     # 13/11/2026 (giro dei titoli): "digital nomad visa countries" 1.900 us; "...income requirements" non misurabile
-    pagina("digital-nomad-visa-income-requirements/", f"Digital Nomad Visa Countries {ANNO}: Income Required by Country",
-           f"Digital nomad visa countries {ANNO}: the income Spain, Portugal, Croatia, Hungary and Italy require for singles, couples and families of 4, with official sources.",
-           corpo, calcolatore=True, briciole=[(f"Digital nomad visa income requirements {ANNO}", "digital-nomad-visa-income-requirements/")])
+    pagina("digital-nomad-visa-income-requirements/", f"Digital Nomad Visa Countries {anno_nomadi()}: Income Required by Country",
+           f"Digital nomad visa countries {anno_nomadi()}: the income Spain, Portugal, Croatia, Hungary and Italy require for singles, couples and families of 4, with official sources.",
+           corpo, calcolatore=True, briciole=[(f"Digital nomad visa income requirements {anno_nomadi()}", "digital-nomad-visa-income-requirements/")])
 
 
 def pagina_confronto_lavoro():
@@ -2208,10 +2418,26 @@ def pagina_confronto_lavoro():
            corpo, calcolatore=True, briciole=[(f"Work visa salary thresholds {ANNO}", "work-visa-salary-thresholds/")])
 
 
+def indice_altro_periodo(k):
+    """Sotto un indice in How it works: il valore ufficiale successivo (prima del cambio) o quello precedente (dopo)."""
+    N = INDICI[k].get("prossimo")
+    if not N:
+        return ""
+    A, B = IND_PRIMA[k], IND_DOPO[k]
+    pag = (" × " + str(A["pagamenti"]) + " payments") if A.get("pagamenti", 12) != 12 else ""
+    fino = data_lunga((date.fromisoformat(N["dal"]) - timedelta(days=1)).isoformat())
+    if k in CAMBIATI:
+        return f'<p><strong>Until {fino}:</strong> {soldi(A["valore"], A["valuta"])} {periodo_testo(A["periodo"])}{pag}. {escape(A["calcolo"])}</p>'
+    return (f'<p><strong>From {data_lunga(N["dal"])}:</strong> {soldi(B["valore"], B["valuta"])} {periodo_testo(B["periodo"])}{pag}. {escape(B["calcolo"])} '
+            f'Until {fino} our calculators use the amount above.</p>{fonti_html(B["fonti"])}')
+
+
 def pagina_come_funziona():
     rel = "../"
-    indici = "".join(f'<h3>{escape(I["nome"])}: {soldi(I["valore"], I["valuta"])} {periodo_testo(I["periodo"])}{(" × " + str(I["pagamenti"]) + " payments") if I.get("pagamenti", 12) != 12 else ""}</h3><p>{escape(I["calcolo"])} {escape(I["ricontrollo"])}</p>{fonti_html(I["fonti"])}'
-                     for I in INDICI.values())
+    indici = "".join(f'<h3>{escape(I["nome"])}: {soldi(I["valore"], I["valuta"])} {periodo_testo(I["periodo"])}{(" × " + str(I["pagamenti"]) + " payments") if I.get("pagamenti", 12) != 12 else ""}</h3><p>{escape(I["calcolo"])} {escape(I["ricontrollo"])}</p>{fonti_html(I["fonti"])}{indice_altro_periodo(k)}'
+                     for k, I in IND.items())
+    _oe = calcola(per_slug("spain-digital-nomad-visa"), "std", 1, 0)
+    es14 = f"{soldi(_oe['mensile'], 'EUR')} × 14 = {soldi(_oe['annuale'], 'EUR')}, which equals {soldi(_oe['mensile12'], 'EUR')} × 12"
     corpo = f"""<section class="hero"><h1>How the Visa Income Checker works</h1>
 <p class="lead">How we turn official rules into amounts, where the numbers come from and what can make them change.</p></section>
 <div class="testo">
@@ -2223,7 +2449,7 @@ def pagina_come_funziona():
 <h2>3. Family members</h2>
 <p>Some rules add an amount for each family member (Spain, Portugal's D7, Croatia, the UK partner visa when extending under the pre-2024 rules). Others set no amount for family members, and we say so instead of inventing one. The calculator counts "adults including you" and "children under 18". If you type your income, the calculator compares it with the minimum: monthly rules are compared month by month, yearly thresholds with your yearly total (your monthly income × 12, 13 or 14 payments). For the UK visas it shows the other conditions instead of a yes/no, because the going rate for your occupation also counts.</p>
 <h2>4. Monthly and yearly amounts</h2>
-<p>When a rule is monthly, the yearly figure is the monthly amount × 12, except where the official wording counts 14 payments (Spain's digital nomad visa: €2,442 × 14 = €34,188, which equals €2,849 × 12). When a rule is yearly (most salary thresholds), the monthly figure is the yearly amount ÷ 12. In countries that pay 13th and 14th salaries, the monthly payslip is lower than this figure.</p>
+<p>When a rule is monthly, the yearly figure is the monthly amount × 12, except where the official wording counts 14 payments (Spain's digital nomad visa: {es14}). When a rule is yearly (most salary thresholds), the monthly figure is the yearly amount ÷ 12. In countries that pay 13th and 14th salaries, the monthly payslip is lower than this figure.</p>
 <h2>5. Currency conversion</h2>
 <p>We convert with the euro foreign exchange reference rates published by the European Central Bank every working day at around 16:00 CET. We refresh them each time we update the site and your browser reads the latest copy from this site when you open a page, so the rates can be a few days old: the date next to each conversion shows which day they are from. For an amount in another currency (for example pounds), we first convert it to euros and then to your currency. Conversions are indicative: consulates usually check the amount in the official currency, sometimes with their own rate, and exchange rates move.</p>
 <p class="small">Source: ECB statistics – euro foreign exchange reference rates (<a href="https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml" rel="noopener">daily XML</a>). The reference rates are published for information purposes only.</p>
@@ -11572,6 +11798,20 @@ def controlli_cer():
 EE = json.loads((DATI / "entrar_europa.json").read_text(encoding="utf-8"))
 F_EE = EE["fonti"]
 LE = EE["letture"]
+
+# 13/12/2026 — SMI 2027. Gli importi per entrare in Spagna sono il 10% (al giorno) e il 90% (minimo) dello SMI (Orden PRE/1282/2007):
+# fino al giorno del cambio le pagine es/pt usano la tabella della Commissione (RIF_SR); dal giorno del cambio (CAMBIATI) usano le due
+# cifre calcolate con lo SMI in vigore (IND), perché la tabella della Commissione si aggiorna solo quando la Spagna la notifica.
+# Solo la Spagna cambia e solo in queste sezioni: le pagine inglesi «Schengen visa from…» restano sulla tabella con la sua data.
+SMI_ORA = IND["es_smi"]                         # SMI in vigore alla data di generazione
+SMI_POI = INDICI["es_smi"].get("prossimo")      # valore ufficiale successivo (None quando non c'è)
+SMI_CAMBIATO = "es_smi" in CAMBIATI
+ANNO_SMI = SMI_POI["anno"] if SMI_CAMBIATO else ANNO
+RIF_EE = json.loads(json.dumps(RIF_SR))
+RIF_SPAGNA_TABELLA = [RIF_SR["Spain"]["importi"][0][0], RIF_SR["Spain"]["importi"][1][0]]   # cifre della tabella della Commissione
+if SMI_CAMBIATO:
+    RIF_EE["Spain"]["importi"][0][0] = r2(SMI_ORA["valore"] * LE["boe_10"]["valore"])
+    RIF_EE["Spain"]["importi"][1][0] = r2(SMI_ORA["valore"] * LE["boe_90"]["valore"])
 PAESI_EE = EE["paesi"]
 # Nome mostrato nelle pagine quando differisce da quello scritto nell'allegato del Reg. 2018/1806 (controllato dallo script):
 # il testo portoghese dell'UE scrive "Salvador", ma in Brasile il Paese si chiama El Salvador ("Salvador" da solo è la città della Bahia).
@@ -11697,6 +11937,54 @@ def soldi_ee(x, val, l):
     return f"{t} {val}"
 
 
+def nota_smi_ee(l, link=True, nd=False):
+    """Frase datata sullo SMI successivo (prima del cambio) o su quello appena entrato in vigore (dopo), con decreto, BOE e data di lettura.
+    nd=False: importi per entrare in Spagna (10% al giorno, 90% minimo); nd=True: visto per nomadi digitali (200%, 75%, 25%).
+    Vuota se dati/programmi.json non ha un valore successivo."""
+    N = SMI_POI
+    if not N:
+        return ""
+    es = l == "es"
+    F = N["fonti"][0]
+    A = IND_PRIMA["es_smi"]
+    dec = f'<a href="{escape(F["url"])}" rel="noopener">{escape(N["decreto_es"])}</a>' if link else N["decreto_es"]
+    da, pub, letto = data_ee(N["dal"], l), data_ee(N["pubblicato"], l), data_ee(F["controllato_il"], l)
+    fino = data_ee((date.fromisoformat(N["dal"]) - timedelta(days=1)).isoformat(), l)
+    f = lambda x: soldi_ee(x, "EUR", l)
+    smi = f(N["valore"])
+    if nd:
+        p, a = L_VL["nd_familia"]["valore"]
+        q = L_VL["nd_200"]["valore"]
+        n3 = [f(N["valore"] * q), f(N["valore"] * p), f(N["valore"] * a)]
+        v3 = [f(A["valore"] * q), f(A["valore"] * p), f(A["valore"] * a)]
+        if es:
+            return (f"Desde el {da} el salario mínimo español sube a {smi} al mes ({dec}, BOE del {pub}, leído el {letto}): el 200 % serán {n3[0]} al mes, "
+                    f"el 75 % {n3[1]} y el 25 % {n3[2]}. Hasta el {fino} valen {v3[0]}, {v3[1]} y {v3[2]}." if not SMI_CAMBIATO else
+                    f"Desde el {da} el salario mínimo español es de {smi} al mes ({dec}, BOE del {pub}, leído el {letto}): el 200 % son {n3[0]} al mes, "
+                    f"el 75 % {n3[1]} y el 25 % {n3[2]}. Hasta el {fino} eran {v3[0]}, {v3[1]} y {v3[2]}.")
+        return (f"A partir de {da} o salário mínimo espanhol sobe para {smi} por mês ({dec}, BOE de {pub}, lido em {letto}): 200% serão {n3[0]} por mês, "
+                f"75% {n3[1]} e 25% {n3[2]}. Até {fino} valem {v3[0]}, {v3[1]} e {v3[2]}." if not SMI_CAMBIATO else
+                f"Desde {da} o salário mínimo espanhol é de {smi} por mês ({dec}, BOE de {pub}, lido em {letto}): 200% são {n3[0]} por mês, "
+                f"75% {n3[1]} e 25% {n3[2]}. Até {fino} eram {v3[0]}, {v3[1]} e {v3[2]}.")
+    a27, m27 = f(r2(N["valore"] * LE["boe_10"]["valore"])), f(r2(N["valore"] * LE["boe_90"]["valore"]))
+    ta, tm = f(RIF_SPAGNA_TABELLA[0]), f(RIF_SPAGNA_TABELLA[1])
+    tab = data_ee(DATA_RIF_EE, l)
+    if es:
+        return (f"Desde el {da} el salario mínimo español sube a {smi} al mes ({dec}, BOE del {pub}, leído el {letto}): para entrar a España el 10% serán {a27} "
+                f"por persona y día y el 90%, {m27} como mínimo. Hasta el {fino} valen {ta} y {tm}." if not SMI_CAMBIATO else
+                f"Desde el {da} el salario mínimo español es de {smi} al mes ({dec}, BOE del {pub}, leído el {letto}): para entrar a España el 10% son {a27} "
+                f"por persona y día y el 90%, {m27} como mínimo. La tabla de la Comisión Europea del {tab} todavía indica las cifras de {N['anno'] - 1} ({ta} y {tm}).")
+    return (f"A partir de {da} o salário mínimo espanhol sobe para {smi} por mês ({dec}, BOE de {pub}, lido em {letto}): para entrar na Espanha 10% serão {a27} "
+            f"por pessoa e por dia e 90%, {m27} no mínimo. Até {fino} valem {ta} e {tm}." if not SMI_CAMBIATO else
+            f"Desde {da} o salário mínimo espanhol é de {smi} por mês ({dec}, BOE de {pub}, lido em {letto}): para entrar na Espanha 10% são {a27} "
+            f"por pessoa e por dia e 90%, {m27} no mínimo. A tabela da Comissão Europeia de {tab} ainda indica os valores de {N['anno'] - 1} ({ta} e {tm}).")
+
+
+def p_smi_ee(l, nd=False):
+    t = nota_smi_ee(l, nd=nd)
+    return f'<p class="small" id="smi-{SMI_POI["anno"]}">{t}</p>' if t else ""
+
+
 def nome_ee(s, l):
     return NOMI_EE[s][I_L[l]]
 
@@ -11712,7 +12000,7 @@ def etichetta_ee(et, l):
 
 def regole_ee(s):
     """Varianti del calcolatore dello Stato con i numeri presi da schengen_residenti.json (nessuna cifra scritta a mano)."""
-    imp = RIF_SR[s]["importi"]
+    imp = RIF_EE[s]["importi"]
     out = []
     for R in REGOLE_EE[s]:
         v = {"id": R["id"], "t": R["t"], "val": imp[R.get("a", R.get("f", 0))][1]}
@@ -11778,7 +12066,7 @@ def conv_ee(eur, a):
 
 def importi_testo_ee(s, l, sep=None):
     """'122,10 € al día (10% del salario mínimo bruto); 1.098,90 € como mínimo, en total (…)' dagli importi del JSON."""
-    voci = [f"{soldi_ee(x, v, l)} {etichetta_ee(et, l)}" for x, v, et in RIF_SR[s]["importi"]]
+    voci = [f"{soldi_ee(x, v, l)} {etichetta_ee(et, l)}" for x, v, et in RIF_EE[s]["importi"]]
     if not voci:
         return ""
     return (sep or "; ").join(voci)
@@ -11786,7 +12074,7 @@ def importi_testo_ee(s, l, sep=None):
 
 def eur_nota_ee(s, l):
     """Per le valute non euro: '(1 € = 0,9327 CHF, BCE del 30 de octubre de 2026)'."""
-    vals = sorted({v for _, v, _ in RIF_SR[s]["importi"] if v != "EUR"})
+    vals = sorted({v for _, v, _ in RIF_EE[s]["importi"] if v != "EUR"})
     if not vals:
         return ""
     v = vals[0]
@@ -11802,7 +12090,7 @@ def nota_stato_ee(s, l):
     n = nome_ee(s, l)
     parti = []
     if not regs:
-        nota = RIF_SR[s].get("nota")
+        nota = RIF_EE[s].get("nota")
         parti.append((f"{n} no fija un importe diario: la tabla de la Comisión dice «on a case-by-case basis» (caso por caso)." if es else
                       f"A {n} não fixa um valor diário: a tabela da Comissão diz “on a case-by-case basis” (caso a caso).")
                      + (f" Al lado figura «EUR 50» con la observación de que se suma al dinero o los billetes para salir y al alojamiento." if es and nota else
@@ -11825,7 +12113,7 @@ def nota_stato_ee(s, l):
             if frase not in parti:
                 parti.append(frase)
     if s == "France":  # osservazione della tabella (rif_francia in entrar_europa.json): importi dagli "importi" della Francia
-        imp = RIF_SR[s]["importi"]
+        imp = RIF_EE[s]["importi"]
         h, senza = soldi_ee(imp[1][0], imp[1][1], l), soldi_ee(imp[0][0], imp[0][1], l)
         parti.append(f"Si tienes hotel solo para parte del viaje, la tabla pide {h} por los días con reserva y {senza} por el resto." if es else
                      f"Se você tiver hotel só para parte da viagem, a tabela pede {h} pelos dias com reserva e {senza} pelo resto.")
@@ -11833,9 +12121,13 @@ def nota_stato_ee(s, l):
         parti.append(f"Es la regla de la Orden PRE/1282/2007: el 10% del salario mínimo por día y por persona, y como mínimo el 90% por persona aunque te quedes menos días." if es else
                      f"É a regra da Orden PRE/1282/2007 espanhola: 10% do salário mínimo por dia e por pessoa e, no mínimo, 90% por pessoa mesmo que você fique menos dias.")
     if s == "Portugal":
-        imp = RIF_SR[s]["importi"]
+        imp = RIF_EE[s]["importi"]
         e, a = soldi_ee(imp[0][0], imp[0][1], l), soldi_ee(imp[1][0], imp[1][1], l)
         parti.append(f"Se suman los dos importes: {e} por cada entrada más {a} por cada día." if es else f"Os dois valores se somam: {e} por cada entrada mais {a} por cada dia.")
+    if s == "Spain" and SMI_CAMBIATO:
+        ta, tm = soldi_ee(RIF_SPAGNA_TABELLA[0], "EUR", l), soldi_ee(RIF_SPAGNA_TABELLA[1], "EUR", l)
+        parti.append(f"Cifras calculadas con el salario mínimo de {ANNO_SMI}; la tabla de la Comisión todavía indica {ta} y {tm}." if es else
+                     f"Valores calculados com o salário mínimo de {ANNO_SMI}; a tabela da Comissão ainda indica {ta} e {tm}.")
     return " ".join(p for p in parti if p)
 
 
@@ -11847,7 +12139,7 @@ def k_ee(l):
         stati[s] = {"nome": nome_ee(s, l), "var": [{**{k: v[k] for k in ("id", "t", "val", "a", "m", "e", "f", "n", "solo1") if k in v},
                                                     "nv": (NOMI_VAR_EE.get((s, v["id"]), ("", ""))[I_L[l]] if len(regs) > 1 else "")} for v in regs],
                     "nota": nota_stato_ee(s, l)}
-    return {"stati": stati, "tassi": {**{v: CAMBI["tassi"][v] for v in sorted({x[1] for s in STATI_EE for x in RIF_SR[s]["importi"]} - {"EUR"})},
+    return {"stati": stati, "tassi": {**{v: CAMBI["tassi"][v] for v in sorted({x[1] for s in STATI_EE for x in RIF_EE[s]["importi"]} - {"EUR"})},
                                       **{v: CAMBI["tassi"][v] for v in VALUTE_EE[l] if v != "EUR"}},
             "valute": VALUTE_EE[l], "l": l, "max": [GIORNI_MAX_EE, PERSONE_MAX_EE], "data_cambi": data_ee(CAMBI["data"], l)}
 
@@ -12203,7 +12495,7 @@ def box_sw_ee(l, rel):
 # ---------------------------------------------------------------- pagine
 def estremi_ee(l):
     """Importi giornalieri in euro più basso e più alto della tabella (adulti), con lo Stato: dai dati, non scritti a mano."""
-    voci = [(x, s, et) for s in STATI_EE for x, v, et in RIF_SR[s]["importi"] if v == "EUR" and et.startswith("a day") and "minor" not in et and "student" not in et]
+    voci = [(x, s, et) for s in STATI_EE for x, v, et in RIF_EE[s]["importi"] if v == "EUR" and et.startswith("a day") and "minor" not in et and "student" not in et]
     lo, hi = min(voci), max(voci)
     f = lambda t: f"{soldi_ee(t[0], 'EUR', l)} {etichetta_ee(t[2], l)} ({nome_ee(t[1], l)})"
     return f(lo), f(hi)
@@ -12221,23 +12513,33 @@ def frase_visado_ee():
     return es_[0].upper() + es_[1:], ob
 
 
+# Dopo il cambio dello SMI le due cifre della Spagna non sono più quelle della tabella della Commissione: lo si dice accanto alla cifra.
+SP_DOPO_EE = {"es": "", "pt": ""}
+if SMI_CAMBIATO:
+    SP_DOPO_EE = {
+        "es": (f' (el 10% y el 90% del salario mínimo de {ANNO_SMI}, Orden PRE/1282/2007; la tabla todavía indica {soldi_ee(RIF_SPAGNA_TABELLA[0], "EUR", "es")} y '
+               f'{soldi_ee(RIF_SPAGNA_TABELLA[1], "EUR", "es")})'),
+        "pt": (f' (10% e 90% do salário mínimo de {ANNO_SMI}, Orden PRE/1282/2007; a tabela ainda indica {soldi_ee(RIF_SPAGNA_TABELLA[0], "EUR", "pt")} e '
+               f'{soldi_ee(RIF_SPAGNA_TABELLA[1], "EUR", "pt")})')}
+
+
 def pagina_ee_hub(l):
     es = l == "es"
     rel = "../"
-    sp, it, de = RIF_SR["Spain"]["importi"], RIF_SR["Italy"]["importi"], RIF_SR["Germany"]["importi"]
+    sp, it, de = RIF_EE["Spain"]["importi"], RIF_EE["Italy"]["importi"], RIF_EE["Germany"]["importi"]
     n_cifra = sum(1 for s in STATI_EE if regole_ee(s))
     ej15 = {s: esempio_ee(s, l, 15) for s in ("Spain", "France", "Germany", "Portugal", "Switzerland")}
     if es:
         h1 = f"¿Cuánto dinero necesito para entrar a Europa? Importe por país ({ANNO})"
         lead = (f'Para entrar a España como turista tienes que poder mostrar <strong>{soldi_ee(sp[0][0], "EUR", l)} por persona y día</strong>, con un mínimo de '
-                f'{soldi_ee(sp[1][0], "EUR", l)}; Italia pide {soldi_ee(it[0][0], "EUR", l)} para una estancia de 1 a 5 días y Alemania {soldi_ee(de[0][0], "EUR", l)} al día, '
+                f'{soldi_ee(sp[1][0], "EUR", l)}{SP_DOPO_EE["es"]}; Italia pide {soldi_ee(it[0][0], "EUR", l)} para una estancia de 1 a 5 días y Alemania {soldi_ee(de[0][0], "EUR", l)} al día, '
                 f'según la <a href="{escape(URL_RIF_EE)}" rel="noopener">tabla de importes de referencia de la Comisión Europea</a> del {data_ee(DATA_RIF_EE, l)} '
                 f'(leída el {data_ee(LETTO_RIF_EE, l)}). Aquí están los {len(STATI_EE)} países de la tabla y una calculadora por días y personas.')
     else:
         h1 = f"Quanto dinheiro preciso para entrar na Europa? Valor por país ({ANNO})"
-        lead = (f'Para entrar em Portugal como turista, a tabela pede <strong>{soldi_ee(RIF_SR["Portugal"]["importi"][0][0], "EUR", l)} por entrada mais '
-                f'{soldi_ee(RIF_SR["Portugal"]["importi"][1][0], "EUR", l)} por dia</strong>; a Espanha pede {soldi_ee(sp[0][0], "EUR", l)} por pessoa e por dia, com mínimo de '
-                f'{soldi_ee(sp[1][0], "EUR", l)}, e a Itália {soldi_ee(it[0][0], "EUR", l)} para uma estadia de 1 a 5 dias, segundo a '
+        lead = (f'Para entrar em Portugal como turista, a tabela pede <strong>{soldi_ee(RIF_EE["Portugal"]["importi"][0][0], "EUR", l)} por entrada mais '
+                f'{soldi_ee(RIF_EE["Portugal"]["importi"][1][0], "EUR", l)} por dia</strong>; a Espanha pede {soldi_ee(sp[0][0], "EUR", l)} por pessoa e por dia, com mínimo de '
+                f'{soldi_ee(sp[1][0], "EUR", l)}{SP_DOPO_EE["pt"]}, e a Itália {soldi_ee(it[0][0], "EUR", l)} para uma estadia de 1 a 5 dias, segundo a '
                 f'<a href="{escape(URL_RIF_EE)}" rel="noopener">tabela de montantes de referência da Comissão Europeia</a> de {data_ee(DATA_RIF_EE, l)} '
                 f'(lida em {data_ee(LETTO_RIF_EE, l)}). Aqui estão os {len(STATI_EE)} países da tabela e uma calculadora por dias e pessoas.')
     rel_sez = ""
@@ -12246,6 +12548,7 @@ def pagina_ee_hub(l):
 <p class="lead">Lo que cada país comunicó a la Comisión Europea, por persona, con el ejemplo de {GIORNI_TAB_EE[0]}, {GIORNI_TAB_EE[1]} y {GIORNI_TAB_EE[2]} días para una persona. {n_cifra} de {len(STATI_EE)} países fijan una cifra; Austria y Finlandia deciden caso por caso. Debajo de cada importe, el texto original de la tabla (en inglés).</p>
 {tabella_stati_ee(l, rel_sez)}
 {fonte_rif_ee(l, "Traducción y ejemplos nuestros; los importes en otras monedas se convierten con los tipos del BCE del " + data_ee(CAMBI["data"], l) + ".")}
+{p_smi_ee(l)}
 <p class="small">La tabla de la Comisión también incluye Liechtenstein («around CHF 100», unos 100 francos suizos al día) y Chipre («on a case-by-case basis», caso por caso).</p>
 <h2>¿Es por persona? ¿Y en efectivo?</h2>
 <p>Sí, es por persona: la tabla se titula <q lang="en">{escape(LE["rif_persona"]["frammento"])}</q> (importe mínimo por día y por persona). El Código de fronteras Schengen dice cómo se comprueba: {cita_ee("es_medios")} También dice cómo se fijan los importes de referencia: {cita_ee("es_medios_precios")}.</p>
@@ -12276,6 +12579,7 @@ def pagina_ee_hub(l):
 <p class="lead">O que cada país comunicou à Comissão Europeia, por pessoa, com o exemplo de {GIORNI_TAB_EE[0]}, {GIORNI_TAB_EE[1]} e {GIORNI_TAB_EE[2]} dias para uma pessoa. {n_cifra} de {len(STATI_EE)} países fixam um valor; Áustria e Finlândia decidem caso a caso. Embaixo de cada valor, o texto original da tabela (em inglês).</p>
 {tabella_stati_ee(l, rel_sez)}
 {fonte_rif_ee(l, "Tradução e exemplos nossos; os valores em outras moedas são convertidos com as taxas do BCE de " + data_ee(CAMBI["data"], l) + ".")}
+{p_smi_ee(l)}
 <p class="small">A tabela da Comissão também inclui Liechtenstein (“around CHF 100”, cerca de 100 francos suíços por dia) e Chipre (“on a case-by-case basis”, caso a caso).</p>
 <h2>É por pessoa? Precisa ser em dinheiro vivo?</h2>
 <p>Sim, é por pessoa: a tabela se chama <q lang="en">{escape(LE["rif_persona"]["frammento"])}</q> (valor mínimo por dia e por pessoa). O Código das Fronteiras Schengen diz como isso é verificado: {cita_ee("pt_meios")} E os valores são calculados {cita_ee("pt_meios_precos")}.</p>
@@ -12351,7 +12655,7 @@ def pagina_ee_stato(l, s):
     n = nome_ee(s, l)
     dove = f"a {n}" if es else f"{PREP_PT[s]} {n}"
     regs = regole_ee(s)
-    imp = RIF_SR[s]["importi"]
+    imp = RIF_EE[s]["importi"]
     testo_imp = importi_testo_ee(s, l)
     v0 = regs[0]
     x15 = esempio_ee(s, l, 15)
@@ -12371,39 +12675,73 @@ def pagina_ee_stato(l, s):
         lead = (f'{"" if s == "Portugal" else "A "}{n} pede {testo_imp}, segundo a <a href="{escape(URL_RIF_EE)}" rel="noopener">tabela de montantes de referência da Comissão Europeia</a> '
                 f'de {data_ee(DATA_RIF_EE, l)} (lida em {data_ee(LETTO_RIF_EE, l)}). {frase_es}')
     cifra = cifra_titolo_ee(s, l)
-    h1 = (f"¿Cuánto dinero necesito para entrar a {n} en {ANNO}? {cifra[0].upper() + cifra[1:]}" if es else
-          f"Quanto dinheiro preciso para entrar {dove} em {ANNO}? {cifra[0].upper() + cifra[1:]}")
+    anno_s = ANNO_SMI if s == "Spain" else ANNO   # Spagna: anno dello SMI in vigore alla data di generazione
+    if s == "Spain" and SMI_CAMBIATO:
+        # dopo il cambio la cifra non è più quella della tabella della Commissione: prima frase con l'Orden, il decreto e la data di lettura
+        F_ = SMI_POI["fonti"][0]
+        f_ = lambda x: soldi_ee(x, "EUR", l)
+        if es:
+            lead = (f'{n} pide {testo_imp}: el 10% y el 90% del salario mínimo de {ANNO_SMI} ({f_(SMI_ORA["valore"])} al mes, '
+                    f'<a href="{escape(F_["url"])}" rel="noopener">{escape(SMI_ORA["decreto_es"])}</a>, leído el {data_ee(F_["controllato_il"], l)}), como fija la Orden PRE/1282/2007. '
+                    f'La <a href="{escape(URL_RIF_EE)}" rel="noopener">tabla de importes de referencia de la Comisión Europea</a> del {data_ee(DATA_RIF_EE, l)} '
+                    f'todavía indica las cifras de {ANNO_SMI - 1} ({f_(RIF_SPAGNA_TABELLA[0])} y {f_(RIF_SPAGNA_TABELLA[1])}). {frase_es}')
+        else:
+            lead = (f'A {n} pede {testo_imp}: 10% e 90% do salário mínimo de {ANNO_SMI} ({f_(SMI_ORA["valore"])} por mês, '
+                    f'<a href="{escape(F_["url"])}" rel="noopener">{escape(SMI_ORA["decreto_es"])}</a>, lido em {data_ee(F_["controllato_il"], l)}), como fixa a Orden PRE/1282/2007. '
+                    f'A <a href="{escape(URL_RIF_EE)}" rel="noopener">tabela de montantes de referência da Comissão Europeia</a> de {data_ee(DATA_RIF_EE, l)} '
+                    f'ainda indica os valores de {ANNO_SMI - 1} ({f_(RIF_SPAGNA_TABELLA[0])} e {f_(RIF_SPAGNA_TABELLA[1])}). {frase_es}')
+    h1 = (f"¿Cuánto dinero necesito para entrar a {n} en {anno_s}? {cifra[0].upper() + cifra[1:]}" if es else
+          f"Quanto dinheiro preciso para entrar {dove} em {anno_s}? {cifra[0].upper() + cifra[1:]}")
     corta = cifra_corta_ee(s, l)
     nota = nota_stato_ee(s, l)
     conv = eur_nota_ee(s, l)
     # blocco specifico per la Spagna: Orden PRE/1282/2007 (BOE) e salario minimo 2026
-    smi = INDICI["es_smi"]
+    smi = SMI_ORA
     if s == "Spain":
         quanti = math.ceil(round(v0["m"] / v0["a"], 6))
+        dec_smi = SMI_ORA["decreto_es"]
+        f_ = lambda x: soldi_ee(x, "EUR", l)
+        if SMI_CAMBIATO:
+            tab_es = f" (la tabla de la Comisión todavía indica {f_(RIF_SPAGNA_TABELLA[0])} y {f_(RIF_SPAGNA_TABELLA[1])})"
+            tab_pt = f" (a tabela da Comissão ainda indica {f_(RIF_SPAGNA_TABELLA[0])} e {f_(RIF_SPAGNA_TABELLA[1])})"
+            cambia_es = "La cifra cambia cada vez que se aprueba un nuevo salario mínimo."
+            cambia_pt = "O valor muda sempre que a Espanha aprova um novo salário mínimo."
+        else:
+            tab_es, tab_pt = ", las mismas cifras de la tabla de la Comisión", ", os mesmos valores da tabela da Comissão"
+            if SMI_POI:
+                cambia_es = (f"La cifra cambia cada vez que se aprueba un nuevo salario mínimo: el de {SMI_POI['anno']} ya está publicado "
+                             f"y se aplica desde el {data_ee(SMI_POI['dal'], l)}.")
+                cambia_pt = (f"O valor muda sempre que a Espanha aprova um novo salário mínimo: o de {SMI_POI['anno']} já foi publicado "
+                             f"e vale a partir de {data_ee(SMI_POI['dal'], l)}.")
+            else:
+                cambia_es = f"La cifra cambia cada vez que se aprueba un nuevo salario mínimo (el de {ANNO + 1} todavía no está publicado): la actualizaremos con el nuevo decreto."
+                cambia_pt = f"O valor muda sempre que a Espanha aprova um novo salário mínimo (o de {ANNO + 1} ainda não foi publicado): vamos atualizar com o novo decreto."
         if es:
             specifico = f"""<h2>Cómo se calcula en España</h2>
 <p>La cifra viene de la Orden PRE/1282/2007, que obliga a demostrar, {cita_ee("boe_requeridos")}, {cita_ee("boe_10")}. Y añade: {cita_ee("boe_90")}</p>
-<p>Con el salario mínimo de {ANNO} ({soldi_ee(smi["valore"], "EUR", l)} al mes en 14 pagas, Real Decreto 126/2026), el 10% son {soldi_ee(v0["a"], "EUR", l)} y el 90% son {soldi_ee(v0["m"], "EUR", l)}, las mismas cifras de la tabla de la Comisión. Hasta {quanti} días rige el mínimo; a partir de {quanti + 1} días, {soldi_ee(v0["a"], "EUR", l)} por cada día. Los días se cuentan así: {cita_ee("boe_dias")}.</p>
+<p>Con el salario mínimo de {ANNO_SMI} ({soldi_ee(smi["valore"], "EUR", l)} al mes en 14 pagas, {dec_smi}), el 10% son {soldi_ee(v0["a"], "EUR", l)} y el 90% son {soldi_ee(v0["m"], "EUR", l)}{tab_es}. Hasta {quanti} días rige el mínimo; a partir de {quanti + 1} días, {soldi_ee(v0["a"], "EUR", l)} por cada día. Los días se cuentan así: {cita_ee("boe_dias")}.</p>
 <h2>Cómo demostrarlo: efectivo, tarjeta o cheques</h2>
 <p>La Orden dice que los medios se acreditan {cita_ee("boe_efectivo")} {cita_ee("boe_no_cartas")}.</p>
 <h2>Billete de vuelta</h2>
 <p>Además del dinero, {cita_ee("boe_billete")}.</p>
 <h2>Si no llevas suficiente</h2>
 <p>Si en el control se comprueba que no tienes recursos suficientes o billete, {cita_ee("boe_denegara")}. Pero los agentes también {cita_ee("boe_reducir")}.</p>
-{fonte_ee(("boe_medios",), l, "Salario mínimo: Real Decreto 126/2026 (BOE).")}
-<p class="small">La cifra cambia cada vez que se aprueba un nuevo salario mínimo (el de {ANNO + 1} todavía no está publicado): la actualizaremos con el nuevo decreto.</p>"""
+{fonte_ee(("boe_medios",), l, f"Salario mínimo: {dec_smi} (BOE).")}
+{p_smi_ee(l)}
+<p class="small">{cambia_es}</p>"""
         else:
             specifico = f"""<h2>Como a Espanha calcula</h2>
 <p>O valor vem da Orden PRE/1282/2007 espanhola. Em tradução livre: quem chega deve demonstrar, se os agentes da fronteira pedirem, 10% do salário mínimo bruto espanhol multiplicado pelo número de dias e pelo número de pessoas, e no mínimo 90% do salário mínimo por pessoa, seja qual for a duração da estadia. No original: <span lang="es">{cita_ee("boe_10")}</span>.</p>
-<p>Com o salário mínimo de {ANNO} ({soldi_ee(smi["valore"], "EUR", l)} por mês em 14 pagamentos, Real Decreto 126/2026), 10% são {soldi_ee(v0["a"], "EUR", l)} e 90% são {soldi_ee(v0["m"], "EUR", l)}, os mesmos valores da tabela da Comissão. Até {quanti} dias vale o mínimo; a partir de {quanti + 1} dias, {soldi_ee(v0["a"], "EUR", l)} por dia. Contam-se os dias da entrada até a data de saída da passagem, as duas incluídas.</p>
+<p>Com o salário mínimo de {ANNO_SMI} ({soldi_ee(smi["valore"], "EUR", l)} por mês em 14 pagamentos, {dec_smi}), 10% são {soldi_ee(v0["a"], "EUR", l)} e 90% são {soldi_ee(v0["m"], "EUR", l)}{tab_pt}. Até {quanti} dias vale o mínimo; a partir de {quanti + 1} dias, {soldi_ee(v0["a"], "EUR", l)} por dia. Contam-se os dias da entrada até a data de saída da passagem, as duas incluídas.</p>
 <h2>Como comprovar: dinheiro vivo, cartão ou cheques</h2>
 <p>A Orden aceita dinheiro em espécie ou cheques certificados, cheques de viagem, cartas de pagamento ou cartões de crédito, estes acompanhados do extrato da conta bancária ou de uma caderneta atualizada, e avisa: <span lang="es">{cita_ee("boe_no_cartas")}</span> (não são aceitas cartas de bancos nem extratos impressos da internet).</p>
 <h2>Passagem de volta</h2>
 <p>Além do dinheiro, é preciso ter passagem nominal, intransferível e com data fechada para voltar ou seguir viagem (<span lang="es">{cita_ee("boe_billete")}</span>).</p>
 <h2>Se faltar dinheiro</h2>
 <p>A entrada pode ser negada; mas a Orden também diz que os agentes <span lang="es">{cita_ee("boe_reducir")}</span> (podem permitir a entrada reduzindo a estadia em proporção ao dinheiro que você tem).</p>
-{fonte_ee(("boe_medios",), l, "Salário mínimo: Real Decreto 126/2026 (BOE).")}
-<p class="small">O valor muda sempre que a Espanha aprova um novo salário mínimo (o de {ANNO + 1} ainda não foi publicado): vamos atualizar com o novo decreto.</p>"""
+{fonte_ee(("boe_medios",), l, f"Salário mínimo: {dec_smi} (BOE).")}
+{p_smi_ee(l)}
+<p class="small">{cambia_pt}</p>"""
     elif s == "Portugal" and l == "pt":
         specifico = f"""<h2>Nota para quem vai a Portugal</h2>
 <p>A tabela soma dois valores: € {num_ee(imp[0][0])} por cada entrada e € {num_ee(imp[1][0])} por cada dia em Portugal. Se você vai ficar na casa de alguém, o Código das Fronteiras Schengen prevê que as declarações de tomada a cargo e os termos de responsabilidade assinados por anfitriões, quando previstos no direito nacional, {cita_ee("pt_convite_meios")} (no texto: {cita_ee("pt_termo")}). Não conseguimos ler as regras portuguesas sobre esse termo (o site da AIMA não respondeu ao nosso servidor): confirme na fonte oficial portuguesa antes de viajar.</p>
@@ -12413,7 +12751,8 @@ def pagina_ee_stato(l, s):
     calc = calc_ee(l, s)
     if es:
         dom = [
-            (f"¿Cuánto dinero necesito para entrar a {n} por 15 días?", f"Para una persona, {x15}. Es el mínimo de la tabla de la Comisión Europea del {data_ee(DATA_RIF_EE, l)}. {nota or 'La policía de fronteras decide.'}"),
+            (f"¿Cuánto dinero necesito para entrar a {n} por 15 días?", f"Para una persona, {x15}. " + (f"Es el mínimo de la tabla de la Comisión Europea del {data_ee(DATA_RIF_EE, l)}. " if not (s == "Spain" and SMI_CAMBIATO) else
+                                                    f"Es el mínimo con el salario mínimo de {ANNO_SMI} (Orden PRE/1282/2007). ") + (nota or 'La policía de fronteras decide.')),
             (f"¿El importe para entrar a {n} es por persona?", "Sí: la tabla da el importe mínimo por día y por persona. Para dos personas, el doble."),
             (f"¿Tengo que llevarlo en efectivo?", "No necesariamente: el Código de fronteras Schengen admite dinero en efectivo, cheques de viaje y tarjetas de crédito." +
              (" En España la tarjeta debe ir acompañada del extracto de la cuenta o de una libreta puesta al día; no valen cartas del banco ni extractos de Internet." if s == "Spain" else "")),
@@ -12422,7 +12761,8 @@ def pagina_ee_stato(l, s):
         ]
     else:
         dom = [
-            (f"Quanto dinheiro preciso para entrar {dove} por 15 dias?", f"Para uma pessoa, {x15}. É o mínimo da tabela da Comissão Europeia de {data_ee(DATA_RIF_EE, l)}. {nota or 'A polícia de fronteiras decide.'}"),
+            (f"Quanto dinheiro preciso para entrar {dove} por 15 dias?", f"Para uma pessoa, {x15}. " + (f"É o mínimo da tabela da Comissão Europeia de {data_ee(DATA_RIF_EE, l)}. " if not (s == "Spain" and SMI_CAMBIATO) else
+                                                    f"É o mínimo com o salário mínimo de {ANNO_SMI} (Orden PRE/1282/2007). ") + (nota or 'A polícia de fronteiras decide.')),
             (f"O valor para entrar {dove} é por pessoa?", "Sim: a tabela dá o valor mínimo por dia e por pessoa. Para duas pessoas, o dobro."),
             ("Preciso levar em dinheiro vivo?", "Não necessariamente: o Código das Fronteiras Schengen aceita dinheiro, cheques de viagem e cartões de crédito." +
              (" Na Espanha o cartão deve vir com o extrato da conta ou caderneta atualizada; não valem cartas do banco nem extratos da internet." if s == "Spain" else "")),
@@ -12446,7 +12786,8 @@ def pagina_ee_stato(l, s):
 <h2>{"Ejemplos por días" if es else "Exemplos por dias"}</h2>
 <p class="lead">{"Mínimo que puedes tener que mostrar para entrar a " + escape(n) + ", según la estancia." if es else "Mínimo que você pode ter de mostrar para entrar " + escape(dove) + ", conforme a estadia."}</p>
 {tabella_esempi_stato_ee(s, l)}
-{fonte_rif_ee(l, ("Cálculo nuestro con las cifras de la tabla." if es else "Cálculo nosso com os valores da tabela.") + (" " + conv + "." if conv else ""))}
+{fonte_rif_ee(l, (("Cálculo nuestro con las cifras de la tabla." if es else "Cálculo nosso com os valores da tabela.") if not (s == "Spain" and SMI_CAMBIATO) else
+                   (f"Cálculo nuestro con el salario mínimo de {ANNO_SMI} ({SMI_ORA['decreto_es']})." if es else f"Cálculo nosso com o salário mínimo de {ANNO_SMI} ({SMI_ORA['decreto_es']}).")) + (" " + conv + "." if conv else ""))}
 {specifico}
 <h2>{"Además del dinero" if es else "Além do dinheiro"}</h2>
 <p>{"Para estancias de hasta 90 días en cualquier período de 180 días, el artículo 6 del Código de fronteras Schengen pide:" if es else "Para estadias de até 90 dias em qualquer período de 180 dias, o artigo 6 do Código das Fronteiras Schengen exige:"}</p>
@@ -12459,12 +12800,12 @@ def pagina_ee_stato(l, s):
 {griglia_stati_ee(l, "../", s)}
 {link_temi_ee(l, "../")}"""
     if es:
-        titolo = titolo_ee([f"¿Cuánto dinero necesito para entrar a {n}? {cifra} ({ANNO})", f"Cuánto dinero necesito para entrar a {n} en {ANNO}: {corta}",
-                            f"Cuánto dinero para entrar a {n} en {ANNO}: {corta}", f"Cuánto dinero necesito para entrar a {n} en {ANNO}"])
+        titolo = titolo_ee([f"¿Cuánto dinero necesito para entrar a {n}? {cifra} ({anno_s})", f"Cuánto dinero necesito para entrar a {n} en {anno_s}: {corta}",
+                            f"Cuánto dinero para entrar a {n} en {anno_s}: {corta}", f"Cuánto dinero necesito para entrar a {n} en {anno_s}"])
         descr = f"Dinero mínimo para entrar a {n} según la Comisión Europea ({data_ee(DATA_RIF_EE, l)}): {testo_imp}. Calculadora por días y personas, en dólares y pesos."
     else:
-        titolo = titolo_ee([f"Quanto dinheiro preciso para entrar {dove}? {cifra} ({ANNO})", f"Quanto dinheiro preciso para entrar {dove} em {ANNO}: {corta}",
-                            f"Quanto dinheiro para entrar {dove} em {ANNO}: {corta}", f"Quanto dinheiro preciso para entrar {dove} em {ANNO}"])
+        titolo = titolo_ee([f"Quanto dinheiro preciso para entrar {dove}? {cifra} ({anno_s})", f"Quanto dinheiro preciso para entrar {dove} em {anno_s}: {corta}",
+                            f"Quanto dinheiro para entrar {dove} em {anno_s}: {corta}", f"Quanto dinheiro preciso para entrar {dove} em {anno_s}"])
         descr = f"Dinheiro mínimo para entrar {dove} segundo a Comissão Europeia ({data_ee(DATA_RIF_EE, l)}): {testo_imp}. Calculadora por dias e pessoas, em reais."
     pagina_ee(l, s, titolo, descr, corpo, dom, briciole=[(("Entrar a " if es else "Entrar ") + (n if es else dove), perc_ee(l, s))], calcolatore=True)
 
@@ -12534,8 +12875,8 @@ def pagina_ee_requisitos(l):
                 "Passaporte válido por pelo menos três meses depois da data prevista de saída e emitido há menos de 10 anos, comprovantes da viagem (hospedagem, roteiro, passagem de volta) "
                 "e dinheiro suficiente conforme o país de entrada. Sem visto, por até 90 dias a cada 180 dias."),
                ("Quais são os requisitos para entrar em Portugal como turista?",
-                f"Os mesmos do Código das Fronteiras Schengen; em dinheiro, a tabela da Comissão pede {soldi_ee(RIF_SR['Portugal']['importi'][0][0], 'EUR', l)} por entrada mais "
-                f"{soldi_ee(RIF_SR['Portugal']['importi'][1][0], 'EUR', l)} por dia."),
+                f"Os mesmos do Código das Fronteiras Schengen; em dinheiro, a tabela da Comissão pede {soldi_ee(RIF_EE['Portugal']['importi'][0][0], 'EUR', l)} por entrada mais "
+                f"{soldi_ee(RIF_EE['Portugal']['importi'][1][0], 'EUR', l)} por dia."),
                ("Seguro viagem é obrigatório para brasileiro?", "O Código das Fronteiras Schengen não menciona seguro entre as condições de entrada. Para quem precisa de visto, é obrigatório. Veja a página do seguro."),
                ("Quanto tempo posso ficar sem visto?", "Até 90 dias em qualquer período de 180 dias, somando todos os países Schengen.")]
     corpo = f"""<section class="hero">{h1_diviso(h1)}
@@ -12579,7 +12920,7 @@ def pagina_ee_carta(l):
 <p>La Orden no fija un plazo: la comisaría tramita la solicitud {cita_ee("carta_brevedad")}. Además, {cita_ee("carta_entrevista")}; si el invitante no acude en el plazo fijado, {cita_ee("carta_quince")}, la solicitud se considera desistida. Sobre el precio, la Orden no fija un importe: remite a la orden de tasas de extranjería y dice: {cita_ee("carta_tasa")} {cita_ee("carta_denegacion")}.</p>
 <p class="small">No publicamos el importe de la tasa porque no lo hemos leído en una fuente oficial: la página de la Policía Nacional sobre la carta de invitación no respondía a nuestro servidor. Pregunta en la comisaría.</p>
 <h2>La carta no sustituye el dinero</h2>
-<p>Aunque tengas carta de invitación, en España sigues teniendo que poder demostrar los medios económicos: {soldi_ee(RIF_SR["Spain"]["importi"][0][0], "EUR", l)} por persona y día, con un mínimo de {soldi_ee(RIF_SR["Spain"]["importi"][1][0], "EUR", l)}. Detalles en <a href="../{SLUG_EE[l]["Spain"]}">cuánto dinero necesito para entrar a España</a>.</p>
+<p>Aunque tengas carta de invitación, en España sigues teniendo que poder demostrar los medios económicos: {soldi_ee(RIF_EE["Spain"]["importi"][0][0], "EUR", l)} por persona y día, con un mínimo de {soldi_ee(RIF_EE["Spain"]["importi"][1][0], "EUR", l)}. Detalles en <a href="../{SLUG_EE[l]["Spain"]}">cuánto dinero necesito para entrar a España</a>.</p>
 {fonte_ee(("boe_carta", "cfs_es"), l)}"""
         dom = [("¿La carta de invitación es obligatoria para entrar a España?", "No siempre: la Orden PRE/1283/2007 dice que podrá ser exigida en el puesto fronterizo. Si te alojas en casa de alguien, es el justificante de alojamiento previsto; con hotel basta la reserva. La policía de fronteras decide."),
                ("¿Dónde se pide la carta de invitación?", "La pide la persona que invita, en la comisaría de policía de su lugar de residencia en España."),
@@ -12609,7 +12950,7 @@ def pagina_ee_carta(l):
 <p>A Orden não fixa um prazo: diz que o pedido é resolvido com a maior brevidade possível (<span lang="es">{cita_ee("carta_brevedad")}</span>) e que quem convida pode ser chamado para uma entrevista. Também não fixa o valor: remete à tabela de taxas de estrangeiros e diz que a taxa é paga em até um mês depois da notificação, e que o comprovante é apresentado para retirar a carta.</p>
 <p class="small">Não publicamos o valor da taxa porque não o lemos em uma fonte oficial: a página da Polícia Nacional espanhola sobre a carta não respondeu ao nosso servidor. Quem convida pode perguntar na delegacia.</p>
 <h2>A carta não substitui o dinheiro</h2>
-<p>Mesmo com carta-convite, na Espanha é preciso comprovar os meios econômicos: {soldi_ee(RIF_SR["Spain"]["importi"][0][0], "EUR", l)} por pessoa e por dia, com mínimo de {soldi_ee(RIF_SR["Spain"]["importi"][1][0], "EUR", l)}. Detalhes em <a href="../{SLUG_EE[l]["Spain"]}">quanto dinheiro preciso para entrar na Espanha</a>.</p>
+<p>Mesmo com carta-convite, na Espanha é preciso comprovar os meios econômicos: {soldi_ee(RIF_EE["Spain"]["importi"][0][0], "EUR", l)} por pessoa e por dia, com mínimo de {soldi_ee(RIF_EE["Spain"]["importi"][1][0], "EUR", l)}. Detalhes em <a href="../{SLUG_EE[l]["Spain"]}">quanto dinheiro preciso para entrar na Espanha</a>.</p>
 <h2>E em Portugal?</h2>
 <p>O Código das Fronteiras Schengen prevê que as declarações de tomada a cargo e os termos de responsabilidade assinados por anfitriões, quando previstos no direito nacional, {cita_ee("pt_convite_meios")}. Não conseguimos ler as regras portuguesas sobre o termo de responsabilidade (o site da AIMA não respondeu ao nosso servidor): confirme na fonte oficial antes de viajar.</p>
 {fonte_ee(("boe_carta", "cfs_pt"), l)}"""
@@ -12816,7 +13157,8 @@ def controlli_ee():
 VL = json.loads((DATI / "visados.json").read_text(encoding="utf-8"))
 F_VL, L_VL, C_VL = VL["fonti"], VL["letture"], VL["cambi"]
 DOM_VL = VL["domanda"]["query"]
-IPREM_VL, SMI_VL, RMMG_VL = INDICI["es_iprem"]["valore"], INDICI["es_smi"]["valore"], INDICI["pt_rmmg"]["valore"]
+# 13/12/2026: lo SMI è quello in vigore alla data di generazione (IND), come nel calcolatore inglese; IPREM e RMMG non hanno un valore successivo
+IPREM_VL, SMI_VL, RMMG_VL = INDICI["es_iprem"]["valore"], IND["es_smi"]["valore"], INDICI["pt_rmmg"]["valore"]
 MEZZI_IT_VL = LIT["mezzi"]
 F_CIRC_VL = SI["fonti"]["circolare"]
 SEZ_VL = {"es": "es/visados/", "pt": "pt/vistos/"}
@@ -13330,17 +13672,18 @@ def pagina_vl_es(visto, naz):
         fam1 = mensile_nd_vl(2) - m1
         fam2 = mensile_nd_vl(3) - mensile_nd_vl(2)
         if es:
-            h1 = f"Visa de nómada digital España para {N['pl']} ({ANNO}): ingresos y costo"
+            h1 = f"Visa de nómada digital España para {N['pl']} ({ANNO_SMI}): ingresos y costo"
             lead = (f"La visa de nómada digital de España pide ingresos de al menos <strong>{soldi_vl(m1, 'EUR', l)} al mes</strong> ({approx_vl(m1, val, l)}), "
-                    f"el 200 % del salario mínimo de {ANNO}, según la ficha del Consulado General de España en Buenos Aires (leída el {data_lv('es_ba_nd', l)}); "
+                    f"el 200 % del salario mínimo de {ANNO_SMI}, según la ficha del Consulado General de España en Buenos Aires (leída el {data_lv('es_ba_nd', l)}); "
                     f"para {N['pl']} {tasa_frase_vl(naz, cons)} "
                     f"(listado del {data_ee(F_VL[TASAS_ES_VL[naz]['f']]['data_listino'], l)}).")
-            titolo = titolo_vl([f"Visa nómada digital España para {N['pl']} {ANNO}: ingresos y costo", f"Visa nómada digital España para {N['pl']}: ingresos y costo"])
+            titolo = titolo_vl([f"Visa nómada digital España para {N['pl']} {ANNO_SMI}: ingresos y costo", f"Visa nómada digital España para {N['pl']}: ingresos y costo"])
             descr = (f"Visa de nómada digital de España para {N['pl']}: {soldi_vl(m1, 'EUR', l)} al mes (200 % del SMI) en {N['nval']}, familia, tasa del consulado en {cons} y requisitos.")
             sez = f"""<h2>Ingresos mínimos</h2>
-<p>La ficha del visado dice: {cita_vl("nd_200")} Y para la familia: {cita_vl("nd_familia")} Con el salario mínimo interprofesional de {ANNO} ({soldi_vl(SMI_VL, 'EUR', l)} al mes, Real Decreto 126/2026) son {soldi_vl(m1, 'EUR', l)} al mes para ti, {soldi_vl(fam1, 'EUR', l)} por el primer familiar y {soldi_vl(fam2, 'EUR', l)} por cada uno de los demás.</p>
+<p>La ficha del visado dice: {cita_vl("nd_200")} Y para la familia: {cita_vl("nd_familia")} Con el salario mínimo interprofesional de {ANNO_SMI} ({soldi_vl(SMI_VL, 'EUR', l)} al mes, {SMI_ORA['decreto_es']}) son {soldi_vl(m1, 'EUR', l)} al mes para ti, {soldi_vl(fam1, 'EUR', l)} por el primer familiar y {soldi_vl(fam2, 'EUR', l)} por cada uno de los demás.</p>
 {tabella_famiglia_vl(mensile_nd_vl, val, l, anni=False)}
-{fonte_vl(["es_ba_nd"], l, f"SMI de {ANNO}: {soldi_vl(SMI_VL, 'EUR', l)} al mes (Real Decreto 126/2026, BOE).")}
+{fonte_vl(["es_ba_nd"], l, f"SMI de {ANNO_SMI}: {soldi_vl(SMI_VL, 'EUR', l)} al mes ({SMI_ORA['decreto_es']}, BOE).")}
+{p_smi_ee(l, nd=True)}
 {nota_cambio_vl(val, l)}
 <h2>Cuánto cuesta la visa en {escape(N['paese'])}</h2>
 <p>{fr_tasa}</p>
@@ -13352,22 +13695,23 @@ def pagina_vl_es(visto, naz):
                  f"¿Cuánto cuesta la visa de nómada digital de España para {N['pl']}?",
                  f"{tasa_frase_vl(naz, cons, True)}. Los ingresos que hay que demostrar son {soldi_vl(m1, 'EUR', l)} al mes ({approx_vl(m1, val, l)})."),
                 ("visa nomada digital españa salario minimo", "¿Qué salario mínimo pide la visa de nómada digital?",
-                 f"El 200 % del salario mínimo interprofesional: con el SMI de {ANNO} ({soldi_vl(SMI_VL, 'EUR', l)}), {soldi_vl(m1, 'EUR', l)} al mes."),
+                 f"El 200 % del salario mínimo interprofesional: con el SMI de {ANNO_SMI} ({soldi_vl(SMI_VL, 'EUR', l)}), {soldi_vl(m1, 'EUR', l)} al mes."),
                 ("visa nómada digital españa familia", "¿Cuánto más necesito si voy con mi familia?",
                  f"Al menos el 75 % del SMI ({soldi_vl(fam1, 'EUR', l)} al mes) por el primer familiar y el 25 % ({soldi_vl(fam2, 'EUR', l)}) por cada uno de los demás."),
             ])
             breve = f"Nómada digital para {N['pl']}"
         else:
-            h1 = f"Visto de nômade digital Espanha para brasileiros ({ANNO}): renda e valor"
+            h1 = f"Visto de nômade digital Espanha para brasileiros ({ANNO_SMI}): renda e valor"
             lead = (f"O visto de nômade digital da Espanha pede renda de pelo menos <strong>{soldi_vl(m1, 'EUR', l)} por mês</strong> ({approx_vl(m1, val, l)}), "
-                    f"200% do salário mínimo espanhol de {ANNO}, segundo a ficha do Consulado-Geral da Espanha em Buenos Aires (lida em {data_lv('es_ba_nd', l)}); "
+                    f"200% do salário mínimo espanhol de {ANNO_SMI}, segundo a ficha do Consulado-Geral da Espanha em Buenos Aires (lida em {data_lv('es_ba_nd', l)}); "
                     f"a taxa do visto no Consulado-Geral da Espanha em São Paulo é de {tasa_b} (tabela de {data_ee(F_VL['es_tasas_br']['data_listino'], l)}).")
-            titolo = titolo_vl([f"Visto nômade digital Espanha para brasileiros {ANNO}: renda e valor", "Visto nômade digital Espanha para brasileiros: renda e valor"])
+            titolo = titolo_vl([f"Visto nômade digital Espanha para brasileiros {ANNO_SMI}: renda e valor", "Visto nômade digital Espanha para brasileiros: renda e valor"])
             descr = (f"Visto de nômade digital da Espanha para brasileiros: {soldi_vl(m1, 'EUR', l)} por mês (200% do SMI) em reais, cônjuge e dependentes, taxa de {tasa_b} e requisitos.")
             sez = f"""<h2>Renda mínima</h2>
-<p>A ficha do visto diz (em espanhol): {cita_vl("nd_200")} E para a família: {cita_vl("nd_familia")} Com o salário mínimo espanhol de {ANNO} ({soldi_vl(SMI_VL, 'EUR', l)} por mês, Real Decreto 126/2026), são {soldi_vl(m1, 'EUR', l)} por mês para você, {soldi_vl(fam1, 'EUR', l)} pelo primeiro familiar (cônjuge, por exemplo) e {soldi_vl(fam2, 'EUR', l)} por cada um dos outros.</p>
+<p>A ficha do visto diz (em espanhol): {cita_vl("nd_200")} E para a família: {cita_vl("nd_familia")} Com o salário mínimo espanhol de {ANNO_SMI} ({soldi_vl(SMI_VL, 'EUR', l)} por mês, {SMI_ORA['decreto_es']}), são {soldi_vl(m1, 'EUR', l)} por mês para você, {soldi_vl(fam1, 'EUR', l)} pelo primeiro familiar (cônjuge, por exemplo) e {soldi_vl(fam2, 'EUR', l)} por cada um dos outros.</p>
 {tabella_famiglia_vl(mensile_nd_vl, val, l, anni=False)}
-{fonte_vl(["es_ba_nd"], l, f"SMI de {ANNO}: {soldi_vl(SMI_VL, 'EUR', l)} por mês (Real Decreto 126/2026, BOE).")}
+{fonte_vl(["es_ba_nd"], l, f"SMI de {ANNO_SMI}: {soldi_vl(SMI_VL, 'EUR', l)} por mês ({SMI_ORA['decreto_es']}, BOE).")}
+{p_smi_ee(l, nd=True)}
 {nota_cambio_vl(val, l)}
 <h2>Quanto custa o visto no Brasil</h2>
 <p>{fr_tasa}</p>
@@ -13796,6 +14140,7 @@ def pagina_vl_indice(l):
 <h2>Todos los visados</h2>
 {tab}
 <p class="small">Ingresos: mínimo para el solicitante, sin familia. Tasas: listado del consulado del país de la nacionalidad (fechas en cada página).</p>
+{p_smi_ee(l, nd=True)}
 <h2>De dónde salen las cifras</h2>
 <p>Ingresos: Reglamento de extranjería español (Real Decreto 1155/2024, BOE), fichas del Consulado General de España en Buenos Aires, Ministerio de Negocios Extranjeros de Portugal, circular MUR/MAECI italiana. Tasas: listados de los consulados de España en Bogotá, Santiago de Chile, Buenos Aires, Lima y México, y tablas consulares italianas del cuarto trimestre de 2026. Cambios: BCE y bancos centrales u organismos oficiales de cada país, el mismo día ({data_ee(C_VL['data'], l)}). Cada página cita la frase oficial y la fecha de lectura.</p>
 <p>¿Solo vas de viaje? <a href="../">Cuánto dinero necesitas para entrar a Europa</a>.</p>"""
@@ -13819,6 +14164,7 @@ def pagina_vl_indice(l):
 <h2>Todos os vistos</h2>
 {tab}
 <p class="small">Renda: mínimo para o titular, sem família. Taxas: tabelas oficiais (datas em cada página).</p>
+{p_smi_ee(l, nd=True)}
 <h2>De onde vêm os valores</h2>
 <p>Renda: Regulamento de estrangeiros espanhol (Real Decreto 1155/2024, BOE), fichas do Consulado-Geral da Espanha em Buenos Aires, Ministério dos Negócios Estrangeiros de Portugal, circular MUR/MAECI italiana. Taxas: tabelas do Consulado-Geral da Espanha em São Paulo e da Embaixada em Brasília, do Ministério português e do Consulado-Geral da Itália em São Paulo. Câmbio: BCE, {data_ee(C_VL['data'], l)}. Cada página cita a frase oficial e a data de leitura.</p>
 <p>Só vai viajar? <a href="../">Quanto dinheiro você precisa para entrar na Europa</a>.</p>"""

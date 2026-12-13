@@ -220,6 +220,13 @@ Esce con codice 1 se qualcosa non va.
 46. (5/12/2026) Affiliazioni solo dove il prodotto serve la pagina (studio AdSense, azione V5 e criterio 5 della sez. 8): nessun riquadro
     fuori tema (SafetyWing su rifiuti, DTV e Messico; Wise su «Who moved where»; italki sugli elenchi dei centri) o su una pagina con meno
     di 200 parole proprie; link rel="sponsored" solo nei riquadri aff-r; pagine con affiliazioni entro il 30 % delle pagine in indice.
+47. (13/12/2026) Cifre 2027. 'prossimo' in un indice di dati/programmi.json (valore ufficiale già pubblicato, in vigore da 'dal'): il motore
+    usa il valore di oggi fino al giorno prima e quello nuovo da 'dal' (per data di generazione); la pagina del programma mostra la tabella
+    «Until … / From …» con le due colonne ricalcolate qui in modo indipendente (valore × fattore, × mensilità, / 12), la fonte con la
+    data di lettura e i frammenti del decreto coerenti con il valore (1 286, 18 004 = 1.286 × 14, 1/1/2027); titolo con l'anno giusto.
+    'proposta' (indice o programma): la cifra compare solo nel riquadro «not yet official», con fonte e data, mai nella cifra principale,
+    nel titolo, nella descrizione o nei dati del calcolatore. Gli esempi a mano del 2026 (controlli 1 e 2) si calcolano sempre con gli
+    indici di prima del cambio; quelli del 2027 (ESEMPI_DOPO) con quelli di dopo, da subito.
 """
 import html
 import json
@@ -595,14 +602,30 @@ def valore(o, campo, a):
     return o[campo] if a is None else G.converti_importi(o, a, T)[campo]
 
 
+# 13/12/2026: esempi a mano con lo SMI 2027 (Real Decreto 1013/2026: 1.286 € × 14), calcolati con gli indici di dopo il cambio.
+ESEMPI_DOPO = [
+    ("ES nomadi 2027, 1 adulto: 200% × 1.286 = 2.572 al mese (× 14)", "spain-digital-nomad-visa", "std", 1, 0, "mensile", None, 2572.00),
+    ("ES nomadi 2027, 1 adulto, annuo: 2.572 × 14", "spain-digital-nomad-visa", "std", 1, 0, "annuale", None, 36008.00),
+    ("ES nomadi 2027, 1 adulto, su 12 mesi: 36.008 / 12 = 3.000,666…", "spain-digital-nomad-visa", "std", 1, 0, "mensile12", None, 3000.67),
+    ("ES nomadi 2027, coppia: 2.572 + 75% × 1.286 = 964,50", "spain-digital-nomad-visa", "std", 2, 0, "mensile", None, 3536.50),
+    ("ES nomadi 2027, coppia + 2 figli: 2.572 + 964,50 + 2 × 321,50", "spain-digital-nomad-visa", "std", 2, 2, "mensile", None, 4179.50),
+    ("ES nomadi 2027, coppia + 2 figli, annuo: 4.179,50 × 14", "spain-digital-nomad-visa", "std", 2, 2, "annuale", None, 58513.00),
+    ("ES non lucrativo 2027: IPREM senza valore nuovo, resta 4 × 600", "spain-non-lucrative-visa", "std", 1, 0, "mensile", None, 2400.00),
+    ("PT D7 2027: la proposta (970) non entra nel calcolo, resta 920", "portugal-d7-visa", "std", 1, 0, "mensile", None, 920.00),
+    ("DE Blue Card 2027: la proposta (53.100) non entra nel calcolo, resta 50.700", "germany-eu-blue-card", "std", 1, 0, "annuale", None, 50700.00),
+]
+
+
 def controlla_esempi():
     errori = []
-    for descr, slug, vid, ad, fi, campo, a, atteso in ESEMPI:
-        v = valore(G.calcola(P[slug], vid, ad, fi), campo, a)
-        if abs(v - atteso) > 0.001:
-            errori.append(f"ESEMPIO SBAGLIATO: {descr}: atteso {atteso}, calcolato {v}")
+    # gli esempi del 2026 valgono per gli indici di prima del cambio, quelli di ESEMPI_DOPO per gli indici di dopo: sempre, qualunque sia la data
+    for elenco, quale in ((ESEMPI, "prima"), (ESEMPI_DOPO, "dopo")):
+        for descr, slug, vid, ad, fi, campo, a, atteso in elenco:
+            v = valore(G.calcola(P[slug], vid, ad, fi, quale), campo, a)
+            if abs(v - atteso) > 0.001:
+                errori.append(f"ESEMPIO SBAGLIATO: {descr}: atteso {atteso}, calcolato {v}")
     for descr, slug, vid, x, k, cur, atteso in ESITI:
-        e = G.esito(P[slug], G.calcola(P[slug], vid, 1, 0), x, k, cur, T)
+        e = G.esito(P[slug], G.calcola(P[slug], vid, 1, 0, "prima"), x, k, cur, T)
         if e != atteso:
             errori.append(f"ESITO SBAGLIATO: {descr}: atteso {atteso}, calcolato {e}")
     return errori
@@ -621,15 +644,18 @@ def casi_casuali(n=3000, seme=11):
 
 def controlla_js(casi):
     """Esegue il motore JS con node sugli stessi casi e confronta i risultati con il Python."""
-    dati = {"programmi": G.PROG, "indici": G.INDICI}
-    script = ("var D=" + json.dumps(dati) + ";var T=" + json.dumps(G.CAMBI["tassi"]) + ";var TT=" + json.dumps(T) + ";\n" + G.MOTORE_JS +
+    dati = {"programmi": G.PROG, "indici": G.IND}
+    script = ("var D=" + json.dumps(dati) + ";var D0=" + json.dumps({"programmi": G.PROG, "indici": G.IND_PRIMA}) +
+              ";var D1=" + json.dumps({"programmi": G.PROG, "indici": G.IND_DOPO}) + ";var es1=" +
+              json.dumps([[e[1], e[2], e[3], e[4], e[5], e[6]] for e in ESEMPI_DOPO]) + ";var T=" + json.dumps(G.CAMBI["tassi"]) + ";var TT=" + json.dumps(T) + ";\n" + G.MOTORE_JS +
               "\nvar casi=" + json.dumps(casi) + ";var es=" + json.dumps([[e[1], e[2], e[3], e[4], e[5], e[6]] for e in ESEMPI]) +
               ";var esiti=" + json.dumps([[e[1], e[2], e[3], e[4], e[5]] for e in ESITI]) + ";\n"
               "function trova(s){for(var i=0;i<D.programmi.length;i++)if(D.programmi[i].slug===s)return D.programmi[i];}\n"
               "var out={casi:casi.map(function(c){var P=trova(c[0]);var o=calcola(D,P,c[1],c[2],c[3]);var cv=convertiImporti(o,c[4],T);"
               "return [o.mensile,o.annuale,o.mensile12,cv.mensile,cv.annuale,cv.mensile12,esito(P,o,c[5],c[6],c[7],T)];}),"
-              "es:es.map(function(e){var o=calcola(D,trova(e[0]),e[1],e[2],e[3]);return e[5]?convertiImporti(o,e[5],TT)[e[4]]:o[e[4]];}),"
-              "esiti:esiti.map(function(e){var P=trova(e[0]);return esito(P,calcola(D,P,e[1],1,0),e[2],e[3],e[4],TT);})};"
+              "es:es.map(function(e){var o=calcola(D0,trova(e[0]),e[1],e[2],e[3]);return e[5]?convertiImporti(o,e[5],TT)[e[4]]:o[e[4]];}),"
+              "es1:es1.map(function(e){var o=calcola(D1,trova(e[0]),e[1],e[2],e[3]);return e[5]?convertiImporti(o,e[5],TT)[e[4]]:o[e[4]];}),"
+              "esiti:esiti.map(function(e){var P=trova(e[0]);return esito(P,calcola(D0,P,e[1],1,0),e[2],e[3],e[4],TT);})};"
               "console.log(JSON.stringify(out));")
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as fh:
         fh.write(script)
@@ -648,13 +674,209 @@ def controlla_js(casi):
         py = [o["mensile"], o["annuale"], o["mensile12"], cv["mensile"], cv["annuale"], cv["mensile12"]]
         if any(abs(a - b) > 0.001 for a, b in zip(py, j[:6])) or G.esito(P[c[0]], o, c[5], c[6], c[7], G.CAMBI["tassi"]) != j[6]:
             errori.append(f"JS diverso dal Python per {c}: py {py} js {j}")
-    for e, j in zip(ESEMPI, js["es"]):
+    for e, j in list(zip(ESEMPI, js["es"])) + list(zip(ESEMPI_DOPO, js["es1"])):
         if abs(j - e[7]) > 0.001:
             errori.append(f"JS sbaglia l'esempio {e[0]}: {j}")
     for e, j in zip(ESITI, js["esiti"]):
         if j != e[6]:
             errori.append(f"JS sbaglia l'esito {e[0]}: {j}")
     return errori[:20]
+
+
+# ---------------------------------------------------------------- 47. Cifre 2027: ufficiali ('prossimo') e proposte ('proposta') (13/12/2026)
+def _eur47(v):
+    t = f"{round(v + 1e-9, 2):,.2f}"
+    return "€" + (t[:-3] if t.endswith(".00") else t)
+
+
+def _corta47(iso):
+    from datetime import date
+    d = date.fromisoformat(iso)
+    return f"{d.day} {G.MESI[d.month - 1][:3]} {d.year}"
+
+
+def _data47(iso):
+    from datetime import date
+    d = date.fromisoformat(iso)
+    return f"{d.day} {G.MESI[d.month - 1]} {d.year}"
+
+
+def controlla_2027(online=True):
+    """47. Cifre ufficiali che cambiano a una data e cifre solo proposte: ricalcolo indipendente da dati/programmi.json.
+    Online: i frammenti del testo ufficiale del valore successivo si rileggono alla fonte (client semplice); se la fonte non risponde
+    200 è un avviso, se risponde e un frammento manca è un errore."""
+    from datetime import date, timedelta
+    errori = []
+    D = json.loads((G.DATI / "programmi.json").read_text(encoding="utf-8"))
+    giorno = G.GIORNO_INDICI.isoformat()
+    n_uff = n_prop = 0
+    come = leggi("how-it-works/index.html")
+    for k, I in D["indici"].items():
+        N = I.get("prossimo")
+        if N and I.get("proposta"):
+            errori.append(f"47: indice {k} con 'prossimo' e 'proposta' insieme")
+        if not N:
+            continue
+        np_ = I.get("pagamenti", 12)
+        fo = N["fonti"][0]
+        fr = fo.get("frammenti", {})
+        cifre = lambda t: [float(x.replace(" ", "").replace(".", "").replace(",", ".")) for x in re.findall(r"\d[\d .]*(?:,\d+)?", t)]
+        if fo.get("http") != 200 or not fo["url"].startswith("https://") or not fo.get("controllato_il"):
+            errori.append(f"47: {k}: fonte del valore successivo senza http 200, URL o data di lettura")
+        if N["valore"] not in cifre(fr.get("art1", "")) or N["annuo"] not in cifre(fr.get("art3", "")):
+            errori.append(f"47: {k}: valore o importo annuo diversi dai frammenti del decreto")
+        if abs(N["valore"] * np_ - N["annuo"]) > 0.001:
+            errori.append(f"47: {k}: importo annuo diverso da valore × {np_}")
+        d_dal = date.fromisoformat(N["dal"])
+        if f"{d_dal.day} de enero de {d_dal.year}" not in fr.get("vigore", "") or d_dal.month != 1 or N["anno"] != d_dal.year:
+            errori.append(f"47: {k}: data di entrata in vigore diversa dal frammento")
+        if N["valore"] == I["valore"] or fo["controllato_il"] > date.today().isoformat():
+            errori.append(f"47: {k}: valore successivo uguale a quello di oggi o data di lettura nel futuro")
+        if online and fr:
+            try:
+                raw = urllib.request.urlopen(urllib.request.Request(fo["url"], headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}),
+                                             timeout=60).read().decode("utf-8", "replace")
+                testo_f = re.sub(r"\s+", " ", html.unescape(re.sub(r"(?s)<[^>]+>", " ", raw)))
+                for nome_fr, x in fr.items():
+                    if x not in testo_f:
+                        errori.append(f"47: {k}: frammento '{nome_fr}' non più presente nella fonte ufficiale {fo['url']}")
+            except Exception as e:  # noqa: BLE001
+                avviso(47, f"{fo['url']}: non riletta ({e})")
+        dopo = giorno >= N["dal"]
+        if (k in G.CAMBIATI) != dopo or G.IND[k]["valore"] != (N["valore"] if dopo else I["valore"]):
+            errori.append(f"47: {k}: il motore non usa il valore giusto per la data {giorno}")
+        fino, da = _data47((d_dal - timedelta(days=1)).isoformat()), _data47(N["dal"])
+        fino_c, da_c = _corta47((d_dal - timedelta(days=1)).isoformat()), _corta47(N["dal"])
+        attesa_cf = (f"<strong>Until {fino}:</strong> {_eur47(I['valore'])}" if dopo else f"<strong>From {da}:</strong> {_eur47(N['valore'])}")
+        if attesa_cf not in come or fo["url"].replace("&", "&amp;") not in come:
+            errori.append(f"47: How it works senza il valore {'precedente' if dopo else 'successivo'} di {k} o senza la fonte")
+        for Pj in D["programmi"]:
+            V = Pj["varianti"][0]
+            if V["base"].get("indice") != k:
+                continue
+            n_uff += 1
+            t = leggi(f"{Pj['slug']}/index.html")
+            m = re.search(rf'<h2 id="from-{N["anno"]}">(.*?)</h2>(.*?)<p class="fonte">Both columns', t, re.S)
+            if not m:
+                errori.append(f"47: {Pj['slug']}: manca il blocco «Until / From»")
+                continue
+            tit_b, blocco = m.group(1), m.group(2)
+            righe = []
+            for val in (I["valore"], N["valore"]):
+                main = round(val * V["fattore"] + 1e-9, 2)
+                anno = round(main * np_ + 1e-9, 2)
+                r = [val, main, anno, round(anno / 12 + 1e-9, 2)] if np_ != 12 else [val, main, anno]
+                fam = V["famiglia"]
+                r += [round(val * fam[c] + 1e-9, 2) for c in (("primo", "altri") if fam["tipo"] == "tutti" else ("adulto", "figlio") if fam["tipo"] == "per_eta" else ())]
+                righe.append(r)
+            for a, b in zip(*righe):
+                if f'<td class="n">{_eur47(a)}</td><td class="n">{_eur47(b)}</td>' not in blocco:
+                    errori.append(f"47: {Pj['slug']}: riga {_eur47(a)} / {_eur47(b)} assente dalla tabella «Until / From»")
+            if blocco.count('<tr><th scope="row"') != len(righe[0]):
+                errori.append(f"47: {Pj['slug']}: righe della tabella diverse dalle attese ({len(righe[0])})")
+            if f"Until {fino_c}</th>" not in blocco or f"From {da_c}</th>" not in blocco:
+                errori.append(f"47: {Pj['slug']}: intestazioni della tabella senza le due date in forma corta")
+            # 13/12/2026 (revisione): a 390 px la colonna del 2027 usciva dallo schermo: tabella compatta, intestazioni corte e celle che vanno a capo
+            if '<div class="tab compatta"><table id="t-cambio">' not in blocco or blocco.count('style="white-space:normal') != 3 + len(righe[0]):
+                errori.append(f"47: {Pj['slug']}: la tabella «Until / From» non è compatta o ha celle che non vanno a capo")
+            if max(len(x) for x in re.findall(r'<th scope="col"[^>]*>([^<]*)</th>', blocco)) > 17:
+                errori.append(f"47: {Pj['slug']}: intestazione della tabella «Until / From» oltre 17 caratteri")
+            # nessuna promessa di un cambio automatico: la pagina dice solo fino a quando vale la cifra
+            if re.search(r"switch(es)? to", blocco) or re.search(r"switch(es)? to", come):
+                errori.append(f"47: {Pj['slug']} o How it works: promessa di un cambio automatico («switches to»)")
+            sup = re.search(r'<section class="card summary".*?</section>', t, re.S).group(0)
+            riga_hero = f'<a href="#from-{N["anno"]}">From {da}: {_eur47(righe[1][1])} '
+            if (riga_hero in sup) == dopo:
+                errori.append(f"47: {Pj['slug']}: riga «From {da}» nel riquadro in alto {'ancora presente dopo il cambio' if dopo else 'assente'}")
+            if fo["url"].replace("&", "&amp;") not in blocco or f"read on {_data47(fo['controllato_il'])}" not in blocco:
+                errori.append(f"47: {Pj['slug']}: fonte o data di lettura assenti dal blocco")
+            if ("what changed on" in tit_b) != dopo or (f"from {da}" in tit_b) == dopo:
+                errori.append(f"47: {Pj['slug']}: titolo del blocco non coerente con la data {giorno}")
+            ora, altra = (righe[1], righe[0]) if dopo else (righe[0], righe[1])
+            cifra = re.search(r'<p class="cifra">.*?</p>', t, re.S).group(0)
+            titolo = re.search(r"<title>(.*?)</title>", t, re.S).group(1)
+            descr = re.search(r'<meta name="description" content="(.*?)">', t, re.S).group(1)
+            if f"<strong>{_eur47(ora[1])}</strong>" not in cifra or _eur47(altra[1]) in cifra:
+                errori.append(f"47: {Pj['slug']}: la cifra principale non è quella in vigore alla data {giorno}")
+            anno_tit = N["anno"] if dopo else G.ANNO
+            if str(anno_tit) not in titolo or _eur47(ora[2]) not in titolo + descr or _eur47(altra[2]) in titolo + descr:
+                errori.append(f"47: {Pj['slug']}: titolo o descrizione senza l'anno {anno_tit} e la cifra in vigore")
+            dv = json.loads(re.search(r'<script type="application/json" id="dati-visti">(.*?)</script>', t, re.S).group(1).replace("<\\/", "</"))
+            if dv["indici"][k]["valore"] != (N["valore"] if dopo else I["valore"]):
+                errori.append(f"47: {Pj['slug']}: il calcolatore non usa il valore in vigore alla data {giorno}")
+    # proposte: solo nel riquadro «not yet official»
+    for Pj in D["programmi"]:
+        X = Pj.get("proposta")
+        attesi = []
+        if X:
+            attesi = [round(X["base"]["valore"] * X["fattori"][V["id"]] + 1e-9, 2) for V in Pj["varianti"] if V["id"] in X["fattori"]]
+            if len(attesi) != len(Pj["varianti"]):
+                errori.append(f"47: {Pj['slug']}: proposta senza un fattore per ogni categoria")
+        else:
+            for V in Pj["varianti"]:
+                k = V["base"].get("indice")
+                if k and D["indici"][k].get("proposta"):
+                    X = D["indici"][k]["proposta"]
+                    attesi.append(round(X["valore"] * V["fattore"] + 1e-9, 2))
+                    fam = V["famiglia"]
+                    if fam["tipo"] == "per_eta":
+                        attesi += [round(X["valore"] * fam["adulto"] + 1e-9, 2), round(X["valore"] * fam["figlio"] + 1e-9, 2)]
+        t = leggi(f"{Pj['slug']}/index.html")
+        if not X:
+            if 'id="proposed-' in t:
+                errori.append(f"47: {Pj['slug']}: riquadro di una proposta senza dati")
+            continue
+        n_prop += 1
+        m = re.search(rf'<h2 id="proposed-{X["anno"]}">.*?</h2><div class="indice">.*?</div>', t, re.S)
+        if not m:
+            errori.append(f"47: {Pj['slug']}: manca il riquadro della proposta")
+            continue
+        b = m.group(0)
+        passato = giorno >= X["dal"]
+        frase = (f"we have not yet read the official {X['anno']} text" if passato else
+                 "Until an official text is published, the only official amount is the one on this page")
+        if "not yet official" not in b or frase not in b or ("would be from" in b) or (passato and "Status when we last read the sources:" not in b):
+            errori.append(f"47: {Pj['slug']}: il riquadro non dice che la cifra non è ufficiale (o usa il tempo sbagliato per la data {giorno})")
+        if f"<strong>{X.get('etichetta', 'Proposed')}, not yet official</strong>" not in b and not passato:
+            errori.append(f"47: {Pj['slug']}: etichetta del riquadro diversa da «{X.get('etichetta', 'Proposed')}, not yet official»")
+        if re.search(r": [^.<]*: <strong>", b):
+            errori.append(f"47: {Pj['slug']}: doppi due punti nell'elenco degli importi proposti")
+        for f_ in X["fonti"]:
+            if f_.get("http") != 200 or f_["url"].replace("&", "&amp;") not in b or f"read on {_data47(f_['controllato_il'])}" not in b:
+                errori.append(f"47: {Pj['slug']}: fonte della proposta assente, non letta o senza data: {f_['url']}")
+        fuori = re.sub(r"<script\b.*?</script>", "", t.replace(b, ""), flags=re.S)
+        for v in attesi:
+            if f"<strong>{_eur47(v)}</strong>" not in b:
+                errori.append(f"47: {Pj['slug']}: importo proposto {_eur47(v)} assente dal riquadro")
+            if re.search(re.escape(_eur47(v)) + r"(?![\d.,]*\d)", fuori):
+                errori.append(f"47: {Pj['slug']}: l'importo proposto {_eur47(v)} compare fuori dal riquadro «not yet official»")
+        dv = re.search(r'<script type="application/json" id="dati-visti">(.*?)</script>', t, re.S).group(1)
+        if '"proposta"' in dv or '"prossimo"' in dv:
+            errori.append(f"47: {Pj['slug']}: proposta o valore successivo dentro i dati del calcolatore")
+    # pagine in spagnolo e portoghese sul visto spagnolo per nomadi digitali: riga datata con lo SMI successivo (200%, 75%, 25% ricalcolati
+    # qui) e, accanto, le cifre dell'altro periodo; il tempo della frase segue la data di generazione come la pagina inglese
+    S_ = D["indici"]["es_smi"]
+    N_ = S_.get("prossimo")
+    if N_:
+        dopo_ = G.GIORNO_INDICI.isoformat() >= N_["dal"]
+        for rel in sorted(str(p.relative_to(SITO)) for l_ in ("es/visados", "pt/vistos") for p in (SITO / l_).rglob("index.html")):
+            t = (SITO / rel).read_text(encoding="utf-8")
+            spagna_nd = rel.count("/") == 2 or "nomad" in rel and "espan" in rel
+            m_ = re.search(rf'<p class="small" id="smi-{N_["anno"]}">(.*?)</p>', t, re.S)
+            if not spagna_nd:
+                if m_:
+                    errori.append(f"47: {rel}: riga sullo SMI {N_['anno']} in una pagina che non riguarda il visto spagnolo per nomadi")
+                continue
+            l_ = rel.split("/")[0]
+            cifre = [_soldi_v(x, "EUR", l_) for v in (N_["valore"], S_["valore"]) for x in (v * 2, v * 0.75, v * 0.25)] + [_soldi_v(N_["valore"], "EUR", l_)]
+            if not m_ or any(c not in html.unescape(m_.group(1)) for c in cifre) or N_["fonti"][0]["url"] not in html.unescape(m_.group(1)) \
+                    or N_["decreto_es"] not in m_.group(1):
+                errori.append(f"47: {rel}: riga datata sullo SMI {N_['anno']} assente, senza fonte o con cifre diverse dal ricalcolo")
+            elif (("serán" in m_.group(1) or "serão" in m_.group(1) or "será" in m_.group(1)) == dopo_):
+                errori.append(f"47: {rel}: riga sullo SMI {N_['anno']} con il tempo sbagliato per la data di generazione")
+    if not n_uff or not n_prop:
+        errori.append("47: nessun programma con cifre 2027 ufficiali o proposte (atteso almeno uno dal 13/12/2026)")
+    return errori, n_uff, n_prop
 
 
 def leggi(rel):
@@ -875,9 +1097,13 @@ def controlla_contenuti():
         if not cond:
             errori.append(msg)
     es = leggi("spain-digital-nomad-visa/index.html")
-    deve("€2,442</strong> a month × 14 payments" in es and "€2,849 a month if spread over 12 payments" in es, "ES: manca la forma ufficiale 2.442 × 14 con l'equivalente su 12")
+    # 13/12/2026: dal giorno del cambio (SMI 2027) la cifra principale è quella nuova; l'altra resta nella tabella «Until / From» (controllo 47)
+    m_es, m12_es, smi_es = ("€2,572", "€3,000.67", "€1,286") if "es_smi" in G.CAMBIATI else ("€2,442", "€2,849", "€1,221")
+    cifra_es = re.search(r'<p class="cifra">.*?</p>', es, re.S)
+    deve(cifra_es and f"{m_es}</strong> a month × 14 payments" in cifra_es.group(0) and f"{m12_es} a month if spread over 12 payments" in cifra_es.group(0),
+         f"ES: manca la forma ufficiale {m_es} × 14 con l'equivalente su 12 nella cifra principale")
     deve("consulados/buenosaires" in es.lower() and "HANOI" in es, "ES: mancano le fonti dei consolati (Buenos Aires, Hanoi)")
-    deve("€1,221 a month × 14 payments" in es, "ES: SMI non indicato come 1.221 × 14")
+    deve(f"{smi_es} a month × 14 payments" in es, f"ES: SMI non indicato come {smi_es} × 14")
     # dal 30/10/2026 le pagine dei centri SELT (uk-english-test/chile/) nominano Santiago come città dell'elenco ufficiale: esclusa
     # dal 30/10/2026 anche l'elenco delle sedi thailandesi (thailand-dtv-visa/) nomina l'ambasciata a Santiago del Cile: esclusa
     # dal 4/11/2026 anche i visti di lunga durata per nazionalità (es/visados/, pt/vistos/) citano il listino del Consolato di Spagna a Santiago del Cile: esclusi
@@ -4031,6 +4257,15 @@ def controlla_ee(online=True):
     if hashlib.sha256(json.dumps(cont, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20] != E["impronta"]:
         errori.append("ES/PT: impronta di dati/entrar_europa.json diversa dal contenuto")
     RIF = S["riferimento"]
+    # 13/12/2026 — SMI 2027: dal giorno del cambio (per data di generazione) le due cifre della Spagna nelle pagine es/pt sono il 10% e il
+    # 90% dello SMI in vigore (Orden PRE/1282/2007), ricalcolate qui da dati/programmi.json; fino al giorno prima sono quelle della tabella.
+    _smi_dati = json.loads((SITO.parent / "dati" / "programmi.json").read_text(encoding="utf-8"))["indici"]["es_smi"]
+    _poi = _smi_dati.get("prossimo")
+    _smi_cambiato = bool(_poi) and G.GIORNO_INDICI.isoformat() >= _poi["dal"]
+    sp_tabella = [RIF["Spain"]["importi"][0][0], RIF["Spain"]["importi"][1][0]]
+    smi_ee = _poi["valore"] if _smi_cambiato else _smi_dati["valore"]
+    if _smi_cambiato:
+        RIF["Spain"]["importi"][0][0], RIF["Spain"]["importi"][1][0] = round(smi_ee * 0.10 + 1e-9, 2), round(smi_ee * 0.90 + 1e-9, 2)
     frammenti = {html.escape(L["frammento"], quote=False) for L in E["letture"].values()}
     sitemap = sitemap_completa()
     pagine = {}
@@ -4075,6 +4310,8 @@ def controlla_ee(online=True):
                     ammessi |= {_soldi_v(round(x * d_, 2), val, l) for d_ in range(1, 91)} | {_soldi_v(round(x * d_ / C["tassi"][val], 2), "EUR", l) for d_ in range(1, 91) if val != "EUR"}
             ammessi |= {_soldi_v(round(RIF["Portugal"]["importi"][0][0] + RIF["Portugal"]["importi"][1][0] * d_, 2), "EUR", l) for d_ in range(1, 91)}
             ammessi |= {_soldi_v(E["letture"]["es_seguro_30000"]["valore"], "EUR", l)}
+            if _smi_cambiato:  # la prima frase della Spagna cita lo SMI in vigore e le due cifre che la tabella indica ancora
+                ammessi |= {_soldi_v(smi_ee, "EUR", l)} | {_soldi_v(x, "EUR", l) for x in sp_tabella}
             for cifra in re.findall(r"(?:€\u00a0[\d.,]*\d|[\d.,]*\d\u00a0(?:€|CHF|CZK|DKK|NOK|PLN|SEK|ISK))", lead_t):
                 if cifra not in ammessi:
                     errori.append(f"ES/PT: cifra della prima frase di {perc} non nei dati né ricalcolabile: {cifra}")
@@ -4192,10 +4429,24 @@ def controlla_ee(online=True):
         n_js += len(casi)
         errori += [f"ES/PT {l}: calcolatore {c}: JS {j} ≠ Python {py}" for c, j, py in diff[:5]]
     # Spagna: 10% e 90% dello SMI 2026 = cifre della tabella
-    smi = G.INDICI["es_smi"]["valore"]
-    sp = RIF["Spain"]["importi"]
-    if round(smi * 0.10, 2) != sp[0][0] or round(smi * 0.90, 2) != sp[1][0]:
+    smi = _smi_dati["valore"]   # valore del file (quello a cui si riferisce la tabella della Commissione)
+    if round(smi * 0.10, 2) != sp_tabella[0] or round(smi * 0.90, 2) != sp_tabella[1]:
         errori.append("ES/PT: Spagna, 10%/90% dello SMI diversi dalla tabella della Commissione")
+    # riga datata sullo SMI successivo (o appena entrato in vigore) nell'hub e nella pagina della Spagna, con le cifre ricalcolate qui
+    if _poi:
+        for l in ("es", "pt"):
+            for p_ in ("", G.SLUG_EE[l]["Spain"]):
+                t_ = leggi(f"{l}/{p_}index.html")
+                m_ = re.search(rf'<p class="small" id="smi-{_poi["anno"]}">(.*?)</p>', t_, re.S)
+                attese = [_soldi_v(_poi["valore"], "EUR", l), _soldi_v(round(_poi["valore"] * 0.10 + 1e-9, 2), "EUR", l),
+                          _soldi_v(round(_poi["valore"] * 0.90 + 1e-9, 2), "EUR", l)] + [_soldi_v(x, "EUR", l) for x in sp_tabella]
+                if not m_ or any(html.escape(x, quote=False) not in m_.group(1) and x not in html.unescape(m_.group(1)) for x in attese) \
+                        or _poi["fonti"][0]["url"] not in html.unescape(m_.group(1)) or _poi["decreto_es"] not in m_.group(1):
+                    errori.append(f"ES/PT {l}: riga datata sullo SMI {_poi['anno']} assente o con cifre diverse dal ricalcolo in {l}/{p_}")
+                elif (("serán" in m_.group(1) or "serão" in m_.group(1)) == _smi_cambiato):
+                    errori.append(f"ES/PT {l}: riga sullo SMI {_poi['anno']} con il tempo sbagliato per la data in {l}/{p_}")
+        if "todavía no está publicado" in leggi(f"es/{G.SLUG_EE['es']['Spain']}index.html") or "ainda não foi publicado" in leggi(f"pt/{G.SLUG_EE['pt']['Spain']}index.html"):
+            errori.append("ES/PT: la pagina della Spagna dice ancora che il nuovo salario minimo non è pubblicato")
     # tabella dei visti = allegati
     for l, i in (("es", 1), ("pt", 1)):
         if (l, i) not in pagine:
@@ -4326,7 +4577,11 @@ def controlla_vl(online=True):
             if not ok:
                 errori.append(f"VL: valore {v} di {k} non scritto nel frammento ufficiale")
     # indici
-    iprem, smi, rmmg = G.INDICI["es_iprem"]["valore"], G.INDICI["es_smi"]["valore"], G.INDICI["pt_rmmg"]["valore"]
+    # 13/12/2026: SMI in vigore alla data di generazione, letto qui da dati/programmi.json (valore successivo dal giorno 'dal')
+    _ind_vl = json.loads((SITO.parent / "dati" / "programmi.json").read_text(encoding="utf-8"))["indici"]
+    _poi_vl = _ind_vl["es_smi"].get("prossimo")
+    _smi_vl = _poi_vl["valore"] if _poi_vl and G.GIORNO_INDICI.isoformat() >= _poi_vl["dal"] else _ind_vl["es_smi"]["valore"]
+    iprem, smi, rmmg = _ind_vl["es_iprem"]["valore"], _smi_vl, _ind_vl["pt_rmmg"]["valore"]
     if L["nl_ba_2400"]["valore"] != [4 * iprem, 48 * iprem, iprem] or L["pt_rmmg"]["valore"] != rmmg:
         errori.append("VL: IPREM o RMMG di programmi.json diversi dalle fonti della sezione")
     # cambi ricalcolati
@@ -4349,6 +4604,10 @@ def controlla_vl(online=True):
     if len(attese) < 40:
         errori.append(f"VL: solo {len(attese)} pagine")
     url_ok = {f["url"] for f in F.values()} | {x["url"] for x in C["fonti"].values()} | {G.F_CIRC_VL["url"]}
+    # 13/12/2026: riga datata sullo SMI successivo (decreto nel BOE, da dati/programmi.json → indici.es_smi.prossimo)
+    _smi_poi = json.loads((SITO.parent / "dati" / "programmi.json").read_text(encoding="utf-8"))["indici"]["es_smi"].get("prossimo")
+    if _smi_poi:
+        url_ok |= {f_["url"] for f_ in _smi_poi["fonti"]}
     frammenti = {html.escape(x["frammento"], quote=q) for x in L.values() for q in (False, True)} | {
         html.escape(G.SI["letture"]["mezzi"]["frammento"], quote=q) for q in (False, True)}
     # le FAQ registrate da genera.py: si rigenerano in memoria senza scrivere file (pagina() sostituita per un momento)
@@ -7427,7 +7686,7 @@ def controlla_rimozione():
 
 def main():
     errori = controlla_esempi()
-    print(f"1. Esempi a mano: {len(ESEMPI)} importi e {len(ESITI)} confronti con il reddito, {len(errori)} errori")
+    print(f"1. Esempi a mano: {len(ESEMPI)} importi (più {len(ESEMPI_DOPO)} con gli indici dal 1/1/2027) e {len(ESITI)} confronti con il reddito, {len(errori)} errori")
     e2 = controlla_js(casi_casuali())
     print(f"2. Motore JS contro Python: {len(e2)} differenze")
     e3, n = controlla_link()
@@ -7601,7 +7860,11 @@ def main():
           f"{c46['in_indice']} ({c46['pagine'] / c46['in_indice']:.0%}, tetto {TETTO_PAGINE_AFF:.0%}), nessuno sotto {SOGLIA_AFF} parole proprie, nessuno su rifiuti, "
           f"trasferimenti, cerimonie, elenchi dei centri d'esame, SafetyWing di DTV e Messico; per riquadro: "
           + ", ".join(f"{k} {v}" for k, v in sorted(c46['per_id'].items())) + f": {len(e46)} errori")
-    tutti = errori + e44 + e45 + e46 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
+    e47, u47, p47 = controlla_2027(online="--offline" not in sys.argv)
+    print(f"47. Cifre 2027 (13/12/2026): {u47} programmi con la tabella «Until / From» ricalcolata (indici con valore ufficiale successivo: "
+          f"{', '.join(sorted(k for k, I in G.INDICI.items() if I.get('prossimo'))) or 'nessuno'}; già in vigore alla data {G.GIORNO_INDICI.isoformat()}: "
+          f"{', '.join(sorted(G.CAMBIATI)) or 'nessuno'}), {p47} programmi con una cifra proposta solo nel riquadro «not yet official»: {len(e47)} errori")
+    tutti = errori + e47 + e44 + e45 + e46 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
     if AVVISI:  # fonti che rispondono non-200 o con una pagina anti-robot (controllo 28): non sono errori
         per_punto = {}
         for k, _ in AVVISI:
