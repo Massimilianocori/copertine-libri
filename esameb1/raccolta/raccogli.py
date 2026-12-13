@@ -33,7 +33,7 @@ from cils_sedi import CORREZIONI as CORREZIONI_CILS, Tabelle, pulisci_comune  # 
 RADICE = Path(__file__).resolve().parents[1]
 DATI = RADICE / "dati"
 OGGI = date.today().isoformat()
-UA = {"User-Agent": "Mozilla/5.0 (compatible; esameb1-raccolta)"}
+UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 
 FONTI = {
     "cils_italia": "https://cils.unistrasi.it/1/84/68/Italia.htm",

@@ -29,7 +29,7 @@ RADICE = Path(__file__).resolve().parent.parent
 GREZZI = RADICE / "raccolta" / "_grezzi"
 OCR = GREZZI / "ocr"
 DATI = RADICE / "dati"
-UA = "Mozilla/5.0 (compatible; ccnl-check/1.0)"
+UA = "Python-urllib/3 (client semplice, nessun browser)"
 CNEL_API = "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica"
 CNEL_OPEN = CNEL_API + "/open-data?type=ARCHIVIO_CORRENTE"
 MIN = "https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/"

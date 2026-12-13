@@ -28,7 +28,7 @@ from html import unescape
 from pathlib import Path
 
 FILE = Path(__file__).resolve().parent.parent / "dati" / "cpia.json"
-AGENTE = "Mozilla/5.0 (compatible; esameb1.eu; lettura pagine pubbliche)"
+AGENTE = "Python-urllib/3 (client semplice, nessun browser)"
 
 
 def compatto(t):

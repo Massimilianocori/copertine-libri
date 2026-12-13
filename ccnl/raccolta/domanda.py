@@ -49,7 +49,7 @@ RADICI = [
 
 
 def leggi(q):
-    req = urllib.request.Request(URL + urllib.parse.quote(q), headers={"User-Agent": "Mozilla/5.0 (research script)"})
+    req = urllib.request.Request(URL + urllib.parse.quote(q), headers={"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"})
     with urllib.request.urlopen(req, timeout=20) as r:
         dati = json.loads(r.read().decode("utf-8", errors="replace"))
     return dati[1] if isinstance(dati, list) and len(dati) > 1 else []
