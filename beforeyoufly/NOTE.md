@@ -114,6 +114,7 @@ Aggiornamento del 21/10/2026 (sezione in fondo): entrati London City, Liverpool,
 - Pagina EES (modificata il 10/4/2026) e notizia del 30/3/2026 (avvio progressivo il 12/10/2025, pieno funzionamento il 10/4/2026).
 - GOV.UK, travel advice Spagna, "New Schengen entry requirements": cosa fare ora (registrazione biometrica gratuita, nessuna azione prima del confine, tempi più lunghi, Dover/Eurotunnel/St Pancras, record valido 3 anni, esenzione per residenti di lungo periodo).
 - travel-europe.europa.eu (sito ufficiale EES/ETIAS): non leggibile dal server (catena del certificato TLS incompleta). Non si è disattivata la verifica TLS: solo link.
+- Dal 13/12/2026 (sezione in fondo): travel-europe.europa.eu si legge dal servizio pubblico dei contenuti dello stesso sito (JSON `/.rest/delivery/pages/v1/etias/ltr/...`, client semplice, nessun browser): tariffa, durata, chi deve averla, esenti, periodi transitorio e di tolleranza, notizie datate sul calendario, elenco dei 30 Paesi.
 - Nessuna data di avvio di ETIAS oltre le frasi ufficiali.
 
 ## Ricontrolli (nessuna promessa sul sito)
@@ -1632,3 +1633,58 @@ settimanale e prossima data non passata).
 
 **Controlli.** `genera.py --offline` (218 pagine in indice); `verifica.py --offline` TUTTO OK (61 avvisi noti); `monetizzazione.py verifica
 beforeyoufly` 0 errori; affiliazioni su 64 pagine su 218 (29 %), come prima. Nessun controllo nel browser.
+
+## 13/12/2026 — EES/ETIAS: pagina rinforzata sulla domanda «etias start date» — non pubblicato, nessun commit
+
+**Perché.** Domanda misurata il 13/12 (Regno Unito, al mese): «etias» 27.100, «etias visa» 9.900, «etias start date» 6.600. La pagina
+`ees-etias/` aveva 290 parole proprie e non diceva tariffa, durata, chi deve averla. Aggiornamento di Google di dicembre in corso: nessun cambio
+di struttura (stesso indirizzo, stesso titolo, stesso H1, stessa descrizione; nessuna pagina nuova, nessun rinvio).
+
+**Fonti rilette il 13/12/2026 (client `Python-urllib/3 (client semplice, nessun browser)`).**
+- Commissione europea, Smart Borders (modificata il 14/7/2026), pagina EES (10/4/2026), notizia del 30/3/2026: HTTP 200, 8 frasi su 8.
+- GOV.UK, Spagna (aggiornata l'1/12/2026): 8 frasi su 8. Nel testo non c'è più alcuna frase su ETIAS.
+- travel-europe.europa.eu: le pagine pubbliche rispondono 200 ma vuote (testo caricato da JavaScript). Il testo si legge dal servizio pubblico
+  dei contenuti dello stesso sito, quello che la pagina stessa chiama: `/.rest/delivery/pages/v1/etias/ltr/<percorso>?lang=en` (JSON) e
+  `/.rest/delivery/countries/v1` (elenco dei Paesi). Nessun browser, nessun blocco aggirato. 8 pagine, 26 frasi su 26.
+- Pagina ETIAS della Commissione (`.../european-travel-information-and-authorisation-system_en`): HTTP 429 a tre tentativi; non usata, non insistito.
+- EUR-Lex, regolamento (UE) 2018/1240 consolidato al 3/8/2021: leggibile (200) ma dice ancora 7 EUR (la tariffa di 20 EUR viene da un atto
+  successivo): non citato; tariffa presa dal sito ufficiale ETIAS.
+
+**Fatti (tutti come frasi ufficiali in `dati/ees_etias.json`, argomenti `etias_oggi`, `etias_calendario`, `etias_periodi`, `etias_costo`,
+`etias_durata`, `etias_chi`, `etias_esenti`, `etias_domanda`).**
+- Stato: «ETIAS is currently not in operation…», data «several months prior to its launch» (avviso su ogni pagina del sito ufficiale; pagine
+  aggiornate il 28/8 e il 21/10/2026). Nessuna data ufficiale di avvio al 13/12/2026.
+- Calendario annunciato: notizie del 14/4/2025 («expected to follow in the last quarter of 2026») e del 16/4/2026 («Starting from the last
+  quarter of this year» per i britannici). La pagina le mostra come notizie datate, più vecchie dell'avviso di oggi, e dice che il trimestre è
+  in corso senza data (frase calcolata dalla data del controllo: «has not begun» / «is now under way» / «has ended»). Nessuna previsione nostra.
+- Tariffa 20 EUR; gratis sotto i 18 e sopra i 70 anni. Durata: tre anni o fino alla scadenza del passaporto. 30 Paesi (elenco dal sito; l'Irlanda
+  non c'è). Periodo transitorio di almeno sei mesi, poi periodo di tolleranza di almeno sei mesi (notizia del 19/2/2025).
+- EES: pienamente operativo dal 10/4/2026 (invariato).
+
+**Cosa è cambiato.** `raccolta/eesetias.py`: `PAGINE_TE`, `FRASI_TE`, `testo_json()`, pausa di 8 secondi tra le pagine della Commissione (429),
+`letta_il` per pagina; se una pagina non si apre restano le frasi dell'ultima lettura buona con la loro data (nessun aggiramento) e la riga
+della fonte dice «last read …». `genera.py`: `pagina_ees()` riscritta (risposta a «When does ETIAS start?» nella prima riga, tabella «ETIAS at
+a glance», sezioni start date, periodi, chi sì e chi no con i 30 Paesi, costo, durata, domanda, «Travelling in the next few months», poi EES e
+GOV.UK come prima), `cit_ees()`, `fonti_ees()` con «published» per le notizie. Ogni frase nostra esce solo se la frase ufficiale che la regge è
+stata ritrovata. Parole proprie della pagina: da 290 a 1.196.
+
+**Effetti collaterali della rigenerazione.** Data del controllo EES in home, About ed Eurostar (5/12 → 13/12); pagine e calendari dei biglietti
+ricalcolati sulla data di oggi. `dati/aeroporti.json` non toccato.
+
+**Controlli.** `genera.py --offline` (218 pagine in indice); `verifica.py --offline` TUTTO OK (61 avvisi noti); `monetizzazione.py verifica
+beforeyoufly` 0 errori. Nessun controllo nel browser.
+
+**Aperto.** Titolo e descrizione non toccati per l'aggiornamento in corso: dopo, valutare un titolo con «ETIAS start date». Una pagina separata
+per «etias start date» non serve finché la risposta è una riga. Rilanciare `eesetias.py` spesso: se l'avviso «not in operation» sparisce lo
+script esce con 1 e la pagina passa a «Check the official page».
+
+**Correzioni dopo la revisione indipendente (13/12, sera; non pubblicato, nessun commit).** `pagina_ees()`: le frasi «On <data> the official website said…» usano la
+lettura più vecchia tra le pagine dello stato di oggi (`letta_il`), al passato; «nobody can sell you a valid ETIAS today», «Nothing can be
+submitted today», «Start date: not announced» e «Do not apply or pay» escono solo con la frase «not in operation» ritrovata; H1 con l'anno della
+data del controllo; frase sul trimestre al passato con la data; periodo di tolleranza e periodo transitorio come li scrive la fonte; «as many
+short stays as you like» legata alla frase nuova «as often as you want» (35 frasi UE su 35); «several months before launch» solo nella prima riga
+e nella citazione. Le citazioni ritrovate escono sempre, anche se la frase sullo stato cambia (sezioni costo, durata e notizie non più legate a
+`ferma`), e in fondo c'è l'elenco delle pagine del sito ufficiale lette: provato con le frasi «not in operation», «EUR 20» e «three years» segnate
+come non trovate (pagina «Check the official page», 0 errori) e con `letta_il` al 5/12 («last read 5 December 2026», 0 errori). `eesetias.py`:
+una pagina della Commissione senza data di modifica e senza nessuna frase attesa conta come non letta (resta l'ultima lettura buona).
+`verifica.py` (punto 4): prima riga, tariffa, durata, 30 Paesi, «last read» e mese/anno dell'H1 controllati contro i dati.

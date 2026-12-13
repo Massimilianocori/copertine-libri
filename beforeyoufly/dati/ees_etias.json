@@ -1,23 +1,93 @@
 {
- "controllato_il": "2026-12-05",
+ "controllato_il": "2026-12-13",
  "pagine": {
   "smart_borders": {
    "url": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders_en",
    "titolo": "European Commission – Smart Borders",
    "http": 200,
-   "modificata": "2026-07-14"
+   "modificata": "2026-07-14",
+   "letta_il": "2026-12-13"
   },
   "ees": {
    "url": "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en",
    "titolo": "European Commission – Entry/Exit System (EES)",
    "http": 200,
-   "modificata": "2026-04-10"
+   "modificata": "2026-04-10",
+   "letta_il": "2026-12-13"
   },
   "notizia": {
    "url": "https://home-affairs.ec.europa.eu/news/entryexit-system-will-become-fully-operational-10-april-2026-2026-03-30_en",
    "titolo": "European Commission news, 30 March 2026 – The Entry/Exit System will become fully operational on 10 April 2026",
    "http": 200,
-   "modificata": "2026-03-30"
+   "modificata": "2026-03-30",
+   "letta_il": "2026-12-13"
+  },
+  "te_etias": {
+   "url": "https://travel-europe.europa.eu/en/etias",
+   "api": "https://travel-europe.europa.eu/.rest/delivery/pages/v1/etias/ltr?lang=en",
+   "titolo": "Official ETIAS website (EU) – home page",
+   "http": 200,
+   "modificata": "2026-08-28",
+   "letta_il": "2026-12-13"
+  },
+  "te_what": {
+   "url": "https://travel-europe.europa.eu/en/etias/about-etias/what-is-etias",
+   "api": "https://travel-europe.europa.eu/.rest/delivery/pages/v1/etias/ltr/about-etias/what-is-etias?lang=en",
+   "titolo": "Official ETIAS website (EU) – What is ETIAS",
+   "http": 200,
+   "modificata": "2026-10-21",
+   "letta_il": "2026-12-13"
+  },
+  "te_who": {
+   "url": "https://travel-europe.europa.eu/en/etias/about-etias/who-should-apply",
+   "api": "https://travel-europe.europa.eu/.rest/delivery/pages/v1/etias/ltr/about-etias/who-should-apply?lang=en",
+   "titolo": "Official ETIAS website (EU) – Who should apply",
+   "http": 200,
+   "modificata": "2026-10-21",
+   "letta_il": "2026-12-13"
+  },
+  "te_apply": {
+   "url": "https://travel-europe.europa.eu/en/etias/how-to-apply/what-you-need-to-apply",
+   "api": "https://travel-europe.europa.eu/.rest/delivery/pages/v1/etias/ltr/how-to-apply/what-you-need-to-apply?lang=en",
+   "titolo": "Official ETIAS website (EU) – What you need to apply",
+   "http": 200,
+   "modificata": "2026-10-21",
+   "letta_il": "2026-12-13"
+  },
+  "te_faq": {
+   "url": "https://travel-europe.europa.eu/en/etias/faq",
+   "api": "https://travel-europe.europa.eu/.rest/delivery/pages/v1/etias/ltr/faq?lang=en",
+   "titolo": "Official ETIAS website (EU) – Frequently asked questions",
+   "http": 200,
+   "modificata": "2026-10-21",
+   "letta_il": "2026-12-13"
+  },
+  "te_revised": {
+   "url": "https://travel-europe.europa.eu/en/etias/about-etias/news-corner/revised-timeline-ees-and-etias",
+   "api": "https://travel-europe.europa.eu/.rest/delivery/pages/v1/etias/ltr/about-etias/news-corner/revised-timeline-ees-and-etias?lang=en",
+   "titolo": "Official ETIAS website (EU) – news: Revised timeline for the EES and ETIAS",
+   "http": 200,
+   "modificata": null,
+   "letta_il": "2026-12-13",
+   "pubblicata": "2025-04-14"
+  },
+  "te_uk": {
+   "url": "https://travel-europe.europa.eu/en/etias/about-etias/news-corner/UK-nationals-and-ETIAS",
+   "api": "https://travel-europe.europa.eu/.rest/delivery/pages/v1/etias/ltr/about-etias/news-corner/UK-nationals-and-ETIAS?lang=en",
+   "titolo": "Official ETIAS website (EU) – news: UK nationals and ETIAS",
+   "http": 200,
+   "modificata": null,
+   "letta_il": "2026-12-13",
+   "pubblicata": "2026-04-16"
+  },
+  "te_timeline": {
+   "url": "https://travel-europe.europa.eu/en/etias/about-etias/news-corner/etias-timeline-explained",
+   "api": "https://travel-europe.europa.eu/.rest/delivery/pages/v1/etias/ltr/about-etias/news-corner/etias-timeline-explained?lang=en",
+   "titolo": "Official ETIAS website (EU) – news: ETIAS timeline explained",
+   "http": 200,
+   "modificata": null,
+   "letta_il": "2026-12-13",
+   "pubblicata": "2025-02-19"
   }
  },
  "frasi": [
@@ -68,8 +138,206 @@
    "argomento": "ees",
    "frase": "The EU’s new Entry/Exit System (EES) started operations on 12 October 2025 with a progressive roll-out in 29 European countries.",
    "trovata": true
+  },
+  {
+   "pagina": "te_etias",
+   "argomento": "etias_oggi",
+   "frase": "ETIAS is currently not in operation and no applications for travel authorisations are collected at this point.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_etias",
+   "argomento": "etias_oggi",
+   "frase": "The European Union will inform about the specific date for the start of ETIAS several months prior to its launch.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_faq",
+   "argomento": "etias_oggi",
+   "frase": "ETIAS is currently not in operation, so no applications are being collected and no action is required from travellers at this point.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_revised",
+   "argomento": "etias_calendario",
+   "frase": "After the EES becomes operational first in October 2025, ETIAS is expected to follow in the last quarter of 2026.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_revised",
+   "argomento": "etias_calendario",
+   "frase": "The specific date for the launch of ETIAS will be announced later by the European Commission and published on this website.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_uk",
+   "argomento": "etias_calendario",
+   "frase": "Starting from the last quarter of this year, nationals of the United Kingdom will be required to have an ETIAS travel authorisation when travelling to Europe.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_timeline",
+   "argomento": "etias_periodi",
+   "frase": "The launch of ETIAS will be followed by a transitional period of at least six months.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_timeline",
+   "argomento": "etias_periodi",
+   "frase": "This means that, for travel during this time, travellers should already apply for their ETIAS travel authorisation, but those without one will not be refused entry as long as they fulfil all remaining entry conditions.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_timeline",
+   "argomento": "etias_periodi",
+   "frase": "During this period travellers must have an ETIAS travel authorisation to enter the 30 European countries.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_timeline",
+   "argomento": "etias_periodi",
+   "frase": "There is an exception: only those coming to Europe for the first time since the end of the transitional period will be allowed to enter without an ETIAS provided they fulfil all remaining entry conditions.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_timeline",
+   "argomento": "etias_periodi",
+   "frase": "The grace period will last at least six months.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_apply",
+   "argomento": "etias_costo",
+   "frase": "You will need a payment card to cover the EUR 20 fee.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_apply",
+   "argomento": "etias_costo",
+   "frase": "Applicants who are under 18 or above 70 years of age are exempt from this payment.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_faq",
+   "argomento": "etias_costo",
+   "frase": "Applying for ETIAS travel authorisation directly costs EUR 20. Any additional fee charged on top of that goes to the intermediary services provider.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_what",
+   "argomento": "etias_durata",
+   "frase": "Your ETIAS travel authorisation is valid for three years or until the travel document you used in your application expires - whichever comes first.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_what",
+   "argomento": "etias_durata",
+   "frase": "If you get a new passport, you need to get a new ETIAS travel authorisation.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_what",
+   "argomento": "etias_durata",
+   "frase": "With a valid ETIAS travel authorisation, you can enter the territory of these European countries as often as you want for short-term stays - normally for up to 90 days in any 180-day period.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_what",
+   "argomento": "etias_durata",
+   "frase": "Having a valid ETIAS travel authorisation does not guarantee an automatic right of entry.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_who",
+   "argomento": "etias_chi",
+   "frase": "UK nationals are required to have a valid ETIAS travel authorisation if they travel to any of the European countries requiring ETIAS for a short-term stay (90 days in any 180-day period).",
+   "trovata": true
+  },
+  {
+   "pagina": "te_who",
+   "argomento": "etias_esenti",
+   "frase": "a national of a European country requiring ETIAS or of Ireland",
+   "trovata": true
+  },
+  {
+   "pagina": "te_who",
+   "argomento": "etias_esenti",
+   "frase": "a holder of a residence permit issued by any European country requiring ETIAS except for Cyprus",
+   "trovata": true
+  },
+  {
+   "pagina": "te_who",
+   "argomento": "etias_esenti",
+   "frase": "a holder of a national long-stay visa",
+   "trovata": true
+  },
+  {
+   "pagina": "te_who",
+   "argomento": "etias_esenti",
+   "frase": "UK nationals and their family members who are beneficiaries of the Withdrawal Agreement are exempt from ETIAS if they hold a Withdrawal Agreement residence document issued in the uniform format by any of the European countries requiring ETIAS.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_what",
+   "argomento": "etias_domanda",
+   "frase": "Most applications are processed within minutes.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_what",
+   "argomento": "etias_domanda",
+   "frase": "This is why you should apply for an ETIAS travel authorisation well in advance of your planned journey.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_apply",
+   "argomento": "etias_domanda",
+   "frase": "Your travel document should not expire in less than three months and it should not be older than 10 years.",
+   "trovata": true
+  },
+  {
+   "pagina": "te_apply",
+   "argomento": "etias_domanda",
+   "frase": "You can apply using the official ETIAS website or the official ETIAS mobile app.",
+   "trovata": true
   }
  ],
+ "paesi_etias": {
+  "nomi": [
+   "Austria",
+   "Belgium",
+   "Bulgaria",
+   "Croatia",
+   "Cyprus",
+   "Czechia",
+   "Denmark",
+   "Estonia",
+   "Finland",
+   "France",
+   "Germany",
+   "Greece",
+   "Hungary",
+   "Iceland",
+   "Italy",
+   "Latvia",
+   "Liechtenstein",
+   "Lithuania",
+   "Luxembourg",
+   "Malta",
+   "Netherlands",
+   "Norway",
+   "Poland",
+   "Portugal",
+   "Romania",
+   "Slovakia",
+   "Slovenia",
+   "Spain",
+   "Sweden",
+   "Switzerland"
+  ],
+  "letta_il": "2026-12-13",
+  "url": "https://travel-europe.europa.eu/en/etias/about-etias/who-should-apply"
+ },
  "govuk": {
   "url": "https://www.gov.uk/foreign-travel-advice/spain/entry-requirements",
   "api": "https://www.gov.uk/api/content/foreign-travel-advice/spain",
@@ -114,6 +382,6 @@
  "sito_ufficiale": {
   "ees": "https://travel-europe.europa.eu/ees_en",
   "etias": "https://travel-europe.europa.eu/etias_en",
-  "nota": "Official EU website for EES and ETIAS. On 5 December 2026 it answers a plain reader with an empty JavaScript page (no text), so we link to it but quote the European Commission pages above."
+  "nota": "Official EU website for EES and ETIAS. Its pages load their text with JavaScript, which we do not run: we read the same text from the site's own public content service, with a plain reader."
  }
 }

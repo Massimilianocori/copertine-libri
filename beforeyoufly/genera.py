@@ -3098,8 +3098,22 @@ def fonti_ees(frasi):
     for k in chiavi:
         p = EES["pagine"][k]
         mod = f", page updated {data_lunga(p['modificata'])}" if p.get("modificata") else ""
+        if p.get("pubblicata"):
+            mod = f", published {data_lunga(p['pubblicata'])}"
+        # pagina non riletta all'ultimo controllo (errore o blocco): si dice la data dell'ultima lettura buona
+        if p.get("letta_il") and p["letta_il"] != EES["controllato_il"]:
+            mod += f", last read {data_lunga(p['letta_il'])}"
         out.append(f'<a href="{escape(p["url"])}" rel="noopener">{escape(p["titolo"])}</a>{mod}')
     return f'<p class="fonte">Official source: {" · ".join(out)} · checked on {data_lunga(EES["controllato_il"])}</p>'
+
+
+def cit_ees(frasi):
+    """Citazioni senza doppioni (la stessa frase ufficiale sta su più pagine: la si mostra una volta, le fonti le elenca fonti_ees)."""
+    viste = []
+    for f in frasi:
+        if f["frase"] not in viste:
+            viste.append(f["frase"])
+    return cit_html(viste)
 
 
 def pagina_ees():
@@ -3108,30 +3122,132 @@ def pagina_ees():
     ees = frasi_ees("ees")
     gov = [g["frase"] for g in EES["govuk"]["frasi"] if g["trovata"]]
     G = EES["govuk"]
-    stato_etias = "Not in operation" if any("currently not in operation" in f["frase"] for f in etias) else "Check the official page"
+    oggi_e = frasi_ees("etias_oggi") + etias
+    cal, periodi, costo = frasi_ees("etias_calendario"), frasi_ees("etias_periodi"), frasi_ees("etias_costo")
+    durata, chi, esenti, domanda = frasi_ees("etias_durata"), frasi_ees("etias_chi"), frasi_ees("etias_esenti"), frasi_ees("etias_domanda")
+    ha = lambda frasi, pezzo: any(pezzo in f["frase"] for f in frasi)  # noqa: E731
+    ferma = ha(oggi_e, "currently not in operation")
+    stato_etias = "Not in operation" if ferma else "Check the official page"
     stato_ees = "Fully operational since 10 April 2026" if any("fully operational" in f["frase"] for f in ees) else "Check the official page"
-    corpo = f"""<section class="hero"><h1>EES and ETIAS: official status today ({MESI[date.fromisoformat(EES['controllato_il']).month - 1]} {ANNO})</h1>
-<p class="lead">The EU's Entry/Exit System (EES) and the future travel authorisation ETIAS, in the European Commission's own words, with what UK travellers need to do now according to GOV.UK. No predictions: only official statements, with the date we checked them.</p>
+    ctrl = date.fromisoformat(EES["controllato_il"])
+    quando = data_lunga(EES["controllato_il"])
+    # «On <data> the official website says…»: la data è quella della lettura più vecchia tra le pagine dello stato di oggi
+    # (se una pagina non si è aperta all'ultimo controllo restano le sue frasi, con la data della sua ultima lettura buona)
+    letto_oggi = data_lunga(min([EES["pagine"][f["pagina"]].get("letta_il") or EES["controllato_il"] for f in oggi_e] or [EES["controllato_il"]]))
+    paesi = (EES.get("paesi_etias") or {}).get("nomi") or []
+    # frasi nostre: solo se la frase ufficiale che le regge è stata ritrovata
+    venti = ha(costo, "EUR 20")
+    tre_anni = ha(durata, "valid for three years")
+    quante_volte = ha(durata, "as often as you want")
+    if ferma:
+        risposta = (f"<strong>When does ETIAS start?</strong> There is no official start date yet. On {letto_oggi} ETIAS had not started: the EU's official "
+                    "ETIAS website says it “is currently not in operation and no applications for travel authorisations are collected at this point”, "
+                    "and that the EU “will inform about the specific date for the start of ETIAS several months prior to its launch”. "
+                    "You cannot apply and you do not need an ETIAS to travel today.")
+    else:
+        risposta = (f"<strong>When does ETIAS start?</strong> The official wording changed since our last reading: read the EU's official ETIAS website linked below. "
+                    f"Last checked on {quando}.")
+    righe = [("Status today", f"{escape(stato_etias)}: no applications are collected" if ferma else escape(stato_etias)),
+             ("Start date", "Not announced" if ferma else "See the official website")]
+    if venti:
+        righe.append(("Fee", "EUR 20 per application on the official website" + (". Free if you are under 18 or over 70" if ha(costo, "under 18 or above 70") else "")))
+    if tre_anni:
+        righe.append(("How long it lasts", "Three years, or until the passport you applied with expires, whichever comes first"))
+    if paesi:
+        righe.append(("Where it will be needed", f"{len(paesi)} European countries (list below). Ireland is not one of them"))
+    if chi:
+        righe.append(("Who will need it", "Visa-exempt visitors on short stays (up to 90 days in any 180-day period), including UK nationals"))
+    if periodi:
+        righe.append(("After the launch", "A transitional period of at least six months, then a grace period of at least six months"))
+    tabella = "".join(f"<tr><th scope=\"row\">{k}</th><td>{v}</td></tr>" for k, v in righe)
+    # il trimestre annunciato nelle notizie datate, rispetto alla data del nostro controllo (nessuna previsione)
+    trimestre = ""
+    if cal and ferma:
+        letto = date.fromisoformat(min(EES["pagine"][f["pagina"]].get("letta_il") or EES["controllato_il"] for f in oggi_e))
+        if letto < date(2026, 10, 1):
+            trimestre = f"On {letto_oggi} that quarter had not begun yet."
+        elif letto <= date(2026, 12, 31):
+            trimestre = (f"On {letto_oggi} that quarter was under way and the official website still showed the “not in operation” notice on its pages "
+                         "and gave no start date.")
+        else:
+            trimestre = (f"On {letto_oggi} that quarter had ended and the official website still showed the “not in operation” notice on its pages "
+                         "and gave no start date.")
+    if cal:
+        calendario = f"""<h3>What the EU said earlier about the timetable</h3>
+<p>These are dated news items on the official ETIAS website. They are older than today's notice above, and they give a quarter, not a date.</p>
+{cit_ees(cal)}
+{fonti_ees(cal)}
+<p>{trimestre + " " if trimestre else ""}We do not publish expected start dates for ETIAS: the only date that counts is the one the EU announces.</p>"""
+    else:
+        calendario = "<p>We do not publish expected start dates for ETIAS: the only date that counts is the one the EU announces.</p>"
+    sez_periodi = f"""<h2 id="after-launch">What happens after ETIAS starts: transitional and grace periods</h2>
+<p>ETIAS will not be enforced in full from its first day. The official website describes two stages, each lasting at least six months: first a transitional period in which you should apply but will not be refused entry for not having an ETIAS, then a grace period in which only travellers on their first trip to Europe since the transitional period ended may still enter without one.</p>
+{cit_ees(periodi)}
+{fonti_ees(periodi)}""" if periodi else ""
+    elenco = (f"<p>The {len(paesi)} European countries that will require ETIAS, from the official website's country list: {escape(', '.join(paesi))}. "
+              "Ireland is not on the list.</p>") if paesi else ""
+    sez_chi = f"""<h2 id="who-needs-etias">Who needs ETIAS, and who doesn't</h2>
+<p>ETIAS is for travellers who do not need a visa for a short stay. That includes British passport holders, and the official news item on UK nationals names the United States, Canada and Australia among the other countries. It is not a visa and it does not replace the EES registration at the border.</p>
+{cit_ees(chi)}
+{elenco}
+<h3>Who will not need an ETIAS</h3>
+<p>The official page lists the people who are exempt. Among them:</p>
+{cit_ees(esenti)}
+{fonti_ees(chi + esenti)}
+<p class="small">This is part of the list, not all of it: if you hold a residence document, a visa or more than one nationality, read the full official page.</p>""" if chi and esenti else ""
+    sez_costo = f"""<h2 id="cost">How much does ETIAS cost?</h2>
+<p>{"EUR 20 for each application made on the official website or app. " if venti else ""}{"Applicants under 18 or over 70 pay nothing. " if ha(costo, "under 18 or above 70") else ""}{"Any website that charges more is an intermediary adding its own fee. " if ha(costo, "intermediary") else ""}{"The EU says applications are not open yet, so nobody can sell you a valid ETIAS today." if ferma else ""}</p>
+{cit_ees(costo)}
+{fonti_ees(costo)}""" if costo else ""
+    sez_durata = f"""<h2 id="validity">How long does an ETIAS last?</h2>
+<p>{"Three years, or until the passport you used to apply expires, whichever comes first. " if tre_anni else ""}{"It is linked to your passport: a new passport means a new ETIAS. " if ha(durata, "new passport") else ""}{"It lets you make as many short stays as you like within the 90 days in any 180-day period rule." if quante_volte else ""}</p>
+{cit_ees(durata)}
+{fonti_ees(durata)}""" if durata else ""
+    sez_domanda = f"""<h2 id="apply">How you will apply, once applications open</h2>
+<p>Online only, on the official ETIAS website or the official app, with your passport and a payment card.{" Nothing can be submitted today." if ferma else ""}</p>
+{cit_ees(domanda)}
+{fonti_ees(domanda)}""" if domanda else ""
+    da_fare = f"""<h2 id="next-trip">Travelling in the next few months: what to do</h2>
+<ul>
+<li><strong>Do not apply or pay for an ETIAS now.</strong> On {letto_oggi} the official website said no applications are collected and no action is required from travellers.</li>
+<li><strong>Expect the EES at the border.</strong> It is fully operational: fingerprints and a photo on your first entry, and no fee. GOV.UK says you do not need to do anything before you arrive, but to allow more time (quoted below).</li>
+<li><strong>Check your passport.</strong> For Schengen countries it must meet the <a href="{rel}passport-validity/">10-year issue rule and be valid 3 months after you leave</a>. The official ETIAS page also says the passport you apply with should not expire in less than three months or be older than 10 years.</li>
+<li><strong>After ETIAS starts,</strong> the first six months at least are the transitional period: the official website says travellers should apply, but those without an ETIAS will not be refused entry if they meet the other entry conditions.</li>
+<li><strong>Use only the official website,</strong> travel-europe.europa.eu/etias (a europa.eu address), when applications open.</li>
+</ul>""" if ferma else ""
+    corpo = f"""<section class="hero"><h1>EES and ETIAS: official status today ({MESI[ctrl.month - 1]} {ctrl.year})</h1>
+<p class="lead">{risposta}</p>
+<p>The Entry/Exit System (EES) is different: it is the fingerprint and photo registration at the border, and it has been fully operational since 10 April 2026. Below: the ETIAS fee, how long it lasts, who needs it and who doesn't, and what to do before a trip in the next few months, in the EU's own words. No predictions: only official statements, with the date we checked them.</p>
 </section>
 <div class="tre">
 <section class="card"><span class="sq">{ico("scan")}</span><h2>EES</h2><p class="cifra"><strong>{escape(stato_ees)}</strong></p><p class="small" style="margin:0">Registration of fingerprints and a facial image at the Schengen border for short stays.</p></section>
-<section class="card"><span class="sq">{ico("shield")}</span><h2>ETIAS</h2><p class="cifra"><strong>{escape(stato_etias)}</strong></p><p class="small" style="margin:0">Start date: the EU says it will announce it several months before launch.</p></section>
+<section class="card"><span class="sq">{ico("shield")}</span><h2>ETIAS</h2><p class="cifra"><strong>{escape(stato_etias)}</strong></p><p class="small" style="margin:0">{"Start date: not announced." if ferma else "Read the official ETIAS website linked below."}</p></section>
 <section class="card"><span class="sq">{ico("passport")}</span><h2>Your passport</h2><p class="small" style="margin:0">Schengen rules for British passports: <a href="{rel}passport-validity/">10-year issue rule and 3 months after you leave</a>.</p></section>
 </div>
-<h2>ETIAS: what the European Commission says</h2>
-{cit_html([f['frase'] for f in etias])}
-{fonti_ees(etias)}
-<p>We do not publish expected start dates for ETIAS: the Commission says the EU will announce the date several months before launch. Last checked: {data_lunga(EES['controllato_il'])}.</p>
+<h2 id="etias-at-a-glance">ETIAS at a glance</h2>
+<div class="tab"><table><tbody>{tabella}</tbody></table></div>
+<p class="small">Each line comes from the official statements quoted below, read on {quando}.</p>
+<h2 id="etias-start-date">When does ETIAS start? What the EU says today</h2>
+{cit_ees(oggi_e)}
+{fonti_ees(oggi_e)}
+{calendario}
 {AD}
+{sez_periodi}
+{sez_chi}
+{sez_costo}
+{sez_durata}
+{sez_domanda}
+{da_fare}
 <h2>EES: what the European Commission says</h2>
 {cit_html([f['frase'] for f in ees])}
 {fonti_ees(ees)}
 <h2>What UK travellers need to do now (GOV.UK)</h2>
 {cit_html(gov)}
-<p class="fonte">Official source: <a href="{escape(G['url'])}" rel="noopener">{escape(G['titolo'])}</a> · page updated {data_lunga(G['aggiornata'])} · checked on {data_lunga(EES['controllato_il'])} · <a href="{OGL}" rel="noopener">Open Government Licence v3.0</a>. The same text appears in the FCDO advice for other Schengen countries.</p>
+<p class="fonte">Official source: <a href="{escape(G['url'])}" rel="noopener">{escape(G['titolo'])}</a> · page updated {data_lunga(G['aggiornata'])} · checked on {quando} · <a href="{OGL}" rel="noopener">Open Government Licence v3.0</a>. The same text appears in the FCDO advice for other Schengen countries.</p>
 {link_es_tb(rel)}
 <h2>Official EU website for EES and ETIAS</h2>
-<p>The EU's official site for travellers is travel-europe.europa.eu: <a href="{escape(EES['sito_ufficiale']['ees'])}" rel="noopener">EES page</a> and <a href="{escape(EES['sito_ufficiale']['etias'])}" rel="noopener">ETIAS page</a>. On {data_lunga(EES['controllato_il'])} it answered our plain reader with an empty page that loads its text with JavaScript, which we do not run, so we quote the European Commission pages above instead.</p>
+<p>The EU's official site for travellers is travel-europe.europa.eu: <a href="{escape(EES['sito_ufficiale']['ees'])}" rel="noopener">EES page</a> and <a href="{escape(EES['sito_ufficiale']['etias'])}" rel="noopener">ETIAS page</a>. Its pages load their text with JavaScript, which we do not run: we read the same text from the site's own public content service with a plain reader, and quote it word for word. The other statements come from the European Commission's Migration and Home Affairs pages.</p>
+<p class="small">Pages of the official ETIAS website we read: {" · ".join(f'<a href="{escape(pg["url"])}" rel="noopener">{escape(pg["titolo"].split(" – ", 1)[-1])}</a>' for k, pg in EES["pagine"].items() if k.startswith("te_"))}.</p>
 <p class="avviso">This page is information, not legal advice. Border guards apply the rules at the border. Before you travel, check the official pages linked above and your airline, ferry or train operator.</p>
 {box_affiliati()}
 <p><a href="{rel}passport-validity/">Passport validity rules</a> · <a href="{rel}liquids/">Liquids rules by airport</a>{f' · <a href="{rel}{TB_ES}/">Eurostar check-in times by station, with EES</a>' if TB_EUR else ""}</p>"""

@@ -566,6 +566,30 @@ def controlla_fonti():
             errori.append(f"EES/ETIAS: fonte {k} mancante")
     if "checked on " + G.data_lunga(G.EES["controllato_il"]) not in t:
         errori.append("EES/ETIAS: data del controllo mancante")
+    # 13/12/2026: le frasi nostre escono solo se la frase ufficiale che le regge è stata ritrovata
+    trovate = [f for f in G.EES["frasi"] if f["trovata"]]
+    ha = lambda arg, pezzo: any(f["argomento"] in arg and pezzo in f["frase"] for f in trovate)  # noqa: E731
+    m = re.search(r'<p class="lead">(.*?)</p>', t, re.S)
+    lead = m.group(1) if m else ""
+    ferma = ha(("etias", "etias_oggi"), "currently not in operation")
+    if ("is currently not in operation" in lead) != ferma:
+        errori.append("EES/ETIAS: la prima riga dice «not in operation» senza la frase ufficiale ritrovata (o non lo dice con la frase ritrovata)")
+    for pezzo in ("nobody can sell you a valid ETIAS today", "Nothing can be submitted today", "Start date: not announced", "Do not apply or pay for an ETIAS now"):
+        if (pezzo in t) != ferma:
+            errori.append(f"EES/ETIAS: «{pezzo}» non segue la frase ufficiale «not in operation»")
+    for pezzo, arg, frase in (("EUR 20", ("etias_costo",), "EUR 20"), ("Three years", ("etias_durata",), "valid for three years"),
+                              ("as many short stays as you like", ("etias_durata",), "as often as you want")):
+        if (pezzo in t) != ha(arg, frase):
+            errori.append(f"EES/ETIAS: «{pezzo}» in pagina non corrisponde alla frase ufficiale ritrovata («{frase}»)")
+    nomi = (G.EES.get("paesi_etias") or {}).get("nomi") or []
+    if nomi and (len(nomi) != 30 or len(set(nomi)) != 30 or escape(", ".join(nomi)) not in t):
+        errori.append("EES/ETIAS: elenco dei 30 Paesi ETIAS mancante o incompleto")
+    for k, pg in G.EES["pagine"].items():
+        if pg.get("letta_il") and pg["letta_il"] != G.EES["controllato_il"] and any(f["pagina"] == k for f in trovate) \
+                and "last read " + G.data_lunga(pg["letta_il"]) not in t:
+            errori.append(f"EES/ETIAS: fonte {k} non riletta all'ultimo controllo senza «last read» con la data dell'ultima lettura")
+    if f"({G.MESI[date.fromisoformat(G.EES['controllato_il']).month - 1]} {G.EES['controllato_il'][:4]})</h1>" not in t:
+        errori.append("EES/ETIAS: mese e anno dell'H1 diversi dalla data del controllo")
     return errori
 
 
