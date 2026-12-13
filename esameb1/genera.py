@@ -2047,10 +2047,12 @@ def home(prossime):
         for c in sorted(principali(), key=lambda c: c["nome"]) if c not in cercate)
     griglia_cercate = "".join(
         f'<a href="citta/{c["slug"]}/">{ic("pin")}<span>{escape(c["nome"])}<small>{n_sedi(sedi_di(c))}</small></span></a>' for c in cercate)
+    # anni delle sessioni ancora da fare (13/12/2026: il titolo diceva «2026 e 2027» con tutte le sessioni 2026 già passate)
+    anni_date = " e ".join(dict.fromkeys(s["data"][:4] for s in prossime)) or "dei prossimi esami"
     corpo = f"""<section class="hero">
 <div class="testa-home"><div>
 <span class="occhiello">{ic("scudo")}CILS · CELI · PLIDA · CERT.IT</span>
-<h1>Esame di italiano B1 per la cittadinanza: tutte le date 2026 e 2027</h1>
+<h1>Esame di italiano B1 per la cittadinanza: tutte le date {anni_date}</h1>
 <p class="lead">Per chiedere la cittadinanza italiana per residenza o matrimonio serve un certificato di italiano almeno B1. Qui trovi date, scadenze e sedi
 dei 4 enti principali: le date sono uguali in tutta Italia, ci si iscrive presso la sede.</p>
 </div>

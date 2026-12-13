@@ -2,8 +2,8 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-09",
-"145450eb1b06a23ffdd2"
+"2026-12-13",
+"20d45e89cb2bc0983e4c"
 ],
 "carta-di-soggiorno/": [
 "2026-11-15",
@@ -22,8 +22,8 @@
 "bbe1eb94921c28ac525c"
 ],
 "citta/bari/": [
-"2026-12-09",
-"f40eecd1de6ab6d0c959"
+"2026-12-13",
+"df96be582d9fd7fd49ce"
 ],
 "citta/bergamo/": [
 "2026-12-09",
@@ -94,8 +94,8 @@
 "6d45f8cc0d213240ac48"
 ],
 "citta/genova/": [
-"2026-12-09",
-"0deaab6fc5c39cb9c079"
+"2026-12-13",
+"3e20da204b523cd5620b"
 ],
 "citta/l-aquila/": [
 "2026-12-05",
@@ -126,8 +126,8 @@
 "7e483d9804aff37eff8c"
 ],
 "citta/milano/": [
-"2026-12-09",
-"48ee5b02351363efac10"
+"2026-12-13",
+"452ce85474c660af0c37"
 ],
 "citta/modena/": [
 "2026-12-05",
@@ -138,8 +138,8 @@
 "564a34386f46b5765f66"
 ],
 "citta/napoli/": [
-"2026-12-09",
-"ac298726dc9ee580f13c"
+"2026-12-13",
+"22c89a30e6d3711023b9"
 ],
 "citta/padova/": [
 "2026-12-05",
@@ -150,8 +150,8 @@
 "2bee2ae3627cd3060109"
 ],
 "citta/parma/": [
-"2026-12-09",
-"3b5464ef7f61ec3730b2"
+"2026-12-13",
+"bcc63acec789a04b6b5d"
 ],
 "citta/pavia/": [
 "2026-12-05",
@@ -210,8 +210,8 @@
 "41a96ee56c25062de078"
 ],
 "citta/torino/": [
-"2026-12-09",
-"becd3dfe08041f77948a"
+"2026-12-13",
+"96dd8bf6c0be3029d559"
 ],
 "citta/treviglio/": [
 "2026-12-05",
@@ -546,8 +546,8 @@
 "3c4efe1313e309a3ce8d"
 ],
 "ente/cils/": [
-"2026-12-07",
-"382291318bd23c5eb25c"
+"2026-12-13",
+"db77a933fdd02f71505f"
 ],
 "ente/plida/": [
 "2026-12-05",
