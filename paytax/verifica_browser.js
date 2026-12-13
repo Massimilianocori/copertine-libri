@@ -115,6 +115,17 @@ function pagine() {
     const tot = await page.textContent('[data-out] .tot .main b');
     if (tot !== c.atteso) problemi.push(`link condiviso: totale «${tot}» invece di «${c.atteso}»`);
   }
+  // calcolatori delle pagine redundancy pay, annual leave loading e casual loading (13/12/2026): numeri attesi da lavoro.py (CASI_FW)
+  for (const c of (process.env.CASI_FW ? JSON.parse(process.env.CASI_FW) : [])) {
+    await page.goto(base + c.pagina, { waitUntil: 'networkidle' });
+    for (const [k, v] of Object.entries(c.scelte)) await page.selectOption(`${c.form} select[name="${k}"]`, String(v));
+    for (const [k, v] of Object.entries(c.campi)) await page.fill(`${c.form} input[name="${k}"]`, String(v));
+    const visti = await page.$$eval(`${c.form} [data-fw-out] .tot b`, bs => bs.map(b => b.textContent.trim()));
+    const ok = visti.length === c.attesi.length && c.attesi.every((a, i) => visti[i] === a);
+    if (!ok) problemi.push(`calcolatore ${c.pagina} ${JSON.stringify(c.campi)} ${JSON.stringify(c.scelte)}: «${visti.join(' | ')}» invece di «${c.attesi.join(' | ')}»`);
+    const largo = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    if (largo) problemi.push(`calcolatore ${c.pagina}: scorrimento orizzontale dopo il calcolo a 375 px`);
+  }
   // tema: il pulsante cambia data-theme
   await page.goto(base + '/', { waitUntil: 'networkidle' });
   const prima = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);

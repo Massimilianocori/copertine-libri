@@ -1,5 +1,5 @@
 {
- "_nota": "Ogni domanda nasce da una ricerca vera: autocompletamento (dati/domanda.json, gl=au) oppure ricerca con volume misurato in Australia (dati/volumi-2026-11-13.json e dati/volumi-2026-12-07.json, volume > 0); risposte solo dalle fonti indicate; dal 13/12/2026 anche dati/volumi-2026-12-13.json per le domande delle pagine /public-holidays/.",
+ "_nota": "Ogni domanda nasce da una ricerca vera: autocompletamento (dati/domanda.json, gl=au) oppure ricerca con volume misurato in Australia (dati/volumi-2026-11-13.json e dati/volumi-2026-12-07.json, volume > 0); risposte solo dalle fonti indicate; dal 13/12/2026 anche dati/volumi-2026-12-13.json per le domande delle pagine /public-holidays/. Dal 13/12/2026 anche le domande delle pagine /redundancy-pay/, /annual-leave-loading/ e /casual-loading/ (stesso file dei volumi).",
  "faq": [
   {
    "pagina": "home",
@@ -1159,6 +1159,153 @@
    "a": "The Territory does not set them. The rate for working a public holiday comes from the modern award or enterprise agreement covering the employee, so two workers in the same town can be on different rates. For not working the day, the Fair Work Act gives the base rate for the employee's ordinary hours.",
    "fonti": [
     "ph_fwa"
+   ]
+  },
+  {
+   "pagina": "redundancy-pay",
+   "ricerca": "redundancy pay",
+   "q": "How much redundancy pay is an employee entitled to in Australia?",
+   "a": "Under the Fair Work Act 2009 it runs from 4 weeks of pay after 1 year of continuous service to 16 weeks after 9 years, and is 12 weeks from 10 years on, all at the base rate for ordinary hours. An award, enterprise agreement or contract can give more than these minimums.",
+   "fonti": [
+    "fw_act_term"
+   ]
+  },
+  {
+   "pagina": "redundancy-pay",
+   "ricerca": "redundancy payment table australia",
+   "q": "Is there a redundancy payment table for Australia?",
+   "a": "Yes. Section 119 of the Fair Work Act 2009 has a table of ten rows that sets the redundancy pay period by years of continuous service, from 4 weeks to 16 weeks. This page prints it in the Act's own words and names the compilation it was read from.",
+   "fonti": [
+    "fw_act_term"
+   ]
+  },
+  {
+   "pagina": "redundancy-pay",
+   "ricerca": "redundancy payments",
+   "q": "Do small businesses have to make redundancy payments?",
+   "a": "As a rule, not under the Fair Work Act: section 121 removes redundancy pay where the employer is a small business employer, meaning fewer than 15 employees counted as the Act directs. There are two exceptions: a business that became small by shedding staff before insolvency, and an award or agreement that requires redundancy pay from small employers. Notice of termination is still owed.",
+   "fonti": [
+    "fw_act_term",
+    "fw_award_manufacturing"
+   ]
+  },
+  {
+   "pagina": "redundancy-pay",
+   "ricerca": "redundancy pay",
+   "q": "Do casual employees get redundancy pay?",
+   "a": "No. The Division of the Fair Work Act that holds notice of termination and redundancy pay does not apply to a casual employee, and time worked as a casual does not count towards the service of someone who later became permanent.",
+   "fonti": [
+    "fw_act_term"
+   ]
+  },
+  {
+   "pagina": "redundancy-pay",
+   "ricerca": "redundancy payments",
+   "q": "Are redundancy payments paid on top of notice?",
+   "a": "Yes. Notice of termination, or payment in place of it, is a separate entitlement under section 117: between 1 and 4 weeks by length of service, plus 1 week for an employee over 45 with at least 2 years of service. Redundancy pay under section 119 is in addition.",
+   "fonti": [
+    "fw_act_term"
+   ]
+  },
+  {
+   "pagina": "annual-leave-loading",
+   "ricerca": "what is annual leave loading",
+   "q": "What is annual leave loading?",
+   "a": "An extra payment on top of base pay for the time an employee is on annual leave, usually a percentage. The Fair Work Act requires annual leave to be paid at the base rate only; the loading is added by a modern award, an enterprise agreement or a contract.",
+   "fonti": [
+    "fw_act_leave"
+   ]
+  },
+  {
+   "pagina": "annual-leave-loading",
+   "ricerca": "who is entitled to annual leave loading",
+   "q": "Who is entitled to annual leave loading?",
+   "a": "Full-time and part-time employees whose modern award, enterprise agreement or contract provides for it. Casual employees are not, because the annual leave provisions of the Fair Work Act do not apply to them. An employee with no award, agreement or contract term on leave loading has no entitlement to it under the Act.",
+   "fonti": [
+    "fw_act_leave"
+   ]
+  },
+  {
+   "pagina": "annual-leave-loading",
+   "ricerca": "annual leave loading",
+   "q": "Is annual leave loading always 17.5%?",
+   "a": "No rule says so. 17.5% is the figure in the five modern awards we read (retail, clerks, fast food, hospitality and the Miscellaneous Award), and three of them pay an amount based on penalty rates instead when that is greater. Another award, an agreement or a contract can set a different figure or none.",
+   "fonti": [
+    "fw_award_retail",
+    "fw_award_clerks",
+    "fw_award_fastfood",
+    "fw_award_hospitality",
+    "fw_award_misc"
+   ]
+  },
+  {
+   "pagina": "annual-leave-loading",
+   "ricerca": "annual leave loading",
+   "q": "Is annual leave loading paid out when employment ends?",
+   "a": "The Fair Work Act says untaken annual leave is paid at “the amount that would have been payable to the employee had the employee taken that period of leave”. As we read it, that includes a loading the employee would have received on the leave; the hospitality award says so expressly. Check the clause that applies before a final pay.",
+   "fonti": [
+    "fw_act_leave",
+    "fw_award_hospitality"
+   ]
+  },
+  {
+   "pagina": "annual-leave-loading",
+   "ricerca": "annual leave loading",
+   "q": "Is annual leave loading part of the National Employment Standards?",
+   "a": "No. The National Employment Standards give 4 weeks of paid annual leave a year, 5 for some shiftworkers, paid at the base rate for ordinary hours. They mention no loading; the Act only lists leave loadings among the things a modern award may include.",
+   "fonti": [
+    "fw_act_leave"
+   ]
+  },
+  {
+   "pagina": "casual-loading",
+   "ricerca": "what is casual loading",
+   "q": "What is casual loading?",
+   "a": "A percentage added to a casual employee's hourly rate. In the words of the retail award it “is payable instead of entitlements from which casuals are excluded”, such as paid annual leave, notice of termination and redundancy pay.",
+   "fonti": [
+    "fw_award_retail",
+    "fw_act_casual"
+   ]
+  },
+  {
+   "pagina": "casual-loading",
+   "ricerca": "casual loading",
+   "q": "Is casual loading 25%?",
+   "a": "In the six modern awards we read, yes: 25% of the hourly rate for ordinary hours. The Fair Work Act sets no percentage. One group in the manufacturing award is on 17.5% with pro rata leave, and for employees with no award or agreement the figure is in the national minimum wage order, which we could not read.",
+   "fonti": [
+    "fw_award_retail",
+    "fw_award_manufacturing",
+    "fw_act_wages",
+    "fw_fwc"
+   ]
+  },
+  {
+   "pagina": "casual-loading",
+   "ricerca": "casual loading",
+   "q": "Is casual loading paid on overtime and penalty rates?",
+   "a": "It depends on the award. The Miscellaneous Award says “The casual loading will not be paid for overtime hours worked.” Other awards print their own casual percentages for overtime, weekends and public holidays, so the table in the award is the place to look.",
+   "fonti": [
+    "fw_award_misc",
+    "fw_award_retail"
+   ]
+  },
+  {
+   "pagina": "casual-loading",
+   "ricerca": "casual loading",
+   "q": "Can a casual employee ask to become permanent?",
+   "a": "Yes. Under the employee choice rules of the Fair Work Act, a casual who believes they no longer fit the definition can notify the employer in writing after 6 months of employment, or 12 months in a small business. The employer must consult and answer in writing within 21 days, and can refuse only on the grounds the Act lists.",
+   "fonti": [
+    "fw_act_casual"
+   ]
+  },
+  {
+   "pagina": "casual-loading",
+   "ricerca": "what is casual loading",
+   "q": "Do casual employees get annual leave as well as casual loading?",
+   "a": "Not under the Fair Work Act: its annual leave provisions apply to employees other than casual employees, and the loading is paid in their place. An award can provide otherwise: clause 48.1 of the Manufacturing award gives one group of casuals a 17.5% loading together with pro rata annual leave. If a casual becomes a permanent employee, the loading stops and annual leave starts to accrue.",
+   "fonti": [
+    "fw_act_casual",
+    "fw_award_manufacturing"
    ]
   }
  ]

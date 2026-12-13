@@ -1,5 +1,5 @@
 {
- "_nota": "Volumi medi mensili Google in Australia misurati il 13/12/2026 dalla sessione principale e passati nel mandato della sezione /public-holidays/ (solo frase e volume: cpc e frasi simili non sono stati passati; lo strumento di misura non è indicato nel mandato). Nessuna chiamata fatta da qui, nessuna chiave scritta. Usato da genera.py (RICERCHE_PAGINA) e verifica.py (6, 6b).",
+ "_nota": "Volumi medi mensili Google in Australia misurati il 13/12/2026 dalla sessione principale e passati nel mandato della sezione /public-holidays/ (solo frase e volume: cpc e frasi simili non sono stati passati; lo strumento di misura non è indicato nel mandato). Nessuna chiamata fatta da qui, nessuna chiave scritta. Usato da genera.py (RICERCHE_PAGINA) e verifica.py (6, 6b). Aggiunte lo stesso giorno le otto frasi delle pagine /redundancy-pay/, /annual-leave-loading/ e /casual-loading/, con i volumi scritti nel mandato di quelle pagine («redundancy pay» e «redundancy payments» sono date insieme con 12.100: la cifra è riportata per tutte e due).",
  "fonte": "misura della sessione principale, cifre riportate nel mandato del 13/12/2026",
  "misurato_il": "2026-12-13",
  "au": {
@@ -30,6 +30,38 @@
   "working on a public holiday": {
    "keyword": "working on a public holiday",
    "volume": 320
+  },
+  "redundancy pay": {
+   "keyword": "redundancy pay",
+   "volume": 12100
+  },
+  "redundancy payments": {
+   "keyword": "redundancy payments",
+   "volume": 12100
+  },
+  "redundancy payment table australia": {
+   "keyword": "redundancy payment table australia",
+   "volume": 590
+  },
+  "annual leave loading": {
+   "keyword": "annual leave loading",
+   "volume": 4400
+  },
+  "what is annual leave loading": {
+   "keyword": "what is annual leave loading",
+   "volume": 1300
+  },
+  "who is entitled to annual leave loading": {
+   "keyword": "who is entitled to annual leave loading",
+   "volume": 390
+  },
+  "casual loading": {
+   "keyword": "casual loading",
+   "volume": 2400
+  },
+  "what is casual loading": {
+   "keyword": "what is casual loading",
+   "volume": 1600
   }
  }
 }

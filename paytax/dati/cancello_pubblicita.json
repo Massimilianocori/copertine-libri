@@ -14,8 +14,16 @@
    "parole_proprie": 563,
    "adsense": true
   },
+  "annual-leave-loading/index.html": {
+   "parole_proprie": 1705,
+   "adsense": true
+  },
   "calculator/index.html": {
    "parole_proprie": 481,
+   "adsense": true
+  },
+  "casual-loading/index.html": {
+   "parole_proprie": 1624,
    "adsense": true
   },
   "contact/index.html": {
@@ -31,11 +39,11 @@
    "adsense": true
   },
   "how-we-check/index.html": {
-   "parole_proprie": 1205,
+   "parole_proprie": 1368,
    "adsense": true
   },
   "index.html": {
-   "parole_proprie": 1054,
+   "parole_proprie": 1103,
    "adsense": true
   },
   "interstate-wages/index.html": {
@@ -43,7 +51,7 @@
    "adsense": true
   },
   "long-service-leave/index.html": {
-   "parole_proprie": 2263,
+   "parole_proprie": 2275,
    "adsense": true
   },
   "long-service-leave/nsw/index.html": {
@@ -51,7 +59,7 @@
    "adsense": true
   },
   "long-service-leave/qld/index.html": {
-   "parole_proprie": 815,
+   "parole_proprie": 810,
    "adsense": true
   },
   "long-service-leave/tas/index.html": {
@@ -59,7 +67,7 @@
    "adsense": true
   },
   "long-service-leave/vic/index.html": {
-   "parole_proprie": 937,
+   "parole_proprie": 929,
    "adsense": true
   },
   "long-service-leave/wa/index.html": {
@@ -71,7 +79,7 @@
    "adsense": true
   },
   "nt/index.html": {
-   "parole_proprie": 399,
+   "parole_proprie": 398,
    "adsense": true
   },
   "over-the-threshold/index.html": {
@@ -79,7 +87,7 @@
    "adsense": true
   },
   "payday-super/index.html": {
-   "parole_proprie": 1461,
+   "parole_proprie": 1459,
    "adsense": true
   },
   "privacy/index.html": {
@@ -91,15 +99,15 @@
    "adsense": true
   },
   "public-holidays/index.html": {
-   "parole_proprie": 1906,
+   "parole_proprie": 1949,
    "adsense": true
   },
   "public-holidays/nsw/index.html": {
-   "parole_proprie": 1130,
+   "parole_proprie": 1106,
    "adsense": true
   },
   "public-holidays/nt/index.html": {
-   "parole_proprie": 864,
+   "parole_proprie": 851,
    "adsense": true
   },
   "public-holidays/qld/index.html": {
@@ -107,15 +115,15 @@
    "adsense": true
   },
   "public-holidays/sa/index.html": {
-   "parole_proprie": 909,
+   "parole_proprie": 892,
    "adsense": true
   },
   "public-holidays/tas/index.html": {
-   "parole_proprie": 1721,
+   "parole_proprie": 1716,
    "adsense": true
   },
   "public-holidays/vic/index.html": {
-   "parole_proprie": 1042,
+   "parole_proprie": 1037,
    "adsense": true
   },
   "public-holidays/wa/index.html": {
@@ -126,16 +134,20 @@
    "parole_proprie": 758,
    "adsense": true
   },
+  "redundancy-pay/index.html": {
+   "parole_proprie": 2373,
+   "adsense": true
+  },
   "regional-rates/index.html": {
    "parole_proprie": 1115,
    "adsense": true
   },
   "sa/index.html": {
-   "parole_proprie": 470,
+   "parole_proprie": 469,
    "adsense": true
   },
   "super-guarantee-rate/index.html": {
-   "parole_proprie": 1655,
+   "parole_proprie": 1653,
    "adsense": true
   },
   "tas/index.html": {

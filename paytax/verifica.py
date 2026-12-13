@@ -26,6 +26,11 @@ Cosa controlla:
     le righe «rule» escono di nuovo dalle regole di festivi.py; Good Friday uguale in tutti gli Stati e al calcolo della Pasqua;
     ogni <time> e ogni data scritta nei testi delle pagine è una riga di quello Stato; gli Stati senza fonte letta (SA, NT) non
     mostrano date; il riquadro «next public holiday» è quello calcolato sui dati.
+ 6e. Redundancy pay, annual leave loading, casual loading (dati/fair_work.json, lavoro.py): le tabelle delle sezioni 117 e 119 e le
+    soglie (12 mesi, 15 dipendenti, 45 anni, 4 settimane di ferie) rilette dentro le frasi citate del Fair Work Act e confrontate con i
+    dati e con le tabelle stampate; le percentuali 17.5% e 25% presenti nella clausola letta di ogni award; i tre calcolatori JS delle
+    pagine uguali a lavoro.py e a un ricalcolo indipendente fatto dalle frasi della legge; nessun numero, percentuale o importo nei
+    testi che non stia in una frase letta; nessuna cifra nella sezione sulle imposte (sito dell'ATO non leggibile).
  7. Struttura: canonical, titoli, descrizioni, link interni e ancore, sitemap = pagine con canonical, file accessori,
     contatore GoatCounter in ogni pagina, fonti con data di controllo in ogni pagina di contenuto; parole del contenuto proprio
     (solo <main>, senza calcolatore, fonti, griglie e avviso): almeno 500, almeno 900 per payday-super, regional-rates,
@@ -43,6 +48,7 @@ import subprocess
 import sys
 import tempfile
 from datetime import date
+from decimal import ROUND_HALF_UP, Decimal as Dec
 from html import unescape
 from pathlib import Path
 
@@ -610,6 +616,230 @@ def controlla_lsl():
           f"{len(D['esempi_ufficiali'])} esempi ufficiali ricalcolati; calcolatore JS = Python in {len(casi)} casi.")
 
 
+# ---------------------------------------------------------------- 6e. redundancy pay, annual leave loading, casual loading (13/12/2026)
+FW_RE_119 = re.compile(r"(\d+) At least (\d+) years?(?: but less than (\d+) years?)? (\d+) weeks?")
+FW_RE_117 = re.compile(r"(\d+) (?:Not more than (\d+) years?|More than (\d+) years?(?: but not more than (\d+) years?)?) (\d+) weeks?")
+
+
+def fw_testo_citabile(html):
+    """Testo nostro di una delle tre pagine: come per il long service leave, più i numeri delle clausole degli award."""
+    t = lsl_testo_citabile(html)
+    return re.sub(r"\b[Cc]lauses? \d+(\.\d+)*(\([a-z0-9]+\))*", "clause", t)
+
+
+def dec_tondo(x):
+    """Centesimi interi, a metà in su, con aritmetica decimale esatta (ricalcolo indipendente dai float del calcolatore)."""
+    return int(Dec(x).quantize(Dec(1), rounding=ROUND_HALF_UP))
+
+
+def dec_cent(dollari):
+    return dec_tondo(Dec(str(dollari)) * 100)
+
+
+def fw_node(prog):
+    with tempfile.TemporaryDirectory() as d:
+        pj = Path(d) / "fw.js"
+        pj.write_text(prog, encoding="utf-8")
+        r = subprocess.run(["node", str(pj)], capture_output=True, text=True, timeout=300)
+    if r.returncode:
+        errore("pagine Fair Work: il JS del calcolatore non gira: " + r.stderr.strip()[-300:])
+        return None
+    return json.loads(r.stdout)
+
+
+def controlla_lavoro():
+    FW = G.FW
+    D = FW.DATI
+    esiti = G.ESITI
+    fw_fonti = [i for i in G.FONTI if i.startswith("fw_")]
+    trovate = {i: [c for c in G.FONTI[i].get("cerca", []) if esiti.get(i, {}).get("trovate", {}).get(c)] for i in fw_fonti}
+    for i in fw_fonti:
+        if G.FONTI[i].get("non_letta"):
+            continue
+        if esiti.get(i, {}).get("http") != 200 or not trovate[i] or len(trovate[i]) != len(G.FONTI[i]["cerca"]):
+            errore(f"pagine Fair Work: la fonte {i} non è letta con HTTP 200 e tutte le frasi trovate")
+    for i in ("fw_ato_redundancy", "fw_fwo", "fw_fwc"):
+        if not G.FONTI.get(i, {}).get("non_letta"):
+            errore(f"pagine Fair Work: la fonte {i} deve restare segnata come non letta finché non si legge davvero (e allora si riscrive il testo)")
+
+    def frase_ok(voce, nome):
+        ok = voce["frase"] in trovate.get(voce["fonte"], [])
+        if not ok:
+            errore(f"fair_work.json {nome}: la frase non è tra quelle trovate nella fonte {voce['fonte']}")
+        return ok
+
+    # 1. tabelle e soglie rilette dentro le frasi della legge
+    righe119, righe117 = [], []
+    if frase_ok(D["s119"], "s119"):
+        m = FW_RE_119.findall(D["s119"]["frase"])
+        righe119 = [{"da": int(da), "a": int(a) if a else None, "settimane": int(w)} for _, da, a, w in m]
+        if [int(n) for n, *_ in m] != list(range(1, len(m) + 1)) or righe119 != D["s119"]["righe"]:
+            errore(f"sezione 119: la tabella dei dati non è quella scritta nella frase della legge ({righe119})")
+        for x, y in zip(righe119, righe119[1:]):
+            if x["a"] != y["da"]:
+                errore("sezione 119: le righe della legge non sono contigue")
+    if frase_ok(D["s117"], "s117"):
+        m = FW_RE_117.findall(D["s117"]["frase"])
+        righe117 = [{"oltre": int(o) if o else None, "fino": int(f1 or f2) if (f1 or f2) else None, "settimane": int(w)} for _, f1, o, f2, w in m]
+        if [int(x[0]) for x in m] != list(range(1, len(m) + 1)) or righe117 != D["s117"]["righe"]:
+            errore(f"sezione 117: la tabella dei dati non è quella scritta nella frase della legge ({righe117})")
+    if frase_ok(D["s117_extra"], "s117_extra"):
+        m = re.search(r"increase the period by (\d+) week if the employee is over (\d+) years old and has completed at least (\d+) years", D["s117_extra"]["frase"])
+        if not m or [int(x) for x in m.groups()] != [D["s117_extra"]["settimane"], D["s117_extra"]["eta_oltre"], D["s117_extra"]["anni_min"]]:
+            errore("sezione 117: settimana in più, età o anni diversi dalla frase della legge")
+    for nome, pat, campi in (("s121", r"is less than (\d+) months", ["min_mesi"]), ("s23", r"fewer than (\d+) employees", ["soglia"]),
+                             ("s87", r"\(a\) (\d+) weeks of paid annual leave; or \(b\) (\d+) weeks of paid annual leave", ["settimane", "settimane_turnisti"])):
+        if frase_ok(D[nome], nome):
+            m = re.search(pat, D[nome]["frase"])
+            if not m or [int(x) for x in m.groups()] != [D[nome][c] for c in campi]:
+                errore(f"fair_work.json {nome}: numeri diversi dalla frase della legge")
+    for chiave in ("loading_ferie", "loading_casual"):
+        pct = f"{D[chiave]['default']:g}%"
+        for a in D[chiave]["award"]:
+            if frase_ok(a, f"{chiave} {a['fonte']}"):
+                if pct not in a["frase"] or a.get("mostra", a["frase"]) not in a["frase"] or pct not in a.get("mostra", a["frase"]):
+                    errore(f"fair_work.json {chiave}: {pct} non è nella clausola letta di {a['fonte']}, o la parte mostrata non è nella frase")
+                if a["clausola"] not in G.FONTI[a["fonte"]]["titolo"]:
+                    errore(f"fair_work.json {chiave}: la clausola {a['clausola']} non è nel titolo della fonte {a['fonte']}")
+    if FW.LOADING_FERIE != 17.5 or FW.LOADING_CASUAL != 25 or FW.INIZIO_FERIE["pct"] != FW.LOADING_FERIE or FW.INIZIO_CASUAL["pct"] != FW.LOADING_CASUAL:
+        errore("pagine Fair Work: le percentuali iniziali dei calcolatori non sono quelle delle clausole lette")
+
+    # 2. pagine: tabelle stampate, avviso, data di lettura, numeri dei testi
+    pag = {}
+    for nome in FW.PAGINE:
+        f = SITO / nome / "index.html"
+        if not f.exists():
+            errore(f"pagine Fair Work: manca /{nome}/")
+            continue
+        pag[nome] = f.read_text(encoding="utf-8")
+    numeri_frasi = lsl_numeri(" ".join(c for i in fw_fonti for c in trovate[i]))
+    frasi_tutte = " ".join(c for i in fw_fonti for c in trovate[i])
+    date_ok = {G.data_lunga(esiti[i]["letto_il"]) for i in fw_fonti if esiti.get(i, {}).get("letto_il")}
+    n_num = 0
+    for nome, html_ in pag.items():
+        dove = f"{nome}/index.html"
+        if "General information, not legal or workplace advice" not in html_ or "General information, not tax advice" in html_:
+            errore(f"{dove}: avviso della pagina mancante, o avviso del payroll tax presente")
+        if not re.search(r"read on \d{1,2} [A-Z][a-z]+ 20\d\d", testo(html_)) or f"read on {G.fw_letto()}" not in testo(html_):
+            errore(f"{dove}: manca la data di lettura della fonte")
+        if "an award, enterprise agreement or contract can give more" not in html_:
+            errore(f"{dove}: manca la frase «an award, enterprise agreement or contract can give more»")
+        i, j = html_.find('class="ad-slot"'), html_.find('id="calculator"')
+        if j < 0 or (0 <= i < j):
+            errore(f"{dove}: calcolatore assente o spazio pubblicitario prima del calcolatore")
+        t = fw_testo_citabile(html_)
+        for d in re.findall(rf"\b\d{{1,2}} (?:{LSL_MESI}) \d{{4}}\b", t):
+            if d not in date_ok and d not in frasi_tutte:
+                errore(f"{dove}: data «{d}» che non è la data di lettura di una fonte né sta in una frase controllata")
+        t = re.sub(rf"\b\d{{1,2}} (?:{LSL_MESI}) \d{{4}}\b", " ", t)
+        fuori = sorted(lsl_numeri(t) - numeri_frasi)
+        if fuori:
+            errore(f"{dove}: numeri che non stanno in nessuna frase letta delle fonti fw_*: {fuori}")
+        n_num += len(lsl_numeri(t))
+        if "$" in t:
+            errore(f"{dove}: importo in dollari fuori dal calcolatore e dai blocchi data-nostro")
+        for pc in set(re.findall(r"\d+(?:\.\d+)?%", t)):
+            citate = [c for i in fw_fonti if i.startswith("fw_award_") and f'href="{G.url_fonte(i)}"' in html_ for c in trovate[i]]
+            if pc not in ("17.5%", "25%") or not any(pc in c for c in citate):
+                errore(f"{dove}: percentuale {pc} che non sta in una clausola letta di un award citato nella pagina")
+    red = pag.get("redundancy-pay", "")
+    if red:
+        for attr, righe, etich, frase in (("data-fw-t119", D["s119"]["righe"], FW.etichetta_119, D["s119"]["frase"]),
+                                          ("data-fw-t117", D["s117"]["righe"], FW.etichetta_117, D["s117"]["frase"])):
+            m = re.search(rf"<table class=\"dati\" {attr}>.*?<tbody>(.*?)</tbody>", red, re.S)
+            celle = re.findall(r"<tr><td>(.*?)</td><td class=\"n\">(.*?)</td></tr>", m.group(1)) if m else []
+            stampata = " ".join(f"{n} {unescape(a)} {unescape(b)}" for n, (a, b) in enumerate(celle, 1))
+            if not celle or not frase.endswith(stampata) or len(celle) != len(righe):
+                errore(f"redundancy-pay: la tabella stampata ({attr}) non è parola per parola quella della frase della legge")
+        for n in set(re.findall(r"\b(\d+) weeks?\b", fw_testo_citabile(red))):
+            if not re.search(rf"\b{n} weeks?\b", " ".join(trovate.get("fw_act_term", []))):
+                errore(f"redundancy-pay: «{n} weeks» non sta in nessuna frase letta del Fair Work Act")
+        m = re.search(r'<h2 id="tax">.*?(?=<h2 |<div class="nota">)', red, re.S)
+        tassa = testo(re.sub(r'<sup class="ref">.*?</sup>', " ", m.group(0), flags=re.S)) if m else ""
+        if not tassa or re.search(r"[\d$%]", tassa) or "is set by the ATO" not in tassa or "which we could not open" not in tassa or f'href="{G.url_fonte("fw_ato_redundancy")}"' not in red:
+            errore("redundancy-pay: la sezione sulle imposte deve rimandare all'ATO senza nessuna cifra")
+        if "can give more" not in red or "We print no award, agreement or contract figure" not in red:
+            errore("redundancy-pay: manca la frase su award, accordi e contratti")
+    # collegamenti dalle pagine vicine
+    for da, verso in (("index.html", FW.PERCORSI), ("long-service-leave/index.html", FW.PERCORSI), ("public-holidays/index.html", FW.PERCORSI)):
+        f = SITO / da
+        tt = f.read_text(encoding="utf-8") if f.exists() else ""
+        m = re.search(r"<main\b.*?</main>", tt, re.S)
+        corpo = re.sub(r'<ul class="griglia[^"]*">.*?</ul>', " ", m.group(0), flags=re.S) if m else ""
+        for u in verso:
+            if f'href="/{u}"' not in corpo:
+                errore(f"{da}: manca il collegamento nel testo verso /{u}")
+
+    # 3. calcolatori: risultato stampato, JS della pagina = lavoro.py = ricalcolo indipendente dalle frasi della legge
+    n_casi = 0
+    if red:
+        i = FW.INIZIO_RED
+        if FW.html_redundancy(i["anni"], i["mesi"], i["paga"], i["eta"], i["piccola"]) not in red:
+            errore("redundancy-pay: il risultato stampato del calcolatore non è quello di lavoro.redundancy")
+        mjs = re.search(r"/\*fw-red-inizio\*/(.*?)/\*fw-red-fine\*/", red, re.S)
+        mdati = re.search(r'<script type="application/json" id="fw-red-dati">(.*?)</script>', red, re.S)
+        msol = re.search(r"function fwTondo\(x\)\{.*?\}(?=function fwNum)", red, re.S)
+        if not mjs or not mdati or not msol:
+            errore("redundancy-pay: calcolatore, dati del calcolatore o funzione degli importi assenti")
+        else:
+            casi = [(m_, p_, e, pic) for m_ in range(0, 50 * 12 + 1) for p_ in (0, 850.5, 1200, 1999.99) for e in (20, 44, 45, 46, 60) for pic in (False, True)]
+            importi = [0, 0.004, 0.005, 0.015, 1, 1.005, 1.115, 2.675, 999.995, 1000, 1234.5, 12000, 1234567.891, 31999.84]
+            js = fw_node(mjs.group(1) + ";" + msol.group(0) + ";var D=" + mdati.group(1) + ";var casi=" + json.dumps(casi) + ";var imp=" + json.dumps(importi)
+                         + ";console.log(JSON.stringify({r:casi.map(function(c){var r=fwRed(D,c[0],c[1],c[2],c[3]);return [r.settimane,r.importo,r.preavviso,r.extra];}),s:imp.map(function(x){return fwSoldi(fwCent(x));})}));")
+            if js:
+                diversi = 0
+                for (m_, p_, e, pic), (sett, imp, pre, extra) in zip(casi, js["r"]):
+                    py = FW.redundancy(m_, p_, e, pic)
+                    # ricalcolo indipendente: righe lette dalle frasi della legge, soglie lette dalle frasi
+                    anni = m_ // 12
+                    o_sett = 0
+                    if not pic and m_ >= D["s121"]["min_mesi"]:
+                        o_sett = next((r["settimane"] for r in righe119 if anni >= r["da"] and (r["a"] is None or anni < r["a"])), 0)
+                    o_pre = next((r["settimane"] for r in righe117 if (r["oltre"] is None or m_ > r["oltre"] * 12) and (r["fino"] is None or m_ <= r["fino"] * 12)), None)
+                    o_extra = 1 if (e >= 45 and m_ >= 24) else 0  # età all'ultimo compleanno: da 45 compiuti si è «over 45 years old»
+                    if (sett, pre, extra) != (py["settimane"], py["preavviso"], py["extra"]) or imp != py["importo"] \
+                            or (sett, pre, extra) != (o_sett, (o_pre or 0) + o_extra, o_extra) or imp != o_sett * dec_cent(p_) \
+                            or not 0 <= sett <= 16 or not 1 <= pre <= 5 or (pic and sett) or (m_ < 12 and sett):
+                        diversi += 1
+                if diversi:
+                    errore(f"redundancy-pay: JS, lavoro.py e ricalcolo dalle frasi della legge diversi (o incoerenti) in {diversi} casi su {len(casi)}")
+                if js["s"] != [FW.soldi(FW.cent(x)) for x in importi] or js["s"] != [f"${dec_cent(x) // 100:,}.{dec_cent(x) % 100:02d}" for x in importi]:
+                    errore(f"redundancy-pay: gli importi scritti dal JS sono diversi da quelli di Python: {js['s']}")
+                n_casi += len(casi)
+    griglia = [(p_, s, pc) for p_ in (0, 0.01, 1.005, 26.55, 640.37, 987.65, 1200, 2500, 9999.99) for s in (0, 0.5, 1, 2.5, 4, 5, 6.2, 52) for pc in (0, 10, 17.5, 20, 25, 33.3, 100)]
+    for nome, segno, fn, py, stampato, diretto in (
+            ("annual-leave-loading", "fw-all", "fwAll", lambda a, b, c: list(FW.ferie(a, b, c).values()), FW.html_ferie(**FW.INIZIO_FERIE),
+             lambda a, b, c: (lambda base: [base, dec_tondo(base * Dec(str(c)) / 100), base + dec_tondo(base * Dec(str(c)) / 100)])(dec_tondo(dec_cent(a) * Dec(str(b))))),
+            ("casual-loading", "fw-cas", "fwCas", lambda a, b, c: list(FW.casual(a, c, b).values()), FW.html_casual(**FW.INIZIO_CASUAL),
+             lambda a, b, c: (lambda bc, ex: [ex, bc + ex, dec_tondo((bc + ex) * Dec(str(b)))])(dec_cent(a), dec_tondo(dec_cent(a) * Dec(str(c)) / 100)))):
+        html_ = pag.get(nome, "")
+        if not html_:
+            continue
+        if stampato not in html_:
+            errore(f"{nome}: il risultato stampato del calcolatore non è quello di lavoro.py")
+        mjs = re.search(rf"/\*{segno}-inizio\*/(.*?)/\*{segno}-fine\*/", html_, re.S)
+        if not mjs:
+            errore(f"{nome}: calcolatore assente")
+            continue
+        ordine = "c[0],c[1],c[2]" if nome == "annual-leave-loading" else "c[0],c[2],c[1]"
+        campi = "[r.base,r.loading,r.totale]" if nome == "annual-leave-loading" else "[r.extra,r.orario,r.totale]"
+        maiuto = re.search(r"function fwTondo\(x\)\{.*?\}(?=function fwNum)", html_, re.S)
+        js = fw_node((maiuto.group(0) if maiuto else "") + ";" + mjs.group(1) + ";var casi=" + json.dumps(griglia) + f";console.log(JSON.stringify(casi.map(function(c){{var r={fn}({ordine});return {campi};}})));")
+        if js:
+            diversi = 0
+            for (a, b, c), ris in zip(griglia, js):
+                # centesimi interi: uguali a lavoro.py e al ricalcolo con decimali esatti (arrotondamento a metà in su a ogni passo)
+                if list(ris) != list(py(a, b, c)) or list(ris) != list(diretto(a, b, c)) or min(ris) < 0:
+                    diversi += 1
+            if diversi:
+                errore(f"{nome}: JS, lavoro.py e formula diretta diversi in {diversi} casi su {len(griglia)}")
+            n_casi += len(griglia)
+    print(f"6e. Redundancy pay, annual leave loading, casual loading: tabelle delle sezioni 117 ({len(righe117)} righe) e 119 ({len(righe119)} righe) rilette nelle frasi della legge "
+          f"e uguali ai dati e alle tabelle stampate; soglie 12 mesi, 15 dipendenti, 45 anni, 4 settimane dalle frasi; {len(D['loading_ferie']['award'])} clausole con 17.5% e "
+          f"{len(D['loading_casual']['award'])} con 25% lette negli award; {n_num} numeri nei testi delle {len(pag)} pagine, tutti in frasi lette; nessuna cifra fiscale; "
+          f"calcolatori JS = Python = ricalcolo indipendente in {n_casi} casi.")
+
+
 # ---------------------------------------------------------------- 6b. ricerche misurate -> titoli, h1, descrizioni
 # ---------------------------------------------------------------- 6d. public holidays (13/12/2026)
 PH_GIORNI = "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday"
@@ -924,7 +1154,7 @@ def controlla_struttura():
         if m and p not in SENZA_FONTI:
             if 'class="fonti-box"' not in t or not re.search(r"checked \d{1,2} [A-Z][a-z]+ 20\d\d", testo(t)):
                 errore(f"{nome}: pagina di contenuto senza elenco delle fonti con data di controllo")
-        if p.startswith("public-holidays/"):  # hanno il loro avviso; quello sul payroll tax lì non deve comparire
+        if p.startswith("public-holidays/") or p in G.FW.PERCORSI:  # hanno il loro avviso; quello sul payroll tax lì non deve comparire
             if "General information, not legal or workplace advice" not in t or "General information, not tax advice" in t:
                 errore(f"{nome}: avviso delle festività mancante, o avviso del payroll tax presente")
         elif "General information, not tax advice" not in t:
@@ -958,6 +1188,7 @@ def controlla_struttura():
     attese = ["", "calculator/"] + [f"{s}/" for s in motore.ORDINE] + ["interstate-wages/", "grouping/", "regional-rates/", "thresholds-history/", "due-dates/",
                                                                        "what-changed-2026-27/", "payday-super/", "over-the-threshold/", "about/", "how-we-check/", "privacy/"]
     attese += ["public-holidays/"] + [f"public-holidays/{s}/" for s in G.PH.ORDINE]  # 13/12/2026
+    attese += list(G.FW.PERCORSI)  # 13/12/2026: redundancy pay, annual leave loading, casual loading
     for p in attese:
         if f"{G.URL_SITO}/{p}" not in canonici:
             errore(f"pagina richiesta dal piano mancante: /{p}")
@@ -1127,7 +1358,22 @@ def browser():
         casi.append({"pagina": pagina, "salari": sal, "giorni": giorni, "rv": rv, "rq": rq, "atteso": euro(res["complessivo"]),
                      "non_calcolato": bool(res["non_calcolati"])})
     import os
-    env = dict(os.environ, CASI_CALC=json.dumps(casi))
+    FW = G.FW
+    casi_fw = []
+    for anni, mesi, paga, eta, piccola in [(5, 0, 1200, 40, False), (9, 11, 1543.21, 46, False), (10, 0, 2000, 45, False), (0, 11, 900, 50, False), (3, 1, 1000, 60, True), (1, 0, 800, 30, False)]:
+        r = FW.redundancy(anni * 12 + mesi, paga, eta, piccola)
+        casi_fw.append({"pagina": "/redundancy-pay/", "form": "[data-fw-red]", "campi": {"anni": anni, "mesi": mesi, "paga": paga, "eta": eta},
+                        "scelte": {"dimensione": "piccola" if piccola else "grande"},
+                        "attesi": [FW.soldi(r["importo"]), FW.sett_parola(r["settimane"]), FW.sett_parola(r["preavviso"])]})
+    for paga, sett, pct in [(1200, 4, 17.5), (987.65, 2.5, 17.5), (1500, 5, 0), (2000, 1, 20)]:
+        r = FW.ferie(paga, sett, pct)
+        casi_fw.append({"pagina": "/annual-leave-loading/", "form": "[data-fw-all]", "campi": {"paga": paga, "settimane": sett, "pct": pct}, "scelte": {},
+                        "attesi": [FW.soldi(r["totale"]), FW.soldi(r["base"]), FW.soldi(r["loading"])]})
+    for base, pct, ore in [(30, 25, 20), (26.55, 25, 7.5), (41.1, 17.5, 38), (25, 0, 1)]:
+        r = FW.casual(base, pct, ore)
+        casi_fw.append({"pagina": "/casual-loading/", "form": "[data-fw-cas]", "campi": {"base": base, "pct": pct, "ore": ore}, "scelte": {},
+                        "attesi": [FW.soldi(r["orario"]), FW.soldi(r["extra"]), FW.soldi(r["totale"])]})
+    env = dict(os.environ, CASI_CALC=json.dumps(casi), CASI_FW=json.dumps(casi_fw))
     r = subprocess.run(["node", str(RADICE / "verifica_browser.js")], capture_output=True, text=True, timeout=1500, env=env)
     print(r.stdout.strip())
     if r.returncode:
@@ -1145,6 +1391,7 @@ def main():
     controlla_ricerche()
     controlla_lsl()
     controlla_festivi()
+    controlla_lavoro()
     controlla_struttura()
     controlla_monetizzazione()
     controlla_contatti()

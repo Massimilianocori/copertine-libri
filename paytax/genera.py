@@ -26,6 +26,7 @@ sys.path.insert(0, str(RADICE))
 sys.path.append(str(RADICE.parent / "studio-business" / "strumenti"))
 import monetizzazione as MON  # noqa: E402
 import festivi as PH  # noqa: E402
+import lavoro as FW  # noqa: E402
 import lsl as LSL  # noqa: E402
 import motore  # noqa: E402
 import stile  # noqa: E402
@@ -63,6 +64,9 @@ MODIFICATE_IL.update({"": _OGGI_PH, "how-we-check/": _OGGI_PH, "public-holidays/
 MODIFICATE_IL.update({f"public-holidays/{s}/": _OGGI_PH for s in PH.ORDINE})
 MODIFICATE_IL.update({f"long-service-leave/{s}/": _OGGI_PH for s in LSL.LETTI})
 MODIFICATE_IL.update({f"{s}/": _OGGI_PH for s in PH.ORDINE})
+# 13/12/2026: pagine /redundancy-pay/, /annual-leave-loading/, /casual-loading/ (Fair Work Act e sei modern award); collegamenti nuovi
+# nella home, negli indici long service leave e public holidays, in how-we-check
+MODIFICATE_IL.update({u: _OGGI_PH for u in FW.PERCORSI})
 
 
 def carica(nome):
@@ -143,7 +147,7 @@ class Rimandi:
         """Sostituisce i segni [[id,id]] con i rimandi numerati (il testo è HTML scritto da noi)."""
         return re.sub(r"\[\[([a-z0-9_, ]+)\]\]", lambda m: self.ref(m.group(1)), testo)
 
-    def elenco(self, festivi=False):
+    def elenco(self, festivi=False, lavoro=False):
         if not self.ordine:
             return ""
         voci = []
@@ -158,6 +162,10 @@ class Rimandi:
             else:
                 stato = f"last check failed (HTTP {h(es.get('http'))})"
             voci.append(f'<li id="f{n}"><a href="{h(f["url"])}" rel="noopener">{h(f["titolo"])}</a> · {h(f["chi"])}. <span class="small">{stato}</span></li>')
+        if lavoro:
+            return (f'<section class="fonti-box" aria-labelledby="fonti-h"><h2 id="fonti-h">{ico("doc")}Sources</h2>'
+                    f'<ol>{"".join(voci)}</ol><p class="small">The rules, tables and percentages on this page come from the official sources above, read on the days shown; '
+                    f'the quoted words are checked against them. <a href="/how-we-check/">How we check</a>.</p></section>')
         if festivi:
             return (f'<section class="fonti-box" aria-labelledby="fonti-h"><h2 id="fonti-h">{ico("doc")}Sources</h2>'
                     f'<ol>{"".join(voci)}</ol><p class="small">The dates and rules on this page come from the official sources above, read on the days shown. '
@@ -205,8 +213,11 @@ URLS = []
 AD = '<div class="ad-slot" aria-hidden="true"></div>'
 MENU = [("calculator/", "Calculator"), ("#stati", "States"), ("interstate-wages/", "Interstate"), ("due-dates/", "Due dates"),
         ("payday-super/", "Payday Super"), ("public-holidays/", "Public holidays")]
+# 13/12/2026: «Redundancy pay» provato come settima voce: tra 921 e 1040 px la barra esce dallo schermo. Le tre pagine nuove stanno nel menu
+# del telefono, nel piè di pagina e nella griglia delle guide.
 MENU_M = [("calculator/", "Calculator"), ("interstate-wages/", "Interstate wages"), ("due-dates/", "Due dates"), ("payday-super/", "Payday Super"),
-          ("public-holidays/", "Public holidays")]
+          ("public-holidays/", "Public holidays"), ("redundancy-pay/", "Redundancy pay"), ("annual-leave-loading/", "Annual leave loading"),
+          ("casual-loading/", "Casual loading")]
 DISCLAIMER = ("<strong>General information, not tax advice.</strong> Figures and formulas are taken from the official revenue office pages and legislation "
               "linked on each page. Payroll tax depends on facts this site cannot check (what counts as wages, exemptions, grouping, contractors). "
               "Confirm your liability with the revenue office of each state where you pay wages, or with a registered tax agent.")
@@ -242,14 +253,15 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     corpo_tr = corpo + MON.riga_trasparenza(corpo, "en")
     # le pagine delle festività hanno il loro avviso (PH.AVVISO): quello sul payroll tax lì non c'entra
-    avviso_piede = "" if percorso.startswith("public-holidays/") else f'<p class="disclaimer">{DISCLAIMER}</p>'
+    avviso_piede = "" if percorso.startswith("public-holidays/") or percorso in FW.PERCORSI else f'<p class="disclaimer">{DISCLAIMER}</p>'
     adsense = MON.script_adsense(SITO_ID, indicizza and percorso not in SENZA_PUBBLICITA)
     stati_piede = "".join(f'<li><a href="/{s}/">{h(J[s]["nome"])}</a></li>' for s in ORDINE)
     guide_piede = "".join(f'<li><a href="/{u}">{h(t)}</a></li>' for u, t in [
         ("calculator/", "Multi-state calculator"), ("interstate-wages/", "Interstate wages"), ("grouping/", "Grouping"),
         ("regional-rates/", "Regional rates"), ("thresholds-history/", "Thresholds history"), ("due-dates/", "Due dates"),
         ("what-changed-2026-27/", "What changed in 2026-27"), ("payday-super/", "Payday Super"), ("super-guarantee-rate/", "Super guarantee rate"),
-        ("long-service-leave/", "Long service leave"), ("public-holidays/", "Public holidays"), ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
+        ("long-service-leave/", "Long service leave"), ("public-holidays/", "Public holidays"), ("redundancy-pay/", "Redundancy pay"),
+        ("annual-leave-loading/", "Annual leave loading"), ("casual-loading/", "Casual loading"), ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
     testo = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -555,6 +567,9 @@ GUIDE = [("calculator/", "Multi-state calculator", "All 8 jurisdictions at once,
          ("super-guarantee-rate/", "Super guarantee rate", "12% for 2026-27, and every rate since 1992 from the Act"),
          ("long-service-leave/", "Long service leave by state", "Weeks of leave, years of service and pro rata, from each state's official source"),
          ("public-holidays/", "Public holidays by state", "2026 and 2027 dates from official sources, and public holiday pay for employers"),
+         ("redundancy-pay/", "Redundancy pay", "The Fair Work Act table by years of service, who is excluded, notice, and a calculator"),
+         ("annual-leave-loading/", "Annual leave loading", "What the Act requires, the loading clause in five modern awards, and a calculator"),
+         ("casual-loading/", "Casual loading", "The loading in six modern awards, who is a casual, and the employee choice rules"),
          ("over-the-threshold/", "Payroll tax registration", "When to register once you pass the threshold, state by state")]
 
 
@@ -823,6 +838,12 @@ RICERCHE_PAGINA = {
     "public-holidays/vic/": ["victoria public holidays"],
     "public-holidays/qld/": ["public holidays qld"],
     "public-holidays/wa/": ["public holidays wa"],
+    # 13/12/2026 (dati/volumi-2026-12-13.json, misura della sessione principale): redundancy pay / redundancy payments 12.100,
+    # redundancy payment table australia 590, annual leave loading 4.400, what is annual leave loading 1.300,
+    # who is entitled to annual leave loading 390, casual loading 2.400, what is casual loading 1.600.
+    "redundancy-pay/": ["redundancy pay", "redundancy payments", "redundancy payment table australia"],
+    "annual-leave-loading/": ["annual leave loading", "what is annual leave loading", "who is entitled to annual leave loading"],
+    "casual-loading/": ["casual loading", "what is casual loading"],
 }
 
 
@@ -929,6 +950,9 @@ def home():
               'We set out the 2026 and 2027 dates of each state from an official source, with what an employer owes for the day under the Fair Work Act: '
               '<a href="/public-holidays/">public holidays by state</a>.'
               + (f' Counted from {data_lunga(OGGI)}, the next public holiday in New South Wales is {ph_time(r_ph["data"])}.' if r_ph else "") + '</p></div>')
+    corpo += ('<h2>Redundancy pay, leave loading and casual loading</h2><div class="testo"><p>Three payroll questions with a federal answer, set out from the Fair Work Act 2009 and the modern awards we could read: '
+              'the <a href="/redundancy-pay/">redundancy pay table and notice of termination</a>, with a calculator and the small business rules; '
+              '<a href="/annual-leave-loading/">annual leave loading</a>, which the Act itself does not require; and <a href="/casual-loading/">casual loading</a>, with the definition of a casual employee.</p></div>')
     corpo += '<h2>Guides</h2>' + griglia_guide()
     faq_html, faq_ld = faq_blocco("home", rim)
     corpo += faq_html + rim.elenco()
@@ -1543,6 +1567,9 @@ def lsl_indice():
     corpo += '<h2 id="states">State by state, with the quoted text</h2>' + lsl_griglia()
     corpo += ('<h2 id="public-holidays">Public holidays during long service leave</h2><div class="testo"><p>Whether a public holiday that falls inside a period of long service leave lengthens the leave is one of the points '
               'the state rules settle, and the state pages above quote it where the source does. The dates of the holidays themselves are on <a href="/public-holidays/">public holidays by state</a>.</p></div>')
+    corpo += ('<h2 id="final-pay">Long service leave in a final pay</h2><div class="testo"><p>When a job ends, long service leave is one line of the final pay among several. The others are federal: '
+              '<a href="/redundancy-pay/">redundancy pay and notice of termination</a> under the Fair Work Act, and untaken annual leave, in some awards with <a href="/annual-leave-loading/">annual leave loading</a>. '
+              'For casual employees, whose service some state laws count, see also <a href="/casual-loading/">casual loading</a>.</p></div>')
     faq_html, faq_ld = faq_blocco("long-service-leave", rim, "Long service leave: common questions")
     corpo += faq_html + '<h2>Guides</h2>' + griglia_guide("long-service-leave/") + rim.elenco()
     testata = banda("Long service leave · by state", T["h1"], h(T["sub"]), corta=True, icona="calendar")
@@ -1771,6 +1798,9 @@ def ph_indice():
         corpo += f'<h2 id="{id_}">{h(tit)}</h2><div class="testo">{ph_paragrafi(par, rim)}</div>'
         if n == 1:
             corpo += AD
+    corpo += ('<h2 id="related-pay">Casual employees, leave loading and redundancy</h2><div class="testo"><p>Three related pay rules have their own pages. A casual who is not rostered on gets no payment for the day and is paid a '
+              '<a href="/casual-loading/">casual loading</a> on the hours worked instead. A public holiday inside annual leave is not a day of leave, so no <a href="/annual-leave-loading/">annual leave loading</a> attaches to it. '
+              'And when a job ends over a holiday period, the notice and <a href="/redundancy-pay/">redundancy pay</a> tables of the Fair Work Act apply.</p></div>')
     faq_html, faq_ld = faq_blocco("public-holidays", rim, "Public holidays and public holiday pay: common questions")
     corpo += faq_html + '<h2 id="state-pages">Public holidays by state and territory</h2>' + ph_griglia()
     corpo += '<h2>Guides</h2>' + griglia_guide("public-holidays/") + rim.elenco(festivi=True)
@@ -1812,6 +1842,170 @@ def ph_stato(s):
     pagina(f"public-holidays/{s}/", T["titolo"], T["descrizione"], corpo, testata,
            briciole=[("Home", ""), ("Public holidays", "public-holidays/"), (st["nome"], f"public-holidays/{s}/")],
            jsonld=[faq_ld] if faq_ld else None)
+
+
+# ---------------------------------------------------------------- redundancy pay, annual leave loading, casual loading (13/12/2026)
+# Testi e calcoli in lavoro.py, tabelle e percentuali in dati/fair_work.json, fonti fw_* in dati/fonti.json. Le tabelle delle sezioni 117 e
+# 119 sono stampate con le parole della legge; le percentuali vengono solo dalle clausole degli award lette. verifica.py (6e) rilegge le
+# tabelle dentro le frasi citate, confronta i tre calcolatori JS con Python e controlla che ogni numero dei testi stia in una frase letta.
+FW_D = FW.DATI
+
+
+def fw_letto(fid="fw_act_term"):
+    return data_lunga(ESITI[fid]["letto_il"])
+
+
+def fw_avviso():
+    return f'<div class="nota">{ico("alert")}<p>{FW.AVVISO}</p></div>'
+
+
+def fw_tabella119(rim):
+    righe = "".join(f'<tr><td>{h(FW.etichetta_119(r))}</td><td class="n">{h(FW.sett_parola(r["settimane"]))}</td></tr>' for r in FW.T119)
+    return ('<div class="tab"><table class="dati" data-fw-t119><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">'
+            f'{h(FW.LEGGE)}, section 119(2), read on {fw_letto()}.{rim.ref(["fw_act_term"])} Weeks of pay at the base rate for ordinary hours.</caption>'
+            '<thead><tr><th scope="col">Employee’s period of continuous service with the employer on termination</th><th scope="col" class="n">Redundancy pay period</th></tr></thead>'
+            f'<tbody>{righe}</tbody></table></div>')
+
+
+def fw_tabella117(rim):
+    righe = "".join(f'<tr><td>{h(FW.etichetta_117(r))}</td><td class="n">{h(FW.sett_parola(r["settimane"]))}</td></tr>' for r in FW.T117)
+    return ('<div class="tab"><table class="dati" data-fw-t117><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">'
+            f'{h(FW.LEGGE)}, section 117(3), read on {fw_letto()}.{rim.ref(["fw_act_term"])} Minimum notice, before the extra week for employees over 45.</caption>'
+            '<thead><tr><th scope="col">Employee’s period of continuous service with the employer at the end of the day the notice is given</th><th scope="col" class="n">Period</th></tr></thead>'
+            f'<tbody>{righe}</tbody></table></div>')
+
+
+def fw_tabella_award(chiave, rim):
+    """Una riga per award: nome, clausola e parole della clausola (tra <q>, parola per parola nella frase letta)."""
+    righe = ""
+    for a in FW_D[chiave]["award"]:
+        righe += (f'<tr><td data-l="Award"><a href="{h(url_fonte(a["fonte"]))}" rel="noopener">{h(a["nome"])}</a>{rim.ref([a["fonte"]])}</td>'
+                  f'<td data-l="Clause">clause {h(a["clausola"])}</td><td data-l="What it says"><q>{h(a.get("mostra", a["frase"]))}</q></td></tr>')
+    return ('<div class="tab"><table class="dati stack"><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">'
+            f'Modern awards as published on the awards site of the Fair Work Ombudsman, read on {fw_letto(FW_D[chiave]["award"][0]["fonte"])}. The words in the last column are the award’s own.</caption>'
+            f'<thead><tr><th scope="col">Modern award</th><th scope="col">Clause</th><th scope="col">What it says</th></tr></thead><tbody>{righe}</tbody></table></div>')
+
+
+def fw_calc_redundancy():
+    i = FW.INIZIO_RED
+    return f"""<section class="card calc" id="calculator" aria-labelledby="fw-calc-h">
+<div class="calc-h"><h2 id="fw-calc-h">{ico("calc")}Redundancy pay calculator</h2><span class="pill">Fair Work Act minimums</span></div>
+<form data-fw-red class="calc-g" novalidate>
+<div class="calc-in">
+<div class="calc-2">
+<label>Years of continuous service<input type="number" name="anni" value="{i["anni"]}" min="0" max="60" step="1" inputmode="numeric"></label>
+<label>Extra months<input type="number" name="mesi" value="{i["mesi"]}" min="0" max="11" step="1" inputmode="numeric"></label>
+</div>
+<div class="calc-2">
+<label>Weekly base rate ($)<input type="number" name="paga" value="{i["paga"]}" min="0" step="0.01" inputmode="decimal"></label>
+<label>Age at last birthday<input type="number" name="eta" value="{i["eta"]}" min="14" max="100" step="1" inputmode="numeric"></label>
+</div>
+<div class="calc-2" style="grid-template-columns:1fr"><label>Employer size<select name="dimensione"><option value="grande" selected>15 or more employees</option><option value="piccola">Fewer than 15 employees (small business employer)</option></select></label></div>
+<p class="small">Service as a permanent employee only: time worked as a casual does not count. The weekly base rate is pay for ordinary hours without loadings, allowances, overtime or penalty rates. Count employees as the Act does, explained below. If service is even one day over 1, 3 or 5 years, enter 1 extra month: the notice table moves up.</p>
+</div>
+<div class="calc-out"><div data-fw-out id="fw-risultato" aria-live="polite">{FW.html_redundancy(i["anni"], i["mesi"], i["paga"], i["eta"], i["piccola"])}</div></div>
+</form>
+<div class="calc-f">The minimum under sections 117, 119 and 121 of the Fair Work Act 2009 for an employee the Act covers. It cannot tell whether the employee is in one of the excluded groups, whether an award, agreement or contract gives more, or whether the Fair Work Commission has reduced the amount. Figures are before tax.</div>
+<script type="application/json" id="fw-red-dati">{json.dumps(FW.DATI_JS, ensure_ascii=False)}</script>
+<script>{FW.JS_REDUNDANCY}</script>
+</section>"""
+
+
+def fw_calc_ferie():
+    i = FW.INIZIO_FERIE
+    return f"""<section class="card calc" id="calculator" aria-labelledby="fw-calc-h">
+<div class="calc-h"><h2 id="fw-calc-h">{ico("calc")}Annual leave loading calculator</h2><span class="pill">percentage method</span></div>
+<form data-fw-all class="calc-g" novalidate>
+<div class="calc-in">
+<div class="calc-2" style="grid-template-columns:1fr"><label>Weekly base pay for ordinary hours ($)<input type="number" name="paga" value="{i["paga"]}" min="0" step="0.01" inputmode="decimal"></label></div>
+<div class="calc-2">
+<label>Weeks of leave<input type="number" name="settimane" value="{FW.num(i["settimane"])}" min="0" max="52" step="0.1" inputmode="decimal"></label>
+<label>Loading (%)<input type="number" name="pct" value="{FW.num(i["pct"])}" min="0" max="200" step="0.1" inputmode="decimal"></label>
+</div>
+<p class="small">The loading starts at {FW.num(i["pct"])}% because that is the figure in the five modern awards quoted on this page. Change it to the percentage in the award, agreement or contract that covers the employee, or to 0 if there is none.</p>
+</div>
+<div class="calc-out"><div data-fw-out id="fw-risultato" aria-live="polite">{FW.html_ferie(i["paga"], i["settimane"], i["pct"])}</div></div>
+</form>
+<div class="calc-f">Weekly pay × weeks × loading. It does not compare the loading with penalty rates, does not check which instrument applies, and shows amounts before tax.</div>
+<script>{FW.JS_FERIE}</script>
+</section>"""
+
+
+def fw_calc_casual():
+    i = FW.INIZIO_CASUAL
+    return f"""<section class="card calc" id="calculator" aria-labelledby="fw-calc-h">
+<div class="calc-h"><h2 id="fw-calc-h">{ico("calc")}Casual loading calculator</h2><span class="pill">ordinary hours</span></div>
+<form data-fw-cas class="calc-g" novalidate>
+<div class="calc-in">
+<div class="calc-2" style="grid-template-columns:1fr"><label>Base hourly rate ($)<input type="number" name="base" value="{i["base"]}" min="0" step="0.01" inputmode="decimal"></label></div>
+<div class="calc-2">
+<label>Casual loading (%)<input type="number" name="pct" value="{FW.num(i["pct"])}" min="0" max="200" step="0.1" inputmode="decimal"></label>
+<label>Hours<input type="number" name="ore" value="{FW.num(i["ore"])}" min="0" max="168" step="0.25" inputmode="decimal"></label>
+</div>
+<p class="small">The loading starts at {FW.num(i["pct"])}% because that is the figure in the six modern awards quoted on this page. The base hourly rate is the rate a permanent employee in the same classification is paid for an ordinary hour; the example rate is ours, not an award rate.</p>
+</div>
+<div class="calc-out"><div data-fw-out id="fw-risultato" aria-live="polite">{FW.html_casual(i["base"], i["pct"], i["ore"])}</div></div>
+</form>
+<div class="calc-f">Base hourly rate plus the loading, for ordinary hours only. Casual rates for overtime, weekends and public holidays are in each award and are not worked out here. Amounts before tax.</div>
+<script>{FW.JS_CASUAL}</script>
+</section>"""
+
+
+def fw_pagina(chiave, percorso, eyebrow, briciola, calcolatore, dopo, sostituzioni, faq_titolo, fonte_riga, icona="doc"):
+    """Scheletro comune alle tre pagine: risposta, sezioni (le righe {…} sono tabelle), calcolatore dopo la sezione «dopo», avviso, FAQ, fonti."""
+    rim = Rimandi()
+    T = FW.PAGINE[chiave]
+    corpo = (f'<div class="testo pull card" style="margin-bottom:8px">{rim.t(T["risposta"])}'
+             f'<p class="small">Source: {fonte_riga}, read on {fw_letto()}. Minimums and quoted clauses only: an award, enterprise agreement or contract can give more.</p></div>')
+    for id_, tit, par in T["sezioni"]:
+        corpo += f'<h2 id="{id_}">{h(tit)}</h2><div class="testo">'
+        for p_ in par:
+            if p_.startswith("{") and p_.endswith("}"):
+                corpo += "</div>" + sostituzioni[p_[1:-1]](rim) + '<div class="testo">'
+            else:
+                for k, v in sostituzioni.items():
+                    if "{" + k + "}" in p_:
+                        p_ = p_.replace("{" + k + "}", v(rim))
+                corpo += f"<p>{rim.t(p_)}</p>"
+        corpo += "</div>"
+        if id_ == dopo:
+            corpo += calcolatore + AD
+    corpo = corpo.replace('<div class="testo"></div>', "")
+    corpo += fw_avviso()
+    faq_html, faq_ld = faq_blocco(chiave, rim, faq_titolo)
+    corpo += faq_html
+    altre = [(u, t_, d) for u, t_, d in GUIDE if u in FW.PERCORSI and u != percorso]
+    corpo += ('<h2 id="related">Related pages</h2><ul class="griglia">' + "".join(f'<li><a href="/{u}">{h(t_)}<small>{h(d)}</small></a></li>' for u, t_, d in altre)
+              + '<li><a href="/long-service-leave/">Long service leave by state<small>The state entitlement that sits beside these federal rules</small></a></li>'
+              + '<li><a href="/public-holidays/">Public holidays by state<small>Dates for each state and the Fair Work Act pay rules</small></a></li></ul>')
+    corpo += '<h2>Guides</h2>' + griglia_guide(percorso) + rim.elenco(lavoro=True)
+    testata = banda(eyebrow, T["h1"], h(T["sub"]), corta=True, icona=icona)
+    pagina(percorso, T["titolo"], T["descrizione"], corpo, testata, briciole=[("Home", ""), (briciola, percorso)], jsonld=[faq_ld] if faq_ld else None)
+
+
+def fw_redundancy():
+    fw_pagina("redundancy-pay", "redundancy-pay/", "Redundancy pay · Fair Work Act", "Redundancy pay", fw_calc_redundancy(), "table",
+              {"tabella119": fw_tabella119, "tabella117": fw_tabella117, "ato_url": lambda rim: h(url_fonte("fw_ato_redundancy"))}, "Redundancy pay and redundancy payments: common questions", h(FW.LEGGE), icona="scale")
+
+
+def fw_ferie():
+    i = FW.INIZIO_FERIE
+    r = FW.ferie(i["paga"], i["settimane"], i["pct"])
+    esempio = (f'Our example: a base rate of {FW.soldi(FW.cent(i["paga"]))} a week and {FW.num(i["settimane"])} weeks of leave make {FW.soldi(r["base"])} of base pay; '
+               f'a loading of {FW.num(i["pct"])}% adds {FW.soldi(r["loading"])}, for {FW.soldi(r["totale"])} in all, before tax.')
+    fw_pagina("annual-leave-loading", "annual-leave-loading/", "Annual leave loading · awards and the Act", "Annual leave loading", fw_calc_ferie(), "awards",
+              {"tabella_ferie": lambda rim: fw_tabella_award("loading_ferie", rim), "esempio_ferie": lambda rim: esempio},
+              "Annual leave loading: common questions", h(FW.LEGGE) + " and five modern awards", icona="calendar")
+
+
+def fw_casual():
+    i = FW.INIZIO_CASUAL
+    r = FW.casual(i["base"], i["pct"], i["ore"])
+    esempio = (f'Our example, with a rate chosen for round numbers and not taken from an award: {FW.soldi(FW.cent(i["base"]))} an hour with a loading of {FW.num(i["pct"])}% is '
+               f'{FW.soldi(FW.cent(i["base"]))} + {FW.soldi(r["extra"])} = {FW.soldi(r["orario"])} an hour, and {FW.num(i["ore"])} ordinary hours at that rate come to {FW.soldi(r["totale"])} before tax.')
+    fw_pagina("casual-loading", "casual-loading/", "Casual loading · awards and the Act", "Casual loading", fw_calc_casual(), "rate",
+              {"tabella_casual": lambda rim: fw_tabella_award("loading_casual", rim), "esempio_casual": lambda rim: esempio},
+              "Casual loading: common questions", h(FW.LEGGE) + " and six modern awards", icona="doc")
 
 
 def oltre_soglia():
@@ -1944,14 +2138,19 @@ def come_controlliamo():
                    "<li>For <a href=\"/public-holidays/\">public holidays</a>: the government pages of New South Wales and Western Australia,[[ph_nsw,ph_wa]] the data files published by the governments of Victoria and the ACT,[[ph_vic,ph_act]] "
                    "and the holidays Acts of Queensland and Tasmania, whose rules our code turns into dates;[[ph_qld,ph_tas]] the pay rules come from the Fair Work Act.[[ph_fwa]] The official lists of South Australia and the Northern Territory "
                    "refuse our checking server, so those two have no dates on this site.[[ph_sa,ph_nt]] The government lists of Queensland, Tasmania, Victoria and the ACT refuse it as well, "
-                   "and for those four the dates are read from the alternative official source named on each page.[[ph_qld_gov,ph_tas_gov,ph_vic_gov,ph_act_gov]]</li></ul></div>")
+                   "and for those four the dates are read from the alternative official source named on each page.[[ph_qld_gov,ph_tas_gov,ph_vic_gov,ph_act_gov]]</li>"
+                   "<li>For <a href=\"/redundancy-pay/\">redundancy pay</a>, <a href=\"/annual-leave-loading/\">annual leave loading</a> and <a href=\"/casual-loading/\">casual loading</a>: "
+                   "the Fair Work Act 2009 on the Federal Register of Legislation,[[fw_act_term,fw_act_leave,fw_act_casual,fw_act_wages]] and six modern awards on the awards site of the Fair Work Ombudsman, "
+                   "the only place the percentages on those pages come from.[[fw_award_retail,fw_award_clerks,fw_award_fastfood,fw_award_hospitality,fw_award_misc,fw_award_manufacturing]] "
+                   "The ATO, the main Fair Work Ombudsman website and the Fair Work Commission refuse our checking server, so those pages carry no tax figure and no figure from the national minimum wage order.[[fw_ato_redundancy,fw_fwo,fw_fwc]]</li></ul></div>")
     conteggio = {}
     for k in FONTI:
         pref = k.split("_")[0]
         conteggio[pref] = conteggio.get(pref, 0) + 1
     nomi = {"portal": "Joint revenue office portal", "nsw": "New South Wales", "vic": "Victoria", "qld": "Queensland", "wa": "Western Australia", "sa": "South Australia",
             "tas": "Tasmania", "act": "Australian Capital Territory", "nt": "Northern Territory", "payday": "Payday Super (Commonwealth)", "ato": "Payday Super (Commonwealth)",
-            "super": "Super guarantee rate (Commonwealth)", "lsl": "Long service leave (state sources)", "ph": "Public holidays (state sources and the Fair Work Act)"}
+            "super": "Super guarantee rate (Commonwealth)", "lsl": "Long service leave (state sources)", "ph": "Public holidays (state sources and the Fair Work Act)",
+            "fw": "Redundancy pay, leave loading and casual loading (Fair Work Act and modern awards)"}
     agg = {}
     for k, n in conteggio.items():
         agg[nomi[k]] = agg.get(nomi[k], 0) + n
@@ -2162,6 +2361,9 @@ def main():
     ph_indice()
     for s in PH.ORDINE:
         ph_stato(s)
+    fw_redundancy()
+    fw_ferie()
+    fw_casual()
     oltre_soglia()
     about()
     come_controlliamo()

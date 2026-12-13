@@ -402,3 +402,64 @@ chiaro che la tabella aggiunge il lunedì nei due anni; la FAQ comincia con «Ye
 citazioni; «unofficial calendars» al posto di «from memory». (8) Fonte e data di lettura una volta sopra ogni tabella (le righe restano con fonte e `checked_on` nei dati; il controllo pretende che coincidano).
 (9) Tabella di confronto: prima colonna fissa e invito a scorrere sotto gli 820 px. Esito: `genera.py` 38 pagine, `verifica.py --browser` 0 errori (4 avvisi vecchi), `monetizzazione.py verifica paytax` 0 errori.
 Parole proprie dopo le correzioni: indice 1.906, NSW 1.130, VIC 1.042, QLD 1.355, WA 1.019, TAS 1.721, ACT 1.480, SA 909, NT 864.
+
+## Pagine «Redundancy pay», «Annual leave loading», «Casual loading» (13/12/2026, NON pubblicato, nessun commit)
+
+**Domanda (misurata il 13/12 dalla sessione principale, ricerche al mese in Australia, trascritta in `dati/volumi-2026-12-13.json` senza nuove chiamate).** «redundancy pay» / «redundancy payments» 12.100
+(date insieme nel mandato: la cifra è scritta per tutte e due), «redundancy payment table australia» 590, «annual leave loading» 4.400, «what is annual leave loading» 1.300,
+«who is entitled to annual leave loading» 390, «casual loading» 2.400, «what is casual loading» 1.600.
+
+**Fonti lette il 13/12 (client semplice, User-Agent di `raccolta/fonti.py`, nessun blocco aggirato; id `fw_*`).** Tutte 200, tutte le frasi trovate (104 frasi nuove):
+- `fw_act_term`, `fw_act_leave`, `fw_act_casual`: Fair Work Act 2009, Compilation No. 73 (7 luglio 2026), volume 1 su legislation.gov.au. È l'ultima in vigore: l'elenco delle versioni
+  (`/C2009A00028/latest/versions`, 200) la dà come `isLatest`, con fine il 1/1/2027: **dal 1° gennaio 2027 c'è una compilazione nuova, rileggere le sezioni citate**.
+  Sezioni: 12 (regular casual employee), 15A, 16, 18, 22, 23, 55, 61, 66A-66MA, 86-94, 117-123, 139.
+- `fw_act_wages`: stesso atto, volume 2 (`document_2`), sezione 294 (il national minimum wage order fissa il casual loading per chi non ha award né accordo).
+- Sei modern award su **awards.fairwork.gov.au** (sito degli award del Fair Work Ombudsman, 200): `fw_award_retail` MA000004, `fw_award_clerks` MA000002, `fw_award_fastfood` MA000003,
+  `fw_award_hospitality` MA000009, `fw_award_misc` MA000104, `fw_award_manufacturing` MA000010. Da qui, e solo da qui, vengono 17.5% (5 award) e 25% (6 award).
+- **Rifiutate (registrate `non_letta`)**: `fw_ato_redundancy` ato.gov.au 403 (anche la pagina iniziale); `fw_fwo` www.fairwork.gov.au chiude la connessione senza rispondere; `fw_fwc` fwc.gov.au 403.
+  Quindi: nessuna cifra fiscale sui redundancy payment (solo la frase «How a redundancy payment is taxed is set by the ATO; we could not read its page…» con il collegamento «the address we have for the ATO page, which we could not open») e nessuna cifra del national minimum wage order.
+
+**Pagine (3 nuove, 41 in indice).**
+- `/redundancy-pay/`: tabella della sezione 119(2) con le parole della legge (10 righe, 16 settimane a 9 anni e **12 da 10 anni**, come è stampato), quando è dovuta (s 119(1)), base rate (s 16),
+  esclusi **come li scrive la legge**: s 121 (meno di 12 mesi, small business employer), s 123(1) (tempo determinato, serious misconduct, **casual**, training arrangement, regolamenti),
+  s 123(4) (apprendisti, schemi di settore), s 122 (trasferimento); conteggio dei 15 dipendenti (s 23: tutti i dipendenti, casual solo se regular casual, entità associate insieme,
+  i licenziati contati) e l'eccezione dell'insolvenza (s 121(4)); s 120 senza esiti inventati; tabella del preavviso s 117(3) e settimana in più oltre i 45 anni con 2 anni di servizio;
+  servizio continuo (s 22, con la differenza tra preavviso e redundancy); award, accordi e contratti possono dare di più (nessuna cifra di award); imposte: solo rimando all'ATO.
+  Nota: il mandato metteva i casual sotto la s 121; nella legge stanno nella s 123(1)(c) e la pagina lo scrive così.
+- `/annual-leave-loading/`: i NES (ss 86-94) danno 4 settimane (5 per alcuni turnisti) alla paga base e **non nominano il loading**; il loading viene da award (s 139: «leave, leave loadings»),
+  accordi o contratti (s 55(4), nota 2); tabella con la clausola di 5 award (17.5%, in tre «the greater of» con le maggiorazioni); chi ne ha diritto; fine rapporto (s 90(2), «as we read»;
+  l'award hospitality lo dice espressamente); cashing out (s 93).
+- `/casual-loading/`: a che cosa serve (nota dell'award retail), tabella con la clausola di 6 award (25%; eccezione 17.5% con ferie pro rata nell'award manufacturing, clausola 48.1),
+  s 294 per chi non ha award (cifra non letta), definizione s 15A, «employee choice» ss 66AAB-66AAD, 66L, 66M (6 mesi, 12 nelle small business, risposta scritta entro 21 giorni, motivi di rifiuto).
+Collegamenti: home (sezione nuova), indice long service leave («Long service leave in a final pay»), indice public holidays, griglia Guide, piè di pagina, menu del telefono, how-we-check
+(riga nuova e prefisso `fw` nella tabella). **Non nel menu del computer**: provata la settima voce, tra 921 e 1040 px la barra usciva dallo schermo. `lastmod` 13/12.
+
+**Calcolatori.** Redundancy: anni e mesi di servizio, paga base settimanale, età, dimensione (15 o più / meno di 15) → settimane e importo (s 119, 0 se s 121), preavviso (s 117).
+Il preavviso è in settimane: il pagamento sostitutivo va alla «full rate of pay», che non calcoliamo. Il campo chiede l'età all'ultimo compleanno e la settimana in più si aggiunge da 45 (chi ha compiuto 45 anni è «over 45 years old»); una riga avverte che solo nel giorno del 45° compleanno il punto è discutibile.
+Leave loading: paga settimanale × settimane × percentuale (17.5% iniziale perché sta nelle 5 clausole lette; modificabile). Casual: paga oraria + percentuale (25% iniziale dalle 6 clausole) × ore.
+Gli esempi in dollari sono nostri, in blocchi `data-nostro` (1.200 $ la settimana, 30 $ l'ora: scelti per fare conti tondi, non sono paghe di award).
+
+**File.** Nuovi: `lavoro.py` (calcoli di riferimento, tre copie JS, testi), `dati/fair_work.json` (tabelle e soglie, ognuna con la frase della legge; clausole degli award).
+Modificati: `raccolta/fonti.py` e `dati/fonti.json` (13 fonti `fw_*`), `dati/faq.json` (15 FAQ, 133 in tutto), `dati/volumi-2026-12-13.json` (8 frasi), `genera.py` (funzioni `fw_*`, `Rimandi.elenco(lavoro=True)`,
+collegamenti), `verifica.py` (6e, avviso e pagine attese nel punto 7, casi nel browser), `verifica_browser.js` (`CASI_FW`).
+
+**Controllo nuovo (`verifica.py` 6e).** Le tabelle delle sezioni 117 e 119, i 12 mesi, i 15 dipendenti, i 45 anni e le 4 settimane sono **riletti con un'espressione regolare dentro la frase della legge**
+e confrontati con `dati/fair_work.json`; le due tabelle stampate devono essere, parola per parola, la coda della frase; ogni clausola di award contiene la sua percentuale; ogni numero dei testi
+(fuori da `<q>`, calcolatore, `data-nostro`, numeri di sezioni e clausole) sta in una frase letta; nessun «$» fuori dai calcolatori; le percentuali solo 17.5% e 25% e solo se in una clausola di un award
+citato nella pagina; la sezione «tax» senza cifre e con il collegamento all'ATO; risultati stampati = `lavoro.py`; JS = `lavoro.py` = ricalcolo indipendente dalle righe lette nella frase
+(24.040 casi per redundancy, 504 per ciascuno degli altri due); importi scritti dal JS = Python = decimali esatti. Provato guastando i dati quattro volte (16 → 18 settimane, 17.5 → 15, 15 → 20 dipendenti, «4 and 20 weeks» nel testo):
+ogni volta errore. Nel browser: 14 casi sui tre calcolatori a 375 px.
+
+**Esito del 13/12.** `genera.py` → 41 pagine + 404; `verifica.py --browser` 0 errori (4 avvisi vecchi sulle date delle pagine payroll tax), 168 viste; `monetizzazione.py verifica paytax` 0 errori.
+A 390 px nessuno scorrimento orizzontale, tabelle comprese (quelle degli award si impilano). Parole proprie (misura del cancello, citazioni escluse): redundancy pay 2.342, annual leave loading 1.675, casual loading 1.597.
+
+**Limiti e da fare.** (1) Indirizzo della pagina ATO non verificabile (403): è quello noto della pagina «Redundancy payments»; se l'ATO lo cambia il collegamento si rompe senza che ce ne accorgiamo.
+(2) Regolamenti (Fair Work Regulations) non letti: le classi escluse «prescribed by the regulations» non sono elencate. (3) Sei award soltanto, tra tutti i modern award: le percentuali valgono per quelli, e la pagina lo dice.
+(4) «As we read» sulla s 90(2) (loading sulle ferie non godute) e sul fatto che senza determinazione della FWC vale la tabella: letture nostre del testo. (5) Età 45: la settimana in più si conta da 45 anni compiuti (correzione della revisione); resta discutibile solo il giorno del compleanno, e la pagina lo scrive.
+(6) Il calo da 16 a 12 settimane a 10 anni: la pagina non ne dà la ragione (la legge non la scrive) e rimanda solo al long service leave. (7) Serve una revisione indipendente prima di pubblicare.
+
+**Dopo la revisione indipendente (13/12, voto 8,5, 1 punto bloccante e 9 minori corretti).** (1) Età: `eta >= 45` in `lavoro.py` e nel JS, campo «Age at last birthday», nota sul giorno del compleanno; 6e ricalcola con la stessa regola
+e prova anche 44 anni. (2) Riga nel modulo: «If service is even one day over 1, 3 or 5 years, enter 1 extra month». (3) Importi in **centesimi interi**: paga, base, loading e paga oraria arrotondati a centesimi (a metà in su) prima di
+moltiplicare o sommare, in Python (`tondo`, `cent`) e nel JS (`fwTondo`, `fwCent`); 1,005 dà 1,01; 6e confronta JS, `lavoro.py` e un ricalcolo con `Decimal`, uguali al centesimo. (4) Frase sulle imposte e testo del collegamento ATO riscritti.
+(5) s 121(4)(d): «within 6 months before the insolvency, or… due to the insolvency of the employer», con due frasi nuove della legge. (6) FAQ sui casual e le ferie: «Not under the Fair Work Act…» e la clausola 48.1 dell'award manufacturing.
+(7)-(9) Tolti «usually», «many modern awards», «many contracts»: solo ciò che è stato letto; «as we read it» sulle due frasi finali della pagina leave loading. (10) Cashing out per chi non ha award né accordo: s 94 citata (tre frasi nuove).

@@ -1,0 +1,188 @@
+{
+ "_nota": "Dati delle pagine /redundancy-pay/, /annual-leave-loading/ e /casual-loading/ (13/12/2026). Ogni tabella e ogni parametro ha la frase della fonte da cui viene (una delle frasi «cerca» di dati/fonti.json, id fw_*): verifica.py (6e) rilegge i numeri dentro la frase e li confronta con questi. Scritto a mano dal testo del Fair Work Act 2009, Compilation No. 73, e di sei modern award; nessuna cifra a memoria.",
+ "letto_il": "2026-12-13",
+ "s119": {
+  "fonte": "fw_act_term",
+  "frase": "Redundancy pay period Employee’s period of continuous service with the employer on termination Redundancy pay period 1 At least 1 year but less than 2 years 4 weeks 2 At least 2 years but less than 3 years 6 weeks 3 At least 3 years but less than 4 years 7 weeks 4 At least 4 years but less than 5 years 8 weeks 5 At least 5 years but less than 6 years 10 weeks 6 At least 6 years but less than 7 years 11 weeks 7 At least 7 years but less than 8 years 13 weeks 8 At least 8 years but less than 9 years 14 weeks 9 At least 9 years but less than 10 years 16 weeks 10 At least 10 years 12 weeks",
+  "righe": [
+   {
+    "da": 1,
+    "a": 2,
+    "settimane": 4
+   },
+   {
+    "da": 2,
+    "a": 3,
+    "settimane": 6
+   },
+   {
+    "da": 3,
+    "a": 4,
+    "settimane": 7
+   },
+   {
+    "da": 4,
+    "a": 5,
+    "settimane": 8
+   },
+   {
+    "da": 5,
+    "a": 6,
+    "settimane": 10
+   },
+   {
+    "da": 6,
+    "a": 7,
+    "settimane": 11
+   },
+   {
+    "da": 7,
+    "a": 8,
+    "settimane": 13
+   },
+   {
+    "da": 8,
+    "a": 9,
+    "settimane": 14
+   },
+   {
+    "da": 9,
+    "a": 10,
+    "settimane": 16
+   },
+   {
+    "da": 10,
+    "a": null,
+    "settimane": 12
+   }
+  ]
+ },
+ "s121": {
+  "fonte": "fw_act_term",
+  "frase": "Section 119 does not apply to the termination of an employee’s employment if, immediately before the time of the termination, or at the time when the person was given notice of the termination as described in subsection 117(1) (whichever happened first): (a) the employee’s period of continuous service with the employer (other than periods of employment as a casual employee of the employer) is less than 12 months; or (b) the employer is a small business employer.",
+  "min_mesi": 12
+ },
+ "s23": {
+  "fonte": "fw_act_term",
+  "frase": "A national system employer is a small business employer at a particular time if the employer employs fewer than 15 employees at that time.",
+  "soglia": 15
+ },
+ "s117": {
+  "fonte": "fw_act_term",
+  "frase": "Period Employee’s period of continuous service with the employer at the end of the day the notice is given Period 1 Not more than 1 year 1 week 2 More than 1 year but not more than 3 years 2 weeks 3 More than 3 years but not more than 5 years 3 weeks 4 More than 5 years 4 weeks",
+  "righe": [
+   {
+    "oltre": null,
+    "fino": 1,
+    "settimane": 1
+   },
+   {
+    "oltre": 1,
+    "fino": 3,
+    "settimane": 2
+   },
+   {
+    "oltre": 3,
+    "fino": 5,
+    "settimane": 3
+   },
+   {
+    "oltre": 5,
+    "fino": null,
+    "settimane": 4
+   }
+  ]
+ },
+ "s117_extra": {
+  "fonte": "fw_act_term",
+  "frase": "then increase the period by 1 week if the employee is over 45 years old and has completed at least 2 years of continuous service with the employer at the end of the day the notice is given.",
+  "settimane": 1,
+  "eta_oltre": 45,
+  "anni_min": 2
+ },
+ "s87": {
+  "fonte": "fw_act_leave",
+  "frase": "For each year of service with an employer (other than periods of employment as a casual employee of the employer), an employee is entitled to: (a) 4 weeks of paid annual leave; or (b) 5 weeks of paid annual leave, if:",
+  "settimane": 4,
+  "settimane_turnisti": 5
+ },
+ "loading_ferie": {
+  "default": 17.5,
+  "award": [
+   {
+    "fonte": "fw_award_retail",
+    "nome": "General Retail Industry Award 2020",
+    "clausola": "28.3",
+    "frase": "(c) For an employee other than a shiftworker the additional payment is the greater of: (i) 17.5% of the employee’s minimum hourly rate for all ordinary hours of work in the period; or (ii) The employee’s minimum hourly rate for all ordinary hours of work in the period inclusive of penalty rates as specified in clause 22 — Penalty rates .",
+    "mostra": "(c) For an employee other than a shiftworker the additional payment is the greater of: (i) 17.5% of the employee’s minimum hourly rate for all ordinary hours of work in the period; or (ii) The employee’s minimum hourly rate for all ordinary hours of work in the period inclusive of penalty rates"
+   },
+   {
+    "fonte": "fw_award_clerks",
+    "nome": "Clerks—Private Sector Award 2020",
+    "clausola": "32.3",
+    "frase": "(c) For an employee who would have worked on day work only had they not been on leave, the additional payment is the greater of: (i) 17.5% of the minimum hourly rate for the employee’s ordinary hours of work in the period; or (ii) The minimum hourly rate for the employee’s ordinary hours of work in the period inclusive of weekend penalty rates"
+   },
+   {
+    "fonte": "fw_award_fastfood",
+    "nome": "Fast Food Industry Award 2020",
+    "clausola": "22.2",
+    "frase": "(c) The loading for a period of annual leave will be the greater of the following 2 amounts: (i) 17.5% of the employee’s minimum hourly rate for all ordinary hours the employee would have worked if they were not on leave during the period; or (ii) the relevant weekend penalty amounts payable to the employee for all ordinary hours they would have worked on a weekend if they were not on leave during the period."
+   },
+   {
+    "fonte": "fw_award_hospitality",
+    "nome": "Hospitality Industry (General) Award 2020",
+    "clausola": "30.3",
+    "frase": "An employer must pay an employee a loading of 17.5% on the amount payable to the employee under the NES for a period of paid annual leave, including a period of untaken paid annual leave when the employment of the employee ends."
+   },
+   {
+    "fonte": "fw_award_misc",
+    "nome": "Miscellaneous Award 2020",
+    "clausola": "21.3",
+    "frase": "When taking a period of paid annual leave an employee must be paid a loading of 17.5% in addition to the payment required by the NES or the ordinary pay they would have received for the period of the leave, whichever is the greater."
+   }
+  ]
+ },
+ "loading_casual": {
+  "default": 25,
+  "award": [
+   {
+    "fonte": "fw_award_retail",
+    "nome": "General Retail Industry Award 2020",
+    "clausola": "11.1",
+    "frase": "11.1 An employer must pay a casual employee for each hour worked a loading of 25% on top of the minimum hourly rate otherwise applicable under clause 17 — Minimum rates .",
+    "mostra": "11.1 An employer must pay a casual employee for each hour worked a loading of 25% on top of the minimum hourly rate"
+   },
+   {
+    "fonte": "fw_award_clerks",
+    "nome": "Clerks—Private Sector Award 2020",
+    "clausola": "11.1",
+    "frase": "11.1 An employer must pay a casual employee for each hour worked a loading of 25% on top of the minimum hourly rate otherwise applicable under clause 16 — Minimum rates .",
+    "mostra": "11.1 An employer must pay a casual employee for each hour worked a loading of 25% on top of the minimum hourly rate"
+   },
+   {
+    "fonte": "fw_award_fastfood",
+    "nome": "Fast Food Industry Award 2020",
+    "clausola": "11.2",
+    "frase": "11.2 An employer must pay a casual employee for each ordinary hour worked: (a) the minimum hourly rate in clause 15 — Minimum rates for the classification in which they are employed; plus (b) a loading of 25% of the minimum hourly rate."
+   },
+   {
+    "fonte": "fw_award_hospitality",
+    "nome": "Hospitality Industry (General) Award 2020",
+    "clausola": "11.1",
+    "frase": "11.1 An employer must pay a casual employee for each hour worked a loading of 25% in addition to the ordinary hourly rate."
+   },
+   {
+    "fonte": "fw_award_misc",
+    "nome": "Miscellaneous Award 2020",
+    "clausola": "11.1",
+    "frase": "(a) For each ordinary hour worked, a casual employee must be paid: (i) the minimum hourly rate in clause 15 — Minimum rates for the classification in which they are employed; and (ii) a loading of 25% of the minimum hourly rate. (b) The casual loading will not be paid for overtime hours worked."
+   },
+   {
+    "fonte": "fw_award_manufacturing",
+    "nome": "Manufacturing and Associated Industries and Occupations Award 2020",
+    "clausola": "11.1",
+    "frase": "(a) For working ordinary time, a casual employee must be paid: (i) the ordinary hourly rate for the work being performed; plus (ii) a loading of 25% of the ordinary hourly rate."
+   }
+  ]
+ }
+}
