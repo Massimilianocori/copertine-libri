@@ -47,7 +47,7 @@ PAGINE = {
         ("uk/zrazky-ispytu-b1/", "esempi/index.html", "en/sample-papers/", ["esempi/cils/index.html", "esempi/celi/index.html", "esempi/plida/index.html", "esempi/certit/index.html", "come-funziona/index.html"], []),
         ("uk/zvilnennia-vid-ispytu/", "esonero-test-italiano/index.html", "en/language-test-exemptions/", [], []),
         ("uk/dokhid-dlia-hromadianstva/", "reddito-minimo-cittadinanza/index.html", "en/income-requirement-italian-citizenship/", [], []),
-        ("uk/hromadianstvo-italii/", "cittadinanza/index.html", "en/apply-italian-citizenship-by-residence/", ["reddito-minimo-cittadinanza/index.html", "cittadinanza/genova/index.html"], ["dlci_residenza"]),
+        ("uk/hromadianstvo-italii/", "cittadinanza/index.html", "en/apply-italian-citizenship-by-residence/", ["reddito-minimo-cittadinanza/index.html"], ["dlci_residenza"]),
         ("uk/karta-di-soggiorno/", "carta-di-soggiorno/index.html", "en/carta-di-soggiorno-requirements/", ["reddito-minimo-cittadinanza/index.html", "esonero-test-italiano/index.html"], []),
         ("uk/vozziednannia-simi/", "reddito-ricongiungimento-familiare/index.html", "en/family-reunification-income/", [], []),
         ("uk/tymchasovyi-zakhyst/", None, None, [], ["questura_roma", "questura_udine", "questura_arezzo", "questura_milano", "prefettura_spezia", "polizia_verifica", "dlci_residenza", "normattiva_dl201", "im_2028"]),

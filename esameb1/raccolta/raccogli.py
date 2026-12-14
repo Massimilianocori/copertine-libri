@@ -190,6 +190,11 @@ def sedi_cils():
                     for campo in ("citta", "nome"):
                         if campo in correzione:
                             sede[campo] = correzione[campo]
+            # 14/12/2026: in alcune righe della fonte telefono ed email sono attaccati nella colonna dell'email («0123-456789nome@…»).
+            # Le cifre davanti alla prima lettera vanno nel telefono, così come sono scritte; il resto è l'email.
+            attaccati = re.match(r"^([\d\s./+-]{6,}\d)([A-Za-z].*@.*)$", sede.get("email") or "")
+            if attaccati and not sede["telefono"]:
+                sede["telefono"], sede["email"] = attaccati.group(1).strip(), attaccati.group(2).strip()
             if sede["nome"] and sede["citta"]:
                 sedi.append(sede)
     return sedi

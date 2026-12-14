@@ -7,7 +7,7 @@
     {
      "titolo": "Quali sedi ci sono, a Milano e nei comuni vicini",
      "paragrafi": [
-      "Fra Milano e la sua provincia gli elenchi ufficiali contano {n:tutte} sedi: {n:CILS} per il CILS, {n:CELI} per il CELI, {n:PLIDA} per il PLIDA e {n:CERT.IT} per il CERT.IT. Dentro il comune le sedi CILS sono {n:CILS@Milano}, molto diverse fra loro: scuole di lingua, patronati, fondazioni e uffici pubblici, come il {sede:CILS:Comune di Milano} in {ind:CILS:Comune di Milano} o il {sede:CILS:CPIA5 MILANO|CPIA 5 Milano} di {ind:CILS:CPIA5 MILANO}, che ha una sede associata in {ind:CILS:Sede associata CPIA 5 Milano} ({link:../../cpia/milano-5/|scheda del CPIA 5 Milano}).",
+      "Fra Milano e la sua provincia gli elenchi ufficiali contano {n:tutte} sedi: {n:CILS} per il CILS, {n:CELI} per il CELI, {n:PLIDA} per il PLIDA e {n:CERT.IT} per il CERT.IT. Dentro il comune le sedi CILS sono {n:CILS@Milano}, molto diverse fra loro: scuole di lingua, patronati, fondazioni e uffici pubblici, come il {sede:CILS:Comune di Milano} in {ind:CILS:Comune di Milano} o il {sede:CILS:CPIA5 MILANO|CPIA 5 Milano} di {ind:CILS:CPIA5 MILANO}, che ha una sede associata in {ind:CILS:Sede associata CPIA 5 Milano} ({link:../../cpia/#milano-5|scheda del CPIA 5 Milano}).",
       "I centri PLIDA della provincia sono tutti in città{tuttein:PLIDA:Milano}; uno è la scuola della {sede:PLIDA:Società Dante Alighieri} in {ind:PLIDA:Società Dante Alighieri}. Il CERT.IT ha un solo centro{se:CERT.IT=1}, {sede:CERT.IT:Future Job}, e non è a Milano ma a {comune:CERT.IT:Sesto San Giovanni}.",
       "Chi abita fuori Milano non è obbligato a venire in città. Il CILS si fa anche a {comune:CILS:Legnano}, {comune:CILS:Rho}, {comune:CILS:Pioltello}, {comune:CILS:Rozzano}, {comune:CILS:San Giuliano Milanese} e {comune:CILS:Cinisello Balsamo}. A Cinisello lo stesso CPIA compare nell'elenco CILS e in quello CELI{esiste:CELI:C.P.I.A. 2}: quando lo contatti, chiedi quale dei due esami organizza nella sessione che ti interessa."
      ]
@@ -171,7 +171,7 @@
      "titolo": "Poche sedi, quasi tutte del CPIA",
      "paragrafi": [
       "In provincia di Parma le sedi d'esame sono {n:tutte}: {n:CILS} CILS e {n:PLIDA} PLIDA.{se:CILS=2}{se:PLIDA=2} Il CPIA di Parma compare in tutti e due gli elenchi, ma con indirizzi diversi: {ind:CILS:C.P.I.A Parma} nell'elenco CILS e {ind:PLIDA:CPIA Parma} in quello PLIDA. Quando ti iscrivi chiedi in quale edificio si fa la prova.",
-      "L'altra sede CILS è il {sede:CILS:Centro Territoriale Permanente di San Secondo Parmense|Centro Territoriale Permanente} di {comune:CILS:San Secondo Parmense}, in {ind:CILS:Centro Territoriale Permanente di San Secondo Parmense}, che nell'anagrafe del Ministero dell'Istruzione è una sede dello stesso CPIA{cpia:parma:SAN SECONDO PARMENSE} ({link:../../cpia/parma/|scheda del CPIA di Parma}). L'altro centro PLIDA è {sede:PLIDA:Interlinguae Parma}, in {ind:PLIDA:Interlinguae Parma}."
+      "L'altra sede CILS è il {sede:CILS:Centro Territoriale Permanente di San Secondo Parmense|Centro Territoriale Permanente} di {comune:CILS:San Secondo Parmense}, in {ind:CILS:Centro Territoriale Permanente di San Secondo Parmense}, che nell'anagrafe del Ministero dell'Istruzione è una sede dello stesso CPIA{cpia:parma:SAN SECONDO PARMENSE} ({link:../../cpia/#parma|scheda del CPIA di Parma}). L'altro centro PLIDA è {sede:PLIDA:Interlinguae Parma}, in {ind:PLIDA:Interlinguae Parma}."
      ]
     },
     {
@@ -184,7 +184,7 @@
     {
      "titolo": "Se vuoi il CELI o il CERT.IT",
      "paragrafi": [
-      "In provincia non ci sono centri CELI né CERT.IT.{se:CELI=0}{se:CERT.IT=0} Nelle città vicine che hanno una pagina su questo sito, i centri CELI sono a {citta:CELI:reggio-emilia}, {citta:CELI:piacenza} e {citta:CELI:modena}; per il CERT.IT c'è {citta:CERT.IT:reggio-emilia}. Prima di metterti in viaggio ricorda che per la domanda di cittadinanza basta il B1 di uno qualsiasi degli enti riconosciuti: se una sede di Parma fa la data che ti serve, non hai bisogno di andare altrove."
+      "In provincia non ci sono centri CELI né CERT.IT.{se:CELI=0}{se:CERT.IT=0} Nelle province vicine, i centri CELI sono a {citta:CELI:reggio-emilia}, {citta:CELI:piacenza} e {citta:CELI:modena}; per il CERT.IT c'è {citta:CERT.IT:reggio-emilia}. Prima di metterti in viaggio ricorda che per la domanda di cittadinanza basta il B1 di uno qualsiasi degli enti riconosciuti: se una sede di Parma fa la data che ti serve, non hai bisogno di andare altrove."
      ]
     },
     {

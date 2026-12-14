@@ -14,12 +14,14 @@ Controlla, su tutte le pagine HTML:
 - link interni e ancore (#id) esistenti;
 - titoli ≤ 65 e description ≤ 155 caratteri, nessun titolo o description doppi tra le pagine in indice;
 - nessuna parola di servizio rimasta nel testo (TODO, None, undefined, NaN, nomi di modelli).
-- pagina /per-le-scuole/ e pulsante «Sei questa sede?» (27/11/2026, controlli_scuole): modulo Netlify «scuole» con tutti i campi, tre eventi di
-  clic, pulsante su ogni scheda sede delle pagine città e solo lì, pulsante fuori dall'impronta del lastmod, regola «sponsorizzato» scritta,
-  nessun pulsante che vende e nessun link di pagamento, cancello della pubblicità rispettato.
-- pagine CPIA (/cpia/<slug>/, dal 20/11/2026) contro dati/cpia.json e dati/parole_cpia.json: una pagina per ogni CPIA dei dati e nessuna in più,
-  titolo che comincia con la ricerca misurata (volume > 0), codice della scuola e tutte le sedi dell'anagrafe in pagina, fonte del Ministero
-  con data di lettura, ogni testo tra «» uguale a una frase citata nei dati, riquadro del libro con l'etichetta libro-cpia e nessun link sponsorizzato.
+- struttura del 14/12/2026 (controlli_struttura, dati/struttura.json; rifiuto di AdSense per «contenuti di scarso valore»): pagine città solo
+  quelle di «citta_tenute»; nessuna pagina di una singola Prefettura o di un singolo CPIA; ogni indirizzo tolto ha il suo 301 in netlify.toml
+  verso una pagina viva e in sitemap, e nessun link interno lo punta; riquadro del libro solo su home (sotto le date), /esempi/, /ente/,
+  /dopo-esame/; nessun prodotto «in preparazione» (resta solo la lista d'attesa del libro CILS); privacy senza i prodotti tolti; nessuna
+  pagina in sitemap sotto 300 parole proprie oltre a quelle elencate in «sotto_soglia_note» (stampate a ogni lancio).
+- pagina /cpia/ (dal 14/12/2026 una pagina sola) contro dati/cpia.json: una sezione per ogni CPIA dei dati, codice della scuola e tutte le sedi
+  dell'anagrafe nella sua sezione, fonte del Ministero con data di lettura, ogni testo tra «» uguale a una frase citata nei dati, nessun
+  riquadro del libro e nessun link sponsorizzato.
 - formato «citabile» (27/11/2026, controlli_citabile, dati/citabile.json): riquadro dei dati ufficiali solo nelle pagine dell'elenco, una volta sola;
   data «Pagina aggiornata il» = dateModified = lastmod del registro e della sitemap, e fuori dall'impronta; ogni riga con link alla fonte
   ufficiale e data del controllo; cifre del riquadro uguali ai dati; titolo, H1 e description uguali a prima; Pass, libro e pubblicità al loro posto.
@@ -57,201 +59,178 @@ def testo(h):
 
 
 def controlli_cpia(err):
-    """Pagine /cpia/<slug>/ contro i dati: vedi l'elenco in cima al file. Restituisce il numero di pagine CPIA controllate."""
+    """Pagina /cpia/ contro i dati (dal 14/12/2026 una pagina sola, una sezione per CPIA): vedi l'elenco in cima al file.
+    Restituisce il numero di CPIA controllati."""
     dati = SITO.parent / "dati"
-    if not (dati / "cpia.json").exists():
-        return 0
     D = json.loads((dati / "cpia.json").read_text(encoding="utf-8"))
-    volumi = json.loads((dati / "parole_cpia.json").read_text(encoding="utf-8"))["parole"]
-    attese = {c["slug"] for c in D["cpia"]}
-    trovate = {p.parent.name for p in (SITO / "cpia").glob("*/index.html")}
-    for sl in sorted(attese ^ trovate):
-        err.append(f"cpia/{sl}/: pagina senza dati o dati senza pagina")
-    if not (SITO / "cpia" / "index.html").exists():
-        err.append("cpia/index.html: manca l'indice dei CPIA")
+    f = SITO / "cpia" / "index.html"
+    if not f.exists():
+        err.append("cpia/index.html: manca la pagina dei CPIA")
+        return 0
+    for p in sorted((SITO / "cpia").glob("*/index.html")):
+        err.append(f"cpia/{p.parent.name}/: pagina di un singolo CPIA (dal 14/12/2026 sono sezioni di /cpia/)")
+    h = f.read_text(encoding="utf-8")
+    corpo = m_main(h)
     giorno, mese, anno = int(D["anagrafe"]["letta_il"][8:]), int(D["anagrafe"]["letta_il"][5:7]), D["anagrafe"]["letta_il"][:4]
     mesi = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
-    letta = f"{giorno} {mesi[mese - 1]} {anno}"
+    if "dati.istruzione.it" not in corpo or f"letta il {giorno} {mesi[mese - 1]} {anno}" not in testo(corpo):
+        err.append("cpia/index.html: manca la fonte del Ministero con la data di lettura")
+    if 'data-libro-proprio="si"' in corpo or "sponsored" in corpo:
+        err.append("cpia/index.html: riquadro del libro o link sponsorizzato nella pagina dei CPIA")
+    citate = {"Centro territoriale", "Scuola in Chiaro", "Scritto sul sito", "Non trovato sul sito", "In elenco CILS/CELI/PLIDA", "Cosa non abbiamo trovato"}
+    citate |= {x["citazione"] for x in json.loads((dati / "avvisi_sedi.json").read_text(encoding="utf-8"))["avvisi"]}  # avviso ufficiale di una sede
+    n = 0
     for c in D["cpia"]:
-        f = SITO / "cpia" / c["slug"] / "index.html"
-        if not f.exists():
+        m = re.search(rf'<article class="cpia-blocco" id="{re.escape(c["slug"])}">(.*?)</article>', corpo, re.S)
+        if not m or corpo.count(f'id="{c["slug"]}"') != 1 or f'href="#{c["slug"]}"' not in corpo:
+            err.append(f"cpia/#{c['slug']}: sezione del CPIA assente, doppia o senza link dall'elenco")
             continue
-        h = f.read_text(encoding="utf-8")
-        rel = f"cpia/{c['slug']}/index.html"
-        corpo = h[h.find("<main"):h.find("</main>")]
-        t = testo(corpo)
-        titolo = unescape(re.search(r"<title>(.*?)</title>", h, re.S).group(1))
-        if not volumi.get(c["ricerca"], 0) > 0 or not titolo.lower().startswith(c["ricerca"].lower()):
-            err.append(f"{rel}: il titolo non comincia con una ricerca misurata («{c['ricerca']}»)")
+        n += 1
+        t = testo(m.group(1))
         if not re.fullmatch(r"[A-Z]{2}MM[0-9A-Z]{6}", c["codice"]) or c["codice"] not in t:
-            err.append(f"{rel}: codice della scuola assente o non valido")
+            err.append(f"cpia/#{c['slug']}: codice della scuola assente o non valido")
         for s in c["sedi"]:
-            if s["codice"] not in t or s["cap"] not in t or "Non Disponibile" in t or "CARCER" in (s["nome"] + " " + s["indirizzo"]).upper():
-                err.append(f"{rel}: sede {s['codice']} dell'anagrafe non in pagina")
-        if "dati.istruzione.it" not in corpo or f"letta il {letta}" not in t:
-            err.append(f"{rel}: manca la fonte del Ministero con la data di lettura")
-        citate = {re.sub(r"\s+", " ", x["testo"]) for voci in c["citazioni"].values() for x in voci} | {c["nome_anagrafe"], "Centro territoriale"}
-        avvisi = {x["citazione"] for x in json.loads((dati / "avvisi_sedi.json").read_text(encoding="utf-8"))["avvisi"]}  # avviso ufficiale di una sede
-        for frase in re.findall(r"«([^»]+)»", t):
-            if frase.strip() not in citate | avvisi:
-                err.append(f"{rel}: testo tra virgolette non citato nei dati: {frase[:60]}")
-        for x in citate - {"Centro territoriale"}:
+            if s["codice"] not in t or s["cap"] not in t or "CARCER" in (s["nome"] + " " + s["indirizzo"]).upper():
+                err.append(f"cpia/#{c['slug']}: sede {s['codice']} dell'anagrafe non in pagina")
+        sue = {re.sub(r"\s+", " ", x["testo"]) for voci in c["citazioni"].values() for x in voci} | {c["nome_anagrafe"]}
+        citate |= sue
+        for x in sue:
             if x not in t:
-                err.append(f"{rel}: frase dei dati non in pagina: {x[:60]}")
-        libro = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', corpo)
-        if not libro or any('data-goatcounter-click="esameb1.eu/clic/libro-cpia"' not in x for x in libro):
-            err.append(f"{rel}: riquadro del libro assente o con un'altra etichetta")
-        if "sponsored" in corpo:
-            err.append(f"{rel}: link sponsorizzato in una pagina CPIA")
-        for tema, parola in (("test_a2", "test A2"), ("certificazioni", "esami")):
-            if not c["citazioni"].get(tema) and parola in titolo:
-                err.append(f"{rel}: il titolo promette «{parola}» ma nei dati non c'è una frase del CPIA")
-    return len(attese & trovate)
+                err.append(f"cpia/#{c['slug']}: frase dei dati non in pagina: {x[:60]}")
+    if "Non Disponibile" in testo(corpo):
+        err.append("cpia/index.html: «Non Disponibile» nel testo")
+    for frase in re.findall(r"«([^»]+)»", testo(corpo)):
+        if frase.strip() not in citate:
+            err.append(f"cpia/index.html: testo tra virgolette non citato nei dati: {frase[:60]}")
+    return n
 
 
-CLIC_SCUOLE = ("esameb1.eu/clic/scuole-licenza", "esameb1.eu/clic/scuole-scheda")
-CLIC_SEDE = "esameb1.eu/clic/sede-sei-tu"
-PAGAMENTI = r"stripe\.com|paypal|gumroad|lemonsqueezy|paddle\.com|checkout|satispay|sumup|buy\.|/pay/|/paga"
-RE_PULSANTE_SEDE = re.compile(r'<a class="sede-tu" href="([^"]*?)(?:&amp;provincia=1)?(#modulo)" data-goatcounter-click="([^"]*)"[^>]*>([^<]*)</a>')
+LIBRO_NOSTRO = "B0HRS46GSB"  # il nostro libro su Amazon: l'unico link che conta come «riquadro del libro»
+# Sezioni dove il riquadro del libro può stare (14/12/2026), scritte qui a mano apposta: devono coincidere con dati/struttura.json
+LIBRO_SOLO_IN = ("", "esempi/", "ente/", "dopo-esame/")
+MIN_PAROLE_PROPRIE_SITEMAP = 300  # scritta a mano apposta: deve coincidere con dati/struttura.json
+SITI_404 = ("poloparitariosanpietro.it/DanteAlighieriIsernia",)  # link esterni che il 14/12/2026 rispondevano 404: non devono tornare
+# Parole dei prodotti non usciti tolti il 14/12/2026 (pagina /per-le-scuole/, Pass, riquadro «Libro in arrivo»)
+PRODOTTI_TOLTI = (r"In preparazione</span>", r"sc-offerta", r"Mi interessa l[ae] ", r"Licenza di classe", r"Scheda in evidenza", r"Pass EsameB1",
+                  r"Libro in arrivo", r"Sei questa sede\?", r'class="sede-tu"', r'name="scuole"', r"sede-sei-tu", r"scuole-licenza", r"scuole-scheda", r"199\s€", r"29\s€ al mese")
 
 
-def controlli_scuole(err, sotto_soglia):
-    """Prova di domanda «EsameB1 per le sedi e le scuole» (27/11/2026). Controlli scritti qui, senza usare genera_scuole.py:
-    a) la pagina c'è, è in indice e supera il cancello della pubblicità (non è tra le pagine sotto la soglia e ha lo script);
-    b) modulo Netlify «scuole»: attributo data-netlify, trappola per i robot, tutti i campi, le 4 scelte del ruolo e le 3 dell'interesse,
-       messaggio di conferma; action "/" (nessun invio a terzi);
-    c) i due eventi di clic sui pulsanti «Mi interessa», una volta ciascuno, su un link che porta solo a #modulo: nessun pulsante vende;
-    d) nessun link di pagamento e nessuna parola da negozio nei pulsanti; i due prezzi veri e l'avviso «non vendiamo niente» ci sono;
-    e) regola della scheda a pagamento scritta («sponsorizzato», una per città, mai nell'elenco ufficiale) e «non affiliato»; oggi nessuna
-       pagina città ha una scheda a pagamento;
-    f) pagine città: ogni scheda sede finisce con il pulsante «Sei questa sede?» (evento sede-sei-tu, link a /per-le-scuole/?citta=<slug
-       della pagina>#modulo), una volta sola; fuori dalle pagine città il pulsante non c'è;
-    g) il pulsante è fuori dall'impronta del lastmod: l'impronta di genera.py della pagina con e senza pulsanti è la stessa ed è quella
-       scritta in dati/lastmod.json;
-    h) privacy con la frase sul modulo; link alla pagina da «Chi siamo» e dalla prova online.
-    Restituisce (schede con il pulsante, pagine città controllate)."""
-    f = SITO / "per-le-scuole" / "index.html"
-    if not f.exists():
-        err.append("per-le-scuole/index.html: la pagina non esiste")
-        return 0, 0
-    h = f.read_text(encoding="utf-8")
-    head, corpo = h[:h.find("</head>")], m_main(h)
-    t = testo(corpo)
-    if '<meta name="robots" content="noindex' in head:
-        err.append("per-le-scuole/: la pagina è in noindex")
-    if "per-le-scuole/index.html" in sotto_soglia or SCRIPT_ADSENSE not in head:
-        err.append(f"per-le-scuole/: sotto il cancello della pubblicità ({sotto_soglia.get('per-le-scuole/index.html')} parole proprie) o senza script")
-    moduli = re.findall(r"<form\b([^>]*)>(.*?)</form>", corpo, re.S)
-    if len(moduli) != 1:
-        err.append(f"per-le-scuole/: {len(moduli)} moduli, ne serve uno")
-    else:
-        attr, dentro = moduli[0]
-        for pezzo in ('name="scuole"', 'data-netlify="true"', 'netlify-honeypot="bot-field"', 'method="POST"', 'action="/"'):
-            if pezzo not in attr:
-                err.append(f"per-le-scuole/: nel <form> manca {pezzo}")
-        campi = {"form-name": r'<input type="hidden" name="form-name" value="scuole">', "bot-field": r'<input name="bot-field"',
-                 "scuola": r'<input type="text" name="scuola" required', "citta": r'<input type="text" name="citta" required',
-                 "ruolo": r'<select name="ruolo" required', "candidati": r'<select name="candidati"', "interesse": r'<select name="interesse" required',
-                 "email": r'<input type="email" name="email" required', "messaggio": r'<textarea name="messaggio"(?![^>]*required)'}
-        for nome, modello in campi.items():
-            if len(re.findall(modello, dentro)) != 1:
-                err.append(f"per-le-scuole/: campo «{nome}» del modulo assente, doppio o diverso")
-        scelte = {n: [unescape(x) for x in re.findall(r"<option value=\"([^\"]+)\"", sel)] for n, sel in re.findall(r'<select name="(\w+)"[^>]*>(.*?)</select>', dentro, re.S)}
-        ruoli = " ".join(scelte.get("ruolo", [])).lower()
-        if len(scelte.get("ruolo", [])) != 4 or any(x not in ruoli for x in ("sede d'esame", "scuola", "cooperativa", "altro")):
-            err.append("per-le-scuole/: le scelte del ruolo non sono sede d'esame, scuola, cooperativa, altro")
-        if scelte.get("interesse") != ["gratis", "licenza", "scheda"] or re.search(r"<option[^>]*\bselected", dentro):
-            err.append("per-le-scuole/: le scelte dell'interesse non sono gratis (per prima), licenza, scheda, o una scelta è già fatta")
-        if len(scelte.get("candidati", [])) < 3:
-            err.append("per-le-scuole/: mancano le scelte sul numero di candidati")
-        if not re.search(r'<div class="ok" data-ok hidden>', corpo) or "data-errore" not in dentro or 'type="submit"' not in dentro:
-            err.append("per-le-scuole/: mancano il pulsante di invio, il messaggio di conferma o quello di errore")
-    for clic in CLIC_SCUOLE:
-        tag = re.findall(r"<(\w+)\b([^>]*data-goatcounter-click=\"" + re.escape(clic) + r"\"[^>]*)>", h)
-        if len(tag) != 1 or tag[0][0] != "a" or 'href="#modulo"' not in tag[0][1] or f'data-interesse="{clic.rsplit("-", 1)[1]}"' not in tag[0][1]:
-            err.append(f"per-le-scuole/: l'evento {clic} deve stare una volta sola, su un link che porta al modulo con l'interesse scelto")
-    for href in re.findall(r'<a\b[^>]*href="([^"]+)"', corpo) + re.findall(r'<form\b[^>]*action="([^"]+)"', corpo):
-        if re.search(PAGAMENTI, href, re.I):
-            err.append(f"per-le-scuole/: link di pagamento {href}")
-    for etichetta in re.findall(r'<(?:a class="btn[^"]*"|button)\b[^>]*>(.*?)</(?:a|button)>', corpo, re.S):
-        if re.search(r"\b(acquista|compra|paga|ordina|abbonati|carrello)\b", testo(etichetta), re.I):
-            err.append(f"per-le-scuole/: pulsante che vende: {testo(etichetta).strip()[:50]}")
-    for frase in ("199 €", "29 €", "Oggi non vendiamo niente e non chiediamo pagamenti", "«sponsorizzato»", "una per città",
-                  "non entra mai nell'elenco ufficiale delle sedi e non ne cambia l'ordine", "non è affiliato a CILS, CELI, PLIDA o CERT.IT", "MEPA",
-                  "mai i file degli enti"):
-        if frase.lower() not in t.lower():
-            err.append(f"per-le-scuole/: nel testo manca «{frase}»")
-    n_schede = n_pagine = 0
-    impronta = None
-    try:  # g) l'impronta è quella di genera.py: qui si controlla solo che non veda i pulsanti (tolti con l'espressione scritta in questo file)
-        sys.path.insert(0, str(SITO.parent))
-        import genera
-        impronta = genera.impronta_contenuto
-    except Exception as e:  # noqa: BLE001
-        err.append(f"pulsante «Sei questa sede?»: impossibile leggere l'impronta di genera.py ({e})")
-    registro = json.loads((SITO.parent / "dati" / "lastmod.json").read_text(encoding="utf-8"))["pagine"]
-    for p in sorted(SITO.rglob("*.html")):
-        rel = p.relative_to(SITO).as_posix()
-        x = p.read_text(encoding="utf-8")
-        pulsanti = RE_PULSANTE_SEDE.findall(x)
-        parti = rel.split("/")
-        if not (parti[0] == "citta" and len(parti) == 3):
-            if pulsanti or "sede-sei-tu" in x:
-                err.append(f"{rel}: pulsante «Sei questa sede?» fuori dalle pagine città")
-            continue
-        n_pagine += 1
-        schede = re.findall(r'<li class="s-[A-Z]+">(.*?)</li>', m_main(x), re.S)
-        atteso = (f"../../per-le-scuole/?citta={parti[1]}", "#modulo", CLIC_SEDE, "Sei questa sede? Aggiungi corso e date")
-        if not schede:
-            err.append(f"{rel}: nessuna scheda sede")
-        for sc in schede:
-            suoi = RE_PULSANTE_SEDE.findall(sc)
-            if len(suoi) != 1 or suoi[0] != atteso or not sc.rstrip().endswith("</a>") or sc.index("Fonte:") > sc.index('class="sede-tu"'):
-                err.append(f"{rel}: una scheda sede è senza il pulsante «Sei questa sede?», lo ha doppio, diverso o non in fondo")
-                break
-        n_schede += len(schede)
-        if len(pulsanti) != len(schede) or x.count("sede-sei-tu") != len(schede):
-            err.append(f"{rel}: {len(pulsanti)} pulsanti «Sei questa sede?» per {len(schede)} schede")
-        if re.search(r"sponsorizzat", testo(re.sub(r'<section class="card prep".*?</section>', " ", m_main(x), flags=re.S)), re.I):
-            err.append(f"{rel}: la parola «sponsorizzato» in una pagina città (oggi nessuna scheda è a pagamento)")
-        if impronta:
-            senza = RE_PULSANTE_SEDE.sub("", x)
-            voce = registro.get(rel[:-len("index.html")], [None, None])[1]
-            # TODO (27/11/2026): far scrivere a genera.py il registro dopo soglia_parole_proprie(), poi togliere questa eccezione.
-            # le pagine sotto la soglia della pubblicità perdono i link di affiliazione dopo la scrittura del registro: lì il confronto con il registro non vale
-            if senza == x or impronta(x) != impronta(senza) or (voce is not None and rel not in sotto_soglia and voce != impronta(senza)):
-                err.append(f"{rel}: il pulsante «Sei questa sede?» entra nell'impronta del lastmod")
-    if n_pagine == 0:
-        err.append("pagine città: nessuna trovata")
+def controlli_struttura(err, sitemap, proprie):
+    """Struttura del 14/12/2026 (rifiuto di AdSense per «contenuti di scarso valore»), contro dati/struttura.json:
+    a) pagine città: tutte e sole quelle di «citta_tenute»; nessuna pagina di una singola Prefettura o di un singolo CPIA; /sedi/ c'è ed è in sitemap;
+    b) ogni indirizzo tolto («rinvii»): la pagina non esiste, non è in nessuna sitemap, ha il suo 301 in netlify.toml (con e senza barra
+       finale) verso una pagina che esiste, è in sitemap e non è a sua volta rinviata; nessun 301 a catena;
+    c) nessun link interno, in nessuna pagina e in nessuna lingua, porta a un indirizzo tolto (anche canonical, hreflang e JSON-LD);
+    d) riquadro del libro (link al nostro libro su Amazon) solo su home, /esempi/, /ente/, /dopo-esame/; in home sta sotto il blocco delle date;
+    e) nessun prodotto «in preparazione»: nessuna offerta, prezzo o pulsante della vecchia pagina per le scuole, niente Pass, niente
+       «Sei questa sede?» sulle schede; al massimo una riga «Lavori in una di queste sedi?» per pagina; fuori dal riquadro del libro CILS
+       (l'unica lista d'attesa rimasta, sulle 3 pagine CILS) le parole «in preparazione» non compaiono;
+    f) privacy senza i paragrafi dei prodotti tolti; nessun link esterno dell'elenco SITI_404;
+    g) parole proprie (misura del cancello della pubblicità): elenco delle pagine in sitemap sotto MIN_PAROLE_PROPRIE_SITEMAP. È un errore
+       per le pagine unite (/sedi/, /cittadinanza/, /cpia/), per la home e per ogni pagina che non è in «sotto_soglia_note» di
+       dati/struttura.json (le pagine già corte il 14/12/2026: si elencano, non si riempiono di testo; nessuna pagina nuova può aggiungersi).
+    Restituisce (pagine città, indirizzi tolti, [(pagina in sitemap sotto la soglia, parole proprie)])."""
+    import tomllib
+    S = json.loads((SITO.parent / "dati" / "struttura.json").read_text(encoding="utf-8"))
+    rinvii, tenute = S["rinvii"], set(S["citta_tenute"])
+    if tuple(S["libro_solo_in"]) != LIBRO_SOLO_IN or S["min_parole_proprie_sitemap"] != MIN_PAROLE_PROPRIE_SITEMAP:
+        err.append("struttura: «libro_solo_in» o «min_parole_proprie_sitemap» di dati/struttura.json diversi da quelli scritti in verifica.py")
+    # a)
+    trovate = {p.parent.name for p in (SITO / "citta").glob("*/index.html")}
+    for sl in sorted(trovate ^ tenute):
+        err.append(f"citta/{sl}/: {'pagina città fuori da «citta_tenute»' if sl in trovate else 'città tenuta senza pagina'}")
+    for sez in ("cittadinanza", "cpia"):
+        for p in sorted((SITO / sez).glob("*/index.html")):
+            err.append(f"{sez}/{p.parent.name}/: pagina singola che doveva diventare una sezione di /{sez}/")
+    for u in ("sedi/", "cittadinanza/", "cpia/", "contatti/"):
+        if not (SITO / u / "index.html").exists() or URL + u not in sitemap:
+            err.append(f"{u}: la pagina non esiste o non è in sitemap")
+    # b)
+    toml = tomllib.loads((SITO / "netlify.toml").read_text(encoding="utf-8"))
+    regole = {r["from"]: r for r in toml.get("redirects", [])}
+    tutte_sitemap = "".join(p.read_text(encoding="utf-8") for p in SITO.glob("sitemap*.xml"))
+    for da, a in rinvii.items():
+        if (SITO / da / "index.html").exists() or (SITO / da.rstrip("/")).exists():
+            err.append(f"{da}: indirizzo tolto ma la pagina esiste ancora")
+        if f"/{da}<" in tutte_sitemap:
+            err.append(f"{da}: indirizzo tolto ancora in una sitemap")
+        for forma in ("/" + da.rstrip("/"), "/" + da + "*"):
+            r = regole.get(forma)
+            if not r or r.get("to") != "/" + a or r.get("status") != 301 or r.get("force") is not True:
+                err.append(f"{da}: manca il rinvio 301 da {forma} a /{a} in netlify.toml")
+        if a in rinvii or not (SITO / a / "index.html").exists() or URL + a not in sitemap:
+            err.append(f"{da}: il rinvio porta a /{a}, che non esiste, non è in sitemap o è a sua volta rinviata")
+    for r in toml.get("redirects", []):  # nessun 301 del sito porta a un indirizzo tolto (niente catene)
+        if r["to"].startswith("/") and r["to"].lstrip("/") in rinvii:
+            err.append(f"netlify.toml: il rinvio da {r['from']} porta a {r['to']}, che è un indirizzo tolto")
+    # c), d), e), f)
+    con_libro = collections.Counter()
+    for f in sorted(SITO.rglob("*.html")):
+        h = f.read_text(encoding="utf-8")
+        rel = f.relative_to(SITO).as_posix()
+        percorso = rel[:-len("index.html")] if rel.endswith("index.html") else rel
+        for href in set(re.findall(r'(?:href|content)="([^"]+)"', h) + re.findall(r'"(?:url|@id|item)": "([^"]+)"', h)):
+            if href.startswith(URL):
+                dest = href[len(URL):]
+            elif href.startswith(("http:", "https:", "mailto:", "tel:", "data:", "#")) or " " in href:
+                continue
+            else:
+                p_ = unquote(urlparse(unescape(href)).path)
+                if not p_:
+                    continue
+                d_ = (SITO / p_.lstrip("/")) if p_.startswith("/") else (f.parent / p_)
+                try:
+                    dest = os.path.relpath(os.path.normpath(d_), SITO).replace(os.sep, "/")
+                except ValueError:
+                    continue
+            dest = dest.split("#")[0].split("?")[0]
+            dest = dest[:-len("index.html")] if dest.endswith("index.html") else dest
+            if dest.rstrip("/") + "/" in rinvii:
+                err.append(f"{rel}: link a un indirizzo tolto: {href}")
+        if LIBRO_NOSTRO in h:
+            con_libro[percorso.split("/")[0] + "/" if "/" in percorso else percorso] += 1
+            if not (percorso == "" or any(v and percorso.startswith(v) for v in LIBRO_SOLO_IN)):
+                err.append(f"{rel}: riquadro del libro fuori da home, /esempi/, /ente/, /dopo-esame/")
+        senza_cils = RE_LIBRO_CILS.sub(" ", h)
+        for modello in PRODOTTI_TOLTI:
+            if re.search(modello, senza_cils):
+                err.append(f"{rel}: resto di un prodotto tolto il 14/12/2026 ({modello})")
+        if rel != "privacy.html" and re.search(r"in preparazione", testo(m_main(senza_cils)), re.I):
+            err.append(f"{rel}: «in preparazione» nel testo, fuori dal riquadro del libro CILS")
+        if h.count("Lavori in una di queste sedi?") > 1:
+            err.append(f"{rel}: la riga «Lavori in una di queste sedi?» compare più di una volta")
+        for s in SITI_404:
+            if s in h:
+                err.append(f"{rel}: link esterno che risponde 404: {s}")
+    home = (SITO / "index.html").read_text(encoding="utf-8")
+    i_date, i_libro, i_citta = home.find('<section id="date">'), home.find(LIBRO_NOSTRO), home.find('<section id="citta">')
+    if not 0 <= i_date < home.find("</section>", i_date) < i_libro < i_citta or home.count('id="libro"') != 1:
+        err.append("index.html: il riquadro del libro deve stare una volta sola, sotto il blocco delle date e sopra le città")
     priv = testo((SITO / "privacy.html").read_text(encoding="utf-8"))
-    dopo = priv[priv.find("per le sedi d'esame e le scuole"):][:700] if "per le sedi d'esame e le scuole" in priv else ""
-    if any(x not in dopo for x in ("solo per risponderti", "art. 6.1.b GDPR", "Li cancelliamo dopo averti risposto")):
-        err.append("privacy.html: manca la frase sul modulo delle scuole (dati usati solo per rispondere, base giuridica, cancellazione)")
-    if "Li cancelliamo dopo averti risposto" not in t:
-        err.append("per-le-scuole/: sotto il modulo manca quando cancelliamo i dati")
-    # numero di sedi scritto in pagina: mai più delle schede diverse che stanno davvero nelle pagine città (conto rifatto qui)
-    diverse = set()
-    for p in sorted((SITO / "citta").glob("*/index.html")):
-        diverse.update(RE_PULSANTE_SEDE.sub("", sc) for sc in re.findall(r'<li class="s-[A-Z]+">(.*?)</li>', m_main(p.read_text(encoding="utf-8")), re.S))
-    scritto = re.search(r"schede di oltre (\d+) sedi d'esame, in (\d+) pagine città", t)
-    if not scritto or not 0 < len(diverse) - int(scritto.group(1)) <= 100 or int(scritto.group(2)) != n_pagine:
-        err.append(f"per-le-scuole/: numero di sedi o di pagine città diverso dal vero ({len(diverse)} schede diverse, {n_pagine} pagine)")
-    for frase in ("senza audio", "l'ascolto con audio è in preparazione", "con o senza IVA", "quante visite ha avuto la pagina della tua città"):
-        if frase not in t:
-            err.append(f"per-le-scuole/: nel testo manca «{frase}»")
-    for da, rel_link in (("chi-siamo/index.html", "../per-le-scuole/"), ("prova-b1-online/index.html", "../per-le-scuole/")):
-        if f'href="{rel_link}"' not in m_main((SITO / da).read_text(encoding="utf-8")):
-            err.append(f"{da}: manca il link a /per-le-scuole/")
-    if "Insegni" not in testo(m_main((SITO / "prova-b1-online" / "index.html").read_text(encoding="utf-8"))):
-        err.append("prova-b1-online/: manca la riga «Insegni…?»")
-    return n_schede, n_pagine
+    for frase in ("Pass EsameB1", "Libro in arrivo", "per le sedi d'esame e le scuole", "licenza", "scheda in evidenza"):
+        if frase.lower() in priv.lower():
+            err.append(f"privacy.html: c'è ancora «{frase}» (prodotto tolto il 14/12/2026)")
+    for frase in ("Titolare del trattamento", "Avvisami", "Segnala un errore", "Netlify", "GoatCounter", "artt. 15-22 GDPR", "garanteprivacy.it"):
+        if frase not in priv:
+            err.append(f"privacy.html: manca «{frase}» (serve per quello che è online)")
+    # g)
+    sotto = sorted((rel, n) for rel, n in proprie.items()
+                   if n < MIN_PAROLE_PROPRIE_SITEMAP and URL + (rel[:-len("index.html")] if rel.endswith("index.html") else rel) in sitemap)
+    note = set(S.get("sotto_soglia_note", []))  # le pagine già sotto la soglia il giorno della decisione: elencate, non riempite
+    for rel, n in sotto:
+        if rel in ("index.html", "sedi/index.html", "cittadinanza/index.html", "cpia/index.html"):
+            err.append(f"{rel}: {n} parole proprie, sotto la soglia di {MIN_PAROLE_PROPRIE_SITEMAP} (pagina unita o home)")
+        elif rel not in note:
+            err.append(f"{rel}: {n} parole proprie, sotto la soglia di {MIN_PAROLE_PROPRIE_SITEMAP}, e non è tra le pagine note di dati/struttura.json "
+                       "(«sotto_soglia_note»): una pagina nuova così corta non va in sitemap")
+    return len(trovate), len(rinvii), sotto, dict(con_libro)
 
 
 SOGLIA_PAROLE_PROPRIE = 200  # la stessa di genera.py (MIN_PAROLE_PROPRIE_ADSENSE): qui è scritta a mano apposta, mai sotto 100
 SCRIPT_ADSENSE = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
 SOGLIA_SOMIGLIANZA = 0.6  # la stessa di genera.py (MAX_SOMIGLIANZA_ADSENSE), scritta a mano apposta: mai sopra 0,6
 # Pagine che l'audit dal vivo del 6/12/2026 vuole senza script AdSense (somiglianza 0,60–0,63 misurata là), scritte a mano apposta
-SENZA_SCRIPT_AUDIT = ("esempi/c1/index.html", "esempi/c2/index.html", "cpia/torino-2/index.html", "cpia/brescia-1/index.html")
+SENZA_SCRIPT_AUDIT = ("esempi/c1/index.html", "esempi/c2/index.html")  # fino al 14/12/2026 anche due pagine CPIA, ora sezioni di /cpia/
 
 
 def controlli_cancello(err):
@@ -289,13 +268,14 @@ def controlli_cancello(err):
                 x = len(a & b)
                 meglio = max(meglio, x / (len(a) + len(b) - x))
         somiglianza[rel] = round(meglio, 3)
-    sotto, con_script, simili = {}, 0, {}
+    sotto, con_script, simili, tutte_proprie = {}, 0, {}, {}
     for rel, (w, h) in testi.items():
         comune = [False] * len(w)
         for i, g in enumerate(gruppi[rel]):
             if quante[g] >= 3:
                 comune[i:i + 5] = [True] * 5
         proprie = comune.count(False)
+        tutte_proprie[rel] = proprie
         head = h[:h.find("</head>")]
         script = SCRIPT_ADSENSE in head
         con_script += script
@@ -338,7 +318,7 @@ def controlli_cancello(err):
     for rel in SENZA_SCRIPT_AUDIT:
         if rel not in testi:
             err.append(f"{rel}: pagina dell'audit del 6/12/2026 che non esiste più (togliere da SENZA_SCRIPT_AUDIT se è voluto)")
-    return con_script, len(sotto), sotto, simili
+    return con_script, len(sotto), sotto, simili, tutte_proprie
 
 
 ETICHETTE_CONTATTI = {"it": "Contatti", "en": "Contact (in Italian)", "uk": "Контакти (італійською)", "ro": "Contact (în italiană)"}
@@ -941,8 +921,8 @@ def main():
         err.append(f"description doppia «{k[:60]}»: {v}")
     n_cpia = controlli_cpia(err)
     n_piede = controlli_piede_contatti(err)
-    con_script, sotto, sotto_soglia, simili = controlli_cancello(err)
-    n_schede = controlli_scuole(err, sotto_soglia)
+    con_script, sotto, sotto_soglia, simili, proprie = controlli_cancello(err)
+    n_citta, n_tolti, sotto_300, con_libro = controlli_struttura(err, sitemap, proprie)
     n_cit = controlli_citabile(err, registro, dict(voci), sotto_soglia, set(simili))
     riga_clic = controlli_clic_affiliati(err, sotto_soglia)
     n_cils = controlli_libro_cils(err, registro, sotto_soglia)
@@ -951,10 +931,13 @@ def main():
     print(f"cancello della pubblicità (misura rifatta qui, soglia {SOGLIA_PAROLE_PROPRIE} parole proprie): script AdSense su {con_script} pagine, "
           f"{sotto} pagine in indice sotto la soglia senza script e senza link di affiliazione, {len(simili)} pagine con somiglianza da {SOGLIA_SOMIGLIANZA} "
           f"o dell'audit del 6/12 senza script ({', '.join(f'{k} {v}' for k, v in sorted(simili.items()))}), privacy senza script, home con lo script")
-    print(f"pagine CPIA controllate contro i dati: {n_cpia}")
+    print(f"CPIA controllati contro i dati nella pagina /cpia/: {n_cpia}")
     print("link «Contatti» nel piè di pagina: " + ", ".join(f"{lg} {n_piede[lg]}" for lg in ("it", "en", "uk", "ro")) + " pagine")
     print(riga_clic)
-    print(f"per le scuole: pagina, modulo «scuole», 3 eventi di clic, pulsante «Sei questa sede?» su {n_schede[0]} schede di {n_schede[1]} pagine città, fuori dall'impronta del lastmod")
+    print(f"struttura del 14/12: {n_citta} pagine città (dati/struttura.json), {n_tolti} indirizzi tolti ognuno con il suo 301 e nessun link interno; "
+          f"riquadro del libro solo su: {', '.join(f'{k or 'home'} {v}' for k, v in sorted(con_libro.items()))}; nessun prodotto «in preparazione» tranne la lista d'attesa del libro CILS")
+    print(f"parole proprie: {len(sotto_300)} pagine in sitemap sotto {MIN_PAROLE_PROPRIE_SITEMAP} (elencate, non riempite): "
+          + ", ".join(f"{rel.replace('index.html', '') or 'home'} {n}" for rel, n in sotto_300))
     print(f"libro CILS in preparazione: riquadro solo su {n_cils} pagine CILS, evento esameb1.eu/clic/libro-cils, modulo «avvisami» con solo email e consenso (fonte=libro-cils), fuori dall'impronta del lastmod e dalla misura delle parole")
     print(f"formato citabile: {n_cit} pagine con riquadro dei dati ufficiali, data = dateModified = lastmod, fonte e data in ogni riga, titoli e H1 invariati")
     print(f"indagine del 9/12: riquadro «Prossimo esame e iscrizioni» sotto il titolo in {n_riq} città; sezione «Iscriversi» in {len(parole_guida)} città ("

@@ -444,7 +444,7 @@ def punti_prefetture(G):
         for p in loc["punti"]:
             if re.search(r"giurament|decreto", p["titolo"], re.I) and G.ha_pagina_pref(sl):
                 nome = G.PREF[sl]["nome"]
-                righe.append(f'<li><strong><a href="../cittadinanza/{G.pref_url(sl)}/">{escape(nome)}</a></strong>: {p["testo"]}'
+                righe.append(f'<li><strong><a href="../cittadinanza/#{G.ancora_pref(sl)}">{escape(nome)}</a></strong>: {p["testo"]}'
                              f'<p class="citaz">«{escape(p["citazioni"][0])}»</p></li>')
     return "<ul>" + "".join(righe) + "</ul>", len(righe)
 

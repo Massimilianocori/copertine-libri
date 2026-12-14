@@ -57,7 +57,7 @@ def hub(G, lg, prossime):
         t_date, t_guide, t_tab = "Усі дати іспитів", "Посібники українською", "Найближча дата для кожної установи"
         nota_tab = (f"Кожен центр може встановити термін, раніший за національний. <strong>Перед реєстрацією завжди уточнюйте в центрі.</strong> "
                     f'<a href="daty-ispytu-b1/">Усі {len(prossime)} дат</a>.')
-        sedi = ('Екзаменаційні центри за містами є лише італійською: <a href="../#citta" hreflang="it" lang="it">sedi per città</a> (адреси, телефони, сайти). '
+        sedi = ('Екзаменаційні центри за містами є лише італійською: <a href="../sedi/" hreflang="it" lang="it">sedi per provincia</a> (адреси, телефони, сайти). '
                 f'Правила звільнення від іспиту прочитано {data(lg, G.esoneri["verificato_il"])}.')
         titolo = G.titolo_pagina(f"Громадянство Італії та іспит B1: посібники українською",
                                  "Громадянство Італії та іспит B1 українською")
@@ -95,7 +95,7 @@ def hub(G, lg, prossime):
         t_date, t_guide, t_tab = "Toate datele de examen", "Ghiduri în română", "Următoarea dată pentru fiecare instituție"
         nota_tab = (f"Fiecare centru poate stabili un termen mai devreme decât cel național. <strong>Întrebați întotdeauna centrul înainte de înscriere.</strong> "
                     f'<a href="date-examen-b1/">Toate cele {len(prossime)} {pl_ro(len(prossime), "dată", "date")}</a>.')
-        sedi = ('Centrele de examen pe orașe sunt doar în italiană: <a href="../#citta" hreflang="it" lang="it">sedi per città</a> (adrese, telefoane, site-uri). '
+        sedi = ('Centrele de examen pe orașe sunt doar în italiană: <a href="../sedi/" hreflang="it" lang="it">sedi per provincia</a> (adrese, telefoane, site-uri). '
                 f'Regulile privind scutirea au fost citite la {data(lg, G.esoneri["verificato_il"])}.')
         titolo = G.titolo_pagina("Cetățenie italiană și examenul B1: ghiduri în română",
                                  "Cetățenie italiană și examen B1 în română")
@@ -168,7 +168,7 @@ def pagina_date(G, lg, prossime):
         h2a, h2b = "Усі найближчі дати", "Перед реєстрацією"
         prima_reg = ("«Іспит для громадянства» позначає іспити B1, створені спеціально для заяви на громадянство (CILS B1 Cittadinanza, CELI 2 i cittadinanza). "
                      "Загальні іспити B1 (CILS B1 standard, CELI 2, PLIDA B1, CERT.IT B1) — теж сертифікати рівня B1. "
-                     'Реєструються в екзаменаційному центрі, не на цьому сайті: <a href="../../#citta" hreflang="it" lang="it">знайдіть центр у своєму місті (італійською)</a>.')
+                     'Реєструються в екзаменаційному центрі, не на цьому сайті: <a href="../../sedi/" hreflang="it" lang="it">знайдіть центр у своєму місті (італійською)</a>.')
         titolo = G.titolo_pagina(f"Дати іспиту B1 в Італії {G.anni(prossime)}: CILS, CELI, PLIDA, CERT.IT", f"Дати іспиту B1 в Італії {G.anni(prossime)}")
         descr = G.descrizione_pagina(f"Усі {len(prossime)} сесій іспиту B1 в Італії для громадянства від {data(lg, p['data'])}: дати CILS, CELI, PLIDA, CERT.IT і терміни реєстрації.")
         bric = "Дати іспиту B1"
@@ -182,7 +182,7 @@ def pagina_date(G, lg, prossime):
         h2a, h2b = "Toate datele următoare", "Înainte de înscriere"
         prima_reg = ("«Examen pentru cetățenie» marchează examenele B1 create pentru cererea de cetățenie (CILS B1 Cittadinanza, CELI 2 i cittadinanza). "
                      "Examenele B1 generale (CILS B1 standard, CELI 2, PLIDA B1, CERT.IT B1) sunt și ele certificate B1. "
-                     'Vă înscrieți la centrul de examen, nu pe acest site: <a href="../../#citta" hreflang="it" lang="it">găsiți un centru în orașul dumneavoastră (în italiană)</a>.')
+                     'Vă înscrieți la centrul de examen, nu pe acest site: <a href="../../sedi/" hreflang="it" lang="it">găsiți un centru în orașul dumneavoastră (în italiană)</a>.')
         titolo = G.titolo_pagina(f"Date examen B1 în Italia {G.anni(prossime)}: CILS, CELI, PLIDA, CERT.IT", f"Date examen B1 în Italia {G.anni(prossime)}")
         descr = G.descrizione_pagina(f"Toate cele {len(prossime)} sesiuni ale examenului B1 pentru cetățenie din {data(lg, p['data'])}: date CILS, CELI, PLIDA, CERT.IT și termene.")
         bric = "Date examen B1"
@@ -266,7 +266,7 @@ def pagina_esame(G, lg, prossime):
                   f'найближчий іспит — {data(lg, p["data"])} ({p["ente"]}): <a href="../{pd}">усі дати</a>.')
         s3 = "Як зареєструватися"
         passi = [f'Оберіть дату в <a href="../{pd}">календарі іспитів</a>.',
-                 'Оберіть екзаменаційний центр у своєму місті: <a href="../../#citta" hreflang="it" lang="it">центри за містами</a> (список італійською, з адресами й контактами).',
+                 'Оберіть екзаменаційний центр у своєму місті: <a href="../../sedi/" hreflang="it" lang="it">центри за містами</a> (список італійською, з адресами й контактами).',
                  "Зв’яжіться з центром: там скажуть ціну, потрібні документи й останній день реєстрації. Деякі центри закривають реєстрацію раніше за національний термін.",
                  "Сплатіть і збережіть квитанцію. У день іспиту візьміть дійсний документ, що посвідчує особу."]
         s4, s4p = "Скільки триває іспит", "Спочатку письмова частина (аудіювання, читання, письмо), потім коротка усна частина з екзаменатором, зазвичай того самого дня."
@@ -304,7 +304,7 @@ def pagina_esame(G, lg, prossime):
                   f'următorul examen are loc pe {data(lg, p["data"])} ({p["ente"]}): <a href="../{pd}">toate datele</a>.')
         s3 = "Cum vă înscrieți"
         passi = [f'Alegeți o dată din <a href="../{pd}">calendarul examenelor</a>.',
-                 'Alegeți un centru de examen în orașul dumneavoastră: <a href="../../#citta" hreflang="it" lang="it">centre pe orașe</a> (listă în italiană, cu adrese și contacte).',
+                 'Alegeți un centru de examen în orașul dumneavoastră: <a href="../../sedi/" hreflang="it" lang="it">centre pe orașe</a> (listă în italiană, cu adrese și contacte).',
                  "Contactați centrul: vă spune prețul, actele necesare și ultima zi de înscriere. Unele centre închid înscrierile înainte de termenul național.",
                  "Plătiți și păstrați chitanța. În ziua examenului aduceți un act de identitate valabil."]
         s4, s4p = "Cât durează examenul", "Mai întâi partea scrisă (ascultare, citire, scriere), apoi o probă orală scurtă cu un examinator, de obicei în aceeași zi."
@@ -378,7 +378,7 @@ def pagina_costo(G, lg):
         av = (f"Перед оплатою завжди питайте в центрі <strong>остаточну ціну</strong>: деякі центри додають адміністративні збори (наприклад, у Міланському університеті "
               f"{c(F['celi_spese'])} із {c(F['celi_tot'])} за CELI 2 i cittadinanza).")
         h2 = "Знайдіть центр і запитайте ціну"
-        p2 = 'Екзаменаційні центри за містами — на наших італійських сторінках, з адресою, телефоном, email і сайтом: <a href="../../#citta" hreflang="it" lang="it">sedi per città</a>.'
+        p2 = 'Екзаменаційні центри за містами — на наших італійських сторінках, з адресою, телефоном, email і сайтом: <a href="../../sedi/" hreflang="it" lang="it">sedi per provincia</a>.'
         titolo = G.titolo_pagina(f"Скільки коштує іспит B1 для громадянства: CILS {c(F['cils'])}")
         descr = G.descrizione_pagina(f"Іспит B1 для громадянства Італії: CILS B1 Cittadinanza {c(F['cils'])} всюди, CERT.IT B1 {c(F['certit'])} у Римі Тре, CELI і PLIDA — ціна центру. Офіційні джерела.")
         bric = "Вартість"
@@ -397,7 +397,7 @@ def pagina_costo(G, lg):
         av = (f"Întrebați întotdeauna centrul <strong>prețul final</strong> înainte de a plăti: unele centre adaugă taxe administrative (la Universitatea din Milano, de exemplu, "
               f"{c(F['celi_spese'])} din cei {c(F['celi_tot'])} pentru CELI 2 i cittadinanza).")
         h2 = "Găsiți un centru și întrebați prețul"
-        p2 = 'Centrele de examen pe orașe sunt pe paginile noastre în italiană, cu adresă, telefon, e-mail și site: <a href="../../#citta" hreflang="it" lang="it">sedi per città</a>.'
+        p2 = 'Centrele de examen pe orașe sunt pe paginile noastre în italiană, cu adresă, telefon, e-mail și site: <a href="../../sedi/" hreflang="it" lang="it">sedi per provincia</a>.'
         titolo = G.titolo_pagina(f"Cât costă examenul B1 pentru cetățenie: CILS {c(F['cils'])}")
         descr = G.descrizione_pagina(f"Examenul B1 pentru cetățenia italiană: CILS B1 Cittadinanza {c(F['cils'])} peste tot, CERT.IT B1 {c(F['certit'])} la Roma Tre, CELI și PLIDA după centru. Surse oficiale.")
         bric = "Cost"
@@ -1031,7 +1031,7 @@ def pagina_domanda(G, lg):
     ue, extra = LG.anni_residenza()
     res = LG.fonte_l("dlci_residenza")
     con_pagina = sorted((sl for sl in G.PREF if G.ha_pagina_pref(sl)), key=lambda x: G.PREF[x]["nome"])
-    pref_link = ", ".join(f'<a href="../../cittadinanza/{G.pref_url(sl)}/" hreflang="it" lang="it">{escape(G.PREF[sl]["nome"])}</a>' for sl in con_pagina)
+    pref_link = ", ".join(f'<a href="../../cittadinanza/#{G.ancora_pref(sl)}" hreflang="it" lang="it">{escape(G.PREF[sl]["nome"])}</a>' for sl in con_pagina)
     perc = f"{lg}/{LG.GUIDE[lg][6][0]}"
     g_esame, g_esoneri, g_redditi = LG.GUIDE[lg][1][0], LG.GUIDE[lg][4][0], LG.GUIDE[lg][5][0]
     if uk:
@@ -1074,7 +1074,7 @@ def pagina_domanda(G, lg):
                  "<strong>Після подання</strong>: заява отримує номер K10; її стан перевіряють онлайн з тими самими обліковими даними."]
         ucr = (f"<strong>Для громадян України.</strong> Префектура Генуї пише, що звільнення громадян України від документів країни походження <strong>припинилося {fine_esonero}</strong>: "
                "свідоцтво про народження і довідка про несудимість потрібні й для заяв, що ще розглядаються; хто має заяву в процесі, може надіслати їх через PEC, вказавши номер K10 у темі листа. "
-               f'Деталі — на <a href="../../cittadinanza/genova/" hreflang="it" lang="it">нашій сторінці про Префектуру Генуї (італійською)</a>. Запитайте у своїй Префектурі.')
+               f'Деталі — на <a href="../../cittadinanza/#prefettura-genova" hreflang="it" lang="it">нашій сторінці про Префектуру Генуї (італійською)</a>. Запитайте у своїй Префектурі.')
         h2a = "Після подання: строк і стан заяви"
         dopo = [f"<strong>Строк:</strong> для заяв, поданих починаючи з {dal}, закон встановлює <strong>{m24} {pl_uk(m24, 'місяць', 'місяці', 'місяців')}, із можливістю продовження максимум до {m36} {pl_uk(m36, 'місяця', 'місяців', 'місяців')}</strong> від дати подання ({a(Fc['legge']['url'], 'ст. 9-ter Закону 91/1992')}). Це строк за законом, а не прогноз: ваша заява може тривати інакше.",
                 "<strong>Стан:</strong> онлайн, з тими самими обліковими даними, що й для подання.",

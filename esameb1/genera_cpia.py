@@ -1,29 +1,26 @@
-"""Pagine CPIA di EsameB1 (20/11/2026): prova di una pagina per CPIA, più l'indice /cpia/.
+"""Pagina /cpia/ di EsameB1: i CPIA letti, uno per sezione (20/11/2026; dal 14/12/2026 una pagina sola).
 Idea n. 4 di studio-business/intelaiatura/fronti-2026-11-14-nostri-dati.md.
 
-    /cpia/            indice: i CPIA con pagina, in ordine di ricerche misurate
-    /cpia/<slug>/     una pagina per CPIA: nome e codice ufficiali, sedi e indirizzi, cosa offre agli stranieri
-                      (corsi di italiano, test A2 della Prefettura, esami di certificazione), come iscriversi
+    /cpia/            una pagina: tabella dei CPIA in ordine di ricerche misurate, poi una sezione per CPIA (ancora = slug):
+                      nome e codice ufficiali, sedi e indirizzi, cosa scrive su corsi di italiano, test A2 della Prefettura,
+                      esami di certificazione, iscrizione
+
+Fino al 14/12/2026 ogni CPIA aveva una pagina sua (/cpia/<slug>/): 12 pagine con la stessa struttura, somiglianza 0,60 tra loro e
+nessuna visita. Dopo il rifiuto di AdSense per «contenuti di scarso valore» sono diventate sezioni di questa pagina; i vecchi
+indirizzi rinviano qui con un 301 (dati/struttura.json, netlify.toml scritto da genera.py).
 
 Fonti, solo ufficiali: l'anagrafe delle scuole statali del Ministero (dati aperti, dati.istruzione.it) per nome, codice, sedi,
 indirizzi ed email; il sito di ogni CPIA per tutto il resto. Ogni testo tra «» è una frase di dati/cpia.json copiata parola per
 parola dalla pagina indicata, con la data di lettura. Quello che il sito del CPIA non scrive è detto in «Cosa non abbiamo trovato»:
-la pagina non deduce niente. Le sedi d'esame B1 vengono da dati/sedi.json (elenchi ufficiali degli enti, già usati dalle pagine città).
-Le ricerche misurate sono in dati/parole_cpia.json: ogni titolo comincia con la ricerca misurata di quel CPIA.
+la pagina non deduce niente. Le sedi d'esame B1 vengono da dati/sedi.json (elenchi ufficiali degli enti).
+Le ricerche misurate sono in dati/parole_cpia.json (ordine della tabella).
 Chiamato da main() di genera.py: genera(G, prossime) e controlli(G)."""
 import json
 import re
 from html import escape, unescape
 
-def citta_in_indice(G, c):
-    """True se la pagina città del CPIA è in indice (dati/noindex.json): solo allora la pagina CPIA la linka (5/12/2026)."""
-    return any(x["slug"] == c["citta_slug"] and G.citta_indicizzata(x) for x in G.citta)
-
-
 D = None       # dati/cpia.json
 PAROLE = None  # dati/parole_cpia.json
-PAGINE = {}    # percorso → dati della pagina, per controlli()
-CLIC_LIBRO = "libro-cpia"
 TEMI = [
     ("corsi", "Corsi di italiano per stranieri", "lista",
      "una frase sui corsi di italiano per stranieri (livelli A1, A2, B1)"),
@@ -115,62 +112,42 @@ def blocco_tema(G, c, chiave, titolo, icona, cosa):
     else:
         corpo = (f'<p>Nelle pagine del sito del CPIA che abbiamo letto il {GD(c["letto_il"])} non abbiamo trovato {cosa}. '
                  f'Non vuol dire che il servizio non c\'è: chiedi alla segreteria o guarda il <a href="{escape(c["sito"])}" rel="noopener">sito ufficiale</a>.</p>')
-    return f'<section><h2 id="{chiave.replace("_", "-")}">{G.ic(icona)}{titolo}</h2>{corpo}{extra_tema(G, c, chiave)}</section>'
+    return f'<h4 id="{c["slug"]}-{chiave.replace("_", "-")}">{G.ic(icona)}{titolo}</h4>{corpo}{extra_tema(G, c, chiave)}'
+
+
+def link_sedi_esame(G, c):
+    """Dove sono le sedi d'esame della città del CPIA: la pagina città se c'è, altrimenti la provincia in /sedi/ (14/12/2026)."""
+    x = next(x for x in G.citta if x["slug"] == c["citta_slug"])
+    if G.citta_indicizzata(x):
+        return f'<a href="../citta/{x["slug"]}/">esame B1 per la cittadinanza a {escape(c["citta"])}</a>'
+    return f'<a href="../sedi/#{G.ancora_sedi(x["provincia"])}">sedi d\'esame B1 in provincia di {escape(G.nome_provincia(x))}</a>'
 
 
 def extra_tema(G, c, chiave):
-    if chiave == "test_a2":
-        return ('<p class="small">Il test A2 si prenota con una domanda alla Prefettura, non al CPIA: nella nostra guida al '
-                '<a href="../../test-italiano-a2/">test di italiano A2</a> trovi come funziona e chi non deve farlo '
-                '(<a href="../../esonero-test-italiano/">esonero</a>); i requisiti della <a href="../../carta-di-soggiorno/">carta di soggiorno</a> sono in un\'altra guida.</p>')
     if chiave == "certificazioni":
         mie = sedi_esame(G, c)
-        citta = (f'<a href="../../citta/{c["citta_slug"]}/">esame B1 per la cittadinanza a {escape(c["citta"])}</a>' if citta_in_indice(G, c)
-                 else '<a href="../../#citta">sedi d\'esame B1 per la cittadinanza, città per città</a>')  # 5/12/2026: niente link a pagine città fuori indice
+        dove = link_sedi_esame(G, c)
         if mie:
             voci = "".join(
                 f'<li>{G.eb(s["ente"])} {escape(s["nome"])}, {escape((s.get("indirizzo") or "indirizzo non scritto").rstrip(","))}, {escape(s["citta"])} · '
                 f'<a href="{escape(s["fonte"])}" rel="noopener">elenco ufficiale {escape(s["ente"])}</a>, letto il {GD(s["verificato_il"])}</li>' for s in mie)
-            return (f'<p>Negli elenchi ufficiali degli enti certificatori che usiamo per le pagine città, questo CPIA compare come sede d\'esame:</p><ul>{voci}</ul>'
+            return (f'<p>Negli elenchi ufficiali degli enti certificatori questo CPIA compare come sede d\'esame:</p><ul>{voci}</ul>'
                     f'<p class="small">Indirizzo come scritto nell\'elenco dell\'ente: può essere diverso da quello dell\'anagrafe. '
                     f'L\'elenco dice che è una sede dell\'ente, non in quali sessioni fa l\'esame B1 per la cittadinanza: chiedilo al CPIA. '
-                    f'Tutte le sedi e le prossime date: {citta}.</p>')
-        return (f'<p>Negli elenchi ufficiali degli enti certificatori che usiamo per le pagine città non abbiamo trovato una sede con il nome di questo CPIA. '
-                f'Le sedi e le prossime date in zona: {citta}.</p>')
-    if chiave == "iscrizione":
-        return (f'<p><a class="btn" href="{escape(c["sito"])}" rel="noopener">{G.ic("freccia")}Vai al sito ufficiale del CPIA</a></p>')
+                    f'Tutte le sedi della zona: {dove}.</p>')
+        return (f'<p>Negli elenchi ufficiali degli enti certificatori non abbiamo trovato una sede con il nome di questo CPIA. '
+                f'Le sedi della zona: {dove}.</p>')
     return ""
 
 
-def domande(G, c):
-    nome = c["nome"]
-    centrale = c["sedi"][0]
-    n = len(c["sedi"])
-    q = [(f"Dov'è la sede del {nome}?",
-          f"Nell'anagrafe delle scuole del Ministero (anno scolastico {D['anagrafe']['anno_scolastico']}) la sede centrale del {nome} è in "
-          f"{indirizzo(centrale)}. Il codice della scuola è {c['codice']}. "
-          + (f"Le sedi aperte al pubblico sono {n} in tutto: l'elenco con gli indirizzi è in questa pagina." if n > 1 else "Nell'anagrafe non ci sono altre sedi aperte al pubblico."))]
-    for chiave, domanda in (("test_a2", f"Il {nome} fa il test di italiano A2 per la carta di soggiorno?"),
-                            ("certificazioni", f"Al {nome} si può fare un esame di certificazione di italiano?"),
-                            ("iscrizione", f"Come ci si iscrive al {nome}?")):
-        voci = [x for x in c["citazioni"].get(chiave, []) if not x.get("nota")] or c["citazioni"].get(chiave, [])
-        if voci:
-            q.append((domanda, f"Il sito del CPIA scrive: «{voci[0]['testo']}» (pagina letta il {GD(c['fonti'][voci[0]['fonte']]['letta_il'])})."))
-        else:
-            q.append((domanda, f"Nelle pagine del sito del CPIA lette il {GD(c['letto_il'])} non abbiamo trovato una frase su questo. Chiedi alla segreteria della scuola."))
-    return q
-
-
-# ---------------------------------------------------------------- pagine
-def pagina_cpia(G, c, prossime):
+# ---------------------------------------------------------------- pagina
+def blocco_cpia(G, c):
+    """Un CPIA dentro la pagina /cpia/ (14/12/2026: prima era una pagina a sé, /cpia/<slug>/, ora rinviata qui con un 301)."""
     a = D["anagrafe"]
     centrale = c["sedi"][0]
     n = len(c["sedi"])
     carc = c["sedi_carcerarie"]
     dove = indirizzo(centrale)
-    faq = domande(G, c)
-    jsonld, faq_html = G.faq_html_e_jsonld(faq)
-    faq_html = a_capo(faq_html)
     mancano = [cosa for chiave, _, _, cosa in TEMI if not c["citazioni"].get(chiave)]
     non_scritto = "".join(f"<li>{escape(x[0].upper() + x[1:])}.</li>" for x in mancano + c.get("non_scritto", []))
     temi = "".join(blocco_tema(G, c, *t) for t in TEMI)
@@ -181,61 +158,24 @@ def pagina_cpia(G, c, prossime):
     if c.get("email"):
         contatti.append(("Email della scuola", f'<a href="mailto:{escape(c["email"])}">{escape(c["email"])}</a><br><small>dall\'anagrafe del Ministero</small>'))
     schede = "".join(f'<div class="fatto"><div class="f-et">{G.ic("info")}<span>{t}</span></div><p>{v}</p></div>' for t, v in contatti)
-    altri = "".join(f'<a href="../{x["slug"]}/">{escape(x["nome"])}</a>' for x in D["cpia"] if x["slug"] != c["slug"])
-    corpo = f"""<section class="hero">
-{G.briciole(("EsameB1", "../../"), ("CPIA", "../"), (c["nome"], None))}
-<span class="occhiello">{G.ic("scudo")}Anagrafe del Ministero e sito del CPIA · letti il {GD(c["letto_il"])}</span>
-<h1>{escape(c["titolo_h1"])}</h1>
-<p class="lead">Il {escape(c["nome"])} (nome ufficiale «{escape(c["nome_anagrafe"])}», codice {escape(c["codice"])}) ha la sede centrale in {escape(dove)}.
+    return f"""<article class="cpia-blocco" id="{c["slug"]}">
+<h3>{G.ic("edificio")}{escape(c["nome"])}</h3>
+<p>Il {escape(c["nome"])} (nome ufficiale «{escape(c["nome_anagrafe"])}», codice {escape(c["codice"])}) ha la sede centrale in {escape(dove)}.
 Nell'anagrafe delle scuole del Ministero per l'anno scolastico {escape(a["anno_scolastico"])} ha {n} {"sede aperta" if n == 1 else "sedi aperte"} al pubblico{f" e {carc} {'sede' if carc == 1 else 'sedi'} in carcere" if carc else ""}.
-Qui sotto: gli indirizzi e quello che il sito del CPIA scrive, o non scrive, su corsi di italiano, test A2, esami e iscrizioni.</p>
-</section>
-<section>
-<h2 id="scheda">{G.ic("info")}Nome, codice e contatti ufficiali</h2>
+Sito del CPIA letto il {GD(c["letto_il"])}.</p>
 <div class="fatti">{schede}</div>
-{fonte_anagrafe(G)}
-</section>
-<section>
-<h2 id="sedi">{G.ic("edificio")}Sedi e indirizzi del {escape(c["nome"])}</h2>
-<p>{"La prima riga è la sede centrale. " if n > 1 else ""}«Centro territoriale» è il nome che l'anagrafe dà alle sedi dove si fanno i corsi (spesso dentro un'altra scuola).
-{f"Le {carc} sedi dentro gli istituti penitenziari non sono in elenco: non sono aperte al pubblico." if carc > 1 else ("La sede dentro l'istituto penitenziario non è in elenco: non è aperta al pubblico." if carc else "")}</p>
+<details><summary>{"La sede" if n == 1 else f"Le {n} sedi"} del {escape(c["nome"])}, con gli indirizzi{G.ic("giu")}</summary>
 <div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Sede</th><th scope="col">Indirizzo</th><th scope="col">Tipo</th></tr></thead>
 <tbody>{"".join(riga_sede(s) for s in c["sedi"])}</tbody></table></div>
-{fonte_anagrafe(G)}
-<p class="small">L'anagrafe non scrive orari e telefoni delle sedi, e l'elenco può essere diverso da quello del sito del CPIA (le sedi dei corsi cambiano durante l'anno):
-controlla sul <a href="{escape(c["sito"])}" rel="noopener">sito ufficiale</a> prima di andare.</p>
-</section>
+{f'<p class="small">{"Le " + str(carc) + " sedi dentro gli istituti penitenziari non sono in elenco: non sono aperte al pubblico." if carc > 1 else "La sede dentro l&#x27;istituto penitenziario non è in elenco: non è aperta al pubblico."}</p>' if carc else ""}
+</details>
 {temi}
-{G.libro_mini("../../", CLIC_LIBRO)}
-<section>
-<h2 id="non-scritto">{G.ic("attenzione")}Cosa non abbiamo trovato</h2>
-{f'<ul>{non_scritto}</ul><p class="small">Abbiamo letto le pagine del sito elencate qui sotto, non tutto il sito: la segreteria del CPIA ha la risposta.</p>' if non_scritto else
- '<p>Per i quattro temi di questa pagina il sito del CPIA scrive almeno una frase. Orari, date dei corsi e posti liberi cambiano: chiedili alla segreteria.</p>'}
-<p class="small">Pagine del sito del CPIA lette il {GD(c["letto_il"])}: {" · ".join(f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>' for f in c["fonti"].values())}.</p>
-</section>
-<div class="due">
-<section>
-<h2 id="date">{G.ic("cal")}Le prossime date dell'esame B1 per la cittadinanza</h2>
-{G.lista_sessioni(prossime[:6], con_filtri=False, avvisi=G.avvisi_di(sedi_esame(G, c)))}
-<p>{f'<a href="../../citta/{c["citta_slug"]}/">Esame B1 per la cittadinanza a {escape(c["citta"])}: sedi e date</a> · ' if citta_in_indice(G, c) else ""}<a href="../../#date">Tutte le date</a> ·
-<a href="../../costo/">Quanto costa</a> · <a href="../../esempi/">Prove d'esempio ufficiali</a></p>
-</section>
-<aside>{G.modulo(c["citta"])}</aside>
-</div>
-<section>
-<h2 id="domande">{G.ic("info")}Domande frequenti</h2>
-{faq_html}
-</section>
-<section>
-<p class="small">{NOTA}</p>
-<h2>{G.ic("lista")}Altri CPIA</h2>
-<div class="altre"><a href="../">Tutti i CPIA con pagina</a>{altri}</div>
-<h2>{G.ic("info")}Altre guide</h2>
-{G.link_guide("../../")}
-</section>"""
-    percorso = f"cpia/{c['slug']}/index.html"
-    G.pagina(percorso, c["titolo"], c["descrizione"], corpo, jsonld)
-    PAGINE[percorso] = c
+<h4 id="{c["slug"]}-non-scritto">{G.ic("attenzione")}Cosa non abbiamo trovato</h4>
+{f'<ul>{non_scritto}</ul>' if non_scritto else '<p>Per i quattro temi il sito del CPIA scrive almeno una frase. Orari, date dei corsi e posti liberi cambiano: chiedili alla segreteria.</p>'}
+<p class="small">Pagine del sito del CPIA lette il {GD(c["letto_il"])}: {" · ".join(f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>' for f in c["fonti"].values())}.
+<a class="btn btn-2" style="margin-top:8px" href="{escape(c["sito"])}" rel="noopener">{G.ic("freccia")}Sito ufficiale del {escape(c["nome"])}</a></p>
+<p class="small"><a href="#elenco">Torna all'elenco dei CPIA</a></p>
+</article>"""
 
 
 def pagina_indice(G, prossime):
@@ -247,7 +187,7 @@ def pagina_indice(G, prossime):
         enti = sorted({v["ente"] for v in c.get("sedi_esame", [])})
         return si(c, "certificazioni") + (f'<br><small>in elenco {"/".join(enti)}</small>' if enti else "")
     righe = "".join(
-        f'<tr><td><a href="{c["slug"]}/"><strong>{escape(c["nome"])}</strong></a><br><small>codice {escape(c["codice"])}</small></td>'
+        f'<tr><td><a href="#{c["slug"]}"><strong>{escape(c["nome"])}</strong></a><br><small>codice {escape(c["codice"])}</small></td>'
         f'<td data-l="Sede centrale">{escape(bello(c["sedi"][0]["comune"]))}<br><small>{len(c["sedi"])} {"sede" if len(c["sedi"]) == 1 else "sedi"} in anagrafe</small></td>'
         f'<td data-l="Test A2">{si(c, "test_a2")}</td><td data-l="Esami di certificazione">{esami(c)}</td></tr>' for c in ordinati)
     faq = [("Che cos'è un CPIA?",
@@ -258,9 +198,9 @@ def pagina_indice(G, prossime):
             "Per gli altri CPIA puoi cercare la scuola nel portale del Ministero «Scuola in Chiaro» o chiedere al tuo Comune."),
            ("Al CPIA si fa il test di italiano A2 per la carta di soggiorno?",
             "Il test A2 si prenota con una domanda alla Prefettura, che poi comunica dove e quando farlo. Molti CPIA scrivono sul loro sito che il test si svolge nelle loro sedi: "
-            "nella tabella vedi per quali CPIA abbiamo trovato la frase, e nella pagina di ogni CPIA la leggi parola per parola."),
+            "nella tabella vedi per quali CPIA abbiamo trovato la frase, e nella sezione di ogni CPIA la leggi parola per parola."),
            ("Al CPIA si può fare l'esame B1 per la cittadinanza?",
-            "Solo se quel CPIA è sede d'esame di uno degli enti certificatori (CILS, CELI, PLIDA, CERT.IT). Nella pagina di ogni CPIA trovi quello che scrive la scuola "
+            "Solo se quel CPIA è sede d'esame di uno degli enti certificatori (CILS, CELI, PLIDA, CERT.IT). Nella sezione di ogni CPIA trovi quello che scrive la scuola "
             "e le sedi che compaiono negli elenchi ufficiali degli enti.")]
     jsonld, faq_html = G.faq_html_e_jsonld(faq)
     faq_html = a_capo(faq_html)
@@ -273,20 +213,32 @@ quello che la scuola scrive su corsi di italiano per stranieri, test A2 ed esami
 I dati vengono dall'anagrafe delle scuole del Ministero (anno scolastico {escape(a["anno_scolastico"])}) e dal sito di ogni CPIA, letti il {GD(D["letto_il"])}.</p>
 </section>
 <section>
-<h2 id="elenco">{G.ic("lista")}I CPIA con una pagina</h2>
+<h2 id="elenco">{G.ic("lista")}I {len(ordinati)} CPIA di questa pagina</h2>
 <div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">CPIA</th><th scope="col">Sede centrale</th><th scope="col">Test A2</th><th scope="col">Esami di certificazione</th></tr></thead>
 <tbody>{righe}</tbody></table></div>
 {fonte_anagrafe(G)}
-<p class="small">«Scritto sul sito» vuol dire che abbiamo trovato una frase sul sito del CPIA e la riportiamo nella sua pagina. «Non trovato sul sito» non vuol dire che il servizio non c'è.
+<p class="small">«Scritto sul sito» vuol dire che abbiamo trovato una frase sul sito del CPIA e la riportiamo qui sotto, nella sua sezione. «Non trovato sul sito» non vuol dire che il servizio non c'è.
 «In elenco CILS/CELI/PLIDA» vuol dire che una sede con il nome di quel CPIA è nell'elenco ufficiale delle sedi d'esame di quell'ente.
 Per ora {len(ordinati)} CPIA su {a["n_cpia"]}: abbiamo cominciato da quelli più cercati.</p>
 </section>
-{G.libro_mini("../", CLIC_LIBRO)}
+<section>
+<h2 id="come-leggere">{G.ic("info")}Come leggere le sezioni dei CPIA</h2>
+<ul>
+<li><strong>Nome, codice, sedi e indirizzi</strong> vengono dall'anagrafe delle scuole statali del Ministero. «Centro territoriale» è il nome che l'anagrafe dà alle sedi dove si fanno i corsi (spesso dentro un'altra scuola).
+L'anagrafe non scrive orari e telefoni delle sedi, e l'elenco può essere diverso da quello del sito del CPIA, perché le sedi dei corsi cambiano durante l'anno.</li>
+<li><strong>Le frasi tra virgolette</strong> sono copiate parola per parola dal sito del CPIA, con il link alla pagina e il giorno della lettura.</li>
+<li><strong>Il test di italiano A2</strong> si prenota con una domanda alla Prefettura, non al CPIA: nella guida al <a href="../test-italiano-a2/">test di italiano A2</a> trovi come funziona e chi non deve farlo
+(<a href="../esonero-test-italiano/">esonero</a>); i requisiti della <a href="../carta-di-soggiorno/">carta di soggiorno</a> sono in un'altra guida.</li>
+<li><strong>«Cosa non abbiamo trovato»</strong>: abbiamo letto le pagine elencate in fondo a ogni sezione, non tutto il sito. La segreteria del CPIA ha la risposta.</li>
+</ul>
+<style>.cpia-blocco{{margin:26px 0 0;padding-top:18px;border-top:2px solid var(--line-2);min-width:0}}.cpia-blocco h3{{margin-top:0}}.cpia-blocco h4{{margin:18px 0 6px}}</style>
+{"".join(blocco_cpia(G, c) for c in ordinati)}
+</section>
 <div class="due">
 <section>
 <h2 id="date">{G.ic("cal")}Le prossime date dell'esame B1 per la cittadinanza</h2>
 {G.lista_sessioni(prossime[:6], con_filtri=False)}
-<p><a href="../#date">Tutte le date</a> · <a href="../#citta">Le sedi d'esame città per città</a> · <a href="../test-italiano-a2/">Il test di italiano A2</a></p>
+<p><a href="../#date">Tutte le date</a> · <a href="../sedi/">Le sedi d'esame, provincia per provincia</a> · <a href="../test-italiano-a2/">Il test di italiano A2</a></p>
 </section>
 <aside>{G.modulo()}</aside>
 </div>
@@ -378,54 +330,49 @@ def controlli_dati(G):
 def genera(G, prossime):
     carica(G)
     controlli_dati(G)
-    PAGINE.clear()
     pagina_indice(G, prossime)
-    urls = ["cpia/"]
-    for c in D["cpia"]:
-        pagina_cpia(G, c, prossime)
-        urls.append(f"cpia/{c['slug']}/")
-    return urls
+    return ["cpia/"]
 
 
 def controlli(G):
-    """Sulle pagine scritte: ogni testo tra «» è una frase citata di quel CPIA (o il suo nome ufficiale); ogni citazione e ogni sede
-    dell'anagrafe sono in pagina; codice, fonte e data ci sono; il riquadro del libro ha l'etichetta giusta e nessun link sponsorizzato
-    è stato aggiunto; le domande del JSON-LD sono visibili. Si ferma al primo problema."""
+    """Sulla pagina scritta: ogni testo tra «» è una frase citata di uno dei CPIA (o un nome ufficiale); ogni citazione e ogni sede
+    dell'anagrafe sono in pagina, nella sezione del loro CPIA; codice, fonte e data ci sono; nessun riquadro del libro e nessun link
+    sponsorizzato; le domande del JSON-LD sono visibili. Si ferma con l'elenco dei problemi."""
     e = []
-    for percorso, c in PAGINE.items():
-        h = (G.SITO / percorso).read_text(encoding="utf-8")
-        main = h[h.find("<main"):h.find("</main>")]
-        testo = re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", main)))
-        ammesse = {x["testo"] for voci in c["citazioni"].values() for x in voci} | {c["nome_anagrafe"], "Centro territoriale"}
-        ammesse |= {a["citazione"] for a in G.AVVISI_SEDI}  # avviso ufficiale di una sede su una sessione (dati/avvisi_sedi.json)
-        for frase in re.findall(r"«([^»]+)»", testo):
-            if frase not in ammesse:
-                e.append(f"{percorso}: il testo tra virgolette «{frase[:60]}» non è tra le frasi citate")
+    percorso = "cpia/index.html"
+    h = (G.SITO / percorso).read_text(encoding="utf-8")
+    main = h[h.find("<main"):h.find("</main>")]
+    pulito = lambda x: re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", "", x)))
+    testo = pulito(main)
+    ammesse = {"Centro territoriale", "Scuola in Chiaro", "Scritto sul sito", "Non trovato sul sito", "In elenco CILS/CELI/PLIDA", "Cosa non abbiamo trovato"}
+    ammesse |= {a["citazione"] for a in G.AVVISI_SEDI}  # avviso ufficiale di una sede su una sessione (dati/avvisi_sedi.json)
+    for c in D["cpia"]:
+        ammesse |= {x["testo"] for voci in c["citazioni"].values() for x in voci} | {c["nome_anagrafe"]}
+        m = re.search(rf'<article class="cpia-blocco" id="{re.escape(c["slug"])}">(.*?)</article>', main, re.S)
+        if not m:
+            e.append(f"{percorso}: manca la sezione di {c['slug']}")
+            continue
+        suo = pulito(m.group(1))
         for voci in c["citazioni"].values():
             for x in voci:
-                if re.sub(r"\s+", " ", x["testo"]) not in testo:
-                    e.append(f"{percorso}: citazione non in pagina: {x['testo'][:60]}")
+                if re.sub(r"\s+", " ", x["testo"]) not in suo:
+                    e.append(f"{percorso}#{c['slug']}: citazione non in pagina: {x['testo'][:60]}")
         for s in c["sedi"]:
-            if s["codice"] not in testo or s["cap"] not in testo or "Non Disponibile" in testo:
-                e.append(f"{percorso}: sede {s['codice']} non in pagina")
-        t = unescape(re.search(r"<title>(.*?)</title>", h, re.S).group(1))
-        if not t.lower().startswith(c["ricerca"].lower()):
-            e.append(f"{percorso}: il titolo non comincia con «{c['ricerca']}»")
-        if c["codice"] not in testo or "dati.istruzione.it" not in main or G.data_breve(D["anagrafe"]["letta_il"]) not in testo:
-            e.append(f"{percorso}: manca il codice, la fonte del Ministero o la data di lettura")
-        libro = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', main)
-        if not libro or any(f'data-goatcounter-click="esameb1.eu/clic/{CLIC_LIBRO}"' not in x for x in libro):
-            e.append(f"{percorso}: riquadro del libro assente o con un'altra etichetta")
-        if "sponsored" in main:
-            e.append(f"{percorso}: link sponsorizzato in una pagina CPIA (non previsto)")
-        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
-        for q in json.loads(ld.group(1))["mainEntity"]:
-            if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
-                e.append(f"{percorso}: domanda frequente non visibile: {q['name']}")
-    indice = (G.SITO / "cpia" / "index.html").read_text(encoding="utf-8")
-    for c in D["cpia"]:
-        if f'href="{c["slug"]}/"' not in indice or c["codice"] not in indice:
-            e.append(f"cpia/index.html: manca {c['slug']}")
+            if s["codice"] not in suo or s["cap"] not in suo:
+                e.append(f"{percorso}#{c['slug']}: sede {s['codice']} non in pagina")
+        if c["codice"] not in suo or f'href="#{c["slug"]}"' not in main:
+            e.append(f"{percorso}#{c['slug']}: manca il codice o il link dall'elenco")
+    for frase in re.findall(r"«([^»]+)»", testo):
+        if frase not in ammesse:
+            e.append(f"{percorso}: il testo tra virgolette «{frase[:60]}» non è tra le frasi citate")
+    if "Non Disponibile" in testo or "dati.istruzione.it" not in main or G.data_breve(D["anagrafe"]["letta_il"]) not in testo:
+        e.append(f"{percorso}: «Non Disponibile» in pagina, oppure manca la fonte del Ministero o la data di lettura")
+    if 'data-libro-proprio="si"' in main or "sponsored" in main:
+        e.append(f"{percorso}: riquadro del libro o link sponsorizzato nella pagina dei CPIA (non previsti dal 14/12/2026)")
+    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
+    for q in json.loads(ld.group(1))["mainEntity"]:
+        if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
+            e.append(f"{percorso}: domanda frequente non visibile: {q['name']}")
     if e:
-        raise SystemExit("ERRORI NELLE PAGINE CPIA (genera_cpia.py):\n" + "\n".join(e))
-    return len(PAGINE)
+        raise SystemExit("ERRORI NELLA PAGINA DEI CPIA (genera_cpia.py):\n" + "\n".join(e))
+    return len(D["cpia"])

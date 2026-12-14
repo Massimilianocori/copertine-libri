@@ -1,4 +1,5 @@
 {
+ "_stato": "STORIA: dal 14/12/2026 questo file non è più letto da genera.py. Le pagine città che erano in noindex sono state tolte e rinviano (301) a /sedi/; quali città hanno una pagina lo dice dati/struttura.json.",
  "_nota": "Pagine città con <meta name=\"robots\" content=\"noindex, follow\">, fuori dalla sitemap e senza AdSense, ma online (decisione del 9/11/2026; dal 5/12/2026 senza link interni, vedi «regola_2026-12-05», revisione AdSense «contenuti di scarso valore»). Regola: la pagina conta al massimo 2 sedi sue (sedi_pagina: provincia per un capoluogo, il solo comune per le altre città; il resto della pagina è uguale in tutte le città) E ha avuto meno di 3 visite in 28 giorni su GoatCounter (somma di esameb1.netlify.app ed esameb1.eu). genera.py rimette da sola la pagina in indice se le sedi diventano più di 2 (e lo stampa). Per rimetterla in indice a mano (per esempio se le visite salgono a 3 o più in 28 giorni): togliere la voce e rigenerare.",
  "misurato_il": "2026-11-08",
  "periodo_visite": "2026-10-12 / 2026-11-08",

@@ -56,6 +56,10 @@ CORREZIONI = {
     "Enaip Grugliasco": {"citta": "Grugliasco", "provincia": "Torino"},
     # 4/11/2026: la fonte scrive "ede associata CPIA Trieste…" (manca la S iniziale).
     "ede associata CPIA Trieste": {"nome": "Sede associata CPIA Trieste c/o I.C. Bergamas"},
+    # 14/12/2026: la fonte scrive «MailSede associata…» (un'etichetta di colonna finita nel nome) e «Caltanisetta» (manca una s:
+    # con il nome giusto del comune la sede trova la sua provincia, Caltanissetta).
+    "MailSede associata C.P.I.A Treviglio": {"nome": "Sede associata C.P.I.A Treviglio"},
+    "Caltanisetta PQM": {"citta": "Caltanissetta"},
 }
 
 

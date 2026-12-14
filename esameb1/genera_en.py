@@ -549,7 +549,7 @@ These English guides explain the exam, the income requirement and the citizenshi
 <section id="guides">
 <h2>{G.ic("lista")}Guides in English</h2>
 {griglia_guide(G, "")}
-<p class="small">Exam centres by city are listed in Italian: <a href="../#citta" hreflang="it" lang="it">sedi per città</a> (addresses, phone numbers, websites). The exemption rules were last read on {data_en(esoneri_v)}.</p>
+<p class="small">Exam centres by city are listed in Italian: <a href="../sedi/" hreflang="it" lang="it">sedi per provincia</a> (addresses, phone numbers, websites). The exemption rules were last read on {data_en(esoneri_v)}.</p>
 </section>
 {riquadro_preparati(G, "")}
 <section>
@@ -636,7 +636,7 @@ Exam dates are national: every centre of the same body holds the exam on the sam
 <section>
 <h2>{G.ic("info")}Before you register</h2>
 <p>«Citizenship exam» marks the B1 exams designed for the citizenship application (CILS B1 Cittadinanza, CELI 2 i cittadinanza). The general B1 exams (CILS B1 standard, CELI 2, PLIDA B1, CERT.IT B1) are B1 certificates too.
-You register at the exam centre, not on this site: <a href="../../#citta" hreflang="it" lang="it">find a centre in your city (in Italian)</a>.</p>
+You register at the exam centre, not on this site: <a href="../../sedi/" hreflang="it" lang="it">find a centre in your city (in Italian)</a>.</p>
 {griglia_guide(G, "../", salta="b1-exam-dates/")}
 </section>
 {in_italiano(G, "../../#date", "Prossime date d'esame (calendario in italiano)")}"""
@@ -698,7 +698,7 @@ A school qualification taken in Italian can replace the certificate. <a href="..
 <h2>{G.ic("lista")}How to register</h2>
 <ol class="passi">
 <li><span>Choose a date from the <a href="../b1-exam-dates/">exam calendar</a>.</span></li>
-<li><span>Choose an exam centre in your city: <a href="../../#citta" hreflang="it" lang="it">centres by city</a> (list in Italian, with addresses and contacts).</span></li>
+<li><span>Choose an exam centre in your city: <a href="../../sedi/" hreflang="it" lang="it">centres by city</a> (list in Italian, with addresses and contacts).</span></li>
 <li><span>Contact the centre: it tells you the price, the documents and the last day to register. Some centres close registrations before the national deadline.</span></li>
 <li><span>Pay and keep the receipt. On exam day bring a valid identity document.</span></li>
 </ol>
@@ -764,7 +764,7 @@ the CERT.IT B1 costs {eur(F["certit"], False)} at Roma Tre, and for CELI and PLI
 <div class="due">
 <section>
 <h2>{G.ic("pin")}Find a centre and ask the price</h2>
-<p>Exam centres are listed by city on our Italian pages, with address, phone, email and website: <a href="../../#citta" hreflang="it" lang="it">sedi per città</a>.</p>
+<p>Exam centres are listed by city on our Italian pages, with address, phone, email and website: <a href="../../sedi/" hreflang="it" lang="it">sedi per provincia</a>.</p>
 <h2>{G.ic("info")}Other questions</h2>
 {griglia_guide(G, "../", salta="b1-exam-cost/")}
 </section>
@@ -867,8 +867,8 @@ CILS about {cils_m} months after the exam, CELI about {celi_g} working days afte
 <aside>{modulo(G, "../")}</aside>
 </div>
 {in_italiano(G, "../../risultati/", "Risultati dell'esame B1 cittadinanza")}"""
-    titolo = G.titolo_pagina(f"B1 citizenship exam results {G.OGGI.year}: CILS, CELI, PLIDA, CERT.IT",
-                             f"B1 exam results {G.OGGI.year}: CILS, CELI, PLIDA, CERT.IT")
+    titolo = G.titolo_pagina(f"B1 citizenship exam results {G.ANNO_RIS}: CILS, CELI, PLIDA, CERT.IT",
+                             f"B1 exam results {G.ANNO_RIS}: CILS, CELI, PLIDA, CERT.IT")
     descr = G.descrizione_pagina(
         f"Where to see your Italian B1 citizenship exam results: CILS about {cils_m} months, CELI about {celi_g} working days, PLIDA in your account. Pass marks and retakes.")
     pagina_en(G, "en/b1-exam-results/", titolo, descr, corpo, it="risultati/index.html")
@@ -1476,7 +1476,7 @@ def pagina_domanda(G):
     if len(ore) != 2:
         raise SystemExit("genera_en: orari Polo Orienta non letti")
     con_pagina = sorted((sl for sl in G.PREF if G.ha_pagina_pref(sl)), key=lambda x: G.PREF[x]["nome"])
-    pref_link = ", ".join(f'<a href="../../cittadinanza/{G.pref_url(sl)}/" hreflang="it" lang="it">{escape(G.PREF[sl]["nome"])}</a>' for sl in con_pagina)
+    pref_link = ", ".join(f'<a href="../../cittadinanza/#{G.ancora_pref(sl)}" hreflang="it" lang="it">{escape(G.PREF[sl]["nome"])}</a>' for sl in con_pagina)
     faq = [
         ("Where do I apply for Italian citizenship?",
          "Only online, on the Ministry of the Interior's Portale Servizi (ALI Cittadinanza), with SPID or CIE. The application is then handled by the Prefecture of the province where you live."),
@@ -1773,7 +1773,7 @@ def date_en_testo(testo):
 
 def date_it_testo(testo, html):
     """Date nelle pagine italiane: «11 novembre 2026», «19/12/2025» e gli attributi datetime="2026-11-11"."""
-    out = {(int(y), MESI.index(m) + 1, int(g)) for g, m, y in re.findall(r"\b(\d{1,2}) (" + "|".join(MESI) + r") (\d{4})\b", testo, re.I)}
+    out = {(int(y), MESI.index(m.lower()) + 1, int(g)) for g, m, y in re.findall(r"\b(\d{1,2}) (" + "|".join(MESI) + r") (\d{4})\b", testo, re.I)}
     out |= {(int(y), int(m), int(g)) for g, m, y in re.findall(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", testo)}
     out |= {(int(y), int(m), int(g)) for y, m, g in re.findall(r'datetime="(\d{4})-(\d{2})-(\d{2})"', html)}
     return out

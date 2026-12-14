@@ -49,9 +49,9 @@ sys.path.append(str(RADICE.parent / "studio-business" / "strumenti"))
 import monetizzazione as MON  # noqa: E402
 import genera_en as EN  # noqa: E402  sezione inglese /en/ (dal 31/10/2026)
 import genera_lingue as LG  # noqa: E402  sezioni /uk/ e /ro/ (dal 31/10/2026); hreflang e menu delle lingue per tutto il sito
-import genera_cpia as CP  # noqa: E402  pagine CPIA: una per CPIA più l'indice /cpia/ (20/11/2026)
+import genera_cpia as CP  # noqa: E402  pagina /cpia/: i CPIA letti, uno per sezione (20/11/2026; dal 14/12/2026 una pagina sola)
+import genera_sedi as SD  # noqa: E402  pagina /sedi/: tutte le sedi d'esame per regione e provincia (14/12/2026)
 import genera_prova as PV  # noqa: E402  prova B1 online gratuita scritta da noi e prova di domanda «Pass EsameB1» (26/11/2026)
-import genera_scuole as SC  # noqa: E402  /per-le-scuole/ e pulsante «Sei questa sede?» sulle schede delle pagine città: prova di domanda (27/11/2026)
 import genera_ufficiali as UF  # noqa: E402  sei pagine «esempi ufficiali» per ente e livello: CILS B2/A2, CELI 3/1, PLIDA B2/A2 (5/12/2026)
 import genera_livelli as LV  # noqa: E402  prove d'esempio per livello: CILS B1 standard, A1, C1, C2 (25/11/2026)
 import genera_dopo as DP  # noqa: E402  pagine «dopo l'esame» (certificato, tempi per sessione, esame non superato) ed esempi A2 e B2 (15/11/2026)
@@ -81,8 +81,7 @@ GRUPPO_PAROLE = 5
 MAX_SOMIGLIANZA_ADSENSE = 0.6
 # Pagine senza script decise a mano, con il motivo. /cpia/torino-2/: l'audit dal vivo del 6/12/2026 la misura 0,60–0,63 (testo della
 # pagina online, con testata e riquadri); con la misura qui sopra sui file di oggi fa 0,578 (pagina più simile: /cpia/parma/).
-SENZA_ADSENSE_A_MANO = {"cpia/torino-2/index.html": "audit dal vivo del 6/12/2026: somiglianza 0,60–0,63 con altre pagine CPIA",
-                        "cpia/brescia-1/index.html": "revisione del 6/12/2026: somiglianza 0,59 con misura indipendente, troppo vicina a 0,6"}
+SENZA_ADSENSE_A_MANO = {}  # fino al 14/12/2026: cpia/torino-2/ e cpia/brescia-1/ (audit del 6/12/2026); ora sono sezioni di /cpia/
 
 
 def parole_principali(corpo):
@@ -321,6 +320,39 @@ sedi = json.loads((DATI / "sedi.json").read_text())
 CITTA_UNITE = {"alba": "cuneo", "borgomanero": "novara", "civitanova-marche": "macerata", "gavardo": "brescia",
                "rovereto": "trento", "schio": "vicenza", "voghera": "pavia"}
 citta = [c for c in json.loads((DATI / "citta.json").read_text()) if c["slug"] not in CITTA_UNITE]
+# Struttura del sito dal 14/12/2026 (rifiuto di AdSense per «contenuti di scarso valore», NOTE.md): dati/struttura.json dice quali
+# città hanno ancora una pagina, dove può stare il riquadro del libro e quali indirizzi tolti rinviano (301) a quale pagina.
+STRUTTURA = json.loads((DATI / "struttura.json").read_text(encoding="utf-8"))
+CITTA_TENUTE = set(STRUTTURA["citta_tenute"])
+RINVII = STRUTTURA["rinvii"]  # "citta/arezzo/" -> "sedi/": indirizzo tolto -> pagina che lo sostituisce
+LIBRO_SOLO_IN = tuple(STRUTTURA["libro_solo_in"])  # "" è la home; le altre voci sono l'inizio del percorso
+MIN_PAROLE_PROPRIE_SITEMAP = STRUTTURA["min_parole_proprie_sitemap"]
+
+
+def libro_ammesso(percorso):
+    """True se la pagina può avere il riquadro del nostro libro (14/12/2026): home, /esempi/, /ente/, /dopo-esame/."""
+    p = percorso[:-10] if percorso.endswith("index.html") else percorso
+    return p == "" or any(v and p.startswith(v) for v in LIBRO_SOLO_IN)
+
+
+def rinvio_finale(u):
+    """Dove porta oggi un indirizzo: se è tra quelli tolti, la pagina che lo sostituisce (un solo salto, mai una catena di 301)."""
+    return RINVII.get(u, u)
+
+
+def controlla_struttura():
+    slug_citta = {c["slug"] for c in citta}
+    tolte = {u.split("/")[1] for u in RINVII if u.startswith("citta/")}
+    e = []
+    if CITTA_TENUTE - slug_citta or tolte - slug_citta:
+        e.append(f"città sconosciute: {sorted((CITTA_TENUTE | tolte) - slug_citta)}")
+    if CITTA_TENUTE & tolte or (CITTA_TENUTE | tolte) != slug_citta:
+        e.append(f"ogni città deve essere o tenuta o rinviata, una volta sola: {sorted(slug_citta - CITTA_TENUTE - tolte) + sorted(CITTA_TENUTE & tolte)}")
+    for da, a in RINVII.items():
+        if not da.endswith("/") or (a and not a.endswith("/")) or a in RINVII or da == a:
+            e.append(f"rinvio non valido: {da} -> {a}")
+    if e:
+        raise SystemExit("ERRORI IN dati/struttura.json:\n" + "\n".join(e))
 esempi = json.loads((DATI / "esempi.json").read_text())  # prove d'esempio ufficiali: solo link e descrizione, con data di verifica
 esoneri = json.loads((DATI / "esoneri.json").read_text(encoding="utf-8"))  # chi è esonerato dal B1 (cittadinanza) e dal test A2 (permesso UE), con fonti
 RICONG = json.loads((DATI / "ricongiungimento.json").read_text(encoding="utf-8"))  # reddito per il ricongiungimento (assegno sociale dell'anno, da aggiornare ogni gennaio)
@@ -992,8 +1024,12 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
         corpo = corpo[:i_pass] + "\n" + riquadro_pass(rel) + corpo[i_pass:]
     if chiave_cit in LIBRO_CILS_PRIMA:
         corpo = con_libro_cils(corpo, chiave_cit)  # 28/11/2026: prova di domanda del libro «CILS B1 Cittadinanza» sulle 3 pagine CILS
-    if (percorso[:-10] if percorso.endswith("index.html") else percorso) in LIBRO_IN_ALTO:
-        corpo = libro_in_alto(corpo, rel)  # 25/11/2026: riquadro del libro subito sotto il titolo nelle 10 pagine più viste
+    # 14/12/2026 (AdSense «contenuti di scarso valore»): il riquadro del nostro libro resta solo su home, /esempi/, /ente/ e
+    # /dopo-esame/ (dati/struttura.json, «libro_solo_in»). Dalle altre pagine si toglie qui, in un punto solo; disegno e link invariati.
+    if not libro_ammesso(percorso):
+        corpo = _RE_LIBRO_PROPRIO.sub("", corpo)
+    elif chiave_cit in LIBRO_IN_ALTO:
+        corpo = libro_in_alto(corpo, rel)  # 25/11/2026: riquadro del libro subito sotto il titolo nelle pagine più viste che lo hanno
     avvisami = "#avvisami" if 'id="avvisami"' in corpo else f"{rel or '/'}#avvisami"
     canonico = URL_SITO + "/" + (percorso[:-10] if percorso.endswith("index.html") else percorso)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -1031,7 +1067,7 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
 <meta name="google-site-verification" content="{GOOGLE_VERIFICA_DOMINIO}">{testa_adsense(corpo, indicizza)}
 <link rel="icon" href="{FAVICON}">
 <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<style>{CSS}{SC.CSS_SEDE_TU if 'class="sede-tu"' in corpo else ""}</style>
+<style>{CSS}</style>
 {ld}{ld_cit}
 </head>
 <body>
@@ -1051,7 +1087,7 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
 <div>
 <a class="logo" href="{home_href}">{MARCHIO}<span class="logo-testo">Esame<b>B1</b></span></a>
 <ul class="piede-link">
-<li><a href="{rel}#date">Date d'esame</a></li><li><a href="{rel}#citta">Sedi per città</a></li><li><a href="{rel}come-funziona/">Come funziona</a></li><li><a href="{rel}costo/">Costo</a></li><li><a href="{rel}risultati/">Risultati</a></li><li><a href="{rel}esenzioni-e-domande/">Orale e domande</a></li><li><a href="{rel}esonero-test-italiano/">Chi è esonerato</a></li><li><a href="{rel}esempi/">Prove d'esempio</a></li><li><a href="{rel}esempi/confronto/">CILS, CELI, PLIDA, CERT.IT a confronto</a></li><li><a href="{rel}cittadinanza/">Domanda di cittadinanza</a></li><li><a href="{rel}reddito-minimo-cittadinanza/">Reddito minimo</a></li><li><a href="{rel}cittadinanza-per-matrimonio/">Cittadinanza per matrimonio</a></li><li><a href="{rel}pratica-cittadinanza/">Stato della pratica e giuramento</a></li><li><a href="{rel}carta-di-soggiorno/">Carta di soggiorno</a></li><li><a href="{rel}test-italiano-a2/">Test di italiano A2</a></li>{piede_famiglia}<li><a href="{rel}decreto-flussi-click-day/">Decreto flussi: click day</a></li>{enti_link}{LG.link_piede_lingue("it", percorso, radice)}<li><a href="{rel}chi-siamo/">Chi siamo</a></li><li><a href="{rel}come-lavoriamo/">Come lavoriamo</a></li><li><a href="{rel}come-lavoriamo/#segnala">Segnala un errore</a></li><li><a href="{rel}contatti/">Contatti</a></li><li><a href="{rel}privacy.html">Privacy</a></li>
+<li><a href="{rel}#date">Date d'esame</a></li><li><a href="{rel}#citta">Sedi per città</a></li><li><a href="{rel}sedi/">Tutte le sedi, per provincia</a></li><li><a href="{rel}come-funziona/">Come funziona</a></li><li><a href="{rel}costo/">Costo</a></li><li><a href="{rel}risultati/">Risultati</a></li><li><a href="{rel}esenzioni-e-domande/">Orale e domande</a></li><li><a href="{rel}esonero-test-italiano/">Chi è esonerato</a></li><li><a href="{rel}esempi/">Prove d'esempio</a></li><li><a href="{rel}esempi/confronto/">CILS, CELI, PLIDA, CERT.IT a confronto</a></li><li><a href="{rel}cittadinanza/">Domanda di cittadinanza</a></li><li><a href="{rel}reddito-minimo-cittadinanza/">Reddito minimo</a></li><li><a href="{rel}cittadinanza-per-matrimonio/">Cittadinanza per matrimonio</a></li><li><a href="{rel}pratica-cittadinanza/">Stato della pratica e giuramento</a></li><li><a href="{rel}carta-di-soggiorno/">Carta di soggiorno</a></li><li><a href="{rel}test-italiano-a2/">Test di italiano A2</a></li>{piede_famiglia}<li><a href="{rel}decreto-flussi-click-day/">Decreto flussi: click day</a></li>{enti_link}{LG.link_piede_lingue("it", percorso, radice)}<li><a href="{rel}chi-siamo/">Chi siamo</a></li><li><a href="{rel}come-lavoriamo/">Come lavoriamo</a></li><li><a href="{rel}come-lavoriamo/#segnala">Segnala un errore</a></li><li><a href="{rel}contatti/">Contatti</a></li><li><a href="{rel}privacy.html">Privacy</a></li>
 </ul>
 </div>
 <div>
@@ -1380,6 +1416,11 @@ for _a in AVVISI_SEDI:
         raise SystemExit(f"avvisi_sedi.json: sedi non trovate in sedi.json {_mancano}, oppure citazione o fonte mancante")
 
 
+# Siti scritti negli elenchi ufficiali che rispondono «pagina non trovata» (404): la scheda non mostra il link, il resto non cambia.
+# Chiave: l'indirizzo com'è in dati/sedi.json; valore: il giorno del controllo. Ricontrollare e togliere la voce quando risponde.
+SITI_SEDI_NON_TROVATI = {"http://www.poloparitariosanpietro.it/DanteAlighieriIsernia": "2026-12-14"}  # PLIDA Isernia, 404 nel controllo dei link del 14/12/2026
+
+
 def avvisi_di(lista_sedi):
     """Avvisi ancora validi (sessione non passata) che riguardano almeno una delle sedi date."""
     return [a for a in AVVISI_SEDI if d(a["sessione"]) >= OGGI and any(s["ente"] == a["ente"] and s["nome"] in a["sedi"] for s in lista_sedi)]
@@ -1396,9 +1437,9 @@ def avviso_sede(s):
     return "".join(f'<div class="avviso">{ic("attenzione")}<div>{testo_avviso(a)}</div></div>' for a in avvisi_di([s]))
 
 
-def scheda_sede(s, con_citta=False, sei_tu=None, in_provincia=False):
-    """sei_tu: slug della pagina città (27/11/2026). Solo lì la scheda finisce con il pulsante «Sei questa sede? Aggiungi corso e date»
-    (genera_scuole.pulsante_sede): è l'ultimo elemento, non cambia il resto della scheda e resta fuori dall'impronta del lastmod."""
+def scheda_sede(s, con_citta=False):
+    """Scheda di una sede d'esame. Dal 14/12/2026 senza il pulsante «Sei questa sede?» (era ripetuto su ogni scheda):
+    le pagine città e /sedi/ hanno una riga sola, RIGA_SEI_UNA_SEDE."""
     righe = [escape(s["indirizzo"])] if s["indirizzo"] else []
     luogo = " ".join(x for x in [s.get("cap", ""), s["citta"], f'({s["sigla"]})' if s.get("sigla") else ""] if x)
     if luogo:
@@ -1408,7 +1449,7 @@ def scheda_sede(s, con_citta=False, sei_tu=None, in_provincia=False):
         contatti.append(f'<span>{ic("tel")}Tel. {escape(s["telefono"])}</span>')
     for mail in [x for x in re.split(r"[;,:\s]+", s.get("email") or "") if "@" in x]:
         contatti.append(f'<a href="mailto:{escape(mail)}">{ic("mail")}{escape(mail)}</a>')
-    if s.get("sito"):
+    if s.get("sito") and s["sito"] not in SITI_SEDI_NON_TROVATI:
         url = s["sito"] if s["sito"].startswith("http") else "https://" + s["sito"]
         contatti.append(f'<a href="{escape(url)}" rel="noopener nofollow">{ic("web")}sito</a>')
     if s["indirizzo"]:  # 12/11/2026: ricerca dell'indirizzo ufficiale su una mappa (nessun dato nuovo: solo l'indirizzo scritto dall'ente)
@@ -1417,7 +1458,14 @@ def scheda_sede(s, con_citta=False, sei_tu=None, in_provincia=False):
     return f"""<li class="s-{s['ente'].replace('.', '')}"><div class="nome">{eb(s['ente'])}<span>{escape(s['nome'])}</span></div>
 {f'<div class="det">{ic("pin")}<span>{"<br>".join(righe)}</span></div>' if righe else ""}
 {f'<div class="contatti">{"".join(contatti)}</div>' if contatti else ""}
-<div class="fonte">{ic("doc")}<span>Fonte: <a href="{escape(s.get('fonte_pagina') or s['fonte'])}" rel="noopener">elenco ufficiale {escape(s['ente'])}</a></span></div>{avviso_sede(s)}{SC.pulsante_sede(sei_tu, in_provincia) if sei_tu else ""}</li>"""
+<div class="fonte">{ic("doc")}<span>Fonte: <a href="{escape(s.get('fonte_pagina') or s['fonte'])}" rel="noopener">elenco ufficiale {escape(s['ente'])}</a></span></div>{avviso_sede(s)}</li>"""
+
+
+def riga_sei_una_sede(rel):
+    """Una riga sola per pagina (14/12/2026), al posto del pulsante su ogni scheda: chi lavora in una sede può far correggere i dati,
+    gratis, dalla pagina dei contatti. Nessuna offerta e nessun prezzo."""
+    return (f'<p class="small">{ic("edificio")} Lavori in una di queste sedi? Se un indirizzo o un contatto è cambiato, '
+            f'<a href="{rel}contatti/#sedi">scrivici dalla pagina dei contatti</a>: lo controlliamo sulla fonte ufficiale e lo correggiamo, gratis.</p>')
 
 
 def jsonld_sessioni(lista):
@@ -1570,10 +1618,21 @@ def citta_in_indice():
     return [c for c in citta if citta_indicizzata(c)]
 
 
+def ancora_sedi(provincia):
+    """Ancora della provincia nella pagina /sedi/ ("Bolzano/Bozen" → "bolzano", "Reggio nell'Emilia" → "reggio-nell-emilia")."""
+    return slug(provincia)
+
+
 def link_citta(x, rel="../", testo=None, ancora=""):
-    """Link alla pagina di una città, oppure solo il nome se la pagina è fuori indice (nessun link verso pagine noindex)."""
+    """Link alla pagina di una città; se la città non ha una pagina (14/12/2026), link alla sua provincia nella pagina /sedi/.
+    rel è il percorso verso /citta/ (per /sedi/ si risale di una cartella)."""
     t = escape(testo or x["nome"])
-    return f'<a href="{rel}{x["slug"]}/{ancora}">{t}</a>' if citta_indicizzata(x) else t
+    if citta_indicizzata(x):
+        return f'<a href="{rel}{x["slug"]}/{ancora}">{t}</a>'
+    verso = RINVII.get(f'citta/{x["slug"]}/', "")
+    if verso.startswith("citta/"):  # Treviglio, Arzignano: le schede complete sono nella pagina del capoluogo
+        return f'<a href="{rel}{verso[len("citta/"):]}{ancora}">{t}</a>'
+    return f'<a href="{rel}../sedi/#{ancora_sedi(x["provincia"])}">{t}</a>'
 
 
 def citta_vicine(c, n=6):
@@ -1698,7 +1757,8 @@ def passi_home(prossime):
 # nel file, solo pagine in indice): non si rileggono a ogni generazione.
 PIU_USATE = json.loads((DATI / "piu_usate.json").read_text(encoding="utf-8"))
 VISITE = {v["percorso"].lstrip("/"): v["visite"] for v in PIU_USATE["visite"]}  # "citta/milano/" -> visite ("" è la home)
-LIBRO_IN_ALTO = set(sorted(VISITE, key=lambda u: -VISITE[u])[:10]) - {""}  # la home ha già il riquadro in alto (libro_top)
+# la home ha il suo riquadro (libro_top); dal 14/12/2026 valgono solo le pagine dove il riquadro del libro è ammesso (libro_ammesso)
+LIBRO_IN_ALTO = {u for u in sorted(VISITE, key=lambda u: -VISITE[u])[:10] if u and libro_ammesso(u)}
 
 
 def libro_in_alto(corpo, rel):
@@ -1727,7 +1787,6 @@ def segnaposto_piu_usate(sezione):
 TESTI_PIU_USATE = {  # sezione -> (titolo, quante pagine, riga sotto)
     "home": ("Le pagine più usate", 24, "Le pagine più aperte dai lettori tra il {dal} e il {al}."),
     "esempi": ("Le prove più aperte", 5, ""),
-    "cittadinanza": ("Pagine utili", 8, ""),
     "en": ("Most read", 8, ""),
 }
 _RE_PIU = re.compile(r"<!--piu-usate-->.*?<!--/piu-usate-->|<!--piu-usate:[a-z]+-->", re.S)  # blocco pieno o segnaposto
@@ -1777,7 +1836,7 @@ def blocco_piu_usate(sezione, urls, rel):
 
 def scrivi_piu_usate(urls):
     """Riempie i segnaposto (home e indici di sezione). Si ferma se un segnaposto manca o resta in una pagina."""
-    for sezione, file in (("home", "index.html"), ("esempi", "esempi/index.html"), ("cittadinanza", "cittadinanza/index.html"), ("en", "en/index.html")):
+    for sezione, file in (("home", "index.html"), ("esempi", "esempi/index.html"), ("en", "en/index.html")):
         f = SITO / file
         t = f.read_text(encoding="utf-8")
         s_ = segnaposto_piu_usate(sezione)
@@ -1798,6 +1857,8 @@ def scrivi_piu_usate(urls):
 # è nuova o è cambiata adesso, oggi. Il vecchio indirizzo esameb1.netlify.app nel JSON-LD conta come quello nuovo.
 REGISTRO_LASTMOD = DATI / "lastmod.json"
 _RE_CONTA = re.compile(r'(<span class="conta)[^"]*("[^>]*>)[^<]*(</span>)')
+_RE_LIBRO_PROPRIO = re.compile(r'<div class="libro-mini">.*?</a></div></div>|<section class="card libro libro-top" id="libro">.*?</section>'
+                               r'|<aside class="libro-top".*?</aside>', re.S)  # i tre riquadri del nostro libro (libro_mini, riquadro_libro, libro_top)
 _RE_LIBRO = re.compile(r'<div class="libro-mini">.*?</a></div></div>|<section class="card libro libro-top" id="libro">.*?</section>'
                        r'|<aside class="libro-top".*?</aside>|<section class="card pass" id="pass".*?</section>'
                        r'|<section class="card libro-cils" id="libro-cils".*?</section>'
@@ -2388,19 +2449,18 @@ def home(prossime):
     cercate = citta_cercate()
     griglia = "".join(
         f'<a href="citta/{c["slug"]}/">{ic("pin")}<span>{escape(c["nome"])}<small>{sedi_di(c)} {"sede" if sedi_di(c) == 1 else "sedi"}</small></span></a>'
-        for c in sorted(principali(), key=lambda c: c["nome"]) if c not in cercate)
+        for c in sorted(citta_in_indice(), key=lambda c: c["nome"]) if c not in cercate)
     griglia_cercate = "".join(
         f'<a href="citta/{c["slug"]}/">{ic("pin")}<span>{escape(c["nome"])}<small>{n_sedi(sedi_di(c))}</small></span></a>' for c in cercate)
     # anni delle sessioni ancora da fare (13/12/2026: il titolo diceva «2026 e 2027» con tutte le sessioni 2026 già passate)
     anni_date = " e ".join(dict.fromkeys(s["data"][:4] for s in prossime)) or "dei prossimi esami"
     corpo = f"""<section class="hero">
-<div class="testa-home"><div>
+<div><div>
 <span class="occhiello">{ic("scudo")}CILS · CELI · PLIDA · CERT.IT</span>
 <h1>Esame di italiano B1 per la cittadinanza: tutte le date {anni_date}</h1>
 <p class="lead">Per chiedere la cittadinanza italiana per residenza o matrimonio serve un certificato di italiano almeno B1. Qui trovi date, scadenze e sedi
 dei 4 enti principali: le date sono uguali in tutta Italia, ci si iscrive presso la sede.</p>
 </div>
-{libro_top("")}
 </div>
 {risposta(prossime)}
 <div class="azioni"><a class="btn" href="#avvisami">{ic("campana")}Avvisami per la mia città</a><a class="btn btn-2" href="#citta">{ic("pin")}Trova una sede</a></div>
@@ -2420,19 +2480,19 @@ dei 4 enti principali: le date sono uguali in tutta Italia, ci si iscrive presso
 {modulo()}
 </aside>
 </div>
+{libro_top("")}
 {passi_home(prossime)}
 <p>{ic("matita")} Vuoi provare subito? <a href="{PV.PERCORSO}">Prova B1 online gratis, con correzione automatica</a>: l'abbiamo scritta noi, non è una prova ufficiale.</p>
-{riquadro_preparati("")}
+{_RE_LIBRO_PROPRIO.sub("", riquadro_preparati(""))}
 <section id="citta">
 <h2>{ic("pin")}Sedi per città</h2>
+<p>Tutte le {len(sedi)} sedi d'esame, divise per regione e provincia, sono in una pagina sola: <a href="sedi/"><strong>sedi d'esame B1 in Italia, provincia per provincia</strong></a>.
+Per le città qui sotto c'è anche una pagina con le prossime date, ente per ente.</p>
 <h3>Città più cercate</h3>
 <div class="griglia">{griglia_cercate}</div>
-<h3>Altre città con molte sedi</h3>
+<h3>Altre città con una pagina</h3>
 <div class="griglia">{griglia}</div>
-<h3>{sum(1 for c in citta if citta_indicizzata(c))} città, per regione</h3>
-{citta_per_regione("", solo_in_indice=True)}
-<p class="small">La tua città non c'è? Guarda le sedi per regione nelle pagine
-{", ".join(f'<a href="ente/{SLUG_ENTE[e]}/">{e}</a>' for e in ENTE)}.</p>
+<div class="azioni"><a class="btn btn-2" href="sedi/">{ic("pin")}Tutte le sedi, provincia per provincia</a></div>
 </section>
 <section>
 <h2>{ic("info")}Domande frequenti</h2>
@@ -2527,7 +2587,7 @@ def sezione_dopo_b1(c, breve=False):
     r = PREF[sl]
     nome = r["nome"]
     if ha_pagina_pref(sl):
-        pref = f'<a href="../../cittadinanza/{pref_url(sl)}/">{ic("edificio")}<span>Prefettura {di_(nome)}<small>cosa scrive sulla cittadinanza</small></span></a>'
+        pref = f'<a href="../../cittadinanza/#{ancora_pref(sl)}">{ic("edificio")}<span>Prefettura {di_(nome)}<small>cosa scrive sulla cittadinanza</small></span></a>'
     else:
         pref = f'<a href="../../cittadinanza/#{pref_url(sl)}">{ic("edificio")}<span>Prefettura {di_(nome)}<small>nell\'elenco delle 106 Prefetture</small></span></a>'
     link = (f'<div class="griglia link3">{pref}<a href="../../reddito-minimo-cittadinanza/">{ic("euro")}<span>Reddito minimo per la cittadinanza<small>soglie ufficiali e calcolatore</small></span></a>'
@@ -2569,21 +2629,11 @@ def sezione_dopo_b1(c, breve=False):
 {link}
 </section>"""
 
-NOINDEX = json.loads((DATI / "noindex.json").read_text(encoding="utf-8"))  # pagine città fuori indice (9/11/2026), con la regola
-
-
 def citta_indicizzata(c):
-    """False per le pagine città in dati/noindex.json: quelle del 9/11/2026 finché contano al massimo max_sedi sedi sue,
-    quelle con "regola" (5/12/2026: meno di 200 parole proprie e al massimo 2 visite in 49 giorni) finché la voce resta nel file."""
-    voce = NOINDEX["citta"].get(c["slug"])
-    if not voce:
-        return True
-    if voce.get("regola"):  # 5/12/2026: poche parole proprie e al massimo 2 visite in 49 giorni; torna in indice solo togliendo la voce
-        return False
-    if sedi_di(c) > NOINDEX["max_sedi"]:
-        print(f"AVVISO: {c['nome']} ha ora {sedi_di(c)} sedi: la pagina torna in indice (togli la voce da dati/noindex.json)")
-        return True
-    return False
+    """True se la città ha una pagina (14/12/2026, dati/struttura.json: «citta_tenute»). Le altre città non hanno più una pagina:
+    le loro sedi sono in /sedi/, nella sezione della provincia, e il vecchio indirizzo rinvia lì con un 301.
+    (Fino al 14/12/2026 erano pagine in noindex, dati/noindex.json: quel file resta solo come storia.)"""
+    return c["slug"] in CITTA_TENUTE
 
 
 def elenco_e(voci):
@@ -2731,7 +2781,7 @@ def faq_citta(c, enti_qui, mancano, regione, cap):
     sl = pref_di(c["provincia"])
     if sl:
         nome = PREF[sl]["nome"]
-        link = f"../../cittadinanza/{pref_url(sl)}/" if ha_pagina_pref(sl) else f"../../cittadinanza/#{pref_url(sl)}"
+        link = f"../../cittadinanza/#{ancora_pref(sl)}"
         # 12/11/2026: la risposta porta i contatti scritti dalla Prefettura (dati/prefetture.json, prefetture_locali.json), non solo il link
         voci_c = {"pec": "PEC", "email": "email", "telefono": "telefono", "indirizzo": "sede"}
         cc = [f"{voci_c[tp]} {escape(v)}" for tp, v, _ in contatti_di(sl) if tp in voci_c][:3] if PREF[sl]["stato"] == 200 else []
@@ -3011,9 +3061,11 @@ def _guida_paragrafo(c, mie, testo, fonti):
             return ""
         if tipo == "citta":  # {citta:CELI:reggio-emilia}: link a un'altra pagina città che ha sedi di quell'ente
             e, _, sl = resto.partition(":")
-            x = next((z for z in citta_in_indice() if z["slug"] == sl), None)
+            x = next((z for z in citta if z["slug"] == sl), None)
             if not x or not any(s["ente"] == e for s in sedi_pagina(x)):
-                raise _ParagrafoSaltato(f"la pagina {sl} non ha (più) sedi {e}")
+                raise _ParagrafoSaltato(f"la città {sl} non ha (più) sedi {e}")
+            if not citta_indicizzata(x):  # 14/12/2026: la città non ha più una pagina, le sue sedi sono in /sedi/, nella provincia
+                return f'<a href="../../sedi/#{ancora_sedi(x["provincia"])}">{escape(x["nome"])}</a>'
             return f'<a href="../{sl}/#sedi-{SLUG_ENTE[e]}">{escape(x["nome"])}</a>'
         if tipo == "link":  # {link:../../cpia/parma/|testo}
             href, _, txt = resto.partition("|")
@@ -3084,10 +3136,10 @@ def pagina_citta(c, prossime):
         tutte = (f'<p class="small"><a href="../../ente/{SLUG_ENTE[e]}/#{slug(regione)}">Tutte le sedi {e} in {escape(regione)}</a></p>'
                  if regione else "")
         if lista:
-            blocchi.append(f'<h3 id="sedi-{SLUG_ENTE[e]}">{eb(e)} {e} {a_(c)} ({len(lista)})</h3><ul class="sedi">{"".join(scheda_sede(s, sei_tu=c["slug"]) for s in lista)}</ul>{tutte}')
+            blocchi.append(f'<h3 id="sedi-{SLUG_ENTE[e]}">{eb(e)} {e} {a_(c)} ({len(lista)})</h3><ul class="sedi">{"".join(scheda_sede(s) for s in lista)}</ul>{tutte}')
         elif not solo_comune and any(s["ente"] == e for s in in_prov):
             blocchi.append(f'<h3 id="sedi-{SLUG_ENTE[e]}">{eb(e)} {e} in provincia {di_prov}</h3>'
-                           f'<ul class="sedi">{"".join(scheda_sede(s, sei_tu=c["slug"], in_provincia=True) for s in in_prov if s["ente"] == e)}</ul>{tutte}')
+                           f'<ul class="sedi">{"".join(scheda_sede(s) for s in in_prov if s["ente"] == e)}</ul>{tutte}')
     mancano = [e for e in ENTE if not any(s["ente"] == e for s in locale)]
     if solo_comune:
         if in_prov:
@@ -3097,7 +3149,7 @@ def pagina_citta(c, prossime):
         altre_prov = [s for s in in_prov if any(x["ente"] == s["ente"] for x in in_citta)]
         if altre_prov:
             blocchi.append(f'<details><summary>Altre sedi in provincia {di_prov} ({len(altre_prov)}){ic("giu")}</summary>'
-                           f'<ul class="sedi">{"".join(scheda_sede(s, sei_tu=c["slug"], in_provincia=True) for s in altre_prov)}</ul></details>')
+                           f'<ul class="sedi">{"".join(scheda_sede(s) for s in altre_prov)}</ul></details>')
     nota_mancano = ""
     if mancano:
         dove_m = a_(c) if solo_comune else f"in provincia {di_prov}"
@@ -3107,7 +3159,7 @@ def pagina_citta(c, prossime):
     vicine = [x for x in ordinate if x != c and regione and regione_di(x) == regione]
     altre = "".join(f'<a href="../{x["slug"]}/">{escape(x["nome"])}</a>'
                     for x in sorted(principali(), key=lambda x: x["nome"]) if x != c and x not in vicine)
-    altre += f'<a href="../../#citta">Tutte le {len(citta_in_indice())} città</a>'
+    altre += f'<a href="../../sedi/">Tutte le sedi, provincia per provincia</a>'
     vicine_html = (f'<h3>{ic("pin")}In {escape(regione)}</h3><div class="altre">{"".join(f"<a href=\"../{x["slug"]}/\">{escape(x["nome"])}</a>" for x in vicine)}</div><h3>Altre città in Italia</h3>'
                    if vicine else "")
     mie = qui if capoluogo else in_citta  # le sedi che la pagina conta come sue
@@ -3157,6 +3209,7 @@ Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può 
 <h2 id="sedi">{ic("edificio")}Sedi d'esame {a_(c)}</h2>
 {"".join(blocchi) or "<p>Nessuna sede trovata nelle fonti ufficiali.</p>"}
 {nota_mancano}{altri_enti_vicino(c, mancano, regione) if regione else ""}{nota_sede(c)}
+{riga_sei_una_sede("../../")}
 </section>
 {guida_citta(c, mie)}<div class="due">
 {passi_citta(c, enti_prov, locale, cap, len(in_prov))}
@@ -3198,9 +3251,7 @@ Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può 
         f"Esame B1 cittadinanza {dove_d}: {quali}, {prossimo_d}, scadenze e contatti delle sedi.",
         f"Esame B1 cittadinanza {dove_d}: {n_sedi(len(mie))}, {prossimo_d}, scadenze e contatti delle sedi.")
     jsonld = {"@context": "https://schema.org", "@graph": [faq_jsonld([(q, a) for q, a, nel_ld in faq if nel_ld])]}
-    indicizza = citta_indicizzata(c)
-    pagina(f"citta/{c['slug']}/index.html", titolo, descr, corpo, jsonld, indicizza=indicizza)
-    return indicizza
+    pagina(f"citta/{c['slug']}/index.html", titolo, descr, corpo, jsonld)
 
 
 # Come la gente cerca ogni esame (Google, suggerimenti di ricerca del 12/10/2026).
@@ -3658,7 +3709,7 @@ def pagina_iscrizione(prossime):
          "L'esame si fa sempre in presenza."),
         ("Perché non c'è la scadenza della mia città?",
          f"Perché ogni sede decide il proprio ultimo giorno e in Italia le sedi sono {len(sedi)}. Qui trovi solo quello che scrive l'ente, con la fonte: "
-         "non scriviamo date che non abbiamo letto. Nella pagina della tua città trovi i contatti delle sedi per chiedere la scadenza."),
+         "non scriviamo date che non abbiamo letto. Nell'elenco delle sedi, provincia per provincia, trovi i contatti delle sedi per chiedere la scadenza."),
     ]
     come = "".join(
         f'<li>{eb(e)}<span>{escape(COME_ISCRIVERSI[e][2])} <a href="{COME_ISCRIVERSI[e][0]}" rel="noopener">Fonte: {COME_ISCRIVERSI[e][1]}</a>. '
@@ -3727,7 +3778,10 @@ def pagina_iscrizione(prossime):
 # ---------------------------------------------------------------- risultati (indice + una pagina per ente, dal 30/10/2026)
 # Dati in dati/risultati.json: solo fatti scritti dall'ente su pagine o documenti ufficiali, con la data di lettura.
 # Se l'ente non scrive un dato (tempi CERT.IT, pagina dei risultati CERT.IT; PLIDA scrive le date nel calendario dal 2027) la pagina lo dice e non dà numeri.
-ANNO_RIS = OGGI.year  # l'anno nel titolo: è quello che la gente cerca ("risultati cils b1 cittadinanza 2026")
+# L'anno nel titolo delle pagine dei risultati. Dal 14/12/2026 è l'anno della prima sessione ancora da fare (dati/sessioni.json):
+# con tutte le sessioni 2026 già fatte, le date e i risultati di cui parlano le pagine sono del 2027 (prima era l'anno di oggi,
+# e a dicembre il titolo diceva 2026 sopra un contenuto tutto 2027). Senza sessioni future resta l'anno di oggi.
+ANNO_RIS = min((d(s["data"]).year for s in future(sessioni)), default=OGGI.year)
 
 
 def con_mail(testo_html):
@@ -6326,35 +6380,6 @@ def contatti_pref(sl):
     return "".join(html_r)
 
 
-def faq_prefettura(sl):
-    """Domande frequenti della pagina prefettura: quelle cercate su Google («prefettura X cittadinanza pec / telefono / orari»),
-    con le risposte prese solo dai contatti scritti dalla Prefettura; più quelle scelte a mano in prefetture_locali.json."""
-    nome = PREF[sl]["nome"]
-    cc = contatti_di(sl)
-    def di_tipo(*tipi):
-        return [(v, n) for t, v, n in cc if t in tipi]
-    fonte = f"(pagina «Cittadinanza» della Prefettura di {nome}, letta il {data_breve(PREF[sl]['letto_il'])})"
-    pec, mail, tel, ore = di_tipo("pec"), di_tipo("email"), di_tipo("telefono"), di_tipo("orari", "ricevimento")
-    faq = []
-    if pec:
-        faq.append((f"Qual è la PEC dell'ufficio cittadinanza della Prefettura di {nome}?",
-                    "; ".join(f"{v}" + (f" ({n})" if n else "") for v, n in pec) + f" {fonte}. Scrivi sempre il numero K10 della pratica nell'oggetto."))
-    else:
-        faq.append((f"Qual è la PEC dell'ufficio cittadinanza della Prefettura di {nome}?",
-                    f"La pagina della Prefettura non indica una PEC propria per la cittadinanza. Il Ministero indica {CITT['pec_ministero']}, con il numero K10 nell'oggetto."))
-    if mail:
-        faq.append((f"Qual è l'email dell'ufficio cittadinanza di {nome}?", "; ".join(v + (f" ({n})" if n else "") for v, n in mail) + f" {fonte}."))
-    faq.append((f"Qual è il telefono dell'ufficio cittadinanza della Prefettura di {nome}?",
-                ("; ".join(v + (f" ({n})" if n else "") for v, n in tel) + f" {fonte}.") if tel else
-                f"La pagina della Prefettura non scrive un numero di telefono per la cittadinanza. C'è il Polo Orienta del Ministero: {CITT['polo_orienta']['telefono']}, {CITT['polo_orienta']['giorni']}."))
-    if ore:
-        faq.append((f"Quali sono gli orari dell'ufficio cittadinanza di {nome}? Serve l'appuntamento?", "; ".join(v + (f" ({n})" if n else "") for v, n in ore) + f" {fonte}."))
-    faq.append((f"Come si presenta la domanda di cittadinanza a {nome}?",
-                f"Online, sul Portale Servizi del Ministero dell'Interno, con SPID o CIE, come in tutta Italia; la segue la Prefettura di {nome}. "
-                f"Si allegano documento, atto di nascita, certificato penale, certificato B1 (salvo esoneri) e la ricevuta del contributo di {CITT['contributo_eur']} €."))
-    return faq + [tuple(x) for x in PREF_LOC["prefetture"].get(sl, {}).get("faq", [])]
-
-
 def nome_file(t):
     t = re.sub(r"\.(pdf|docx?|rtf|odt)$", "", t.strip(), flags=re.I).replace("_", " ").replace("-", " ").strip()
     return (t[:1].upper() + t[1:]) if t else "Allegato"
@@ -6364,7 +6389,15 @@ def citta_della_pref(sl):
     return [c for c in citta if pref_di(c["provincia"]) == sl]
 
 
-def pagina_prefettura(sl, prossime):
+def ancora_pref(sl):
+    """Ancora della Prefettura nella pagina /cittadinanza/ (14/12/2026): il blocco «cosa scrive la Prefettura» se c'è, altrimenti la riga dell'elenco."""
+    return f"prefettura-{pref_url(sl)}" if ha_pagina_pref(sl) else pref_url(sl)
+
+
+def blocco_prefettura(sl):
+    """Blocco di una Prefettura dentro /cittadinanza/ (14/12/2026: prima era una pagina a sé, /cittadinanza/<slug>/, ora rinviata qui con un 301).
+    Solo quello che la Prefettura scrive sulla sua pagina: contatti, punti locali con la frase citata, moduli, domande scelte a mano.
+    Come si presenta la domanda è scritto una volta sola, in cima alla pagina."""
     r, loc = PREF[sl], PREF_LOC["prefetture"][sl]
     nome = r["nome"]
     di = f"di {nome}"
@@ -6382,62 +6415,28 @@ def pagina_prefettura(sl, prossime):
                      f'<div class="fonte">{ic("doc")}<span>Fonte: <a href="{escape(u)}" rel="noopener">Prefettura {escape(di)}, {escape(nome_fonte)}</a> · letta il {letto}</span></div></div>')
     allegati = "".join(f'<li>{ic("doc")}<a href="{escape(a["url"])}" rel="noopener">{escape(nome_file(a["titolo"]))}</a></li>'
                        for a in r.get("allegati", []) if a["titolo"].strip() and a.get("stato") == 200)  # solo i file che rispondono 200
-    cc = [c for c in citta_della_pref(sl) if citta_indicizzata(c)]  # 5/12/2026: nessun link verso pagine città fuori indice
+    cc = [c for c in citta_della_pref(sl) if citta_indicizzata(c)]
     sedi_prov = [s for s in sedi if pref_di(s["provincia"]) == sl]
-    if cc:
-        esame = (f"In provincia {di} ci sono <strong>{n_sedi(len(sedi_prov))}</strong> dove fare l'esame B1 per la cittadinanza: "
-                 + ", ".join(f'<a href="../../citta/{c["slug"]}/">esame B1 {a_(c)}</a>' for c in cc) + ".")
+    if sedi_prov:
+        dove = (", ".join(f'<a href="../citta/{c["slug"]}/">esame B1 {a_(c)}</a>' for c in cc) if cc else
+                f'<a href="../sedi/#{ancora_sedi(sedi_prov[0]["provincia"])}">le sedi della provincia, con indirizzi e contatti</a>')
+        esame = f"<p>In provincia {escape(di)} ci sono <strong>{n_sedi(len(sedi_prov))}</strong> dove fare l'esame B1 per la cittadinanza: {dove}.</p>"
     else:
-        esame = f'Trovi date e sedi dell\'esame B1 nella <a href="../../#citta">pagina delle città</a>.'
-    p = prossima_di(prossime)
+        esame = ""
     contatti = contatti_pref(sl)
-    faq = faq_prefettura(sl)
-    faq_html = "".join(domanda(escape(q), escape(t)) for q, t in faq)
-    lead = (f'Secondo la <a href="{escape(url)}" rel="noopener">pagina «Cittadinanza» della Prefettura {escape(di)}</a>'
-            f'{f" (aggiornata il {agg}, letta il {letto})" if agg else f" (letta il {letto})"}, {loc["lead"]}')
-    corpo = f"""<section class="hero">
-{briciole(("EsameB1", "../../"), ("Cittadinanza", "../"), (nome, None))}
-<span class="occhiello">{ic("edificio")}Prefettura {escape(di)} · letta il {letto}</span>
-<h1>Domanda di cittadinanza a {escape(nome)}: cosa dice la Prefettura</h1>
-<p class="lead">{lead}</p>
-</section>
-{avviso(f"Qui trovi solo quello che scrive la Prefettura {escape(di)} sulla sua pagina, con la data di lettura. <strong>Decide la Prefettura</strong>: per il tuo caso scrivi all'ufficio o chiedi a un patronato. Questo sito non è della Prefettura.")}
-<section>
-<h2 id="contatti">{ic("mail")}Ufficio cittadinanza: contatti</h2>
+    faq_html = "".join(domanda(escape(q), escape(a)) for q, a in (tuple(x) for x in loc.get("faq", [])))
+    return f"""<article class="pref-blocco" id="{ancora_pref(sl)}">
+<h3>{ic("edificio")}Prefettura {escape(di)}</h3>
+<p>Secondo la <a href="{escape(url)}" rel="noopener">pagina «Cittadinanza» della Prefettura {escape(di)}</a>{f" (aggiornata il {agg}, letta il {letto})" if agg else f" (letta il {letto})"}, {loc["lead"]}</p>
 {f'<ul class="uff">{contatti}</ul>' if contatti else f'<p>La pagina della Prefettura non indica contatti specifici dell\'ufficio: usa la <a href="{escape(url)}" rel="noopener">pagina ufficiale</a>.</p>'}
 {f'<p class="small">{loc["nota_contatti"]}</p>' if loc.get("nota_contatti") else ""}
 {fonte_pref}
-<div class="azioni"><a class="btn btn-2" href="{escape(url)}" rel="noopener">{ic("web")}Pagina «Cittadinanza» della Prefettura {escape(di)} {ic("freccia")}</a></div>
-</section>
-<section>
-<h2 id="locale">{ic("info")}Cosa scrive la Prefettura {escape(di)}</h2>
 <div class="fatti locali">{"".join(punti)}</div>
-{f'<h3 id="moduli">Moduli e documenti sulla pagina della Prefettura</h3><ul class="uff">{allegati}</ul>' if allegati else ""}
-</section>
-<section>
-<h2 id="domanda">{ic("lista")}Come si presenta la domanda (uguale in tutta Italia)</h2>
-{come_domanda("../../")}
-<p class="small">Più dettagli, tempi e contatti nazionali: <a href="../#come">domanda di cittadinanza, la guida</a>.</p>
-</section>
-<section>
-<h2 id="esame">{ic("cal")}Prima della domanda: l'esame B1</h2>
-<p>{esame}{f" Prossimo esame: {data_lunga(p['data'])} ({escape(p['ente'])})." if p else ""}</p>
-</section>
-{f'<section><h2>{ic("info")}Domande frequenti</h2>{faq_html}</section>' if faq else ""}
-<section>
-<h2>{ic("pin")}Altre prefetture</h2>
-<div class="altre">{"".join(f'<a href="../{pref_url(x)}/">{escape(PREF[x]["nome"])}</a>' for x in sorted(PREF, key=lambda x: PREF[x]["nome"]) if x != sl and ha_pagina_pref(x) and PREF[x]["regione"] == r["regione"])}<a href="../#elenco">Tutte le 106 prefetture</a></div>
-</section>"""
-    jsonld = {"@context": "https://schema.org"} | faq_jsonld([(escape(q), escape(t)) for q, t in faq]) if faq else None
-    tipi = {t for t, _, _ in contatti_di(sl)}
-    parti = [n for t, n in (("pec", "PEC"), ("email", "email"), ("telefono", "telefono"), ("orari", "orari")) if t in tipi]
-    elenco = (", ".join(parti[:-1]) + " e " + parti[-1]) if len(parti) > 1 else (parti[0] if parti else "contatti")
-    titolo = titolo_pagina(f"Cittadinanza Prefettura {di}: {elenco}",
-                           f"Cittadinanza Prefettura {di}: PEC e contatti",
-                           f"Cittadinanza Prefettura {di}: contatti",
-                           f"Cittadinanza {nome}: contatti della Prefettura")
-    descr = descrizione_pagina(loc["descrizione"])
-    pagina(f"cittadinanza/{pref_url(sl)}/index.html", titolo, descr, corpo, jsonld)
+{f'<details><summary>Moduli e documenti sulla pagina della Prefettura {escape(di)}{ic("giu")}</summary><ul class="uff">{allegati}</ul></details>' if allegati else ""}
+{faq_html}
+{esame}
+<p class="small"><a href="#locali">Torna all'elenco delle Prefetture con informazioni locali</a></p>
+</article>"""
 
 
 def pagina_cittadinanza(prossime):
@@ -6454,7 +6453,7 @@ def pagina_cittadinanza(prossime):
         for sl in regioni[reg]:
             r = PREF[sl]
             nome = escape(r["nome"])
-            cella_nome = (f'<a href="{pref_url(sl)}/"><strong>{nome}</strong></a>' if ha_pagina_pref(sl) else f"<strong>{nome}</strong>")
+            cella_nome = (f'<a href="#{ancora_pref(sl)}"><strong>{nome}</strong></a>' if ha_pagina_pref(sl) else f"<strong>{nome}</strong>")
             if r["stato"] == 200:
                 cc = contatti_di(sl)  # scelti a mano se ci sono, altrimenti i campi d'ufficio della pagina
                 mail = "<br>".join(f'<a href="mailto:{escape(v)}">{escape(v)}</a>' for t, v, _ in cc if t in ("email", "pec")) or '<span class="small">non indicata</span>'
@@ -6464,7 +6463,7 @@ def pagina_cittadinanza(prossime):
             else:
                 mail, quando = '<span class="small">–</span>', '<span class="small">–</span>'
                 uff = f'<a href="https://prefettura.interno.gov.it/it/prefetture" rel="noopener">elenco delle Prefetture</a><br><span class="small">pagina Cittadinanza non raggiungibile il {data_breve(r["letto_il"])}</span>'
-            loc = f'<a href="{pref_url(sl)}/">Cosa scrive la Prefettura</a>' if ha_pagina_pref(sl) else '<span class="small">nulla di locale in più</span>'
+            loc = f'<a href="#{ancora_pref(sl)}">Cosa scrive la Prefettura</a>' if ha_pagina_pref(sl) else '<span class="small">nulla di locale in più</span>'
             righe.append(f'<tr id="{pref_url(sl)}"><td>{cella_nome}</td><td data-l="Email e PEC">{mail}</td><td data-l="Ricevimento">{quando}</td>'
                          f'<td data-l="Fonte">{uff}</td><td data-l="Qui">{loc}</td></tr>')
         blocchi.append(f'<h3 id="{slug(reg)}">{escape(reg)}</h3><div class="tab-wrap rc-tab pref-tab"><table class="conf">'
@@ -6472,7 +6471,7 @@ def pagina_cittadinanza(prossime):
                        f'<tbody>{"".join(righe)}</tbody></table></div>')
     con_pagina = [sl for sl in PREF if ha_pagina_pref(sl)]
     lette = sum(1 for r in PREF.values() if r["stato"] == 200)
-    griglia = "".join(f'<a href="{pref_url(sl)}/">{ic("edificio")}<span>{escape(PREF[sl]["nome"])}<small>Prefettura, cittadinanza</small></span></a>'
+    griglia = "".join(f'<a href="#{ancora_pref(sl)}">{ic("edificio")}<span>{escape(PREF[sl]["nome"])}<small>Prefettura, cittadinanza</small></span></a>'
                       for sl in sorted(con_pagina, key=lambda x: PREF[x]["nome"]))
     faq = [
         ("Dove si presenta la domanda di cittadinanza italiana?",
@@ -6498,6 +6497,8 @@ def pagina_cittadinanza(prossime):
 <h1>Domanda di cittadinanza italiana, prefettura per prefettura</h1>
 <p class="lead">La domanda di cittadinanza si manda solo online, sul Portale Servizi del Ministero dell'Interno con SPID o CIE, e costa {CITT["contributo_eur"]} € di contributo: lo scrive il Ministero dell'Interno (pagina letta il {letto}).
 Qui sotto, per ognuna delle {len(PREF)} Prefetture, i contatti dell'ufficio cittadinanza scritti sulla sua pagina ufficiale.</p>
+<p class="pref-vai"><strong>Vai alla Prefettura di</strong> {" · ".join(f'<a href="#{ancora_pref(sl)}">{escape(PREF[sl]["nome"])}</a>' for sl in sorted(con_pagina, key=lambda x: PREF[x]["nome"]))} · <a href="#elenco">tutte le {len(PREF)}</a></p>
+<style>.pref-vai{{font-size:.95rem;line-height:2}}.pref-vai a{{white-space:nowrap}}</style>
 <div class="risposta">
 <div class="slot"><div class="r-et">{ic("web")}Dove</div><div class="r-data">Online <small>SPID o CIE</small></div><div class="r-cosa">Portale Servizi del Ministero dell'Interno</div></div>
 <div class="slot"><div class="r-et">{ic("euro")}Quanto costa</div><div class="r-data">{CITT["contributo_eur"]} € <small>contributo</small></div><div class="r-cosa">più la marca da bollo telematica</div></div>
@@ -6520,14 +6521,20 @@ Qui sotto, per ognuna delle {len(PREF)} Prefetture, i contatti dell'ufficio citt
 </ul>
 {fonte_citt("legge", "residenza", "domanda", "consulta")}
 </section>
-{f'<section><h2 id="locali">{ic("edificio")}Prefetture con informazioni locali</h2><p>Per queste Prefetture abbiamo letto la pagina e riportato quello che scrivono di loro: contatti, orari, avvisi, regole sui documenti.</p><div class="griglia">{griglia}</div></section>' if griglia else ""}
-{segnaposto_piu_usate("cittadinanza")}
 <section>
 <h2 id="elenco">{ic("pin")}Le {len(PREF)} Prefetture: contatti dell'ufficio cittadinanza</h2>
 <p>Email e PEC sono quelle che ogni Prefettura scrive sulla sua pagina «Cittadinanza» ({lette} pagine lette il {data_breve(max(r["letto_il"] for r in PREF.values()))}); mostriamo solo le caselle d'ufficio della Prefettura stessa. «Non indicata»: la pagina non la scrive, usa il link alla pagina ufficiale.</p>
 <div class="altre">{"".join(f'<a href="#{slug(r)}">{escape(r)}</a>' for r in sorted(regioni))}</div>
 {"".join(blocchi)}
 {fonte_citt("elenco")}
+</section>
+<section>
+<h2 id="locali">{ic("edificio")}Cosa scrivono {len(con_pagina)} Prefetture sulla loro pagina</h2>
+<p>Per queste {len(con_pagina)} Prefetture abbiamo letto la pagina «Cittadinanza» e riportato quello che scrivono di loro: contatti, orari, avvisi, regole sui documenti.
+Ogni punto ha la frase della Prefettura tra virgolette, il link alla fonte e il giorno della lettura. Quello che vale in tutta Italia è scritto una volta sola, <a href="#come">in cima alla pagina</a>.</p>
+<div class="griglia">{griglia}</div>
+<style>.pref-blocco{{margin:26px 0 0;padding-top:18px;border-top:2px solid var(--line-2);min-width:0}}.pref-blocco h3{{margin-top:0}}</style>
+{"".join(blocco_prefettura(sl) for sl in sorted(con_pagina, key=lambda x: PREF[x]["nome"]))}
 </section>
 <section>
 <h2>{ic("info")}Domande frequenti</h2>
@@ -6675,7 +6682,7 @@ in un solo posto, in italiano semplice, con il link alla fonte accanto a ogni da
 <h2 id="cosa-trovi">{ic("lista")}Cosa trovi</h2>
 <ul class="passi-lista">
 <li><span>Le <a href="../#date">date d'esame</a> di CILS, CELI, PLIDA e CERT.IT ({len(future(sessioni))} sessioni in programma) e le scadenze per iscriversi.</span></li>
-<li><span>{len(sedi)} sedi d'esame in Italia, divise per <a href="../#citta">città</a> e per ente, con i contatti pubblicati dagli enti.</span></li>
+<li><span>{len(sedi)} sedi d'esame in Italia, divise per <a href="../sedi/">provincia</a> e per ente, con i contatti pubblicati dagli enti.</span></li>
 <li><span>Le guide su <a href="../costo/">costo</a>, <a href="../come-funziona/">come si svolge l'esame</a>, <a href="../risultati/">risultati</a>,
 <a href="../esempi/">prove d'esempio ufficiali</a> ed <a href="../esonero-test-italiano/">esoneri</a>.</span></li>
 <li><span>Il passo dopo l'esame: la <a href="../cittadinanza/">domanda di cittadinanza</a>, Prefettura per Prefettura, e il <a href="../reddito-minimo-cittadinanza/">reddito minimo</a>.</span></li>
@@ -6697,7 +6704,7 @@ Per ricevere un'email quando escono nuove date nella tua città c'è il modulo <
 pratica di cittadinanza: per quelle scrivi alla tua Prefettura (trovi i contatti nella pagina <a href="../cittadinanza/">domanda di cittadinanza</a>).</p>
 <p>{NOME} fa parte di una piccola rete di siti informativi gratuiti dello stesso gestore.{(" L'altro sito: " + "; ".join(f'<a href="{u}" rel="noopener">{n}</a> ({d.rstrip(".")})' for u, n, d in ALTRI_SITI) + ".") if ALTRI_SITI else ""}
 <a href="../come-lavoriamo/">Come raccogliamo e controlliamo i dati</a>.</p>
-<p>Sei una sede d'esame o una scuola di italiano? C'è una pagina per te: <a href="../{SC.PERCORSO}">{NOME} per le sedi d'esame e le scuole</a>.</p>"""
+<p>Lavori in una sede d'esame? Se nella scheda della tua sede un indirizzo o un contatto è cambiato, <a href="../contatti/#sedi">scrivici dalla pagina dei contatti</a>: lo correggiamo gratis.</p>"""
     pagina("chi-siamo/index.html", titolo_pagina("Chi siamo: un sito indipendente sull'esame B1 cittadinanza"),
            descrizione_pagina(f"{NOME} è un sito informativo indipendente e gratuito: date, sedi e regole dell'esame B1 per la cittadinanza, "
                               "dalle fonti ufficiali."), corpo)
@@ -6720,12 +6727,14 @@ non agli enti d'esame e non alla Prefettura.</p>
 Se puoi, aggiungi il link alla fonte ufficiale: controlliamo lì e correggiamo.</span></li>
 <li><span><strong>Una domanda sul sito</strong>: come leggiamo le fonti, perché una città o una sede non c'è.
 Il metodo è spiegato nella pagina <a href="../come-lavoriamo/">Come lavoriamo</a>.</span></li>
+<li id="sedi"><span><strong>I dati di una sede d'esame</strong>: se lavori in una sede e nella sua scheda l'indirizzo, il telefono, l'email o il sito sono cambiati, scrivici quale sede è e che cosa correggere.
+Aggiungi il link alla pagina ufficiale dove il dato è scritto: controlliamo lì e correggiamo. È gratis, e la scheda non cambia posto nell'<a href="../sedi/">elenco delle sedi</a>.</span></li>
 <li><span><strong>I tuoi dati</strong>: se ti sei iscritto agli avvisi con il modulo <a href="../#avvisami">«Avvisami»</a> e vuoi cancellarti o sapere quali dati abbiamo.
 I tuoi diritti sono nella <a href="../privacy.html">informativa privacy</a>.</span></li>
 </ul>
 <h2 id="non-qui">{ic("attenzione")}Per cosa devi scrivere ad altri</h2>
 <ul class="passi-lista">
-<li><span><strong>Iscriversi all'esame</strong>: ci si iscrive presso la sede d'esame, non su questo sito. Trovi le sedi e i loro contatti nelle pagine delle <a href="../#citta">città</a>.</span></li>
+<li><span><strong>Iscriversi all'esame</strong>: ci si iscrive presso la sede d'esame, non su questo sito. Trovi le sedi e i loro contatti nell'<a href="../sedi/">elenco delle sedi, provincia per provincia</a>.</span></li>
 <li><span><strong>Il risultato dell'esame o il certificato</strong>: li dà l'ente. Vedi <a href="../risultati/">dove si vedono i risultati, ente per ente</a>.</span></li>
 <li><span><strong>La tua pratica di cittadinanza o il permesso di soggiorno</strong>: decide la Prefettura o la Questura. I contatti degli uffici cittadinanza sono nella pagina
 <a href="../cittadinanza/">domanda di cittadinanza</a>. Non diamo consulenza sul singolo caso.</span></li>
@@ -6807,13 +6816,10 @@ def privacy():
     # Cookie, link di affiliazione e pubblicità: con AdSense acceso (monetizzazione.json) o con link di affiliazione, il testo
     # comune di monetizzazione.py (GoatCounter senza cookie, pubblicità con il consenso di Google); altrimenti il testo di oggi.
     cookie = MON.privacy_cookie("it", SITO_ID, ci_sono_affiliati()) or """<h2>Cookie e contatore visite</h2><p>Questo sito non usa cookie di profilazione. Per contare le visite usiamo <a href="https://www.goatcounter.com/" rel="noopener">GoatCounter</a>, un contatore rispettoso della privacy: non usa cookie e non salva nulla nel browser, non crea profili e non conserva l'indirizzo IP, la firma completa del browser né altri identificativi. Tiene solo numeri aggregati (pagina, ora o giorno, browser, Paese, larghezza dello schermo) su server nell'Unione europea e non cede nulla a terzi; vedi l'<a href="https://www.goatcounter.com/help/privacy" rel="noopener">informativa privacy di GoatCounter</a>.</p>"""
-    corpo = f"""<section class="hero">{briciole(("EsameB1", "./"), ("Privacy", None))}<h1>Informativa privacy</h1><p class="small">Ultimo aggiornamento: novembre 2026</p></section>
+    corpo = f"""<section class="hero">{briciole(("EsameB1", "./"), ("Privacy", None))}<h1>Informativa privacy</h1><p class="small">Ultimo aggiornamento: dicembre 2026</p></section>
 <h2>Chi tratta i dati</h2><p>Titolare del trattamento è Massimiliano Cori (Italia), che gestisce {NOME} come progetto indipendente. Puoi scriverci rispondendo a qualsiasi email che ti mandiamo.</p>
 <h2>Quali dati raccogliamo</h2><p>Solo se compili il modulo "Avvisami": la tua email, la città e l'ente che scegli, e la pagina o il link da cui arrivi (per capire quali canali funzionano).</p>
-<p>Se lasci l'email nel riquadro «Libro in arrivo»: solo l'email e la pagina da cui arrivi, che usiamo con il tuo consenso per scriverti una sola email quando esce il libro; dopo quell'email la cancelliamo, se non sei iscritto anche agli avvisi sulle date.</p>
 <p>Se lasci l'email nel riquadro del libro «CILS B1 Cittadinanza» (in preparazione): solo l'email e la pagina da cui arrivi, che usiamo con il tuo consenso per scriverti una sola email quando esce il libro; dopo quell'email la cancelliamo. Se entro il 10 gennaio 2027 decidiamo di non farlo, cancelliamo l'email entro il 15 gennaio 2027 senza scriverti.</p>
-<p>Se lasci l'email nel riquadro «Pass EsameB1»: solo l'email e la pagina da cui arrivi, che usiamo con il tuo consenso per scriverti quando il Pass (le prove online a pagamento, oggi in preparazione) è pronto; dopo quell'email la cancelliamo, se non sei iscritto anche agli avvisi sulle date. Se decidiamo di non fare il Pass, cancelliamo l'email senza scriverti. Lasciare l'email non è un acquisto e non ti impegna a pagare.</p>
-<p>Se compili il modulo della pagina <a href="{SC.PERCORSO}">per le sedi d'esame e le scuole</a>: il nome della scuola, la città, le risposte che scegli, l'email e il messaggio. Li usiamo solo per risponderti su quelle offerte e sulla scheda della tua sede. Base giuridica: la tua richiesta (art. 6.1.b GDPR). Li cancelliamo dopo averti risposto; se aspetti un'offerta, quando ti abbiamo scritto che è pronta o che non la facciamo. Compilare il modulo non è un ordine e non ti impegna a pagare.</p>
 <p>Se usi il modulo "Segnala un errore" o il modulo della pagina <a href="contatti/">Contatti</a> (è lo stesso modulo): il testo che scrivi, la pagina e il link che indichi e, solo se la lasci, la tua email. Li usiamo solo per controllare e correggere il dato segnalato e, se lasci l'email, per risponderti; la base giuridica è il nostro legittimo interesse a correggere gli errori del sito (art. 6.1.f GDPR). Non ti iscriviamo agli avvisi e cancelliamo la segnalazione quando l'abbiamo gestita.</p>
 <h2>Perché</h2><p>Per mandarti avvisi sulle date e sulle scadenze dell'esame B1. La base giuridica è il tuo consenso (art. 6.1.a GDPR), che puoi ritirare quando vuoi.</p>
 <h2>Chi li gestisce per noi</h2><p>Il sito e il modulo sono ospitati da Netlify, Inc., che conserva i dati del modulo per nostro conto. Netlify può trattare i dati fuori dall'UE con le garanzie previste dal GDPR (clausole contrattuali standard). Non vendiamo né cediamo i tuoi dati.</p>
@@ -6858,8 +6864,12 @@ def extra(urls):
   force = true
 
 # Pagine di comuni unite alla pagina del capoluogo (12/11/2026, CITTA_UNITE in genera.py): il vecchio indirizzo resta valido.
-""" + "".join(f'[[redirects]]\n  from = "/citta/{v}/*"\n  to = "/citta/{n}/"\n  status = 301\n  force = true\n\n'
-              f'[[redirects]]\n  from = "/citta/{v}"\n  to = "/citta/{n}/"\n  status = 301\n  force = true\n\n' for v, n in sorted(CITTA_UNITE.items())) + """[[headers]]
+""" + "".join(f'[[redirects]]\n  from = "/citta/{v}/*"\n  to = "/{rinvio_finale(f"citta/{n}/")}"\n  status = 301\n  force = true\n\n'
+              f'[[redirects]]\n  from = "/citta/{v}"\n  to = "/{rinvio_finale(f"citta/{n}/")}"\n  status = 301\n  force = true\n\n' for v, n in sorted(CITTA_UNITE.items())) + """# Struttura del 14/12/2026 (dati/struttura.json, «rinvii»): pagine città con poche visite, pagine delle singole Prefetture, pagine dei
+# singoli CPIA e /per-le-scuole/ non esistono più; ogni vecchio indirizzo rinvia alla pagina che ne ha preso il contenuto.
+# Netlify non documenta i rinvii verso un'ancora (#): si rinvia alla pagina, che ha in cima l'indice per arrivare alla sezione.
+""" + "".join(f'[[redirects]]\n  from = "/{da}*"\n  to = "/{a}"\n  status = 301\n  force = true\n\n'
+              f'[[redirects]]\n  from = "/{da.rstrip("/")}"\n  to = "/{a}"\n  status = 301\n  force = true\n\n' for da, a in sorted(RINVII.items())) + """[[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
@@ -6948,6 +6958,7 @@ def main():
     controlla_note_citta()
     controlla_guida_citta()
     controlla_adesso()
+    controlla_struttura()
     if SITO.exists():
         conserva = {p.name: p.read_bytes() for p in SITO.glob("google*.html")}  # verifica Search Console
         shutil.rmtree(SITO)
@@ -6965,12 +6976,11 @@ def main():
         (SITO / nome).write_bytes(contenuto)
     home(prossime)
     urls = [""]
-    fuori_indice = []
     for c in citta:
-        if pagina_citta(c, prossime):
+        if citta_indicizzata(c):  # 14/12/2026: solo le città di dati/struttura.json; le altre stanno in /sedi/ (301 dal vecchio indirizzo)
+            pagina_citta(c, prossime)
             urls.append(f"citta/{c['slug']}/")
-        else:
-            fuori_indice.append(f"citta/{c['slug']}/")
+    urls += SD.genera(sys.modules[__name__], prossime)  # 14/12/2026: /sedi/, tutte le sedi d'esame per regione e provincia (genera_sedi.py)
     for e in enti:
         pagina_ente(e, prossime)
         urls.append(f"ente/{SLUG_ENTE[e['sigla']]}/")
@@ -7008,13 +7018,8 @@ def main():
     urls.append("reddito-minimo-cittadinanza/")
     pagina_cittadinanza(prossime)
     urls.append("cittadinanza/")
-    for sl in sorted(PREF):
-        if ha_pagina_pref(sl):
-            pagina_prefettura(sl, prossime)
-            urls.append(f"cittadinanza/{pref_url(sl)}/")
     urls += DP.genera(sys.modules[__name__], prossime)  # 15/11/2026: /dopo-esame/ (indice, 4 enti, non superato) ed /esempi/a2/, /esempi/b2/ (genera_dopo.py)
     urls += PV.genera(sys.modules[__name__])  # 26/11/2026: /prova-b1-online/, prova gratuita scritta da noi (genera_prova.py)
-    urls += SC.genera(sys.modules[__name__])  # 27/11/2026: /per-le-scuole/, prova di domanda per sedi d'esame e scuole (genera_scuole.py)
     urls += LV.genera(sys.modules[__name__], prossime)  # 25/11/2026: /esempi/cils-b1-standard/, /esempi/a1/, /esempi/c1/, /esempi/c2/ (genera_livelli.py); 26/11/2026: /esempi/ascolto/, /esempi/prova-orale/, /esempi/celi-2/
     urls += UF.genera(sys.modules[__name__], prossime)  # 5/12/2026: /esempi/cils-b2/, celi-3/, plida-b2/, cils-a2/, celi-1/, plida-a2/ (genera_ufficiali.py)
     urls += CP.genera(sys.modules[__name__], prossime)  # 20/11/2026: /cpia/ e una pagina per CPIA (genera_cpia.py)
@@ -7035,12 +7040,12 @@ def main():
     n_l = LG.controlli(sys.modules[__name__])
     DP.controlli(sys.modules[__name__])  # frasi tra «» = frasi citate, ricerche misurate, FAQ visibili
     PV.controlli(sys.modules[__name__])  # prova B1 online: 24 domande, avviso «non ufficiale», un solo riquadro del Pass
-    SC.controlli(sys.modules[__name__])  # per le scuole: modulo, pulsanti che non vendono, pulsante su ogni scheda delle pagine città e fuori dall'impronta
     LV.controlli(sys.modules[__name__])  # esempi per livello: frasi tra «» = frasi citate, FAQ visibili, file solo sui siti degli enti, riquadro del libro
     UF.controlli(sys.modules[__name__])  # esempi ufficiali per ente e livello: stessi controlli
+    SD.controlli(sys.modules[__name__])  # /sedi/: una scheda per sede, un'ancora per provincia, note locali delle città senza pagina
     CP.controlli(sys.modules[__name__])  # pagine CPIA: frasi tra «» = frasi citate, sedi dell'anagrafe, titolo = ricerca misurata, riquadro del libro
     GU.controlli(sys.modules[__name__])  # cifre delle 4 guide nelle frasi citate, FAQ visibili  # cifre /uk/ e /ro/, hreflang reciproci su tutto il sito, calcolatore identico in 4 lingue
-    print(f"Pagine città fuori indice (noindex, fuori sitemap, senza AdSense): {len(fuori_indice)}: {', '.join(fuori_indice)}")
+    print(f"Struttura del 14/12/2026: {len(CITTA_TENUTE)} pagine città, {len(RINVII)} indirizzi tolti con rinvio 301 (dati/struttura.json)")
     print(f"Sito generato in {SITO}: {len(urls)} pagine in sitemap ({n_en} in inglese, {n_l['uk']} in ucraino, {n_l['ro']} in rumeno, controllate), "
           f"{len(prossime)} sessioni future, {len(sedi)} sedi.")
 
