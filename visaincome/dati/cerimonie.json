@@ -1,15 +1,15 @@
 {
  "_nota": "Generato da raccolta/cerimonie.py: non modificare a mano. Righe: [council, Stato, persone approvate in attesa (null = '<5'), % in attesa da meno di 3 mesi, % da 3 a 6 mesi, % da oltre 6 mesi].",
- "letto_il": "2026-12-04",
+ "letto_il": "2026-12-14",
  "fonti": {
   "attese": {
    "titolo": "Ceremony wait times",
    "editore": "Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/citizenship/citizenship-processing-times/ceremony-wait-times",
    "http": 200,
-   "letto_il": "2026-12-04",
-   "byte": 1317194,
-   "sha256": "68d18c72c74bca671e1861531fe49f73b5bfcad9a1559fd37484d5a038c5d7ca"
+   "letto_il": "2026-12-14",
+   "byte": 1321147,
+   "sha256": "e513904e09449188858a707abbb8ba44310512d8736f92bd481cc1c7bdd00af3"
   },
   "lista": {
    "titolo": "Ceremony wait times: list data (citizenshipCeremony)",
@@ -20,27 +20,27 @@
     "listName": "citizenshipCeremony"
    },
    "http": 200,
-   "letto_il": "2026-12-04",
-   "byte": 147777,
-   "sha256": "2f36f3c24f645faab00f216d1e0f524f0a1253449df7de722b1350d51d9b262b"
+   "letto_il": "2026-12-14",
+   "byte": 147148,
+   "sha256": "dabde5ea3e52d8e54b7016806e4138dd8e47e7cc4748f3af436ebd15520f3aa5"
   },
   "tempi": {
    "titolo": "Citizenship processing times",
    "editore": "Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/citizenship/citizenship-processing-times/citizenship-processing-times",
    "http": 200,
-   "letto_il": "2026-12-04",
-   "byte": 1323331,
-   "sha256": "1d0a06076c9f003ae5e64b0828ead213181e1e63966c6d9a395bc4d58b006735"
+   "letto_il": "2026-12-14",
+   "byte": 1327276,
+   "sha256": "caccc638e7db44d61d9b3f46c884af90d21663bd465142822abe17c8ddccfd40"
   },
   "licenza": {
    "titolo": "Copyright and disclaimer",
    "editore": "Department of Home Affairs",
    "url": "https://www.homeaffairs.gov.au/access-and-accountability/using-our-website/copyright-and-disclaimer",
    "http": 200,
-   "letto_il": "2026-12-04",
-   "byte": 1385719,
-   "sha256": "fc143888b8028faa12c3c20d08ee88df5bf70083f3d7dbc54cadfb094cb80fb5"
+   "letto_il": "2026-12-14",
+   "byte": 1393645,
+   "sha256": "1109d2898c5f4408fb4a4ba950cc85ebcde7c5b63708968380595c320511532d"
   }
  },
  "licenza": {
@@ -49,10 +49,10 @@
   "attribuzione": "Australian Government Department of Home Affairs"
  },
  "lista": {
-  "al": "2026-10-31",
-  "invitati_al": "2026-10-31",
-  "modificata": "2026-11-13",
-  "pagina_aggiornata": "2026-11-13",
+  "al": "2026-11-30",
+  "invitati_al": "2026-11-30",
+  "modificata": "2026-12-09",
+  "pagina_aggiornata": "2026-12-09",
   "frasi": {
    "consigli": "Citizenship ceremonies are usually organised by local government councils.",
    "indirizzo": "Which council-hosted ceremony you will attend is determined by your current residential address.",
@@ -75,26 +75,26 @@
    [
     "Albury City Council",
     "NSW",
-    55,
-    93,
+    46,
+    91,
     4,
     4
    ],
    [
     "Armidale Regional Council",
     "NSW",
-    28,
-    89,
-    11,
-    0
+    42,
+    90,
+    7,
+    2
    ],
    [
     "Ballina Shire Council",
     "NSW",
-    60,
-    92,
-    2,
-    7
+    67,
+    94,
+    3,
+    3
    ],
    [
     "Balranald Shire Council",
@@ -107,88 +107,88 @@
    [
     "Bathurst Regional Council",
     "NSW",
-    26,
-    92,
-    8,
-    0
+    48,
+    83,
+    15,
+    2
    ],
    [
     "Bayside Council",
     "NSW",
-    744,
-    88,
-    10,
-    2
+    629,
+    92,
+    7,
+    1
    ],
    [
     "Bega Valley Shire Council",
     "NSW",
-    16,
-    94,
-    6,
-    0
+    26,
+    92,
+    4,
+    4
    ],
    [
     "Bellingen Shire Council",
     "NSW",
-    12,
-    75,
-    25,
+    5,
+    80,
+    20,
     0
    ],
    [
     "Berrigan Shire Council",
     "NSW",
-    14,
-    79,
-    21,
-    0
+    15,
+    67,
+    27,
+    7
    ],
    [
     "Blacktown City Council",
     "NSW",
-    2292,
-    91,
-    8,
+    2518,
+    80,
+    19,
     1
    ],
    [
     "Bland Shire Council",
     "NSW",
     null,
-    50,
-    50,
+    75,
+    25,
     0
    ],
    [
     "Blayney Shire Council",
     "NSW",
     null,
-    100,
     0,
+    100,
     0
    ],
    [
     "Blue Mountains City Council",
     "NSW",
-    69,
-    75,
-    25,
+    50,
+    98,
+    2,
     0
    ],
    [
     "Bogan Shire Council",
     "NSW",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Bourke Shire Council",
     "NSW",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
@@ -203,26 +203,26 @@
    [
     "Broken Hill City Council",
     "NSW",
-    6,
-    83,
-    17,
-    0
+    10,
+    80,
+    0,
+    20
    ],
    [
     "Burwood Council",
     "NSW",
-    101,
-    91,
-    8,
-    1
+    82,
+    88,
+    10,
+    2
    ],
    [
     "Byron Shire Council",
     "NSW",
-    88,
+    125,
     84,
-    15,
-    1
+    10,
+    6
    ],
    [
     "Cabonne Council",
@@ -235,17 +235,17 @@
    [
     "Camden Council",
     "NSW",
-    416,
-    77,
-    22,
+    279,
+    91,
+    8,
     1
    ],
    [
     "Campbelltown City Council",
     "NSW",
-    358,
-    94,
-    4,
+    387,
+    96,
+    3,
     1
    ],
    [
@@ -259,15 +259,15 @@
    [
     "Central Coast Council",
     "NSW",
-    381,
-    92,
-    7,
-    1
+    532,
+    77,
+    22,
+    2
    ],
    [
     "Central Darling Shire Council",
     "NSW",
-    6,
+    null,
     0,
     100,
     0
@@ -275,81 +275,81 @@
    [
     "Cessnock City Council",
     "NSW",
-    38,
-    97,
-    3,
+    62,
+    84,
+    16,
     0
    ],
    [
     "City of Canada Bay Council",
     "NSW",
-    332,
-    72,
-    28,
-    0
+    343,
+    75,
+    24,
+    1
    ],
    [
     "City of Canterbury-Bankstown",
     "NSW",
-    962,
-    99,
-    1,
-    0
+    1216,
+    93,
+    6,
+    2
    ],
    [
     "City of Coffs Harbour",
     "NSW",
-    92,
-    88,
-    7,
-    5
+    116,
+    76,
+    16,
+    8
    ],
    [
     "City of Parramatta Council",
     "NSW",
-    1807,
-    69,
-    29,
-    1
+    1526,
+    94,
+    5,
+    2
    ],
    [
     "City of Ryde",
     "NSW",
-    745,
-    81,
+    593,
+    80,
     19,
-    0
+    2
    ],
    [
     "City of Sydney",
     "NSW",
-    871,
+    868,
     79,
     19,
-    1
+    2
    ],
    [
     "City of Wagga Wagga",
     "NSW",
-    83,
-    95,
-    4,
+    108,
+    87,
+    12,
     1
    ],
    [
     "Clarence Valley Council",
     "NSW",
-    16,
-    100,
-    0,
+    17,
+    82,
+    18,
     0
    ],
    [
     "Cobar Shire Council",
     "NSW",
-    null,
-    67,
-    33,
+    5,
+    80,
+    20,
     0
    ],
    [
@@ -364,14 +364,14 @@
     "Coonamble Shire Council",
     "NSW",
     null,
-    67,
-    33,
+    50,
+    50,
     0
    ],
    [
     "Cootamundra-Gundagai Regional Council",
     "NSW",
-    null,
+    6,
     100,
     0,
     0
@@ -380,128 +380,128 @@
     "Cowra Shire Council",
     "NSW",
     null,
-    100,
-    0,
+    75,
+    25,
     0
    ],
    [
     "Cumberland Council",
     "NSW",
-    839,
+    478,
     94,
-    5,
-    1
+    4,
+    2
    ],
    [
     "Dubbo Regional Council",
     "NSW",
-    42,
-    90,
-    7,
-    2
-   ],
-   [
-    "Dungog Shire Council",
-    "NSW",
-    null,
-    33,
-    67,
-    0
-   ],
-   [
-    "Edward River Council",
-    "NSW",
-    14,
+    46,
     93,
     7,
     0
    ],
    [
+    "Dungog Shire Council",
+    "NSW",
+    5,
+    60,
+    40,
+    0
+   ],
+   [
+    "Edward River Council",
+    "NSW",
+    11,
+    91,
+    9,
+    0
+   ],
+   [
     "Eurobodalla Shire Council",
     "NSW",
-    25,
-    92,
-    8,
-    0
+    39,
+    82,
+    15,
+    3
    ],
    [
     "Fairfield City Council",
     "NSW",
-    1034,
-    94,
+    813,
+    93,
     5,
-    1
+    2
    ],
    [
     "Federation Council",
     "NSW",
-    null,
-    50,
-    50,
+    6,
+    83,
+    17,
     0
    ],
    [
     "Forbes Shire Council",
     "NSW",
     null,
-    100,
     0,
+    100,
     0
    ],
    [
     "Georges River Council",
     "NSW",
-    357,
-    92,
-    6,
+    283,
+    95,
+    4,
     1
    ],
    [
     "Gilgandra Shire Council",
     "NSW",
     null,
-    50,
-    50,
+    100,
+    0,
     0
    ],
    [
     "Glen Innes Severn Council",
     "NSW",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Goulburn Mulwaree Council",
     "NSW",
-    34,
-    79,
-    21,
+    40,
+    70,
+    30,
     0
    ],
    [
     "Greater Hume Council",
     "NSW",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Griffith City Council",
     "NSW",
-    39,
-    90,
-    10,
+    54,
+    80,
+    20,
     0
    ],
    [
     "Gunnedah Shire Council",
     "NSW",
-    9,
-    89,
-    11,
+    13,
+    62,
+    38,
     0
    ],
    [
@@ -515,71 +515,71 @@
    [
     "Hawkesbury City Council",
     "NSW",
-    125,
-    61,
-    38,
-    2
+    147,
+    59,
+    37,
+    4
    ],
    [
     "Hay Shire Council",
     "NSW",
     null,
-    100,
-    0,
+    75,
+    25,
     0
    ],
    [
     "Hilltops Council",
     "NSW",
-    15,
-    93,
-    7,
+    18,
+    78,
+    22,
     0
    ],
    [
     "Hornsby Shire Council",
     "NSW",
-    432,
-    94,
-    5,
+    444,
+    90,
+    9,
     1
    ],
    [
     "Hunter's Hill Council",
     "NSW",
-    15,
-    87,
-    13,
-    0
+    17,
+    88,
+    6,
+    6
    ],
    [
     "Inner West Council",
     "NSW",
-    503,
-    81,
-    18,
+    523,
+    77,
+    22,
     1
    ],
    [
     "Inverell Shire Council",
     "NSW",
-    7,
-    100,
+    0,
+    0,
     0,
     0
    ],
    [
     "Junee Shire Council",
     "NSW",
-    9,
-    56,
-    33,
-    11
+    null,
+    50,
+    50,
+    0
    ],
    [
     "Kempsey Shire Council",
     "NSW",
-    5,
+    15,
     100,
     0,
     0
@@ -587,55 +587,55 @@
    [
     "Kiama Municipal Council",
     "NSW",
-    11,
-    73,
-    18,
-    9
+    20,
+    75,
+    20,
+    5
    ],
    [
     "Ku-ring-gai Council",
     "NSW",
-    442,
-    93,
-    6,
+    470,
+    88,
+    10,
     1
    ],
    [
     "Kyogle Council",
     "NSW",
     null,
-    67,
     0,
+    67,
     33
    ],
    [
     "Lachlan Shire Council",
     "NSW",
-    14,
-    36,
-    64,
-    0
+    16,
+    25,
+    69,
+    6
    ],
    [
     "Lake Macquarie City Council",
     "NSW",
-    155,
-    88,
-    12,
+    134,
+    99,
+    1,
     1
    ],
    [
     "Lane Cove Council",
     "NSW",
-    156,
-    88,
+    137,
+    87,
     10,
-    1
+    3
    ],
    [
     "Leeton Shire Council",
     "NSW",
-    9,
+    5,
     100,
     0,
     0
@@ -643,25 +643,25 @@
    [
     "Lismore City Council",
     "NSW",
-    34,
-    74,
-    26,
-    0
+    50,
+    70,
+    28,
+    2
    ],
    [
     "Lithgow City Council",
     "NSW",
-    18,
-    94,
-    6,
+    24,
+    67,
+    33,
     0
    ],
    [
     "Liverpool City Council",
     "NSW",
-    1088,
-    75,
-    24,
+    1155,
+    82,
+    17,
     1
    ],
    [
@@ -683,23 +683,23 @@
    [
     "Maitland City Council",
     "NSW",
-    112,
-    94,
-    5,
+    194,
+    87,
+    12,
     1
    ],
    [
     "Mid Coast Council",
     "NSW",
-    63,
-    78,
-    22,
+    15,
+    100,
+    0,
     0
    ],
    [
     "Mid-Western Regional Council",
     "NSW",
-    6,
+    9,
     100,
     0,
     0
@@ -707,7 +707,7 @@
    [
     "Moree Plains Shire Council",
     "NSW",
-    5,
+    6,
     100,
     0,
     0
@@ -715,17 +715,17 @@
    [
     "Mosman Council",
     "NSW",
-    48,
-    92,
-    2,
-    6
+    73,
+    93,
+    3,
+    4
    ],
    [
     "Murray River Council",
     "NSW",
-    11,
-    82,
-    18,
+    12,
+    83,
+    17,
     0
    ],
    [
@@ -739,65 +739,65 @@
    [
     "Muswellbrook Shire Council",
     "NSW",
-    19,
-    95,
-    0,
-    5
+    28,
+    86,
+    11,
+    4
    ],
    [
     "Nambucca Valley Council",
     "NSW",
-    9,
-    78,
-    22,
+    14,
+    79,
+    21,
     0
    ],
    [
     "Narrabri Shire Council",
     "NSW",
     11,
-    64,
-    27,
+    55,
+    36,
     9
    ],
    [
     "Narrandera Shire Council",
     "NSW",
-    null,
-    67,
-    33,
+    5,
+    80,
+    20,
     0
    ],
    [
     "Narromine Shire Council",
     "NSW",
     null,
-    100,
     0,
+    100,
     0
    ],
    [
     "Newcastle City Council",
     "NSW",
-    154,
-    94,
-    5,
-    1
+    273,
+    93,
+    7,
+    0
    ],
    [
     "North Sydney Council",
     "NSW",
-    287,
-    89,
-    10,
+    240,
+    98,
+    2,
     1
    ],
    [
     "Northern Beaches Council",
     "NSW",
-    802,
-    82,
-    16,
+    630,
+    94,
+    4,
     2
    ],
    [
@@ -811,170 +811,170 @@
    [
     "Orange City Council",
     "NSW",
-    62,
-    85,
-    8,
-    6
+    88,
+    76,
+    19,
+    5
    ],
    [
     "Parkes Shire Council",
     "NSW",
-    19,
-    37,
-    63,
+    7,
+    100,
+    0,
     0
    ],
    [
     "Penrith City Council",
     "NSW",
-    606,
-    87,
-    12,
-    1
+    423,
+    96,
+    4,
+    0
    ],
    [
     "Port Macquarie-Hastings Council",
     "NSW",
-    80,
-    74,
-    21,
-    5
+    24,
+    96,
+    4,
+    0
    ],
    [
     "Port Stephens Council",
     "NSW",
-    83,
-    63,
-    37,
-    0
+    104,
+    54,
+    45,
+    1
    ],
    [
     "Queanbeyan-Palerang Regional Council",
     "NSW",
-    137,
-    59,
-    36,
-    4
+    171,
+    50,
+    42,
+    8
    ],
    [
     "Randwick City Council",
     "NSW",
-    610,
-    79,
-    20,
-    1
+    641,
+    72,
+    26,
+    2
    ],
    [
     "Richmond Valley Council",
     "NSW",
-    14,
-    93,
-    7,
+    12,
+    100,
+    0,
     0
    ],
    [
     "Shellharbour City Council",
     "NSW",
-    60,
-    90,
-    8,
+    116,
+    87,
+    11,
     2
    ],
    [
     "Shoalhaven City Council",
     "NSW",
-    85,
-    93,
-    7,
+    92,
+    97,
+    3,
     0
    ],
    [
     "Singleton Council",
     "NSW",
-    9,
-    100,
-    0,
+    18,
+    78,
+    22,
     0
    ],
    [
     "Snowy Monaro Regional Council",
     "NSW",
-    15,
-    100,
-    0,
+    18,
+    78,
+    22,
     0
    ],
    [
     "Snowy Valleys Council",
     "NSW",
-    12,
-    100,
-    0,
+    14,
+    57,
+    43,
     0
    ],
    [
     "Strathfield Council",
     "NSW",
-    320,
-    58,
-    38,
-    3
+    293,
+    62,
+    36,
+    2
    ],
    [
     "Sutherland Shire Council",
     "NSW",
-    352,
-    91,
-    8,
+    285,
+    93,
+    6,
     1
    ],
    [
     "Tamworth Regional Council",
     "NSW",
-    39,
-    95,
-    3,
-    3
+    63,
+    92,
+    6,
+    2
    ],
    [
     "Temora Shire Council",
     "NSW",
-    6,
-    100,
+    0,
+    0,
     0,
     0
    ],
    [
     "Tenterfield Shire Council",
     "NSW",
+    null,
+    50,
     0,
-    0,
-    0,
-    0
+    50
    ],
    [
     "The Hills Shire Council",
     "NSW",
-    819,
-    93,
-    6,
+    866,
+    91,
+    9,
     1
    ],
    [
     "Tweed Shire Council",
     "NSW",
-    178,
-    87,
-    8,
-    5
+    61,
+    98,
+    2,
+    0
    ],
    [
     "Upper Hunter Shire Council",
     "NSW",
-    16,
-    88,
-    6,
-    6
+    22,
+    77,
+    14,
+    9
    ],
    [
     "Upper Lachlan Shire Council",
@@ -987,9 +987,9 @@
    [
     "Uralla Shire Council",
     "NSW",
-    6,
-    83,
-    17,
+    9,
+    44,
+    56,
     0
    ],
    [
@@ -1011,7 +1011,7 @@
    [
     "Warren Shire Council",
     "NSW",
-    10,
+    null,
     100,
     0,
     0
@@ -1019,18 +1019,18 @@
    [
     "Warrumbungle Shire Council",
     "NSW",
-    7,
-    86,
-    14,
+    8,
+    75,
+    25,
     0
    ],
    [
     "Waverley Council",
     "NSW",
-    328,
-    79,
-    21,
-    0
+    438,
+    68,
+    31,
+    1
    ],
    [
     "Weddin Shire Council",
@@ -1043,138 +1043,138 @@
    [
     "Wentworth Shire Council",
     "NSW",
-    null,
-    100,
-    0,
+    5,
+    80,
+    20,
     0
    ],
    [
     "Willoughby City Council",
     "NSW",
-    332,
-    67,
-    32,
+    415,
+    61,
+    37,
     2
    ],
    [
     "Wingecarribee Shire Council",
     "NSW",
-    73,
-    77,
-    19,
-    4
+    57,
+    93,
+    7,
+    0
    ],
    [
     "Wollondilly Shire Council",
     "NSW",
-    84,
-    56,
-    38,
-    6
+    27,
+    89,
+    7,
+    4
    ],
    [
     "Wollongong City Council",
     "NSW",
-    146,
-    97,
-    3,
-    0
-   ],
-   [
-    "Woollahra Municipal Council",
-    "NSW",
-    143,
-    87,
-    13,
-    1
-   ],
-   [
-    "Yass Valley Council",
-    "NSW",
-    7,
-    86,
-    14,
-    0
-   ],
-   [
-    "Alpine Shire Council",
-    "VIC",
-    8,
-    75,
-    13,
-    13
-   ],
-   [
-    "Ararat Rural City Council",
-    "VIC",
-    9,
-    89,
-    11,
-    0
-   ],
-   [
-    "Banyule City Council",
-    "VIC",
-    195,
-    94,
-    4,
-    2
-   ],
-   [
-    "Bass Coast Shire Council",
-    "VIC",
-    45,
+    250,
     96,
     4,
     0
    ],
    [
+    "Woollahra Municipal Council",
+    "NSW",
+    125,
+    84,
+    14,
+    2
+   ],
+   [
+    "Yass Valley Council",
+    "NSW",
+    8,
+    88,
+    13,
+    0
+   ],
+   [
+    "Alpine Shire Council",
+    "VIC",
+    17,
+    88,
+    6,
+    6
+   ],
+   [
+    "Ararat Rural City Council",
+    "VIC",
+    15,
+    93,
+    7,
+    0
+   ],
+   [
+    "Banyule City Council",
+    "VIC",
+    274,
+    88,
+    11,
+    1
+   ],
+   [
+    "Bass Coast Shire Council",
+    "VIC",
+    59,
+    86,
+    10,
+    3
+   ],
+   [
     "Baw Baw Shire Council",
     "VIC",
-    81,
-    99,
-    1,
+    100,
+    90,
+    10,
     0
    ],
    [
     "Bayside City Council",
     "VIC",
-    206,
-    85,
-    11,
-    4
+    177,
+    92,
+    5,
+    3
    ],
    [
     "Benalla Rural City Council",
     "VIC",
-    29,
-    76,
-    24,
+    31,
+    35,
+    65,
     0
    ],
    [
     "Boroondara City Council",
     "VIC",
-    355,
-    90,
-    6,
-    5
+    380,
+    87,
+    9,
+    4
    ],
    [
     "Borough of Queenscliffe",
     "VIC",
     10,
-    100,
-    0,
+    90,
+    10,
     0
    ],
    [
     "Brimbank City Council",
     "VIC",
-    1418,
-    62,
-    36,
-    2
+    1129,
+    72,
+    27,
+    1
    ],
    [
     "Buloke Shire Council",
@@ -1187,151 +1187,151 @@
    [
     "Campaspe Shire Council",
     "VIC",
-    21,
-    100,
-    0,
+    27,
+    89,
+    11,
     0
    ],
    [
     "Cardinia Shire Council",
     "VIC",
-    391,
-    97,
-    2,
+    361,
+    92,
+    8,
     1
    ],
    [
     "Central Goldfields Shire Council",
     "VIC",
-    10,
-    40,
-    50,
-    10
+    14,
+    36,
+    57,
+    7
    ],
    [
     "City of Ballarat",
     "VIC",
-    201,
-    94,
-    5,
+    176,
+    98,
+    2,
     0
    ],
    [
     "City of Casey",
     "VIC",
-    2518,
-    96,
-    3,
-    1
+    1869,
+    95,
+    4,
+    0
    ],
    [
     "City of Greater Bendigo",
     "VIC",
-    99,
-    93,
-    7,
+    68,
+    96,
+    4,
     0
    ],
    [
     "City of Greater Dandenong",
     "VIC",
-    647,
-    96,
+    361,
+    97,
     2,
     1
    ],
    [
     "City of Greater Geelong",
     "VIC",
-    854,
-    86,
-    13,
-    1
+    645,
+    96,
+    4,
+    0
    ],
    [
     "City of Kingston",
     "VIC",
-    496,
-    84,
-    15,
-    2
-   ],
-   [
-    "City of Melbourne",
-    "VIC",
-    777,
-    96,
-    3,
-    1
-   ],
-   [
-    "Colac Otway Shire Council",
-    "VIC",
-    32,
-    91,
-    6,
-    3
-   ],
-   [
-    "Corangamite Shire Council",
-    "VIC",
-    26,
-    77,
-    23,
-    0
-   ],
-   [
-    "Darebin City Council",
-    "VIC",
-    243,
+    406,
     95,
     4,
     1
    ],
    [
+    "City of Melbourne",
+    "VIC",
+    791,
+    93,
+    6,
+    1
+   ],
+   [
+    "Colac Otway Shire Council",
+    "VIC",
+    37,
+    84,
+    14,
+    3
+   ],
+   [
+    "Corangamite Shire Council",
+    "VIC",
+    15,
+    93,
+    7,
+    0
+   ],
+   [
+    "Darebin City Council",
+    "VIC",
+    208,
+    99,
+    1,
+    0
+   ],
+   [
     "East Gippsland Shire Council",
     "VIC",
-    61,
-    92,
-    8,
-    0
+    79,
+    86,
+    13,
+    1
    ],
    [
     "Frankston City Council",
     "VIC",
-    272,
-    91,
-    7,
+    136,
+    92,
+    6,
     2
    ],
    [
     "Gannawarra Shire Council",
     "VIC",
-    0,
-    0,
-    0,
+    null,
+    67,
+    33,
     0
    ],
    [
     "Glen Eira City Council",
     "VIC",
-    416,
-    90,
-    8,
+    392,
+    92,
+    6,
     2
    ],
    [
     "Glenelg Shire Council",
     "VIC",
-    11,
-    100,
-    0,
+    18,
+    67,
+    33,
     0
    ],
    [
     "Golden Plains Shire Council",
     "VIC",
-    7,
+    15,
     100,
     0,
     0
@@ -1339,23 +1339,23 @@
    [
     "Greater Shepparton City Council",
     "VIC",
-    241,
-    95,
-    4,
-    1
+    194,
+    93,
+    7,
+    0
    ],
    [
     "Hepburn Shire Council",
     "VIC",
-    8,
-    75,
-    13,
-    13
+    16,
+    88,
+    6,
+    6
    ],
    [
     "Hindmarsh Shire Council",
     "VIC",
-    null,
+    9,
     100,
     0,
     0
@@ -1363,31 +1363,31 @@
    [
     "Hobsons Bay City Council",
     "VIC",
-    454,
-    56,
-    43,
-    0
+    291,
+    92,
+    6,
+    2
    ],
    [
     "Horsham Rural City Council",
     "VIC",
-    9,
-    89,
-    11,
-    0
+    14,
+    93,
+    0,
+    7
    ],
    [
     "Hume City Council",
     "VIC",
-    1133,
-    96,
-    4,
+    1457,
+    97,
+    3,
     0
    ],
    [
     "Indigo Shire Council",
     "VIC",
-    null,
+    5,
     100,
     0,
     0
@@ -1395,17 +1395,17 @@
    [
     "Knox City Council",
     "VIC",
-    469,
+    321,
     92,
-    6,
+    7,
     1
    ],
    [
     "Latrobe City Council",
     "VIC",
-    107,
-    90,
-    10,
+    127,
+    71,
+    29,
     0
    ],
    [
@@ -1419,17 +1419,17 @@
    [
     "Macedon Ranges Shire Council",
     "VIC",
-    18,
-    89,
+    33,
+    85,
     6,
-    6
+    9
    ],
    [
     "Manningham City Council",
     "VIC",
-    694,
-    78,
-    21,
+    610,
+    90,
+    8,
     1
    ],
    [
@@ -1443,111 +1443,111 @@
    [
     "Maribyrnong City Council",
     "VIC",
-    242,
-    90,
-    10,
+    159,
+    92,
+    7,
     1
    ],
    [
     "Maroondah City Council",
     "VIC",
-    335,
-    89,
-    10,
+    311,
+    90,
+    9,
     1
    ],
    [
     "Melton City Council",
     "VIC",
-    1491,
-    93,
-    6,
-    1
+    1925,
+    77,
+    21,
+    2
    ],
    [
     "Merri-bek City Council",
     "VIC",
-    252,
-    97,
+    190,
+    96,
     3,
-    0
+    1
    ],
    [
     "Mildura Rural City Council",
     "VIC",
-    172,
-    45,
-    51,
-    4
+    197,
+    37,
+    44,
+    20
    ],
    [
     "Mitchell Shire Council",
     "VIC",
-    180,
-    97,
-    3,
+    215,
+    76,
+    22,
     1
    ],
    [
     "Moira Shire Council",
     "VIC",
-    39,
-    95,
-    5,
-    0
+    49,
+    88,
+    8,
+    4
    ],
    [
     "Monash City Council",
     "VIC",
-    724,
+    681,
     93,
     6,
-    2
+    1
    ],
    [
     "Moonee Valley City Council",
     "VIC",
-    350,
-    92,
-    8,
+    244,
+    97,
+    3,
     0
    ],
    [
     "Moorabool Shire Council",
     "VIC",
-    49,
-    96,
-    4,
+    71,
+    97,
+    3,
     0
    ],
    [
     "Mornington Peninsula Shire Council",
     "VIC",
-    176,
-    96,
-    3,
+    240,
+    75,
+    24,
     1
    ],
    [
     "Mount Alexander Shire Council",
     "VIC",
-    14,
-    79,
-    14,
-    7
+    18,
+    61,
+    28,
+    11
    ],
    [
     "Moyne Shire Council",
     "VIC",
-    12,
-    92,
-    8,
+    18,
+    78,
+    22,
     0
    ],
    [
     "Murrindindi Shire Council",
     "VIC",
-    9,
+    10,
     100,
     0,
     0
@@ -1555,47 +1555,47 @@
    [
     "Nillumbik Shire Council",
     "VIC",
-    59,
-    93,
-    7,
-    0
+    83,
+    89,
+    10,
+    1
    ],
    [
     "Northern Grampians Shire Council",
     "VIC",
-    null,
-    75,
-    25,
+    8,
+    88,
+    13,
     0
    ],
    [
     "Port Phillip City Council",
     "VIC",
-    543,
-    72,
-    25,
-    3
+    305,
+    89,
+    10,
+    2
    ],
    [
     "Pyrenees Shire Council",
     "VIC",
-    null,
-    100,
-    0,
+    5,
+    80,
+    20,
     0
    ],
    [
     "South Gippsland Shire Council",
     "VIC",
-    15,
-    100,
-    0,
+    23,
+    96,
+    4,
     0
    ],
    [
     "Southern Grampians Shire Council",
     "VIC",
-    5,
+    7,
     100,
     0,
     0
@@ -1603,47 +1603,47 @@
    [
     "Stonnington City Council",
     "VIC",
-    463,
-    72,
-    28,
-    1
+    558,
+    59,
+    39,
+    2
    ],
    [
     "Strathbogie Shire Council",
     "VIC",
-    19,
-    100,
-    0,
+    23,
+    35,
+    65,
     0
    ],
    [
     "Surf Coast Shire Council",
     "VIC",
-    56,
-    52,
-    45,
-    4
+    40,
+    70,
+    30,
+    0
    ],
    [
     "Swan Hill Rural City Council",
     "VIC",
-    13,
-    92,
-    8,
+    18,
+    94,
+    6,
     0
    ],
    [
     "Towong Shire Council",
     "VIC",
-    null,
-    50,
-    50,
+    0,
+    0,
+    0,
     0
    ],
    [
     "Wangaratta Rural City Council",
     "VIC",
-    21,
+    13,
     100,
     0,
     0
@@ -1651,18 +1651,18 @@
    [
     "Warrnambool City Council",
     "VIC",
-    33,
-    91,
-    9,
+    44,
+    86,
+    14,
     0
    ],
    [
     "Wellington Shire Council",
     "VIC",
-    28,
-    93,
-    4,
-    4
+    43,
+    88,
+    9,
+    2
    ],
    [
     "West Wimmera Shire Council",
@@ -1675,50 +1675,50 @@
    [
     "Whitehorse City Council",
     "VIC",
-    758,
-    84,
-    14,
+    600,
+    90,
+    8,
     2
    ],
    [
     "Whittlesea City Council",
     "VIC",
-    1157,
-    95,
-    5,
-    1
+    820,
+    93,
+    7,
+    0
    ],
    [
     "Wodonga City Council",
     "VIC",
-    38,
-    89,
-    11,
+    60,
+    80,
+    20,
     0
    ],
    [
     "Wyndham City Council",
     "VIC",
-    1044,
-    97,
-    3,
-    0
+    1998,
+    94,
+    5,
+    1
    ],
    [
     "Yarra City Council",
     "VIC",
-    398,
-    60,
-    38,
-    3
+    480,
+    51,
+    45,
+    4
    ],
    [
     "Yarra Ranges Shire Council",
     "VIC",
-    194,
-    95,
+    200,
+    97,
     3,
-    2
+    1
    ],
    [
     "Yarriambiack Shire Council",
@@ -1739,7 +1739,7 @@
    [
     "Balonne Shire Council",
     "QLD",
-    null,
+    5,
     100,
     0,
     0
@@ -1747,16 +1747,16 @@
    [
     "Banana Shire Council",
     "QLD",
-    7,
-    86,
+    14,
+    93,
     0,
-    14
+    7
    ],
    [
     "Barcaldine Regional Council",
     "QLD",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
@@ -1772,8 +1772,8 @@
     "Blackall-Tambo Regional Council",
     "QLD",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
@@ -1787,10 +1787,10 @@
    [
     "Brisbane City Council",
     "QLD",
-    3589,
-    88,
-    7,
-    5
+    2645,
+    91,
+    6,
+    3
    ],
    [
     "Bulloo Shire Council",
@@ -1803,17 +1803,17 @@
    [
     "Bundaberg Regional Council",
     "QLD",
-    109,
-    86,
+    74,
+    88,
     11,
-    3
+    1
    ],
    [
     "Burdekin Shire Council",
     "QLD",
-    10,
-    90,
-    10,
+    null,
+    100,
+    0,
     0
    ],
    [
@@ -1827,42 +1827,42 @@
    [
     "Cairns Regional Council",
     "QLD",
-    270,
-    91,
-    6,
-    2
+    233,
+    94,
+    5,
+    1
    ],
    [
     "Carpentaria Shire Council",
     "QLD",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Cassowary Coast Regional Council",
     "QLD",
-    23,
-    57,
-    39,
-    4
+    32,
+    56,
+    41,
+    3
    ],
    [
     "Central Highlands Regional Council",
     "QLD",
-    18,
-    72,
-    6,
-    22
+    11,
+    91,
+    9,
+    0
    ],
    [
     "Charters Towers Regional Council",
     "QLD",
     null,
-    50,
-    25,
-    25
+    100,
+    0,
+    0
    ],
    [
     "Cherbourg Aboriginal Shire Council",
@@ -1875,10 +1875,10 @@
    [
     "City of Gold Coast",
     "QLD",
-    2062,
-    74,
-    20,
-    7
+    1377,
+    91,
+    6,
+    2
    ],
    [
     "Cloncurry Shire Council",
@@ -1892,8 +1892,8 @@
     "Cook Shire Council",
     "QLD",
     null,
-    100,
-    0,
+    75,
+    25,
     0
    ],
    [
@@ -1923,9 +1923,9 @@
    [
     "Douglas Shire Council",
     "QLD",
-    21,
-    95,
-    5,
+    24,
+    83,
+    17,
     0
    ],
    [
@@ -1947,34 +1947,34 @@
    [
     "Fraser Coast Regional Council",
     "QLD",
-    112,
-    86,
-    12,
+    69,
+    84,
+    13,
     3
    ],
    [
     "Gladstone Regional Council",
     "QLD",
-    116,
-    44,
-    53,
-    3
+    51,
+    76,
+    22,
+    2
    ],
    [
     "Goondiwindi Regional Council",
     "QLD",
-    23,
-    83,
+    15,
+    87,
     13,
-    4
+    0
    ],
    [
     "Gympie Regional Council",
     "QLD",
-    31,
-    77,
-    19,
-    3
+    51,
+    73,
+    24,
+    4
    ],
    [
     "Hinchinbrook Shire Council",
@@ -1987,26 +1987,26 @@
    [
     "Hope Vale Aboriginal Shire Council",
     "QLD",
-    null,
-    50,
-    50,
+    0,
+    0,
+    0,
     0
    ],
    [
     "Ipswich City Council",
     "QLD",
-    993,
-    87,
-    11,
+    753,
+    92,
+    7,
     2
    ],
    [
     "Isaac Regional Council",
     "QLD",
-    null,
-    100,
-    0,
-    0
+    6,
+    67,
+    17,
+    17
    ],
    [
     "Kowanyama Aboriginal Shire Council",
@@ -2019,9 +2019,9 @@
    [
     "Livingstone Shire Council",
     "QLD",
-    19,
-    100,
-    0,
+    29,
+    97,
+    3,
     0
    ],
    [
@@ -2035,34 +2035,34 @@
    [
     "Lockyer Valley Regional Council",
     "QLD",
-    88,
-    74,
-    25,
-    1
+    51,
+    100,
+    0,
+    0
    ],
    [
     "Logan City Council",
     "QLD",
-    1526,
-    87,
-    9,
-    4
+    1129,
+    92,
+    6,
+    2
    ],
    [
     "Longreach Regional Council",
     "QLD",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Mackay Regional Council",
     "QLD",
-    144,
-    91,
+    118,
+    89,
     8,
-    1
+    3
    ],
    [
     "Mapoon Aboriginal Shire Council",
@@ -2075,17 +2075,17 @@
    [
     "Maranoa Regional Council",
     "QLD",
-    26,
-    65,
-    27,
-    8
+    15,
+    80,
+    20,
+    0
    ],
    [
     "Mareeba Shire Council",
     "QLD",
-    21,
-    67,
-    33,
+    10,
+    100,
+    0,
     0
    ],
    [
@@ -2099,33 +2099,33 @@
    [
     "Moreton Bay Regional Council",
     "QLD",
-    2045,
-    55,
-    38,
-    6
+    1497,
+    75,
+    20,
+    5
    ],
    [
     "Mornington Shire Council",
     "QLD",
     null,
-    75,
-    25,
+    100,
+    0,
     0
    ],
    [
     "Mount Isa City Council",
     "QLD",
-    44,
-    75,
-    14,
-    11
+    48,
+    58,
+    27,
+    15
    ],
    [
     "Murweh Shire Council",
     "QLD",
-    null,
-    100,
-    0,
+    5,
+    80,
+    20,
     0
    ],
    [
@@ -2139,18 +2139,18 @@
    [
     "Noosa Council",
     "QLD",
-    128,
-    62,
-    29,
-    9
+    87,
+    90,
+    8,
+    2
    ],
    [
     "North Burnett Regional Council",
     "QLD",
     null,
     25,
-    50,
-    25
+    75,
+    0
    ],
    [
     "Northern Peninsula Area Regional Council",
@@ -2164,8 +2164,8 @@
     "Palm Island Aboriginal Shire Council",
     "QLD",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
@@ -2195,10 +2195,10 @@
    [
     "Redland City Council",
     "QLD",
-    287,
-    88,
-    9,
-    3
+    231,
+    95,
+    3,
+    2
    ],
    [
     "Richmond Shire Council",
@@ -2211,65 +2211,65 @@
    [
     "Rockhampton Regional Council",
     "QLD",
-    96,
-    93,
-    5,
+    121,
+    92,
+    7,
     2
    ],
    [
     "Scenic Rim Regional Council",
     "QLD",
-    38,
-    87,
-    11,
-    3
+    48,
+    69,
+    31,
+    0
    ],
    [
     "Somerset Regional Council",
     "QLD",
-    28,
-    96,
-    4,
-    0
+    34,
+    88,
+    9,
+    3
    ],
    [
     "South Burnett Regional Council",
     "QLD",
-    34,
-    85,
-    15,
+    30,
+    73,
+    27,
     0
    ],
    [
     "Southern Downs Regional Council",
     "QLD",
-    32,
-    84,
-    13,
+    37,
+    76,
+    22,
     3
    ],
    [
     "Sunshine Coast Regional Council",
     "QLD",
-    577,
-    86,
-    11,
+    396,
+    88,
+    8,
     3
    ],
    [
     "Tablelands Regional Council",
     "QLD",
+    8,
+    88,
     13,
-    100,
-    0,
     0
    ],
    [
     "Toowoomba Regional Council",
     "QLD",
-    319,
-    94,
-    5,
+    231,
+    95,
+    3,
     2
    ],
    [
@@ -2291,26 +2291,26 @@
    [
     "Townsville City Council",
     "QLD",
-    151,
+    206,
     89,
-    8,
-    3
+    7,
+    4
    ],
    [
     "Western Downs Regional Council",
     "QLD",
-    38,
-    66,
-    24,
+    45,
+    56,
+    33,
     11
    ],
    [
     "Whitsunday Regional Council",
     "QLD",
-    52,
-    79,
-    19,
-    2
+    31,
+    84,
+    16,
+    0
    ],
    [
     "Winton Shire Council",
@@ -2347,234 +2347,234 @@
    [
     "City of Albany",
     "WA",
-    34,
-    71,
-    26,
-    3
+    20,
+    90,
+    10,
+    0
    ],
    [
     "City of Armadale",
     "WA",
-    640,
+    656,
     82,
-    17,
+    18,
     1
    ],
    [
     "City of Bayswater",
     "WA",
-    437,
-    64,
-    25,
-    10
+    395,
+    70,
+    26,
+    4
    ],
    [
     "City of Belmont",
     "WA",
-    421,
-    53,
-    43,
-    4
+    374,
+    59,
+    41,
+    1
    ],
    [
     "City of Bunbury",
     "WA",
+    79,
+    78,
+    20,
+    1
+   ],
+   [
+    "City of Busselton",
+    "WA",
+    63,
+    89,
+    8,
+    3
+   ],
+   [
+    "City of Canning",
+    "WA",
+    799,
+    61,
+    37,
+    2
+   ],
+   [
+    "City of Cockburn",
+    "WA",
+    568,
+    76,
+    22,
+    1
+   ],
+   [
+    "City of Fremantle",
+    "WA",
+    138,
     53,
+    41,
+    6
+   ],
+   [
+    "City of Gosnells",
+    "WA",
+    658,
+    87,
+    11,
+    2
+   ],
+   [
+    "City of Greater Geraldton",
+    "WA",
+    55,
     89,
     11,
     0
    ],
    [
-    "City of Busselton",
-    "WA",
-    49,
-    90,
-    8,
-    2
-   ],
-   [
-    "City of Canning",
-    "WA",
-    850,
-    61,
-    38,
-    1
-   ],
-   [
-    "City of Cockburn",
-    "WA",
-    696,
-    66,
-    32,
-    2
-   ],
-   [
-    "City of Fremantle",
-    "WA",
-    118,
-    69,
-    28,
-    3
-   ],
-   [
-    "City of Gosnells",
-    "WA",
-    950,
-    71,
-    28,
-    1
-   ],
-   [
-    "City of Greater Geraldton",
-    "WA",
-    56,
-    86,
-    13,
-    2
-   ],
-   [
     "City of Joondalup",
     "WA",
-    623,
-    59,
-    40,
-    1
+    761,
+    52,
+    45,
+    3
    ],
    [
     "City of Kalamunda",
     "WA",
-    146,
-    96,
-    1,
-    3
+    172,
+    92,
+    5,
+    2
    ],
    [
     "City of Kalgoorlie-Boulder",
     "WA",
-    50,
-    94,
-    6,
+    79,
+    91,
+    9,
     0
    ],
    [
     "City of Karratha",
     "WA",
-    101,
-    64,
-    34,
-    2
+    117,
+    46,
+    50,
+    4
    ],
    [
     "City of Kwinana",
     "WA",
-    411,
-    71,
+    449,
+    74,
     24,
-    5
+    2
    ],
    [
     "City of Mandurah",
     "WA",
-    446,
-    58,
-    35,
-    7
+    381,
+    71,
+    28,
+    1
    ],
    [
     "City of Melville",
     "WA",
-    361,
-    79,
-    18,
-    3
-   ],
-   [
-    "City of Nedlands",
-    "WA",
-    72,
-    65,
-    31,
-    4
-   ],
-   [
-    "City of Perth",
-    "WA",
-    274,
-    59,
-    38,
-    2
-   ],
-   [
-    "City of Rockingham",
-    "WA",
-    624,
-    76,
-    23,
-    1
-   ],
-   [
-    "City of South Perth",
-    "WA",
-    234,
-    62,
-    36,
-    2
-   ],
-   [
-    "City of Stirling",
-    "WA",
-    1277,
-    73,
-    26,
-    1
-   ],
-   [
-    "City of Subiaco",
-    "WA",
-    109,
-    58,
+    447,
+    57,
     37,
     6
    ],
    [
-    "City of Swan",
+    "City of Nedlands",
     "WA",
-    1117,
+    86,
+    52,
+    41,
+    7
+   ],
+   [
+    "City of Perth",
+    "WA",
+    223,
     74,
-    25,
-    1
+    26,
+    0
    ],
    [
-    "City of Vincent",
+    "City of Rockingham",
     "WA",
-    230,
-    57,
-    38,
-    5
-   ],
-   [
-    "City of Wanneroo",
-    "WA",
-    1271,
-    71,
+    667,
+    73,
     26,
     2
    ],
    [
+    "City of South Perth",
+    "WA",
+    272,
+    52,
+    42,
+    6
+   ],
+   [
+    "City of Stirling",
+    "WA",
+    1392,
+    63,
+    35,
+    2
+   ],
+   [
+    "City of Subiaco",
+    "WA",
+    88,
+    63,
+    36,
+    1
+   ],
+   [
+    "City of Swan",
+    "WA",
+    1277,
+    63,
+    36,
+    2
+   ],
+   [
+    "City of Vincent",
+    "WA",
+    224,
+    56,
+    36,
+    8
+   ],
+   [
+    "City of Wanneroo",
+    "WA",
+    1442,
+    66,
+    30,
+    3
+   ],
+   [
     "Shire of Ashburton",
     "WA",
-    18,
-    94,
-    6,
+    14,
+    93,
+    7,
     0
    ],
    [
     "Shire of Augusta-Margaret River",
     "WA",
-    46,
-    76,
-    13,
-    11
+    34,
+    82,
+    18,
+    0
    ],
    [
     "Shire of Beverley",
@@ -2596,16 +2596,16 @@
     "Shire of Boyup Brook",
     "WA",
     null,
-    50,
-    50,
+    100,
+    0,
     0
    ],
    [
     "Shire of Bridgetown-Greenbushes",
     "WA",
-    null,
-    75,
-    25,
+    5,
+    80,
+    20,
     0
    ],
    [
@@ -2619,10 +2619,10 @@
    [
     "Shire of Broome",
     "WA",
-    21,
-    86,
-    10,
-    5
+    25,
+    88,
+    8,
+    4
    ],
    [
     "Shire of Broomehill-Tambellup",
@@ -2643,10 +2643,10 @@
    [
     "Shire of Capel",
     "WA",
-    37,
-    89,
-    11,
-    0
+    65,
+    82,
+    17,
+    2
    ],
    [
     "Shire of Carnamah",
@@ -2659,32 +2659,32 @@
    [
     "Shire of Carnarvon",
     "WA",
-    11,
-    64,
-    36,
+    null,
+    100,
+    0,
     0
    ],
    [
     "Shire of Chapman Valley",
     "WA",
     null,
-    67,
-    33,
+    75,
+    25,
     0
    ],
    [
     "Shire of Chittering",
     "WA",
-    20,
-    90,
-    10,
+    25,
+    84,
+    16,
     0
    ],
    [
     "Shire of Christmas Island",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -2699,9 +2699,9 @@
    [
     "Shire of Collie",
     "WA",
-    7,
-    14,
-    86,
+    5,
+    60,
+    40,
     0
    ],
    [
@@ -2716,8 +2716,8 @@
     "Shire of Coorow",
     "WA",
     null,
-    50,
-    50,
+    0,
+    100,
     0
    ],
    [
@@ -2731,8 +2731,8 @@
    [
     "Shire of Cranbrook",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -2763,7 +2763,7 @@
    [
     "Shire of Dalwallinu",
     "WA",
-    5,
+    13,
     100,
     0,
     0
@@ -2771,18 +2771,18 @@
    [
     "Shire of Dandaragan",
     "WA",
-    0,
-    0,
+    5,
+    100,
     0,
     0
    ],
    [
     "Shire of Dardanup",
     "WA",
-    8,
-    63,
-    25,
-    13
+    13,
+    69,
+    23,
+    8
    ],
    [
     "Shire of Denmark",
@@ -2796,8 +2796,8 @@
     "Shire of Derby / West Kimberley",
     "WA",
     5,
-    60,
     40,
+    60,
     0
    ],
    [
@@ -2812,8 +2812,8 @@
     "Shire of Dowerin",
     "WA",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ],
    [
@@ -2835,31 +2835,31 @@
    [
     "Shire of East Pilbara",
     "WA",
-    22,
-    95,
-    5,
+    23,
+    57,
+    43,
     0
    ],
    [
     "Shire of Esperance",
     "WA",
-    9,
-    100,
-    0,
+    18,
+    89,
+    11,
     0
    ],
    [
     "Shire of Exmouth",
     "WA",
-    5,
-    60,
-    20,
-    20
+    6,
+    67,
+    17,
+    17
    ],
    [
     "Shire of Gingin",
     "WA",
-    13,
+    15,
     100,
     0,
     0
@@ -2869,8 +2869,8 @@
     "WA",
     null,
     25,
-    75,
-    0
+    25,
+    50
    ],
    [
     "Shire of Goomalling",
@@ -2884,24 +2884,24 @@
     "Shire of Halls Creek",
     "WA",
     null,
-    100,
+    67,
     0,
-    0
+    33
    ],
    [
     "Shire of Harvey",
     "WA",
-    74,
-    65,
-    32,
-    3
+    43,
+    81,
+    19,
+    0
    ],
    [
     "Shire of Irwin",
     "WA",
-    null,
-    50,
-    50,
+    5,
+    100,
+    0,
     0
    ],
    [
@@ -2941,14 +2941,14 @@
     "WA",
     null,
     33,
-    67,
-    0
+    33,
+    33
    ],
    [
     "Shire of Kondinin",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -2957,22 +2957,22 @@
     "WA",
     null,
     0,
-    33,
-    67
+    100,
+    0
    ],
    [
     "Shire of Kulin",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Shire of Lake Grace",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -2995,9 +2995,9 @@
    [
     "Shire of Manjimup",
     "WA",
-    9,
-    89,
     11,
+    45,
+    55,
     0
    ],
    [
@@ -3020,23 +3020,23 @@
     "Shire of Merredin",
     "WA",
     null,
-    0,
     100,
+    0,
     0
    ],
    [
     "Shire of Mingenew",
     "WA",
-    null,
     0,
     0,
-    100
+    0,
+    0
    ],
    [
     "Shire of Moora",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -3075,9 +3075,9 @@
    [
     "Shire of Mundaring",
     "WA",
-    48,
-    92,
-    6,
+    61,
+    89,
+    10,
     2
    ],
    [
@@ -3091,17 +3091,17 @@
    [
     "Shire of Murray",
     "WA",
-    27,
-    96,
-    0,
-    4
+    39,
+    85,
+    10,
+    5
    ],
    [
     "Shire of Nannup",
     "WA",
     null,
-    33,
-    67,
+    100,
+    0,
     0
    ],
    [
@@ -3115,9 +3115,9 @@
    [
     "Shire of Narrogin",
     "WA",
-    null,
-    100,
-    0,
+    9,
+    89,
+    11,
     0
    ],
    [
@@ -3131,7 +3131,7 @@
    [
     "Shire of Northam",
     "WA",
-    5,
+    8,
     100,
     0,
     0
@@ -3139,10 +3139,10 @@
    [
     "Shire of Northampton",
     "WA",
-    5,
-    80,
-    0,
-    20
+    7,
+    71,
+    14,
+    14
    ],
    [
     "Shire of Nungarin",
@@ -3156,8 +3156,8 @@
     "Shire of Peppermint Grove",
     "WA",
     null,
-    100,
-    0,
+    67,
+    33,
     0
    ],
    [
@@ -3180,16 +3180,16 @@
     "Shire of Plantagenet",
     "WA",
     5,
-    100,
-    0,
+    80,
+    20,
     0
    ],
    [
     "Shire of Quairading",
     "WA",
     null,
-    50,
-    50,
+    100,
+    0,
     0
    ],
    [
@@ -3211,18 +3211,18 @@
    [
     "Shire of Serpentine Jarrahdale",
     "WA",
-    231,
-    52,
-    43,
-    4
+    216,
+    56,
+    39,
+    5
    ],
    [
     "Shire of Shark Bay",
     "WA",
-    7,
-    29,
-    43,
-    29
+    8,
+    25,
+    50,
+    25
    ],
    [
     "Shire of Tammin",
@@ -3235,17 +3235,17 @@
    [
     "Shire of Three Springs",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Shire of Toodyay",
     "WA",
-    6,
-    100,
-    0,
+    11,
+    55,
+    45,
     0
    ],
    [
@@ -3275,9 +3275,9 @@
    [
     "Shire of Wagin",
     "WA",
-    9,
-    22,
-    78,
+    0,
+    0,
+    0,
     0
    ],
    [
@@ -3291,8 +3291,8 @@
    [
     "Shire of Waroona",
     "WA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
@@ -3308,8 +3308,8 @@
     "Shire of Westonia",
     "WA",
     null,
-    100,
     0,
+    100,
     0
    ],
    [
@@ -3363,10 +3363,10 @@
    [
     "Shire of Wyndham-East Kimberley",
     "WA",
-    10,
-    60,
-    20,
-    20
+    14,
+    64,
+    21,
+    14
    ],
    [
     "Shire of Yalgoo",
@@ -3387,7 +3387,7 @@
    [
     "Shire of York",
     "WA",
-    9,
+    null,
     100,
     0,
     0
@@ -3395,89 +3395,89 @@
    [
     "Town of Bassendean",
     "WA",
-    67,
-    52,
-    45,
-    3
+    74,
+    46,
+    46,
+    8
    ],
    [
     "Town of Cambridge",
     "WA",
-    104,
-    60,
-    35,
-    6
+    85,
+    68,
+    28,
+    4
    ],
    [
     "Town of Claremont",
     "WA",
-    35,
-    77,
-    20,
-    3
+    44,
+    73,
+    23,
+    5
    ],
    [
     "Town of Cottesloe",
     "WA",
-    16,
-    88,
-    6,
+    17,
+    82,
+    12,
     6
    ],
    [
     "Town of East Fremantle",
     "WA",
-    15,
-    100,
-    0,
+    22,
+    82,
+    18,
     0
    ],
    [
     "Town of Mosman Park",
     "WA",
-    30,
-    93,
-    0,
-    7
+    34,
+    74,
+    21,
+    6
    ],
    [
     "Town of Port Hedland",
     "WA",
-    47,
-    83,
+    59,
+    78,
     17,
-    0
+    5
    ],
    [
     "Town of Victoria Park",
     "WA",
-    240,
-    63,
-    34,
-    4
+    227,
+    66,
+    29,
+    6
    ],
    [
     "Adelaide Hills Council",
     "SA",
-    37,
-    70,
+    50,
+    72,
     24,
-    5
+    4
    ],
    [
     "Adelaide Plains Council",
     "SA",
-    16,
-    81,
-    0,
-    19
+    21,
+    76,
+    10,
+    14
    ],
    [
     "Alexandrina Council",
     "SA",
-    26,
-    100,
-    0,
+    33,
+    91,
+    9,
     0
    ],
    [
@@ -3491,105 +3491,105 @@
    [
     "Berri Barmera Council",
     "SA",
-    8,
-    63,
-    38,
+    10,
+    70,
+    30,
     0
    ],
    [
     "Campbelltown City Council - SA",
     "SA",
-    301,
-    83,
-    17,
+    384,
+    71,
+    28,
     1
    ],
    [
     "City of Adelaide",
     "SA",
-    117,
-    92,
-    7,
+    86,
+    94,
+    5,
     1
    ],
    [
     "City of Burnside",
     "SA",
-    277,
-    57,
-    39,
-    4
+    231,
+    69,
+    29,
+    1
    ],
    [
     "City of Charles Sturt",
     "SA",
-    519,
-    69,
-    30,
+    315,
+    75,
+    24,
     1
    ],
    [
     "City of Holdfast Bay",
     "SA",
-    74,
-    88,
-    12,
-    0
+    92,
+    64,
+    34,
+    2
    ],
    [
     "City of Marion",
     "SA",
-    436,
-    84,
-    15,
+    536,
+    68,
+    30,
     1
    ],
    [
     "City of Mitcham",
     "SA",
-    165,
-    77,
-    22,
-    1
+    148,
+    59,
+    39,
+    3
    ],
    [
     "City of Mount Gambier",
     "SA",
-    37,
-    51,
-    46,
-    3
+    24,
+    75,
+    25,
+    0
    ],
    [
     "City of Norwood Payneham and St Peters",
     "SA",
-    153,
-    89,
-    11,
+    140,
+    68,
+    32,
     0
    ],
    [
     "City of Onkaparinga",
     "SA",
-    315,
-    95,
-    4,
-    1
+    259,
+    67,
+    31,
+    2
    ],
    [
     "City of Playford",
     "SA",
-    593,
-    80,
-    19,
-    2
+    376,
+    79,
+    18,
+    3
    ],
    [
     "City of Port Adelaide Enfield",
     "SA",
-    707,
-    82,
-    17,
+    623,
+    87,
+    13,
     1
    ],
    [
@@ -3603,55 +3603,55 @@
    [
     "City of Prospect",
     "SA",
-    52,
-    90,
-    10,
-    0
+    75,
+    84,
+    15,
+    1
    ],
    [
     "City of Salisbury",
     "SA",
-    850,
-    76,
-    24,
-    0
+    435,
+    93,
+    6,
+    1
    ],
    [
     "City of Tea Tree Gully",
     "SA",
-    326,
-    74,
-    25,
-    1
+    312,
+    54,
+    44,
+    2
    ],
    [
     "City of Unley",
     "SA",
-    135,
-    61,
-    37,
-    1
+    112,
+    80,
+    18,
+    2
    ],
    [
     "City of Victor Harbor",
     "SA",
-    8,
-    88,
-    13,
+    12,
+    83,
+    17,
     0
    ],
    [
     "City of West Torrens",
     "SA",
-    296,
-    82,
-    18,
-    0
+    197,
+    85,
+    15,
+    1
    ],
    [
     "City of Whyalla",
     "SA",
-    null,
+    11,
     100,
     0,
     0
@@ -3667,7 +3667,7 @@
    [
     "Coorong District Council",
     "SA",
-    null,
+    5,
     100,
     0,
     0
@@ -3675,7 +3675,7 @@
    [
     "Copper Coast Council",
     "SA",
-    null,
+    7,
     100,
     0,
     0
@@ -3699,9 +3699,9 @@
    [
     "District Council of Coober Pedy",
     "SA",
-    6,
-    100,
-    0,
+    7,
+    57,
+    43,
     0
    ],
    [
@@ -3740,8 +3740,8 @@
     "District Council of Loxton Waikerie",
     "SA",
     null,
-    100,
-    0,
+    33,
+    67,
     0
    ],
    [
@@ -3764,8 +3764,8 @@
     "District Council of Peterborough",
     "SA",
     null,
-    0,
-    100,
+    50,
+    50,
     0
    ],
    [
@@ -3780,8 +3780,8 @@
     "District Council of Streaky Bay",
     "SA",
     null,
-    100,
     0,
+    100,
     0
    ],
    [
@@ -3795,15 +3795,15 @@
    [
     "District Council of Yankalilla",
     "SA",
-    11,
-    45,
-    55,
+    13,
+    46,
+    54,
     0
    ],
    [
     "Kangaroo Island Council",
     "SA",
-    12,
+    13,
     92,
     8,
     0
@@ -3811,47 +3811,47 @@
    [
     "Kingston District Council",
     "SA",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Light Regional Council",
     "SA",
-    14,
-    93,
-    7,
+    19,
+    84,
+    16,
     0
    ],
    [
     "Lower Eyre Council",
     "SA",
     7,
-    71,
-    14,
+    57,
+    29,
     14
    ],
    [
     "Mid Murray Council",
     "SA",
-    0,
-    0,
-    0,
+    7,
+    43,
+    57,
     0
    ],
    [
     "Mount Barker District Council",
     "SA",
-    64,
-    100,
-    0,
+    98,
+    94,
+    6,
     0
    ],
    [
     "Naracoorte Lucindale Council",
     "SA",
-    16,
+    null,
     100,
     0,
     0
@@ -3860,8 +3860,8 @@
     "Northern Areas Council",
     "SA",
     null,
-    75,
-    25,
+    100,
+    0,
     0
    ],
    [
@@ -3875,7 +3875,7 @@
    [
     "Port Pirie Regional Council",
     "SA",
-    null,
+    6,
     100,
     0,
     0
@@ -3891,7 +3891,7 @@
    [
     "Renmark Paringa Council",
     "SA",
-    null,
+    5,
     100,
     0,
     0
@@ -3899,25 +3899,25 @@
    [
     "Roxby Council",
     "SA",
-    17,
-    71,
-    29,
+    0,
+    0,
+    0,
     0
    ],
    [
     "Southern Limestone Coast Council",
     "SA",
-    null,
-    100,
-    0,
+    5,
+    80,
+    20,
     0
    ],
    [
     "Southern Mallee District Council",
     "SA",
     6,
-    100,
-    0,
+    83,
+    17,
     0
    ],
    [
@@ -3931,9 +3931,9 @@
    [
     "The Barossa Council",
     "SA",
-    13,
-    85,
-    15,
+    19,
+    84,
+    16,
     0
    ],
    [
@@ -3947,31 +3947,31 @@
    [
     "The Rural City of Murray Bridge",
     "SA",
-    16,
-    94,
-    6,
+    23,
+    87,
+    13,
     0
    ],
    [
     "Town of Gawler",
     "SA",
-    11,
-    100,
-    0,
+    18,
+    94,
+    6,
     0
    ],
    [
     "Town of Walkerville",
     "SA",
-    11,
-    82,
-    18,
-    0
+    16,
+    75,
+    19,
+    6
    ],
    [
     "Wakefield Regional Council",
     "SA",
-    8,
+    9,
     100,
     0,
     0
@@ -3979,7 +3979,7 @@
    [
     "Wattle Range Council",
     "SA",
-    null,
+    5,
     100,
     0,
     0
@@ -4003,7 +4003,7 @@
    [
     "Break O'Day Council",
     "TAS",
-    7,
+    9,
     100,
     0,
     0
@@ -4011,39 +4011,39 @@
    [
     "Brighton Council",
     "TAS",
-    14,
-    50,
-    43,
-    7
+    30,
+    63,
+    27,
+    10
    ],
    [
     "Burnie City Council",
     "TAS",
-    24,
-    100,
-    0,
+    40,
+    88,
+    13,
     0
    ],
    [
     "Central Coast Council - TAS",
     "TAS",
-    7,
-    100,
-    0,
+    12,
+    67,
+    33,
     0
    ],
    [
     "Central Highlands Council",
     "TAS",
     null,
-    50,
-    50,
-    0
+    0,
+    67,
+    33
    ],
    [
     "Circular Head Council",
     "TAS",
-    null,
+    5,
     100,
     0,
     0
@@ -4051,41 +4051,41 @@
    [
     "City of Hobart",
     "TAS",
-    127,
-    72,
-    24,
-    5
+    106,
+    92,
+    8,
+    0
    ],
    [
     "City of Launceston",
     "TAS",
-    67,
-    90,
-    9,
+    92,
+    87,
+    12,
     1
    ],
    [
     "Clarence City Council",
     "TAS",
-    114,
-    69,
-    27,
-    4
+    146,
+    60,
+    36,
+    3
    ],
    [
     "Derwent Valley Council",
     "TAS",
-    null,
-    75,
-    25,
+    10,
+    80,
+    20,
     0
    ],
    [
     "Devonport City Council",
     "TAS",
-    20,
-    95,
-    5,
+    36,
+    89,
+    11,
     0
    ],
    [
@@ -4107,7 +4107,7 @@
    [
     "George Town Council",
     "TAS",
-    null,
+    5,
     100,
     0,
     0
@@ -4123,15 +4123,15 @@
    [
     "Glenorchy City Council",
     "TAS",
-    91,
-    98,
-    1,
+    133,
+    89,
+    10,
     1
    ],
    [
     "Huon Valley Council",
     "TAS",
-    7,
+    10,
     100,
     0,
     0
@@ -4139,7 +4139,7 @@
    [
     "Kentish Council",
     "TAS",
-    null,
+    5,
     100,
     0,
     0
@@ -4147,39 +4147,39 @@
    [
     "King Island Council",
     "TAS",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Kingborough Council",
     "TAS",
-    82,
-    78,
-    20,
-    2
+    100,
+    64,
+    32,
+    4
    ],
    [
     "Latrobe Council",
     "TAS",
-    null,
-    75,
-    25,
+    7,
+    71,
+    29,
     0
    ],
    [
     "Meander Valley Council",
     "TAS",
-    9,
-    100,
-    0,
+    16,
+    75,
+    25,
     0
    ],
    [
     "Northern Midlands Council",
     "TAS",
-    null,
+    6,
     100,
     0,
     0
@@ -4187,9 +4187,9 @@
    [
     "Sorell Council",
     "TAS",
-    12,
-    92,
-    8,
+    9,
+    100,
+    0,
     0
    ],
    [
@@ -4203,18 +4203,18 @@
    [
     "Tasman Council",
     "TAS",
-    0,
-    0,
+    null,
+    100,
     0,
     0
    ],
    [
     "Waratah - Wynyard Council",
     "TAS",
-    5,
-    80,
+    7,
+    86,
     0,
-    20
+    14
    ],
    [
     "West Coast Council",
@@ -4228,33 +4228,33 @@
     "West Tamar Council",
     "TAS",
     45,
-    89,
+    91,
     9,
-    2
+    0
    ],
    [
     "Office For Multicultural Affairs, ACT Government",
     "ACT",
-    670,
-    81,
-    14,
-    5
+    1017,
+    88,
+    9,
+    2
    ],
    [
     "Alice Springs Town Council",
     "NT",
-    130,
-    68,
-    28,
-    3
+    149,
+    55,
+    41,
+    4
    ],
    [
     "Barkly Regional Council",
     "NT",
     null,
-    50,
+    100,
     0,
-    50
+    0
    ],
    [
     "Belyuen Community Government Council",
@@ -4267,26 +4267,26 @@
    [
     "Central Desert Regional Council",
     "NT",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
    [
     "City Of Palmerston",
     "NT",
-    82,
-    95,
-    4,
+    74,
+    93,
+    5,
     1
    ],
    [
     "City of Darwin",
     "NT",
-    236,
-    88,
-    10,
-    3
+    222,
+    89,
+    6,
+    5
    ],
    [
     "Coomalie Community Government Council",
@@ -4307,10 +4307,10 @@
    [
     "Groote Archipelago Regional Council",
     "NT",
-    null,
     0,
     0,
-    100
+    0,
+    0
    ],
    [
     "Katherine Town Council",
@@ -4323,32 +4323,32 @@
    [
     "Litchfield Council",
     "NT",
-    18,
-    67,
-    22,
-    11
+    13,
+    69,
+    15,
+    15
    ],
    [
     "MacDonnell Regional Council",
     "NT",
-    null,
     0,
     0,
-    100
+    0,
+    0
    ],
    [
     "Roper Gulf Regional Council",
     "NT",
     null,
-    33,
+    50,
     0,
-    67
+    50
    ],
    [
     "Tiwi Islands Regional Council",
     "NT",
-    null,
-    100,
+    0,
+    0,
     0,
     0
    ],
@@ -4372,16 +4372,16 @@
     "West Arnhem Regional Council",
     "NT",
     null,
-    100,
+    50,
     0,
-    0
+    50
    ],
    [
     "West Daly Regional Council",
     "NT",
     null,
-    100,
-    0,
+    50,
+    50,
     0
    ]
   ],
@@ -6547,70 +6547,70 @@
  "tempi": {
   "novanta": {
    "conferimento_mesi": 5,
-   "cerimonia_mesi": 6,
+   "cerimonia_mesi": 5,
    "discendenza_mesi": 4,
-   "prova_giorni": 15
+   "prova_giorni": 16
   },
   "percentili": {
    "conferimento": {
     "decisione": [
-     "31 days",
-     "38 days",
-     "70 days",
+     "27 days",
+     "35 days",
+     "77 days",
      "5 months"
     ],
     "approvazione_cerimonia": [
-     "71 days",
+     "69 days",
+     "3 months",
      "4 months",
-     "5 months",
-     "6 months"
+     "5 months"
     ],
     "domanda_cerimonia": [
-     "5 months",
+     "4 months",
      "6 months",
-     "8 months",
-     "10 months"
+     "7 months",
+     "9 months"
     ]
    },
    "discendenza": {
     "decisione": [
-     "25 days",
-     "31 days",
-     "63 days",
+     "20 days",
+     "26 days",
+     "57 days",
      "4 months"
     ]
    },
    "prova": {
     "decisione": [
+     "1 day",
      "3 days",
-     "5 days",
      "7 days",
-     "15 days"
+     "16 days"
     ]
    }
   },
   "in_lavorazione": {
-   "al": "2026-10-31",
-   "conferimento": 47970,
-   "discendenza": 2461,
-   "prova": 673
+   "al": "2026-11-30",
+   "conferimento": 45708,
+   "discendenza": 2170,
+   "prova": 750
   },
   "ricevute": {
-   "dal": "2026-10-01",
-   "al": "2026-10-31",
-   "conferimento": 22723,
-   "discendenza": 1685,
-   "prova": 3837
+   "dal": "2026-11-01",
+   "al": "2026-11-30",
+   "conferimento": 22213,
+   "discendenza": 1547,
+   "prova": 3435
   },
   "frasi": {
    "conferimento": "90% of applications are processed within 5 months",
-   "cerimonia": "90% of approved applicants will have the opportunity to attend a ceremony within 6 months of approval.",
+   "cerimonia": "90% of approved applicants will have the opportunity to attend a ceremony within 5 months of approval.",
    "discendenza": "If you have applied for Australian citizenship by descent, 90% of applications are processed within 4 months.",
-   "prova": "If you have applied for Evidence of Australian citizenship, 90% of applications are processed within 15 days.",
+   "prova": "If you have applied for Evidence of Australian citizenship, 90% of applications are processed within 16 days.",
    "guida": "These percentile figures are intended to provide a guide only.",
    "nessuna_info": "if processing of your application is within the advertised processing times there is no further information that the Department can provide at this stage."
   },
-  "aggiornata": "2026-11-13"
+  "aggiornata": "2026-12-09"
  },
  "storico": {
   "2026-09-30": {
@@ -13090,6 +13090,3245 @@
      0
     ]
    }
+  },
+  "2026-11-30": {
+   "pubblicato": "2026-12-09",
+   "righe": {
+    "Albury City Council": [
+     46,
+     91,
+     4,
+     4
+    ],
+    "Armidale Regional Council": [
+     42,
+     90,
+     7,
+     2
+    ],
+    "Ballina Shire Council": [
+     67,
+     94,
+     3,
+     3
+    ],
+    "Balranald Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Bathurst Regional Council": [
+     48,
+     83,
+     15,
+     2
+    ],
+    "Bayside Council": [
+     629,
+     92,
+     7,
+     1
+    ],
+    "Bega Valley Shire Council": [
+     26,
+     92,
+     4,
+     4
+    ],
+    "Bellingen Shire Council": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "Berrigan Shire Council": [
+     15,
+     67,
+     27,
+     7
+    ],
+    "Blacktown City Council": [
+     2518,
+     80,
+     19,
+     1
+    ],
+    "Bland Shire Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Blayney Shire Council": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Blue Mountains City Council": [
+     50,
+     98,
+     2,
+     0
+    ],
+    "Bogan Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Bourke Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Brewarrina Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Broken Hill City Council": [
+     10,
+     80,
+     0,
+     20
+    ],
+    "Burwood Council": [
+     82,
+     88,
+     10,
+     2
+    ],
+    "Byron Shire Council": [
+     125,
+     84,
+     10,
+     6
+    ],
+    "Cabonne Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Camden Council": [
+     279,
+     91,
+     8,
+     1
+    ],
+    "Campbelltown City Council": [
+     387,
+     96,
+     3,
+     1
+    ],
+    "Carrathool Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Central Coast Council": [
+     532,
+     77,
+     22,
+     2
+    ],
+    "Central Darling Shire Council": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Cessnock City Council": [
+     62,
+     84,
+     16,
+     0
+    ],
+    "City of Canada Bay Council": [
+     343,
+     75,
+     24,
+     1
+    ],
+    "City of Canterbury-Bankstown": [
+     1216,
+     93,
+     6,
+     2
+    ],
+    "City of Coffs Harbour": [
+     116,
+     76,
+     16,
+     8
+    ],
+    "City of Parramatta Council": [
+     1526,
+     94,
+     5,
+     2
+    ],
+    "City of Ryde": [
+     593,
+     80,
+     19,
+     2
+    ],
+    "City of Sydney": [
+     868,
+     79,
+     19,
+     2
+    ],
+    "City of Wagga Wagga": [
+     108,
+     87,
+     12,
+     1
+    ],
+    "Clarence Valley Council": [
+     17,
+     82,
+     18,
+     0
+    ],
+    "Cobar Shire Council": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "Coolamon Shire Council": [
+     null,
+     0,
+     0,
+     100
+    ],
+    "Coonamble Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Cootamundra-Gundagai Regional Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Cowra Shire Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Cumberland Council": [
+     478,
+     94,
+     4,
+     2
+    ],
+    "Dubbo Regional Council": [
+     46,
+     93,
+     7,
+     0
+    ],
+    "Dungog Shire Council": [
+     5,
+     60,
+     40,
+     0
+    ],
+    "Edward River Council": [
+     11,
+     91,
+     9,
+     0
+    ],
+    "Eurobodalla Shire Council": [
+     39,
+     82,
+     15,
+     3
+    ],
+    "Fairfield City Council": [
+     813,
+     93,
+     5,
+     2
+    ],
+    "Federation Council": [
+     6,
+     83,
+     17,
+     0
+    ],
+    "Forbes Shire Council": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Georges River Council": [
+     283,
+     95,
+     4,
+     1
+    ],
+    "Gilgandra Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Glen Innes Severn Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Goulburn Mulwaree Council": [
+     40,
+     70,
+     30,
+     0
+    ],
+    "Greater Hume Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Griffith City Council": [
+     54,
+     80,
+     20,
+     0
+    ],
+    "Gunnedah Shire Council": [
+     13,
+     62,
+     38,
+     0
+    ],
+    "Gwydir Shire Council": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Hawkesbury City Council": [
+     147,
+     59,
+     37,
+     4
+    ],
+    "Hay Shire Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Hilltops Council": [
+     18,
+     78,
+     22,
+     0
+    ],
+    "Hornsby Shire Council": [
+     444,
+     90,
+     9,
+     1
+    ],
+    "Hunter's Hill Council": [
+     17,
+     88,
+     6,
+     6
+    ],
+    "Inner West Council": [
+     523,
+     77,
+     22,
+     1
+    ],
+    "Inverell Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Junee Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Kempsey Shire Council": [
+     15,
+     100,
+     0,
+     0
+    ],
+    "Kiama Municipal Council": [
+     20,
+     75,
+     20,
+     5
+    ],
+    "Ku-ring-gai Council": [
+     470,
+     88,
+     10,
+     1
+    ],
+    "Kyogle Council": [
+     null,
+     0,
+     67,
+     33
+    ],
+    "Lachlan Shire Council": [
+     16,
+     25,
+     69,
+     6
+    ],
+    "Lake Macquarie City Council": [
+     134,
+     99,
+     1,
+     1
+    ],
+    "Lane Cove Council": [
+     137,
+     87,
+     10,
+     3
+    ],
+    "Leeton Shire Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Lismore City Council": [
+     50,
+     70,
+     28,
+     2
+    ],
+    "Lithgow City Council": [
+     24,
+     67,
+     33,
+     0
+    ],
+    "Liverpool City Council": [
+     1155,
+     82,
+     17,
+     1
+    ],
+    "Liverpool Plains Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Lockhart Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Maitland City Council": [
+     194,
+     87,
+     12,
+     1
+    ],
+    "Mid Coast Council": [
+     15,
+     100,
+     0,
+     0
+    ],
+    "Mid-Western Regional Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Moree Plains Shire Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Mosman Council": [
+     73,
+     93,
+     3,
+     4
+    ],
+    "Murray River Council": [
+     12,
+     83,
+     17,
+     0
+    ],
+    "Murrumbidgee Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Muswellbrook Shire Council": [
+     28,
+     86,
+     11,
+     4
+    ],
+    "Nambucca Valley Council": [
+     14,
+     79,
+     21,
+     0
+    ],
+    "Narrabri Shire Council": [
+     11,
+     55,
+     36,
+     9
+    ],
+    "Narrandera Shire Council": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "Narromine Shire Council": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Newcastle City Council": [
+     273,
+     93,
+     7,
+     0
+    ],
+    "North Sydney Council": [
+     240,
+     98,
+     2,
+     1
+    ],
+    "Northern Beaches Council": [
+     630,
+     94,
+     4,
+     2
+    ],
+    "Oberon Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Orange City Council": [
+     88,
+     76,
+     19,
+     5
+    ],
+    "Parkes Shire Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "Penrith City Council": [
+     423,
+     96,
+     4,
+     0
+    ],
+    "Port Macquarie-Hastings Council": [
+     24,
+     96,
+     4,
+     0
+    ],
+    "Port Stephens Council": [
+     104,
+     54,
+     45,
+     1
+    ],
+    "Queanbeyan-Palerang Regional Council": [
+     171,
+     50,
+     42,
+     8
+    ],
+    "Randwick City Council": [
+     641,
+     72,
+     26,
+     2
+    ],
+    "Richmond Valley Council": [
+     12,
+     100,
+     0,
+     0
+    ],
+    "Shellharbour City Council": [
+     116,
+     87,
+     11,
+     2
+    ],
+    "Shoalhaven City Council": [
+     92,
+     97,
+     3,
+     0
+    ],
+    "Singleton Council": [
+     18,
+     78,
+     22,
+     0
+    ],
+    "Snowy Monaro Regional Council": [
+     18,
+     78,
+     22,
+     0
+    ],
+    "Snowy Valleys Council": [
+     14,
+     57,
+     43,
+     0
+    ],
+    "Strathfield Council": [
+     293,
+     62,
+     36,
+     2
+    ],
+    "Sutherland Shire Council": [
+     285,
+     93,
+     6,
+     1
+    ],
+    "Tamworth Regional Council": [
+     63,
+     92,
+     6,
+     2
+    ],
+    "Temora Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Tenterfield Shire Council": [
+     null,
+     50,
+     0,
+     50
+    ],
+    "The Hills Shire Council": [
+     866,
+     91,
+     9,
+     1
+    ],
+    "Tweed Shire Council": [
+     61,
+     98,
+     2,
+     0
+    ],
+    "Upper Hunter Shire Council": [
+     22,
+     77,
+     14,
+     9
+    ],
+    "Upper Lachlan Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Uralla Shire Council": [
+     9,
+     44,
+     56,
+     0
+    ],
+    "Walcha Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Walgett Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Warren Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Warrumbungle Shire Council": [
+     8,
+     75,
+     25,
+     0
+    ],
+    "Waverley Council": [
+     438,
+     68,
+     31,
+     1
+    ],
+    "Weddin Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wentworth Shire Council": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "Willoughby City Council": [
+     415,
+     61,
+     37,
+     2
+    ],
+    "Wingecarribee Shire Council": [
+     57,
+     93,
+     7,
+     0
+    ],
+    "Wollondilly Shire Council": [
+     27,
+     89,
+     7,
+     4
+    ],
+    "Wollongong City Council": [
+     250,
+     96,
+     4,
+     0
+    ],
+    "Woollahra Municipal Council": [
+     125,
+     84,
+     14,
+     2
+    ],
+    "Yass Valley Council": [
+     8,
+     88,
+     13,
+     0
+    ],
+    "Alpine Shire Council": [
+     17,
+     88,
+     6,
+     6
+    ],
+    "Ararat Rural City Council": [
+     15,
+     93,
+     7,
+     0
+    ],
+    "Banyule City Council": [
+     274,
+     88,
+     11,
+     1
+    ],
+    "Bass Coast Shire Council": [
+     59,
+     86,
+     10,
+     3
+    ],
+    "Baw Baw Shire Council": [
+     100,
+     90,
+     10,
+     0
+    ],
+    "Bayside City Council": [
+     177,
+     92,
+     5,
+     3
+    ],
+    "Benalla Rural City Council": [
+     31,
+     35,
+     65,
+     0
+    ],
+    "Boroondara City Council": [
+     380,
+     87,
+     9,
+     4
+    ],
+    "Borough of Queenscliffe": [
+     10,
+     90,
+     10,
+     0
+    ],
+    "Brimbank City Council": [
+     1129,
+     72,
+     27,
+     1
+    ],
+    "Buloke Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Campaspe Shire Council": [
+     27,
+     89,
+     11,
+     0
+    ],
+    "Cardinia Shire Council": [
+     361,
+     92,
+     8,
+     1
+    ],
+    "Central Goldfields Shire Council": [
+     14,
+     36,
+     57,
+     7
+    ],
+    "City of Ballarat": [
+     176,
+     98,
+     2,
+     0
+    ],
+    "City of Casey": [
+     1869,
+     95,
+     4,
+     0
+    ],
+    "City of Greater Bendigo": [
+     68,
+     96,
+     4,
+     0
+    ],
+    "City of Greater Dandenong": [
+     361,
+     97,
+     2,
+     1
+    ],
+    "City of Greater Geelong": [
+     645,
+     96,
+     4,
+     0
+    ],
+    "City of Kingston": [
+     406,
+     95,
+     4,
+     1
+    ],
+    "City of Melbourne": [
+     791,
+     93,
+     6,
+     1
+    ],
+    "Colac Otway Shire Council": [
+     37,
+     84,
+     14,
+     3
+    ],
+    "Corangamite Shire Council": [
+     15,
+     93,
+     7,
+     0
+    ],
+    "Darebin City Council": [
+     208,
+     99,
+     1,
+     0
+    ],
+    "East Gippsland Shire Council": [
+     79,
+     86,
+     13,
+     1
+    ],
+    "Frankston City Council": [
+     136,
+     92,
+     6,
+     2
+    ],
+    "Gannawarra Shire Council": [
+     null,
+     67,
+     33,
+     0
+    ],
+    "Glen Eira City Council": [
+     392,
+     92,
+     6,
+     2
+    ],
+    "Glenelg Shire Council": [
+     18,
+     67,
+     33,
+     0
+    ],
+    "Golden Plains Shire Council": [
+     15,
+     100,
+     0,
+     0
+    ],
+    "Greater Shepparton City Council": [
+     194,
+     93,
+     7,
+     0
+    ],
+    "Hepburn Shire Council": [
+     16,
+     88,
+     6,
+     6
+    ],
+    "Hindmarsh Shire Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Hobsons Bay City Council": [
+     291,
+     92,
+     6,
+     2
+    ],
+    "Horsham Rural City Council": [
+     14,
+     93,
+     0,
+     7
+    ],
+    "Hume City Council": [
+     1457,
+     97,
+     3,
+     0
+    ],
+    "Indigo Shire Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Knox City Council": [
+     321,
+     92,
+     7,
+     1
+    ],
+    "Latrobe City Council": [
+     127,
+     71,
+     29,
+     0
+    ],
+    "Loddon Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Macedon Ranges Shire Council": [
+     33,
+     85,
+     6,
+     9
+    ],
+    "Manningham City Council": [
+     610,
+     90,
+     8,
+     1
+    ],
+    "Mansfield Shire Council": [
+     11,
+     100,
+     0,
+     0
+    ],
+    "Maribyrnong City Council": [
+     159,
+     92,
+     7,
+     1
+    ],
+    "Maroondah City Council": [
+     311,
+     90,
+     9,
+     1
+    ],
+    "Melton City Council": [
+     1925,
+     77,
+     21,
+     2
+    ],
+    "Merri-bek City Council": [
+     190,
+     96,
+     3,
+     1
+    ],
+    "Mildura Rural City Council": [
+     197,
+     37,
+     44,
+     20
+    ],
+    "Mitchell Shire Council": [
+     215,
+     76,
+     22,
+     1
+    ],
+    "Moira Shire Council": [
+     49,
+     88,
+     8,
+     4
+    ],
+    "Monash City Council": [
+     681,
+     93,
+     6,
+     1
+    ],
+    "Moonee Valley City Council": [
+     244,
+     97,
+     3,
+     0
+    ],
+    "Moorabool Shire Council": [
+     71,
+     97,
+     3,
+     0
+    ],
+    "Mornington Peninsula Shire Council": [
+     240,
+     75,
+     24,
+     1
+    ],
+    "Mount Alexander Shire Council": [
+     18,
+     61,
+     28,
+     11
+    ],
+    "Moyne Shire Council": [
+     18,
+     78,
+     22,
+     0
+    ],
+    "Murrindindi Shire Council": [
+     10,
+     100,
+     0,
+     0
+    ],
+    "Nillumbik Shire Council": [
+     83,
+     89,
+     10,
+     1
+    ],
+    "Northern Grampians Shire Council": [
+     8,
+     88,
+     13,
+     0
+    ],
+    "Port Phillip City Council": [
+     305,
+     89,
+     10,
+     2
+    ],
+    "Pyrenees Shire Council": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "South Gippsland Shire Council": [
+     23,
+     96,
+     4,
+     0
+    ],
+    "Southern Grampians Shire Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "Stonnington City Council": [
+     558,
+     59,
+     39,
+     2
+    ],
+    "Strathbogie Shire Council": [
+     23,
+     35,
+     65,
+     0
+    ],
+    "Surf Coast Shire Council": [
+     40,
+     70,
+     30,
+     0
+    ],
+    "Swan Hill Rural City Council": [
+     18,
+     94,
+     6,
+     0
+    ],
+    "Towong Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wangaratta Rural City Council": [
+     13,
+     100,
+     0,
+     0
+    ],
+    "Warrnambool City Council": [
+     44,
+     86,
+     14,
+     0
+    ],
+    "Wellington Shire Council": [
+     43,
+     88,
+     9,
+     2
+    ],
+    "West Wimmera Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Whitehorse City Council": [
+     600,
+     90,
+     8,
+     2
+    ],
+    "Whittlesea City Council": [
+     820,
+     93,
+     7,
+     0
+    ],
+    "Wodonga City Council": [
+     60,
+     80,
+     20,
+     0
+    ],
+    "Wyndham City Council": [
+     1998,
+     94,
+     5,
+     1
+    ],
+    "Yarra City Council": [
+     480,
+     51,
+     45,
+     4
+    ],
+    "Yarra Ranges Shire Council": [
+     200,
+     97,
+     3,
+     1
+    ],
+    "Yarriambiack Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Aurukun Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Balonne Shire Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Banana Shire Council": [
+     14,
+     93,
+     0,
+     7
+    ],
+    "Barcaldine Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Barcoo Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Blackall-Tambo Regional Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Boulia Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Brisbane City Council": [
+     2645,
+     91,
+     6,
+     3
+    ],
+    "Bulloo Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Bundaberg Regional Council": [
+     74,
+     88,
+     11,
+     1
+    ],
+    "Burdekin Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Burke Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Cairns Regional Council": [
+     233,
+     94,
+     5,
+     1
+    ],
+    "Carpentaria Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Cassowary Coast Regional Council": [
+     32,
+     56,
+     41,
+     3
+    ],
+    "Central Highlands Regional Council": [
+     11,
+     91,
+     9,
+     0
+    ],
+    "Charters Towers Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Cherbourg Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "City of Gold Coast": [
+     1377,
+     91,
+     6,
+     2
+    ],
+    "Cloncurry Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Cook Shire Council": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Croydon Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Diamantina Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Doomadgee Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Douglas Shire Council": [
+     24,
+     83,
+     17,
+     0
+    ],
+    "Etheridge Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Flinders Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Fraser Coast Regional Council": [
+     69,
+     84,
+     13,
+     3
+    ],
+    "Gladstone Regional Council": [
+     51,
+     76,
+     22,
+     2
+    ],
+    "Goondiwindi Regional Council": [
+     15,
+     87,
+     13,
+     0
+    ],
+    "Gympie Regional Council": [
+     51,
+     73,
+     24,
+     4
+    ],
+    "Hinchinbrook Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Hope Vale Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Ipswich City Council": [
+     753,
+     92,
+     7,
+     2
+    ],
+    "Isaac Regional Council": [
+     6,
+     67,
+     17,
+     17
+    ],
+    "Kowanyama Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Livingstone Shire Council": [
+     29,
+     97,
+     3,
+     0
+    ],
+    "Lockhart River Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Lockyer Valley Regional Council": [
+     51,
+     100,
+     0,
+     0
+    ],
+    "Logan City Council": [
+     1129,
+     92,
+     6,
+     2
+    ],
+    "Longreach Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Mackay Regional Council": [
+     118,
+     89,
+     8,
+     3
+    ],
+    "Mapoon Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Maranoa Regional Council": [
+     15,
+     80,
+     20,
+     0
+    ],
+    "Mareeba Shire Council": [
+     10,
+     100,
+     0,
+     0
+    ],
+    "McKinlay Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Moreton Bay Regional Council": [
+     1497,
+     75,
+     20,
+     5
+    ],
+    "Mornington Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Mount Isa City Council": [
+     48,
+     58,
+     27,
+     15
+    ],
+    "Murweh Shire Council": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "Napranum Aborignal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Noosa Council": [
+     87,
+     90,
+     8,
+     2
+    ],
+    "North Burnett Regional Council": [
+     null,
+     25,
+     75,
+     0
+    ],
+    "Northern Peninsula Area Regional Council": [
+     null,
+     33,
+     33,
+     33
+    ],
+    "Palm Island Aboriginal Shire Council": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Paroo Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Pormpuraaw Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Quilpie Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Redland City Council": [
+     231,
+     95,
+     3,
+     2
+    ],
+    "Richmond Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Rockhampton Regional Council": [
+     121,
+     92,
+     7,
+     2
+    ],
+    "Scenic Rim Regional Council": [
+     48,
+     69,
+     31,
+     0
+    ],
+    "Somerset Regional Council": [
+     34,
+     88,
+     9,
+     3
+    ],
+    "South Burnett Regional Council": [
+     30,
+     73,
+     27,
+     0
+    ],
+    "Southern Downs Regional Council": [
+     37,
+     76,
+     22,
+     3
+    ],
+    "Sunshine Coast Regional Council": [
+     396,
+     88,
+     8,
+     3
+    ],
+    "Tablelands Regional Council": [
+     8,
+     88,
+     13,
+     0
+    ],
+    "Toowoomba Regional Council": [
+     231,
+     95,
+     3,
+     2
+    ],
+    "Torres Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Torres Strait Island Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Townsville City Council": [
+     206,
+     89,
+     7,
+     4
+    ],
+    "Western Downs Regional Council": [
+     45,
+     56,
+     33,
+     11
+    ],
+    "Whitsunday Regional Council": [
+     31,
+     84,
+     16,
+     0
+    ],
+    "Winton Shire Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Woorabinda Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wujal Wujal Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Yarrabah Aboriginal Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "City of Albany": [
+     20,
+     90,
+     10,
+     0
+    ],
+    "City of Armadale": [
+     656,
+     82,
+     18,
+     1
+    ],
+    "City of Bayswater": [
+     395,
+     70,
+     26,
+     4
+    ],
+    "City of Belmont": [
+     374,
+     59,
+     41,
+     1
+    ],
+    "City of Bunbury": [
+     79,
+     78,
+     20,
+     1
+    ],
+    "City of Busselton": [
+     63,
+     89,
+     8,
+     3
+    ],
+    "City of Canning": [
+     799,
+     61,
+     37,
+     2
+    ],
+    "City of Cockburn": [
+     568,
+     76,
+     22,
+     1
+    ],
+    "City of Fremantle": [
+     138,
+     53,
+     41,
+     6
+    ],
+    "City of Gosnells": [
+     658,
+     87,
+     11,
+     2
+    ],
+    "City of Greater Geraldton": [
+     55,
+     89,
+     11,
+     0
+    ],
+    "City of Joondalup": [
+     761,
+     52,
+     45,
+     3
+    ],
+    "City of Kalamunda": [
+     172,
+     92,
+     5,
+     2
+    ],
+    "City of Kalgoorlie-Boulder": [
+     79,
+     91,
+     9,
+     0
+    ],
+    "City of Karratha": [
+     117,
+     46,
+     50,
+     4
+    ],
+    "City of Kwinana": [
+     449,
+     74,
+     24,
+     2
+    ],
+    "City of Mandurah": [
+     381,
+     71,
+     28,
+     1
+    ],
+    "City of Melville": [
+     447,
+     57,
+     37,
+     6
+    ],
+    "City of Nedlands": [
+     86,
+     52,
+     41,
+     7
+    ],
+    "City of Perth": [
+     223,
+     74,
+     26,
+     0
+    ],
+    "City of Rockingham": [
+     667,
+     73,
+     26,
+     2
+    ],
+    "City of South Perth": [
+     272,
+     52,
+     42,
+     6
+    ],
+    "City of Stirling": [
+     1392,
+     63,
+     35,
+     2
+    ],
+    "City of Subiaco": [
+     88,
+     63,
+     36,
+     1
+    ],
+    "City of Swan": [
+     1277,
+     63,
+     36,
+     2
+    ],
+    "City of Vincent": [
+     224,
+     56,
+     36,
+     8
+    ],
+    "City of Wanneroo": [
+     1442,
+     66,
+     30,
+     3
+    ],
+    "Shire of Ashburton": [
+     14,
+     93,
+     7,
+     0
+    ],
+    "Shire of Augusta-Margaret River": [
+     34,
+     82,
+     18,
+     0
+    ],
+    "Shire of Beverley": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Boddington": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Boyup Brook": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Bridgetown-Greenbushes": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "Shire of Brookton": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Broome": [
+     25,
+     88,
+     8,
+     4
+    ],
+    "Shire of Broomehill-Tambellup": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Bruce Rock": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Capel": [
+     65,
+     82,
+     17,
+     2
+    ],
+    "Shire of Carnamah": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Carnarvon": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Chapman Valley": [
+     null,
+     75,
+     25,
+     0
+    ],
+    "Shire of Chittering": [
+     25,
+     84,
+     16,
+     0
+    ],
+    "Shire of Christmas Island": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Cocos (Keeling) Islands": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Collie": [
+     5,
+     60,
+     40,
+     0
+    ],
+    "Shire of Coolgardie": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Coorow": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Shire of Corrigin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Cranbrook": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Cuballing": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Cue": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Cunderdin": [
+     null,
+     0,
+     50,
+     50
+    ],
+    "Shire of Dalwallinu": [
+     13,
+     100,
+     0,
+     0
+    ],
+    "Shire of Dandaragan": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Shire of Dardanup": [
+     13,
+     69,
+     23,
+     8
+    ],
+    "Shire of Denmark": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Derby / West Kimberley": [
+     5,
+     40,
+     60,
+     0
+    ],
+    "Shire of Donnybrook-Balingup": [
+     null,
+     67,
+     33,
+     0
+    ],
+    "Shire of Dowerin": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "Shire of Dumbleyung": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Dundas": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of East Pilbara": [
+     23,
+     57,
+     43,
+     0
+    ],
+    "Shire of Esperance": [
+     18,
+     89,
+     11,
+     0
+    ],
+    "Shire of Exmouth": [
+     6,
+     67,
+     17,
+     17
+    ],
+    "Shire of Gingin": [
+     15,
+     100,
+     0,
+     0
+    ],
+    "Shire of Gnowangerup": [
+     null,
+     25,
+     25,
+     50
+    ],
+    "Shire of Goomalling": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Halls Creek": [
+     null,
+     67,
+     0,
+     33
+    ],
+    "Shire of Harvey": [
+     43,
+     81,
+     19,
+     0
+    ],
+    "Shire of Irwin": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Shire of Jerramungup": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Katanning": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Kellerberrin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Kent": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Kojonup": [
+     null,
+     33,
+     33,
+     33
+    ],
+    "Shire of Kondinin": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Koorda": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Shire of Kulin": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Lake Grace": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Laverton": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Leonora": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Manjimup": [
+     11,
+     45,
+     55,
+     0
+    ],
+    "Shire of Meekatharra": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Menzies": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Merredin": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Mingenew": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Moora": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Morawa": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Mount Magnet": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Mt Marshall": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Shire of Mukinbudin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Mundaring": [
+     61,
+     89,
+     10,
+     2
+    ],
+    "Shire of Murchison": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Murray": [
+     39,
+     85,
+     10,
+     5
+    ],
+    "Shire of Nannup": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Narembeen": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Narrogin": [
+     9,
+     89,
+     11,
+     0
+    ],
+    "Shire of Ngaanyatjarraku": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Shire of Northam": [
+     8,
+     100,
+     0,
+     0
+    ],
+    "Shire of Northampton": [
+     7,
+     71,
+     14,
+     14
+    ],
+    "Shire of Nungarin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Peppermint Grove": [
+     null,
+     67,
+     33,
+     0
+    ],
+    "Shire of Perenjori": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Pingelly": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Plantagenet": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "Shire of Quairading": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Ravensthorpe": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Sandstone": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Serpentine Jarrahdale": [
+     216,
+     56,
+     39,
+     5
+    ],
+    "Shire of Shark Bay": [
+     8,
+     25,
+     50,
+     25
+    ],
+    "Shire of Tammin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Three Springs": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Toodyay": [
+     11,
+     55,
+     45,
+     0
+    ],
+    "Shire of Trayning": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Upper Gascoyne": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Victoria Plains": [
+     6,
+     50,
+     50,
+     0
+    ],
+    "Shire of Wagin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wandering": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Waroona": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of West Arthur": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Westonia": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "Shire of Wickepin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Williams": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wiluna": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wongan-Ballidu": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Woodanilling": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wyalkatchem": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of Wyndham-East Kimberley": [
+     14,
+     64,
+     21,
+     14
+    ],
+    "Shire of Yalgoo": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Shire of Yilgarn": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Shire of York": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Town of Bassendean": [
+     74,
+     46,
+     46,
+     8
+    ],
+    "Town of Cambridge": [
+     85,
+     68,
+     28,
+     4
+    ],
+    "Town of Claremont": [
+     44,
+     73,
+     23,
+     5
+    ],
+    "Town of Cottesloe": [
+     17,
+     82,
+     12,
+     6
+    ],
+    "Town of East Fremantle": [
+     22,
+     82,
+     18,
+     0
+    ],
+    "Town of Mosman Park": [
+     34,
+     74,
+     21,
+     6
+    ],
+    "Town of Port Hedland": [
+     59,
+     78,
+     17,
+     5
+    ],
+    "Town of Victoria Park": [
+     227,
+     66,
+     29,
+     6
+    ],
+    "Adelaide Hills Council": [
+     50,
+     72,
+     24,
+     4
+    ],
+    "Adelaide Plains Council": [
+     21,
+     76,
+     10,
+     14
+    ],
+    "Alexandrina Council": [
+     33,
+     91,
+     9,
+     0
+    ],
+    "Barunga West Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Berri Barmera Council": [
+     10,
+     70,
+     30,
+     0
+    ],
+    "Campbelltown City Council - SA": [
+     384,
+     71,
+     28,
+     1
+    ],
+    "City of Adelaide": [
+     86,
+     94,
+     5,
+     1
+    ],
+    "City of Burnside": [
+     231,
+     69,
+     29,
+     1
+    ],
+    "City of Charles Sturt": [
+     315,
+     75,
+     24,
+     1
+    ],
+    "City of Holdfast Bay": [
+     92,
+     64,
+     34,
+     2
+    ],
+    "City of Marion": [
+     536,
+     68,
+     30,
+     1
+    ],
+    "City of Mitcham": [
+     148,
+     59,
+     39,
+     3
+    ],
+    "City of Mount Gambier": [
+     24,
+     75,
+     25,
+     0
+    ],
+    "City of Norwood Payneham and St Peters": [
+     140,
+     68,
+     32,
+     0
+    ],
+    "City of Onkaparinga": [
+     259,
+     67,
+     31,
+     2
+    ],
+    "City of Playford": [
+     376,
+     79,
+     18,
+     3
+    ],
+    "City of Port Adelaide Enfield": [
+     623,
+     87,
+     13,
+     1
+    ],
+    "City of Port Lincoln": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "City of Prospect": [
+     75,
+     84,
+     15,
+     1
+    ],
+    "City of Salisbury": [
+     435,
+     93,
+     6,
+     1
+    ],
+    "City of Tea Tree Gully": [
+     312,
+     54,
+     44,
+     2
+    ],
+    "City of Unley": [
+     112,
+     80,
+     18,
+     2
+    ],
+    "City of Victor Harbor": [
+     12,
+     83,
+     17,
+     0
+    ],
+    "City of West Torrens": [
+     197,
+     85,
+     15,
+     1
+    ],
+    "City of Whyalla": [
+     11,
+     100,
+     0,
+     0
+    ],
+    "Clare and Gilbert Valleys Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Coorong District Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Copper Coast Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "District Council of Ceduna": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Cleve": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Coober Pedy": [
+     7,
+     57,
+     43,
+     0
+    ],
+    "District Council of Elliston": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Franklin Harbour": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Karoonda East Murray": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Kimba": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Loxton Waikerie": [
+     null,
+     33,
+     67,
+     0
+    ],
+    "District Council of Mount Remarkable": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Orroroo Carrieton": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Peterborough": [
+     null,
+     50,
+     50,
+     0
+    ],
+    "District Council of Robe": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "District Council of Streaky Bay": [
+     null,
+     0,
+     100,
+     0
+    ],
+    "District Council of Tumby Bay": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "District Council of Yankalilla": [
+     13,
+     46,
+     54,
+     0
+    ],
+    "Kangaroo Island Council": [
+     13,
+     92,
+     8,
+     0
+    ],
+    "Kingston District Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Light Regional Council": [
+     19,
+     84,
+     16,
+     0
+    ],
+    "Lower Eyre Council": [
+     7,
+     57,
+     29,
+     14
+    ],
+    "Mid Murray Council": [
+     7,
+     43,
+     57,
+     0
+    ],
+    "Mount Barker District Council": [
+     98,
+     94,
+     6,
+     0
+    ],
+    "Naracoorte Lucindale Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Northern Areas Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Port Augusta City Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Port Pirie Regional Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Regional Council of Goyder": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Renmark Paringa Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Roxby Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Southern Limestone Coast Council": [
+     5,
+     80,
+     20,
+     0
+    ],
+    "Southern Mallee District Council": [
+     6,
+     83,
+     17,
+     0
+    ],
+    "Tatiara District Council": [
+     7,
+     100,
+     0,
+     0
+    ],
+    "The Barossa Council": [
+     19,
+     84,
+     16,
+     0
+    ],
+    "The Flinders Ranges Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "The Rural City of Murray Bridge": [
+     23,
+     87,
+     13,
+     0
+    ],
+    "Town of Gawler": [
+     18,
+     94,
+     6,
+     0
+    ],
+    "Town of Walkerville": [
+     16,
+     75,
+     19,
+     6
+    ],
+    "Wakefield Regional Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Wattle Range Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Wudinna District Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Yorke Peninsula Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Break O'Day Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Brighton Council": [
+     30,
+     63,
+     27,
+     10
+    ],
+    "Burnie City Council": [
+     40,
+     88,
+     13,
+     0
+    ],
+    "Central Coast Council - TAS": [
+     12,
+     67,
+     33,
+     0
+    ],
+    "Central Highlands Council": [
+     null,
+     0,
+     67,
+     33
+    ],
+    "Circular Head Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "City of Hobart": [
+     106,
+     92,
+     8,
+     0
+    ],
+    "City of Launceston": [
+     92,
+     87,
+     12,
+     1
+    ],
+    "Clarence City Council": [
+     146,
+     60,
+     36,
+     3
+    ],
+    "Derwent Valley Council": [
+     10,
+     80,
+     20,
+     0
+    ],
+    "Devonport City Council": [
+     36,
+     89,
+     11,
+     0
+    ],
+    "Dorset Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Flinders Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "George Town Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "Glamorgan Spring Bay Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Glenorchy City Council": [
+     133,
+     89,
+     10,
+     1
+    ],
+    "Huon Valley Council": [
+     10,
+     100,
+     0,
+     0
+    ],
+    "Kentish Council": [
+     5,
+     100,
+     0,
+     0
+    ],
+    "King Island Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Kingborough Council": [
+     100,
+     64,
+     32,
+     4
+    ],
+    "Latrobe Council": [
+     7,
+     71,
+     29,
+     0
+    ],
+    "Meander Valley Council": [
+     16,
+     75,
+     25,
+     0
+    ],
+    "Northern Midlands Council": [
+     6,
+     100,
+     0,
+     0
+    ],
+    "Sorell Council": [
+     9,
+     100,
+     0,
+     0
+    ],
+    "Southern Midlands Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Tasman Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Waratah - Wynyard Council": [
+     7,
+     86,
+     0,
+     14
+    ],
+    "West Coast Council": [
+     null,
+     67,
+     0,
+     33
+    ],
+    "West Tamar Council": [
+     45,
+     91,
+     9,
+     0
+    ],
+    "Office For Multicultural Affairs, ACT Government": [
+     1017,
+     88,
+     9,
+     2
+    ],
+    "Alice Springs Town Council": [
+     149,
+     55,
+     41,
+     4
+    ],
+    "Barkly Regional Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Belyuen Community Government Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Central Desert Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "City Of Palmerston": [
+     74,
+     93,
+     5,
+     1
+    ],
+    "City of Darwin": [
+     222,
+     89,
+     6,
+     5
+    ],
+    "Coomalie Community Government Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "East Arnhem Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Groote Archipelago Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Katherine Town Council": [
+     null,
+     100,
+     0,
+     0
+    ],
+    "Litchfield Council": [
+     13,
+     69,
+     15,
+     15
+    ],
+    "MacDonnell Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Roper Gulf Regional Council": [
+     null,
+     50,
+     0,
+     50
+    ],
+    "Tiwi Islands Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Victoria Daly Regional Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "Wagait Shire Council": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "West Arnhem Regional Council": [
+     null,
+     50,
+     0,
+     50
+    ],
+    "West Daly Regional Council": [
+     null,
+     50,
+     50,
+     0
+    ]
+   }
   }
  },
  "storico_tempi": {
@@ -13209,6 +16448,65 @@
     "conferimento": 22723,
     "discendenza": 1685,
     "prova": 3837
+   }
+  },
+  "2026-12-09": {
+   "novanta": {
+    "conferimento_mesi": 5,
+    "cerimonia_mesi": 5,
+    "discendenza_mesi": 4,
+    "prova_giorni": 16
+   },
+   "percentili": {
+    "conferimento": {
+     "decisione": [
+      "27 days",
+      "35 days",
+      "77 days",
+      "5 months"
+     ],
+     "approvazione_cerimonia": [
+      "69 days",
+      "3 months",
+      "4 months",
+      "5 months"
+     ],
+     "domanda_cerimonia": [
+      "4 months",
+      "6 months",
+      "7 months",
+      "9 months"
+     ]
+    },
+    "discendenza": {
+     "decisione": [
+      "20 days",
+      "26 days",
+      "57 days",
+      "4 months"
+     ]
+    },
+    "prova": {
+     "decisione": [
+      "1 day",
+      "3 days",
+      "7 days",
+      "16 days"
+     ]
+    }
+   },
+   "in_lavorazione": {
+    "al": "2026-11-30",
+    "conferimento": 45708,
+    "discendenza": 2170,
+    "prova": 750
+   },
+   "ricevute": {
+    "dal": "2026-11-01",
+    "al": "2026-11-30",
+    "conferimento": 22213,
+    "discendenza": 1547,
+    "prova": 3435
    }
   }
  },
@@ -16901,5 +20199,5 @@
    }
   }
  },
- "impronta": "acfa1cb8c0cfe186edc0"
+ "impronta": "4d622d297450192aa141"
 }
