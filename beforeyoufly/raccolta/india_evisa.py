@@ -230,18 +230,20 @@ def frase_porti(P):
 
 def controlla_porti(M, testo_evisa):
     """Elenchi degli aeroporti e dei porti uguali alla pagina e-Visa: la frase della FAQ ricomposta c'è parola per parola; gli aeroporti in più
-    del riquadro 'Authorized Immigration Checkposts' (37) sono in quel riquadro e non nella FAQ."""
+    del riquadro 'Authorized Immigration Checkposts' sono in quel riquadro e non nella FAQ. Il numero tra parentesi del riquadro (37 fino al
+    14/11/2026, 39 dal 14/12/2026: aggiunti Vadodara e Rajkot Hirasar) deve essere uguale al totale dei due elenchi."""
     out, P = [], M["porti"]
     if frase_porti(P) not in testo_evisa:
         out.append("evisa: elenco degli aeroporti o dei porti della FAQ Q11 cambiato (rileggere e correggere 'porti')")
-    i = testo_evisa.find("designated international airports (37) namely:")
+    n = len(P["aeroporti_faq"]) + len(P["aeroporti_solo_lista"])
+    i = testo_evisa.find(f"designated international airports ({n}) namely:")
     j = testo_evisa.find("Seaports", i)
     riquadro = testo_evisa[i:j] if i >= 0 and j > i else ""
     if not riquadro:
-        out.append("evisa: riquadro 'Authorized Immigration Checkposts' con 37 aeroporti non trovato")
+        out.append(f"evisa: riquadro 'Authorized Immigration Checkposts' con {n} aeroporti non trovato")
     for x in P["aeroporti_solo_lista"]:
         if f" {x} " not in riquadro + " " or x in P["aeroporti_faq"]:
-            out.append(f"evisa: aeroporto {x} non nel riquadro dei 37 o già nella FAQ")
+            out.append(f"evisa: aeroporto {x} non nel riquadro dei {n} o già nella FAQ")
     return out
 
 

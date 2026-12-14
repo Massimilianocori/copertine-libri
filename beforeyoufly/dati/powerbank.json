@@ -964,12 +964,12 @@
   {
    "slug": "tap",
    "tipo": "regola",
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-14",
    "fonti": {
     "a": {
      "url": "https://www.flytap.com/en-gb/baggage/dangerous-goods",
      "titolo": "TAP Air Portugal: Forbidden and dangerous items",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
    "voci": [
@@ -1225,12 +1225,12 @@
   {
    "slug": "condor",
    "tipo": "regola",
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-14",
    "fonti": {
     "a": {
      "url": "https://www.condor.com/eu/flight-preparation/baggage-and-animals/hazardous-goods.jsp",
      "titolo": "Condor: Hazardous Goods",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
    "voci": [
@@ -1555,12 +1555,12 @@
   {
    "slug": "qantas",
    "tipo": "regola",
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-14",
    "fonti": {
     "a": {
      "url": "https://www.qantas.com/en-au/baggage/dangerous-goods/spare-batteries-and-powerbanks",
      "titolo": "Qantas: Spare batteries and power banks",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
    "voci": [
@@ -1655,12 +1655,12 @@
   {
    "slug": "jetstar",
    "tipo": "regola",
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-14",
    "fonti": {
     "a": {
      "url": "https://www.jetstar.com/au/en/help/dangerous-goods",
      "titolo": "Jetstar: Dangerous goods",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
    "voci": [
@@ -1678,12 +1678,24 @@
     },
     {
      "id": "wh",
-     "valore": "Between 100 Wh and 160 Wh only with approval from Qantas, and only two such spare batteries or power banks.",
+     "valore": "Before 1 January 2027: 100 Wh or less with no approval; between 100 Wh and 160 Wh only with approval from Qantas, and only two such spare batteries or power banks. From 1 January 2027, power banks over 100 Wh are prohibited on Jetstar Airways (JQ) and Jetstar Japan (GK) flights.",
      "cit": [
       {
        "f": "a",
        "righe": [
+        "If you have Power banks and portable charging devices of 100Wh or less, pack them in your carry-on and ensure they remain within reach during your flight."
+       ]
+      },
+      {
+       "f": "a",
+       "righe": [
         "Only two spare batteries/power banks of between 100 Wh and 160 Wh are permitted, and you must get approval from Qantas"
+       ]
+      },
+      {
+       "f": "a",
+       "righe": [
+        "From 1 January 2027, Power banks and portable charging devices over 100Wh are prohibited on Jetstar Airways (JQ) and Jetstar Japan (GK) flights."
        ]
       }
      ],
@@ -1722,7 +1734,7 @@
    ],
    "tab": {
     "quante": "2",
-    "wh": "160 Wh; 100-160 Wh with Qantas approval",
+    "wh": "160 Wh (100-160 Wh with Qantas approval) before 1 January 2027; 100 Wh from 1 January 2027",
     "uso": "No",
     "dove": "Carry-on; within easy reach"
    },
@@ -1739,12 +1751,12 @@
   {
    "slug": "virgin-australia",
    "tipo": "regola",
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-14",
    "fonti": {
     "a": {
      "url": "https://www.virginaustralia.com/au/en/travel-info/baggage/batteries/",
      "titolo": "Virgin Australia: Batteries",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
    "voci": [
@@ -1762,7 +1774,7 @@
     },
     {
      "id": "wh",
-     "valore": "160 Wh each at most. Over 100 Wh and up to 160 Wh needs Virgin Australia's approval and must be declared at check-in; over 160 Wh is not allowed.",
+     "valore": "Before 1 January 2027: 160 Wh each at most; over 100 Wh and up to 160 Wh needs Virgin Australia's approval and must be declared at check-in; over 160 Wh is not allowed. From 1 January 2027, power banks must be 100 Wh or less.",
      "cit": [
       {
        "f": "a",
@@ -1770,6 +1782,12 @@
         "Only two power banks, each not exceeding 160Wh, are permitted per person.",
         "Batteries or power banks over 100Wh and up to 160Wh will need Virgin Australia’s approval and you must declare them at check-in (limit: two per person).",
         "Batteries or power banks over 160Wh are not allowed, except for mobility aid batteries."
+       ]
+      },
+      {
+       "f": "a",
+       "righe": [
+        "From 1 January 2027, Power banks must be 100Wh or less."
        ]
       }
      ],
@@ -1809,11 +1827,21 @@
    ],
    "tab": {
     "quante": "2",
-    "wh": "160 Wh; over 100 Wh with approval",
+    "wh": "160 Wh (over 100 Wh with approval) before 1 January 2027; 100 Wh from 1 January 2027",
     "uso": "No",
     "dove": "Seat pocket, under the seat or on you"
    },
-   "uso_cod": "no"
+   "uso_cod": "no",
+   "extra": [
+    {
+     "f": "a",
+     "etichetta": "Spare batteries (not power banks): the limit also changes on 1 January 2027",
+     "righe": [
+      "For travel before 1 January 2027: You may bring up to 20 spare (uninstalled or loose) batteries.",
+      "For travel from 1 January 2027: You may bring up to 18 in total spare (uninstalled or loose) batteries."
+     ]
+    }
+   ]
   },
   {
    "slug": "american-airlines",
@@ -2079,12 +2107,12 @@
   {
    "slug": "jetblue",
    "tipo": "regola",
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-14",
    "fonti": {
     "a": {
      "url": "https://www.jetblue.com/help/batteries",
      "titolo": "JetBlue: Batteries",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
    "voci": [

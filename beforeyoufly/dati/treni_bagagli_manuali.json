@@ -65,7 +65,7 @@
      "id": "e7b",
      "f": "es_lug",
      "tema": "extra",
-     "x": "*Guide price based on a one-way journey from London to Paris and requested more than 48 hours before departure."
+     "x": "*Guide price based on a one-way journey and requested more than 48 hours before departure."
     },
     {
      "id": "e6",
@@ -1055,7 +1055,7 @@
    "misure": "Medium suitcase up to 63 x 41 x 27 cm",
    "peso": "Not stated; you must be able to carry it yourself",
    "extra": "£40 per item over the limit, or travel may be refused",
-   "speciali": "No golf clubs, large instruments, full-size bikes or e-scooters; folding bikes with a 90x68x40 cm frame and 20\" wheels",
+   "speciali": "No golf clubs, large musical items, electronic riding suitcases, full-size bikes or e-scooters; folding bikes with a 90x68x40 cm frame and 20\" wheels",
    "risposta": "you can bring one small bag or small holdall and one medium suitcase of up to 63 x 41 x 27 cm; luggage over these limits costs £40 per item, or you may be refused travel if it cannot be stored safely.",
    "citazioni": [
     {
@@ -1068,7 +1068,7 @@
      "id": "lu5",
      "f": "lumo",
      "tema": "misure",
-     "x": "Luggage including winter sports items, above 63x41x27cm (max. 2ft tall), are not allowed."
+     "x": "Luggage including winter sports items, above 63x41x27cm (max. 2ft tall), golf clubs, large musical items and electronic riding suitcases are not allowed."
     },
     {
      "id": "lu2",

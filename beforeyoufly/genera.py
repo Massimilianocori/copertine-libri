@@ -3704,9 +3704,19 @@ def h2_stiva(C, S):
     return f"{C['nome']} checked bags and baggage fees"
 
 
+def date_fonti_stiva(S):
+    """Date di lettura delle pagine ufficiali di una compagnia, in ordine (14/12/2026: una fonte può avere la sua data «letto_il», se è
+    stata riletta da sola; senza, vale controllato_il della compagnia)."""
+    return sorted({f.get("letto_il") or S["controllato_il"] for f in S["fonti"].values()})
+
+
 def fonte_stiva(S):
+    if len(date_fonti_stiva(S)) > 1:  # pagine lette in giorni diversi: una data per pagina
+        return ('<p class="fonte">Official source: ' + " · ".join(
+            f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["titolo"])}</a>: checked on {data_lunga(f.get("letto_il") or S["controllato_il"])}'
+            + (" (read in a browser)" if f["lettura"] == "browser" else "") for f in S["fonti"].values()) + "</p>")
     return ('<p class="fonte">Official source: ' + " · ".join(f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["titolo"])}</a>' for f in S["fonti"].values()) +
-            f' · checked on {data_lunga(S["controllato_il"])} (read in a browser)</p>')
+            f' · checked on {data_lunga(S["controllato_il"])}' + (" (read in a browser)" if any(f["lettura"] == "browser" for f in S["fonti"].values()) else "") + "</p>")  # 14/12/2026: come il bagaglio a mano, solo se letta nel browser
 
 
 def box_stiva(C):
@@ -3734,7 +3744,7 @@ def box_stiva(C):
     nota += cit_bag(S["cit_nota"]) if S.get("cit_nota") else ""
     return (f'<section class="card" style="margin-top:22px" id="checked-bags" aria-label="Checked bags and fees"><h2 style="margin-top:0">{escape(h2_stiva(C, S))}</h2>'
             f'<p>This part is about bags that travel in the hold, not the cabin bags above. Every line comes from {escape(poss(C["nome"]))} own '
-            f'{"pages" if len(S["fonti"]) > 1 else "page"}, read on {data_lunga(S["controllato_il"])}.</p>'
+            f'{"pages" if len(S["fonti"]) > 1 else "page"}, read on {" and ".join(data_lunga(x) for x in date_fonti_stiva(S))}{" (the date of each page is in the source line below)" if len(date_fonti_stiva(S)) > 1 else ""}.</p>'
             f'<div class="tab tab-b"><table><thead><tr><th>{"Hold bag" if gb else "Checked bag"}</th><th>Official rule, in short</th></tr></thead><tbody>{righe}</tbody></table></div>'
             f'<p class="small">Our short summary of the official wording quoted below. “≈” marks our conversion; the other figures are {escape(poss(C["nome"]))} own. '
             f'Fees and limits can differ by route, fare and status, and airlines change them: the official page and your booking decide.</p>'
@@ -3827,7 +3837,7 @@ def cit_pb(cc):
 
 def fonte_powerbank(S):
     return ('<p class="fonte">Official source: ' + " · ".join(f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["titolo"])}</a>' for f in S["fonti"].values()) +
-            f' · checked on {data_lunga(S["controllato_il"])} (read in a browser)</p>')
+            f' · checked on {data_lunga(S["controllato_il"])}' + (" (read in a browser)" if any(f["lettura"] == "browser" for f in S["fonti"].values()) else "") + "</p>")  # 14/12/2026: come il bagaglio a mano, solo se letta nel browser
 
 
 def box_powerbank(C):
@@ -6477,8 +6487,32 @@ def fonti_big(a):
     return out
 
 
+def fallita_fonte(F):
+    """True se l'ultimo tentativo di lettura della fonte è fallito dopo l'ultima lettura buona (14/12/2026: campo ultimo_tentativo_fallito
+    scritto da raccolta/biglietti.py e raccolta/treni_bagagli.py; la riga tiene dati e data dell'ultima lettura buona)."""
+    return (F.get("ultimo_tentativo_fallito") or "") > F["letto_il"]
+
+
+def data_fonti(fonti, ids):
+    """Data «checked on» di una pagina che cita le fonti ids: la lettura più recente; ma se una fonte citata non si è fatta leggere
+    all'ultimo giro, la data più vecchia tra quelle non lette (la pagina non può dirsi controllata dopo: revisione del 14/12/2026)."""
+    fallite = [fonti[f]["letto_il"] for f in ids if fallita_fonte(fonti[f])]
+    return min(fallite) if fallite else max(fonti[f]["letto_il"] for f in ids)
+
+
+def nota_fallita(F):
+    """Frase accanto alla fonte non letta all'ultimo giro (vuota se letta)."""
+    return f' The official page did not answer our reader on {data_lunga(F["ultimo_tentativo_fallito"])}: this is its last good reading.' if fallita_fonte(F) else ""
+
+
+def eccetto_non_lette(fonti):
+    """Coda per le frasi «read on <data>» degli indici quando alcune fonti non si sono fatte leggere (senza cifre)."""
+    return (" (some official pages did not answer our reader that day: their rows keep the date of their last good reading)"
+            if any(fallita_fonte(F) for F in fonti.values()) else "")
+
+
 def data_big(a):
-    return max(BIG["fonti"][f]["letto_il"] for f in fonti_big(a))
+    return data_fonti(BIG["fonti"], fonti_big(a))
 
 
 def cit_big(a, id_):
@@ -6739,7 +6773,7 @@ def risposta_giorno_big(a, md):
     y = OGGI.year if md >= OGGI.strftime("%m-%d") else OGGI.year + 1
     iso = f"{y}-{md}"
     gg = giorno_lungo(iso)
-    if md in a["chiusure"]["md"]:
+    if md in a["chiusure"]["md"] or iso in a["chiusure"]["date"]:  # 14/12/2026: anche le chiusure scritte con l'anno (Musei Vaticani 2026-27)
         return f"No. {gg} is on the official list of closing days:"
     o = next((o for o in a["orari_speciali"] if o.get("md") == md), None)
     if o:
@@ -6794,7 +6828,7 @@ def blocco_cit_big(a, ids):
         F = BIG["fonti"][fid]
         paragrafi = "".join(f"<p>{escape(c['x'])}</p>" for c in cc)
         out.append(f'<blockquote class="cit">{paragrafi}</blockquote>'
-                   f'<p class="fonte">Source: {link_fonte_big(fid)} ({escape(F["ente"])}), checked on {data_lunga(F["letto_il"])}. Quoted word for word.</p>')
+                   f'<p class="fonte">Source: {link_fonte_big(fid)} ({escape(F["ente"])}), checked on {data_lunga(F["letto_il"])}. Quoted word for word.{nota_fallita(F)}</p>')
     return "".join(out)
 
 
@@ -7182,7 +7216,7 @@ def prima_frase_big(html=False):
     aree_t = aree_t.replace("USA", "the USA")
     testa = (f"Of the {len(BIG_ATT)} major attractions on this page, in {aree_t}, {len(calc)} publish an exact rule for releasing tickets (a day of the "
              f"week, a day of the month, fixed dates or a set number of days ahead), and the next release we calculated is at ")
-    coda = (f"; for each attraction we quote the official website, last checked on {data_lunga(BIG['controllato_il'])}, and calculate the dates "
+    coda = (f"; for each attraction we quote the official website, last checked on {data_lunga(BIG['controllato_il'])}{eccetto_non_lette(BIG['fonti'])}, and calculate the dates "
             f"from its rule.")
     if html:
         return escape(testa) + prox_big(cands, "") + escape(coda)
@@ -7237,7 +7271,7 @@ def pagina_indice_big():
 {AD}
 <h2>Every attraction</h2>
 <p>“How tickets go on sale” is our short summary of the official rule; each attraction page quotes it word for word, with the link and the date. We calculate a date only when the official rule is exact (a day of the week and a time, “the first Sunday of the month”, a day of the month, the same days every year, or the dates in an official schedule; for national parks, the permit lotteries); when tickets are released every day for a set number of days ahead, the page counts the days for you. When the official page says “roughly”, gives no day, or two official texts disagree, we show the text and no date. Times are local to the attraction. Dates calculated on {data_lunga(OGGI.isoformat())}.</p>
-<div class="tab tab-b tab-srv"><table><caption class="cap">Ticket releases, free days and closures at {len(BIG_ATT)} major attractions, from the official websites, checked on {d}</caption><thead><tr><th>Attraction</th><th>How tickets go on sale</th><th>Next release</th><th>Next free day</th><th>Next closing day</th><th>Official tickets</th><th>Checked</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>
+<div class="tab tab-b tab-srv"><table><caption class="cap">Ticket releases, free days and closures at {len(BIG_ATT)} major attractions, from the official websites, checked on {d}{eccetto_non_lette(BIG["fonti"])}</caption><thead><tr><th>Attraction</th><th>How tickets go on sale</th><th>Next release</th><th>Next free day</th><th>Next closing day</th><th>Official tickets</th><th>Checked</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>
 <p class="small">Official tickets are sold at the websites in the table; resellers may charge more.</p>
 <h2 id="calendars">Add the dates to your calendar</h2>
 <p>One calendar per attraction, with the ticket releases, free days and closures of the next six months, the official rule and the link in each event.</p>
@@ -7262,7 +7296,7 @@ def about_big(rel):
         return ""
     enti = list(dict.fromkeys(F["ente"] for F in BIG["fonti"].values()))
     return f"""<h2 id="ticket-release-dates">Ticket release dates, closures and free days</h2>
-<p>Sources: the official websites of {len(BIG_ATT)} major attractions ({escape(", ".join(enti))}), {len(BIG["fonti"])} pages in all, read on {data_lunga(BIG["controllato_il"])}. Each attraction page links every page it quotes.</p>
+<p>Sources: the official websites of {len(BIG_ATT)} major attractions ({escape(", ".join(enti))}), {len(BIG["fonti"])} pages in all, read on {data_lunga(BIG["controllato_il"])}{eccetto_non_lette(BIG["fonti"])}. Each attraction page links every page it quotes.</p>
 <p>Rules: every sentence shown between quotation marks is copied word for word from the official page. We calculate dates only from an exact official rule (a day of the week and a time, “the first Sunday of the month”, “the last Sunday of the month” with the exceptions the page lists, a day of the month, the same days every year, a fixed date, or a set number of days before the visit); the dates cover the next six months from the day we build the page, and the calendar files have the same dates. When the official page says “roughly”, gives no day, or two official texts disagree, we show the text and calculate nothing. We link only the ticket websites that the official pages name; other websites may resell tickets at a higher price. An attraction is included only if its official website answered normally on the day we checked it. This is information, not advice: museums decide.</p>"""
 
 
@@ -7886,7 +7920,7 @@ def fonti_tb(cc):
 
 
 def data_tb(c):
-    return max(TB["fonti"][f]["letto_il"] for f in fonti_tb(c["citazioni"]))
+    return data_fonti(TB["fonti"], fonti_tb(c["citazioni"]))
 
 
 def cit_tb(cc, id_):
@@ -7912,7 +7946,7 @@ def blocco_cit_tb(cc):
                     for x in gg)
         lingua = f' lang="{F["lingua"]}"' if F["lingua"] != "en" else ""
         out.append(f'<blockquote class="cit"{lingua}>{h}</blockquote><p class="fonte">Source: {link_fonte_tb(fid)} ({escape(F["ente"])}), '
-                   f'checked on {data_lunga(F["letto_il"])}. Quoted word for word.</p>')
+                   f'checked on {data_lunga(F["letto_il"])}. Quoted word for word.{nota_fallita(F)}</p>')
     return "".join(out)
 
 
@@ -8053,7 +8087,7 @@ def riga_tb(c, rel):
 
 def prima_frase_tb():
     lette, tot = len(TB_LETTE), len(TB_COMP)
-    return (f"According to the official pages of {lette} of the {tot} train companies we checked, read on {data_lunga(TB['controllato_il'])}, "
+    return (f"According to the official pages of {lette} of the {tot} train companies we checked, read on {data_lunga(TB['controllato_il'])}{eccetto_non_lette(TB['fonti'])}, "
             "the table below gives how many bags you can bring, the size limits and the fees for extra bags, with the source of each rule; "
             f"for the other {tot - lette} the official page did not open for our check or did not state a rule, so we give no rules for them.")
 
@@ -8085,7 +8119,7 @@ def pagina_indice_tb():
 {AVVISO_TB}
 <p>“Bags you can bring” and “Size limit” are our short summaries of each company’s official page; the company page quotes the rule word for word. “Not stated” means the pages we read do not say. Sizes are in the order the company writes them.</p>
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a company or country, e.g. Eurostar, Spain" data-filtro-multi aria-label="Search train companies"></div>
-<div class="tab tab-b tab-srv"><table><caption class="cap">Luggage rules of {len(TB_COMP)} train companies: {len(TB_LETTE)} read from the official pages, checked on {d}</caption><thead><tr><th>Train company</th><th>Bags you can bring</th><th>Size limit</th><th>Extra bags and fees</th><th>Source, checked</th></tr></thead><tbody>{righe}</tbody></table></div>
+<div class="tab tab-b tab-srv"><table><caption class="cap">Luggage rules of {len(TB_COMP)} train companies: {len(TB_LETTE)} read from the official pages, checked on {d}{eccetto_non_lette(TB["fonti"])}</caption><thead><tr><th>Train company</th><th>Bags you can bring</th><th>Size limit</th><th>Extra bags and fees</th><th>Source, checked</th></tr></thead><tbody>{righe}</tbody></table></div>
 {AD}
 {link_es_tb(rel)}
 <p class="altri-pass">{ico("bag")}<span>Flying instead? <a href="{rel}{BAG_BASE}/">Cabin bag size by airline</a> · <a href="{rel}liquids/">liquids rules by airport</a></span></p>
@@ -8105,7 +8139,7 @@ def stazione_es(sid):
 
 
 def data_es():
-    return max(TB["fonti"][f]["letto_il"] for f in fonti_tb(TB_EUR["citazioni"]) + [TB_EUR["fonte_tabella"]])
+    return data_fonti(TB["fonti"], fonti_tb(TB_EUR["citazioni"]) + [TB_EUR["fonte_tabella"]])
 
 
 def frasi_ees_es():
@@ -8203,7 +8237,7 @@ def about_tb(rel):
     enti = list(dict.fromkeys(F["ente"] for F in TB["fonti"].values()))
     non = [c["nome"] for c in TB_COMP if not c["letta"]]
     return f"""<h2 id="{TB_BASE}">Luggage rules on trains and Eurostar check-in times</h2>
-<p>Sources: the official pages of the train companies ({escape(", ".join(enti))}), {len(TB["fonti"])} pages in all, read on {data_lunga(TB["controllato_il"])}. Each company page links every page it quotes. The <a href="{rel}{TB_ES}/">Eurostar check-in page</a> copies the numbers of Eurostar’s own table of recommended arrival times, and quotes Eurostar, the European Commission and GOV.UK on EES.</p>
+<p>Sources: the official pages of the train companies ({escape(", ".join(enti))}), {len(TB["fonti"])} pages in all, read on {data_lunga(TB["controllato_il"])}{eccetto_non_lette(TB["fonti"])}. Each company page links every page it quotes. The <a href="{rel}{TB_ES}/">Eurostar check-in page</a> copies the numbers of Eurostar’s own table of recommended arrival times, and quotes Eurostar, the European Commission and GOV.UK on EES.</p>
 <p>Rules: every sentence shown between quotation marks is copied word for word from the official page (Spanish with our translation); the short summaries in the tables are ours. A company gets a page only when its official page states how many bags or how large they can be. Some official websites answer automated checks with an error or an anti-robot page, or do not state a rule; we do not try to pass those checks and we do not take rules from other websites, so these companies have no page and the table says why: {escape(", ".join(non))}.</p>"""
 
 
@@ -9690,6 +9724,15 @@ def data_file_in():
     return max(IN["fonti"][f]["file_del"] for f in ("fee_tv", "fee_altri"))
 
 
+def frase_file_in():
+    """Data dei due file PDF sul sito ufficiale (intestazione Last-Modified): una frase sola se è la stessa, altrimenti una data per file
+    (14/12/2026, revisione: «Both files were updated on» non era vero con due date diverse)."""
+    tv, altri = IN["fonti"]["fee_tv"]["file_del"], IN["fonti"]["fee_altri"]["file_del"]
+    if tv == altri:
+        return f"Both files were updated on the official website on {data_lunga(tv)}"
+    return f"The e-Tourist file was updated on the official website on {data_lunga(tv)}; the other file on {data_lunga(altri)}"
+
+
 def moda_in(k):
     """Valore più frequente di una colonna e quanti Paesi lo hanno (Paesi presenti nella tabella, '-' escluso)."""
     vv = [val_in(p, k) for p in IN_PAESI if grezzo_in(p, k) not in (None, "-")]
@@ -9707,8 +9750,7 @@ def link_pdf_in(fid):
 
 def fonte_tabelle_in(cosa="Figures copied from the official tables", con_3=True):
     return (f'<p class="fonte">Source: {link_pdf_in("fee_tv")}, dated {data_lunga(data_tab_in("fee_tv"))}, and {link_pdf_in("fee_altri")}, dated '
-            f'{data_lunga(data_tab_in("fee_altri"))} (Bureau of Immigration, Ministry of Home Affairs, Government of India). Both files were updated on '
-            f'the official website on {data_lunga(data_file_in())}; checked on {data_lunga(data_in())}. {cosa}'
+            f'{data_lunga(data_tab_in("fee_altri"))} (Bureau of Immigration, Ministry of Home Affairs, Government of India). {frase_file_in()}; checked on {data_lunga(data_in())}. {cosa}'
             + ('; the “with 3% bank charge” figures are our calculation.</p>' if con_3 else '.</p>'))
 
 
@@ -10243,7 +10285,7 @@ def pagina_indice_in():
 <p class="small" aria-live="polite">Showing <span data-in-n>{len(IN_PAESI)}</span> of {len(IN_PAESI)} countries and territories. Fees in US dollars, without the 3% bank charge.</p>
 <div class="tab tab-b tab-srv tab-in" data-in-tab data-vista="tutti"><table><caption class="cap">India e-Visa fee by nationality in US dollars, from the official tables (checked on {d})</caption><thead><tr><th>Country (as in the tables)</th>{"".join(f'<th data-c="{k}">{escape(n)}</th>' for k, n in COL_IN)}</tr></thead><tbody>{righe}</tbody></table></div>
 <ul>
-<li>e-Tourist table: {n_tv} countries and territories, dated {data_lunga(data_tab_in("fee_tv"))}. Table for the e-Business, e-Medical and e-Medical Attendant Visas: {len(IN_PAESI)}, dated {data_lunga(data_tab_in("fee_altri"))}. Both files were updated on the official website on {data_lunga(data_file_in())}.</li>
+<li>e-Tourist table: {n_tv} countries and territories, dated {data_lunga(data_tab_in("fee_tv"))}. Table for the e-Business, e-Medical and e-Medical Attendant Visas: {len(IN_PAESI)}, dated {data_lunga(data_tab_in("fee_altri"))}. {frase_file_in()}.</li>
 <li>{escape(NOTA_STAGIONI_IN)} “-” means the table gives no fee; “not in table” means the country is not in the e-Tourist table.</li>
 <li>The second table’s title also names the e-Conference Visa, but the table has no separate column for it. Other e-Visas (e-Student, e-Transit and others) are not in these two tables.</li>
 </ul>

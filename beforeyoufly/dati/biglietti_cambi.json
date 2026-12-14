@@ -1,6 +1,104 @@
 {
  "cambi": [
   {
+   "data": "2026-12-14",
+   "fonte": "louvre",
+   "url": "https://www.louvre.fr/en/visit/hours-admission",
+   "prima": "03da6fb58509facc",
+   "dopo": "f76ae2042092a440"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "vat_orari",
+   "url": "https://www.museivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html",
+   "prima": "aa41fcc0d7809740",
+   "dopo": "2fc3a79b637fb449"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "alh_orari",
+   "url": "https://www.alhambra-patronato.es/en/visit/opening-hours-and-prices",
+   "prima": "389f56c39a461372",
+   "dopo": "a5d3cc8e8ea07fd3"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "cap",
+   "url": "https://www.visitthecapitol.gov/visit/book-a-tour",
+   "prima": "35e9db14b2a78e18",
+   "dopo": "0d3bbae954ec7d39"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "ghp_ticket",
+   "url": "https://ghibli-park.jp/en/ticket/",
+   "prima": "52b356e1f59d181c",
+   "dopo": "4cd0222547af72a8"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "louvre",
+   "url": "https://www.louvre.fr/en/visit/hours-admission",
+   "prima": "f08c995c8cb583e7",
+   "dopo": "03da6fb58509facc"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "m911_v1",
+   "url": "https://www.911memorial.org/visit/visit-museum-1",
+   "prima": "87cd483916f44631",
+   "dopo": "28e7ae905676a194"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "nin_biglietti",
+   "url": "https://museum-tickets.nintendo.com/en/",
+   "prima": "57533d5154716384",
+   "dopo": "93c0994cad64b30f"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "vat_orari",
+   "url": "https://www.museivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html",
+   "prima": "538c0a22e7ed8798",
+   "dopo": "aa41fcc0d7809740"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "ver_tick",
+   "url": "https://en.chateauversailles.fr/plan-your-visit/tickets-and-prices",
+   "prima": "202645f361fa2eac",
+   "dopo": "2fb0208c6a82cadd"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "vg",
+   "url": "https://www.vangoghmuseum.nl/en/visit/tickets-and-ticket-prices",
+   "prima": "32fcf740e0ee463c",
+   "dopo": "c8f90c751ffc6066"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "vg_hours",
+   "url": "https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours",
+   "prima": "c32d1be690c85d82",
+   "dopo": "dc2d5e9d86f20bf5"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "wave_rec",
+   "url": "https://www.recreation.gov/camping/poi/274309",
+   "prima": "b481db0366bfc4ac",
+   "dopo": "809118ac0c031aa2"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "whit_rec",
+   "url": "https://www.recreation.gov/permits/445860",
+   "prima": "9f571f17bb5f00f7",
+   "dopo": "5716eb558ca45f62"
+  },
+  {
    "data": "2026-11-14",
    "fonte": "nin_biglietti",
    "url": "https://museum-tickets.nintendo.com/en/",

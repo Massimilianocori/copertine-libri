@@ -78,7 +78,7 @@ def ricontrollo():
     voci = []
     for C in d["compagnie"]:
         for k, f in C["fonti"].items():
-            voci.append((f"{C['slug']} ({k})", f["url"], sorted({norm(" ".join(c["righe"])) for c in citazioni(C) if c["f"] == k})))
+            voci.append((f"{C['slug']} ({k})", f["url"], sorted({norm(r) for c in citazioni(C) + C.get("cit_nota", []) if c["f"] == k for r in c["righe"]})))  # 14/12/2026: riga per riga, come verifica.py e powerbank.py (le righe di una citazione non sono sempre una di seguito all'altra nel testo del client semplice)
     urls = sorted({u for _, u, _ in voci})
     CACHE.mkdir(parents=True, exist_ok=True)
     letti = leggi_pagine(urls)

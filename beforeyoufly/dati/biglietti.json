@@ -1,6 +1,6 @@
 {
  "_nota": "Uscita dei biglietti, chiusure e giorni gratis delle grandi attrazioni: regole scritte a mano in dati/biglietti_manuali.json (citazioni parola per parola), fonti rilette da raccolta/biglietti.py (HTTP, data di lettura, impronta della zona citata). Le date le calcola genera.py dalle regole. Non modificare a mano: rilanciare lo script.",
- "controllato_il": "2026-11-14",
+ "controllato_il": "2026-12-14",
  "fonti": {
   "acad": {
    "url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
@@ -10,10 +10,11 @@
    "byte": 59810,
    "ente": "National Park Service",
    "titolo": "Acadia National Park: Cadillac Summit Road Vehicle Reservations (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "1ff8c7242f5c0ad8",
-   "frasi": 10
+   "frasi": 10,
+   "impronta_frasi": "e63d37ccdcbd70c2"
   },
   "af_faq": {
    "url": "https://www.annefrank.org/en/museum/frequently-asked-questions/",
@@ -23,23 +24,25 @@
    "byte": 49406,
    "ente": "Anne Frank House",
    "titolo": "Anne Frank House: Frequently Asked Questions",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-30",
    "impronta": "d53c19964ee27d7a",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "d53c19964ee27d7a"
   },
   "af_tickets": {
    "url": "https://www.annefrank.org/en/museum/tickets/",
    "pagina": "https://www.annefrank.org/en/museum/tickets/",
    "url_finale": "https://www.annefrank.org/en/museum/tickets/",
    "http": 200,
-   "byte": 51651,
+   "byte": 52731,
    "ente": "Anne Frank House",
    "titolo": "Anne Frank House: Tickets",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-12",
    "impronta": "40474587fbd53852",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "de68055fdbb19af8"
   },
   "alca_fees": {
    "url": "https://www.nps.gov/alca/planyourvisit/fees.htm",
@@ -49,10 +52,11 @@
    "byte": 41590,
    "ente": "National Park Service",
    "titolo": "Alcatraz Island: Fees & Passes (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "aaeebd628ebd7fe4",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "c385256ee5c645c1"
   },
   "alca_hours": {
    "url": "https://www.nps.gov/alca/planyourvisit/hours.htm",
@@ -62,10 +66,11 @@
    "byte": 39036,
    "ente": "National Park Service",
    "titolo": "Alcatraz Island: Operating Hours & Seasons (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "62d375139452b33f",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "f87a9cabb1c3f266"
   },
   "alh_2018": {
    "url": "https://www.alhambra-patronato.es/en/notas-prensa/new-system-for-the-reservation-and-sale-of-tickets-to-the-alhambra",
@@ -75,10 +80,11 @@
    "byte": 103299,
    "ente": "Patronato de la Alhambra y Generalife",
    "titolo": "Alhambra: New system for the reservation and sale of tickets (press release, 8 January 2018)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-30",
    "impronta": "a866e8f9a6f7c998",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "a866e8f9a6f7c998"
   },
   "alh_faq": {
    "url": "https://www.alhambra-patronato.es/en/visit/faq",
@@ -88,49 +94,53 @@
    "byte": 229040,
    "ente": "Patronato de la Alhambra y Generalife",
    "titolo": "Alhambra: Visit F.A.Q.",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-30",
    "impronta": "c168eaa59503445a",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "c168eaa59503445a"
   },
   "alh_orari": {
    "url": "https://www.alhambra-patronato.es/en/visit/opening-hours-and-prices",
    "pagina": "https://www.alhambra-patronato.es/en/visit/opening-hours-and-prices",
    "url_finale": "https://www.alhambra-patronato.es/en/visit/opening-hours-and-prices",
    "http": 200,
-   "byte": 218407,
+   "byte": 220784,
    "ente": "Patronato de la Alhambra y Generalife",
    "titolo": "Alhambra: Opening hours and prices",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-10-30",
-   "impronta": "389f56c39a461372",
-   "frasi": 4
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "a5d3cc8e8ea07fd3",
+   "frasi": 4,
+   "impronta_frasi": "d19824ec4d3306da"
   },
   "cap": {
    "url": "https://www.visitthecapitol.gov/visit/book-a-tour",
    "pagina": "https://www.visitthecapitol.gov/visit/book-a-tour",
    "url_finale": "https://www.visitthecapitol.gov/visit/book-a-tour",
    "http": 200,
-   "byte": 42455,
+   "byte": 43371,
    "ente": "U.S. Capitol Visitor Center",
    "titolo": "U.S. Capitol Visitor Center: Book a Tour",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-14",
-   "impronta": "35e9db14b2a78e18",
-   "frasi": 7
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "0d3bbae954ec7d39",
+   "frasi": 7,
+   "impronta_frasi": "c6d2ffd642b1fac1"
   },
   "cap_hours": {
    "url": "https://www.visitthecapitol.gov/visit/directions-and-hours",
    "pagina": "https://www.visitthecapitol.gov/visit/directions-and-hours",
    "url_finale": "https://www.visitthecapitol.gov/visit/directions-and-hours",
    "http": 200,
-   "byte": 30715,
+   "byte": 31805,
    "ente": "U.S. Capitol Visitor Center",
    "titolo": "U.S. Capitol Visitor Center: Directions & Hours",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "fd6cec2f2ba88e06",
-   "frasi": 2
+   "frasi": 2,
+   "impronta_frasi": "de8f45d2fb4acd5e"
   },
   "cat_home": {
    "url": "https://www.catacombes.paris.fr/en",
@@ -140,10 +150,11 @@
    "byte": 39707,
    "ente": "Catacombes de Paris (Paris Musées)",
    "titolo": "The Paris Catacombs: official website",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-12",
    "impronta": "79833c7331b1c44c",
-   "frasi": 2
+   "frasi": 2,
+   "impronta_frasi": "f7c25bdf555bf10a"
   },
   "cat_info": {
    "url": "https://www.catacombes.paris.fr/en/visit/useful-information",
@@ -153,10 +164,11 @@
    "byte": 33948,
    "ente": "Catacombes de Paris (Paris Musées)",
    "titolo": "Paris Catacombs: Useful Information",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-12",
    "impronta": "6c00ccc74ba8f5a5",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "a442af631aaf1410"
   },
   "cat_prima": {
    "url": "https://www.catacombes.paris.fr/en/visit/please-read-your-visit",
@@ -166,10 +178,11 @@
    "byte": 32643,
    "ente": "Catacombes de Paris (Paris Musées)",
    "titolo": "Paris Catacombs: Please read before your visit",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-12",
    "impronta": "39ab05884dca466b",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "39ab05884dca466b"
   },
   "cen_info": {
    "url": "https://cenacolovinciano.org/en/info/",
@@ -182,7 +195,10 @@
    "letto_il": "2026-11-14",
    "cambiato_il": "2026-10-30",
    "impronta": "1c07d893b410cf35",
-   "frasi": 14
+   "frasi": 14,
+   "ultimo_tentativo_fallito": "2026-12-14",
+   "ultimo_errore": "HTTP 403",
+   "impronta_frasi": "f37970d48d5769cd"
   },
   "col_full": {
    "url": "https://colosseo.it/en/tickets/full-experience-underground-arena/",
@@ -192,10 +208,11 @@
    "byte": 102310,
    "ente": "Parco archeologico del Colosseo",
    "titolo": "Parco archeologico del Colosseo: ticket “Full Experience Underground and Arena”",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "5e48dc8cedfc076f",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "5e48dc8cedfc076f"
   },
   "col_orari": {
    "url": "https://colosseo.it/en/opening-times-and-tickets/",
@@ -205,10 +222,11 @@
    "byte": 110681,
    "ente": "Parco archeologico del Colosseo",
    "titolo": "Parco archeologico del Colosseo: Opening Times and Tickets",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "1e0d89c7df6332ae",
-   "frasi": 6
+   "frasi": 6,
+   "impronta_frasi": "e3f2800ed90e40e0"
   },
   "col_t24": {
    "url": "https://colosseo.it/en/tickets/colosseum-roman-forum-palatine/",
@@ -218,62 +236,67 @@
    "byte": 97353,
    "ente": "Parco archeologico del Colosseo",
    "titolo": "Parco archeologico del Colosseo: ticket “Colosseum, Roman Forum and Palatine”",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "e21720f1ec392028",
-   "frasi": 4
+   "frasi": 4,
+   "impronta_frasi": "28a07f9d6d08baa9"
   },
   "ghm_ore": {
    "url": "https://www.ghibli-museum.jp/en/hours-and-directions/",
    "pagina": "https://www.ghibli-museum.jp/en/hours-and-directions/",
    "url_finale": "https://www.ghibli-museum.jp/en/hours-and-directions/",
    "http": 200,
-   "byte": 15316,
+   "byte": 15325,
    "ente": "Ghibli Museum, Mitaka",
    "titolo": "Ghibli Museum: Hours and Directions",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "94dd83ba381adcc3",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "94dd83ba381adcc3"
   },
   "ghm_tickets": {
    "url": "https://www.ghibli-museum.jp/en/tickets/",
    "pagina": "https://www.ghibli-museum.jp/en/tickets/",
    "url_finale": "https://www.ghibli-museum.jp/en/tickets/",
    "http": 200,
-   "byte": 43732,
+   "byte": 43718,
    "ente": "Ghibli Museum, Mitaka",
    "titolo": "Ghibli Museum: Tickets",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "d1185a64ea159213",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "529c9593be16ae70"
   },
   "ghp_ticket": {
    "url": "https://ghibli-park.jp/en/ticket/",
    "pagina": "https://ghibli-park.jp/en/ticket/",
    "url_finale": "https://ghibli-park.jp/en/ticket/",
    "http": 200,
-   "byte": 36818,
+   "byte": 36821,
    "ente": "Ghibli Park",
    "titolo": "Ghibli Park: Tickets (Overseas Purchase)",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-10-31",
-   "impronta": "52b356e1f59d181c",
-   "frasi": 8
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "4cd0222547af72a8",
+   "frasi": 8,
+   "impronta_frasi": "de6171b11523618b"
   },
   "glac": {
    "url": "https://www.nps.gov/glac/planyourvisit/vehicle-reservations.htm",
    "pagina": "https://www.nps.gov/glac/planyourvisit/vehicle-reservations.htm",
    "url_finale": "https://www.nps.gov/glac/planyourvisit/vehicle-reservations2026.htm",
    "http": 200,
-   "byte": 39649,
+   "byte": 39915,
    "ente": "National Park Service",
    "titolo": "Glacier National Park: Vehicle Reservations in 2026 (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "ffebf22d816c0fc0",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "449bf9090be39ae5"
   },
   "glac_fees": {
    "url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
@@ -283,23 +306,25 @@
    "byte": 71265,
    "ente": "National Park Service",
    "titolo": "Glacier National Park: Fees & Passes (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "25f877bc563f1efc",
-   "frasi": 2
+   "frasi": 2,
+   "impronta_frasi": "858c996b815196cf"
   },
   "gomuwo": {
    "url": "https://gomuirwoods.com/",
    "pagina": "https://gomuirwoods.com/",
    "url_finale": "https://gomuirwoods.com/",
    "http": 200,
-   "byte": 20646,
+   "byte": 20648,
    "ente": "GoMuirWoods.com (ACE Parking, concessioner authorized by the National Park Service)",
    "titolo": "Muir Woods Parking and Shuttle Reservations: official website",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "9b53883daaa632ca",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "8d663afbe21192d3"
   },
   "gomuwo_faq": {
    "url": "https://gomuirwoods.com/muir/faq",
@@ -309,10 +334,11 @@
    "byte": 31785,
    "ente": "GoMuirWoods.com (ACE Parking, concessioner authorized by the National Park Service)",
    "titolo": "Muir Woods Parking and Shuttle Reservations: Frequently Asked Questions",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "af1f444364603766",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "8a580f435f0a2c99"
   },
   "hale_sun": {
    "url": "https://www.nps.gov/hale/planyourvisit/sunrise.htm",
@@ -322,10 +348,11 @@
    "byte": 53806,
    "ente": "National Park Service",
    "titolo": "Haleakalā National Park: Sunrise (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-13",
    "impronta": "7ccf3a4deb5ca98c",
-   "frasi": 8
+   "frasi": 8,
+   "impronta_frasi": "87d5136abaf89bf7"
   },
   "kun_palazzo": {
    "url": "https://sankan.kunaicho.go.jp/english/guide/koukyo.html",
@@ -335,36 +362,39 @@
    "byte": 60346,
    "ente": "Imperial Household Agency",
    "titolo": "Imperial Household Agency: The Imperial Palace, Facilities and Visit Guidelines",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "8ea37d35195ecf46",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "d3433ee281520f06"
   },
   "louvre": {
    "url": "https://www.louvre.fr/en/visit/hours-admission",
    "pagina": "https://www.louvre.fr/en/visit/hours-admission",
    "url_finale": "https://www.louvre.fr/en/visit/hours-admission",
    "http": 200,
-   "byte": 215830,
+   "byte": 221891,
    "ente": "Musée du Louvre",
    "titolo": "Louvre: Hours & admission",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-14",
-   "impronta": "f08c995c8cb583e7",
-   "frasi": 9
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "f76ae2042092a440",
+   "frasi": 11,
+   "impronta_frasi": "e483ec074f6418e7"
   },
   "m911_v1": {
    "url": "https://www.911memorial.org/visit/visit-museum-1",
    "pagina": "https://www.911memorial.org/visit/visit-museum-1",
    "url_finale": "https://www.911memorial.org/visit/visit-museum-1",
    "http": 200,
-   "byte": 103066,
+   "byte": 102570,
    "ente": "National September 11 Memorial & Museum",
    "titolo": "9/11 Memorial & Museum: Visit the Museum",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-14",
-   "impronta": "87cd483916f44631",
-   "frasi": 10
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "28e7ae905676a194",
+   "frasi": 10,
+   "impronta_frasi": "efb8e8c52f5c37ab"
   },
   "muwo_fees": {
    "url": "https://www.nps.gov/muwo/planyourvisit/fees.htm",
@@ -374,23 +404,25 @@
    "byte": 53014,
    "ente": "National Park Service",
    "titolo": "Muir Woods National Monument: Fees and Passes (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "421a4a3991287ed6",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "421a4a3991287ed6"
   },
   "nin_biglietti": {
    "url": "https://museum-tickets.nintendo.com/en/",
    "pagina": "https://museum-tickets.nintendo.com/en/",
    "url_finale": "https://museum-tickets.nintendo.com/en/",
    "http": 200,
-   "byte": 31517,
+   "byte": 31169,
    "ente": "Nintendo Museum (Nintendo Co., Ltd.)",
    "titolo": "Nintendo Museum Ticketing Website",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-14",
-   "impronta": "57533d5154716384",
-   "frasi": 4
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "93c0994cad64b30f",
+   "frasi": 4,
+   "impronta_frasi": "c8f05081da146fdd"
   },
   "nin_guida": {
    "url": "https://museum.nintendo.com/en/guide/visit-flow/index.html",
@@ -400,23 +432,25 @@
    "byte": 40381,
    "ente": "Nintendo Museum (Nintendo Co., Ltd.)",
    "titolo": "Nintendo Museum: From Ticket Reservation to Arrival at the Museum",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "98624eaab7cdefed",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "2e869ade7b1cffba"
   },
   "nin_home": {
    "url": "https://museum.nintendo.com/en/",
    "pagina": "https://museum.nintendo.com/en/",
    "url_finale": "https://museum.nintendo.com/en/index.html",
    "http": 200,
-   "byte": 48591,
+   "byte": 48588,
    "ente": "Nintendo Museum (Nintendo Co., Ltd.)",
    "titolo": "Nintendo Museum: official website",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "f19a9bb2d3e6683f",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "f19a9bb2d3e6683f"
   },
   "perl_hours": {
    "url": "https://www.nps.gov/perl/planyourvisit/hours.htm",
@@ -426,10 +460,11 @@
    "byte": 39388,
    "ente": "National Park Service",
    "titolo": "Pearl Harbor National Memorial: Operating Hours & Seasons (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "3528dab582d63fde",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "b035900440978b37"
   },
   "perl_rec": {
    "url": "https://www.recreation.gov/ticket/facility/233338",
@@ -439,36 +474,39 @@
    "byte": 24002,
    "ente": "Recreation.gov (National Park Service)",
    "titolo": "Recreation.gov: Arizona Memorial Tours, Pearl Harbor National Memorial",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "4bc95b2ffc977f6b",
-   "frasi": 9
+   "frasi": 9,
+   "impronta_frasi": "fd5c2fc165105256"
   },
   "pom_home": {
    "url": "https://pompeiisites.org/en/",
    "pagina": "https://pompeiisites.org/en/",
    "url_finale": "https://pompeiisites.org/en/",
    "http": 200,
-   "byte": 131254,
+   "byte": 133212,
    "ente": "Archaeological Park of Pompeii",
    "titolo": "Pompeii Sites: official website",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-30",
    "impronta": "d69ff40dcf190256",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "d69ff40dcf190256"
   },
   "pom_orari": {
    "url": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/",
    "pagina": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/",
    "url_finale": "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/",
    "http": 200,
-   "byte": 106295,
+   "byte": 108134,
    "ente": "Archaeological Park of Pompeii",
    "titolo": "Pompeii Sites: Timetables and tickets",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-30",
    "impronta": "38f15a95bb052589",
-   "frasi": 6
+   "frasi": 6,
+   "impronta_frasi": "368943f547c536ca"
   },
   "romo": {
    "url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
@@ -478,36 +516,39 @@
    "byte": 110821,
    "ente": "National Park Service",
    "titolo": "Rocky Mountain National Park: Timed Entry Permit System (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "1038ee828bca48b2",
-   "frasi": 8
+   "frasi": 8,
+   "impronta_frasi": "c9997d9320f0bd65"
   },
   "sf_faq": {
    "url": "https://sagradafamilia.org/en/faqs",
    "pagina": "https://sagradafamilia.org/en/faqs",
    "url_finale": "https://sagradafamilia.org/en/faqs",
    "http": 200,
-   "byte": 120789,
+   "byte": 127676,
    "ente": "Basílica de la Sagrada Família",
    "titolo": "Sagrada Família: FAQs",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-30",
    "impronta": "ac53478d07bba869",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "140d2f9e2b95418f"
   },
   "sf_orari": {
    "url": "https://sagradafamilia.org/en/schedules-how-to-get",
    "pagina": "https://sagradafamilia.org/en/schedules-how-to-get",
    "url_finale": "https://sagradafamilia.org/en/schedules-how-to-get",
    "http": 200,
-   "byte": 138404,
+   "byte": 138808,
    "ente": "Basílica de la Sagrada Família",
    "titolo": "Sagrada Família: Opening hours and getting here",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-30",
    "impronta": "82cbcf022cc8e6eb",
-   "frasi": 4
+   "frasi": 4,
+   "impronta_frasi": "8808dcf156afc42c"
   },
   "stli_faq": {
    "url": "https://www.nps.gov/stli/faqs.htm",
@@ -517,10 +558,11 @@
    "byte": 48995,
    "ente": "National Park Service",
    "titolo": "Statue of Liberty National Monument: Frequently Asked Questions (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "b8db2923bfcb6823",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "ecd485bcbd23d494"
   },
   "stli_fees": {
    "url": "https://www.nps.gov/stli/planyourvisit/fees.htm",
@@ -530,10 +572,11 @@
    "byte": 42765,
    "ente": "National Park Service",
    "titolo": "Statue of Liberty National Monument: Fees & Passes (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "e166884bfa3e4488",
-   "frasi": 4
+   "frasi": 4,
+   "impronta_frasi": "3a1ac725b336b6e3"
   },
   "stli_hours": {
    "url": "https://www.nps.gov/stli/planyourvisit/hours.htm",
@@ -543,10 +586,11 @@
    "byte": 35295,
    "ente": "National Park Service",
    "titolo": "Statue of Liberty National Monument: Operating Hours & Seasons (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "5a027defab6b6e16",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "5a027defab6b6e16"
   },
   "stli_tick": {
    "url": "https://www.cityexperiences.com/new-york/city-cruises/statue/",
@@ -559,7 +603,10 @@
    "letto_il": "2026-11-14",
    "cambiato_il": "2026-11-14",
    "impronta": "c636a48b85b284e2",
-   "frasi": 2
+   "frasi": 2,
+   "ultimo_tentativo_fallito": "2026-12-14",
+   "ultimo_errore": "HTTP 403",
+   "impronta_frasi": "8d0ece964a99e5d4"
   },
   "sumo_date": {
    "url": "https://www.sumo.or.jp/EnTicket/year_schedule/",
@@ -572,189 +619,206 @@
    "letto_il": "2026-11-14",
    "cambiato_il": "2026-10-31",
    "impronta": "e8c8193c94747c29",
-   "frasi": 1
+   "frasi": 1,
+   "ultimo_tentativo_fallito": "2026-12-14",
+   "ultimo_errore": "rinvio a una pagina d'errore o anti-robot (https://www.sumo.or.jp/Mischief/)",
+   "impronta_frasi": "e8c8193c94747c29"
   },
   "sumo_home": {
    "url": "https://www.sumo.or.jp/En/",
    "pagina": "https://www.sumo.or.jp/En/",
    "url_finale": "https://www.sumo.or.jp/En/",
    "http": 200,
-   "byte": 30130,
+   "byte": 29298,
    "ente": "Japan Sumo Association (Nihon Sumo Kyokai)",
    "titolo": "Nihon Sumo Kyokai: Official Grand Sumo Home Page",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "c554e24591301e17",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "c554e24591301e17"
   },
   "vat_orari": {
    "url": "https://www.museivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html",
    "pagina": "https://www.museivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html",
    "url_finale": "https://www.museivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html",
    "http": 200,
-   "byte": 36062,
+   "byte": 38871,
    "ente": "Vatican Museums",
    "titolo": "Vatican Museums: Days & Hours of closure",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-12",
-   "impronta": "538c0a22e7ed8798",
-   "frasi": 4
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "2fc3a79b637fb449",
+   "frasi": 5,
+   "impronta_frasi": "d400fa6e43d2ea39"
   },
   "vat_tariffe": {
    "url": "https://www.museivaticani.va/content/museivaticani-mobile/en/organizza-visita/tariffe-e-biglietti.html",
    "pagina": "https://www.museivaticani.va/content/museivaticani-mobile/en/organizza-visita/tariffe-e-biglietti.html",
    "url_finale": "https://www.museivaticani.va/content/museivaticani-mobile/en/organizza-visita/tariffe-e-biglietti.html",
    "http": 200,
-   "byte": 45922,
+   "byte": 46550,
    "ente": "Vatican Museums",
    "titolo": "Vatican Museums: Prices and Tickets",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-30",
    "impronta": "d38bd8f1597eb953",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "d38bd8f1597eb953"
   },
   "ver_faq": {
    "url": "https://en.chateauversailles.fr/plan-your-visit/faq",
    "pagina": "https://en.chateauversailles.fr/plan-your-visit/faq",
    "url_finale": "https://en.chateauversailles.fr/plan-your-visit/faq",
    "http": 200,
-   "byte": 165662,
+   "byte": 166638,
    "ente": "Château de Versailles",
    "titolo": "Palace of Versailles: FAQ",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "5f6e124a91e8cb5d",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "5f6e124a91e8cb5d"
   },
   "ver_info": {
    "url": "https://en.chateauversailles.fr/plan-your-visit/practical-information",
    "pagina": "https://en.chateauversailles.fr/plan-your-visit/practical-information",
    "url_finale": "https://en.chateauversailles.fr/plan-your-visit/practical-information",
    "http": 200,
-   "byte": 129132,
+   "byte": 130213,
    "ente": "Château de Versailles",
    "titolo": "Palace of Versailles: Practical information",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "c93393f90f23abe7",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "c93393f90f23abe7"
   },
   "ver_tick": {
    "url": "https://en.chateauversailles.fr/plan-your-visit/tickets-and-prices",
    "pagina": "https://en.chateauversailles.fr/plan-your-visit/tickets-and-prices",
    "url_finale": "https://en.chateauversailles.fr/plan-your-visit/tickets-and-prices",
    "http": 200,
-   "byte": 152283,
+   "byte": 156514,
    "ente": "Château de Versailles",
    "titolo": "Palace of Versailles: Tickets and prices",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-14",
-   "impronta": "202645f361fa2eac",
-   "frasi": 7
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "2fb0208c6a82cadd",
+   "frasi": 7,
+   "impronta_frasi": "cd2eb444ad24037a"
   },
   "vg": {
    "url": "https://www.vangoghmuseum.nl/en/visit/tickets-and-ticket-prices",
    "pagina": "https://www.vangoghmuseum.nl/en/visit/tickets-and-ticket-prices",
    "url_finale": "https://www.vangoghmuseum.nl/en/visit/tickets-and-ticket-prices",
    "http": 200,
-   "byte": 84820,
+   "byte": 85454,
    "ente": "Van Gogh Museum",
    "titolo": "Van Gogh Museum: Tickets and Ticket Prices",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-14",
-   "impronta": "32fcf740e0ee463c",
-   "frasi": 4
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "c8f90c751ffc6066",
+   "frasi": 4,
+   "impronta_frasi": "edd1e672ca447fdc"
   },
   "vg_faq": {
    "url": "https://www.vangoghmuseum.nl/en/visit/frequently-asked-questions",
    "pagina": "https://www.vangoghmuseum.nl/en/visit/frequently-asked-questions",
    "url_finale": "https://www.vangoghmuseum.nl/en/visit/frequently-asked-questions",
    "http": 200,
-   "byte": 137635,
+   "byte": 138464,
    "ente": "Van Gogh Museum",
    "titolo": "Van Gogh Museum: Frequently Asked Questions",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "f834b68494778c96",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "3c83b7656a095da6"
   },
   "vg_hours": {
    "url": "https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours",
    "pagina": "https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours",
    "url_finale": "https://www.vangoghmuseum.nl/en/visit/address-and-opening-hours",
    "http": 200,
-   "byte": 108962,
+   "byte": 108653,
    "ente": "Van Gogh Museum",
    "titolo": "Van Gogh Museum: Address and Opening Hours",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-14",
-   "impronta": "c32d1be690c85d82",
-   "frasi": 3
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "dc2d5e9d86f20bf5",
+   "frasi": 3,
+   "impronta_frasi": "d422a29eaf33da86"
   },
   "wave_blm": {
    "url": "https://www.blm.gov/programs/recreation/permits-and-passes/lotteries-and-permit-systems/arizona/coyote-buttes-north",
    "pagina": "https://www.blm.gov/programs/recreation/permits-and-passes/lotteries-and-permit-systems/arizona/coyote-buttes-north",
    "url_finale": "https://www.blm.gov/programs/recreation/permits-and-passes/lotteries-and-permit-systems/arizona/coyote-buttes-north",
    "http": 200,
-   "byte": 84304,
+   "byte": 166996,
    "ente": "Bureau of Land Management",
    "titolo": "BLM: Coyote Buttes North (The Wave)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-12",
    "impronta": "40e20162c1e03c78",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "6eacade80d4c01ee"
   },
   "wave_rec": {
    "url": "https://www.recreation.gov/camping/poi/274309",
    "pagina": "https://www.recreation.gov/camping/poi/274309",
    "url_finale": "https://www.recreation.gov/camping/poi/274309",
    "http": 200,
-   "byte": 27522,
+   "byte": 27517,
    "ente": "Recreation.gov (Bureau of Land Management)",
    "titolo": "Recreation.gov: Coyote Buttes North Advanced Lottery (The Wave)",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-14",
-   "impronta": "b481db0366bfc4ac",
-   "frasi": 7
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "809118ac0c031aa2",
+   "frasi": 7,
+   "impronta_frasi": "891e0cd70ce7e2fd"
   },
   "wh_faqs": {
    "url": "https://www.whitehouse.gov/visit/faqs",
    "pagina": "https://www.whitehouse.gov/visit/faqs",
    "url_finale": "https://www.whitehouse.gov/visit/faqs/",
    "http": 200,
-   "byte": 255962,
+   "byte": 255746,
    "ente": "The White House",
    "titolo": "The White House: Visit, Frequently Asked Questions",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "afde9a3dab2c81d6",
-   "frasi": 2
+   "frasi": 2,
+   "impronta_frasi": "d437fb5b6379d718"
   },
   "wh_visit": {
    "url": "https://www.whitehouse.gov/visit/",
    "pagina": "https://www.whitehouse.gov/visit/",
    "url_finale": "https://www.whitehouse.gov/visit/",
    "http": 200,
-   "byte": 249417,
+   "byte": 249254,
    "ente": "The White House",
    "titolo": "The White House: Visit The White House",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "f3bed6afbc898e94",
-   "frasi": 6
+   "frasi": 6,
+   "impronta_frasi": "04eb75e7165c8b43"
   },
   "whit_rec": {
    "url": "https://www.recreation.gov/permits/445860",
    "pagina": "https://www.recreation.gov/permits/445860",
    "url_finale": "https://www.recreation.gov/permits/445860",
    "http": 200,
-   "byte": 23145,
+   "byte": 23821,
    "ente": "Recreation.gov (Inyo National Forest)",
    "titolo": "Recreation.gov: Inyo National Forest, Mt. Whitney permits",
-   "letto_il": "2026-11-14",
-   "cambiato_il": "2026-11-12",
-   "impronta": "9f571f17bb5f00f7",
-   "frasi": 10
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "5716eb558ca45f62",
+   "frasi": 10,
+   "impronta_frasi": "fe1d8537dca57e4a"
   },
   "wm_ore": {
    "url": "https://www.nps.gov/wamo/planyourvisit/hours.htm",
@@ -764,10 +828,11 @@
    "byte": 35160,
    "ente": "National Park Service",
    "titolo": "Washington Monument: Operating Hours & Seasons (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "c5813c2c109b5696",
-   "frasi": 2
+   "frasi": 2,
+   "impronta_frasi": "060246eefa81c5ca"
   },
   "wm_rec": {
    "url": "https://www.recreation.gov/ticket/facility/234635",
@@ -777,10 +842,11 @@
    "byte": 32809,
    "ente": "Recreation.gov (National Park Service)",
    "titolo": "Recreation.gov: Washington Monument, National Mall and Memorial Parks",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "db3ed67c0cbc797a",
-   "frasi": 8
+   "frasi": 8,
+   "impronta_frasi": "11aec52ac1f2c0be"
   },
   "yose_fees": {
    "url": "https://www.nps.gov/yose/planyourvisit/fees.htm",
@@ -790,10 +856,11 @@
    "byte": 64575,
    "ente": "National Park Service",
    "titolo": "Yosemite National Park: Fees & Passes (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "41274b1ef343f91f",
-   "frasi": 4
+   "frasi": 4,
+   "impronta_frasi": "2f3000255f106eab"
   },
   "yose_hd": {
    "url": "https://www.nps.gov/yose/planyourvisit/hdpermits.htm",
@@ -803,10 +870,11 @@
    "byte": 42599,
    "ente": "National Park Service",
    "titolo": "Yosemite National Park: Half Dome Permits (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-13",
    "impronta": "aa9b5aad2295139c",
-   "frasi": 11
+   "frasi": 11,
+   "impronta_frasi": "f0d40f9b0ebd4828"
   },
   "yose_res": {
    "url": "https://www.nps.gov/yose/planyourvisit/reservations.htm",
@@ -816,23 +884,25 @@
    "byte": 36184,
    "ente": "National Park Service",
    "titolo": "Yosemite National Park: Entrance Reservations (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-14",
    "impronta": "540ad3efd398253d",
-   "frasi": 4
+   "frasi": 4,
+   "impronta_frasi": "718beb3873936c1f"
   },
   "zion_al": {
    "url": "https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm",
    "pagina": "https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm",
    "url_finale": "https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm",
    "http": 200,
-   "byte": 111257,
+   "byte": 109625,
    "ente": "National Park Service",
    "titolo": "Zion National Park: Angels Landing Permits & Hiking (NPS)",
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-11-12",
    "impronta": "59e0c1fb434929d9",
-   "frasi": 12
+   "frasi": 12,
+   "impronta_frasi": "50644ea29e2a4026"
   }
  },
  "attrazioni": [
@@ -1128,33 +1198,48 @@
     ]
    },
    "chiusure": {
-    "md": [
-     "01-01",
-     "01-06",
-     "02-11",
-     "03-19",
-     "05-01",
-     "06-29",
-     "08-14",
-     "08-15",
-     "11-01",
-     "12-08",
-     "12-25",
-     "12-26"
+    "md": [],
+    "date": [
+     "2026-12-25",
+     "2026-12-26",
+     "2027-01-01",
+     "2027-01-06",
+     "2027-02-11",
+     "2027-03-19",
+     "2027-03-29",
+     "2027-05-01",
+     "2027-06-29",
+     "2027-08-14",
+     "2027-08-16",
+     "2027-11-01",
+     "2027-12-08",
+     "2027-12-25"
     ],
-    "date": [],
     "settimana": [
      6
     ],
-    "escluse_md": {
-     "04-06": "The official list also gives 6 April, which was Easter Monday in 2026. It does not give the date for 2027, so we leave it out of the calculation."
-    },
-    "breve": "Sundays (except the last Sunday of the month) and the holidays on the official list",
+    "breve": "Sundays (except the last Sunday of the month) and the dated holidays on the official list",
     "cit": [
      "vat_chiusure"
-    ]
+    ],
+    "nota": "The official list now gives each closing day with its year, from December 2026 to December 2027: we use those dates only and do not repeat them for other years."
    },
-   "orari_speciali": [],
+   "orari_speciali": [
+    {
+     "data": "2026-12-18",
+     "testo": "Closed from 8 am to 10 am (all sectors)",
+     "cit": [
+      "vat_temp"
+     ]
+    },
+    {
+     "data": "2026-12-21",
+     "testo": "Closed from 8 am to 1 pm (all sectors)",
+     "cit": [
+      "vat_temp"
+     ]
+    }
+   ],
    "orari": {
     "breve": "Monday to Saturday, 8 am to 8 pm (last entry 6 pm)",
     "cit": [
@@ -1184,13 +1269,19 @@
      "id": "vat_chiusure",
      "f": "vat_orari",
      "tema": "chiusure",
-     "x": "Closures Sunday (except the last Sunday of each month, if not in conjunction with the Feast of 29* June, Saints Peter and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 and 15 August 1 November 8, 25 and 26 December"
+     "x": "Closures Sunday (except the last Sunday of each month, if not in conjunction with the Feast of 29* June, Saints Peter and Paul) 8, 25 and 26 December 2026 1 and 6 January 2027 11 February 2027 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 November 2027 8 and 25 December 2027"
     },
     {
      "id": "vat_gratis",
      "f": "vat_tariffe",
      "tema": "gratis",
      "x": "Free entry Vatican Museums Last Sunday of the month (subject to the Calendar of museum openings/closures)."
+    },
+    {
+     "id": "vat_temp",
+     "f": "vat_orari",
+     "tema": "orari",
+     "x": "VATICAN MUSEUMS (all sectors) Period: 18 December 2026 Hour of closure: 08.00 a.m. – 10.00 a.m. Period: 21 December 2026 Hour of closure: 08.00 a.m. – 01.00 p.m."
     }
    ],
    "faq": [
@@ -1250,11 +1341,11 @@
      "q": "Is the Vatican Museum open on Easter Monday?",
      "query": "is the vatican museum open on easter monday",
      "tipo": "testo",
-     "pre": "The official list of closing days includes 6 April, which was Easter Monday in 2026, but it gives no date for 2027:",
+     "pre": "No. The official list of closing days gives 29 March 2027, which is Easter Monday:",
      "cit": [
       "vat_chiusure"
      ],
-     "post": "Check the official calendar before you plan a visit around Easter."
+     "post": ""
     }
    ],
    "area": "Europe"
@@ -4614,14 +4705,14 @@
      "01-01"
     ],
     "date": [
-     "2026-11-26"
+     "2027-11-25"
     ],
     "settimana": [],
     "breve": "Thanksgiving, Christmas and New Year's Day",
     "cit": [
      "al_chiuso"
     ],
-    "nota": "Thanksgiving Day changes date every year: the table has the one in the next six months."
+    "nota": "Thanksgiving Day changes date every year. Thanksgiving 2026 has passed; the next one, the fourth Thursday of November 2027, is more than six months away, so it is not in the table."
    },
    "orari": {
     "breve": "Departures about every half hour from 8:45am; hours vary with the season",
@@ -5221,14 +5312,14 @@
      "01-01"
     ],
     "date": [
-     "2026-11-26"
+     "2027-11-25"
     ],
     "settimana": [],
     "breve": "Thanksgiving Day, December 25, and January 1",
     "cit": [
      "ph_chiuso"
     ],
-    "nota": "Thanksgiving Day changes date every year: the table has the one in the next six months."
+    "nota": "Thanksgiving Day changes date every year. Thanksgiving 2026 has passed; the next one, the fourth Thursday of November 2027, is more than six months away, so it is not in the table."
    },
    "orari": {
     "breve": "Visitor center 7 am to 5 pm, seven days a week; programs from 8 am, the last at 3:30 pm",
@@ -5512,13 +5603,13 @@
      "id": "ve_passport",
      "f": "ver_tick",
      "tema": "biglietti",
-     "x": "Low season rate 25 € Buy Passport This ticket gives access to the whole estate of Versailles."
+     "x": "Low season standard rate 27 € Buy Low season reduced rate 22 € Buy Passport This ticket gives access to the whole estate of Versailles."
     },
     {
      "id": "ve_trianon",
      "f": "ver_tick",
      "tema": "biglietti",
-     "x": "Standard price 15 € Buy Reduced rate 12 € Buy Estate of Trianon ticket"
+     "x": "Standard price 17 € Buy Reduced rate 12 € Buy Estate of Trianon ticket"
     },
     {
      "id": "ve_norimborso",
@@ -5555,7 +5646,7 @@
      "q": "How much are Versailles tickets?",
      "query": "versailles tickets price",
      "tipo": "testo",
-     "pre": "On the day we read it, the official page listed the low season rate of the Passport, which covers the whole estate, and the Estate of Trianon ticket:",
+     "pre": "On the day we read it, the official page listed the low season rates of the Passport, which covers the whole estate, and the prices of the Estate of Trianon ticket (on the official page the prices come before each ticket's name):",
      "cit": [
       "ve_passport",
       "ve_trianon"
@@ -5566,7 +5657,7 @@
      "q": "How much is the Versailles Passport ticket?",
      "query": "versailles passport ticket price",
      "tipo": "testo",
-     "pre": "The low season rate on the official page:",
+     "pre": "The low season rates on the official page (the prices come before the ticket's name):",
      "cit": [
       "ve_passport"
      ],
@@ -5880,9 +5971,10 @@
      "titolo": "Time slots recommended, no release day published",
      "cit": [
       "lo_slot",
-      "lo_posto"
+      "lo_posto",
+      "lo_pren"
      ],
-     "nota": "The page does not say how far ahead time slots open, so we do not calculate a date."
+     "nota": "The page does not say how far ahead time slots open, so we do not calculate a date. From 19 December 2026 to 4 January 2027 it says reservations are required for all visitors, with a list of exceptions on the official page."
     }
    ],
    "gratis_testo": {
@@ -5969,6 +6061,18 @@
      "f": "louvre",
      "tema": "biglietti",
      "x": "Rates applicable as of 14 January 2026"
+    },
+    {
+     "id": "lo_dic",
+     "f": "louvre",
+     "tema": "orari",
+     "x": "On 24 and 31 December 2026: the Musée du Louvre will close at 5 p.m."
+    },
+    {
+     "id": "lo_pren",
+     "f": "louvre",
+     "tema": "uscita",
+     "x": "In order to ensure the most enjoyable visit for everyone, reservations are required for all visitors from 19 December 2026 to 4 January 2027"
     }
    ],
    "faq": [
@@ -6071,7 +6175,22 @@
     }
    ],
    "gratis": null,
-   "orari_speciali": [],
+   "orari_speciali": [
+    {
+     "data": "2026-12-24",
+     "testo": "Closes at 5 p.m.",
+     "cit": [
+      "lo_dic"
+     ]
+    },
+    {
+     "data": "2026-12-31",
+     "testo": "Closes at 5 p.m.",
+     "cit": [
+      "lo_dic"
+     ]
+    }
+   ],
    "uscite": [],
    "tour": {
     "titolo": "Guided tours of the Louvre",
@@ -6313,7 +6432,7 @@
      "01-01"
     ],
     "date": [
-     "2026-11-26"
+     "2027-11-25"
     ],
     "settimana": [
      6
@@ -6322,7 +6441,7 @@
     "cit": [
      "ca_chiuso"
     ],
-    "nota": "Thanksgiving Day changes date every year: the table has the one in the next six months. No Inauguration Day falls in the next six months."
+    "nota": "Thanksgiving Day changes date every year. Thanksgiving 2026 has passed; the next one, the fourth Thursday of November 2027, is more than six months away, so it is not in the table. No Inauguration Day falls in the next six months."
    },
    "orari": {
     "breve": "8:30 a.m. to 4:30 p.m. Monday through Saturday; the last tour begins at 3:20 p.m.",
@@ -7189,135 +7308,135 @@
    "nome": "Eiffel Tower (Paris)",
    "url": "https://www.toureiffel.paris/en",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026.",
+   "motivo": "The official website did not answer our server normally on 14 December 2026.",
    "http": 403,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": null
   },
   {
    "nome": "Disneyland Paris",
    "url": "https://www.disneylandparis.com/en-gb/",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026.",
+   "motivo": "The official website did not answer our server normally on 14 December 2026.",
    "http": 302,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": null
   },
   {
    "nome": "Tower of London",
    "url": "https://www.hrp.org.uk/tower-of-london/",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026.",
+   "motivo": "The official website did not answer our server normally on 14 December 2026.",
    "http": 403,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": null
   },
   {
    "nome": "Machu Picchu (Peru)",
    "url": "https://www.machupicchu.gob.pe/",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when tickets go on sale.",
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when tickets go on sale.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "Tokyo Skytree",
    "url": "https://en.tokyo-skytree.jp/ticket/",
    "tipo": "nessuna_regola",
-   "motivo": "The official ticket page answered, but on 14 November 2026 its text did not say when tickets go on sale.",
+   "motivo": "The official ticket page answered, but on 14 December 2026 its text did not say when tickets go on sale.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "Uffizi Galleries (Florence)",
    "url": "https://www.uffizi.it/en/tickets",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when tickets go on sale.",
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when tickets go on sale.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "Neuschwanstein Castle (Bavaria)",
    "url": "https://www.neuschwanstein.de/englisch/tourist/index.htm",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when tickets go on sale.",
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when tickets go on sale.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "Wimbledon public ballot (London)",
    "url": "https://www.wimbledon.com/en_GB/tickets/ballot",
    "tipo": "nessuna_regola",
-   "motivo": "The official ballot page answered, but on 14 November 2026 its text did not say when the ballot opens.",
+   "motivo": "The official ballot page answered, but on 14 December 2026 its text did not say when the ballot opens.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "teamLab Planets (Tokyo)",
    "url": "https://www.teamlab.art/e/planets/",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when tickets go on sale.",
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when tickets go on sale.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "Shibuya Sky (Tokyo)",
    "url": "https://www.shibuya-scramble-square.com/sky/ticket/",
    "tipo": "nessuna_regola",
-   "motivo": "The official ticket page answered, but on 14 November 2026 its text did not say when tickets go on sale.",
+   "motivo": "The official ticket page answered, but on 14 December 2026 its text did not say when tickets go on sale.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "Mount Fuji, Yoshida Trail reservations",
    "url": "https://www.fujisan-climb.jp/en/",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when the reservations open.",
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when the reservations open.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "Pokémon Café (Tokyo)",
    "url": "https://www.pokemoncenter-online.com/cafe/",
    "tipo": "non_risponde",
-   "motivo": "The official address we tried did not answer normally on 14 November 2026.",
+   "motivo": "The official address we tried did not answer normally on 14 December 2026.",
    "http": 404,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": null
   },
   {
    "nome": "Tokyo Disney Resort",
    "url": "https://www.tokyodisneyresort.jp/en/tdr/ticket/",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026.",
+   "motivo": "The official website did not answer our server normally on 14 December 2026.",
    "http": null,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": null
   },
   {
    "nome": "Universal Studios Japan (Osaka)",
    "url": "https://www.usj.co.jp/web/en/us/tickets",
    "tipo": "nessuna_regola",
-   "motivo": "The official ticket page answered, but on 14 November 2026 its text, which is loaded by scripts, did not say when tickets go on sale.",
+   "motivo": "The official ticket page answered, but on 14 December 2026 its text, which is loaded by scripts, did not say when tickets go on sale.",
    "http": 200,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": 0
   },
   {
    "nome": "Buckingham Palace (London)",
    "url": "https://www.rct.uk/visit/buckingham-palace",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026.",
+   "motivo": "The official website did not answer our server normally on 14 December 2026.",
    "http": 403,
-   "letto_il": "2026-11-14",
+   "letto_il": "2026-12-14",
    "frasi_uscita": null
   }
  ]

@@ -8,46 +8,84 @@ X-WR-TIMEZONE:Europe/Rome
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VEVENT
+UID:vatican-museums-orario-orari-2026-12-18@before-you-fly.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Vatican Museums: closed from 8 am to 10 am (all sectors)
+DESCRIPTION:Official rule: “VATICAN MUSEUMS (all sectors) Period: 18 Dece
+ mber 2026 Hour of closure: 08.00 a.m. – 10.00 a.m. Period: 21 December 2
+ 026 Hour of closure: 08.00 a.m. – 01.00 p.m.”\nSource: https://www.mus
+ eivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.ht
+ ml (checked on 14 December 2026)\nDate calculated by Before You Fly from t
+ he official rule. Rules can change: check the official page before you boo
+ k.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-yo
+ u-fly.com/ticket-release-dates/vatican-museums/
+URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:vatican-museums-orario-orari-2026-12-21@before-you-fly.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Vatican Museums: closed from 8 am to 1 pm (all sectors)
+DESCRIPTION:Official rule: “VATICAN MUSEUMS (all sectors) Period: 18 Dece
+ mber 2026 Hour of closure: 08.00 a.m. – 10.00 a.m. Period: 21 December 2
+ 026 Hour of closure: 08.00 a.m. – 01.00 p.m.”\nSource: https://www.mus
+ eivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.ht
+ ml (checked on 14 December 2026)\nDate calculated by Before You Fly from t
+ he official rule. Rules can change: check the official page before you boo
+ k.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-yo
+ u-fly.com/ticket-release-dates/vatican-museums/
+URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2026-12-25@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Vatican Museums: closed
 DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
  ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
-  and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 
- and 15 August 1 November 8\, 25 and 26 December”\nSource: https://www.mu
- seivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.h
- tml (checked on 14 November 2026)\nDate calculated by Before You Fly from 
- the official rule. Rules can change: check the official page before you bo
- ok.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-y
- ou-fly.com/ticket-release-dates/vatican-museums/
+  and Paul) 8\, 25 and 26 December 2026 1 and 6 January 2027 11 February 20
+ 27 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 N
+ ovember 2027 8 and 25 December 2027”\nSource: https://www.museivaticani.
+ va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html (checked
+  on 14 December 2026)\nDate calculated by Before You Fly from the official
+  rule. Rules can change: check the official page before you book.\nOfficia
+ l tickets: https://tickets.museivaticani.va/\nhttps://before-you-fly.com/t
+ icket-release-dates/vatican-museums/
 URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2026-12-26@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Vatican Museums: closed
 DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
  ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
-  and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 
- and 15 August 1 November 8\, 25 and 26 December”\nSource: https://www.mu
- seivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.h
- tml (checked on 14 November 2026)\nDate calculated by Before You Fly from 
- the official rule. Rules can change: check the official page before you bo
- ok.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-y
- ou-fly.com/ticket-release-dates/vatican-museums/
+  and Paul) 8\, 25 and 26 December 2026 1 and 6 January 2027 11 February 20
+ 27 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 N
+ ovember 2027 8 and 25 December 2027”\nSource: https://www.museivaticani.
+ va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html (checked
+  on 14 December 2026)\nDate calculated by Before You Fly from the official
+  rule. Rules can change: check the official page before you book.\nOfficia
+ l tickets: https://tickets.museivaticani.va/\nhttps://before-you-fly.com/t
+ icket-release-dates/vatican-museums/
 URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2026-12-27@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Vatican Museums: free entry
@@ -59,7 +97,7 @@ DESCRIPTION:Official rule: “Every last Sunday of the month (provided this
  o the Calendar of museum openings/closures).”\nSource: https://www.musei
  vaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html
  \, https://www.museivaticani.va/content/museivaticani-mobile/en/organizza-
- visita/tariffe-e-biglietti.html (checked on 14 November 2026)\nDate calcul
+ visita/tariffe-e-biglietti.html (checked on 14 December 2026)\nDate calcul
  ated by Before You Fly from the official rule. Rules can change: check the
   official page before you book.\nOfficial tickets: https://tickets.museiva
  ticani.va/\nhttps://before-you-fly.com/ticket-release-dates/vatican-museum
@@ -70,45 +108,47 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-01-01@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Vatican Museums: closed
 DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
  ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
-  and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 
- and 15 August 1 November 8\, 25 and 26 December”\nSource: https://www.mu
- seivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.h
- tml (checked on 14 November 2026)\nDate calculated by Before You Fly from 
- the official rule. Rules can change: check the official page before you bo
- ok.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-y
- ou-fly.com/ticket-release-dates/vatican-museums/
+  and Paul) 8\, 25 and 26 December 2026 1 and 6 January 2027 11 February 20
+ 27 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 N
+ ovember 2027 8 and 25 December 2027”\nSource: https://www.museivaticani.
+ va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html (checked
+  on 14 December 2026)\nDate calculated by Before You Fly from the official
+  rule. Rules can change: check the official page before you book.\nOfficia
+ l tickets: https://tickets.museivaticani.va/\nhttps://before-you-fly.com/t
+ icket-release-dates/vatican-museums/
 URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-01-06@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Vatican Museums: closed
 DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
  ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
-  and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 
- and 15 August 1 November 8\, 25 and 26 December”\nSource: https://www.mu
- seivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.h
- tml (checked on 14 November 2026)\nDate calculated by Before You Fly from 
- the official rule. Rules can change: check the official page before you bo
- ok.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-y
- ou-fly.com/ticket-release-dates/vatican-museums/
+  and Paul) 8\, 25 and 26 December 2026 1 and 6 January 2027 11 February 20
+ 27 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 N
+ ovember 2027 8 and 25 December 2027”\nSource: https://www.museivaticani.
+ va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html (checked
+  on 14 December 2026)\nDate calculated by Before You Fly from the official
+  rule. Rules can change: check the official page before you book.\nOfficia
+ l tickets: https://tickets.museivaticani.va/\nhttps://before-you-fly.com/t
+ icket-release-dates/vatican-museums/
 URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2027-01-31@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Vatican Museums: free entry
@@ -120,7 +160,7 @@ DESCRIPTION:Official rule: “Every last Sunday of the month (provided this
  o the Calendar of museum openings/closures).”\nSource: https://www.musei
  vaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html
  \, https://www.museivaticani.va/content/museivaticani-mobile/en/organizza-
- visita/tariffe-e-biglietti.html (checked on 14 November 2026)\nDate calcul
+ visita/tariffe-e-biglietti.html (checked on 14 December 2026)\nDate calcul
  ated by Before You Fly from the official rule. Rules can change: check the
   official page before you book.\nOfficial tickets: https://tickets.museiva
  ticani.va/\nhttps://before-you-fly.com/ticket-release-dates/vatican-museum
@@ -131,26 +171,27 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-02-11@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:Vatican Museums: closed
 DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
  ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
-  and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 
- and 15 August 1 November 8\, 25 and 26 December”\nSource: https://www.mu
- seivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.h
- tml (checked on 14 November 2026)\nDate calculated by Before You Fly from 
- the official rule. Rules can change: check the official page before you bo
- ok.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-y
- ou-fly.com/ticket-release-dates/vatican-museums/
+  and Paul) 8\, 25 and 26 December 2026 1 and 6 January 2027 11 February 20
+ 27 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 N
+ ovember 2027 8 and 25 December 2027”\nSource: https://www.museivaticani.
+ va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html (checked
+  on 14 December 2026)\nDate calculated by Before You Fly from the official
+  rule. Rules can change: check the official page before you book.\nOfficia
+ l tickets: https://tickets.museivaticani.va/\nhttps://before-you-fly.com/t
+ icket-release-dates/vatican-museums/
 URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2027-02-28@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Vatican Museums: free entry
@@ -162,7 +203,7 @@ DESCRIPTION:Official rule: “Every last Sunday of the month (provided this
  o the Calendar of museum openings/closures).”\nSource: https://www.musei
  vaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html
  \, https://www.museivaticani.va/content/museivaticani-mobile/en/organizza-
- visita/tariffe-e-biglietti.html (checked on 14 November 2026)\nDate calcul
+ visita/tariffe-e-biglietti.html (checked on 14 December 2026)\nDate calcul
  ated by Before You Fly from the official rule. Rules can change: check the
   official page before you book.\nOfficial tickets: https://tickets.museiva
  ticani.va/\nhttps://before-you-fly.com/ticket-release-dates/vatican-museum
@@ -173,26 +214,47 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-03-19@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270319
 DTEND;VALUE=DATE:20270320
 SUMMARY:Vatican Museums: closed
 DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
  ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
-  and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 
- and 15 August 1 November 8\, 25 and 26 December”\nSource: https://www.mu
- seivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.h
- tml (checked on 14 November 2026)\nDate calculated by Before You Fly from 
- the official rule. Rules can change: check the official page before you bo
- ok.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-y
- ou-fly.com/ticket-release-dates/vatican-museums/
+  and Paul) 8\, 25 and 26 December 2026 1 and 6 January 2027 11 February 20
+ 27 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 N
+ ovember 2027 8 and 25 December 2027”\nSource: https://www.museivaticani.
+ va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html (checked
+  on 14 December 2026)\nDate calculated by Before You Fly from the official
+  rule. Rules can change: check the official page before you book.\nOfficia
+ l tickets: https://tickets.museivaticani.va/\nhttps://before-you-fly.com/t
+ icket-release-dates/vatican-museums/
+URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:vatican-museums-chiusura-chiusure-2027-03-29@before-you-fly.com
+DTSTAMP:20261214T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Vatican Museums: closed
+DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
+ ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
+  and Paul) 8\, 25 and 26 December 2026 1 and 6 January 2027 11 February 20
+ 27 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 N
+ ovember 2027 8 and 25 December 2027”\nSource: https://www.museivaticani.
+ va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html (checked
+  on 14 December 2026)\nDate calculated by Before You Fly from the official
+  rule. Rules can change: check the official page before you book.\nOfficia
+ l tickets: https://tickets.museivaticani.va/\nhttps://before-you-fly.com/t
+ icket-release-dates/vatican-museums/
 URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2027-04-25@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:Vatican Museums: free entry
@@ -204,7 +266,7 @@ DESCRIPTION:Official rule: “Every last Sunday of the month (provided this
  o the Calendar of museum openings/closures).”\nSource: https://www.musei
  vaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html
  \, https://www.museivaticani.va/content/museivaticani-mobile/en/organizza-
- visita/tariffe-e-biglietti.html (checked on 14 November 2026)\nDate calcul
+ visita/tariffe-e-biglietti.html (checked on 14 December 2026)\nDate calcul
  ated by Before You Fly from the official rule. Rules can change: check the
   official page before you book.\nOfficial tickets: https://tickets.museiva
  ticani.va/\nhttps://before-you-fly.com/ticket-release-dates/vatican-museum
@@ -215,26 +277,27 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-chiusura-chiusure-2027-05-01@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Vatican Museums: closed
 DESCRIPTION:Official rule: “Closures Sunday (except the last Sunday of ea
  ch month\, if not in conjunction with the Feast of 29* June\, Saints Peter
-  and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 
- and 15 August 1 November 8\, 25 and 26 December”\nSource: https://www.mu
- seivaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.h
- tml (checked on 14 November 2026)\nDate calculated by Before You Fly from 
- the official rule. Rules can change: check the official page before you bo
- ok.\nOfficial tickets: https://tickets.museivaticani.va/\nhttps://before-y
- ou-fly.com/ticket-release-dates/vatican-museums/
+  and Paul) 8\, 25 and 26 December 2026 1 and 6 January 2027 11 February 20
+ 27 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 N
+ ovember 2027 8 and 25 December 2027”\nSource: https://www.museivaticani.
+ va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html (checked
+  on 14 December 2026)\nDate calculated by Before You Fly from the official
+  rule. Rules can change: check the official page before you book.\nOfficia
+ l tickets: https://tickets.museivaticani.va/\nhttps://before-you-fly.com/t
+ icket-release-dates/vatican-museums/
 URL:https://before-you-fly.com/ticket-release-dates/vatican-museums/
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:vatican-museums-gratis-ultima_domenica-2027-05-30@before-you-fly.com
-DTSTAMP:20261213T000000Z
+DTSTAMP:20261214T000000Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 SUMMARY:Vatican Museums: free entry
@@ -246,7 +309,7 @@ DESCRIPTION:Official rule: “Every last Sunday of the month (provided this
  o the Calendar of museum openings/closures).”\nSource: https://www.musei
  vaticani.va/content/museivaticani-mobile/en/info/orari-musei-vaticani.html
  \, https://www.museivaticani.va/content/museivaticani-mobile/en/organizza-
- visita/tariffe-e-biglietti.html (checked on 14 November 2026)\nDate calcul
+ visita/tariffe-e-biglietti.html (checked on 14 December 2026)\nDate calcul
  ated by Before You Fly from the official rule. Rules can change: check the
   official page before you book.\nOfficial tickets: https://tickets.museiva
  ticani.va/\nhttps://before-you-fly.com/ticket-release-dates/vatican-museum

@@ -1,0 +1,18 @@
+{
+ "cambi": [
+  {
+   "data": "2026-12-14",
+   "fonte": "es_lug",
+   "url": "https://www.eurostar.com/uk-en/travel-info/travel-planning/luggage",
+   "prima": "d2efa132091a4f39",
+   "dopo": "c385a8b37a429b5f"
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "lumo",
+   "url": "https://www.lumo.co.uk/plan-your-journey/onboard-luggage-policy",
+   "prima": "d0d1a85a9f0c27ac",
+   "dopo": "a59e884412d05551"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "cambi": [
+  {
+   "data": "2026-12-14",
+   "fonte": "fee_tv",
+   "url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+   "prima": "9d421607c20f6a81",
+   "dopo": "6cac3821bcb3a42f",
+   "paesi": [
+    {
+     "iso2": "BN",
+     "prima": {
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
+      "tv1": 40,
+      "tv5": 200
+     },
+     "dopo": {
+      "tv30_apr_giu": 0,
+      "tv30_lug_mar": 0,
+      "tv1": 40,
+      "tv5": 200
+     }
+    },
+    {
+     "iso2": "KH",
+     "prima": {
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
+      "tv1": 40,
+      "tv5": 200
+     },
+     "dopo": {
+      "tv30_apr_giu": 0,
+      "tv30_lug_mar": 0,
+      "tv1": 40,
+      "tv5": 200
+     }
+    },
+    {
+     "iso2": "TL",
+     "prima": {
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
+      "tv1": 40,
+      "tv5": 200
+     },
+     "dopo": {
+      "tv30_apr_giu": 0,
+      "tv30_lug_mar": 0,
+      "tv1": 40,
+      "tv5": 200
+     }
+    },
+    {
+     "iso2": "LA",
+     "prima": {
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
+      "tv1": 40,
+      "tv5": 200
+     },
+     "dopo": {
+      "tv30_apr_giu": 0,
+      "tv30_lug_mar": 0,
+      "tv1": 40,
+      "tv5": 200
+     }
+    },
+    {
+     "iso2": "SG",
+     "prima": {
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
+      "tv1": 25,
+      "tv5": 200
+     },
+     "dopo": {
+      "tv30_apr_giu": 0,
+      "tv30_lug_mar": 0,
+      "tv1": 25,
+      "tv5": 200
+     }
+    },
+    {
+     "iso2": "VN",
+     "prima": {
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
+      "tv1": 40,
+      "tv5": 200
+     },
+     "dopo": {
+      "tv30_apr_giu": 0,
+      "tv30_lug_mar": 0,
+      "tv1": 40,
+      "tv5": 200
+     }
+    }
+   ]
+  },
+  {
+   "data": "2026-12-14",
+   "fonte": "evisa",
+   "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+   "prima": "7072fe234b5d579b",
+   "dopo": "d8d498bfd2398e80"
+  }
+ ]
+}

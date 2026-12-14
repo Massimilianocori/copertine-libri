@@ -367,6 +367,51 @@ def esito_copia(punto, fid, ef, f_c, letto_il):
         return []
     return ef
 
+def controlla_fonti_fallite(punto, R, fonti, frasi_di, idx, voci):
+    """14/12/2026 (revisione): fonti che all'ultimo giro non si sono fatte leggere dal client semplice (ultimo_tentativo_fallito dopo letto_il).
+    a) le frasi citate sono ancora quelle dell'ultima lettura buona (impronta_frasi ricalcolata dai dati); b) avviso se l'ultima lettura buona
+    o il tentativo fallito hanno più di 30 giorni; c) nessuna pagina che cita una fonte non letta mostra, nella prima frase o nella riga
+    dell'indice, una data di controllo successiva all'ultima lettura buona di quella fonte. voci = [(pagina, segno della riga nell'indice,
+    id delle fonti citate)]. Ricalcolo indipendente da genera.data_fonti."""
+    from html import unescape
+    err = []
+    fallite = {}
+    for fid, F in fonti.items():
+        if F.get("impronta_frasi") and F["impronta_frasi"] != R.impronta_frasi(frasi_di(fid)):
+            err.append(f"fonte {fid}: le frasi citate non sono più quelle dell'ultima lettura (impronta_frasi diversa: rilanciare il lettore)")
+        tf = F.get("ultimo_tentativo_fallito")
+        if not tf or tf <= F["letto_il"]:
+            continue
+        fallite[fid] = F["letto_il"]
+        if not F.get("impronta_frasi"):
+            err.append(f"fonte {fid}: non letta all'ultimo giro e senza impronta delle frasi citate")
+        g_l, g_t = (date.today() - date.fromisoformat(F["letto_il"])).days, (date.today() - date.fromisoformat(tf)).days
+        if g_l > 30 or g_t > 30:
+            avviso(punto, f"fonte {fid}: non si fa leggere dal client semplice (ultima lettura buona {F['letto_il']}, {g_l} giorni fa; ultimo "
+                          f"tentativo {tf}: {F.get('ultimo_errore')}): leggerla a mano da un browser vero o togliere i dati che ne dipendono")
+    if not fallite:
+        return err
+    def date_in(x):
+        return [datetime.strptime(d_, "%d %B %Y").date().isoformat() for d_ in re.findall(r"\b(\d{1,2} [A-Z][a-z]+ \d{4})\b", x)]
+    t_idx = leggi(idx) if (SITO / idx).exists() else ""
+    righe = t_idx.split("<tr")
+    for rel, segno, ids in voci:
+        lim = min((fallite[f] for f in ids if f in fallite), default=None)
+        if not lim or not (SITO / rel).exists():
+            continue
+        m = re.search(r'<p class="lead" id="answer">(.*?)</p>', leggi(rel), re.S)
+        lead = unescape(re.sub(r"<[^>]+>", "", m.group(1))) if m else ""
+        dd = [d_ for x in re.findall(r"(?:checked|read) on (\d{1,2} [A-Z][a-z]+ \d{4})", lead) for d_ in date_in(x)]
+        if not dd or max(dd) > lim:
+            err.append(f"{rel}: la prima frase dice una data di controllo ({max(dd) if dd else 'nessuna'}) successiva all'ultima lettura buona "
+                       f"({lim}) di una fonte citata che non si è fatta leggere")
+        riga = next((r for r in righe if segno in r), "")
+        dr = date_in(unescape(re.sub(r"<[^>]+>", " ", riga.split("</tr>")[0])))
+        if not dr or dr[-1] > lim:
+            err.append(f"{idx}: la riga di {rel} ha una data di controllo successiva all'ultima lettura buona ({lim}) di una fonte non letta")
+    return err
+
+
 # (descrizione, paese, emissione, scadenza, arrivo, partenza, esito atteso, date minime attese in ordine dei controlli)
 CASI = [
     ("1 Spagna (Schengen): tutto in regola", "spain", "2017-03-01", "2027-06-01", "2026-11-01", "2026-11-10", "ok", ["2027-02-10", "2016-11-02"]),
@@ -3582,16 +3627,16 @@ ATTESE_BIG_1311 = {
 ATTESE_BIG_1411 = {
     "statue-of-liberty": {"fuso": "America/New_York", "regole": {}, "testo": True},
     "colosseum": {"fuso": "Europe/Rome", "regole": {("anticipo", "trenta"): (None, 30)}, "chiusure_md": ["01-01", "12-25"], "gratis": "prima_domenica"},
-    "alcatraz": {"fuso": "America/Los_Angeles", "regole": {("anticipo", "novanta"): (None, 90)}, "chiusure_md": ["01-01", "12-25"], "date": ["2026-11-26"]},
+    "alcatraz": {"fuso": "America/Los_Angeles", "regole": {("anticipo", "novanta"): (None, 90)}, "chiusure_md": ["01-01", "12-25"], "date": ["2027-11-25"]},
     "white-house-tour": {"fuso": "America/New_York", "regole": {("anticipo", "novanta"): (None, 90)}, "settimana": [6, 0]},
     "yosemite-reservations": {"fuso": "America/Los_Angeles", "regole": {}, "testo": True},
     "pearl-harbor": {"fuso": "Pacific/Honolulu", "regole": {("anticipo", "otto"): ("15:00", 56), ("anticipo", "vigilia"): ("15:00", 1)},
-                     "chiusure_md": ["01-01", "12-25"], "date": ["2026-11-26"]},
+                     "chiusure_md": ["01-01", "12-25"], "date": ["2027-11-25"]},
     "palace-of-versailles": {"fuso": "Europe/Paris", "regole": {}, "chiusure_md": ["01-01", "05-01", "12-25"], "settimana": [0], "testo": True},
     "9-11-memorial-museum": {"fuso": "America/New_York", "regole": {("settimanale", "lunedi"): ("07:00", (0, None))}, "testo": True},
     "louvre": {"fuso": "Europe/Paris", "regole": {}, "chiusure_md": ["01-01", "05-01", "12-25"], "settimana": [1], "testo": True},
     "van-gogh-museum": {"fuso": "Europe/Amsterdam", "regole": {}, "testo": True},
-    "us-capitol-tour": {"fuso": "America/New_York", "regole": {}, "chiusure_md": ["01-01", "12-25"], "date": ["2026-11-26"], "settimana": [6], "testo": True},
+    "us-capitol-tour": {"fuso": "America/New_York", "regole": {}, "chiusure_md": ["01-01", "12-25"], "date": ["2027-11-25"], "settimana": [6], "testo": True},
     "rocky-mountain-timed-entry": {"fuso": "America/Denver", "regole": {}, "testo": True},
     "muir-woods-reservations": {"fuso": "America/Los_Angeles", "regole": {("anticipo", "novanta"): ("09:00", 90), ("anticipo", "tre"): ("09:00", 3)}},
     "glacier-national-park-reservations": {"fuso": "America/Denver", "regole": {}, "testo": True},
@@ -4064,6 +4109,8 @@ def controlla_biglietti():
     for nome in ("biglietti.json", "biglietti_manuali.json", "biglietti_domanda.json"):
         if VIETATE_SRV.search((SITO.parent / "dati" / nome).read_text(encoding="utf-8")):
             errori.append(f"dati/{nome}: nome di un assistente di intelligenza artificiale")
+    errori += controlla_fonti_fallite(22, RBIG, G.BIG["fonti"], lambda fid: RBIG.frasi_fonte(G.BIG, fid), f"{G.BIG_BASE}/index.html",
+                                      [(G.url_big(a["slug"]) + "index.html", f'data-voce id="{a["slug"]}"', G.fonti_big(a)) for a in G.BIG_ATT])
     return errori, conti
 
 
@@ -4560,6 +4607,8 @@ def controlla_treni_bagagli():
     for nome in ("treni_bagagli.json", "treni_bagagli_manuali.json", "treni_bagagli_domanda.json"):
         if VIETATE_SRV.search((SITO.parent / "dati" / nome).read_text(encoding="utf-8")):
             errori.append(f"dati/{nome}: nome di un assistente di intelligenza artificiale")
+    errori += controlla_fonti_fallite(25, RTB, G.TB["fonti"], lambda fid: RTB.frasi_fonte(G.TB, fid), f"{G.TB_BASE}/index.html",
+                                      [(G.url_tb(c) + "index.html", f'data-voce id="{c["id"]}"', G.fonti_tb(c["citazioni"])) for c in G.TB_COMP if c["letta"]])
     return errori, conti
 
 
@@ -5279,7 +5328,8 @@ def controlla_india():
         lead = unescape(re.search(r'<p class="lead" id="answer">(.*?)</p>', t).group(1))
         val = {str(int(v)) for r in (pdf["fee_tv"].get(iso, {}), pdf["fee_altri"].get(iso, {})) for v in r.values() if v != "-"}
         giorno_controllo = str(int(G.IN["controllato_il"][8:10]))  # «checked on 4 November 2026»: il giorno cambia a ogni rilettura
-        extra = {n for n in _numeri_in(lead) if n not in val and n not in {"8", "15", "31", "2026", "3", "30", giorno_controllo}}
+        giorni_tabelle = {str(int(v["data"][8:10])) for v in G.IN["tabelle"].values()}  # 14/12/2026: «dated 4 December 2026»: il giorno cambia con il PDF
+        extra = {n for n in _numeri_in(lead) if n not in val and n not in {"8", "15", "31", "2026", "3", "30", giorno_controllo} | giorni_tabelle}
         if extra:
             errori.append(f"{rel}: numeri della prima frase non presi dalla riga del PDF: {sorted(extra)}")
         for f in g["faq"]:

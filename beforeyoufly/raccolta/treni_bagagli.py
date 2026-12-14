@@ -31,6 +31,10 @@ Regole (decise il 31/10/2026):
     di _manuali.json era uscita da uno script di partenza fuori dal repository: non serve più, _manuali.json si corregge a mano e i controlli
     che faceva quello script (citazioni nel testo, id unici, FAQ con id esistenti) sono qui (controlla_struttura e il ciclo sulle fonti).
     Da un clone pulito senza cache: lanciare senza --cache (rilegge le fonti in rete); --cache funziona solo dopo una lettura in rete.
+  - 14/12/2026: una fonte già letta che oggi rifiuta il client semplice (errore HTTP, anti-robot) non blocca più la scrittura: la sua riga
+    tiene data e impronta dell'ultima lettura buona, con ultimo_tentativo_fallito e ultimo_errore («[DA LEGGERE A MANO]», si legge a mano
+    da un browser vero, mai aggirando il blocco); lo script scrive il file ed esce con 1. Una frase citata sparita da una pagina LETTA
+    resta un errore che blocca la scrittura.
   - Ricontrollo: ogni 3 mesi, e prima di dicembre e di giugno (orari invernali/estivi delle compagnie).
 """
 import gzip
@@ -161,6 +165,18 @@ def impronta_zona(testo, frasi):
     return hashlib.sha256(testo[a:b].encode("utf-8")).hexdigest()[:16]
 
 
+def impronta_frasi(frasi):
+    """Impronta (SHA-256, 16 caratteri) delle frasi citate di una fonte, nell'ordine dei dati: se una fonte non si legge, le frasi mostrate
+    devono essere ancora quelle dell'ultima lettura buona (14/12/2026; verifica.py la ricalcola)."""
+    return hashlib.sha256("\n".join(frasi).encode("utf-8")).hexdigest()[:16]
+
+
+def frasi_invariate(P0, frasi):
+    """True se le frasi citate sono quelle dell'ultima lettura buona. Righe scritte prima del 14/12/2026 non hanno l'impronta: per quelle
+    vale ancora il solo numero di frasi, e l'impronta viene scritta adesso."""
+    return P0.get("impronta_frasi") == impronta_frasi(frasi) if P0.get("impronta_frasi") else P0.get("frasi") == len(frasi)
+
+
 def file_cache(fid):
     return CACHE / f"{fid}.html"
 
@@ -278,7 +294,7 @@ def main():
     f_dati = DATI / "treni_bagagli.json"
     prima = json.loads(f_dati.read_text(encoding="utf-8")) if f_dati.exists() else {"fonti": {}}
     usate = sorted({c["f"] for c in citazioni_tutte(M)} | ({M["eurostar"]["fonte_tabella"]} if M.get("eurostar") else set()))
-    problemi, letture, cambi = controlla_struttura(M), {}, []
+    problemi, letture, cambi, a_mano = controlla_struttura(M), {}, [], []
     for fid in usate:
         F = FONTI.get(fid)
         if not F:
@@ -286,10 +302,13 @@ def main():
             continue
         f_cache = file_cache(fid)
         if da_cache:
+            P0 = prima["fonti"].get(fid) or {}
             if not f_cache.exists():
+                if P0.get("ultimo_tentativo_fallito") and frasi_invariate(P0, frasi_fonte(M, fid)):
+                    letture[fid] = {**P0, "impronta_frasi": impronta_frasi(frasi_fonte(M, fid))}  # fonte da leggere a mano: nessuna copia, resta l'ultima lettura buona
+                    continue
                 problemi.append(f"{fid}: nessuna copia in cache")
                 continue
-            P0 = prima["fonti"].get(fid) or {}
             raw, stato, finale = f_cache.read_bytes(), P0.get("http", 200), P0.get("url_finale", F["url"])
         else:
             raw, errore = None, None
@@ -304,6 +323,15 @@ def main():
                     errore = e  # solo errori di rete/timeout: si riprova
                     time.sleep(5 + 10 * tentativo)
             if raw is None:
+                # 14/12/2026, come raccolta/bagagli.py e raccolta/biglietti.py: una fonte già letta che oggi rifiuta il client semplice
+                # (403, anti-robot) non blocca più le altre: la riga tiene data e impronta dell'ultima lettura buona, con
+                # ultimo_tentativo_fallito/ultimo_errore («[DA LEGGERE A MANO]», nessun aggiramento); lo script scrive ed esce con 1.
+                P0 = prima["fonti"].get(fid) or {}
+                if P0.get("http") == 200 and P0.get("impronta") and frasi_invariate(P0, frasi_fonte(M, fid)):
+                    letture[fid] = {**P0, "impronta_frasi": impronta_frasi(frasi_fonte(M, fid)), "ultimo_tentativo_fallito": oggi, "ultimo_errore": str(errore)}
+                    a_mano.append(f"{fid}: {errore}; restano i dati letti il {P0['letto_il']}")
+                    print(f"  [DA LEGGERE A MANO] {fid}: {errore}; restano i dati letti il {P0['letto_il']}")
+                    continue
                 problemi.append(f"{fid}: lettura fallita ({errore})")
                 continue
             f_cache.write_bytes(raw)
@@ -324,7 +352,7 @@ def main():
             cambi.append({"data": oggi, "fonte": fid, "url": F["url"], "prima": P["impronta"], "dopo": imp})
             print(f"  CAMBIATA la zona citata di {fid}: rileggere la pagina")
         letture[fid] = {"url": F["url"], "url_finale": finale, "http": stato, "byte": len(raw), "ente": F["ente"], "titolo": F["titolo"],
-                        "lingua": F["lingua"], "letto_il": letto, "cambiato_il": cambiato, "impronta": imp, "frasi": len(frasi)}
+                        "lingua": F["lingua"], "letto_il": letto, "cambiato_il": cambiato, "impronta": imp, "frasi": len(frasi), "impronta_frasi": impronta_frasi(frasi)}
         print(f"  {fid}: HTTP {stato}, {len(raw)} byte, {len(frasi)} frasi, {len(mancano)} mancanti, impronta {imp}")
         if not da_cache:
             time.sleep(0.5)
@@ -359,6 +387,9 @@ def main():
     lette = sum(1 for c in M["compagnie"] if c["letta"])
     print(f"Scritto {f_dati.relative_to(RADICE.parent)}: {lette} compagnie lette, {len(M['compagnie']) - lette} non lette, {len(letture)} fonti"
           + (f", {len(M['eurostar']['stazioni'])} stazioni Eurostar" if M.get("eurostar") else "") + (f", {len(cambi)} cambi" if cambi else ""))
+    if a_mano:
+        print("[DA LEGGERE A MANO] fonti non lette oggi (dati e data dell'ultima lettura buona):\n  " + "\n  ".join(a_mano))
+        sys.exit(1)
 
 
 if __name__ == "__main__":

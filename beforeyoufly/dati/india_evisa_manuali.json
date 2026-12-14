@@ -23,8 +23,8 @@
   {"id": "ev_afghan", "f": "evisa", "tema": "ufficiale", "x": "Afghanistan Nationals may apply online visa on New AFGHAN Portal(https://indianvisaonline.gov.in/avisa)"},
   {"id": "ev_porti_aerei", "f": "evisa", "tema": "porti", "x": "You may arrive at 33 designated Airports"},
   {"id": "ev_porti_partenza", "f": "evisa", "tema": "porti", "x": "You may depart from any of the Indian Immigration Check Posts (ICPs)."},
-  {"id": "ev_porti_37", "f": "evisa", "tema": "porti", "x": "Persons holding eVisa will be allowed to enter into India only through the designated international airports (37)"},
-  {"id": "ev_porti_38", "f": "evisa", "tema": "porti", "x": "eVisa facility is also been provided for entry at 38 major Indian seaport for cruise tourists"},
+  {"id": "ev_porti_37", "f": "evisa", "tema": "porti", "x": "Persons holding eVisa will be allowed to enter into India only through the designated international airports (39)"},
+  {"id": "ev_porti_38", "f": "evisa", "tema": "porti", "x": "eVisa facility is also been provided for entry at 39 major Indian seaport for cruise tourists"},
   {"id": "ev_terra", "f": "evisa", "tema": "terra", "x": "No, You can only enter through the designated airports/seaports which are listed on the e-Visa website."},
   {"id": "ev_crociera", "f": "evisa", "tema": "crociera", "x": "Entry by cruise ship is allowed with the ETA through 5 designated seaports namely Mumbai, Chennai, Cochin, Goa and Mangalore seaports."},
   {"id": "ev_voa", "f": "evisa", "tema": "voa_chi", "x": "The Visa on Arrival facility is only for the nationals of Japan, South Korea and UAE (only for such UAE nationals who had earlier obtained e-Visa or regular/paper visa for India)."},
@@ -52,7 +52,7 @@
  "porti": {
   "aeroporti_faq": ["Ahmedabad", "Amritsar", "Bagdogra", "Bengaluru", "Bhubaneshwar", "Calicut", "Chennai", "Chandigarh", "Cochin", "Coimbatore", "Delhi", "Gaya", "Goa(Dabolim)", "Goa(Mopa)", "Guwahati", "Hyderabad", "Indore", "Jaipur", "Kannur", "Kolkata", "Lucknow", "Madurai", "Mangalore", "Mumbai", "Nagpur", "Port Blair", "Pune", "Surat", "Tiruchirapalli", "Trivandrum", "Varanasi", "Vijayawada", "Vishakhapatnam"],
   "porti_faq": ["Agatti", "Calicut", "Chennai", "Cochin", "Goa", "Kamarajar", "Kandla", "Kattupali", "Kolkata", "Kollam", "Mangalore", "Mumbai", "Mundra", "Nhava Sheva", "Port Blair", "Vallarpadam", "Vishakhapatnam", "Vizhinjam", "Vizhinjam International"],
-  "aeroporti_solo_lista": ["Navi Mumbai", "Bhopal", "Tirupati", "Bhogapuram"]
+  "aeroporti_solo_lista": ["Navi Mumbai", "Bhopal", "Tirupati", "Vadodara", "Rajkot Hirasar", "Bhogapuram"]
  },
  "faq": {
   "indice": [

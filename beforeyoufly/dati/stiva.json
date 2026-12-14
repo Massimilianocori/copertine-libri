@@ -17,7 +17,8 @@
     "b": {
      "url": "https://www.southwest.com/html/customer-service/travel-fees.html",
      "titolo": "Southwest Airlines: Optional Travel Charges",
-     "lettura": "browser"
+     "lettura": "diretta",
+     "letto_il": "2026-12-14"
     }
    },
    "tariffe_fisse": true,
@@ -137,8 +138,17 @@
      ]
     }
    ],
-   "nota": "Southwest also lists lower fees for flights that begin and end within Hawaii; see its Optional Travel Charges page.",
-   "nome_cerca": "Southwest"
+   "nota": "Southwest also lists lower fees for flights that begin and end within Hawaii; see its Optional Travel Charges page. The same page now announces new Rapid Rewards tier names for the free-bag benefits from 1 January 2027 (Platinum, Gold and Silver Members), quoted below; the table above is the one in force until then.",
+   "nome_cerca": "Southwest",
+   "cit_nota": [
+    {
+     "f": "b",
+     "righe": [
+      "Updated Rapid Rewards Tier Member Bag Benefits as of 1/1/2027",
+      "Platinum Members receive three free checked bags. Choice Extra fares and Rapid Rewards® Gold Members receive two free checked bags. Silver Members and Rapid Rewards Credit Cardmembers only receive their first checked bag for free."
+     ]
+    }
+   ]
   },
   {
    "slug": "american-airlines",
@@ -565,13 +575,13 @@
    "slug": "frontier",
    "cerca": "frontier",
    "paese_domanda": "us",
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-14",
    "valuta": "USD",
    "fonti": {
     "a": {
      "url": "https://www.flyfrontier.com/travel/travel-info/bag-options/",
      "titolo": "Frontier Airlines: Bag Options",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
    "tariffe_fisse": false,
@@ -1075,18 +1085,18 @@
    "slug": "westjet",
    "cerca": "westjet",
    "paese_domanda": "ca",
-   "controllato_il": "2026-11-19",
+   "controllato_il": "2026-12-14",
    "valuta": "CAD",
    "fonti": {
     "a": {
      "url": "https://www.westjet.com/en-ca/baggage/checked",
      "titolo": "WestJet: Checked baggage",
-     "lettura": "browser"
+     "lettura": "diretta"
     },
     "b": {
      "url": "https://www.westjet.com/en-ca/flights/fees",
      "titolo": "WestJet: Service fees",
-     "lettura": "browser"
+     "lettura": "diretta"
     }
    },
    "tariffe_fisse": true,

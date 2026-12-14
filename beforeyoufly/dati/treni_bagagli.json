@@ -1,136 +1,146 @@
 {
  "_nota": "Bagagli sui treni per compagnia e orari di arrivo Eurostar: fatti scritti a mano in dati/treni_bagagli_manuali.json (citazioni parola per parola), fonti rilette da raccolta/treni_bagagli.py (HTTP, data di lettura, impronta della zona citata); 'non_lette' = esito dell'ultima richiesta alla pagina ufficiale delle compagnie senza pagina (nessun aggiramento). Non modificare a mano: rilanciare lo script.",
- "controllato_il": "2026-10-31",
+ "controllato_il": "2026-12-14",
  "fonti": {
   "avanti": {
    "url": "https://www.avantiwestcoast.co.uk/onboard/luggage",
    "url_finale": "https://www.avantiwestcoast.co.uk/onboard/luggage",
    "http": 200,
-   "byte": 519064,
+   "byte": 336075,
    "ente": "Avanti West Coast",
    "titolo": "Avanti West Coast: Luggage",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "29fff751408625e3",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "ad90a6ce0ed18363"
   },
   "avlo": {
    "url": "https://www.renfe.com/es/en/travel/prepare-your-trip/quiero-avlo/tarifas-y-servicios",
    "url_finale": "https://www.renfe.com/es/en/travel/prepare-your-trip/quiero-avlo/tarifas-y-servicios",
    "http": 200,
-   "byte": 59615,
+   "byte": 60824,
    "ente": "Renfe",
    "titolo": "Renfe: Avlo fares and services",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "9f145692b2a58ac5",
-   "frasi": 4
+   "frasi": 4,
+   "impronta_frasi": "3ff71c31b821e44a"
   },
   "db": {
    "url": "https://int.bahn.de/en/trains/luggage",
    "url_finale": "https://int.bahn.de/en/trains/luggage",
    "http": 200,
-   "byte": 41385,
+   "byte": 41585,
    "ente": "Deutsche Bahn",
    "titolo": "Deutsche Bahn: Luggage on the train",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "7d08e2015b95565a",
-   "frasi": 6
+   "frasi": 6,
+   "impronta_frasi": "8a41b90a2ace9a69"
   },
   "es_checkin": {
    "url": "https://www.eurostar.com/uk-en/travel-info/your-trip/check-in",
    "url_finale": "https://www.eurostar.com/uk-en/travel-info/your-trip/check-in",
    "http": 200,
-   "byte": 686127,
+   "byte": 675465,
    "ente": "Eurostar",
    "titolo": "Eurostar: When to arrive at the station",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "4c3c8ebd00d8864c",
-   "frasi": 11
+   "frasi": 11,
+   "impronta_frasi": "0ad9ff51cdeb9e03"
   },
   "es_ees": {
    "url": "https://help.eurostar.com/faq/us-en/question/What-s-the-EU-s-Entry-Exit-System-EES",
    "url_finale": "https://help.eurostar.com/faq/us-en/question/What-s-the-EU-s-Entry-Exit-System-EES",
    "http": 200,
-   "byte": 47194,
+   "byte": 47267,
    "ente": "Eurostar",
    "titolo": "Eurostar Help Centre: What's the EU's Entry/Exit System (EES)?",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "3efddb296eaabd31",
-   "frasi": 7
+   "frasi": 7,
+   "impronta_frasi": "753828b28f2dfbf4"
   },
   "es_help": {
    "url": "https://help.eurostar.com/faq/us-en/question/How-much-luggage-can-I-take",
    "url_finale": "https://help.eurostar.com/faq/us-en/question/How-much-luggage-can-I-take",
    "http": 200,
-   "byte": 44197,
+   "byte": 44270,
    "ente": "Eurostar",
    "titolo": "Eurostar Help Centre: What luggage can I take onboard?",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "ff2cac47dc3b2e00",
-   "frasi": 2
+   "frasi": 2,
+   "impronta_frasi": "11177e1270fd9e65"
   },
   "es_lug": {
    "url": "https://www.eurostar.com/uk-en/travel-info/travel-planning/luggage",
    "url_finale": "https://www.eurostar.com/uk-en/travel-info/travel-planning/luggage",
    "http": 200,
-   "byte": 740309,
+   "byte": 732939,
    "ente": "Eurostar",
    "titolo": "Eurostar luggage allowance: size, weight and baggage rules",
    "lingua": "en",
-   "letto_il": "2026-10-31",
-   "cambiato_il": "2026-10-31",
-   "impronta": "d2efa132091a4f39",
-   "frasi": 11
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "c385a8b37a429b5f",
+   "frasi": 11,
+   "impronta_frasi": "68fdcae4fdb6bf5f"
   },
   "es_stp": {
    "url": "https://www.eurostar.com/uk-en/travel-info/your-trip/stations/london-st-pancras-international",
    "url_finale": "https://www.eurostar.com/uk-en/travel-info/your-trip/stations/london-st-pancras-international",
    "http": 200,
-   "byte": 740765,
+   "byte": 730350,
    "ente": "Eurostar",
    "titolo": "Eurostar: London St Pancras train station guide",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "0fbd2e3bdd25ebb3",
-   "frasi": 1
+   "frasi": 1,
+   "impronta_frasi": "0fbd2e3bdd25ebb3"
   },
   "italo": {
    "url": "https://www.italotreno.com/en/the-train/luggage",
    "url_finale": "https://www.italotreno.com/en/the-train/luggage",
    "http": 200,
-   "byte": 296195,
+   "byte": 297355,
    "ente": "Italo (Italo – Nuovo Trasporto Viaggiatori)",
    "titolo": "Italo's Luggage Policy",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "ffb6e9c2a51db23f",
-   "frasi": 6
+   "frasi": 6,
+   "impronta_frasi": "2bbec8db3135c6e0"
   },
   "lumo": {
    "url": "https://www.lumo.co.uk/plan-your-journey/onboard-luggage-policy",
    "url_finale": "https://www.lumo.co.uk/plan-your-journey/onboard-luggage-policy",
    "http": 200,
-   "byte": 115641,
+   "byte": 117165,
    "ente": "Lumo",
    "titolo": "Lumo: Onboard luggage policy",
    "lingua": "en",
-   "letto_il": "2026-10-31",
-   "cambiato_il": "2026-10-31",
-   "impronta": "d0d1a85a9f0c27ac",
-   "frasi": 5
+   "letto_il": "2026-12-14",
+   "cambiato_il": "2026-12-14",
+   "impronta": "a59e884412d05551",
+   "frasi": 5,
+   "impronta_frasi": "60e28c43a02d61a0"
   },
   "lyria": {
    "url": "https://www.tgv-lyria.com/fr/en/train-travel/onboard-services/luggage-bicycles",
@@ -143,98 +153,108 @@
    "letto_il": "2026-10-31",
    "cambiato_il": "2026-10-31",
    "impronta": "61ba8c349501fac2",
-   "frasi": 5
+   "frasi": 5,
+   "ultimo_tentativo_fallito": "2026-12-14",
+   "ultimo_errore": "HTTP Error 403: Forbidden",
+   "impronta_frasi": "2a65401b52468853"
   },
   "nightjet": {
    "url": "https://www.nightjet.com/en/buchung/faq/service-und-austattung",
    "url_finale": "https://www.nightjet.com/en/buchung/faq/service-und-austattung",
    "http": 200,
-   "byte": 90987,
+   "byte": 90767,
    "ente": "ÖBB Nightjet",
    "titolo": "Nightjet: FAQs – Service and amenities",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "91ba4de933311a8a",
-   "frasi": 2
+   "frasi": 2,
+   "impronta_frasi": "aeed3b70b909b8b2"
   },
   "nsi": {
    "url": "https://www.nsinternational.com/en/travel-information/before-you-go/luggage",
    "url_finale": "https://www.nsinternational.com/en/travel-information/before-you-go/luggage",
    "http": 200,
-   "byte": 111246,
+   "byte": 111270,
    "ente": "NS International",
    "titolo": "NS International: Luggage on the train",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "ecc99c31f50898bb",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "d7defd37c76351e0"
   },
   "oebb": {
    "url": "https://www.oebb.at/static/tarife/en/guide_for_travelling_with_oebb_in_austria/index.html",
    "url_finale": "https://www.oebb.at/static/tarife/en/guide_for_travelling_with_oebb_in_austria/index.html",
    "http": 200,
-   "byte": 663222,
+   "byte": 673351,
    "ente": "ÖBB (Austrian Federal Railways)",
    "titolo": "ÖBB Fare Rules: Guide for travelling with ÖBB in Austria (valid from 15.10.2026)",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "9dc9c1f7087c3a8d",
-   "frasi": 4
+   "frasi": 4,
+   "impronta_frasi": "314cea60c41bb436"
   },
   "ouigo_es": {
    "url": "https://www.ouigo.com/es/nuestro-producto",
    "url_finale": "https://www.ouigo.com/es/nuestro-producto",
    "http": 200,
-   "byte": 139071,
+   "byte": 141420,
    "ente": "OUIGO España",
    "titolo": "OUIGO España: Viajar en tren barato por España",
    "lingua": "es",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "a338ab852efb07d4",
-   "frasi": 5
+   "frasi": 5,
+   "impronta_frasi": "e535580b0a1bb696"
   },
   "ouigo_fr": {
    "url": "https://www.ouigo.com/fr-en/packs-et-options/bagages",
    "url_finale": "https://www.ouigo.com/fr-en/packs-et-options/bagages",
    "http": 200,
-   "byte": 118041,
+   "byte": 118625,
    "ente": "OUIGO (SNCF Voyageurs)",
    "titolo": "OUIGO luggage: dimensions, prices and options",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "5ee7c6ca8199781d",
-   "frasi": 10
+   "frasi": 10,
+   "impronta_frasi": "25f0d74fb6b2f166"
   },
   "renfe": {
    "url": "https://www.renfe.com/es/en/travel/informacion-util/luggage/politica-de-equipajes",
    "url_finale": "https://www.renfe.com/es/en/travel/informacion-util/luggage/politica-de-equipajes",
    "http": 200,
-   "byte": 55894,
+   "byte": 57103,
    "ente": "Renfe",
    "titolo": "Renfe: Carrying luggage on the train",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "d2b47d7f63daf319",
-   "frasi": 7
+   "frasi": 7,
+   "impronta_frasi": "207787fd8c7a041f"
   },
   "renfe_esp": {
    "url": "https://www.renfe.com/es/en/travel/informacion-util/luggage/equipajes-especiales",
    "url_finale": "https://www.renfe.com/es/en/travel/informacion-util/luggage/equipajes-especiales",
    "http": 200,
-   "byte": 57763,
+   "byte": 58965,
    "ente": "Renfe",
    "titolo": "Renfe: Bring your special luggage on the train",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "0cdc6961df1ce3ef",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "1b9024e7b10163bc"
   },
   "sncf": {
    "url": "https://www.sncf-connect.com/en-en/help/transport-luggage",
@@ -247,20 +267,24 @@
    "letto_il": "2026-10-31",
    "cambiato_il": "2026-10-31",
    "impronta": "d82c88bead1a269d",
-   "frasi": 11
+   "frasi": 11,
+   "ultimo_tentativo_fallito": "2026-12-14",
+   "ultimo_errore": "HTTP Error 403: Forbidden",
+   "impronta_frasi": "3e8d65f91737a2e1"
   },
   "tit_faq": {
    "url": "https://www.trenitalia.com/en/information/faqs-section.html",
    "url_finale": "https://www.trenitalia.com/en/information/faqs-section.html",
    "http": 200,
-   "byte": 361957,
+   "byte": 366807,
    "ente": "Trenitalia",
    "titolo": "Trenitalia: FAQs",
    "lingua": "en",
-   "letto_il": "2026-10-31",
+   "letto_il": "2026-12-14",
    "cambiato_il": "2026-10-31",
    "impronta": "7fd4c26e5717c2ce",
-   "frasi": 3
+   "frasi": 3,
+   "impronta_frasi": "0efcb8eb69c1c47a"
   }
  },
  "non_lette": {
@@ -269,9 +293,9 @@
    "url_finale": "https://iryo.eu/en/home",
    "http": 403,
    "antirobot": false,
-   "byte": 110623,
+   "byte": 110357,
    "testo": 0,
-   "provato_il": "2026-10-31"
+   "provato_il": "2026-12-14"
   },
   "trenitalia-france": {
    "url": "https://trenitalia.fr/voyager-avec-trenitalia/nos-services/bagages-et-velos/",
@@ -280,25 +304,25 @@
    "antirobot": false,
    "byte": 449,
    "testo": 0,
-   "provato_il": "2026-10-31"
+   "provato_il": "2026-12-14"
   },
   "sbb": {
    "url": "https://www.sbb.ch/en/travel-information/individual-needs/travelling-with-children/pushchairs-luggage-bikes.html",
    "url_finale": "https://www.sbb.ch/en/travel-information/individual-needs/travelling-with-children/pushchairs-luggage-bikes.html",
-   "http": 200,
+   "http": 403,
    "antirobot": false,
-   "byte": 201987,
-   "testo": 8417,
-   "provato_il": "2026-10-31"
+   "byte": 4965,
+   "testo": 0,
+   "provato_il": "2026-12-14"
   },
   "lner": {
    "url": "https://www.lner.co.uk/our-trains/luggage/",
    "url_finale": "https://www.lner.co.uk/our-trains/luggage/",
    "http": 403,
    "antirobot": true,
-   "byte": 5792,
+   "byte": 5885,
    "testo": 0,
-   "provato_il": "2026-10-31"
+   "provato_il": "2026-12-14"
   }
  },
  "compagnie": [
@@ -365,7 +389,7 @@
      "id": "e7b",
      "f": "es_lug",
      "tema": "extra",
-     "x": "*Guide price based on a one-way journey from London to Paris and requested more than 48 hours before departure."
+     "x": "*Guide price based on a one-way journey and requested more than 48 hours before departure."
     },
     {
      "id": "e6",
@@ -1355,7 +1379,7 @@
    "misure": "Medium suitcase up to 63 x 41 x 27 cm",
    "peso": "Not stated; you must be able to carry it yourself",
    "extra": "£40 per item over the limit, or travel may be refused",
-   "speciali": "No golf clubs, large instruments, full-size bikes or e-scooters; folding bikes with a 90x68x40 cm frame and 20\" wheels",
+   "speciali": "No golf clubs, large musical items, electronic riding suitcases, full-size bikes or e-scooters; folding bikes with a 90x68x40 cm frame and 20\" wheels",
    "risposta": "you can bring one small bag or small holdall and one medium suitcase of up to 63 x 41 x 27 cm; luggage over these limits costs £40 per item, or you may be refused travel if it cannot be stored safely.",
    "citazioni": [
     {
@@ -1368,7 +1392,7 @@
      "id": "lu5",
      "f": "lumo",
      "tema": "misure",
-     "x": "Luggage including winter sports items, above 63x41x27cm (max. 2ft tall), are not allowed."
+     "x": "Luggage including winter sports items, above 63x41x27cm (max. 2ft tall), golf clubs, large musical items and electronic riding suitcases are not allowed."
     },
     {
      "id": "lu2",

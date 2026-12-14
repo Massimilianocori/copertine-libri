@@ -293,33 +293,48 @@
     ]
    },
    "chiusure": {
-    "md": [
-     "01-01",
-     "01-06",
-     "02-11",
-     "03-19",
-     "05-01",
-     "06-29",
-     "08-14",
-     "08-15",
-     "11-01",
-     "12-08",
-     "12-25",
-     "12-26"
+    "md": [],
+    "date": [
+     "2026-12-25",
+     "2026-12-26",
+     "2027-01-01",
+     "2027-01-06",
+     "2027-02-11",
+     "2027-03-19",
+     "2027-03-29",
+     "2027-05-01",
+     "2027-06-29",
+     "2027-08-14",
+     "2027-08-16",
+     "2027-11-01",
+     "2027-12-08",
+     "2027-12-25"
     ],
-    "date": [],
     "settimana": [
      6
     ],
-    "escluse_md": {
-     "04-06": "The official list also gives 6 April, which was Easter Monday in 2026. It does not give the date for 2027, so we leave it out of the calculation."
-    },
-    "breve": "Sundays (except the last Sunday of the month) and the holidays on the official list",
+    "breve": "Sundays (except the last Sunday of the month) and the dated holidays on the official list",
     "cit": [
      "vat_chiusure"
-    ]
+    ],
+    "nota": "The official list now gives each closing day with its year, from December 2026 to December 2027: we use those dates only and do not repeat them for other years."
    },
-   "orari_speciali": [],
+   "orari_speciali": [
+    {
+     "data": "2026-12-18",
+     "testo": "Closed from 8 am to 10 am (all sectors)",
+     "cit": [
+      "vat_temp"
+     ]
+    },
+    {
+     "data": "2026-12-21",
+     "testo": "Closed from 8 am to 1 pm (all sectors)",
+     "cit": [
+      "vat_temp"
+     ]
+    }
+   ],
    "orari": {
     "breve": "Monday to Saturday, 8 am to 8 pm (last entry 6 pm)",
     "cit": [
@@ -349,13 +364,19 @@
      "id": "vat_chiusure",
      "f": "vat_orari",
      "tema": "chiusure",
-     "x": "Closures Sunday (except the last Sunday of each month, if not in conjunction with the Feast of 29* June, Saints Peter and Paul) 1 and 6 January 11 February 19 March 6 April 1 May 29* June 14 and 15 August 1 November 8, 25 and 26 December"
+     "x": "Closures Sunday (except the last Sunday of each month, if not in conjunction with the Feast of 29* June, Saints Peter and Paul) 8, 25 and 26 December 2026 1 and 6 January 2027 11 February 2027 19 and 29 March 2027 1 May 2027 29* June 2027 14 and 16 August 2027 1 November 2027 8 and 25 December 2027"
     },
     {
      "id": "vat_gratis",
      "f": "vat_tariffe",
      "tema": "gratis",
      "x": "Free entry Vatican Museums Last Sunday of the month (subject to the Calendar of museum openings/closures)."
+    },
+    {
+     "id": "vat_temp",
+     "f": "vat_orari",
+     "tema": "orari",
+     "x": "VATICAN MUSEUMS (all sectors) Period: 18 December 2026 Hour of closure: 08.00 a.m. – 10.00 a.m. Period: 21 December 2026 Hour of closure: 08.00 a.m. – 01.00 p.m."
     }
    ],
    "faq": [
@@ -415,11 +436,11 @@
      "q": "Is the Vatican Museum open on Easter Monday?",
      "query": "is the vatican museum open on easter monday",
      "tipo": "testo",
-     "pre": "The official list of closing days includes 6 April, which was Easter Monday in 2026, but it gives no date for 2027:",
+     "pre": "No. The official list of closing days gives 29 March 2027, which is Easter Monday:",
      "cit": [
       "vat_chiusure"
      ],
-     "post": "Check the official calendar before you plan a visit around Easter."
+     "post": ""
     }
    ],
    "area": "Europe"
@@ -3779,14 +3800,14 @@
      "01-01"
     ],
     "date": [
-     "2026-11-26"
+     "2027-11-25"
     ],
     "settimana": [],
     "breve": "Thanksgiving, Christmas and New Year's Day",
     "cit": [
      "al_chiuso"
     ],
-    "nota": "Thanksgiving Day changes date every year: the table has the one in the next six months."
+    "nota": "Thanksgiving Day changes date every year. Thanksgiving 2026 has passed; the next one, the fourth Thursday of November 2027, is more than six months away, so it is not in the table."
    },
    "orari": {
     "breve": "Departures about every half hour from 8:45am; hours vary with the season",
@@ -4386,14 +4407,14 @@
      "01-01"
     ],
     "date": [
-     "2026-11-26"
+     "2027-11-25"
     ],
     "settimana": [],
     "breve": "Thanksgiving Day, December 25, and January 1",
     "cit": [
      "ph_chiuso"
     ],
-    "nota": "Thanksgiving Day changes date every year: the table has the one in the next six months."
+    "nota": "Thanksgiving Day changes date every year. Thanksgiving 2026 has passed; the next one, the fourth Thursday of November 2027, is more than six months away, so it is not in the table."
    },
    "orari": {
     "breve": "Visitor center 7 am to 5 pm, seven days a week; programs from 8 am, the last at 3:30 pm",
@@ -4677,13 +4698,13 @@
      "id": "ve_passport",
      "f": "ver_tick",
      "tema": "biglietti",
-     "x": "Low season rate 25 € Buy Passport This ticket gives access to the whole estate of Versailles."
+     "x": "Low season standard rate 27 € Buy Low season reduced rate 22 € Buy Passport This ticket gives access to the whole estate of Versailles."
     },
     {
      "id": "ve_trianon",
      "f": "ver_tick",
      "tema": "biglietti",
-     "x": "Standard price 15 € Buy Reduced rate 12 € Buy Estate of Trianon ticket"
+     "x": "Standard price 17 € Buy Reduced rate 12 € Buy Estate of Trianon ticket"
     },
     {
      "id": "ve_norimborso",
@@ -4720,7 +4741,7 @@
      "q": "How much are Versailles tickets?",
      "query": "versailles tickets price",
      "tipo": "testo",
-     "pre": "On the day we read it, the official page listed the low season rate of the Passport, which covers the whole estate, and the Estate of Trianon ticket:",
+     "pre": "On the day we read it, the official page listed the low season rates of the Passport, which covers the whole estate, and the prices of the Estate of Trianon ticket (on the official page the prices come before each ticket's name):",
      "cit": [
       "ve_passport",
       "ve_trianon"
@@ -4731,7 +4752,7 @@
      "q": "How much is the Versailles Passport ticket?",
      "query": "versailles passport ticket price",
      "tipo": "testo",
-     "pre": "The low season rate on the official page:",
+     "pre": "The low season rates on the official page (the prices come before the ticket's name):",
      "cit": [
       "ve_passport"
      ],
@@ -5045,9 +5066,10 @@
      "titolo": "Time slots recommended, no release day published",
      "cit": [
       "lo_slot",
-      "lo_posto"
+      "lo_posto",
+      "lo_pren"
      ],
-     "nota": "The page does not say how far ahead time slots open, so we do not calculate a date."
+     "nota": "The page does not say how far ahead time slots open, so we do not calculate a date. From 19 December 2026 to 4 January 2027 it says reservations are required for all visitors, with a list of exceptions on the official page."
     }
    ],
    "gratis_testo": {
@@ -5134,6 +5156,18 @@
      "f": "louvre",
      "tema": "biglietti",
      "x": "Rates applicable as of 14 January 2026"
+    },
+    {
+     "id": "lo_dic",
+     "f": "louvre",
+     "tema": "orari",
+     "x": "On 24 and 31 December 2026: the Musée du Louvre will close at 5 p.m."
+    },
+    {
+     "id": "lo_pren",
+     "f": "louvre",
+     "tema": "uscita",
+     "x": "In order to ensure the most enjoyable visit for everyone, reservations are required for all visitors from 19 December 2026 to 4 January 2027"
     }
    ],
    "faq": [
@@ -5236,7 +5270,22 @@
     }
    ],
    "gratis": null,
-   "orari_speciali": [],
+   "orari_speciali": [
+    {
+     "data": "2026-12-24",
+     "testo": "Closes at 5 p.m.",
+     "cit": [
+      "lo_dic"
+     ]
+    },
+    {
+     "data": "2026-12-31",
+     "testo": "Closes at 5 p.m.",
+     "cit": [
+      "lo_dic"
+     ]
+    }
+   ],
    "uscite": [],
    "tour": {
     "titolo": "Guided tours of the Louvre",
@@ -5478,7 +5527,7 @@
      "01-01"
     ],
     "date": [
-     "2026-11-26"
+     "2027-11-25"
     ],
     "settimana": [
      6
@@ -5487,7 +5536,7 @@
     "cit": [
      "ca_chiuso"
     ],
-    "nota": "Thanksgiving Day changes date every year: the table has the one in the next six months. No Inauguration Day falls in the next six months."
+    "nota": "Thanksgiving Day changes date every year. Thanksgiving 2026 has passed; the next one, the fourth Thursday of November 2027, is more than six months away, so it is not in the table. No Inauguration Day falls in the next six months."
    },
    "orari": {
     "breve": "8:30 a.m. to 4:30 p.m. Monday through Saturday; the last tour begins at 3:20 p.m.",
@@ -6354,91 +6403,91 @@
    "nome": "Eiffel Tower (Paris)",
    "url": "https://www.toureiffel.paris/en",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026."
+   "motivo": "The official website did not answer our server normally on 14 December 2026."
   },
   {
    "nome": "Disneyland Paris",
    "url": "https://www.disneylandparis.com/en-gb/",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026."
+   "motivo": "The official website did not answer our server normally on 14 December 2026."
   },
   {
    "nome": "Tower of London",
    "url": "https://www.hrp.org.uk/tower-of-london/",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026."
+   "motivo": "The official website did not answer our server normally on 14 December 2026."
   },
   {
    "nome": "Machu Picchu (Peru)",
    "url": "https://www.machupicchu.gob.pe/",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when tickets go on sale."
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when tickets go on sale."
   },
   {
    "nome": "Tokyo Skytree",
    "url": "https://en.tokyo-skytree.jp/ticket/",
    "tipo": "nessuna_regola",
-   "motivo": "The official ticket page answered, but on 14 November 2026 its text did not say when tickets go on sale."
+   "motivo": "The official ticket page answered, but on 14 December 2026 its text did not say when tickets go on sale."
   },
   {
    "nome": "Uffizi Galleries (Florence)",
    "url": "https://www.uffizi.it/en/tickets",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when tickets go on sale."
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when tickets go on sale."
   },
   {
    "nome": "Neuschwanstein Castle (Bavaria)",
    "url": "https://www.neuschwanstein.de/englisch/tourist/index.htm",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when tickets go on sale."
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when tickets go on sale."
   },
   {
    "nome": "Wimbledon public ballot (London)",
    "url": "https://www.wimbledon.com/en_GB/tickets/ballot",
    "tipo": "nessuna_regola",
-   "motivo": "The official ballot page answered, but on 14 November 2026 its text did not say when the ballot opens."
+   "motivo": "The official ballot page answered, but on 14 December 2026 its text did not say when the ballot opens."
   },
   {
    "nome": "teamLab Planets (Tokyo)",
    "url": "https://www.teamlab.art/e/planets/",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when tickets go on sale."
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when tickets go on sale."
   },
   {
    "nome": "Shibuya Sky (Tokyo)",
    "url": "https://www.shibuya-scramble-square.com/sky/ticket/",
    "tipo": "nessuna_regola",
-   "motivo": "The official ticket page answered, but on 14 November 2026 its text did not say when tickets go on sale."
+   "motivo": "The official ticket page answered, but on 14 December 2026 its text did not say when tickets go on sale."
   },
   {
    "nome": "Mount Fuji, Yoshida Trail reservations",
    "url": "https://www.fujisan-climb.jp/en/",
    "tipo": "nessuna_regola",
-   "motivo": "The official page answered, but on 14 November 2026 it did not say when the reservations open."
+   "motivo": "The official page answered, but on 14 December 2026 it did not say when the reservations open."
   },
   {
    "nome": "Pokémon Café (Tokyo)",
    "url": "https://www.pokemoncenter-online.com/cafe/",
    "tipo": "non_risponde",
-   "motivo": "The official address we tried did not answer normally on 14 November 2026."
+   "motivo": "The official address we tried did not answer normally on 14 December 2026."
   },
   {
    "nome": "Tokyo Disney Resort",
    "url": "https://www.tokyodisneyresort.jp/en/tdr/ticket/",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026."
+   "motivo": "The official website did not answer our server normally on 14 December 2026."
   },
   {
    "nome": "Universal Studios Japan (Osaka)",
    "url": "https://www.usj.co.jp/web/en/us/tickets",
    "tipo": "nessuna_regola",
-   "motivo": "The official ticket page answered, but on 14 November 2026 its text, which is loaded by scripts, did not say when tickets go on sale."
+   "motivo": "The official ticket page answered, but on 14 December 2026 its text, which is loaded by scripts, did not say when tickets go on sale."
   },
   {
    "nome": "Buckingham Palace (London)",
    "url": "https://www.rct.uk/visit/buckingham-palace",
    "tipo": "non_risponde",
-   "motivo": "The official website did not answer our server normally on 14 November 2026."
+   "motivo": "The official website did not answer our server normally on 14 December 2026."
   }
  ]
 }
