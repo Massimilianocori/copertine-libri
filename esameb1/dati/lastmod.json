@@ -2,16 +2,16 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-13",
-"20d45e89cb2bc0983e4c"
+"2026-12-14",
+"494e9cbbc5e1f764e45f"
 ],
 "carta-di-soggiorno/": [
 "2026-11-15",
 "f9d138aad8ef9dbb270e"
 ],
 "chi-siamo/": [
-"2026-12-05",
-"fadd66437340d3611411"
+"2026-12-14",
+"38e0aa5d0fba23ab2fbd"
 ],
 "citta/alessandria/": [
 "2026-12-05",
@@ -22,8 +22,8 @@
 "bbe1eb94921c28ac525c"
 ],
 "citta/bari/": [
-"2026-12-13",
-"df96be582d9fd7fd49ce"
+"2026-12-14",
+"c81b0c990cadd78ff7c3"
 ],
 "citta/bergamo/": [
 "2026-12-09",
@@ -94,8 +94,8 @@
 "6d45f8cc0d213240ac48"
 ],
 "citta/genova/": [
-"2026-12-13",
-"3e20da204b523cd5620b"
+"2026-12-14",
+"c67a93355ea1bc49b991"
 ],
 "citta/l-aquila/": [
 "2026-12-05",
@@ -126,8 +126,8 @@
 "7e483d9804aff37eff8c"
 ],
 "citta/milano/": [
-"2026-12-13",
-"452ce85474c660af0c37"
+"2026-12-14",
+"08088d8c264bf24e05eb"
 ],
 "citta/modena/": [
 "2026-12-05",
@@ -138,8 +138,8 @@
 "564a34386f46b5765f66"
 ],
 "citta/napoli/": [
-"2026-12-13",
-"22c89a30e6d3711023b9"
+"2026-12-14",
+"615b7fb38cdf0b2b67c9"
 ],
 "citta/padova/": [
 "2026-12-05",
@@ -150,16 +150,16 @@
 "2bee2ae3627cd3060109"
 ],
 "citta/parma/": [
-"2026-12-13",
-"bcc63acec789a04b6b5d"
+"2026-12-14",
+"8e5bb4648c7ddf691795"
 ],
 "citta/pavia/": [
 "2026-12-05",
 "33e9729357701c59f204"
 ],
 "citta/perugia/": [
-"2026-12-05",
-"b069b650ca58dbf73fba"
+"2026-12-14",
+"037adc4bb00122cdeaa5"
 ],
 "citta/pesaro/": [
 "2026-12-05",
@@ -210,8 +210,8 @@
 "41a96ee56c25062de078"
 ],
 "citta/torino/": [
-"2026-12-13",
-"96dd8bf6c0be3029d559"
+"2026-12-14",
+"578a2922b803c6937fea"
 ],
 "citta/treviglio/": [
 "2026-12-05",
@@ -222,12 +222,12 @@
 "1f81cf8957d24c7facf9"
 ],
 "citta/trieste/": [
-"2026-12-05",
-"43581f9ee1bdb77255a8"
+"2026-12-14",
+"deefca327d4fb8257715"
 ],
 "citta/udine/": [
-"2026-12-05",
-"7efff096fcc2f3ad8fc9"
+"2026-12-14",
+"a29908d9223b3da55f82"
 ],
 "citta/varese/": [
 "2026-12-05",
@@ -358,8 +358,8 @@
 "507c18605fd0b5d4d79d"
 ],
 "cittadinanza/udine/": [
-"2026-12-04",
-"ccf8e3b81765a4862f98"
+"2026-12-14",
+"c13ab96e0e76e517ca4a"
 ],
 "cittadinanza/varese/": [
 "2026-12-04",
@@ -374,8 +374,8 @@
 "ce0500f2994f4e9fb52c"
 ],
 "come-funziona/": [
-"2026-11-27",
-"15143f8a0682ff5dd430"
+"2026-12-14",
+"04836bca794a0390db39"
 ],
 "come-lavoriamo/": [
 "2026-12-05",
@@ -442,8 +442,8 @@
 "bf09fb6f1905b798cf6b"
 ],
 "decreto-flussi-click-day/": [
-"2026-12-09",
-"b96e350baa1ea8774631"
+"2026-12-14",
+"ee19c8cca12f8dce3b8b"
 ],
 "dopo-esame/": [
 "2026-12-04",
@@ -470,8 +470,8 @@
 "61c503b7f1839516477a"
 ],
 "en/": [
-"2026-12-04",
-"967f9f61247e944fc4af"
+"2026-12-14",
+"05cc43ca5ba7d4215d80"
 ],
 "en/apply-italian-citizenship-by-residence/": [
 "2026-11-12",
@@ -518,16 +518,16 @@
 "f8217f8d66338f9614c7"
 ],
 "en/italian-b1-exam-for-citizenship/": [
-"2026-12-04",
-"59ec016e3ac731514e60"
+"2026-12-14",
+"28f8011d029ad6ec0be9"
 ],
 "en/language-test-exemptions/": [
 "2026-11-12",
 "2f5fe967d0f33d33c050"
 ],
 "en/plida/": [
-"2026-11-19",
-"4e72bc045e8775f7e7ac"
+"2026-12-14",
+"f399c93f956d75ac1b96"
 ],
 "en/privacy/": [
 "2026-10-31",
@@ -546,12 +546,12 @@
 "3c4efe1313e309a3ce8d"
 ],
 "ente/cils/": [
-"2026-12-13",
-"db77a933fdd02f71505f"
+"2026-12-14",
+"2cc32211014f6484b0b6"
 ],
 "ente/plida/": [
-"2026-12-05",
-"f8caeda97e33f457ec60"
+"2026-12-14",
+"f86cf4f8a84c7d99612e"
 ],
 "esempi/": [
 "2026-12-05",
@@ -618,8 +618,8 @@
 "55705decf3820b1cf181"
 ],
 "esempi/confronto/": [
-"2026-12-04",
-"74e40d649fd071f85d06"
+"2026-12-14",
+"98eb1f2a9fc7da643330"
 ],
 "esempi/plida-a2/": [
 "2026-12-05",
@@ -658,8 +658,8 @@
 "7e29926aaaed8ce83db3"
 ],
 "iscrizione/": [
-"2026-12-09",
-"dc25a7d877191e10dde0"
+"2026-12-14",
+"2944c3b69ad09fec09e5"
 ],
 "per-le-scuole/": [
 "2026-11-27",
@@ -718,8 +718,8 @@
 "ca8aa5ee92b4008a9a9b"
 ],
 "ro/": [
-"2026-12-04",
-"5313dad863a29a6328bb"
+"2026-12-14",
+"7603bb6afb2025481bfc"
 ],
 "ro/carta-di-soggiorno/": [
 "2026-11-13",
@@ -738,8 +738,8 @@
 "d91f9fd85f8ea27d6bd8"
 ],
 "ro/examen-b1-cetatenie/": [
-"2026-12-04",
-"f826c99b03ec711b373f"
+"2026-12-14",
+"167b0c00b0dff3e8fad1"
 ],
 "ro/modele-examen-b1/": [
 "2026-11-12",
@@ -762,8 +762,8 @@
 "c22db47a112111d73786"
 ],
 "uk/": [
-"2026-12-04",
-"464d9e889f91e840094b"
+"2026-12-14",
+"9769948715b5dd1333f8"
 ],
 "uk/daty-ispytu-b1/": [
 "2026-12-04",
@@ -778,8 +778,8 @@
 "cd0756a6c434d8d9da14"
 ],
 "uk/ispyt-b1-dlia-hromadianstva/": [
-"2026-12-04",
-"1757eb766bdfb472a197"
+"2026-12-14",
+"d617812ee655ddfcbc35"
 ],
 "uk/karta-di-soggiorno/": [
 "2026-11-13",
