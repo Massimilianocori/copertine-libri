@@ -23,7 +23,7 @@ from html import escape, unescape
 COPPIE = [
     ("en/", "index.html", ["come-funziona/index.html", "costo/index.html", "reddito-minimo-cittadinanza/index.html", "esonero-test-italiano/index.html"]),
     ("en/italian-b1-exam-for-citizenship/", "come-funziona/index.html", ["costo/index.html", "esonero-test-italiano/index.html", "risultati/index.html", "index.html", "esenzioni-e-domande/index.html"]),
-    ("en/b1-exam-dates/", None, ["index.html"]),
+    ("en/b1-exam-dates/", None, ["index.html", "risultati/plida/index.html", "risultati/index.html"]),  # 14/12/2026: la tabella del calendario ha anche le date dei risultati PLIDA
     ("en/b1-exam-cost/", "costo/index.html", ["come-funziona/index.html"]),
     ("en/b1-exam-results/", "risultati/index.html", ["risultati/cils/index.html", "risultati/celi/index.html", "risultati/plida/index.html", "risultati/cert-it/index.html"]),
     ("en/cils/", "ente/cils/index.html", ["risultati/cils/index.html", "esempi/cils/index.html"]),
@@ -565,6 +565,56 @@ These English guides explain the exam, the income requirement and the citizenshi
     pagina_en(G, "en/", titolo, descr, corpo, it="index.html", jsonld=ld)
 
 
+def calendario_en(G, prossime):
+    """14/12/2026: tutto il calendario in tabella (data, ente ed esame, iscrizione, risultati), una riga per sessione futura di
+    sessioni.json: le prime 6 in vista, le altre dietro «Show all N sessions». Ogni riga ha data-via con il giorno dell'esame: una
+    sessione passata esce da sola. Il termine d'iscrizione (termine nazionale di CILS e CELI, giorni scritti da Roma Tre per il
+    CERT.IT) sta in un data-via con il suo ultimo giorno: passato quello, resta solo «ask the centre». Nessuna data nostra."""
+    R = risultati_en(G)
+    righe = []
+    for s in prossime:
+        e, t = s["ente"], G.termine_iscrizione(s)
+        if s.get("scadenza"):
+            isc = ((f'<span data-via="{t}">by <strong>{data_en(t)}</strong> (national deadline)<br></span>' if d(t) >= G.OGGI else f"national deadline passed on {data_en(t)}<br>")
+                   + '<span class="small">your centre may close earlier: ask the centre</span>')
+        elif t:
+            dal = s["iscrizioni_dal"]
+            giorni = f'{d(dal).day} – {data_en(t)}' if dal[:7] == t[:7] else f'{giorno_mese_en(dal)} – {data_en(t)}'
+            isc = ((f'<span data-via="{t}"><strong>{giorni}</strong> (days published by Roma Tre)<br></span>' if d(t) >= G.OGGI else f"registration closed on {data_en(t)}<br>")
+                   + '<span class="small">partner centres may use other days: ask the centre</span>')
+        else:
+            isc = 'set by each centre<br><span class="small">no national deadline</span>'
+        ris = (f'urgent {data_en(s["risultati_urgenti"])}, ordinary {data_en(s["risultati_ordinari"])}' if s.get("risultati_ordinari") else escape(R[e][2]))
+        misto = e == "CILS" and len(s["esami"]) > 1  # CILS B1 Cittadinanza e CILS B1 standard nello stesso giorno
+        tipo = "Citizenship exam + general B1" if misto else "Citizenship exam" if s["tipo"] == "cittadinanza" else "General B1, valid for citizenship"
+        righe.append(f'<tr data-via="{s["data"]}"><td><time datetime="{s["data"]}"><strong>{data_en(s["data"])}</strong></time><br><span class="small">{DAYS[d(s["data"]).weekday()]}</span></td>'
+                     f'<td data-l="Exam"><a href="../{SLUG_EN[e]}/">{G.eb(e)}</a>{escape(", ".join(esame_en(x) for x in s["esami"]))}<br><span class="small">{tipo}</span></td>'
+                     f'<td data-l="Registration">{isc}</td><td data-l="Results">{ris}</td></tr>')
+
+    def tabella(r):
+        return ('<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Exam date</th><th scope="col">Exam</th><th scope="col">Registration</th>'
+                f'<th scope="col">Results</th></tr></thead>\n<tbody>{"".join(r)}</tbody></table></div>')
+
+    resto = (f'\n<details><summary>Show all {len(righe)} sessions{G.ic("giu")}</summary>\n{tabella(righe[6:])}\n</details>' if len(righe) > 6 else "")
+    quanti = ", ".join(f'{e} {sum(1 for s in prossime if s["ente"] == e)}' for e in G.ENTE if any(s["ente"] == e for s in prossime))
+    fonti = " · ".join(a(next(s["fonte"] for s in prossime if s["ente"] == e), f"{e} calendar (in Italian)") for e in G.ENTE if any(s["ente"] == e for s in prossime))
+    aperte = sorted((x for x in prossime if G.termine_iscrizione(x) and d(G.termine_iscrizione(x)) >= G.OGGI), key=lambda x: G.termine_iscrizione(x))
+    prima = (f' <span data-via="{G.termine_iscrizione(aperte[0])}">The first registration deadline is <strong>{data_en(G.termine_iscrizione(aperte[0]))}</strong> '
+             f'({aperte[0]["ente"]}, exam on {giorno_mese_en(aperte[0]["data"])}).</span>' if aperte else "")
+    return f"""<section id="calendar">
+<h2>{G.ic("cal")}B1 exam calendar {G.anni(prossime)}: all {len(prossime)} sessions in one table</h2>
+<p>Sessions by exam body: {quanti}.{prima} Registration dates are the ones written by each body; the "Results" column is the rule or the dates written by the body, not a promise for your centre.</p>
+{tabella(righe[:6])}{resto}
+{fonte(G, fonti, min(s["verificato_il"] for s in prossime), "Sources")}
+<ul class="uff">
+<li>{G.ic("info")}<span><strong>CILS and CELI</strong> publish one national deadline for each session, some weeks before the exam. Your centre may close earlier.</span></li>
+<li>{G.ic("info")}<span><strong>CERT.IT</strong>: Roma Tre University publishes the first and last day of registration for each session. Partner centres may use different days: ask the centre.</span></li>
+<li>{G.ic("info")}<span><strong>PLIDA</strong> has no national deadline: each centre decides. Ask as soon as you choose the centre.</span></li>
+<li>{G.ic("info")}<span><strong>CILS B1 standard</strong> is held only on the dates where the table shows "CILS B1 standard"; on the other CILS dates only the CILS B1 Cittadinanza is held.</span></li>
+</ul>
+</section>"""
+
+
 def pagina_date(G, prossime):
     v = max(s["verificato_il"] for s in G.sessioni)
     p = prossime[0]
@@ -576,7 +626,7 @@ Exam dates are national: every centre of the same body holds the exam on the sam
 {risposta(G, prossime, "../")}
 </section>
 {avviso(G, "Each centre can have an earlier deadline than the national one. <strong>Before you register, always ask the centre for confirmation.</strong> For your citizenship application, the Prefecture decides.")}
-<div class="due">
+{calendario_en(G, prossime)}<div class="due">
 <section id="dates">
 <h2>{G.ic("cal")}All upcoming dates</h2>
 {lista_sessioni(G, prossime)}
@@ -593,6 +643,7 @@ You register at the exam centre, not on this site: <a href="../../#citta" hrefla
     titolo = G.titolo_pagina(f"B1 exam dates in Italy {G.anni(prossime)}: CILS, CELI, PLIDA, CERT.IT",
                              f"B1 exam dates in Italy {G.anni(prossime)}", "B1 exam dates in Italy")
     descr = G.descrizione_pagina(
+        f"Italian B1 exam dates {G.anni(prossime)} in one table: all {len(prossime)} CILS, CELI, PLIDA and CERT.IT sessions with registration deadlines. Next exam: {data_en(p['data'])}.",
         f"All {len(prossime)} B1 exam sessions in Italy for citizenship, from {data_en(p['data'])}: CILS, CELI, PLIDA and CERT.IT dates and national registration deadlines.")
     pagina_en(G, "en/b1-exam-dates/", titolo, descr, corpo)
 

@@ -1710,6 +1710,9 @@ def libro_in_alto(corpo, rel):
         raise SystemExit("libro_in_alto: la pagina non ha un solo riquadro del libro da spostare")
     corpo = corpo.replace(riquadro, "")
     i_h2, i_fine = corpo.find("<h2"), corpo.find("</section>")
+    i_adesso = corpo.find('<section id="adesso-citta">')  # 14/12/2026: il riquadro resta fuori (sopra) dal blocco «cosa fare adesso»
+    if 0 <= i_adesso < i_h2:
+        return corpo[:i_adesso] + riquadro + corpo[i_adesso:]
     i = i_fine if 0 <= i_fine < i_h2 else i_h2
     return corpo[:i] + riquadro + corpo[i:]
 
@@ -2025,6 +2028,347 @@ def in_evidenza(prossime, rel_ris, rel_iscr, rel_dopo, sigle=None, giorni_noti=1
                      f'<p class="small">{ic("doc")} Fonti: calendari ufficiali {cal}, controllati il {controllo}. '
                      f'<a href="{rel_iscr}">{RIGA_ISCRIZIONE}</a>.</p></div>')
     return f'<section class="card" id="adesso" data-via="{max(vie)}">{"".join(pezzi)}</section>' if pezzi else ""
+
+
+# ---------------------------------------------------------------- Blocchi «adesso» (14/12/2026)
+# Cinque blocchi per le pagine che hanno perso più visite da Google, senza toccare indirizzi e titoli: /risultati/cils/ (l'ultima
+# sessione fatta: quando esce il risultato e cosa fare), /ente/cils/ («CILS B1 e cittadinanza: quale certificato vale»),
+# /citta/milano/ («a Milano adesso»), /esempi/cils/ e /esempi/cils-b1-standard/ («prepararsi per la prossima sessione»). Il calendario
+# in inglese è in genera_en.py. Regole: ogni data d'esame o d'iscrizione viene da sessioni.json; ogni frase tra «» è copiata da una
+# pagina ufficiale ed è in dati/adesso.json con fonte e giorno di lettura; le date attese dei risultati sono un conto nostro sulla
+# regola dell'ente e la pagina lo dice. Nessun testo contiene la data di oggi (il lastmod non deve muoversi da un giorno all'altro):
+# le righe con una data hanno data-via, come nel resto del sito.
+ADESSO = json.loads((DATI / "adesso.json").read_text(encoding="utf-8"))
+B1C, B1S = "CILS B1 Cittadinanza", "CILS B1 standard"
+CITTA_ADESSO = ("milano",)  # pagine città con il blocco «a X adesso» (stessa tupla in verifica.py)
+
+
+def db(iso):
+    """data_breve() con «1°» per il primo del mese (solo nei blocchi «adesso»)."""
+    x = data_breve(iso)
+    return "1° " + x[2:] if d(iso).day == 1 else x
+
+
+def gm(iso):
+    x = giorno_mese(iso)
+    return "1° " + x[2:] if d(iso).day == 1 else x
+
+
+def finestra(s, anno=True):
+    """«dal 4 al 21 gennaio 2027» (stesso mese) o «dal 23 marzo al 29 aprile 2027»."""
+    a, z = s["iscrizioni_dal"], s["iscrizioni_al"]
+    fine = db(z) if anno else gm(z)
+    return f"{dal_(a)}{d(a).day} {al_(z)}{fine}" if a[:7] == z[:7] else f"{dal_(a)}{gm(a)} {al_(z)}{fine}"
+
+
+def cit(k):
+    """Frase copiata da una pagina ufficiale (dati/adesso.json), tra «»."""
+    return "«" + escape(ADESSO["citazioni"][k]["testo"]) + "»"
+
+
+def fonte_adesso(*chiavi):
+    link = " · ".join(f'<a href="{escape(ADESSO["fonti"][k]["url"])}" rel="noopener">{escape(ADESSO["fonti"][k]["nome"])}</a>' for k in chiavi)
+    una = len(chiavi) == 1
+    return f'<div class="fonte">{ic("doc")}<span>{"Fonte" if una else "Fonti"}: {link} · {"letta" if una else "lette"} {il_data(ADESSO["letto_il"])}</span></div>'
+
+
+def controlla_adesso():
+    """Le date CILS 2027 lette sulla pagina ufficiale (dati/adesso.json) devono essere quelle di sessioni.json: se no, ci si ferma."""
+    a = ADESSO["date_cils_2027"]
+    cils = [s for s in sessioni if s["ente"] == "CILS" and s["data"].startswith("2027")]
+    if (sorted(s["data"] for s in cils if B1C in s["esami"]) != a["B1 C"] or sorted(s["data"] for s in cils if B1S in s["esami"]) != a["B1 standard"]
+            or {s["data"]: s["scadenza"] for s in cils} != a["scadenze"]):
+        raise SystemExit("adesso.json: le date CILS 2027 lette sulla pagina ufficiale non sono quelle di sessioni.json")
+
+
+def atteso_di(s):
+    """Giorno atteso del risultato di una sessione, con la stessa regola di attese_risultati(): (date o None, come dirlo)."""
+    x = d(s["data"])
+    if s["ente"] == "CILS":
+        a = DP.piu_mesi(x, 3)
+        return a, f"intorno {al_(a.isoformat())}{db(a.isoformat())} (conto nostro: circa 3 mesi dopo l'esame)"
+    if s["ente"] == "CELI":
+        a = DP.piu_lavorativi(x, 90)
+        return a, f"intorno {al_(a.isoformat())}{db(a.isoformat())} o più tardi (conto nostro: 90 giorni lavorativi)"
+    if s.get("risultati_ordinari"):
+        return d(s["risultati_ordinari"]), (f"urgenti {il(s['risultati_urgenti'])}{db(s['risultati_urgenti'])}, ordinari "
+                                            f"{il(s['risultati_ordinari'])}{db(s['risultati_ordinari'])} (date del calendario PLIDA)")
+    return None, f"{escape(s['ente'])} non scrive i tempi: chiedi al centro"
+
+
+def iscrizione_breve(s):
+    """Come ci si iscrive a una sessione, in poche parole, con le date scritte dall'ente. Un termine ancora aperto sta in un
+    data-chiude: dal giorno dopo il JS toglie la frase e scrive «termine passato: chiedi alla sede», anche senza rigenerare."""
+    t = termine_iscrizione(s)
+    if s.get("scadenza"):
+        return (f'<span data-chiude="{t}"><span data-prima>entro <strong>{il(t)}{db(t)}</strong> (termine nazionale: la sede può chiudere prima)</span><span class="conta"></span></span>'
+                if d(t) >= OGGI else f"termine nazionale passato {il(t)}{db(t)}: chiedi alla sede")
+    if t:
+        return (f'<span data-chiude="{t}"><span data-prima><strong>{finestra(s)}</strong>, secondo Roma Tre</span><span class="conta"></span></span>'
+                if d(t) >= OGGI else f"ultimo giorno scritto da Roma Tre passato {il(t)}{db(t)}: chiedi al centro")
+    return "nessun termine nazionale: la scadenza la decide il centro, chiedila subito"
+
+
+def cils_in_attesa():
+    """Sessioni CILS già fatte con il risultato atteso (esame + 3 mesi) non ancora passato: [(sessione, giorno atteso)], prima la più recente."""
+    return [(s, d(a)) for s, a in attese_risultati(["CILS"]) if a]
+
+
+def sessioni_b1c(prossime):
+    return [x for x in prossime if x["ente"] == "CILS" and B1C in x["esami"]]
+
+
+def dopo_sessione_cils(prossime):
+    """/risultati/cils/: per l'ultima sessione CILS fatta, quando è atteso il risultato, le scadenze che cadono prima e dopo quel giorno,
+    cosa preparare, cosa fare se l'esame è superato o no. Restituisce (HTML, domande in più per la pagina); ("", []) se non c'è attesa."""
+    att = cils_in_attesa()
+    if not att:
+        return "", []
+    s, atteso = att[0]
+    a_iso = atteso.isoformat()
+    futuri = sessioni_b1c(prossime)
+    prima = [x for x in futuri if d(x["scadenza"]) < atteso]            # l'iscrizione chiude prima del risultato atteso
+    utile = next((x for x in futuri if d(x["scadenza"]) >= atteso), None)  # la prima a cui ci si iscrive conoscendo l'esito
+    via_sezione = (atteso + timedelta(days=30)).isoformat()  # il risultato può tardare: la sezione resta 30 giorni oltre il giorno atteso
+    righe = []
+    for x in prima:
+        chiusa = d(x["scadenza"]) < OGGI
+        righe.append((x["scadenza"] if not chiusa else x["data"],
+                      f'<td data-l="Quando">{"termine passato " + il(x["scadenza"]) if chiusa else ""}<strong>{db(x["scadenza"])}</strong></td>'
+                      f'<td data-l="Cosa succede">{"Ha chiuso" if chiusa else "Chiude"} l\'iscrizione alla sessione CILS {del_(x["data"])}{db(x["data"])} (termine nazionale)</td>'
+                      f'<td data-l="Per te">È prima del risultato atteso: chi si iscrive a questa sessione lo fa senza conoscere l\'esito {del_(s["data"])}{gm(s["data"])}.</td>'))
+    righe.append((a_iso, f'<td data-l="Quando"><strong>intorno {al_(a_iso)}{db(a_iso)}</strong></td>'
+                         f'<td data-l="Cosa succede">Risultato atteso dell\'esame {del_(s["data"])}{db(s["data"])}</td>'
+                         '<td data-l="Per te">Conto nostro sulla regola dei «circa 3 mesi»: non è una data scritta dall\'università.</td>'))
+    if utile:
+        margine = (d(utile["scadenza"]) - atteso).days
+        righe.append((utile["scadenza"], f'<td data-l="Quando"><strong>{db(utile["scadenza"])}</strong></td>'
+                      f'<td data-l="Cosa succede">Chiude l\'iscrizione alla sessione CILS {del_(utile["data"])}{db(utile["data"])} (termine nazionale)</td>'
+                      f'<td data-l="Per te">{"È lo stesso giorno del risultato atteso" if margine == 0 else f"{margine} {'giorno' if margine == 1 else 'giorni'} dopo il risultato atteso"}: '
+                      "è la prima sessione a cui puoi iscriverti dopo aver visto l'esito. Se il risultato tarda, chiedi alla sede fino a quando accetta l'iscrizione.</td>"))
+    tabella = ('<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Quando</th><th scope="col">Cosa succede</th>'
+               '<th scope="col">Cosa vuol dire per te</th></tr></thead><tbody>'
+               + "".join(f'<tr data-via="{v}">{r}</tr>' for v, r in righe) + "</tbody></table></div>")
+    campi = ADESSO["campi_modulo"]
+    rifare = "".join(
+        f'<li data-via="{x["data"]}">{ic("cal")}<span><strong>{db(x["data"])}</strong>: iscrizioni {iscrizione_breve(x)}.'
+        f'{f""" <span data-via="{x["scadenza"]}">L\'iscrizione chiude prima del risultato atteso.</span>""" if x in prima and d(x["scadenza"]) >= OGGI else ""}'
+        f'{" È la prima sessione dopo il risultato atteso." if x is utile else ""}</span></li>' for x in futuri[:3])
+    mese = [x for x in sessioni_del_mese(prossime) if x["ente"] != "CILS"]
+    altri_enti = ""
+    if mese:
+        altri_enti = (f'<div data-via="{max(x["data"] for x in mese)}"><p><strong>Gli altri enti, a {nome_mese(mese)}.</strong> Il B1 si può fare anche con un altro ente: '
+                      'sono esami diversi, con altre prove e altri tempi per il risultato.</p>'
+                      f'<ul class="uff">{"".join(f"""<li data-via="{x["data"]}"><span>{eb(x["ente"])} esame <strong>{il(x["data"])}{gm(x["data"])}</strong>: iscrizioni {iscrizione_breve(x)}.</span></li>""" for x in mese)}</ul>'
+                      f'<p class="small"><a href="../../esempi/confronto/">I 4 esami a confronto</a> · <a href="../../iscrizione/">{RIGA_ISCRIZIONE}</a></p></div>')
+    html = f"""<section class="ris-sez" id="ultima-sessione" data-via="{via_sezione}">
+<h2>{ic("orologio")}Esame CILS {del_(s["data"])}{db(s["data"])}: quando esce il risultato e cosa fare intanto</h2>
+<p>L'Università per Stranieri di Siena non pubblica una data dei risultati per ogni sessione. Sulla pagina ufficiale scrive solo la regola: {cit("tre_mesi")}
+Il giorno atteso nella tabella è un conto nostro (<a href="#risultati-attesi">vedi sopra</a>).</p>
+{tabella}
+<h3 id="prepara">Cosa preparare prima che esca</h3>
+<ol class="passi">
+<li><div><strong>Il numero di matricola e la data di nascita</strong><p>Il modulo ufficiale ha tre campi: «{escape(campi[0])}», «{escape(campi[1])}» e una piccola somma di controllo («{escape(campi[2])}»). Nome, cognome e password non servono. Se non trovi la matricola, la pagina ufficiale non dice come recuperarla: chiedila alla sede dove hai fatto l'esame.</p></div></li>
+<li><div><strong>Se il risultato non compare, non è una bocciatura</strong><p>Con matricola e data di nascita giuste e nessun risultato, la pagina ufficiale scrive che {cit("non_valutato")}. Riprova nei giorni dopo.</p></div></li>
+<li><div><strong>Segna il giorno in cui esce</strong><p>Da quel giorno parte un termine: per vedere le tue prove devi scrivere al Centro CILS {cit("prove_30")}.</p></div></li>
+</ol>
+<h3 id="superato">Se hai superato l'esame</h3>
+<ul class="uff">
+<li>{ic("doc")}<span><strong>Il certificato.</strong> Le FAQ del Centro CILS scrivono che dalla pagina del risultato {cit("scarica")} Per quello di carta: {cit("ritiro")}</span></li>
+<li>{ic("ok")}<span><strong>La scadenza.</strong> Alla domanda se il certificato ha una scadenza, le FAQ rispondono: {cit("scadenza")}</span></li>
+<li>{ic("scudo")}<span><strong>Per la cittadinanza.</strong> Nella domanda online il Ministero dell'Interno chiede di allegare la {cit("ministero_b1")}. Il certificato del CILS B1 Cittadinanza è questo documento. Vedi:
+<a href="../../cittadinanza/">come si fa la domanda di cittadinanza, Prefettura per Prefettura</a> · <a href="../../dopo-esame/cils/">il certificato CILS, con le frasi dell'ente</a>.</span></li>
+</ul>
+<h3 id="rifare">Se non hai superato l'esame</h3>
+<p>Nel B1 Cittadinanza non si recupera una sola parte. La pagina ufficiale scrive: {cit("capitalizzazione")} Si paga di nuovo la tassa: {cit("tassa")}
+Per la sede di Siena l'università scrive anche: {cit("rimborso")} Nelle altre sedi chiedi alla sede.</p>
+<p><strong>Le prossime sessioni del CILS B1 Cittadinanza:</strong></p>
+<ul class="uff">{rifare}</ul>
+{altri_enti}
+{fonte_adesso("risultati", "modulo", "faq", "b1c", "siena", "ministero")}
+<p class="small">{ic("cal")} Date d'esame e termini d'iscrizione: <a href="{escape(futuri[0]["fonte"]) if futuri else escape(ENTE["CILS"]["pagina_date"])}" rel="noopener">calendario ufficiale CILS</a>{", controllato " + il_data(max(x["verificato_il"] for x in futuri)) if futuri else ""}.</p>
+</section>"""
+    faq = [(f"Quando escono i risultati CILS {del_(s['data'])}{db(s['data'])}?",
+            "L'Università per Stranieri di Siena non pubblica una data per ogni sessione: scrive che i risultati sono disponibili dopo circa 3 mesi "
+            f"e che non fa valutazioni anticipate. Per l'esame {del_(s['data'])}{db(s['data'])} il conto porta intorno {al_(a_iso)}{db(a_iso)}: "
+            "è un conto nostro, non una data ufficiale.")]
+    if utile:
+        chiuse = [x for x in prima if d(x["scadenza"]) >= OGGI]
+        prima_frase = (f"Il termine nazionale d'iscrizione alla sessione {del_(chiuse[0]['data'])}{db(chiuse[0]['data'])} cade prima del risultato atteso "
+                       f"(intorno {al_(a_iso)}{db(a_iso)}). " if chiuse else "")
+        faq.append((f"Se non supero l'esame CILS {del_(s['data'])}{gm(s['data'])}, a quale sessione posso iscrivermi?",
+                    f"{prima_frase}La prima sessione del CILS B1 Cittadinanza con il termine nazionale d'iscrizione dopo il risultato atteso è quella "
+                    f"{del_(utile['data'])}{db(utile['data'])}. Le date e i termini sono nella tabella di questa pagina; la sede può chiudere prima."))
+    return html, faq
+
+
+def cils_cittadinanza(prossime):
+    """/ente/cils/: quale certificato CILS vale per la cittadinanza, i due esami B1 a confronto con le date di sessioni.json."""
+    c_, s_ = sessioni_b1c(prossime), [x for x in prossime if x["ente"] == "CILS" and B1S in x["esami"]]
+    if not c_:
+        return ""
+    t = RISULTATI["enti"]["CILS"]["tabella"]["ripeti"]
+    rip_c, rip_s = [x.split(": ", 1)[1].rstrip(".") for x in t.split(". ", 1)]  # «B1 Cittadinanza: … . B1 standard: …»
+    prove = ES["CILS"]["prove"]
+
+    def elenco_date(lista):
+        return ", ".join(f'<span data-via="{x["data"]}">{gm(x["data"])}</span>' for x in lista) + f" {anni(lista)}"
+
+    def prossima(lista):
+        x = lista[0]
+        return f'<strong>{db(x["data"])}</strong>: iscrizioni {iscrizione_breve(x)}'
+
+    def atteso(lista):
+        return atteso_di(lista[0])[1]
+
+    righe = [
+        ("Sessioni in calendario", f"{len(c_)}: {elenco_date(c_)}", f"{len(s_)}: {elenco_date(s_)}" if s_ else "nessuna nel calendario pubblicato"),
+        ("Prossima sessione", prossima(c_), prossima(s_) if s_ else "—"),
+        ("Tassa d'esame", f'{ENTE["CILS"]["prezzo_eur"]} €, uguale in ogni sede. {cit("tassa")}', "Non c'è una tassa unica scritta dall'università: chiedi il prezzo alla sede"),
+        ("Prove", f'{len(prove)} abilità ({", ".join(p["nome"].lower() for p in prove)}), {prove[0]["punti"]} punti l\'una; {escape(ENTE["CILS"]["fatti"]["durata"]["prove"]["totale"])}',
+         'Una prova in più: la grammatica («analisi delle strutture di comunicazione») è separata dalla lettura. <a href="../../esempi/cils-b1-standard/#differenze">Tutte le differenze</a>'),
+        ("Se non superi una parte", escape(rip_c[0].upper() + rip_c[1:]), escape(rip_s[0].upper() + rip_s[1:])),
+        ("Risultato della prossima sessione", atteso(c_), atteso(s_) if s_ else "—"),
+    ]
+    tab = ('<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Cosa</th><th scope="col">CILS B1 Cittadinanza (B1 C)</th>'
+           '<th scope="col">CILS B1 standard</th></tr></thead><tbody>'
+           + "".join(f'<tr><td><strong>{a}</strong></td><td data-l="B1 Cittadinanza">{b}</td><td data-l="B1 standard">{c}</td></tr>' for a, b, c in righe)
+           + "</tbody></table></div>")
+    fretta = "; ".join(f'con l\'esame {del_(x["data"])}{gm(x["data"])}, {atteso_di(x)[1].split(" (")[0]}' for x in c_[:2])
+    return f"""<section class="ris-sez" id="cittadinanza">
+<h2>{ic("scudo")}CILS B1 e cittadinanza: quale certificato vale</h2>
+<p>Per la domanda di cittadinanza il Ministero dell'Interno chiede una {cit("ministero_b1")}. Il Centro CILS ha due esami di livello B1 e dice quale scegliere:
+{cit("b1c")}. «B1 C» è il CILS B1 Cittadinanza. Anche il CILS B1 standard è un certificato di livello B1: nelle sue FAQ il Centro CILS scrive {cit("livello_b1")}.</p>
+{tab}
+<ul class="uff">
+<li>{ic("ok")}<span><strong>Ti serve solo per la cittadinanza?</strong> Il B1 Cittadinanza ha più sessioni ({len(c_)} contro {len(s_)}), una tassa uguale in ogni sede e un esame con una prova in meno. Ma se non superi una parte, lo rifai tutto.</span></li>
+<li>{ic("orologio")}<span><strong>Hai una data entro cui ti serve il certificato?</strong> Conta i 3 mesi del risultato: {fretta}. Il Centro CILS non fa valutazioni anticipate.</span></li>
+<li>{ic("info")}<span><strong>Forse non ti serve l'esame.</strong> <a href="../../esonero-test-italiano/">Chi è esonerato dal B1</a> · hai già un B1 di un altro ente? <a href="../../esempi/confronto/">I 4 esami a confronto</a>.</span></li>
+</ul>
+{fonte_adesso("ministero", "siena", "faq", "b1c", "date2027")}
+<p class="small">{ic("cal")} Date e termini d'iscrizione: <a href="{escape(c_[0]["fonte"])}" rel="noopener">calendario ufficiale CILS</a>, controllato {il_data(max(x["verificato_il"] for x in c_))}. Le date attese dei risultati sono un conto nostro sulla regola dei «circa 3 mesi».</p>
+</section>"""
+
+
+def adesso_citta(c, locali, mie, in_citta):
+    """«Esame B1 a X: cosa fare adesso»: per ogni ente con sedi qui la prossima sessione, l'iscrizione, quante sedi in città e fuori,
+    quando è atteso il risultato; poi come scegliere la sede e le scadenze in ordine. Solo dati di sedi.json e sessioni.json."""
+    if c["slug"] not in CITTA_ADESSO:
+        return ""
+    righe, scad = [], []
+    for e in [x for x in ENTE if any(z["ente"] == x for z in mie)]:
+        s = next((x for x in locali if x["ente"] == e), None)
+        if not s:
+            continue
+        dentro = [z for z in in_citta if z["ente"] == e]
+        fuori = sorted({z["citta"] for z in mie if z["ente"] == e and z not in in_citta})
+        n_fuori = sum(1 for z in mie if z["ente"] == e) - len(dentro)
+        dove = f"{len(dentro)} {a_(c)}" if dentro else f"nessuna {a_(c)}"
+        if n_fuori:
+            dove += f", {n_fuori} in provincia" + (f", in {len(fuori)} comuni" if len(fuori) > 1 else "") + f" ({', '.join(escape(x) for x in fuori)})"
+        righe.append((s["data"], f'<tr data-via="{s["data"]}"><td>{eb(e)}<strong>{escape(nome_esame(s))}</strong></td>'
+                      f'<td data-l="Prossimo esame"><strong>{db(s["data"])}</strong></td><td data-l="Iscrizione">{iscrizione_breve(s)}</td>'
+                      f'<td data-l="Sedi"><a href="#sedi-{SLUG_ENTE[e]}">{dove}</a></td><td data-l="Risultato atteso">{atteso_di(s)[1]}</td></tr>'))
+        t = termine_iscrizione(s)
+        if t and d(t) >= OGGI:
+            scad.append((t, e, s))
+    righe.sort()
+    scad.sort(key=lambda x: (x[0], x[2]["data"]))
+    if not righe:
+        return ""
+    tab = ('<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Esame</th><th scope="col">Prossimo esame</th><th scope="col">Iscrizione</th>'
+           '<th scope="col">Sedi</th><th scope="col">Risultato atteso</th></tr></thead><tbody>' + "".join(r for _, r in righe) + "</tbody></table></div>")
+    enti_qui = [e for e in ENTE if any(z["ente"] == e for z in mie)]
+    citt = [e for e in enti_qui if any(x["ente"] == e and x["tipo"] == "cittadinanza" for x in locali)]
+    senza_termine = [e for e in enti_qui if not any(termine_iscrizione(x) for x in locali if x["ente"] == e)]
+    passi = [f'<li><div><strong>Scegli l\'esame e scrivi a due o tre sedi</strong><p>Gli elenchi ufficiali non dicono quali sessioni fa ogni sede. Chiedi tre cose: '
+             'se fa la data che ti interessa, qual è il suo ultimo giorno per iscriverti e quanto paghi in tutto. '
+             + (f'<a href="#iscriversi">Cosa serve per iscriversi {a_(c)}, ente per ente</a>.' if c["slug"] in GUIDA_CITTA else "") + "</p></div></li>"]
+    for t, e, s in scad:
+        if s.get("scadenza"):
+            passi.append(f'<li data-via="{t}"><div><strong>Entro {il(t)}{db(t)}: iscrizione al {escape(e)}</strong><p>È il termine nazionale per l\'esame '
+                         f'{del_(s["data"])}{db(s["data"])} ({escape(nome_esame(s))}). La sede può chiudere prima: vale la data che ti scrive la sede.</p></div></li>')
+        else:
+            passi.append(f'<li data-via="{t}"><div><strong>{finestra(s).capitalize()}: iscrizione al {escape(e)}</strong>'
+                         f'<p>Sono i giorni scritti da Roma Tre per l\'esame {del_(s["data"])}{db(s["data"])}. Chiedi al centro se ha un termine diverso.</p></div></li>')
+    if senza_termine:
+        passi.append(f'<li><div><strong>{elenco_e(senza_termine)}: chiedi la scadenza al centro</strong><p>Non c\'è un termine nazionale: ogni centro decide il suo ultimo giorno.</p></div></li>')
+    scegli = [f'<li>{ic("ok")}<span><strong>Parti dall\'esame, non dalla sede.</strong> '
+              + (f'{elenco_e(citt)} {"hanno" if len(citt) > 1 else "ha"} un esame fatto apposta per la cittadinanza; ' if citt else "")
+              + 'gli altri sono B1 generali, che valgono lo stesso. <a href="../../esempi/confronto/">I 4 esami a confronto</a>.</span></li>']
+    if scad:
+        ordine = "".join(f'<span data-via="{t}">{escape(e)} entro {il(t)}{gm(t)}. </span>' for t, e, _ in scad[:4])
+        scegli.append(f'<li>{ic("orologio")}<span><strong>Guarda la scadenza prima della distanza.</strong> <span data-via="{scad[0][0]}">Le iscrizioni chiudono in quest\'ordine: </span>{ordine}'
+                      'Una sede comoda con le iscrizioni chiuse non ti serve.</span></li>')
+    scegli.append(f'<li>{ic("euro")}<span><strong>Il prezzo.</strong> {frase_costi(enti_qui)} <a href="../../costo/">Quanto costa l\'esame B1</a>.</span></li>')
+    controllo = max(s["verificato_il"] for s in locali)
+    sedi_v = max(z["verificato_il"] for z in mie)
+    return f"""<section id="adesso-citta">
+<h2>{ic("orologio")}Esame B1 {a_(c)}: cosa fare adesso</h2>
+<p>Le prossime sessioni dei {len(righe)} enti con sedi {a_(c)} e provincia, con l'iscrizione, il numero di sedi e il giorno in cui è atteso il risultato.</p>
+{tab}
+<h3>Come scegliere fra le {len(mie)} sedi</h3>
+<ul class="uff">{"".join(scegli)}</ul>
+<h3>Le cose da fare, in ordine</h3>
+<ol class="passi">{"".join(passi)}</ol>
+<p class="small">{ic("doc")} Date e iscrizioni dai calendari ufficiali degli enti, controllati {il_data(controllo)}; sedi dagli elenchi ufficiali, riletti {il_data(sedi_v)}.
+I giorni attesi dei risultati sono un conto nostro sulle regole scritte dagli enti: <a href="../../risultati/">risultati, ente per ente</a>.</p>
+</section>"""
+
+
+def prepararsi_cils(prossime, standard=False):
+    """/esempi/cils/ e /esempi/cils-b1-standard/: la prossima sessione dell'esame della pagina, il termine d'iscrizione e da cosa cominciare."""
+    c_, s_ = sessioni_b1c(prossime), [x for x in prossime if x["ente"] == "CILS" and B1S in x["esami"]]
+    mia = s_ if standard else c_
+    if not mia:
+        return ""
+    x = mia[0]
+    giorni = (d(x["data"]) - d(x["scadenza"])).days
+    fonte = (f'<p class="small">{ic("cal")} Date e termini: <a href="{escape(x["fonte"])}" rel="noopener">calendario ufficiale CILS</a>, controllato {il_data(x["verificato_il"])}. '
+             f'<a href="../../ente/cils/">Tutte le date, il costo e le sedi CILS</a>.</p>')
+    testa = (f'<p>La prossima sessione del {B1S if standard else B1C} è <strong>{GIORNI[d(x["data"]).weekday()]} {db(x["data"])}</strong>. Ti iscrivi presso la sede '
+             f'{iscrizione_breve(x)}.'
+             + (f' <span data-via="{x["scadenza"]}">Fra l\'ultimo giorno d\'iscrizione e l\'esame ci sono {giorni} giorni: comincia a esercitarti prima di iscriverti.</span>' if d(x["scadenza"]) >= OGGI else "")
+             + "</p>")
+    if standard:
+        prima_c = [z for z in c_ if z["data"] < x["data"]]
+        solo_c = (f'<p class="ris-nota" data-via="{prima_c[-1]["data"]}"><strong>Attenzione alle date.</strong> Nel calendario {x["data"][:4]} il B1 standard ha {len(s_)} '
+                  f'{"sessione" if len(s_) == 1 else "sessioni"} ({", ".join(gm(z["data"]) for z in s_)}). '
+                  f'Prima ci sono {len(prima_c)} sessioni del solo B1 Cittadinanza: {", ".join(gm(z["data"]) + (f"""<span data-via="{z["scadenza"]}"> (iscrizioni entro {il(z["scadenza"])}{gm(z["scadenza"])})</span>""" if d(z["scadenza"]) >= OGGI else "") for z in prima_c)}. '
+                  'Se il certificato ti serve per la cittadinanza e vuoi fare l\'esame prima, l\'esempio giusto è l\'altro: '
+                  '<a href="../cils/#prossima-sessione">prepararsi al CILS B1 Cittadinanza</a>.</p>' if prima_c else "")
+        passi = ("<li><div><strong>La prova di grammatica</strong><p>L'analisi delle strutture di comunicazione dura 1 ora ed è una prova a parte: nel B1 Cittadinanza non c'è. "
+                 "Falla per prima e correggila con le soluzioni.</p></div></li>"
+                 "<li><div><strong>I due testi scritti</strong><p>Hai 1 ora e 10 minuti per due testi, non per uno. Scrivili tutti e due di seguito, con l'orologio.</p></div></li>"
+                 "<li><div><strong>Ascolto e lettura</strong><p>Fai partire l'MP3 senza fermarlo, poi la lettura in 50 minuti. Ogni abilità si supera da sola: "
+                 'guarda i punti nella tabella <a href="#differenze">B1 standard e B1 Cittadinanza</a>.</p></div></li>')
+        titolo = f"Prepararsi per il CILS B1 standard {del_(x['data'])}{db(x['data'])}"
+        return f"""<section class="ris-sez" id="prossima-sessione" data-via="{x["data"]}">
+<h2>{ic("cal")}{titolo}</h2>
+{testa}{solo_c}
+<p><strong>Da cosa cominciare</strong>, con i file qui sotto:</p>
+<ol class="passi">{passi}</ol>
+{fonte}
+</section>"""
+    p = {z["nome"]: z for z in ES["CILS"]["prove"]}
+    cr = dict(ES["CILS"]["scrittura"]["criteri"])
+    sc = ES["CILS"]["scrittura"]["compiti"][0]
+    passi = (f'<li><div><strong>Ascolto e lettura, con le chiavi</strong><p>Sono le due prove che puoi correggere da solo: ascolto ({escape(p["Ascolto"]["tempo"])}) e lettura con la grammatica '
+             f'({escape(p["Lettura e grammatica"]["tempo"])}). Falle con il tempo, poi conta le risposte giuste con le <a href="#file">Chiavi</a>: ogni abilità vale al massimo {p["Ascolto"]["punti"]} punti.</p></div></li>'
+             "<li><div><strong>Poi l'abilità più debole</strong><p>In questo esame serve la sufficienza in ogni abilità e non si recupera una parte sola: "
+             f'{cit("capitalizzazione")} Il tempo va alla prova in cui hai fatto meno punti, non a quella che ti riesce meglio.</p></div></li>'
+             f'<li><div><strong>Scrittura e orale, che nessun file corregge</strong><p>Scrivi un\'email da {sc["min"]} a {sc["max"]} parole in {escape(p["Scrittura"]["tempo"])}: la grammatica vale '
+             f'{escape(cr["Correttezza morfosintattica (grammatica)"])} su {p["Scrittura"]["punti"]}, quindi rileggi i verbi prima di consegnare. Per l\'orale prepara {escape(p["Orale"]["cosa"].split(" partendo")[0].lower())} '
+             'e registrati con il telefono: all\'esame l\'orale è registrato e valutato a Siena. '
+             '<a href="../prova-scritta/#cils">La prova scritta CILS</a> · <a href="../prova-orale/">la prova orale</a> · <a href="../simulazione/">simulazione con il cronometro</a>.</p></div></li>')
+    return f"""<section class="ris-sez" id="prossima-sessione" data-via="{x["data"]}">
+<h2>{ic("cal")}Prepararsi per il CILS B1 Cittadinanza {del_(x["data"])}{db(x["data"])}</h2>
+{testa}
+<p><strong>Da cosa cominciare</strong>, con i file qui sotto:</p>
+<ol class="passi">{passi}</ol>
+{fonte_adesso("b1c", "valutazione")}
+{fonte}
+</section>"""
 
 
 def home(prossime):
@@ -2802,7 +3146,7 @@ def pagina_citta(c, prossime):
 <h1>Esame B1 per la cittadinanza {a_(c)}: date e sedi {anni(prossime)}</h1>
 {riquadro_prossimo(c, locali, mie) if c["slug"] in CITTA_RIQUADRO else ""}<p class="lead">{dove} dove puoi fare l'esame di italiano B1 per la cittadinanza ({conteggio}).{in_piu}
 Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può cambiare da sede a sede.</p>
-<div id="date">
+{adesso_citta(c, locali, mie, in_citta)}<div id="date">
 <h2 id="per-ente">{ic("cal")}Prossime date {a_(c)}, ente per ente</h2>
 {per_ente(c, locale, in_citta, prossime, [a for a in avvisi_qui if (a['ente'], a['sessione']) not in saltate])}
 {nota_date}{''.join(f'<div class="avviso" id="avviso-sedi">{ic("attenzione")}<div>{testo_avviso(a, False)}</div></div>' for a in avvisi_qui)}
@@ -2893,7 +3237,7 @@ def pagina_ente(e, prossime):
 <li>{ic("libro")}<a href="../../esempi/{SLUG_ENTE[sigla]}/">Prove d'esempio {escape(sigla)}</a></li>
 <li>{ic("ok")}<a href="../../risultati/{SLUG_RISULTATI[sigla]}/">Risultati {escape(sigla)}</a></li></ul>
 </section>
-<div class="due">
+{cils_cittadinanza(prossime) if sigla == "CILS" else ""}<div class="due">
 <section>
 <h2 id="date">{ic("cal")}Prossime date {escape(sigla)} (livello B1)</h2>
 {lista_sessioni(date_ente, con_filtri=False) if date_ente else f"<p>{escape(senza_date(sigla))}</p>"}
@@ -2940,7 +3284,10 @@ def pagina_ente(e, prossime):
         titolo = titolo_pagina(f"{nome_r}: date, costo e {len(sue)} sedi", f"{corto}: date, costo e {len(sue)} sedi")
         prossimo = "Nessuna nuova data pubblicata per ora."
     costo_d = "costo deciso dal centro" if breve.startswith("lo decide") else f"costo {breve}" if breve else "costo"
-    descr = descrizione_pagina(
+    # 14/12/2026, solo CILS: la description dice che la pagina spiega quale certificato vale. Nessun termine d'iscrizione qui: scadrebbe tra una pubblicazione e l'altra.
+    con_termine = ((f"{corto}: prossimo esame {il(p['data'])}{data_breve(p['data'])}. Quale certificato vale per la cittadinanza, "
+                    f"costo {e['prezzo_eur']} €, risultati e {len(sue)} sedi.",) if sigla == "CILS" and p else ())
+    descr = descrizione_pagina(*con_termine,
         f"{prossimo} Date{periodo}, scadenze, {costo_d}, durata, risultati e le {len(sue)} sedi {sigla} in Italia per regione.",
         f"{prossimo} Date, scadenze, {costo_d}, risultati e {len(sue)} sedi {sigla} per regione.",
         f"{prossimo} Scadenze, {costo_d} e {len(sue)} sedi {sigla} per regione.",
@@ -3526,9 +3873,9 @@ PLIDA nel tuo account online, mentre il sito CERT.IT non spiega dove vederlo. Fo
 def pagina_risultati_ente(e, prossime):
     s = e["sigla"]
     r = RISULTATI["enti"][s]
-    v = data_breve(RISULTATI["verificato_il"])
     voci = r["voci"]
     f0 = r["fonti"][r["fonte_risposta"]]
+    v = data_breve(max(RISULTATI["verificato_il"], f0.get("letta_il", "")))  # la fonte della risposta può avere una lettura più recente (letta_il)
     t = r["tabella"]
     bott = r["bottone"]
     # in breve: tre schede
@@ -3575,7 +3922,8 @@ def pagina_risultati_ente(e, prossime):
     date_ente = [x for x in prossime if x["ente"] == s]
     date_html = (lista_sessioni(date_ente[:6], con_filtri=False) if date_ente
                  else "<p>Nessuna data futura pubblicata dall'ente per ora. Controlliamo il calendario ufficiale ogni settimana.</p>")
-    jsonld, faq_html = faq_ris(r["faq"])
+    ultima_html, faq_ultima = dopo_sessione_cils(prossime) if s == "CILS" else ("", [])  # 14/12/2026: l'ultima sessione fatta
+    jsonld, faq_html = faq_ris(faq_ultima + r["faq"])
     fc = r["fonti"].get("calendario")  # calendario con le date dei risultati (PLIDA 2027): fonte e giorno di lettura suoi
     fonte_calendario = (f' Date dei risultati: <a href="{escape(fc["url"])}" rel="noopener">{escape(fc["nome"])}</a>, letto {il_data(fc["letta_il"])} '
                         f'(<a href="#quando">le date sessione per sessione</a>).' if fc else "")
@@ -3588,7 +3936,7 @@ def pagina_risultati_ente(e, prossime):
 <div class="azioni"><a class="btn" href="{escape(bott["url"])}" rel="noopener">{ic("freccia")}{escape(bott["testo"])}</a><a class="btn btn-2" href="#date">{ic("cal")}Prossime date {escape(s)}</a></div>
 </section>
 {in_evidenza(prossime, "../", "../../iscrizione/", "../../dopo-esame/", sigle=[s])}
-<section class="ris-sez" aria-label="In breve">{breve}</section>
+{ultima_html}<section class="ris-sez" aria-label="In breve">{breve}</section>
 <section class="ris-sez">
 <h2 id="dove">{ic("web")}Dove e come vedi il risultato</h2>
 {dove_html}
@@ -3619,9 +3967,17 @@ def pagina_risultati_ente(e, prossime):
     dove_desc = {True: "con email e password", False: "con matricola e data di nascita", None: "chiedendo alla sede"}[t.get("login")]
     tempi_desc = f"Escono {t['tempi']}" if t.get("tempi") else "L'ente non scrive i tempi"
     base_desc = f"Dove vedere i risultati {r['esame']} ({dove_desc}). {tempi_desc}."
+    att = cils_in_attesa() if s == "CILS" else []
+    if att:  # description con l'ultima sessione fatta e il giorno atteso (conto nostro sulla regola dell'ente): si aggiorna da sola
+        z, a = att[0]
+        desc_ultima = (f"Risultati CILS {del_(z['data'])}{data_breve(z['data'])}: attesi intorno {al_(a.isoformat())}{data_breve(a.isoformat())} (circa 3 mesi). "
+                       "Dove vederli con matricola e data di nascita e cosa fare dopo.",
+                       f"Risultati CILS {del_(z['data'])}{data_breve(z['data'])}: attesi intorno {al_(a.isoformat())}{data_breve(a.isoformat())}. Dove vederli e cosa fare dopo.")
+    else:
+        desc_ultima = ()
     pagina(f"risultati/{r['slug']}/index.html",
            titolo_pagina(f"Risultati {s} B1 cittadinanza {ANNO_RIS}: {r['titolo']}"),
-           descrizione_pagina(f"{base_desc} Certificato, punteggio minimo e cosa fare se non superi, con le fonti ufficiali.",
+           descrizione_pagina(*desc_ultima, f"{base_desc} Certificato, punteggio minimo e cosa fare se non superi, con le fonti ufficiali.",
                               f"{base_desc} Certificato, punteggio minimo e cosa fare se non superi.",
                               f"{base_desc} Punteggio minimo e cosa fare se non superi.",
                               f"{base_desc} Punteggio e cosa fare se non superi.", base_desc), corpo, jsonld)
@@ -4293,7 +4649,7 @@ def pagina_esempi_ente(e, prossime):
 <div class="azioni"><a class="btn" href="{escape(e["pagina"]["url"])}" rel="noopener">{ic("freccia")}Pagina ufficiale {escape(s)}</a><a class="btn btn-2" href="#file">{ic("archivio")}{titolo_file}</a></div>
 </section>
 {"<!--cit-->" if f"esempi/{sl}/" in CITABILI else f'<section class="ris-sez" aria-label="In breve">{breve}</section>'}
-<section>
+{prepararsi_cils(prossime) if s == "CILS" else ""}<section>
 <h2 id="file">{ic("archivio")}{titolo_file}</h2>
 <div class="es-card es-{s.replace(".", "")}">{blocco_file(e)}</div>{altre_prove_cils(v) if s == "CILS" else ""}
 </section>
@@ -6591,6 +6947,7 @@ def main():
     controlli_flussi()
     controlla_note_citta()
     controlla_guida_citta()
+    controlla_adesso()
     if SITO.exists():
         conserva = {p.name: p.read_bytes() for p in SITO.glob("google*.html")}  # verifica Search Console
         shutil.rmtree(SITO)

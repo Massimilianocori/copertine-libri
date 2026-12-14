@@ -1,0 +1,37 @@
+{
+ "_nota": "Blocchi «adesso» del 14/12/2026 (risultati CILS dell'ultima sessione, «CILS B1 e cittadinanza», «a Milano adesso», calendario in inglese, «prepararsi per la prossima sessione CILS»). Qui ci sono solo le frasi citate parola per parola dalle pagine ufficiali, con la fonte e il giorno della lettura (client semplice Python-urllib, HTTP 200). Tutte le date d'esame e d'iscrizione dei blocchi vengono da sessioni.json, mai da qui. genera.py si ferma se una frase citata manca; verifica.py controlla che ogni frase tra «» dei blocchi sia una di queste.",
+ "letto_il": "2026-12-14",
+ "fonti": {
+  "risultati": {"nome": "Università per Stranieri di Siena, «Risultati degli esami»", "url": "https://cils.unistrasi.it/1/127/201/Risultati_degli_esami.htm"},
+  "modulo": {"nome": "Università per Stranieri di Siena, modulo «Risultati Esami CILS»", "url": "https://online.unistrasi.it/riscils.asp"},
+  "valutazione": {"nome": "Centro CILS, «La valutazione»", "url": "https://cils.unistrasi.it/1/117/83/La_valutazione.htm"},
+  "faq": {"nome": "Centro CILS, FAQ", "url": "https://cils.unistrasi.it/1/210/412/FAQ.htm"},
+  "b1c": {"nome": "Centro CILS, «Prove Liv. B1 c»", "url": "https://cils.unistrasi.it/1/89/382/Prove_Liv._B1_c.htm"},
+  "siena": {"nome": "Centro CILS, «Iscrizione nella sede Siena»", "url": "https://cils.unistrasi.it/1/88/176/Iscrizione_nella_sede_Siena.htm"},
+  "date2027": {"nome": "Centro CILS, «Le date degli esami 2027»", "url": "https://cils.unistrasi.it/1/211/428/Le_date_degli_esami_2027.htm"},
+  "ministero": {"nome": "Ministero dell'Interno, «Cittadinanza: invia la tua domanda»", "url": "https://www.interno.gov.it/it/temi/cittadinanza-e-altri-diritti-civili/cittadinanza/cittadinanza-invia-tua-domanda"},
+  "certit": {"nome": "Roma Tre, sito CERT.IT (calendario 2027 in home)", "url": "https://certificazioneitaliano.uniroma3.it/"}
+ },
+ "citazioni": {
+  "tre_mesi": {"fonte": "risultati", "testo": "I risultati degli esami saranno disponibili dopo circa 3 mesi. Non si eseguono valutazioni anticipate."},
+  "non_valutato": {"fonte": "risultati", "testo": "significa che il tuo esame non è ancora stato valutato"},
+  "ritiro": {"fonte": "risultati", "testo": "Per il ritiro del certificato devi rivolgerti alla Sede in cui hai sostenuto l'esame."},
+  "prove_30": {"fonte": "risultati", "testo": "entro 30 giorni dalla data di pubblicazione dei risultati sul sito"},
+  "comunicati": {"fonte": "valutazione", "testo": "I risultati degli esami CILS sono comunicati alle sedi e ai candidati dopo circa 3 mesi dalla data dell'esame."},
+  "scarica": {"fonte": "faq", "testo": "Potrai così visualizzare l’esito e scaricare anche il certificato."},
+  "scadenza": {"fonte": "faq", "testo": "Attualmente non ha una scadenza."},
+  "livello_b1": {"fonte": "faq", "testo": "B1: Livello dell’autonomia, richiesto anche per la cittadinanza italiana"},
+  "b1c": {"fonte": "siena", "testo": "per richiedere la cittadinanza italiana il livello da scegliere è il livello B1 C"},
+  "rimborso": {"fonte": "siena", "testo": "La tassa d'esame non potrà essere rimborsata per alcun motivo."},
+  "tassa": {"fonte": "b1c", "testo": "La tassa di esame è di 100 euro, in Italia e all'estero."},
+  "capitalizzazione": {"fonte": "b1c", "testo": "Se l'esame non è superato in qualche abilità, questa non si potrà recuperare, ma si dovrà sostenere di nuovo tutto l'esame nella sessione successiva."},
+  "ministero_b1": {"fonte": "ministero", "testo": "certificazione attestante la conoscenza della lingua italiana, non inferiore al livello B1 del QCER"}
+ },
+ "campi_modulo": ["Matricola", "Data di Nascita (gg/mm/aaaa)", "Calcola"],
+ "date_cils_2027": {
+  "_nota": "Come le scrive la pagina «Le date degli esami 2027» letta il 14/12/2026: genera.py controlla che siano uguali a sessioni.json.",
+  "B1 C": ["2027-02-18", "2027-04-08", "2027-06-10", "2027-07-22", "2027-10-21", "2027-12-02"],
+  "B1 standard": ["2027-06-10", "2027-12-02"],
+  "scadenze": {"2027-02-18": "2027-01-18", "2027-04-08": "2027-03-08", "2027-06-10": "2027-05-01", "2027-07-22": "2027-06-22", "2027-10-21": "2027-09-21", "2027-12-02": "2027-10-23"}
+ }
+}

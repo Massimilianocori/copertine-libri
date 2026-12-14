@@ -218,7 +218,7 @@ def pagina_b1_standard(G, prossime):
                 + "".join(f'<tr><td><strong>{a}</strong></td><td data-l="B1 standard">{b}</td><td data-l="B1 Cittadinanza">{c}</td></tr>' for a, b, c in differenze)
                 + "</tbody></table></div>")
     blocchi = f"""{G.riquadro_libro("../../").replace("clic/libro-esempi", "clic/" + CLIC_LIBRO)}
-<section>
+{G.prepararsi_cils(prossime, standard=True)}<section>
 <h2 id="file">{G.ic("archivio")}I file ufficiali del CILS B1 standard</h2>
 <p class="small">Ogni link apre il file sul sito dell'Università per Stranieri di Siena: qui non copiamo niente. La pagina «Esempi prove di esami» scrive:
 {Q('cils_esempi', 'puoi scaricare')}.</p>

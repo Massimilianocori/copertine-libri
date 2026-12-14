@@ -27,6 +27,11 @@ Controlla, su tutte le pagine HTML:
   12 città di CITTA_RIQUADRO e solo lì, con data visibile non passata, calendario ufficiale di dati/sessioni.json e giorno del controllo; sezione
   «Iscriversi all'esame B1 a X» nelle città di dati/guida_citta.json con almeno 200 parole, fonti con data e nessun segnaposto rimasto; blocco
   «in evidenza» su home e pagine dei risultati senza righe con data-via già passata.
+- blocchi «adesso» del 14/12/2026 (controlli_adesso, dati/adesso.json): ognuno dei 6 blocchi solo nella sua pagina e una volta sola; nessun data-via
+  già passato; ogni termine d'iscrizione ancora aperto sta dentro un data-via o data-chiude con quel giorno (il giorno dopo il JS lo toglie
+  anche senza rigenerare) e non compare in titolo e description; ogni data scritta nel blocco è una data di dati/sessioni.json, il risultato atteso contato sulla regola dell'ente, o il giorno di
+  un controllo; una data già passata compare solo come esame fatto, termine passato o giorno di un controllo; ogni frase tra «» è in adesso.json;
+  nessun link sponsorizzato o al libro dentro i blocchi; description senza date passate (salvo la sessione fatta di /risultati/cils/).
 Nato dallo script di controllo usato nelle revisioni del 31/10-12/11/2026 (scratchpad), scritto qui il 13/11/2026.
 """
 import collections
@@ -36,6 +41,7 @@ import re
 import sys
 from datetime import date
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -548,6 +554,168 @@ def controlli_indagine(err):
     return con_riquadro, parole_guida, evidenza
 
 
+CITTA_ADESSO = ("milano",)  # la stessa di genera.py, scritta a mano apposta
+BLOCCHI_ADESSO = {  # id del blocco → pagine che lo devono avere (e nessun'altra)
+    "ultima-sessione": ["risultati/cils/index.html"],
+    "cittadinanza": ["ente/cils/index.html"],
+    "adesso-citta": [f"citta/{c}/index.html" for c in CITTA_ADESSO],
+    "calendar": ["en/b1-exam-dates/index.html"],
+    "prossima-sessione": ["esempi/cils/index.html", "esempi/cils-b1-standard/index.html"],
+}
+_MESI_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+_MESI_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+_RE_DATA = re.compile(r"\b(\d{1,2})°? (" + "|".join(_MESI_IT + _MESI_EN) + r")(?: (\d{4}))?\b")
+# una data già passata può stare nel blocco solo così: esame fatto, termine passato, giorno di un controllo o di una lettura
+_RE_PASSATO_OK = re.compile(r"(esame( CILS)? (del |dell' ?)|esito (del |dell' ?)|dopo (il |l' ?)|passato (il |l' ?)|passed on |closed on |"
+                            r"(controllat[oi]|lett[aeo]|rilett[oi]) (il |l' ?)|checked on )$", re.I)
+
+
+class _Coperture(HTMLParser):
+    """Per ogni termine d'iscrizione ancora aperto scritto nel testo di un blocco: è dentro un elemento con data-via o data-chiude
+    non oltre quel giorno? (Così il giorno dopo il JS toglie la frase anche senza rigenerare.) scoperte = le frasi senza copertura."""
+    VUOTI = {"br", "img", "input", "hr", "meta", "link", "use", "path", "source", "wbr"}
+
+    def __init__(self, termini):
+        super().__init__(convert_charrefs=True)
+        self.termini, self.pila, self.scoperte = termini, [], []  # termini: {date: [regex del giorno e mese, in italiano e in inglese]}
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.VUOTI:
+            return
+        a = dict(attrs)
+        v = a.get("data-via") or a.get("data-chiude")
+        self.pila.append((tag, date.fromisoformat(v) if v else None))
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        while self.pila:
+            if self.pila.pop()[0] == tag:
+                break
+
+    def handle_data(self, data):
+        for giorno, regole in self.termini.items():
+            if any(r.search(data) for r in regole) and not any(v and v <= giorno for _, v in self.pila):
+                self.scoperte.append((giorno, " ".join(data.split())[:70]))
+
+
+def _piu_mesi(x, n):
+    import calendar
+    m = x.month - 1 + n
+    a, me = x.year + m // 12, m % 12 + 1
+    return x.replace(year=a, month=me, day=min(x.day, calendar.monthrange(a, me)[1]))
+
+
+def _piu_lavorativi(x, n):
+    from datetime import timedelta
+    while n:
+        x += timedelta(days=1)
+        if x.weekday() < 5:
+            n -= 1
+    return x
+
+
+def controlli_adesso(err):
+    """Blocchi «adesso» del 14/12/2026 (vedi la testa del file). Restituisce il numero di blocchi trovati al posto giusto."""
+    oggi = date.fromisoformat(os.environ["ESAMEB1_OGGI"]) if os.environ.get("ESAMEB1_OGGI") else date.today()
+    dati = SITO.parent / "dati"
+    sess = json.loads((dati / "sessioni.json").read_text(encoding="utf-8"))
+    adesso = json.loads((dati / "adesso.json").read_text(encoding="utf-8"))
+    sedi = json.loads((dati / "sedi.json").read_text(encoding="utf-8"))
+    citazioni = {re.sub(r"\s+", " ", c["testo"]) for c in adesso["citazioni"].values()}
+    for c in adesso["citazioni"].values():
+        if c["fonte"] not in adesso["fonti"]:
+            err.append(f"adesso.json: citazione con fonte sconosciuta «{c['fonte']}»")
+    ammesse = {date.fromisoformat(adesso["letto_il"])} | {date.fromisoformat(s["verificato_il"]) for s in sedi}
+    for s in sess:
+        x = date.fromisoformat(s["data"])
+        ammesse |= {date.fromisoformat(s[k]) for k in ("data", "scadenza", "iscrizioni_dal", "iscrizioni_al", "risultati_urgenti", "risultati_ordinari", "verificato_il") if s.get(k)}
+        if s["ente"] == "CILS":
+            ammesse.add(_piu_mesi(x, 3))      # risultato atteso: circa 3 mesi (conto dichiarato in pagina)
+        elif s["ente"] == "CELI":
+            ammesse.add(_piu_lavorativi(x, 90))  # 90 giorni lavorativi (conto dichiarato in pagina)
+    giorni_mese = {(x.day, x.month) for x in ammesse}
+    termini = {}  # termini d'iscrizione ancora aperti (termine nazionale o ultimo giorno scritto da Roma Tre)
+    for s in sess:
+        z = s.get("scadenza") or s.get("iscrizioni_al")
+        if z and date.fromisoformat(z) >= oggi:
+            x = date.fromisoformat(z)
+            termini[x] = [re.compile(rf"\b{x.day}°? {_MESI_IT[x.month - 1]}\b"), re.compile(rf"\b{x.day} {_MESI_EN[x.month - 1]}\b")]
+    passate = [s for s in sess if s["ente"] == "CILS" and date.fromisoformat(s["data"]) < oggi <= _piu_mesi(date.fromisoformat(s["data"]), 3)
+               and (oggi - date.fromisoformat(s["data"])).days <= 150]
+    trovati = 0
+    for f in sorted(SITO.rglob("*.html")):
+        rel = f.relative_to(SITO).as_posix()
+        h = f.read_text(encoding="utf-8")
+        for id_, pagine in BLOCCHI_ADESSO.items():
+            blocchi = re.findall(r'<section[^>]*\bid="' + id_ + r'"[^>]*>.*?</section>', h, re.S)
+            atteso = rel in pagine and not (id_ == "ultima-sessione" and not passate)
+            if rel not in pagine:
+                if blocchi and not (id_ == "cittadinanza" and rel != "ente/cils/index.html" and "quale certificato vale" not in blocchi[0]):
+                    err.append(f"{rel}: blocco «{id_}» in una pagina fuori elenco")
+                continue
+            if len(blocchi) != (1 if atteso else 0):
+                err.append(f"{rel}: blocco «{id_}» {'assente o doppio' if atteso else 'presente senza una sessione in attesa del risultato'} ({len(blocchi)})")
+                continue
+            if not blocchi:
+                continue
+            trovati += 1
+            b = blocchi[0]
+            for x in re.findall(r'data-via="(\d{4}-\d\d-\d\d)"', b):
+                if date.fromisoformat(x) < oggi:
+                    err.append(f"{rel}: blocco «{id_}» con data-via {x} già passata")
+            if re.search(r'rel="[^"]*sponsored|amazon\.|amzn\.|data-libro-proprio', b):
+                err.append(f"{rel}: blocco «{id_}» con un link sponsorizzato o al libro")
+            if not re.search(r"(controllat[oi]|lett[ae]|checked on) (il |l')?\d", testo(b)):
+                err.append(f"{rel}: blocco «{id_}» senza fonte con data")
+            cop = _Coperture(termini)
+            cop.feed(b)
+            for giorno, frase in cop.scoperte:
+                err.append(f"{rel}: blocco «{id_}»: il termine d'iscrizione {giorno.isoformat()} è scritto fuori da un data-via o data-chiude: «{frase}»")
+            t_ = testo(b)
+            for m in _RE_DATA.finditer(t_):
+                g, mese, anno = int(m.group(1)), m.group(2), m.group(3)
+                me = (_MESI_IT.index(mese) if mese in _MESI_IT else _MESI_EN.index(mese)) + 1
+                if not anno:
+                    if (g, me) not in giorni_mese:
+                        err.append(f"{rel}: blocco «{id_}»: «{m.group(0)}» non è una data dei dati")
+                    continue
+                try:
+                    x = date(int(anno), me, g)
+                except ValueError:
+                    err.append(f"{rel}: blocco «{id_}»: data impossibile «{m.group(0)}»")
+                    continue
+                if x not in ammesse:
+                    err.append(f"{rel}: blocco «{id_}»: la data «{m.group(0)}» non è in sessioni.json né un risultato atteso né un controllo")
+                elif x < oggi and not _RE_PASSATO_OK.search(t_[max(0, m.start() - 40):m.start()]):
+                    err.append(f"{rel}: blocco «{id_}»: la data passata «{m.group(0)}» non è presentata come esame fatto, termine passato o controllo")
+            if id_ != "calendar":
+                for q in re.findall(r"«([^«»]+)»", t_):
+                    q = re.sub(r"\s+", " ", q).strip()
+                    if (len(q.split()) >= 6 or q.endswith(".")) and q not in citazioni:
+                        err.append(f"{rel}: blocco «{id_}»: frase tra «» che non è in adesso.json: «{q[:60]}»")
+            if id_ == "calendar":  # una riga per ogni sessione futura di sessioni.json, nessuna in più
+                righe = re.findall(r'<tr data-via="(\d{4}-\d\d-\d\d)">', b)
+                future = sorted(s["data"] for s in sess if date.fromisoformat(s["data"]) >= oggi)
+                if sorted(righe) != future:
+                    err.append(f"{rel}: la tabella del calendario ha {len(righe)} righe, le sessioni future sono {len(future)}")
+        if any(rel in p for p in BLOCCHI_ADESSO.values()):  # titolo e description: nessuna data passata spacciata per futura
+            head = h.split("</head>")[0]
+            td = unescape(re.search(r"<title>(.*?)</title>", head, re.S).group(1)) + " · " + unescape(re.search(r'<meta name="description" content="([^"]*)"', head).group(1))
+            for giorno, regole in termini.items():
+                if any(r.search(td) for r in regole):
+                    err.append(f"{rel}: titolo o description con il termine d'iscrizione {giorno.isoformat()}, che scade tra una pubblicazione e l'altra")
+            for m in _RE_DATA.finditer(td):
+                if not m.group(3):
+                    continue
+                me = (_MESI_IT.index(m.group(2)) if m.group(2) in _MESI_IT else _MESI_EN.index(m.group(2))) + 1
+                x = date(int(m.group(3)), me, int(m.group(1)))
+                if x not in ammesse or (x < oggi and not re.search(r"Risultati CILS (del |dell')$", td[max(0, m.start() - 20):m.start()])):
+                    err.append(f"{rel}: titolo o description con la data «{m.group(0)}» passata o non presente nei dati")
+    return trovati
+
+
 def escape_(u):
     return u.replace("&", "&amp;")
 
@@ -779,6 +947,7 @@ def main():
     riga_clic = controlli_clic_affiliati(err, sotto_soglia)
     n_cils = controlli_libro_cils(err, registro, sotto_soglia)
     n_riq, parole_guida, n_evid = controlli_indagine(err)
+    n_adesso = controlli_adesso(err)
     print(f"cancello della pubblicità (misura rifatta qui, soglia {SOGLIA_PAROLE_PROPRIE} parole proprie): script AdSense su {con_script} pagine, "
           f"{sotto} pagine in indice sotto la soglia senza script e senza link di affiliazione, {len(simili)} pagine con somiglianza da {SOGLIA_SOMIGLIANZA} "
           f"o dell'audit del 6/12 senza script ({', '.join(f'{k} {v}' for k, v in sorted(simili.items()))}), privacy senza script, home con lo script")
@@ -790,6 +959,7 @@ def main():
     print(f"formato citabile: {n_cit} pagine con riquadro dei dati ufficiali, data = dateModified = lastmod, fonte e data in ogni riga, titoli e H1 invariati")
     print(f"indagine del 9/12: riquadro «Prossimo esame e iscrizioni» sotto il titolo in {n_riq} città; sezione «Iscriversi» in {len(parole_guida)} città ("
           + ", ".join(f"{k} {v} parole" for k, v in parole_guida.items()) + f"); blocco «in evidenza» su {n_evid} pagine, nessuna data passata in vista")
+    print(f"blocchi «adesso» del 14/12: {n_adesso} blocchi al posto giusto, date uguali a sessioni.json, nessuna data passata presentata come futura, frasi citate in adesso.json")
     print(f"pagine {len(pagine)}, in sitemap {len(sitemap)}, link interni {n_link}, domande FAQ {n_faq}, errori {len(err)}")
     for e in err[:60]:
         print("ERRORE:", e)
