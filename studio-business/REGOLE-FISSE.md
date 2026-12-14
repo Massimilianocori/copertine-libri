@@ -32,6 +32,14 @@ Da controllare PRIMA di proporre un business, non dopo.
 4. Ogni proposta va con prove che la gente paga e con almeno un'alternativa a confronto.
 5. Le regole non si cambiano a metà.
 
+## PRIORITÀ ESAMEB1 (regola rigida, Massimiliano 14/12/2026: «l'unico sito che ci dà qualcosa con le vendite del libro è giù», «devi farlo riprendere», «non te lo devo chiedere ogni volta, devi essere proattivo»)
+Finché le visite da Google a EsameB1 restano sotto il 50 % del picco (260 a settimana, 9-15/11/2026; il 7-13/12 erano 33):
+- OGNI riassunto del mattino: riga EsameB1 con visite da Google e da ChatGPT del giorno prima e della settimana, pagina per pagina sulle 5 pagine perse (/citta/milano/, /ente/cils/, home, /en/b1-exam-dates/, /risultati/cils/) e sugli esempi; clic sul libro. Se una pagina migliorata non risale dopo 10 giorni, si indaga quella pagina lo stesso giorno.
+- OGNI turno di costruzione (lun/mer/ven) e ogni turno serale con tempo libero: il PRIMO lavoro è un miglioramento di EsameB1 (contenuto originale sulle pagine che Google mostrava, esempi d'esame che portano ai clic sul libro, date e scadenze della sessione successiva), senza cambi di struttura fino alla fine dell'aggiornamento di Google. Prima si misura la domanda (strumento dei volumi, max 20 al giorno), poi si costruisce, revisione ≥ 8,5, si pubblica in giornata se i crediti Netlify sono sopra 150.
+- Dopo ogni pubblicazione di EsameB1: elenco degli indirizzi per «Richiedi indicizzazione» a Massimiliano, senza aspettare che lo chieda.
+- Calendario: iscrizioni CILS 4-21/1/2027, esame 11/2/2027. Le pagine devono arrivare a gennaio già pronte.
+Non aspettare che Massimiliano lo chieda: si fa e gli si scrive il risultato.
+
 ## Stato al 9/10/2026
 - orelab (time tracking a prezzo fisso): pagina online fino al 23/10, test non attivo di fatto (zero canali gratuiti utilizzabili subito; concorrenti già posizionati: TimeCamp). **Di fatto abbandonato.**
 - App Pipedrive per Gmail: **non costruita**, bloccata dalla regola 2 (vendita di software in abbonamento = probabile attività commerciale → CCIAA).
