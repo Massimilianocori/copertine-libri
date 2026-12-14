@@ -1,5 +1,5 @@
 {
- "_nota": "Punti locali scelti a mano leggendo la pagina «Cittadinanza» di ogni Prefettura (e, se indicato in 'url', una sua pagina correlata). Ogni punto e ogni contatto ha la frase esatta della fonte in 'citazioni': raccolta/prefetture.py --controlla verifica che ci sia ancora. Nessun nome di persona. 'lead' continua la prima frase della pagina («Secondo la pagina … della Prefettura di X (aggiornata il …, letta il …), »). Una pagina /cittadinanza/<prefettura>/ si genera solo con almeno 2 punti.",
+ "_nota": "Punti locali scelti a mano leggendo la pagina «Cittadinanza» di ogni Prefettura (e, se indicato in 'url', una sua pagina correlata). Ogni punto e ogni contatto ha la frase esatta della fonte in 'citazioni': raccolta/prefetture.py --controlla verifica che ci sia ancora. Nessun nome di persona. 'lead' continua la prima frase della pagina («Secondo la pagina … della Prefettura di X (aggiornata il …, letta il …), »). Una pagina /cittadinanza/<prefettura>/ si genera solo con almeno 2 punti. 'istruttoria_altrove' (14/12/2026): Prefetture che sulla loro pagina scrivono che la pratica di cittadinanza la tratta un'altra Prefettura; 'prefettura' è lo slug di quella che la tratta, 'resta' è quello che resta alla Prefettura della provincia, 'citazioni' le frasi esatte della pagina 'url'. Le pagine città di quella provincia nominano come ufficio della pratica la Prefettura indicata qui.",
  "letto_il": "2026-10-31",
  "prefetture": {
   "milano": {
@@ -2008,6 +2008,19 @@
      "url": "https://prefettura.interno.gov.it/it/prefetture/catania/concessione-cittadinanza-matrimonio",
      "fonte": "«Concessione cittadinanza per matrimonio»"
     }
+   ]
+  }
+ },
+ "istruttoria_altrove": {
+  "monza-e-brianza": {
+   "prefettura": "milano",
+   "resta": "la notifica del decreto di concessione, attraverso il Comune dove abiti",
+   "url": "https://prefettura.interno.gov.it/it/prefetture/monza-e-brianza/cittadinanza",
+   "letta_il": "2026-12-14",
+   "citazioni": [
+    "La materia viene trattata dalla Prefettura di Milano.",
+    "non è ancora attivo l'ufficio cittadinanza",
+    "questo Ufficio si avvale ancora del personale e della struttura logistica della Prefettura di Milano, occupandosi esclusivamente della notifica dei provvedimenti concessori, per il tramite dei comuni di residenza degli interessati"
    ]
   }
  }

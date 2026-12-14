@@ -2581,9 +2581,10 @@ def sezione_dopo_b1(c, breve=False):
     valore») le pagine dei capoluoghi mostrano i dati propri della provincia già raccolti in dati/prefetture.json e
     dati/prefetture_locali.json: contatti dell'ufficio cittadinanza scritti dalla Prefettura, moduli pubblicati sulla sua pagina,
     data dell'ultimo aggiornamento e data di lettura. breve=True (comuni non capoluogo): solo i link, i dati sono nella pagina del capoluogo."""
-    sl = pref_di(c["provincia"])
-    if not sl:
+    sl_prov = pref_di(c["provincia"])
+    if not sl_prov:
         return ""
+    sl = pref_pratica(sl_prov)  # 14/12/2026: la Prefettura che tratta la pratica (Monza e della Brianza → Milano)
     r = PREF[sl]
     nome = r["nome"]
     if ha_pagina_pref(sl):
@@ -2593,7 +2594,7 @@ def sezione_dopo_b1(c, breve=False):
     link = (f'<div class="griglia link3">{pref}<a href="../../reddito-minimo-cittadinanza/">{ic("euro")}<span>Reddito minimo per la cittadinanza<small>soglie ufficiali e calcolatore</small></span></a>'
             f'<a href="../../cittadinanza/#come">{ic("lista")}<span>Come si presenta la domanda<small>online, {CITT["contributo_eur"]} €, documenti</small></span></a></div>')
     intro = (f'<p>Con il certificato B1 la domanda di cittadinanza si manda online; poi la segue la <strong>Prefettura {di_(nome)}</strong>. '
-             'Prima controlla il reddito minimo.</p>')
+             'Prima controlla il reddito minimo.</p>' + nota_istruttoria(sl_prov))
     if breve or r["stato"] != 200:
         return f"""<section>
 <h2 id="domanda-cittadinanza">{ic("edificio")}Dopo il B1: la domanda di cittadinanza</h2>
@@ -2719,7 +2720,7 @@ def altri_enti_vicino(c, mancano, regione):
 def passi_citta(c, enti_qui, mie, cap, n_altre):
     """«Come fare l'esame a X, passo per passo»: solo dati della pagina (sedi, enti, date) e fatti con fonte di enti.json e risultati.json.
     enti_qui e mie: gli enti e le sedi che la pagina conta come sue (provincia per un capoluogo, il solo comune per le altre città)."""
-    nome_pref = PREF[pref_di(c["provincia"])]["nome"] if pref_di(c["provincia"]) else None
+    nome_pref = PREF[pref_pratica(pref_di(c["provincia"]))]["nome"] if pref_di(c["provincia"]) else None
     enti_link = elenco_e(f'<a href="#sedi-{SLUG_ENTE[e]}">{e}</a>' for e in enti_qui)
     capoluogo = c.get("capoluogo", True) or cap is None  # senza pagina del capoluogo la pagina conta le sedi della provincia
     dove = f"In provincia {di_(nome_provincia(c))}" if capoluogo else "A" + a_(c)[1:]
@@ -2778,8 +2779,9 @@ def faq_citta(c, enti_qui, mancano, regione, cap):
         faq.append((f"Ci sono sedi {elenco_e(mancano)} {dove}?",
                     f"No: le fonti ufficiali non riportano sedi {elenco_e(mancano)} {dove}. {altrove}"
                     "Per la cittadinanza vale il certificato B1 di uno qualsiasi degli enti riconosciuti, quindi puoi scegliere anche un ente con sedi qui.", True))
-    sl = pref_di(c["provincia"])
-    if sl:
+    sl_prov = pref_di(c["provincia"])
+    if sl_prov:
+        sl = pref_pratica(sl_prov)  # 14/12/2026: la Prefettura che tratta la pratica (Monza e della Brianza → Milano)
         nome = PREF[sl]["nome"]
         link = f"../../cittadinanza/#{ancora_pref(sl)}"
         # 12/11/2026: la risposta porta i contatti scritti dalla Prefettura (dati/prefetture.json, prefetture_locali.json), non solo il link
@@ -2788,7 +2790,7 @@ def faq_citta(c, enti_qui, mancano, regione, cap):
         suoi = f" Sulla sua pagina l'ufficio cittadinanza scrive: {'; '.join(cc)}." if cc else ""
         faq.append((f"Dopo l'esame, dove presento la domanda di cittadinanza {a_(c)}?",
                     f"La domanda si manda online sul portale del Ministero dell'Interno, con SPID o CIE, e si paga un contributo di {CITT['contributo_eur']} €. "
-                    f'La pratica la segue la Prefettura {di_(nome)}.{suoi} <a href="{link}">{"Cosa scrive la Prefettura" if ha_pagina_pref(sl) else "Tutte le Prefetture"}</a>.', True))
+                    f'La pratica la segue la Prefettura {di_(nome)}.{suoi}{nota_istruttoria(sl_prov, corta=True)} <a href="{link}">{"Cosa scrive la Prefettura" if ha_pagina_pref(sl) else "Tutte le Prefetture"}</a>.', True))
     return faq
 
 
@@ -3111,6 +3113,142 @@ def guida_citta(c, mie):
 <p class="small">{ic("doc")} Questa parte riassume, per {escape(c["nome"])}, dati che il sito ha già con la fonte: non aggiunge prezzi o date nostre. {elenco}</p>
 </section>"""
 
+# ── 14/12/2026 (sera): testo locale nelle pagine città sotto le 300 parole proprie ────────────────────────────────────────────────
+# AdSense ha rifiutato il sito per «contenuti di scarso valore»: le pagine città tenute avevano poco testo proprio. Per ogni città
+# di dati/locale_citta.json la sezione «X in pratica» riporta solo fatti letti su una fonte: il sito della sede d'esame, la pagina
+# «Cittadinanza» della Prefettura, l'anagrafe delle scuole del Ministero (sedi dei CPIA) e gli elenchi ufficiali già in sedi.json.
+# Ogni blocco dichiara le sue fonti (nome, url, giorno della lettura) e la voce della città tiene le frasi copiate dalla fonte
+# («citazioni»): raccolta/locale_citta.py --controlla le rilegge. Un blocco che parla di sedi degli elenchi ufficiali le dichiara
+# in «sedi» (e, se serve, «n», «tutte_in», «senza»): se l'elenco cambia il blocco esce dalla pagina con un AVVISO, come nella guida.
+LOCALE_CITTA = json.loads((DATI / "locale_citta.json").read_text(encoding="utf-8"))["citta"]
+_RE_LINK_LOCALE = re.compile(r"\[\[([^\]|]+)\|([^\]]+)\]\]")
+
+
+def controlla_locale_citta():
+    """Fonti complete, citazioni legate a una fonte, niente email nel testo; ogni numero di almeno 2 cifre del testo sta in una
+    citazione, in «dati» o in un indirizzo delle sedi della provincia (sedi.json)."""
+    errori = []
+    per_slug = {c["slug"]: c for c in citta}
+    for sl, g in LOCALE_CITTA.items():
+        if sl not in per_slug:
+            errori.append(f"locale_citta.json: {sl} non è una città del sito")
+            continue
+        if sl in GUIDA_CITTA:
+            errori.append(f"locale_citta.json: {sl} ha già la sezione di guida_citta.json")
+        for k, f in g.get("fonti", {}).items():
+            if f.get("da_sedi_json"):  # elenco ufficiale di un ente: indirizzo e giorno del controllo vengono da sedi.json
+                if f["da_sedi_json"] not in ENTE or not f.get("nome"):
+                    errori.append(f"locale_citta.json: {sl}: la fonte {k} non ha nome o non indica un ente")
+            elif f.get("da_sessioni_json"):  # calendario ufficiale di un ente: indirizzo e giorno del controllo vengono da sessioni.json
+                if not f.get("nome") or not any(x["ente"] == f["da_sessioni_json"] for x in sessioni):
+                    errori.append(f"locale_citta.json: {sl}: la fonte {k} non ha nome o non indica un ente con sessioni")
+            elif not f.get("nome") or not f.get("url", "").startswith("https://") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.get("letta_il", "")):
+                errori.append(f"locale_citta.json: {sl}: la fonte {k} non ha nome, url https o data di lettura")
+        for x in g.get("citazioni", []):
+            if x.get("fonte") not in g.get("fonti", {}) or not x.get("testo"):
+                errori.append(f"locale_citta.json: {sl}: citazione senza fonte o senza testo: {str(x)[:60]}")
+        qui = [s for s in sedi if s["provincia"] == per_slug[sl]["provincia"]]
+        cifre = [re.sub(r"\D", "", x["testo"]) for x in g.get("citazioni", [])] + [re.sub(r"\D", "", x) for x in g.get("dati", [])]
+        cifre += [re.sub(r"\D", "", s["indirizzo"] + " " + s["nome"]) for s in qui]
+        if not g.get("titolo") or not g.get("blocchi"):
+            errori.append(f"locale_citta.json: {sl} senza titolo o senza blocchi")
+        for b in g.get("blocchi", []):
+            if not b.get("titolo") or not b.get("paragrafi") or not b.get("fonti") or any(k not in g.get("fonti", {}) for k in b.get("fonti", [])):
+                errori.append(f"locale_citta.json: {sl}: blocco «{b.get('titolo', '')[:40]}» senza titolo, paragrafi o fonti valide")
+            scadenze = [b.get("fino_al")] + [x.get("fino_al") for x in b.get("paragrafi", []) if isinstance(x, dict)]
+            if any(x is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", x) for x in scadenze):
+                errori.append(f"locale_citta.json: {sl}: «fino_al» non è una data AAAA-MM-GG nel blocco «{b.get('titolo', '')[:40]}»")
+            for x in b.get("paragrafi", []):
+                ses = x.get("sessione") if isinstance(x, dict) else None
+                if isinstance(x, dict) and not x.get("testo"):
+                    errori.append(f"locale_citta.json: {sl}: paragrafo senza testo nel blocco «{b.get('titolo', '')[:40]}»")
+                if ses and not any(y["ente"] == ses["ente"] and y["data"] == ses["data"] and y.get("scadenza") == ses["scadenza"] for y in sessioni):
+                    errori.append(f"locale_citta.json: {sl}: la sessione {ses['ente']} del {ses['data']} con scadenza {ses['scadenza']} non è (più) in sessioni.json")
+                if ses and not any(g["fonti"].get(k, {}).get("da_sessioni_json") == ses["ente"] for k in b.get("fonti", [])):
+                    errori.append(f"locale_citta.json: {sl}: il blocco «{b.get('titolo', '')[:40]}» parla del termine nazionale senza la fonte del calendario")
+            for testo in [b.get("titolo", "")] + [_locale_testo(x) for x in b.get("paragrafi", [])]:
+                if "@" in testo:
+                    errori.append(f"locale_citta.json: {sl}: un indirizzo email nel testo «{testo[:50]}…»")
+                for num in re.findall(r"\d[\d .:/-]*\d", testo):
+                    for pezzo in re.findall(r"\d{2,}", num):
+                        if not any(pezzo in x for x in cifre):
+                            errori.append(f"locale_citta.json: {sl}: il numero {pezzo} di «{testo[:50]}…» non è nelle citazioni né nei dati")
+    if errori:
+        raise SystemExit("\n".join(errori))
+
+
+def _locale_testo(x):
+    """Testo di un paragrafo: una stringa, oppure un oggetto {"testo", "fino_al", "sessione"}."""
+    return x["testo"] if isinstance(x, dict) else x
+
+
+def _locale_blocco_vale(c, b, qui):
+    """"" se il blocco non è scaduto («fino_al») e le sedi che cita sono ancora negli elenchi ufficiali; altrimenti il motivo per cui esce."""
+    if b.get("fino_al") and date.fromisoformat(b["fino_al"]) < OGGI:
+        return f"parlava di una scadenza del {data_breve(b['fino_al'])}, già passata"
+    for e, nome in b.get("sedi", []):
+        if not any(s["ente"] == e and _norma_nome(s["nome"]).startswith(_norma_nome(nome)) for s in qui):
+            return f"la sede {e} «{nome}» non è più nell'elenco ufficiale"
+    for e, quante in b.get("n", {}).items():
+        if sum(1 for s in qui if e == "tutte" or s["ente"] == e) != quante:
+            return f"le sedi {e} non sono più {quante}"
+    if b.get("tutte_in") and any(s["citta"] != b["tutte_in"] for s in qui):
+        return f"le sedi non sono più tutte a {b['tutte_in']}"
+    for pezzo in b.get("senza", []):
+        if any(_norma_nome(pezzo) in _norma_nome(s["nome"]) for s in qui):
+            return f"negli elenchi ufficiali c'è ora una sede «{pezzo}»"
+    return ""
+
+
+def locale_citta(c):
+    """Sezione «X in pratica» delle città di dati/locale_citta.json. "" per le altre."""
+    g = LOCALE_CITTA.get(c["slug"])
+    if not g:
+        return ""
+    qui = [s for s in sedi if s["provincia"] == c["provincia"]]
+    blocchi, usate = [], []
+    for b in g["blocchi"]:
+        motivo = _locale_blocco_vale(c, b, qui)
+        if motivo:
+            print(f"AVVISO: testo locale di {c['nome']}, blocco «{b['titolo'][:40]}» tolto dalla pagina ({motivo}). Aggiorna dati/locale_citta.json.")
+            continue
+        # un paragrafo con «fino_al» già passato non esce; finché vale porta data-via, così il JS lo toglie il giorno dopo anche senza rigenerare
+        scaduti = [x for x in b["paragrafi"] if isinstance(x, dict) and x.get("fino_al") and date.fromisoformat(x["fino_al"]) < OGGI]
+        for x in scaduti:
+            print(f"AVVISO: testo locale di {c['nome']}, blocco «{b['titolo'][:40]}»: tolto il paragrafo con la scadenza del {data_breve(x['fino_al'])}, già passata. Aggiorna dati/locale_citta.json.")
+        vivi = [x for x in b["paragrafi"] if x not in scaduti]
+        if not vivi:
+            continue
+        paragrafi = "".join(f"""<p{f' data-via="{x["fino_al"]}"' if isinstance(x, dict) and x.get("fino_al") else ''}>"""
+                            + _RE_LINK_LOCALE.sub(lambda m: f'<a href="{escape(m.group(1))}">{m.group(2)}</a>', escape(_locale_testo(x), quote=False)) + "</p>"
+                            for x in vivi)
+        corpo = f'<h3>{escape(b["titolo"], quote=False)}</h3>{paragrafi}'
+        blocchi.append(f'<div data-via="{b["fino_al"]}">{corpo}</div>' if b.get("fino_al") else corpo)
+        usate += [k for k in b["fonti"] if k not in usate]
+    if not blocchi:
+        return ""
+    per_giorno = {}
+    for k in usate:
+        f = g["fonti"][k]
+        url, giorno = f.get("url"), f.get("letta_il")
+        if f.get("da_sedi_json"):  # come nella guida: la pagina dell'elenco e il giorno del controllo più vecchio tra le sedi di qui
+            x = [s for s in qui if s["ente"] == f["da_sedi_json"]]
+            if not x:
+                continue
+            url, giorno = x[0].get("fonte_pagina") or ENTE[f["da_sedi_json"]]["pagina_sedi"], min(s["verificato_il"] for s in x)
+        if f.get("da_sessioni_json"):  # calendario ufficiale dell'ente: indirizzo e giorno del controllo delle sue sessioni future
+            x = [y for y in sessioni if y["ente"] == f["da_sessioni_json"] and date.fromisoformat(y["data"]) >= OGGI] or [y for y in sessioni if y["ente"] == f["da_sessioni_json"]]
+            url, giorno = x[0]["fonte"], min(y["verificato_il"] for y in x)
+        per_giorno.setdefault(giorno, []).append(f'<a href="{escape(url)}" rel="noopener">{escape(f["nome"])}</a>')
+    # «lette il…» resta fuori dall'impronta del lastmod (_RE_CONTROLLO), come nella guida
+    elenco = " ".join(f'Fonti lette {il_data(g_)}: {", ".join(v)}.' for g_, v in sorted(per_giorno.items(), reverse=True))
+    return f"""<section>
+<h2 id="in-pratica">{ic("pin")}{escape(g["titolo"], quote=False)}</h2>
+{"".join(blocchi)}
+<p class="small">{ic("doc")} I fatti di questa parte vengono da una fonte ufficiale o dal sito della sede. {elenco}</p>
+</section>
+"""
+
 
 def pagina_citta(c, prossime):
     qui = [s for s in sedi if s["provincia"] == c["provincia"]]
@@ -3211,7 +3349,7 @@ Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può 
 {nota_mancano}{altri_enti_vicino(c, mancano, regione) if regione else ""}{nota_sede(c)}
 {riga_sei_una_sede("../../")}
 </section>
-{guida_citta(c, mie)}<div class="due">
+{guida_citta(c, mie)}{locale_citta(c)}<div class="due">
 {passi_citta(c, enti_prov, locale, cap, len(in_prov))}
 <aside>
 {modulo(c['nome'])}
@@ -6300,6 +6438,34 @@ def pref_di(provincia):
     return sl if sl in PREF else None
 
 
+def pref_pratica(sl):
+    """Prefettura che tratta davvero la pratica di cittadinanza. Di regola è quella della provincia; se la sua pagina scrive che la
+    materia la tratta un'altra (dati/prefetture_locali.json, 'istruttoria_altrove': Monza e della Brianza → Milano), è quell'altra."""
+    return PREF_LOC.get("istruttoria_altrove", {}).get(sl, {}).get("prefettura", sl)
+
+
+def nota_istruttoria(sl, corta=False):
+    """Frase con la fonte per le province di 'istruttoria_altrove'; vuota per tutte le altre."""
+    a = PREF_LOC.get("istruttoria_altrove", {}).get(sl)
+    if not a:
+        return ""
+    qui, la = PREF[sl]["nome"], PREF[a["prefettura"]]["nome"]
+    if corta:
+        return f" La Prefettura {di_(qui)} scrive sulla sua pagina che la materia la tratta la Prefettura {di_(la)}; a lei resta {a['resta']}."
+    return (f'<p><strong>Perché {la} e non {qui}:</strong> la Prefettura {di_(qui)} scrive sulla sua <a href="{escape(a["url"])}" rel="noopener">pagina «Cittadinanza»</a> '
+            f'(letta il {data_breve(a["letta_il"])}) che la materia la tratta la Prefettura {di_(la)}. Alla Prefettura {di_(qui)} resta {a["resta"]}.</p>')
+
+
+def controlla_istruttoria_altrove():
+    for sl, a in PREF_LOC.get("istruttoria_altrove", {}).items():
+        if sl not in PREF or a.get("prefettura") not in PREF or a["prefettura"] == sl:
+            raise SystemExit(f"prefetture_locali.json, istruttoria_altrove/{sl}: prefettura sconosciuta")
+        if not a.get("url", "").startswith("https://") or not a.get("letta_il") or not a.get("citazioni") or not a.get("resta"):
+            raise SystemExit(f"prefetture_locali.json, istruttoria_altrove/{sl}: servono url, letta_il, resta e citazioni")
+        if not any(PREF[a["prefettura"]]["nome"] in c for c in a["citazioni"]):
+            raise SystemExit(f"prefetture_locali.json, istruttoria_altrove/{sl}: nessuna citazione nomina la Prefettura {di_(PREF[a['prefettura']]['nome'])}")
+
+
 def ha_pagina_pref(sl):
     return sl in PREF_LOC["prefetture"] and len(PREF_LOC["prefetture"][sl].get("punti", [])) >= 2
 
@@ -6464,6 +6630,9 @@ def pagina_cittadinanza(prossime):
                 mail, quando = '<span class="small">–</span>', '<span class="small">–</span>'
                 uff = f'<a href="https://prefettura.interno.gov.it/it/prefetture" rel="noopener">elenco delle Prefetture</a><br><span class="small">pagina Cittadinanza non raggiungibile il {data_breve(r["letto_il"])}</span>'
             loc = f'<a href="#{ancora_pref(sl)}">Cosa scrive la Prefettura</a>' if ha_pagina_pref(sl) else '<span class="small">nulla di locale in più</span>'
+            if pref_pratica(sl) != sl:  # 14/12/2026: la pagina di questa Prefettura dice che la pratica la tratta un'altra
+                loc = (f'<span class="small">la pagina ufficiale scrive che la materia la tratta la</span> '
+                       f'<a href="#{ancora_pref(pref_pratica(sl))}">Prefettura {di_(PREF[pref_pratica(sl)]["nome"])}</a>')
             righe.append(f'<tr id="{pref_url(sl)}"><td>{cella_nome}</td><td data-l="Email e PEC">{mail}</td><td data-l="Ricevimento">{quando}</td>'
                          f'<td data-l="Fonte">{uff}</td><td data-l="Qui">{loc}</td></tr>')
         blocchi.append(f'<h3 id="{slug(reg)}">{escape(reg)}</h3><div class="tab-wrap rc-tab pref-tab"><table class="conf">'
@@ -6957,6 +7126,8 @@ def main():
     controlli_flussi()
     controlla_note_citta()
     controlla_guida_citta()
+    controlla_locale_citta()
+    controlla_istruttoria_altrove()
     controlla_adesso()
     controlla_struttura()
     if SITO.exists():

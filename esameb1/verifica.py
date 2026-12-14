@@ -29,6 +29,9 @@ Controlla, su tutte le pagine HTML:
   12 città di CITTA_RIQUADRO e solo lì, con data visibile non passata, calendario ufficiale di dati/sessioni.json e giorno del controllo; sezione
   «Iscriversi all'esame B1 a X» nelle città di dati/guida_citta.json con almeno 200 parole, fonti con data e nessun segnaposto rimasto; blocco
   «in evidenza» su home e pagine dei risultati senza righe con data-via già passata.
+  Nello stesso giro, dal 14/12/2026 sera: sezione locale «in pratica» (h2 id="in-pratica") nelle 18 città di dati/locale_citta.json e solo lì,
+  con almeno 150 parole, fonti con link e data di lettura, nessun segnaposto e nessun indirizzo email; nessun blocco o paragrafo in pagina
+  dopo il suo «fino_al» di locale_citta.json (in pagina è un data-via).
 - blocchi «adesso» del 14/12/2026 (controlli_adesso, dati/adesso.json): ognuno dei 6 blocchi solo nella sua pagina e una volta sola; nessun data-via
   già passato; ogni termine d'iscrizione ancora aperto sta dentro un data-via o data-chiude con quel giorno (il giorno dopo il JS lo toglie
   anche senza rigenerare) e non compare in titolo e description; ogni data scritta nel blocco è una data di dati/sessioni.json, il risultato atteso contato sulla regola dell'ente, o il giorno di
@@ -42,7 +45,7 @@ import os
 import re
 import sys
 from datetime import date
-from html import unescape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -484,6 +487,8 @@ def controlli_indagine(err):
     dati = SITO.parent / "dati"
     fonti_calendario = {s["fonte"] for s in json.loads((dati / "sessioni.json").read_text(encoding="utf-8"))}
     guide = json.loads((dati / "guida_citta.json").read_text(encoding="utf-8"))["citta"]
+    LOCALE = json.loads((dati / "locale_citta.json").read_text(encoding="utf-8"))["citta"]
+    MIN_PAROLE_LOCALE = 150
     con_riquadro, parole_guida = 0, {}
     for f in sorted((SITO / "citta").glob("*/index.html")):
         sl, h = f.parent.name, f.read_text(encoding="utf-8")
@@ -518,6 +523,27 @@ def controlli_indagine(err):
                 err.append(f"{rel}: segnaposto non riempito nella sezione «Iscriversi all'esame B1»")
             if not re.search(r"Fonti controllate (il |l')\d", unescape(g.group(1))):
                 err.append(f"{rel}: sezione «Iscriversi all'esame B1» senza fonti con data")
+        # testo locale del 14/12 (sera): sezione «in pratica» solo nelle città di dati/locale_citta.json, con le fonti e la data di lettura
+        lp = re.search(r'<section>\s*<h2 id="in-pratica">(.*?)</section>', h, re.S)
+        if (sl in LOCALE) != bool(lp) or h.count('id="in-pratica"') != (1 if sl in LOCALE else 0):
+            err.append(f"{rel}: sezione locale «in pratica» {'assente' if sl in LOCALE else 'in una città senza testo in locale_citta.json'}")
+        if lp:
+            t = testo(re.sub(r'<p class="small">.*?</p>', " ", lp.group(1), flags=re.S))
+            n_loc = len(re.findall(r"\w+", t))
+            if n_loc < MIN_PAROLE_LOCALE:
+                err.append(f"{rel}: sezione locale «in pratica» con {n_loc} parole (minimo {MIN_PAROLE_LOCALE})")
+            if "{" in t or "}" in t or "[[" in t or "@" in t:
+                err.append(f"{rel}: segnaposto, link non reso o indirizzo email nella sezione locale «in pratica»")
+            passate = [x for x in re.findall(r'data-via="(\d{4}-\d\d-\d\d)"', lp.group(1)) if date.fromisoformat(x) < oggi]
+            if passate:
+                err.append(f"{rel}: nella sezione locale «in pratica» c'è un blocco o un paragrafo con scadenza già passata ({', '.join(passate)})")
+            for b in LOCALE[sl]["blocchi"]:
+                if b.get("fino_al") and date.fromisoformat(b["fino_al"]) < oggi and escape(b["titolo"], quote=False) in lp.group(1):
+                    err.append(f"{rel}: il blocco locale «{b['titolo'][:40]}» è in pagina dopo il suo «fino_al» ({b['fino_al']})")
+                if b.get("fino_al") and date.fromisoformat(b["fino_al"]) >= oggi and f'data-via="{b["fino_al"]}"' not in lp.group(1):
+                    err.append(f"{rel}: il blocco locale «{b['titolo'][:40]}» ha «fino_al» ma in pagina non porta data-via")
+            if not re.search(r"Fonti lette (il |l')\d", unescape(lp.group(1))) or "<a href=" not in lp.group(1).rsplit('<p class="small">', 1)[-1]:
+                err.append(f"{rel}: sezione locale «in pratica» senza fonti con data")
     evidenza = 0
     for rel in ["index.html", "risultati/index.html"] + [f"risultati/{f.parent.name}/index.html" for f in sorted((SITO / "risultati").glob("*/index.html"))]:
         h = (SITO / rel).read_text(encoding="utf-8")

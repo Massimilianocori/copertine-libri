@@ -103,7 +103,9 @@ def blocco_provincia(G, provincia, lista):
         righe.append("Indirizzi, contatti e prossime date ente per ente: " + ", ".join(f'<a href="../citta/{c["slug"]}/">esame B1 {G.a_(c)}</a>' for c in con_pagina) + ".")
     sl = G.pref_di(provincia)
     if sl:
-        righe.append(f'Dopo l\'esame: <a href="../cittadinanza/#{G.ancora_pref(sl)}">ufficio cittadinanza della Prefettura {G.di_(G.PREF[sl]["nome"])}</a>.')
+        sp = G.pref_pratica(sl)  # 14/12/2026: la Prefettura che tratta la pratica (Monza e della Brianza → Milano, dati/prefetture_locali.json)
+        righe.append(f'Dopo l\'esame: <a href="../cittadinanza/#{G.ancora_pref(sp)}">ufficio cittadinanza della Prefettura {G.di_(G.PREF[sp]["nome"])}</a>'
+                     + (f' (lo scrive la Prefettura {G.di_(G.PREF[sl]["nome"])} sulla sua pagina)' if sp != sl else "") + ".")
     comuni = list(dict.fromkeys(s["citta"] for s in lista))
     dove = (f" {'nel comune' if len(comuni) == 1 else 'in ' + str(len(comuni)) + ' comuni'}" if len(lista) > 1 else "")
     note = "".join(nota_locale(G, c) for c in citta_qui if not G.citta_indicizzata(c))

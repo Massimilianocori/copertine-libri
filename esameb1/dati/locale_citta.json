@@ -1,0 +1,3013 @@
+{
+ "_nota": "Testo locale delle pagine città che il 14/12/2026 avevano meno di 300 parole proprie (rifiuto di AdSense per «contenuti di scarso valore»). Sezione «X in pratica», resa da genera.py (locale_citta). Ogni blocco: titolo, paragrafi scritti a mano, 'fonti' (chiavi di 'fonti'). 'fonti': nome, url https, giorno della lettura; 'da_sedi_json' = il fatto viene dall'elenco ufficiale di quell'ente già in dati/sedi.json (indirizzo della fonte e giorno del controllo li mette genera.py da sedi.json); 'da_cpia_json' = frase letta il 20/11/2026 per dati/cpia.json (il sito della scuola il 14/12 non rispondeva al client semplice: non riletta); 'file' = file di dati dell'anagrafe. 'citazioni': frasi copiate dalla fonte (per l'anagrafe: campi di una riga del file CSV, virgolette come nel file); raccolta/locale_citta.py --controlla le rilegge con un client semplice. Guardie di un blocco sugli elenchi ufficiali: 'sedi' ([ente, inizio del nome]: devono esserci), 'n' ({ente o 'tutte': numero di sedi della provincia}), 'tutte_in' (comune di tutte le sedi), 'senza' (pezzi di nome che non devono esserci): se una guardia non vale più, genera.py toglie il blocco con un AVVISO. genera.py controlla che ogni numero di almeno 2 cifre del testo sia in una citazione, in 'dati' o in un indirizzo di sedi.json. Nessun nome di persona, nessuna email nel testo. Niente fonte letta = niente frase. Dal 14/12/2026 (revisione): un blocco può avere 'fino_al' (AAAA-MM-GG) e un paragrafo può essere un oggetto {'testo', 'fino_al', 'sessione'}: dopo quel giorno il blocco o il paragrafo esce dalla pagina (genera.py scrive un AVVISO; nella pagina porta data-via, così il JS lo toglie anche senza rigenerare). 'sessione' {ente, data, scadenza} lega una frase sul termine nazionale a dati/sessioni.json: se lì cambia, la generazione si ferma. Fonte 'da_sessioni_json': calendario ufficiale dell'ente, indirizzo e giorno del controllo presi da sessioni.json.",
+ "letto_il": "2026-12-14",
+ "citta": {
+  "alessandria": {
+   "titolo": "Alessandria in pratica: dove sono davvero le sedi, i CPIA e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Alessandria, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/alessandria/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "cpia": {
+     "nome": "CPIA 1 Alessandria, «Cils: livelli e linee guida»",
+     "url": "https://www.cpia1alessandria.edu.it/pagine/cils-livelli-e-linee-guida",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "In città c'è una sede sola",
+     "fonti": [
+      "cils",
+      "celi"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Patronato Acli Alessandria"
+      ],
+      [
+       "CILS",
+       "Associazione Educational Forum"
+      ],
+      [
+       "CILS",
+       "Casale Monferrato sede CPIA 1"
+      ],
+      [
+       "CELI",
+       "C.P.I.A 2"
+      ]
+     ],
+     "n": {
+      "tutte": 4
+     },
+     "paragrafi": [
+      "Delle quattro sedi della provincia una sola è nel capoluogo: il Patronato Acli, che è nell'elenco CILS. Le altre due sedi CILS sono tutte e due a Casale Monferrato: l'Associazione Educational Forum, presso l'Agenzia Migrazioni, e il CPIA 1. L'unico centro CELI è a Novi Ligure, al CPIA 2 «Roberto Nani». Chi vive ad Alessandria e preferisce il CELI deve quindi andare a Novi; per il CILS senza spostarsi c'è solo il patronato."
+     ]
+    },
+    {
+     "titolo": "Al CPIA 1 anche l'A2, con un avviso per chi non sa scrivere",
+     "fonti": [
+      "cpia"
+     ],
+     "paragrafi": [
+      "Sul sito del CPIA 1, oltre al B1 Cittadinanza, ci sono il B1 standard e il B1 per adolescenti. L'esame A2 Integrazione, quello legato al permesso di soggiorno di lungo periodo, costa 40 euro. Per l'A2 la scuola riporta un avviso: chi non sa leggere e scrivere deve andare di persona in un centro d'esame CILS prima di iscriversi, perché le procedure previste in questo caso vengono spiegate solo lì."
+     ]
+    },
+    {
+     "titolo": "Due CPIA e un indirizzo da controllare",
+     "fonti": [
+      "anag",
+      "cpia"
+     ],
+     "paragrafi": [
+      "Nell'anagrafe del Ministero dell'Istruzione i CPIA della provincia sono due. Il CPIA 1 ha la sede centrale a Casale Monferrato e due punti di erogazione: ad Alessandria, in Spalto Rovereto, e ancora a Casale, in via Gonzaga. Il CPIA 2 ha la sede a Novi Ligure e punti ad Acqui Terme, Ovada, Tortona e Serravalle Scrivia. Per Alessandria città le due fonti non coincidono: l'anagrafe scrive Spalto Rovereto, il sito della scuola manda alla segreteria di via Plana. Prima di andare, telefona."
+     ]
+    },
+    {
+     "titolo": "Prefettura: telefono la mattina, rimborso del contributo",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "Per la cittadinanza la Prefettura di Alessandria dà informazioni per telefono tutti i giorni dalle 9 alle 11. Chi ha già il numero di pratica K10 non ha bisogno di chiamare: lo stato si guarda sul sito del Ministero. Se la domanda è stata rifiutata nella prima fase online e la procedura non è mai partita, i 250 euro del contributo si possono chiedere indietro con il modello pubblicato sulla pagina; se il conto corrente è di un'altra persona serve anche il modello di delega. Il rimborso non spetta a chi usa lo stesso bollettino per una nuova domanda."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "cpia",
+     "testo": "B1 (cittadinanza, standard, adolescenti)"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "40 euro per l’esame di A2 integrazione"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "i candidati sono invitati a recarsi fisicamente presso un Centro d’esame CILS ubicato in Italia prima dell’iscrizione"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "presso la Segreteria di Alessandria in via G. Plana 42"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 1 ALESSANDRIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "SPALTO ROVERETO 63"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA GONZAGA 21"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 2AL \"\"ROBERTO NANI\"\""
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. - ACQUI TERME"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. - OVADA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. - TORTONA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP - SERRAVALLE SCRIVIA"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Informazioni telefoniche tutti i giorni dalle ore 9:00 alle ore 11:00."
+    },
+    {
+     "fonte": "pref",
+     "testo": "già con proprio protocollo K10"
+    },
+    {
+     "fonte": "pref",
+     "testo": "e' possibile chiedere il rimborso del contributo"
+    },
+    {
+     "fonte": "pref",
+     "testo": "euro 250,00"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Nel caso in cui il conto corrente/iban sia intestato ad altra persona e' necessario compilare anche il \"modello delega per rimborsi\""
+    },
+    {
+     "fonte": "pref",
+     "testo": "non e' possibile richiedere il rimborso nel caso di utilizzo del bollettino per nuova istanza"
+    }
+   ]
+  },
+  "bergamo": {
+   "titolo": "Bergamo in pratica: il CILS del CPIA 2, le sedi in città e la Prefettura",
+   "fonti": {
+    "trev": {
+     "nome": "CPIA 2 Bergamo «Tullio De Mauro», «CILS – Certificazione Italiano L2»",
+     "url": "https://www.cpiatreviglio.edu.it/cils/",
+     "letta_il": "2026-12-14"
+    },
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "certit": {
+     "nome": "elenco ufficiale dei centri CERT.IT",
+     "da_sedi_json": "CERT.IT"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Bergamo, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/bergamo/cittadinanza",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "CILS al CPIA 2: tre sedi, livelli diversi",
+     "fonti": [
+      "trev",
+      "cils"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "C.P.I.A. 2 Bergamo"
+      ],
+      [
+       "CILS",
+       "Sede associata C.P.I.A Treviglio"
+      ]
+     ],
+     "paragrafi": [
+      "Il CPIA 2 Bergamo «Tullio De Mauro» scrive sul suo sito dove fa gli esami CILS e con quali livelli: a Treviglio, in via Caravaggio 52, B1 Cittadinanza e B2; ad Albano Sant'Alessandro, in via Dante Alighieri 13, B1 Cittadinanza e B1 standard; a Ponte San Pietro, in via Piave 15, soltanto B1 Cittadinanza. Nell'elenco ufficiale CILS la sede di via Piave 15 è scritta sotto Bergamo, mentre per la scuola è a Ponte San Pietro, che è un altro comune. Controlla l'indirizzo prima di partire."
+     ]
+    },
+    {
+     "titolo": "Come ci si iscrive al CPIA 2",
+     "fonti": [
+      "trev"
+     ],
+     "paragrafi": [
+      "L'iscrizione si fa online, con il modulo della scuola: scegli sede e livello e carichi il documento d'identità, fronte e retro, in due file separati. In segreteria si va solo dopo aver preso appuntamento per telefono. Possono iscriversi anche i candidati esterni, ma se i posti finiscono passano prima i corsisti del CPIA; gli altri sono scelti in base alla data della richiesta e la risposta definitiva arriva per email solo a iscrizioni chiuse. Per la sessione del 3 dicembre 2026 le iscrizioni chiudevano l'11 ottobre e la tassa, da pagare solo con PagoPA, andava versata entro il 19 ottobre."
+     ]
+    },
+    {
+     "titolo": "Per chi vuole restare a Bergamo",
+     "fonti": [
+      "cils",
+      "certit",
+      "plida",
+      "anag"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "C.P.I.A. 1"
+      ],
+      [
+       "CERT.IT",
+       "INCA - CGIL Bergamo"
+      ],
+      [
+       "PLIDA",
+       "Bergamo"
+      ]
+     ],
+     "paragrafi": [
+      "Dentro il comune di Bergamo gli elenchi ufficiali hanno due indirizzi: il CPIA 1 di via Ozanam per il CILS e il patronato INCA CGIL di via Garibaldi, allo Sportello Migranti, per il CERT.IT. Il centro PLIDA nell'elenco si chiama «Bergamo», ma l'indirizzo scritto è ad Albino, in via Solari. Per i corsi di italiano, nell'anagrafe del Ministero il CPIA 1 ha punti anche a Costa Volpino e Villongo; il CPIA 2 a Verdellino, Romano di Lombardia e Ponte San Pietro."
+     ]
+    },
+    {
+     "titolo": "Prefettura: sportello solo se ti convocano",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "L'ufficio cittadinanza della Prefettura è in via Zelasco, ma allo sportello entra solo chi è stato convocato per mostrare i documenti originali. Per il resto c'è il telefono, da lunedì a venerdì dalle 9 alle 12. Due regole scritte sulla pagina evitano di rifare tutto da capo: quando mandi la domanda il versamento del contributo non deve avere più di un anno, e se la domanda viene rifiutata perché incompleta puoi presentarne una nuova."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "trev",
+     "testo": "TREVIGLIO , Via Caravaggio, 52"
+    },
+    {
+     "fonte": "trev",
+     "testo": "Livelli: B1 Cittadinanza, B2"
+    },
+    {
+     "fonte": "trev",
+     "testo": "ALBANO SANT’ALESSANDRO , Via Dante Alighieri, 13"
+    },
+    {
+     "fonte": "trev",
+     "testo": "Livelli: B1 Cittadinanza, B1 Standard"
+    },
+    {
+     "fonte": "trev",
+     "testo": "PONTE SAN PIETRO, Via Piave, 15"
+    },
+    {
+     "fonte": "trev",
+     "testo": "Iscrizioni on line attraverso il modulo di iscrizioni."
+    },
+    {
+     "fonte": "trev",
+     "testo": "caricare copia del documento di identità (fronte/retro) in due file distinti e ben leggibili"
+    },
+    {
+     "fonte": "trev",
+     "testo": "per effettuare l’iscrizione direttamente in segreteria è necessario richiedere un appuntamento telefonico"
+    },
+    {
+     "fonte": "trev",
+     "testo": "Possono iscriversi per la certificazione sia studenti del CPIA sia candidati esterni."
+    },
+    {
+     "fonte": "trev",
+     "testo": "Ai corsisti interni è data la precedenza"
+    },
+    {
+     "fonte": "trev",
+     "testo": "I candidati verranno selezionati in base alla data di richiesta di iscrizione."
+    },
+    {
+     "fonte": "trev",
+     "testo": "PROSSIMA SESSIONE: 3 dicembre 2026"
+    },
+    {
+     "fonte": "trev",
+     "testo": "Scadenza Iscrizioni: 11 ottobre 2026"
+    },
+    {
+     "fonte": "trev",
+     "testo": "Il pagamento va effettuato entro il 19 ottobre 2026"
+    },
+    {
+     "fonte": "trev",
+     "testo": "Il pagamento va effettuato esclusivamente attraverso il sistema telematico PagoPA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. COSTA VOLPINO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. VILLONGO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. VERDELLINO-ZINGONIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. ROMANO DI LOMBARDIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. PONTE S.PIETRO"
+    },
+    {
+     "fonte": "pref",
+     "testo": "L'ACCESSO AGLI SPORTELLI E' RISERVATO ESCLUSIVAMENTE AGLI UTENTI FORMALMENTE CONVOCATI DA QUEST'UFFICIO"
+    },
+    {
+     "fonte": "pref",
+     "testo": "per il controllo della documentazione in originale"
+    },
+    {
+     "fonte": "pref",
+     "testo": "non saranno più accettate istanze con versamenti effettuati da oltre un anno"
+    },
+    {
+     "fonte": "pref",
+     "testo": "In caso di rifiuto per incompletezza o irregolarità della domanda, è possibile presentare una nuova domanda"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Ubicazione dell'Ufficio: Via Zelasco n. 3 - piano terra"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Telefono: 035/276412 da lunedì a venerdì dalle ore 9,00 alle ore 12,00"
+    }
+   ]
+  },
+  "brescia": {
+   "titolo": "Brescia in pratica: chi è davvero in città, i tre CPIA e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "certit": {
+     "nome": "elenco ufficiale dei centri CERT.IT",
+     "da_sedi_json": "CERT.IT"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Brescia, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/brescia/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "acli": {
+     "nome": "Acli provinciali di Brescia, «Permesso di soggiorno, ricongiungimento familiare e richiesta cittadinanza»",
+     "url": "https://www.aclibresciane.it/servizio/permessi-di-soggiorno-ricongiungimenti-familiari-richieste-di-cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "cpia_b": {
+     "nome": "CPIA 1 Brescia, «Ampliamento della lingua italiana – Livelli B1, B2, C1 e C2»",
+     "url": "https://cpia1brescia.edu.it/indirizzo-di-studio/lingua-italiana-liv-b1-b2-c1-c2/",
+     "letta_il": "2026-11-20",
+     "da_cpia_json": "brescia-1"
+    },
+    "cpia_h": {
+     "nome": "CPIA 1 Brescia, pagina iniziale",
+     "url": "https://cpia1brescia.edu.it/",
+     "letta_il": "2026-11-20",
+     "da_cpia_json": "brescia-1"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "Quattro indirizzi in città, e un centro che in città non è",
+     "fonti": [
+      "cils",
+      "plida",
+      "certit",
+      "celi"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "C.P.I.A. 1 BRESCIA"
+      ],
+      [
+       "CILS",
+       "Patronato Acli"
+      ],
+      [
+       "PLIDA",
+       "Scuola Superiore per Mediatori Linguistici di Brescia"
+      ],
+      [
+       "CERT.IT",
+       "Camera del Lavoro Territoriale di Brescia"
+      ],
+      [
+       "CELI",
+       "LEST"
+      ],
+      [
+       "CILS",
+       "St. George"
+      ],
+      [
+       "CERT.IT",
+       "Camera del Lavoro Territoriale di Darfo"
+      ],
+      [
+       "CILS",
+       "C.P.I.A 2 Brescia"
+      ]
+     ],
+     "paragrafi": [
+      "A Brescia città gli elenchi ufficiali riportano quattro indirizzi: il CPIA 1 in via Galilei e il Patronato Acli in via Corsica per il CILS, la Scuola Superiore per Mediatori Linguistici in via Flero per il PLIDA, la Camera del Lavoro CGIL in via Fratelli Folonari per il CERT.IT. Il centro CELI LEST nell'elenco è scritto sotto Brescia, ma il suo indirizzo è via Trento 23 a Salò, sul lago di Garda. A Darfo Boario Terme ci sono una sede CILS e una CERT.IT; a Gavardo fa il CILS il CPIA 2."
+     ]
+    },
+    {
+     "titolo": "Acli e CPIA 1: cosa scrivono sui loro siti",
+     "fonti": [
+      "acli",
+      "cpia_b",
+      "cpia_h"
+     ],
+     "paragrafi": [
+      "Le Acli di Brescia scrivono di essere accreditate con l'Università per Stranieri di Siena: da loro si può fare il B1 per la cittadinanza, e lo stesso servizio aiuta a compilare la richiesta di cittadinanza e il kit del permesso di soggiorno. Il CPIA 1 presenta corsi di livello B1, B2, C1 e C2 da certificare con il CILS; ai suoi corsi ci si iscrive online e poi sono i docenti a chiamare per telefono, per un test linguistico d'ingresso."
+     ]
+    },
+    {
+     "titolo": "Tre CPIA in provincia",
+     "fonti": [
+      "anag"
+     ],
+     "paragrafi": [
+      "Nell'anagrafe del Ministero i CPIA bresciani sono tre. Il CPIA 1 ha la sede a Brescia e punti a Lumezzane e Bagnolo Mella; il CPIA 2 ha la sede a Gavardo e un punto a Calcinato; il CPIA 3 ha la sede a Chiari e punti a Ospitaletto e Sale Marasino. Negli elenchi delle sedi d'esame letti da noi compaiono solo i primi due."
+     ],
+     "senza": [
+      "Chiari",
+      "CPIA 3"
+     ]
+    },
+    {
+     "titolo": "Prefettura: niente sportello, due PEC",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "La Prefettura di Brescia scrive in maiuscolo che non riceve di persona chi ha già mandato la domanda. Le PEC sono due e non vanno confuse: una per informazioni, documenti in più e accesso agli atti, l'altra solo per comunicare il cambio di residenza. Chi è rifugiato o ha la protezione sussidiaria può sostituire i certificati di nascita e penale del Paese di origine con atti notori fatti in Tribunale. Se i dati dello SPID non sono uguali a quelli dei documenti serve un'attestazione consolare di esatte generalità."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "acli",
+     "testo": "Siamo accreditati con l’Università per Stranieri di Siena ed è quindi possibile sostenere con noi l’esame di Italiano livello B1 ai fini della richiesta di cittadinanza italiana."
+    },
+    {
+     "fonte": "acli",
+     "testo": "supporto nella compilazione del kit per la richiesta o il rinnovo del permesso di soggiorno"
+    },
+    {
+     "fonte": "cpia_b",
+     "testo": "Corsi di livello B1, B2, C1, C2 da certificare in convenzione con l’Università di Siena (vedi sezione CILS)."
+    },
+    {
+     "fonte": "cpia_h",
+     "testo": "Gli interessati verranno contattati telefonicamente dai docenti per sostenere un test linguistico d’ingresso"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 1 BRESCIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "I.C. UNICO DI LUMEZZANE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "I.C. BAGNOLO MELLA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 2 BRESCIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CALCINATO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 3 BRESCIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "OSPITALETTO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "SALE MARASINO"
+    },
+    {
+     "fonte": "pref",
+     "testo": "QUESTA PREFETTURA NON EFFETTUA IL RICEVIMENTO DEGLI UTENTI CHE HANNO INOLTRATO ISTANZE DI CITTADINANZA"
+    },
+    {
+     "fonte": "pref",
+     "testo": "si prega di scrivere esclusivamente all'indirizzo cittadinanza.prefbs@pec.interno.it"
+    },
+    {
+     "fonte": "pref",
+     "testo": "comunicati all'indirizzo comunicazione.cittadinanza.prefbs@pec.interno.it"
+    },
+    {
+     "fonte": "pref",
+     "testo": "in sostituzione dei certificati di nascita e penale del Paese di origine potrà produrre idonei atti notori formati presso il Tribunale"
+    },
+    {
+     "fonte": "pref",
+     "testo": "allegando alla propria domanda un'attestazione consolare di esatte generalità"
+    }
+   ]
+  },
+  "busto-arsizio": {
+   "titolo": "Busto Arsizio in pratica: una scuola sola per tre esami",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Varese, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/varese/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "celi_va": {
+     "nome": "CPIA 1 Varese, «Certificati di conoscenza della lingua italiana – CELI Immigrati B1 Cittadinanza»",
+     "url": "https://www.cpia1varese.edu.it/pagine/certificati-di-conoscenza-della-lingua-italiana-celi",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "Tre elenchi, un solo portone",
+     "fonti": [
+      "cils",
+      "celi",
+      "plida"
+     ],
+     "sedi": [
+      [
+       "CELI",
+       "C.P.I.A.1"
+      ],
+      [
+       "CILS",
+       "C.P.I.A. (Centro Provinciale Istruzione Adulti) Varese 1"
+      ],
+      [
+       "PLIDA",
+       "CPIA 1 Varese"
+      ]
+     ],
+     "paragrafi": [
+      "Le tre sedi di Busto Arsizio che trovi negli elenchi CILS, CELI e PLIDA sono la stessa scuola: il CPIA 1 Varese. Gli elenchi scrivono l'indirizzo in modi diversi (via Azimonti 50, oppure via Rossini 115 con ingresso da via Azimonti 50), ma il posto è uno. A Busto quindi non scegli tra sedi: scegli tra esami, e conviene chiedere alla segreteria quale dei tre organizza nel periodo che ti serve."
+     ]
+    },
+    {
+     "titolo": "Il CELI di febbraio al CPIA 1 Varese",
+     "fonti": [
+      "celi_va"
+     ],
+     "paragrafi": [
+      "Per il 17 febbraio 2027 la scuola ha annunciato una sessione CELI Immigrati B1 Cittadinanza. La tassa è di 100 euro e comprende esame, diritti di segreteria e marca da bollo. Il termine scritto dalla scuola per iscriversi è il 20 dicembre 2026, ma il CPIA si riserva di chiudere prima se raggiunge il numero massimo di candidati ammessi nell'istituto. Si compila la scheda online, si manda subito la copia del documento e si aspetta il bollettino: il pagamento va fatto entro le 12 di quel giorno e la ricevuta va spedita entro le 15."
+     ],
+     "fino_al": "2026-12-20"
+    },
+    {
+     "titolo": "Le altre sedi del CPIA 1 Varese",
+     "fonti": [
+      "anag",
+      "cils"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Sede associata CPIA di Gallarate"
+      ]
+     ],
+     "paragrafi": [
+      "Il CPIA 1 Varese ha la sede centrale proprio a Busto. Nell'anagrafe del Ministero ha altri punti a Gallarate, Saronno, Cassano Magnago e Somma Lombardo; quello di Saronno, in via Carso, è anche nell'elenco CILS come sede associata. Il CPIA che ha sede a Varese città è un'altra scuola, il CPIA 2."
+     ]
+    },
+    {
+     "titolo": "La Prefettura è quella di Varese",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "La domanda di cittadinanza di chi abita a Busto la segue la Prefettura di Varese. Sulla sua pagina ci sono tre cose da sapere. Se cambi residenza mentre la pratica è aperta devi scriverlo subito all'email dell'ufficio cittadinanza. Se la domanda viene rifiutata perché mancano documenti puoi farne una nuova usando la stessa ricevuta del contributo già pagato. A fine pratica il decreto non si ritira in Prefettura: viene trasmesso al Comune di residenza."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "celi_va",
+     "testo": "In data 17 FEBBRAIO 2027 sarà effettuata presso il CPIA 1 Varese la sessione d’esame CELI IMMIGRATI B1 CITTADINANZA"
+    },
+    {
+     "fonte": "celi_va",
+     "testo": "Tassa di iscrizione all’esame: 100 ,00 euro (tassa d’esame + diritti di segreteria + marca da bollo)."
+    },
+    {
+     "fonte": "celi_va",
+     "testo": "È possibile iscriversi fino al 20/12/2026."
+    },
+    {
+     "fonte": "celi_va",
+     "testo": "si riserva il diritto di chiudere anticipatamente le iscrizioni al raggiungimento del numero massimo di Candidati"
+    },
+    {
+     "fonte": "celi_va",
+     "testo": "entro le ore 12:00 del 20/12/2026"
+    },
+    {
+     "fonte": "celi_va",
+     "testo": "entro e non oltre le ore 15:00 del 20/12/2026"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 1 VARESE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. E.D.A. GALLARATE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. E.D.A - RIVA SARONNO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA CARSO 10"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. E.D.A. D. ALIGHIERI CASSANO M."
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. E.D.A SOMMA LOMBARDO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 2 VARESE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA BRUNICO 29"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Eventuali cambi di residenza in corso di procedimento devono essere tempestivamente comunicati al seguente indirizzo di posta elettronica: cittadinanza.pref_varese@interno.it"
+    },
+    {
+     "fonte": "pref",
+     "testo": "la Prefettura provvederà a trasmettere telematicamente il decreto di conferimento della cittadinanza al Comune di residenza"
+    },
+    {
+     "fonte": "pref",
+     "testo": "è possibile presentare una nuova domanda , riutilizzando la ricevuta del pagamento del contributo già versato"
+    }
+   ]
+  },
+  "catania": {
+   "titolo": "Catania in pratica: quali sessioni CILS fanno i CPIA, come ci si iscrive, la Prefettura",
+   "fonti": {
+    "ct1": {
+     "nome": "CPIA Catania 1, servizio «CILS»",
+     "url": "https://www.cpiacataniauno.it/servizio/cils/",
+     "letta_il": "2026-12-14"
+    },
+    "ct1faq": {
+     "nome": "CPIA Catania 1, «FAQ CILS»",
+     "url": "https://www.cpiacataniauno.it/faq-cils-le-risposte-alle-domande-che-ci-fate-piu-spesso/",
+     "letta_il": "2026-12-14"
+    },
+    "ct1sp": {
+     "nome": "CPIA Catania 1, «Sportello CILS»",
+     "url": "https://www.cpiacataniauno.it/sportello-cils-cpia-catania-1/",
+     "letta_il": "2026-12-14"
+    },
+    "ct2": {
+     "nome": "CPIA Catania 2, pagina «CILS»",
+     "url": "https://www.cpiacatania2.edu.it/homapage/cils/",
+     "letta_il": "2026-12-14"
+    },
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "pref": {
+     "nome": "Prefettura di Catania, pagina «Concessione cittadinanza per matrimonio»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/catania/concessione-cittadinanza-matrimonio",
+     "letta_il": "2026-12-14"
+    },
+    "calcils": {
+     "nome": "calendario ufficiale CILS 2027 dell'Università per Stranieri di Siena",
+     "da_sessioni_json": "CILS"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "Il CPIA Catania 1 non fa tutte le sessioni",
+     "fonti": [
+      "ct1",
+      "ct1faq",
+      "cils",
+      "calcils"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Sede associata CPIA CT1 Catania"
+      ]
+     ],
+     "paragrafi": [
+      "Il CPIA Catania 1, in via Velletri 28, scrive che attiva le sessioni CILS di ottobre, dicembre, aprile e giugno, ma non quelle di febbraio e di luglio. Ci si iscrive per email, mandando tre PDF: documento d'identità e codice fiscale, modulo compilato e firmato, ricevuta del pagamento fatto su PagoInRete. Chi in quell'anno scolastico frequenta un corso del CPIA si iscrive come candidato interno e ha un piccolo sconto.",
+      {
+       "testo": "La scuola chiede la domanda prima del termine nazionale. Per l'esame dell'8 aprile 2027 il calendario dell'Università per Stranieri di Siena mette la scadenza all'8 marzo; il CPIA Catania 1 vuole la domanda entro il 2 marzo.",
+       "fino_al": "2027-03-02",
+       "sessione": {
+        "ente": "CILS",
+        "data": "2027-04-08",
+        "scadenza": "2027-03-08"
+       }
+      },
+      {
+       "testo": "Per l'esame del 10 giugno 2027 il termine nazionale è il 1° maggio; il CPIA Catania 1 vuole la domanda entro il 26 aprile.",
+       "fino_al": "2027-04-26",
+       "sessione": {
+        "ente": "CILS",
+        "data": "2027-06-10",
+        "scadenza": "2027-05-01"
+       }
+      }
+     ]
+    },
+    {
+     "titolo": "Sportello del venerdì, scale, assenze",
+     "fonti": [
+      "ct1sp",
+      "ct1faq"
+     ],
+     "paragrafi": [
+      "Per le domande c'è uno Sportello CILS in sede, ogni venerdì dalle 12:30 alle 14; la scuola consiglia di scrivere prima un'email per fissare un appuntamento. La sede d'esame è al primo piano e non ha ascensore: chi ha problemi a camminare lo scrive nell'iscrizione e la scuola prepara uno spazio al piano terra. Se il giorno dell'esame sei malato o hai un grave motivo documentato la tassa non torna indietro, ma puoi sostenere l'esame entro 18 mesi aggiungendo 10 euro. A fine prova puoi chiedere un'attestazione di presenza da portare al lavoro."
+     ]
+    },
+    {
+     "titolo": "A Giarre, al CPIA Catania 2: domanda per email, tassa dopo",
+     "fonti": [
+      "ct2",
+      "cils"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Cpia Catania 2 Giarre"
+      ]
+     ],
+     "paragrafi": [
+      {
+       "testo": "Chi ha bisogno della sessione di febbraio può guardare a Giarre: il CPIA Catania 2 ha in calendario anche il 18 febbraio 2027, con domanda entro il 18 gennaio.",
+       "fino_al": "2027-01-18"
+      },
+      "Al CPIA Catania 2 la domanda si scarica dal sito e si manda per email con la copia del documento e del codice fiscale; la tassa si paga dopo, con PagoPA, secondo le indicazioni della segreteria, e i pagamenti in ritardo non vengono accettati. Come documento la scuola preferisce la carta d'identità italiana e non accetta in nessun caso la patente."
+     ]
+    },
+    {
+     "titolo": "Prefettura: per email, di persona solo su appuntamento",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "Queste indicazioni vengono dalla pagina «Concessione cittadinanza per matrimonio» della Prefettura di Catania: i rapporti con il pubblico sono per email; di persona solo su appuntamento, presso l'URP; l'ufficio è al quarto piano. Lo stato della pratica si controlla da soli, con lo SPID. Il decreto arriva con la piattaforma SEND alla PEC scritta nella domanda: nell'avviso c'è un codice, lo IUN, che serve per scaricare i documenti da portare al Comune per il giuramento."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "ct1faq",
+     "testo": "Al momento, il CPIA Catania 1 attiva le sessioni di ottobre, dicembre, aprile, giugno , ma non le sessioni di febbraio e luglio."
+    },
+    {
+     "fonte": "ct1faq",
+     "testo": "devi iscriverti come candidato interno: hai diritto a un piccolo sconto"
+    },
+    {
+     "fonte": "ct1faq",
+     "testo": "la nostra sede è al primo piano senza ascensore"
+    },
+    {
+     "fonte": "ct1faq",
+     "testo": "puoi sostenere l’esame entro i 18 mesi dalla sessione che hai saltato, aggiungendo solo altri 10 euro"
+    },
+    {
+     "fonte": "ct1faq",
+     "testo": "Posso avere un’attestazione di presenza da portare a lavoro"
+    },
+    {
+     "fonte": "ct1",
+     "testo": "Iscrizione per la sessione del 8 aprile 2027"
+    },
+    {
+     "fonte": "ct1",
+     "testo": "entro il 2 marzo 2027"
+    },
+    {
+     "fonte": "ct1",
+     "testo": "Iscrizione per la sessione del 10 giugno 2027"
+    },
+    {
+     "fonte": "ct1",
+     "testo": "entro il 26 aprile 2027"
+    },
+    {
+     "fonte": "ct1",
+     "testo": "PDF della ricevuta del pagamento, da effettuare su UNICA PagoInRete seguendo le istruzioni."
+    },
+    {
+     "fonte": "ct1",
+     "testo": "Via Velletri, 28"
+    },
+    {
+     "fonte": "ct1sp",
+     "testo": "ogni venerdì dalle ore 12:30 alle ore 14:00"
+    },
+    {
+     "fonte": "ct1sp",
+     "testo": "si consiglia di inviare preventivamente una e-mail"
+    },
+    {
+     "fonte": "ct2",
+     "testo": "Esami 18 FEBBRAIO 2027 (scadenza iscrizioni 18 gennaio 2027)"
+    },
+    {
+     "fonte": "ct2",
+     "testo": "Non verranno accettati pagamenti effettuati oltre tali termini."
+    },
+    {
+     "fonte": "ct2",
+     "testo": "NON SARA’ ACCETTATA IN NESSUN CASO LA PATENTE DI GUIDA COME DOCUMENTO DI RICONOSCIMENTO."
+    },
+    {
+     "fonte": "ct2",
+     "testo": "Carta d’identità italiana (scelta preferibile)"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Previo appuntamento, presso l'URP"
+    },
+    {
+     "fonte": "pref",
+     "testo": "è presente il Codice univoco Identificativo della Notifica"
+    },
+    {
+     "fonte": "pref",
+     "testo": "possono essere consultatati in tempo reale in autonomia tramite accesso con SPID alla pratica"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Via A. Manzoni, n. 81, Catania, Piano IV"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Rapporti con l’utenza sono tenuti a mezzo mail"
+    }
+   ]
+  },
+  "como": {
+   "titolo": "Como in pratica: le sedi del CPIA, il PLIDA in città e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Como, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/como/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "avviso": {
+     "nome": "CPIA 1 Como, «Avviso esami CILS sessione giugno»",
+     "url": "https://cpia1como.edu.it/avviso-esami-cils-sessione-giugno/",
+     "letta_il": "2026-12-14"
+    },
+    "sede": {
+     "nome": "CPIA 1 Como, «Sede di Como»",
+     "url": "https://cpia1como.edu.it/luogo/sede-di-como/",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "CILS solo al CPIA, PLIDA solo in città",
+     "fonti": [
+      "cils",
+      "plida"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "CPIA DI COMO"
+      ],
+      [
+       "CILS",
+       "Sede associata C.P.I.A. COMO"
+      ],
+      [
+       "CILS",
+       "Sede associata C.P.I.A. DI COMO"
+      ],
+      [
+       "PLIDA",
+       "AL Accademia Lingue"
+      ]
+     ],
+     "n": {
+      "CILS": 3,
+      "PLIDA": 1
+     },
+     "paragrafi": [
+      "In provincia di Como il CILS si fa solo nelle sedi del CPIA: quella centrale di via Lucini, in città, e le sedi associate di Cantù e di Olgiate Comasco. L'unico centro PLIDA è l'Accademia Lingue di via Massenzio Masia, sempre a Como. Chi abita in città ha quindi due esami diversi a disposizione; fuori città c'è solo il CILS, a Cantù o a Olgiate."
+     ]
+    },
+    {
+     "titolo": "Prima domanda al CPIA: la sessione è aperta agli esterni?",
+     "fonti": [
+      "avviso",
+      "sede"
+     ],
+     "paragrafi": [
+      "Al CPIA conviene chiedere per prima cosa se la sessione è aperta a chi non frequenta la scuola. Non è scontato: sul sito c'è ancora l'avviso con cui il CPIA comunicava che la sessione CILS dell'11 giugno 2025 non sarebbe stata aperta ai candidati esterni. La pagina della sede di Como non pubblica gli orari di apertura: chiede di rivolgersi alla segreteria per conoscerli, quindi telefona prima di andare."
+     ]
+    },
+    {
+     "titolo": "Dove il CPIA fa i corsi",
+     "fonti": [
+      "anag"
+     ],
+     "paragrafi": [
+      "Per i corsi di italiano il CPIA 1 Como ha più sedi di quelle d'esame. Nell'anagrafe del Ministero, oltre a Como, Cantù e Olgiate Comasco, ci sono i punti di Lomazzo, Ponte Lambro e Menaggio. Non sono nell'elenco delle sedi CILS, ma lì si può cominciare un corso senza venire in città."
+     ]
+    },
+    {
+     "titolo": "Prefettura: convocazione, PEC del Ministero, tempi",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "La Prefettura di Como scrive che può convocarti ai suoi sportelli per controllare gli originali dei documenti che hai caricato; la data compare sul portale, dopo un'email che ti invita a guardarlo. Per solleciti, diffide e richieste di accesso la pagina non indica l'ufficio di Como ma la PEC della Direzione centrale del Ministero, con il numero K10 della pratica nell'oggetto. Per le domande presentate dal 20 dicembre 2020 il termine scritto è di 24 mesi, prorogabili fino a 36."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "avviso",
+     "testo": "Si comunica che la sessione degli esami CILS dell’11 giugno 2025 non sarà aperta ai candidati esterni."
+    },
+    {
+     "fonte": "sede",
+     "testo": "Per gli orari di apertura si prega di rivolgersi alla segreteria"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 1 COMO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. LOMAZZO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. PONTE LAMBRO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "MENAGGIO"
+    },
+    {
+     "fonte": "pref",
+     "testo": "La Prefettura si riserva di convocare lo straniero presso i propri sportelli per la verifica dell'autenticità dei documenti scansionati."
+    },
+    {
+     "fonte": "pref",
+     "testo": "Tali comunicazioni saranno precedute dall'invio all'indirizzo di posta elettronica indicato dallo straniero"
+    },
+    {
+     "fonte": "pref",
+     "testo": "sono invitati a comunicare con la Direzione Centrale per i diritti civili, la cittadinanza e le minoranze"
+    },
+    {
+     "fonte": "pref",
+     "testo": "specificando con esattezza nell'oggetto il numero identificativo della pratica di riferimento (K10/....)"
+    },
+    {
+     "fonte": "pref",
+     "testo": "SOLO PER LE ISTANZE PRESENTATE DAL 20/12/2020 I TERMINI PER LA DEFINIZIONE DEL PROCEDIMENTO E' DI 24 MESI PROROGABILI FINO AD UN MASSIMO DI 36 MESI."
+    }
+   ]
+  },
+  "crema": {
+   "titolo": "Crema in pratica: una sola sede d'esame, il CPIA e la Prefettura a Cremona",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Cremona, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/cremona/cittadinanza",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "La sede di via Brescia e le altre della provincia",
+     "fonti": [
+      "cils",
+      "anag"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Sede associata Cpia di Crema"
+      ],
+      [
+       "CILS",
+       "Cpia Cremona"
+      ],
+      [
+       "CILS",
+       "Centro di Solidarietà"
+      ],
+      [
+       "CILS",
+       "Sede associata CPIA Cremona"
+      ],
+      [
+       "CILS",
+       "Istituto di Istruzione Superiore G. Romani"
+      ]
+     ],
+     "n": {
+      "tutte": 5
+     },
+     "paragrafi": [
+      "A Crema c'è una sola sede d'esame, per il CILS: la sede associata del CPIA di Cremona, intitolata a Pier Paolo Pasolini, in via Brescia. Nell'anagrafe del Ministero è uno dei tre punti del CPIA 1 Cremona, insieme alla sede centrale di via San Lorenzo a Cremona e al punto di Casalmaggiore. Le altre quattro sedi CILS della provincia sono lontane da Crema: due a Cremona, il CPIA e il Centro di Solidarietà «Il Ponte», e due a Casalmaggiore, il CPIA e l'istituto superiore Romani. Se a Crema la sessione non parte, sono queste le alternative senza cambiare provincia."
+     ]
+    },
+    {
+     "titolo": "Dopo l'esame si va a Cremona",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "La domanda di cittadinanza di chi abita a Crema la segue la Prefettura di Cremona. Negli uffici si entra solo con appuntamento, in tre fasce orarie tra martedì e giovedì; le informazioni per telefono si chiedono il lunedì dalle 11 alle 13 o il venerdì dalle 9 alle 11. Organizza il viaggio di conseguenza. La pagina ricorda che le domande presentate dal 4 dicembre 2018 senza l'attestazione sulla lingua italiana non possono essere accolte: il certificato B1 va indicato quando presenti la domanda, non dopo. Chi vuole solo sapere a che punto è la pratica può anche chiamare il Ministero dell'Interno, dalle 10 alle 12, ai numeri scritti sulla stessa pagina."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "anag",
+     "testo": "CPIA 1 CREMONA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA BRESCIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA SAN LORENZO 4/B"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA ROMA 27"
+    },
+    {
+     "fonte": "pref",
+     "testo": "sarà consentito esclusivamente su appuntamento nelle seguenti giornate e fasce orarie"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Per informazioni è necessario telefonare nelle seguenti giornate e fasce orarie"
+    },
+    {
+     "fonte": "pref",
+     "testo": "se prive delle autocertificazioni o attestazioni sopra ricordate, non potranno essere accolte"
+    },
+    {
+     "fonte": "pref",
+     "testo": "martedì: dalle ore 9.00 alle ore 11.00"
+    },
+    {
+     "fonte": "pref",
+     "testo": "mercoledì: dalle ore 14.00 alle ore 15.00"
+    },
+    {
+     "fonte": "pref",
+     "testo": "giovedì: dalle ore 11.00 alle ore 13.00"
+    },
+    {
+     "fonte": "pref",
+     "testo": "lunedì dalle 11.00 alle 13.00"
+    },
+    {
+     "fonte": "pref",
+     "testo": "venerdì dalle 9.00 alle 11.00"
+    },
+    {
+     "fonte": "pref",
+     "testo": "presentate dal 4 dicembre 2018"
+    },
+    {
+     "fonte": "pref",
+     "testo": "chiamando il Ministero dell'Interno ai seguenti numeri telefonici nei giorni a fianco indicati, dalle ore 10 alle ore 12"
+    }
+   ]
+  },
+  "lecco": {
+   "titolo": "Lecco in pratica: tre sedi CILS in città, il CELI a Merate, il CPIA e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Lecco, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/lecco/cittadinanza",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "In città si fa solo il CILS",
+     "fonti": [
+      "cils",
+      "celi"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Associazione Culturale Larioform"
+      ],
+      [
+       "CILS",
+       "C.P.I.A Lecco"
+      ],
+      [
+       "CILS",
+       "Lecco Acli"
+      ],
+      [
+       "CELI",
+       "Team Lingue"
+      ]
+     ],
+     "n": {
+      "tutte": 4
+     },
+     "paragrafi": [
+      "A Lecco città le sedi sono tre e fanno tutte il CILS: il CPIA di via Puccini, l'associazione Larioform di via Belfiore e le Acli di via Balicco. Vuol dire stessa prova e stesse date in tutte e tre. Quello che può cambiare è il giorno in cui ogni sede chiude le iscrizioni e se organizza o no una certa sessione: per questo vale la pena sentirle tutte e tre prima di decidere. Per il CELI c'è un solo centro in provincia e non è a Lecco: è la scuola Team Lingue International House di Merate, in via Laghetto."
+     ]
+    },
+    {
+     "titolo": "Il CPIA «Fabrizio De André» e i suoi punti",
+     "fonti": [
+      "anag",
+      "cils"
+     ],
+     "paragrafi": [
+      "Il CPIA di Lecco è intitolato a Fabrizio De André. Nell'anagrafe del Ministero, oltre alla sede di via Puccini, ha punti a Colico, Oggiono, Casatenovo e Cernusco Lombardone. Servono per i corsi di italiano; nell'elenco delle sedi CILS, per il CPIA, c'è solo Lecco."
+     ]
+    },
+    {
+     "titolo": "Prefettura: la domanda «non accettata» si può rifare",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "Sulla pagina della Prefettura di Lecco c'è un passaggio da conoscere prima di mandare la domanda di cittadinanza: se mancano i requisiti o i documenti sono incompleti la Prefettura «non accetta» l'istanza, ma dopo aver sistemato quello che non andava puoi inserirla di nuovo. Contributo e imposta di bollo si possono pagare con PagoPA direttamente dal portale, mentre compili. Tra gli allegati c'è un documento sul calcolo del reddito imponibile per la cittadinanza per residenza: leggilo se il tuo reddito è vicino al minimo. L'ufficio riceve per appuntamento."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "anag",
+     "testo": "CPIA FABRIZIO DE ANDRE'"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA PUCCINI 1"
+    },
+    {
+     "fonte": "anag",
+     "testo": "COLICO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "OGGIONO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CASATENOVO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CERNUSCO LOMBARDONE"
+    },
+    {
+     "fonte": "pref",
+     "testo": "procederà, in caso di carenza dei predetti requisiti, a \" non accettare\" l'istanza"
+    },
+    {
+     "fonte": "pref",
+     "testo": "potrà procedere ad un nuovo inserimento della domanda di cittadinanza"
+    },
+    {
+     "fonte": "pref",
+     "testo": "è possibile effettuare il pagamento dell'imposta di bollo e/o del contributo di 250€ tramite PagoPA direttamente dal portale"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Determinazione del reddito imponibile ai fini della richiesta della cittadinanza italiana per residenza"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Ricevimento: Per appuntamento"
+    }
+   ]
+  },
+  "macerata": {
+   "titolo": "Macerata in pratica: il CELI all'università, le sedi in due elenchi, il CPIA e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Macerata, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/macerata/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "cla": {
+     "nome": "Centro Linguistico d'Ateneo dell'Università di Macerata, certificazioni di italiano (CELI)",
+     "url": "https://cla.unimc.it/it/certificazioni/italiano",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "CELI all'Università di Macerata: date, prezzo, sconto",
+     "fonti": [
+      "cla",
+      "celi"
+     ],
+     "sedi": [
+      [
+       "CELI",
+       "Università degli Studi di Macerata"
+      ]
+     ],
+     "paragrafi": [
+      "Il Centro Linguistico dell'Università di Macerata pubblica date e prezzi del CELI. Nella sessione autunnale del 2026 l'esame era l'11 novembre e le iscrizioni chiudevano il 9 ottobre. La tassa era di 100 euro, marca da bollo compresa, e scendeva a 60 euro per chi era iscritto e frequentava un corso di italiano di un ente pubblico italiano. Possono iscriversi anche persone esterne all'ateneo. Si manda al Centro la scheda di iscrizione entro la scadenza e si paga solo con PagoPA; i soldi tornano indietro soltanto se l'esame non viene attivato. Nell'elenco CELI il Centro è in via Crescimbeni, mentre in fondo al suo sito c'è scritto via Don Minzoni 17: chiedi dove si svolge la prova."
+     ]
+    },
+    {
+     "titolo": "Due indirizzi con due esami",
+     "fonti": [
+      "celi",
+      "plida",
+      "cils"
+     ],
+     "sedi": [
+      [
+       "CELI",
+       "C.P.I.A. - Centro Provinciale Istruzione Adulti - Macerata"
+      ],
+      [
+       "PLIDA",
+       "CPIA Macerata"
+      ],
+      [
+       "CELI",
+       "Scuola Dante Alighieri Campus"
+      ],
+      [
+       "PLIDA",
+       "Campus L'infinito"
+      ],
+      [
+       "CILS",
+       "Multilingue"
+      ],
+      [
+       "CILS",
+       "Passaporto Italia"
+      ],
+      [
+       "CILS",
+       "VICTORIA SCHOOL"
+      ],
+      [
+       "CILS",
+       "Associazione Culturale “Le Antiche Torri”"
+      ]
+     ],
+     "paragrafi": [
+      "Due indirizzi compaiono in due elenchi diversi. Il CPIA di Macerata, in viale Don Bosco 55 presso l'Istituto Salesiani, è sia centro CELI sia centro PLIDA. A Recanati la scuola del Campus L'Infinito, in via del Passero Solitario 28, è nell'elenco CELI e in quello PLIDA. In questi due posti puoi scegliere l'esame con la data più comoda senza cambiare sede. Il CILS a Macerata si fa in due scuole private, Multilingue in corso Cavour e Passaporto Italia in piazzale Mercurio; fuori città, a Civitanova Marche e a Sarnano."
+     ]
+    },
+    {
+     "titolo": "I punti del CPIA fuori dal capoluogo",
+     "fonti": [
+      "anag"
+     ],
+     "paragrafi": [
+      "Per i corsi di italiano il CPIA non è solo a Macerata: nell'anagrafe del Ministero ha centri territoriali anche a Civitanova Marche, Porto Recanati e Matelica."
+     ]
+    },
+    {
+     "titolo": "Prefettura: l'email della domanda è l'unico canale",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "La Prefettura di Macerata avverte che comunica con chi chiede la cittadinanza esclusivamente attraverso l'indirizzo email scritto nella domanda online: controllalo due volte prima di inviare. Avverte anche di non usare il vecchio bollettino con l'importo di 200 euro, perché il contributo è di 250. Per le traduzioni dei certificati fatte in Italia basta il giuramento davanti al cancelliere di un tribunale o del Giudice di Pace, ma non può farlo l'interessato. Dopo il decreto è il Comune di residenza a notificarlo, e il giuramento va prestato in Comune entro 6 mesi dalla notifica."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "cla",
+     "testo": "11/11/2026"
+    },
+    {
+     "fonte": "cla",
+     "testo": "09/10/2026"
+    },
+    {
+     "fonte": "cla",
+     "testo": "Costo (comprensibile di marca da bollo di € 16,00)"
+    },
+    {
+     "fonte": "cla",
+     "testo": "fissata a € 60,00 invece che a € 100,00"
+    },
+    {
+     "fonte": "cla",
+     "testo": "possono partecipare sia utenti interni che utenti esterni all'Ateneo"
+    },
+    {
+     "fonte": "cla",
+     "testo": "utilizzando esclusivamente la seguente piattaforma di pagamento elettronico PagoPa"
+    },
+    {
+     "fonte": "cla",
+     "testo": "Non si dà luogo a rimborso degli importi versati se non per mancata attivazione dei corsi e/o esami di certificazione."
+    },
+    {
+     "fonte": "cla",
+     "testo": "VIA DON MINZONI, 17"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA SEDE MACERATA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP CIVITANOVA MARCHE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP PORTO RECANATI"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP MATELICA"
+    },
+    {
+     "fonte": "pref",
+     "testo": "ESCLUSIVAMENTE tramite l'indirizzo email indicato in fase di compilazione della domanda online"
+    },
+    {
+     "fonte": "pref",
+     "testo": "dove è ancora indicato il vecchio importo di 200 euro"
+    },
+    {
+     "fonte": "pref",
+     "testo": "contributo obbligatorio di 250€"
+    },
+    {
+     "fonte": "pref",
+     "testo": "ricevuto dal cancelliere di qualsiasi ufficio giudiziario di un Tribunale Italiano, compreso l'Ufficio del Giudice di Pace"
+    },
+    {
+     "fonte": "pref",
+     "testo": "(a eccezione dell'interessato/a/i)"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Il comune di residenza del neo cittadino provvederà alla notifica del decreto"
+    },
+    {
+     "fonte": "pref",
+     "testo": "entro 6 mesi dalla notifica del provvedimento, deve prestare giuramento presso il Comune di residenza"
+    }
+   ]
+  },
+  "modena": {
+   "titolo": "Modena in pratica: il CELI al CPIA, le scuole in due elenchi, il test A2 e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Modena, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/modena/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "cpia_celi": {
+     "nome": "CPIA 1 Modena, «Esami CELI»",
+     "url": "https://www.cpia1modena.edu.it/pagine/certificato-europeo-lingua-italiana",
+     "letta_il": "2026-12-14"
+    },
+    "cpia_info": {
+     "nome": "CPIA 1 Modena, «Esami CELI INFO»",
+     "url": "https://www.cpia1modena.edu.it/pagine/esami--celi",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "CELI al CPIA 1: tre sessioni l'anno e due prezzi",
+     "fonti": [
+      "cpia_celi",
+      "cpia_info",
+      "celi"
+     ],
+     "sedi": [
+      [
+       "CELI",
+       "C.P.I.A. - Centro Provinciale Istruzione Adulti - Modena"
+      ]
+     ],
+     "paragrafi": [
+      "Il CPIA 1 Modena, in viale Monte Kosica, non fa tutte le sessioni CELI: sul sito scrive che il suo calendario è ridotto rispetto a quello di Perugia e si limita alle sessioni primaverile, estiva e autunnale. Per l'esame dell'11 novembre 2026 chi frequentava il CPIA pagava 80 euro (60 di esame e 20 di diritti di segreteria), i candidati esterni 120 (100 più 20). L'iscrizione non era online: si telefonava alla sede centrale per fissare un appuntamento, dal 21 settembre al 5 ottobre, e ci si presentava con un documento valido e una carta per pagare. Chi ripete l'esame ha uno sconto del 30% sull'iscrizione a una delle due sessioni successive."
+     ]
+    },
+    {
+     "titolo": "Tutte le sedi sono in città",
+     "fonti": [
+      "cils",
+      "celi"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Romanica"
+      ],
+      [
+       "CELI",
+       "Romanica"
+      ],
+      [
+       "CILS",
+       "Caleidos"
+      ],
+      [
+       "CELI",
+       "Caleidos"
+      ],
+      [
+       "CILS",
+       "Patronato Acli"
+      ]
+     ],
+     "n": {
+      "tutte": 9
+     },
+     "tutte_in": "Modena",
+     "paragrafi": [
+      "Tutte e nove le sedi della provincia sono nel comune di Modena: negli elenchi ufficiali non c'è nessuna sede a Carpi, Sassuolo o Mirandola. Due realtà fanno sia il CILS sia il CELI: la scuola Romanica, in via Castel Maraldo 45, e la cooperativa Caleidos, che però ha due indirizzi diversi, via Tirassegno per il CILS e via Morandi per il CELI. Nell'elenco CILS il Patronato Acli di via Morandi 20 è scritto due volte: l'indirizzo è lo stesso."
+     ]
+    },
+    {
+     "titolo": "Test A2 e corsi: il CPIA fuori Modena",
+     "fonti": [
+      "cpia_celi",
+      "anag"
+     ],
+     "paragrafi": [
+      "Al CPIA si fa anche il test A2 della Prefettura per il permesso di lungo periodo: tra gennaio e novembre 2026 la scuola ha pubblicato una data in quasi tutti i mesi, per esempio il 10 ottobre e il 14 novembre. Per i corsi di italiano non serve venire in città: nell'anagrafe del Ministero il CPIA ha centri territoriali a Carpi, Mirandola, Sassuolo, Vignola e Pavullo nel Frignano."
+     ]
+    },
+    {
+     "titolo": "Prefettura: solo su convocazione, telefono sospeso",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "L'ufficio cittadinanza della Prefettura è in via Mascherella e riceve solo chi è stato convocato; chi ha lo SPID non viene più chiamato per l'identificazione. Il ricevimento telefonico del martedì è sospeso: la Prefettura scrive che comunicherà sul sito l'apertura di uno sportello con accesso diretto da via Mascherella. Chi è rifugiato può presentare un atto di notorietà al posto dell'atto di nascita."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "cpia_celi",
+     "testo": "si limita alle sessioni Primaverile, Estiva e Autunnale"
+    },
+    {
+     "fonte": "cpia_celi",
+     "testo": "Chi RIPETE l'esame ha diritto ad uno sconto del 30%"
+    },
+    {
+     "fonte": "cpia_celi",
+     "testo": "Esame Prefettura 17 Gennaio 2026"
+    },
+    {
+     "fonte": "cpia_celi",
+     "testo": "Esame Prefettura 10 Ottobre 2026"
+    },
+    {
+     "fonte": "cpia_celi",
+     "testo": "Esame Prefettura 14 novembre 2026"
+    },
+    {
+     "fonte": "cpia_info",
+     "testo": "mercoledì 11 novembre 2026"
+    },
+    {
+     "fonte": "cpia_info",
+     "testo": "Candidati interni 80 € di cui 60 Costo esame+ euro 20 Diritti di segreteria"
+    },
+    {
+     "fonte": "cpia_info",
+     "testo": "Candidati esterni 12 0€ di cui 100 Costo esame+ euro 20 Diritti di segreteria"
+    },
+    {
+     "fonte": "cpia_info",
+     "testo": "a partire dal giorno 21 SETTEMBRE"
+    },
+    {
+     "fonte": "cpia_info",
+     "testo": "entro e non oltre il 5 OTTOBRE"
+    },
+    {
+     "fonte": "cpia_info",
+     "testo": "carta di pagamento (bancomat, carta di credito o prepagata)"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. CARPI - S.M.FASSI"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. MIRANDOLA S.M.MONTANARI"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. SASSUOLO 1^ I.C."
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. VIGNOLA S.M.MURATORI"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. PAVULLO S.M.MONTECUCCOLI"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Si riceve solo su convocazione"
+    },
+    {
+     "fonte": "pref",
+     "testo": "gli utenti in possesso dell'identità digitale certificata SPID non saranno più convocati presso la Prefettura per l'identificazione"
+    },
+    {
+     "fonte": "pref",
+     "testo": "è sospeso"
+    },
+    {
+     "fonte": "pref",
+     "testo": "verrà comunicata l'apertura di uno sportello dedicato, con accesso diretto al pubblico da via Mascherella n.6"
+    },
+    {
+     "fonte": "pref",
+     "testo": "puoi produrre un atto di notorietà in sostituzione dell'atto di nascita"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Via Mascherella n. 6"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Il servizio di ricevimento telefonico dell'Ufficio Cittadinanza, previsto nella giornata di martedì, dalle ore 12.00 alle ore 13.00 è sospeso"
+    }
+   ]
+  },
+  "monza": {
+   "titolo": "Monza in pratica: la cittadinanza passa da Milano, le sedi del CPIA, il CELI in due scuole",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "certit": {
+     "nome": "elenco ufficiale dei centri CERT.IT",
+     "da_sedi_json": "CERT.IT"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Monza e della Brianza, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/monza-e-brianza/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "prefmi": {
+     "nome": "Prefettura di Milano, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/milano/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "inl": {
+     "nome": "inlingua Monza, «Certificazione di italiano CELI per stranieri»",
+     "url": "https://www.inlinguamonza.it/?page_id=361",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "Per la cittadinanza la Prefettura è quella di Milano",
+     "fonti": [
+      "pref",
+      "prefmi"
+     ],
+     "paragrafi": [
+      "C'è un dettaglio che cambia a chi devi scrivere: sulla pagina «Cittadinanza» della Prefettura di Monza e della Brianza c'è scritto che la materia viene trattata dalla Prefettura di Milano. La domanda si manda comunque online, ma per la pratica vale quello che scrive Milano: informazioni, documenti in più e cambio di residenza passano solo dalla PEC del suo ufficio cittadinanza, e il ricevimento è per appuntamento."
+     ]
+    },
+    {
+     "titolo": "Cinque sedi CILS, tutte del CPIA",
+     "fonti": [
+      "cils",
+      "celi",
+      "certit"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "CPIA Monza"
+      ],
+      [
+       "CILS",
+       "Sede associata CPIA Monza"
+      ],
+      [
+       "CELI",
+       "inlingua Monza"
+      ],
+      [
+       "CELI",
+       "Istituto Leone Dehon"
+      ],
+      [
+       "CERT.IT",
+       "INCA - CGIL Monza"
+      ]
+     ],
+     "n": {
+      "CILS": 5,
+      "CELI": 2
+     },
+     "paragrafi": [
+      "Le cinque sedi CILS della provincia sono tutte del CPIA Monza: due in città, in via Cernuschi e in via San Martino, e tre sedi associate ad Arcore, Desio e Limbiate. Il CELI si fa in due scuole di Monza, inlingua in via Arosio e l'Istituto Leone Dehon in via Appiani; il CERT.IT al patronato INCA CGIL di via Premuda."
+     ]
+    },
+    {
+     "titolo": "inlingua Monza: quale CELI e come sapere le date",
+     "fonti": [
+      "inl"
+     ],
+     "paragrafi": [
+      "inlingua Monza scrive di essere sede d'esame CELI dal 1° giugno 2022 e spiega le versioni dell'esame: quella standard e quella «immigrati», pensata per chi vive in un contesto migratorio; per la cittadinanza indica il livello B1 dell'una o dell'altra. Le date non sono sul sito: la scuola chiede di contattarla per conoscerle."
+     ]
+    },
+    {
+     "titolo": "Un punto del CPIA in più: Carate Brianza",
+     "fonti": [
+      "anag",
+      "cils"
+     ],
+     "paragrafi": [
+      "Nell'anagrafe del Ministero il CPIA Monza e Brianza ha un centro territoriale che nell'elenco CILS non c'è: Carate Brianza, in via Cantore. È un posto in più per i corsi di italiano, non una sede d'esame dell'elenco."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "pref",
+     "testo": "La materia viene trattata dalla Prefettura di Milano."
+    },
+    {
+     "fonte": "prefmi",
+     "testo": "si prega di scrivere esclusivamente all'indirizzo comunicazione.cittadinanza.prefmi@pec.interno.it"
+    },
+    {
+     "fonte": "prefmi",
+     "testo": "Eventuali cambi di residenza in corso di procedimento devono essere tempestivamente comunicati all'indirizzo comunicazione.cittadinanza.prefmi@pec.interno.it"
+    },
+    {
+     "fonte": "prefmi",
+     "testo": "Per appuntamento"
+    },
+    {
+     "fonte": "inl",
+     "testo": "Dal 1 Giugno 2022, inlingua Monza è SEDE DI ESAMI CELI"
+    },
+    {
+     "fonte": "inl",
+     "testo": "IMMIGRATI — Livelli A1i, A2i, B1i"
+    },
+    {
+     "fonte": "inl",
+     "testo": "cittadinanza italiana (B1i)"
+    },
+    {
+     "fonte": "inl",
+     "testo": "Contattaci per conoscere le date d’esame e tutte le informazioni dettagliate."
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA MONZA E BRIANZA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA CANTORE N. 16"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CARATE BRIANZA"
+    }
+   ]
+  },
+  "perugia": {
+   "titolo": "Perugia in pratica: sedi in città e in provincia, il Comitato Linguistico, il CPIA e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "certit": {
+     "nome": "elenco ufficiale dei centri CERT.IT",
+     "da_sedi_json": "CERT.IT"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Perugia, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/perugia/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "com": {
+     "nome": "Comitato Linguistico Perugia, corsi di preparazione CILS",
+     "url": "https://www.comitatolinguistico.com/cils-exam-preparation-courses/",
+     "letta_il": "2026-12-14"
+    },
+    "com_it": {
+     "nome": "Comitato Linguistico Perugia, «Iscrizione Esame CILS»",
+     "url": "https://www.comitatolinguistico.com/it/iscrizione-esame-cils/",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "Chi fa quale esame, a Perugia e fuori",
+     "fonti": [
+      "cils",
+      "celi",
+      "certit"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Il Comitato Linguistico"
+      ],
+      [
+       "CELI",
+       "CIDIS"
+      ],
+      [
+       "CILS",
+       "Istituto Italiano Design"
+      ],
+      [
+       "CILS",
+       "Patronato Acli"
+      ],
+      [
+       "CELI",
+       "C.P.I.A. 1"
+      ],
+      [
+       "CILS",
+       "Cpia1"
+      ],
+      [
+       "CERT.IT",
+       "Accademia Lingua Italiana Assisi"
+      ],
+      [
+       "CILS",
+       "Accademia di Lingua Italiana di Assisi"
+      ],
+      [
+       "CELI",
+       "The Language Center"
+      ],
+      [
+       "CILS",
+       "Sede associata C.P.I.A 1 Perugia"
+      ]
+     ],
+     "paragrafi": [
+      "A Perugia città ci sono il Comitato Linguistico di largo Cacciatori delle Alpi, l'Istituto Italiano Design di via Alessi e il Patronato Acli di via Sicilia per il CILS, e il CIDIS di via della Viola per il CELI. Il CPIA 1 è a Ponte San Giovanni, in via Cestellini, e compare in due elenchi: CILS e CELI. Fuori dal capoluogo, ad Assisi l'Accademia Lingua Italiana è sede CILS e CERT.IT (l'ingresso delle aule d'esame è in via Santa Maria delle Rose 17), a Todi c'è un centro CELI e a Città di Castello una sede associata del CPIA per il CILS."
+     ]
+    },
+    {
+     "titolo": "Comitato Linguistico: modulo e corso di preparazione",
+     "fonti": [
+      "com",
+      "com_it"
+     ],
+     "paragrafi": [
+      "Il Comitato Linguistico pubblica sul sito il modulo d'iscrizione all'esame CILS, da scaricare, e organizza corsi di preparazione: per i livelli da A1 a B2 sono 25 lezioni in gruppi da 4 a 15 persone, al prezzo di 400 euro. Nel menu c'è anche un corso dedicato al CILS B1 Cittadinanza."
+     ]
+    },
+    {
+     "titolo": "I centri del CPIA 1 in provincia",
+     "fonti": [
+      "anag"
+     ],
+     "paragrafi": [
+      "Per i corsi di italiano, nell'anagrafe del Ministero il CPIA 1 Perugia ha centri territoriali a Città di Castello, Foligno, Spoleto, Todi e Gualdo Tadino, oltre alla sede di via Cestellini."
+     ]
+    },
+    {
+     "titolo": "Prefettura: al telefono due volte la settimana",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "L'ufficio cittadinanza della Prefettura risponde al telefono solo in due momenti: il mercoledì dalle 12,30 alle 13,30 e il giovedì dalle 9,30 alle 12,30, su due numeri diversi scritti sulla pagina. Per cambi di residenza o di stato di famiglia, documenti in più e chiarimenti c'è una PEC dedicata. Sul reddito la pagina dà due indicazioni precise: in un caso può essere considerato anche solo nei due anni prima della domanda, e si possono contare i redditi dei familiari conviventi."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "com",
+     "testo": "Number of lessons: 25 lessons"
+    },
+    {
+     "fonte": "com",
+     "testo": "Levels: A1-A2-B1-B2"
+    },
+    {
+     "fonte": "com",
+     "testo": "Number of students: min 4 – max 15"
+    },
+    {
+     "fonte": "com",
+     "testo": "Price: 400 euros"
+    },
+    {
+     "fonte": "com",
+     "testo": "CILS B1 CITIZENSHIP PREPARATION COURSES"
+    },
+    {
+     "fonte": "com_it",
+     "testo": "Clicca qui per scaricare il modulo di iscrizione esame CILS"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 1 PERUGIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP \"\"PIERMARINI\"\""
+    },
+    {
+     "fonte": "anag",
+     "testo": "FOLIGNO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP SPOLETO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP TODI"
+    },
+    {
+     "fonte": "anag",
+     "testo": "GUALDO TADINO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CITTA' DI CASTELLO"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Per comunicare alla Prefettura eventuali variazioni di residenza/stato di famiglia, per integrazioni documentali o per richieste di chiarimenti"
+    },
+    {
+     "fonte": "pref",
+     "testo": "il mercoledì dalle ore 12,30 alle 13,30 al n. 075 5682341"
+    },
+    {
+     "fonte": "pref",
+     "testo": "il giovedì dalle ore 9,30 alle ore 12,30 al n. 334 6907343"
+    },
+    {
+     "fonte": "pref",
+     "testo": "può essere considerata anche solo nei due anni precedenti la domanda"
+    },
+    {
+     "fonte": "pref",
+     "testo": "possono essere presi in considerazione i redditi dei componenti conviventi del nucleo familiare elencati all'articolo 433 del Codice Civile"
+    }
+   ]
+  },
+  "prato": {
+   "titolo": "Prato in pratica: quattro sedi tutte in città, il CPIA e gli appuntamenti in Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Prato, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/prato/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "pref2": {
+     "nome": "Prefettura di Prato, pagina collegata a «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/prato/novita-2024-notifica-dei-decreti-cittadinanza-tramite-piattaforma-notifiche-digitali",
+     "letta_il": "2026-12-14"
+    },
+    "cpia": {
+     "nome": "CPIA 1 Prato, «Percorsi di Alfabetizzazione e Apprendimento della Lingua Italiana (AALI)»",
+     "url": "https://www.cpiaprato.edu.it/indirizzo-di-studio/percorsi-di-alfabetizzazione-e-apprendimento-della-lingua-italiana-aali/",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "Una scuola in due elenchi, una sola sede CILS",
+     "fonti": [
+      "celi",
+      "plida",
+      "cils"
+     ],
+     "sedi": [
+      [
+       "CELI",
+       "La Bottega delle Lingue"
+      ],
+      [
+       "CELI",
+       "La Città Proibita"
+      ],
+      [
+       "PLIDA",
+       "IIEMC Città Proibita"
+      ],
+      [
+       "CILS",
+       "Associazione Cieli Aperti"
+      ]
+     ],
+     "n": {
+      "tutte": 4,
+      "CILS": 1
+     },
+     "tutte_in": "Prato",
+     "paragrafi": [
+      "Le quattro sedi della provincia sono tutte nel comune di Prato. La scuola La Città Proibita, in via dei Gobbi, è in due elenchi: CELI e PLIDA. L'altro centro CELI è La Bottega delle Lingue, in via Rinaldesca. Per il CILS c'è una sola sede, l'Associazione Cieli Aperti di via Marengo: chi sceglie il CILS a Prato non ha alternative in provincia, quindi conviene chiedere presto se la sessione che interessa viene organizzata."
+     ]
+    },
+    {
+     "titolo": "Il CPIA 1 Prato: corsi fino all'A2, non esami B1",
+     "fonti": [
+      "cpia",
+      "anag"
+     ],
+     "senza": [
+      "cpia"
+     ],
+     "paragrafi": [
+      "Il CPIA 1 Prato oggi non compare negli elenchi delle sedi d'esame di CILS, CELI, PLIDA e CERT.IT. Serve per il passo prima: i suoi percorsi di italiano durano 200 ore, divise tra livello A1 e livello A2, e alla fine la scuola rilascia l'attestazione di conoscenza della lingua italiana di livello A2. Chi non è andato a scuola nel suo Paese, o usa un alfabeto diverso da quello latino, può frequentare prima i moduli pre-A1. Ci si iscrive in segreteria, al front office oppure online, con documento d'identità, codice fiscale e permesso di soggiorno. Nell'anagrafe del Ministero la scuola ha due indirizzi a Prato: via San Silvestro e viale della Repubblica."
+     ]
+    },
+    {
+     "titolo": "Prefettura: appuntamenti solo online",
+     "fonti": [
+      "pref",
+      "pref2"
+     ],
+     "paragrafi": [
+      "Dall'8 giugno 2026 all'Ufficio Cittadinanza della Prefettura di Prato l'appuntamento si prende solo online, con il servizio di prenotazione indicato sulla pagina. I decreti di cittadinanza, dal 1° febbraio 2024, vengono notificati con la Piattaforma Notifiche Digitali: ricevi un avviso e poi leggi il decreto online. I rifugiati possono sostituire i documenti del Paese di origine con una dichiarazione sostitutiva dell'atto di notorietà."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "cpia",
+     "testo": "hanno una durata di 200 ore"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "viene rilasciata l’ Attestazione di conoscenza della lingua italiana di livello A2"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "possono frequentare moduli aggiuntivi di pre-A1"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "Iscriversi online allegando il documento di identità personale, codice fiscale ed il permesso di soggiorno."
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 1 PRATO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA S. SILVESTRO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIALE DELLA REPUBBLICA 9"
+    },
+    {
+     "fonte": "pref",
+     "testo": "a decorrere da lunedì 8 giugno 2026"
+    },
+    {
+     "fonte": "pref",
+     "testo": "di effettuare la prenotazione tramite il portale dedicato"
+    },
+    {
+     "fonte": "pref",
+     "testo": "I rifugiati politici, in luogo della documentazione indicata ai punti precedenti, potranno produrre dichiarazione sostitutiva dell'atto di notorietà"
+    },
+    {
+     "fonte": "pref2",
+     "testo": "A partire dal 1° febbraio 2024"
+    }
+   ]
+  },
+  "reggio-emilia": {
+   "titolo": "Reggio Emilia in pratica: tre esami allo stesso indirizzo, il CPIA e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "certit": {
+     "nome": "elenco ufficiale dei centri CERT.IT",
+     "da_sedi_json": "CERT.IT"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Reggio Emilia, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/reggio-emilia/cittadinanza",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "Viale dei Mille 2: CILS, CELI e CERT.IT",
+     "fonti": [
+      "cils",
+      "celi",
+      "certit"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Reggio Lingua"
+      ],
+      [
+       "CELI",
+       "Reggio Lingua"
+      ],
+      [
+       "CERT.IT",
+       "Reggio Lingua"
+      ],
+      [
+       "CILS",
+       "C.P.I.A. Reggio Sud"
+      ],
+      [
+       "CERT.IT",
+       "CPIA Reggio Nord"
+      ]
+     ],
+     "n": {
+      "tutte": 5
+     },
+     "paragrafi": [
+      "A Reggio Emilia tre esami su quattro si fanno allo stesso indirizzo: la scuola Reggio Lingua, in viale dei Mille 2, è negli elenchi CILS, CELI e CERT.IT. È comodo quando una data non va bene: nella stessa segreteria si può chiedere dell'esame di un altro ente. Le altre due sedi della provincia sono scuole pubbliche: il CPIA Reggio Sud, in via Verdi, per il CILS, e a Correggio il CPIA Reggio Nord, in via Conte Ippolito, per il CERT.IT."
+     ]
+    },
+    {
+     "titolo": "Dove il CPIA fa lezione",
+     "fonti": [
+      "anag"
+     ],
+     "paragrafi": [
+      "Nell'anagrafe del Ministero il CPIA ha la sede in via Verdi e un secondo punto in città, in via Turri. In provincia ha centri territoriali a Cavriago, Correggio, Scandiano, Luzzara e Castelnovo ne' Monti: sono i posti dove cominciare un corso di italiano senza venire a Reggio."
+     ]
+    },
+    {
+     "titolo": "Prefettura: due sportelli, uno al telefono e uno di persona",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "La Prefettura di Reggio Emilia ha due sportelli per la cittadinanza. Quello telefonico risponde il martedì e il giovedì dalle 11:30 alle 13; la pagina avvisa quando il servizio si ferma per manutenzione, come è successo l'8 ottobre 2026. Quello «di prima informazione» è di persona, in Prefettura, ma solo in alcune date pubblicate sulla pagina: guardale prima di andare. Chi scrive alla Prefettura deve indicare il numero della pratica e un indirizzo di posta ordinaria per la risposta. Tra gli avvisi ci sono anche i punti di ritiro SEND, utili quando arriva la notifica del decreto."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "anag",
+     "testo": "CPIA REGGIO EMILIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA VERDI 24"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA G. TURRI 69"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T. CAVRIAGO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T. CORREGGIO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T. SCANDIANO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T. LUZZARA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T. CASTELNOVO NE' MONTI"
+    },
+    {
+     "fonte": "pref",
+     "testo": "MARTEDI’ e GIOVEDI’ dalle 11:30 alle 13:00"
+    },
+    {
+     "fonte": "pref",
+     "testo": "08/10/2026"
+    },
+    {
+     "fonte": "pref",
+     "testo": "SPORTELLO “DI PRIMA INFORMAZIONE” presso gli sportelli della Prefettura nelle seguenti date"
+    },
+    {
+     "fonte": "pref",
+     "testo": "specificando numero della pratica (K10/"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Punti di ritiro SEND"
+    }
+   ]
+  },
+  "udine": {
+   "titolo": "Udine in pratica: sedi, un indirizzo da controllare, il PLIDA al Malignani e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Udine, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/udine/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "mal": {
+     "nome": "ISIS Malignani di Udine, servizio «Certificazioni»",
+     "url": "https://malignani.edu.it/servizio/certificazioni/",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "Chi fa quale esame a Udine",
+     "fonti": [
+      "celi",
+      "plida",
+      "cils",
+      "anag"
+     ],
+     "sedi": [
+      [
+       "CELI",
+       "Punto Lingue"
+      ],
+      [
+       "PLIDA",
+       "Punto Lingue"
+      ],
+      [
+       "PLIDA",
+       "Istituto Statale di Istruzione Superiore A. Malignani"
+      ],
+      [
+       "CILS",
+       "CPIA Udine"
+      ],
+      [
+       "CILS",
+       "Fondazione Casa Immacolata"
+      ],
+      [
+       "CILS",
+       "Cpia di Tolmezzo"
+      ]
+     ],
+     "n": {
+      "tutte": 6
+     },
+     "paragrafi": [
+      "A Udine la scuola Punto Lingue, in viale Tavagnacco 156, è in due elenchi: CELI e PLIDA. L'altro centro PLIDA è una scuola superiore statale, l'istituto Malignani di via Leonardo da Vinci. Il CILS si fa al CPIA e alla Fondazione Casa Immacolata di via Chisimaio; fuori città c'è solo la sede associata del CPIA a Tolmezzo. Per il CPIA controlla l'indirizzo prima di andare: l'elenco CILS scrive via Francesco di Toppo 69, l'anagrafe del Ministero scrive via Armando Diaz 60."
+     ]
+    },
+    {
+     "titolo": "PLIDA al Malignani: aperto anche agli esterni",
+     "fonti": [
+      "mal"
+     ],
+     "paragrafi": [
+      "Il Malignani scrive che le sue certificazioni, PLIDA compreso, si possono conseguire sia da studenti dell'istituto sia da esterni. Per iscriversi si compila la modulistica e si paga una quota che cambia secondo la certificazione; le iscrizioni si aprono in periodi diversi dell'anno, in base al calendario degli esami."
+     ]
+    },
+    {
+     "titolo": "I centri del CPIA in Friuli",
+     "fonti": [
+      "anag"
+     ],
+     "paragrafi": [
+      "Per i corsi di italiano, nell'anagrafe il CPIA 1 Udine ha centri territoriali anche a Cividale del Friuli, Codroipo, Gemona del Friuli, Palmanova, San Giorgio di Nogaro e Tolmezzo."
+     ]
+    },
+    {
+     "titolo": "Prefettura: una regola diversa sul certificato penale",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "La Prefettura di Udine chiede i certificati penali del Paese di origine anche a chi è nato in Italia o ci risiede da prima dei 14 anni. Altre Prefetture scrivono il contrario: se è il tuo caso, chiedi conferma all'ufficio prima di caricare i documenti. Ogni cambio di residenza o di stato di famiglia va comunicato all'ufficio. La domanda si può seguire anche dall'App IO. Per riavere un contributo pagato per errore c'è una procedura sulla pagina, ma sui tempi del rimborso la Prefettura non risponde."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "mal",
+     "testo": "sia per gli studenti interni che per esterni"
+    },
+    {
+     "fonte": "mal",
+     "testo": "delle lingue straniere (PLIDA)"
+    },
+    {
+     "fonte": "mal",
+     "testo": "richiede semplicemente la compilazione della modulistica e il pagamento di una quota, variabile in base alla certificazione scelta"
+    },
+    {
+     "fonte": "mal",
+     "testo": "Le iscrizioni vengono aperte in diversi periodi dell’anno"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA 1 UDINE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA ARMANDO DIAZ 60"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CENTRO TERR.LE PERM.TE CIVIDALE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CENTRO TERR.LE PERM.TE CODROIPO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CENTRO TERR.LE PERM. I.I.SUP. GEMONA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CENTRO TERR.LE PERM.TE PALMANOVA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CENTRO TERR.LE PERM.TE SAN GIORGIO DI N."
+    },
+    {
+     "fonte": "anag",
+     "testo": "CENTRO TERR.LE PERM.TE TOLMEZZO"
+    },
+    {
+     "fonte": "pref",
+     "testo": "anche per coloro che sono nati e risiedono in Italia da prima del 14° anno di età"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Qualunque variazione sulla residenza e/o stato di famiglia dovrà essere comunicato all'Ufficio"
+    },
+    {
+     "fonte": "pref",
+     "testo": "è possibile monitorare l'istanza di cittadinanza anche dall'App dei servizi pubblici IO"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Per poter procedere al rimborso del contributo di cittadinanza, erroneamente o indebitamente pagato"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Non si terrà conto di eventuali richieste inerenti i tempi di liquidazione"
+    }
+   ]
+  },
+  "venezia": {
+   "titolo": "Venezia in pratica: il CILS al CPIA, il test A2, le altre sedi e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Venezia, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/venezia/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "pref2": {
+     "nome": "Prefettura di Venezia, pagina collegata a «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/venezia/cittadinanza-italiana",
+     "letta_il": "2026-12-14"
+    },
+    "pref3": {
+     "nome": "Prefettura di Venezia, pagina collegata a «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/venezia/legalizzazione-documenti",
+     "letta_il": "2026-12-14"
+    },
+    "cpia": {
+     "nome": "CPIA di Venezia, «Esami CILS»",
+     "url": "https://www.cpiavenezia.edu.it/esami-cils/",
+     "letta_il": "2026-12-14"
+    },
+    "a2": {
+     "nome": "CPIA di Venezia, «Test A2 Prefettura»",
+     "url": "https://www.cpiavenezia.edu.it/test-a2-prefettura/",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "CILS al CPIA: tre livelli e scadenze anticipate",
+     "fonti": [
+      "cpia",
+      "cils"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "CPIA Venezia"
+      ]
+     ],
+     "paragrafi": [
+      "Il CPIA di Venezia fa solo tre esami CILS: B1 Cittadinanza, B1 standard e B2 standard. Avverte che le sue scadenze sono anticipate rispetto a quelle dell'Università di Siena, per dare tempo alla segreteria: non fidarti del termine nazionale. Il modulo si manda per email con la copia fronte e retro della carta d'identità, oppure del passaporto; patente e permesso di soggiorno non valgono. In alternativa si porta a mano nella sede del CPIA più vicina. Il bollettino della tassa arriva per email, a volte nella cartella spam. Chi non paga è considerato rinunciatario, e chi rinuncia dopo aver pagato non riceve indietro i soldi."
+     ]
+    },
+    {
+     "titolo": "Il test A2 con la Prefettura",
+     "fonti": [
+      "a2"
+     ],
+     "paragrafi": [
+      "Lo stesso CPIA svolge, con la Prefettura, il test A2 per il permesso di lungo periodo, nelle sedi di Venezia, Mestre e Marghera. Si prenota dal portale del Ministero con SPID o CIE, oppure tramite un patronato; la convocazione arriva per email entro 60 giorni. Il giorno del test ci si presenta alle 16 per l'identificazione, la prova comincia alle 17 e dura 60 minuti. Per questo test il CPIA non rilascia nessun attestato A2."
+     ]
+    },
+    {
+     "titolo": "Università, Dante e sedi in provincia",
+     "fonti": [
+      "cils",
+      "plida",
+      "anag"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Università Ca’ Foscari"
+      ],
+      [
+       "PLIDA",
+       "Venezia"
+      ],
+      [
+       "CILS",
+       "Università Popolare di Spinea"
+      ],
+      [
+       "CILS",
+       "Liceo Classico XXV Aprile"
+      ]
+     ],
+     "paragrafi": [
+      "Il CILS si fa anche all'università: la School for International Education di Ca' Foscari ha l'indirizzo a Dorsoduro. Il PLIDA è al comitato della Dante, in viale Sant'Elena. In provincia ci sono sedi CILS a Spinea e a Portogruaro. Per i corsi, nell'anagrafe del Ministero il CPIA ha centri territoriali a Mestre, Marghera e Venezia insulare, e poi a Dolo, Spinea, Chioggia e San Donà di Piave."
+     ]
+    },
+    {
+     "titolo": "Prefettura: residenza, certificati penali, legalizzazioni",
+     "fonti": [
+      "pref",
+      "pref2",
+      "pref3"
+     ],
+     "paragrafi": [
+      "Per la cittadinanza la Prefettura di Venezia chiede di comunicare all'ufficio ogni cambio di residenza, con la data. Chi dopo i 14 anni ha vissuto in altri Paesi oltre a quello di nascita deve presentare anche i certificati penali di quei Paesi. L'ufficio legalizzazioni riceve su prenotazione; patronati e agenzie soltanto il giovedì dalle 12 alle 13."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "cpia",
+     "testo": "si possono svolgere solo gli esami dei seguenti livelli"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "le date di scadenza sono anticipate rispetto all’Università di Siena"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "non è accettata la patente di guida o il permesso di soggiorno"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "Si può anche portare modulo d’iscrizione e copia documenti personalmente presso la sede Cpia più vicina"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "Il mancato pagamento della tassa d’iscrizione sarà considerato rinuncia a tutti gli effetti."
+    },
+    {
+     "fonte": "cpia",
+     "testo": "non comportano la restituzione di quanto pagato"
+    },
+    {
+     "fonte": "a2",
+     "testo": "presso le sedi di Venezia, Mestre e Marghera"
+    },
+    {
+     "fonte": "a2",
+     "testo": "convoca l’interessato via mail entro 60 giorni"
+    },
+    {
+     "fonte": "a2",
+     "testo": "Ci si deve presentare alle ore 16.00 per l’identificazione. L’esame inizia alle 17.00 e dura 60 minuti."
+    },
+    {
+     "fonte": "a2",
+     "testo": "I CPIA NON RILASCIANO ALCUN ATTESTATO A2 PER QUESTA TIPOLOGIA DI ESAME"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP MESTRE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP MARGHERA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP VENEZIA INSULARE"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP DI DOLO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP DI SPINEA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP DI CHIOGGIA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP SAN DONA"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Chi è stato residente in altri Paesi oltre quello di nascita dopo i 14 anni dovrà presentare anche i certificati penali di quei paesi esteri"
+    },
+    {
+     "fonte": "pref2",
+     "testo": "E' indispensabile comunicare all'Ufficio Cittadinanza ogni eventuale cambio di residenza, specificando la data di decorrenza"
+    },
+    {
+     "fonte": "pref3",
+     "testo": "il pubblico sarà ricevuto su prenotazione"
+    },
+    {
+     "fonte": "pref3",
+     "testo": "Le Agenzie di trattazione di pratiche amministrative/Caf/Patronati verranno ricevute UNICAMENTE il giovedì dalle ore 12,00 alle ore 13,00"
+    }
+   ]
+  },
+  "verona": {
+   "titolo": "Verona in pratica: dove si fa davvero il CILS del CPIA e cosa scrive la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Verona, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/verona/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "cpia": {
+     "nome": "CPIA di Verona, «Esami di certificazione linguistica»",
+     "url": "https://www.cpiaverona.edu.it/index.php?idpag=1930&idCategoriaServizio=3&idServizio=24",
+     "letta_il": "2026-11-20",
+     "da_cpia_json": "verona"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "CPIA: segreteria a San Bonifacio, prova a Borgo Trento",
+     "fonti": [
+      "cils",
+      "cpia"
+     ],
+     "sedi": [
+      [
+       "CILS",
+       "Cpia Verona, San Bonifacio"
+      ]
+     ],
+     "paragrafi": [
+      "Nell'elenco CILS il CPIA di Verona compare con la sede associata di San Bonifacio, in via Fiume. Sul suo sito la scuola distingue due cose: per gli esami CILS si contatta la segreteria di San Bonifacio, ma la prova si svolge a Verona, nella sede di Borgo Trento, in via Porta Catena 4. Quando ti iscrivi, chiedi alla segreteria dove presentarti il giorno dell'esame."
+     ]
+    },
+    {
+     "titolo": "Le sedi del CPIA, in città e in provincia",
+     "fonti": [
+      "anag"
+     ],
+     "paragrafi": [
+      "Via Porta Catena è anche la sede centrale del CPIA nell'anagrafe del Ministero. In città la scuola ha centri a Borgo Roma, Borgo Venezia e Veronetta; in provincia a San Bonifacio, Legnago, Villafranca di Verona, San Giovanni Lupatoto e Bardolino."
+     ]
+    },
+    {
+     "titolo": "Prefettura: tutto online, e per i problemi tecnici l'Help Desk",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "La Prefettura di Verona non convoca più allo sportello chi ha fatto domanda di cittadinanza: identificazione e controllo dei documenti non si fanno più di persona. Per i problemi tecnici bisogna rivolgersi all'Help Desk e non alla Prefettura. Chi è entrato in Italia prima dei 14 anni e ha la residenza legale senza interruzioni non deve presentare il certificato penale del Paese di origine. I dati anagrafici devono essere perfettamente uguali su tutti i documenti."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "cpia",
+     "testo": "Si accede al servizio contattando la Segreteria di San Bonifacio"
+    },
+    {
+     "fonte": "cpia",
+     "testo": "La sede di svolgimento degli esami CILS è Borgo Trento (Via Porta Catena, 4)."
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA DI PORTA CATENA N. 4"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. \"\"VR 1 BORGO ROMA\"\""
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. \"\"VR 3 BORGO VENEZIA\"\""
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. \"\"VR 4 VERONETTA\"\""
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. SAN BONIFACIO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. \"\"LEGNAGO\"\""
+    },
+    {
+     "fonte": "anag",
+     "testo": "C.T.P. VILLAFRANCA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "SAN GIOVANNI LUPATOTO"
+    },
+    {
+     "fonte": "anag",
+     "testo": "BARDOLINO"
+    },
+    {
+     "fonte": "pref",
+     "testo": "chi ha fatto domanda di cittadinanza non sarà più convocato allo sportello per l'identificazione e il controllo della documentazione"
+    },
+    {
+     "fonte": "pref",
+     "testo": "bisogna rivolgersi all'help desk, non alla Prefettura di Verona"
+    },
+    {
+     "fonte": "pref",
+     "testo": "siano perfettamente concordanti su tutti i documenti"
+    },
+    {
+     "fonte": "pref",
+     "testo": "Se sei entrato in Italia prima del 14° anno di età e se hai la residenza legale senza interruzioni sul territorio italiano non è necessario produrre il certificato penale"
+    }
+   ]
+  },
+  "vicenza": {
+   "titolo": "Vicenza in pratica: il PLIDA con le date del 2027, le sedi del CPIA e la Prefettura",
+   "fonti": {
+    "cils": {
+     "nome": "elenco ufficiale delle sedi CILS",
+     "da_sedi_json": "CILS"
+    },
+    "celi": {
+     "nome": "elenco ufficiale dei centri CELI",
+     "da_sedi_json": "CELI"
+    },
+    "plida": {
+     "nome": "elenco ufficiale dei centri PLIDA",
+     "da_sedi_json": "PLIDA"
+    },
+    "certit": {
+     "nome": "elenco ufficiale dei centri CERT.IT",
+     "da_sedi_json": "CERT.IT"
+    },
+    "anag": {
+     "nome": "anagrafe delle scuole statali del Ministero dell'Istruzione e del Merito (dati aperti, anno scolastico 2026/27)",
+     "url": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/?area=Scuole",
+     "file": "https://dati.istruzione.it/opendata/opendata/catalogo/elements1/leaf/SCUANAGRAFESTAT20262720260901.csv",
+     "letta_il": "2026-12-14"
+    },
+    "pref": {
+     "nome": "Prefettura di Vicenza, pagina «Cittadinanza»",
+     "url": "https://prefettura.interno.gov.it/it/prefetture/vicenza/cittadinanza",
+     "letta_il": "2026-12-14"
+    },
+    "inl": {
+     "nome": "inlingua Vicenza, «PLIDA»",
+     "url": "https://inlinguavicenza.it/corsi/esame-di-certificazione/plida/",
+     "letta_il": "2026-12-14"
+    }
+   },
+   "blocchi": [
+    {
+     "titolo": "PLIDA a inlingua Vicenza: date, posti, tempi dei risultati",
+     "fonti": [
+      "inl",
+      "plida"
+     ],
+     "sedi": [
+      [
+       "PLIDA",
+       "InLingua srl"
+      ]
+     ],
+     "n": {
+      "PLIDA": 1
+     },
+     "paragrafi": [
+      "inlingua Vicenza, in via Lanza 106, è l'unico centro PLIDA della provincia e pubblica il calendario delle sue sessioni. Accanto a ogni data d'esame c'è un secondo giorno, circa due settimane prima, con la nota «salvo esaurimento dei posti disponibili»: i posti possono finire, quindi non aspettare l'ultimo momento e chiedi alla scuola conferma della scadenza.",
+      {
+       "testo": "La prima sessione del 2027 è il 10 febbraio, e il giorno scritto accanto è il 27 gennaio.",
+       "fino_al": "2027-01-27"
+      },
+      "La scuola spiega anche i tempi: con il servizio standard i risultati arrivano in 60 giorni lavorativi, circa tre mesi; con la correzione prioritaria, che la Dante rende disponibile solo in alcune sessioni, in circa 30 giorni lavorativi."
+     ]
+    },
+    {
+     "titolo": "Il CPIA: una sede per il CELI, cinque per il CILS",
+     "fonti": [
+      "celi",
+      "cils",
+      "anag",
+      "certit"
+     ],
+     "sedi": [
+      [
+       "CELI",
+       "C.P.I.A.- Centro Provinciale Istruzione per Adulti"
+      ],
+      [
+       "CILS",
+       "CPIA Vicenza sede associata Vicenza Ovest"
+      ],
+      [
+       "CILS",
+       "Arzignano Cpia VI"
+      ],
+      [
+       "CILS",
+       "CPIA Vicenza sede associata di Bassano"
+      ],
+      [
+       "CILS",
+       "Sede Associata di Marostica"
+      ],
+      [
+       "CILS",
+       "CPIA Vicenza sede associata di Noventa"
+      ],
+      [
+       "CERT.IT",
+       "Paulon International School"
+      ]
+     ],
+     "paragrafi": [
+      "Il CPIA di Vicenza è in due elenchi, ma con sedi diverse: per il CELI la sede centrale di via Palemone, per il CILS le sedi associate di Vicenza Ovest (via Bellini), Bassano del Grappa, Marostica, Noventa Vicentina e Arzignano. Per Arzignano controlla l'indirizzo: l'elenco CILS scrive via Madonna dei Prati, l'anagrafe del Ministero via 4 Martiri. Nell'anagrafe c'è anche un centro del CPIA a Schio, che negli elenchi d'esame non compare. Il CERT.IT si fa alla Paulon International School, in via Calvi."
+     ]
+    },
+    {
+     "titolo": "Prefettura: telefono solo il martedì mattina",
+     "fonti": [
+      "pref"
+     ],
+     "paragrafi": [
+      "Per informazioni o appuntamenti l'ufficio cittadinanza della Prefettura di Vicenza chiede di scrivere alla sua email oppure di telefonare, ma il telefono risponde in un solo momento della settimana: il martedì dalle 9.30 alle 12."
+     ]
+    }
+   ],
+   "citazioni": [
+    {
+     "fonte": "inl",
+     "testo": "10 febbraio 2027"
+    },
+    {
+     "fonte": "inl",
+     "testo": "27 gennaio 2027*"
+    },
+    {
+     "fonte": "inl",
+     "testo": "* salvo esaurimento dei posti disponibili."
+    },
+    {
+     "fonte": "inl",
+     "testo": "Con il Servizio Standard i risultati sono disponibili in 60 giorni lavorativi (circa 3 mesi)."
+    },
+    {
+     "fonte": "inl",
+     "testo": "in circa 30 giorni lavorativi (6 settimane)"
+    },
+    {
+     "fonte": "inl",
+     "testo": "La Società Dante Alighieri stabilisce per quali sessioni d’esame è disponibile la Correzione Prioritaria."
+    },
+    {
+     "fonte": "inl",
+     "testo": "Via Lanza, 106"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CPIA DI VICENZA"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP DI ARZIGNANO (EX IC 2)"
+    },
+    {
+     "fonte": "anag",
+     "testo": "VIA 4 MARTIRI71"
+    },
+    {
+     "fonte": "anag",
+     "testo": "CTP DI SCHIO (EX IC 3)"
+    },
+    {
+     "fonte": "pref",
+     "testo": "nella sola giornata di Martedì, dalle ore 09.30 alle ore 12.00"
+    }
+   ]
+  }
+ }
+}

@@ -333,6 +333,16 @@ def controlla():
         t = testo_vivo(naz["fonti"][c["fonte"]]["url"], cache)
         if t is None or normalizza(c["testo"]) not in t:
             errori.append(f"nazionale/{c['fonte']}: frase non trovata: «{c['testo']}»")
+    # 14/12/2026: Prefetture che scrivono che la pratica la tratta un'altra Prefettura (pagine città: Monza e della Brianza → Milano)
+    for slug, a in locali.get("istruttoria_altrove", {}).items():
+        tv = testo_vivo(a["url"], cache)
+        if tv is None:
+            errori.append(f"istruttoria_altrove/{slug}: pagina non raggiungibile {a['url']}")
+            continue
+        for c in a["citazioni"]:
+            frasi += 1
+            if normalizza(c) not in tv:
+                errori.append(f"istruttoria_altrove/{slug}: frase non trovata in {a['url']}: «{c}»")
     for slug, p in locali["prefetture"].items():
         base = f"{BASE}/it/prefetture/{slug}/cittadinanza"
         for punto in p.get("punti", []) + p.get("contatti", []):

@@ -2,9 +2,6 @@
  "_nota": "Scritto da genera.py (soglia_parole_proprie): pagine in indice sotto la soglia di parole proprie, senza script AdSense e senza link di affiliazione, con la loro misura; pagine con somiglianza da soglia_somiglianza in su (o tolte a mano, con il motivo), senza script AdSense. verifica.py rifà la misura e la confronta. Non modificare a mano.",
  "soglia_parole_proprie": 200,
  "pagine": {
-  "citta/macerata/index.html": 177,
-  "citta/prato/index.html": 182,
-  "citta/venezia/index.html": 198,
   "en/celi/index.html": 187,
   "en/cils/index.html": 181
  },
