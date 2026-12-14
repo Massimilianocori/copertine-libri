@@ -2,8 +2,8 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-05",
-"ec987d0a25240d9ec414"
+"2026-12-14",
+"26d9674ea7d263a81ffa"
 ],
 "about/": [
 "2026-12-05",
@@ -722,8 +722,8 @@
 "044f43f7dacd10f9f389"
 ],
 "moved-to/filipinos/uk/": [
-"2026-11-27",
-"1b41036b179049147f5d"
+"2026-12-14",
+"1a1976c06b95f5d2b4ea"
 ],
 "moved-to/ghanaians/": [
 "2026-12-04",
@@ -858,8 +858,8 @@
 "77af7e880fee44cab339"
 ],
 "moved-to/pakistanis/uk/": [
-"2026-11-27",
-"9ca437ef5ef366a48528"
+"2026-12-14",
+"731e267f2432a68db2fc"
 ],
 "moved-to/south-africans/": [
 "2026-12-04",
@@ -906,8 +906,8 @@
 "29d1149dfe1019a5b809"
 ],
 "moved-to/turkish/uk/": [
-"2026-12-04",
-"80579a10c90bae9cdc69"
+"2026-12-14",
+"e19c4038420b96baafed"
 ],
 "moved-to/vietnamese/": [
 "2026-12-04",
@@ -1326,184 +1326,184 @@
 "d6ce5dd73883e1509b05"
 ],
 "uk-english-test/": [
-"2026-12-05",
-"6d95b58c7d0efc07f7e3"
+"2026-12-14",
+"7747cdc16549d5227fe5"
 ],
 "uk-english-test/a1-english-test-spouse-visa/": [
-"2026-12-04",
-"8fedc410e190333e851c"
+"2026-12-14",
+"088dd0dae8842ab48914"
 ],
 "uk-english-test/albania/": [
-"2026-12-05",
-"4425fb11c8b7742a6a14"
+"2026-12-14",
+"ab35fb79e67d085e1efb"
 ],
 "uk-english-test/b1-english-test-citizenship/": [
-"2026-12-04",
-"21b796597aa3f898e5fe"
+"2026-12-14",
+"a88319df8bb473368029"
 ],
 "uk-english-test/b2-english-test-ilr/": [
-"2026-12-04",
-"7207890f2c192cc1578f"
+"2026-12-14",
+"d45a1df2a972cd8481b2"
 ],
 "uk-english-test/bangladesh/": [
-"2026-12-05",
-"772c0fbd2b39995dafaa"
+"2026-12-14",
+"4b14709354d45eb0e905"
 ],
 "uk-english-test/birmingham/": [
-"2026-12-05",
-"33ed3d7848696f6dd28a"
+"2026-12-14",
+"1000f1080b27de07b764"
 ],
 "uk-english-test/brazil/": [
-"2026-12-05",
-"06530cbc4d277fabd689"
+"2026-12-14",
+"6dcbeabb22001cfa814e"
 ],
 "uk-english-test/bristol/": [
-"2026-12-05",
-"7272a3097444531c64f0"
+"2026-12-14",
+"eb67e4fafe6601213c55"
 ],
 "uk-english-test/cambridge/": [
-"2026-12-05",
-"390b1411188fd4fb3853"
+"2026-12-14",
+"e33957aa940d074bea2b"
 ],
 "uk-english-test/china/": [
-"2026-12-05",
-"f12333c12f9eab803dbb"
+"2026-12-14",
+"72ab817ca13517787e6b"
 ],
 "uk-english-test/colombia/": [
-"2026-12-05",
-"eac934d12b1bd164a4f0"
+"2026-12-14",
+"abec79a30eda693f6dd4"
 ],
 "uk-english-test/cyprus-south/": [
-"2026-12-05",
-"ab5e2aa26645c8804e79"
+"2026-12-14",
+"2c5a28ece77fb6813c4e"
 ],
 "uk-english-test/egypt/": [
-"2026-12-05",
-"7275a011599bd461acb4"
+"2026-12-14",
+"f641329c8396c9e95a01"
 ],
 "uk-english-test/georgia/": [
-"2026-12-05",
-"5c10c65447808ec79eca"
+"2026-12-14",
+"e518279cb2f521c9766c"
 ],
 "uk-english-test/india/": [
-"2026-12-05",
-"ad70befe8f98723658a1"
+"2026-12-14",
+"3cd50314cc6e048bf6de"
 ],
 "uk-english-test/indonesia/": [
-"2026-12-05",
-"466bd9a335e4dd4f67f4"
+"2026-12-14",
+"bd3614b136d6f3e6052e"
 ],
 "uk-english-test/iran/": [
-"2026-12-05",
-"c66ecc08e5e85e1d3327"
+"2026-12-14",
+"3515b2c89eea0d5d38ef"
 ],
 "uk-english-test/iraq/": [
-"2026-12-05",
-"13f50539dbbc2f9a86d9"
+"2026-12-14",
+"f439094c6896f63158e0"
 ],
 "uk-english-test/israel/": [
-"2026-12-05",
-"bc9a20a4b1271543ef4f"
+"2026-12-14",
+"4da19a4c51401b9f4ad8"
 ],
 "uk-english-test/jordan/": [
-"2026-12-05",
-"65792c9e69f836c77397"
+"2026-12-14",
+"1c6428833b3c47928563"
 ],
 "uk-english-test/kuwait/": [
-"2026-12-05",
-"2b939a9a575fecd0aab2"
+"2026-12-14",
+"8b36d17efec1b16a1f53"
 ],
 "uk-english-test/london/": [
-"2026-12-05",
-"b1f07a2f52c5f46ca1ae"
+"2026-12-14",
+"cb864bc454792c939643"
 ],
 "uk-english-test/maidstone/": [
-"2026-12-05",
-"39ba7ee12b6045e352f1"
+"2026-12-14",
+"2870a303e7769b97a18c"
 ],
 "uk-english-test/malaysia/": [
-"2026-12-05",
-"c946eac3c84adf73a4a1"
+"2026-12-14",
+"21248e7bebffdf4e4f5a"
 ],
 "uk-english-test/mexico/": [
-"2026-12-05",
-"074c1f8eee818fb78b49"
+"2026-12-14",
+"0372801c32b23cc9cab7"
 ],
 "uk-english-test/milton-keynes/": [
-"2026-12-05",
-"af9c6cd65127a9e78418"
+"2026-12-14",
+"92d83ea1c376c40bed47"
 ],
 "uk-english-test/morocco/": [
-"2026-12-05",
-"d09d42b959d5958b0ea9"
+"2026-12-14",
+"a82202fc57032090e35d"
 ],
 "uk-english-test/nepal/": [
-"2026-12-05",
-"f21f15cf90d7b91ecd96"
+"2026-12-14",
+"2e5c129074a229685a05"
 ],
 "uk-english-test/nigeria/": [
-"2026-12-05",
-"e00f1c626d013dcba437"
+"2026-12-14",
+"8170837d28fac6bfce51"
 ],
 "uk-english-test/oxford/": [
-"2026-12-05",
-"b8d45b1d91887465b0b8"
+"2026-12-14",
+"e2fbefec7533fa4047b4"
 ],
 "uk-english-test/pakistan/": [
-"2026-12-05",
-"91a053c396df573f8ca2"
+"2026-12-14",
+"db89e770cbc4c369a043"
 ],
 "uk-english-test/philippines/": [
-"2026-12-05",
-"44b9f47dabacefa82497"
+"2026-12-14",
+"059a567edfaff78ba9ac"
 ],
 "uk-english-test/qatar/": [
-"2026-12-05",
-"0289be8d55460c921211"
+"2026-12-14",
+"7a4f30fadf0c521fce4d"
 ],
 "uk-english-test/saudi-arabia/": [
-"2026-12-05",
-"71a477cf4e72f40650af"
+"2026-12-14",
+"b1c7a929328c178d9efb"
 ],
 "uk-english-test/south-africa/": [
-"2026-12-05",
-"c89f87955d6c7233cb28"
+"2026-12-14",
+"23d65422083294fe5b20"
 ],
 "uk-english-test/sri-lanka/": [
-"2026-12-05",
-"dc55c0bf82f6aabeddde"
+"2026-12-14",
+"cf951dc56defddb4c23f"
 ],
 "uk-english-test/taiwan/": [
-"2026-12-05",
-"ad5eb891894c7c913732"
+"2026-12-14",
+"c8c6a83b0001373f47b4"
 ],
 "uk-english-test/tajikistan/": [
-"2026-12-05",
-"2fa462af71edae760c7a"
+"2026-12-14",
+"ffaf39ef44ed3651090f"
 ],
 "uk-english-test/thailand/": [
-"2026-12-05",
-"ce05b878e3219a7719cb"
+"2026-12-14",
+"2e896a125575f09551ea"
 ],
 "uk-english-test/tunisia/": [
-"2026-12-05",
-"127ca4172b039c947a53"
+"2026-12-14",
+"20d76bab6e31133d4dbf"
 ],
 "uk-english-test/turkey/": [
-"2026-12-05",
-"67ec85d3d22e25a1cdde"
+"2026-12-14",
+"96e838dcf105413617b6"
 ],
 "uk-english-test/united-arab-emirates/": [
-"2026-12-05",
-"c8331261994465efca98"
+"2026-12-14",
+"cee30ab7dd1a553d4f2c"
 ],
 "uk-english-test/vietnam/": [
-"2026-12-05",
-"73867012c78f3aaab236"
+"2026-12-14",
+"073a94fcdb64810df7d3"
 ],
 "uk-english-test/wolverhampton/": [
-"2026-12-05",
-"3e84f09e63c7882d9df9"
+"2026-12-14",
+"7545a45cd7228145c099"
 ],
 "uk-graduate-visa/": [
 "2026-10-30",
