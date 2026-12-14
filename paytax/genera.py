@@ -27,6 +27,7 @@ sys.path.append(str(RADICE.parent / "studio-business" / "strumenti"))
 import monetizzazione as MON  # noqa: E402
 import festivi as PH  # noqa: E402
 import lavoro as FW  # noqa: E402
+import paga as PG  # noqa: E402
 import lsl as LSL  # noqa: E402
 import motore  # noqa: E402
 import stile  # noqa: E402
@@ -67,6 +68,10 @@ MODIFICATE_IL.update({f"{s}/": _OGGI_PH for s in PH.ORDINE})
 # 13/12/2026: pagine /redundancy-pay/, /annual-leave-loading/, /casual-loading/ (Fair Work Act e sei modern award); collegamenti nuovi
 # nella home, negli indici long service leave e public holidays, in how-we-check
 MODIFICATE_IL.update({u: _OGGI_PH for u in FW.PERCORSI})
+# 14/12/2026: pagine /minimum-wage/ e /parental-leave-pay/ (business.gov.au, Fair Work Act, Paid Parental Leave Act); collegamenti nuovi nella
+# home, nella pagina casual loading e in how-we-check
+_OGGI_PG = "2026-12-14"
+MODIFICATE_IL.update({u: _OGGI_PG for u in PG.PERCORSI + ("", "how-we-check/", "casual-loading/")})
 
 
 def carica(nome):
@@ -217,7 +222,7 @@ MENU = [("calculator/", "Calculator"), ("#stati", "States"), ("interstate-wages/
 # del telefono, nel piè di pagina e nella griglia delle guide.
 MENU_M = [("calculator/", "Calculator"), ("interstate-wages/", "Interstate wages"), ("due-dates/", "Due dates"), ("payday-super/", "Payday Super"),
           ("public-holidays/", "Public holidays"), ("redundancy-pay/", "Redundancy pay"), ("annual-leave-loading/", "Annual leave loading"),
-          ("casual-loading/", "Casual loading")]
+          ("casual-loading/", "Casual loading"), ("minimum-wage/", "Minimum wage"), ("parental-leave-pay/", "Parental Leave Pay")]
 DISCLAIMER = ("<strong>General information, not tax advice.</strong> Figures and formulas are taken from the official revenue office pages and legislation "
               "linked on each page. Payroll tax depends on facts this site cannot check (what counts as wages, exemptions, grouping, contractors). "
               "Confirm your liability with the revenue office of each state where you pay wages, or with a registered tax agent.")
@@ -253,7 +258,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     corpo_tr = corpo + MON.riga_trasparenza(corpo, "en")
     # le pagine delle festività hanno il loro avviso (PH.AVVISO): quello sul payroll tax lì non c'entra
-    avviso_piede = "" if percorso.startswith("public-holidays/") or percorso in FW.PERCORSI else f'<p class="disclaimer">{DISCLAIMER}</p>'
+    avviso_piede = "" if percorso.startswith("public-holidays/") or percorso in FW.PERCORSI + PG.PERCORSI else f'<p class="disclaimer">{DISCLAIMER}</p>'
     adsense = MON.script_adsense(SITO_ID, indicizza and percorso not in SENZA_PUBBLICITA)
     stati_piede = "".join(f'<li><a href="/{s}/">{h(J[s]["nome"])}</a></li>' for s in ORDINE)
     guide_piede = "".join(f'<li><a href="/{u}">{h(t)}</a></li>' for u, t in [
@@ -261,7 +266,8 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
         ("regional-rates/", "Regional rates"), ("thresholds-history/", "Thresholds history"), ("due-dates/", "Due dates"),
         ("what-changed-2026-27/", "What changed in 2026-27"), ("payday-super/", "Payday Super"), ("super-guarantee-rate/", "Super guarantee rate"),
         ("long-service-leave/", "Long service leave"), ("public-holidays/", "Public holidays"), ("redundancy-pay/", "Redundancy pay"),
-        ("annual-leave-loading/", "Annual leave loading"), ("casual-loading/", "Casual loading"), ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
+        ("annual-leave-loading/", "Annual leave loading"), ("casual-loading/", "Casual loading"), ("minimum-wage/", "Minimum wage"), ("parental-leave-pay/", "Parental Leave Pay"),
+        ("over-the-threshold/", "Registration"), ("about/", "About"), ("how-we-check/", "How we check"), ("contact/", "Contact"), ("privacy/", "Privacy")])
     testo = f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -570,6 +576,8 @@ GUIDE = [("calculator/", "Multi-state calculator", "All 8 jurisdictions at once,
          ("redundancy-pay/", "Redundancy pay", "The Fair Work Act table by years of service, who is excluded, notice, and a calculator"),
          ("annual-leave-loading/", "Annual leave loading", "What the Act requires, the loading clause in five modern awards, and a calculator"),
          ("casual-loading/", "Casual loading", "The loading in six modern awards, who is a casual, and the employee choice rules"),
+         ("minimum-wage/", "Minimum wage", "The national minimum wage from 1 July 2026 per hour and per week, who it covers, and a calculator"),
+         ("parental-leave-pay/", "Parental Leave Pay", "Days and weeks from 1 July 2026, the daily rate, the income test, super, and the employer's role"),
          ("over-the-threshold/", "Payroll tax registration", "When to register once you pass the threshold, state by state")]
 
 
@@ -844,6 +852,10 @@ RICERCHE_PAGINA = {
     "redundancy-pay/": ["redundancy pay", "redundancy payments", "redundancy payment table australia"],
     "annual-leave-loading/": ["annual leave loading", "what is annual leave loading", "who is entitled to annual leave loading"],
     "casual-loading/": ["casual loading", "what is casual loading"],
+    # 14/12/2026 (dati/volumi-2026-12-14.json, misura della sessione principale del 13-14/12): minimum wage australia 60.500,
+    # what is minimum wage in australia 9.900, parental leave pay / parental leave payment 18.100, maternity leave pay australia 6.600.
+    "minimum-wage/": ["minimum wage australia", "what is minimum wage in australia"],
+    "parental-leave-pay/": ["parental leave pay", "parental leave payment", "maternity leave pay australia"],
 }
 
 
@@ -953,6 +965,9 @@ def home():
     corpo += ('<h2>Redundancy pay, leave loading and casual loading</h2><div class="testo"><p>Three payroll questions with a federal answer, set out from the Fair Work Act 2009 and the modern awards we could read: '
               'the <a href="/redundancy-pay/">redundancy pay table and notice of termination</a>, with a calculator and the small business rules; '
               '<a href="/annual-leave-loading/">annual leave loading</a>, which the Act itself does not require; and <a href="/casual-loading/">casual loading</a>, with the definition of a casual employee.</p></div>')
+    corpo += ('<h2>Minimum wage and Parental Leave Pay</h2><div class="testo"><p>Two figures that move every 1 July, read on the Australian Government\'s website for businesses and in the legislation: '
+              'the <a href="/minimum-wage/">national minimum wage</a> per hour and per week, with who it covers and a pay calculator; and the government\'s '
+              '<a href="/parental-leave-pay/">Parental Leave Pay</a>, with the number of days, the daily amount tied to the minimum wage, and what an employer has to do when the payment goes through payroll.</p></div>')
     corpo += '<h2>Guides</h2>' + griglia_guide()
     faq_html, faq_ld = faq_blocco("home", rim)
     corpo += faq_html + rim.elenco()
@@ -2008,6 +2023,154 @@ def fw_casual():
               "Casual loading: common questions", h(FW.LEGGE) + " and six modern awards", icona="doc")
 
 
+# ---------------------------------------------------------------- national minimum wage, Parental Leave Pay (14/12/2026)
+# Testi e calcoli in paga.py, cifre in dati/paga.json (scritto da raccolta/paga.py), fonti mw_* e plp_* in dati/fonti.json. Le due cifre della
+# paga vengono da business.gov.au (il national minimum wage order della Fair Work Commission non si legge: 403); giorni, prove e doveri del
+# datore dal Paid Parental Leave Act. verifica.py (6f) rilegge ogni cifra nella frase della fonte e confronta i due calcolatori JS con Python.
+def pg_letto(fid="mw_bga_pay"):
+    return data_lunga(ESITI[fid]["letto_il"])
+
+
+def pg_tabella_nmw(rim):
+    n = PG.NMW
+    righe = (f'<tr><td>Per hour</td><td class="n">{PG.CIFRE["ora"]}</td><td>business.gov.au, news item of 9 June 2026 and employees\' pay page{rim.ref(["mw_bga_news", "mw_bga_pay"])}</td></tr>'
+             f'<tr><td>Per {n["ore_settimana"]}-hour week</td><td class="n">{PG.CIFRE["sett"]}</td><td>business.gov.au, employees\' pay page{rim.ref(["mw_bga_pay"])}</td></tr>'
+             f'<tr><td>In operation from</td><td class="n">{h(PG.CIFRE["dal"])}</td><td>business.gov.au; Fair Work Act 2009, section 287{rim.ref(["mw_bga_news", "mw_act"])}</td></tr>'
+             f'<tr><td>Applies to each employee from</td><td class="n">first full pay period starting on or after {h(PG.CIFRE["dal"])}</td><td>business.gov.au; Fair Work Act 2009, section 287{rim.ref(["mw_bga_news", "mw_act"])}</td></tr>'
+             f'<tr><td>Next order comes into operation</td><td class="n" data-nostro>{h(PG.data_inglese(PG.prossimo_cambio()))}</td><td data-nostro>our reading of section 287; amount not yet decided</td></tr>')
+    return ('<div class="tab"><table class="dati" data-pg-nmw><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">'
+            f'National minimum wage as published by business.gov.au, read on {pg_letto()}. The order of the Fair Work Commission was not read.</caption>'
+            f'<thead><tr><th scope="col">National minimum wage</th><th scope="col" class="n">Figure</th><th scope="col">Where we read it</th></tr></thead><tbody>{righe}</tbody></table></div>')
+
+
+def pg_nato(r):
+    if r["da"] is None:
+        return f"before {PG.data_inglese(r['prima_del'])}"
+    if r["a"] is None:
+        return f"on or after {PG.data_inglese(r['da'])}"
+    return f"between {PG.data_inglese(r['da'])} and {PG.data_inglese(r['a'])}"
+
+
+def pg_tabella_giorni(rim):
+    righe = "".join(
+        f'<tr><td data-l="Child born">{h(pg_nato(r))}</td><td class="n" data-l="Maximum days">{r["giorni"]}</td><td class="n" data-l="Limit with a partner">{r["giorni_con_partner"]}</td>'
+        f'<td class="n" data-l="Reserved (ours)" data-nostro>{r["giorni"] - r["giorni_con_partner"]}</td><td class="n" data-l="Weeks of 5 days (ours)" data-nostro>{FW.num(r["giorni"] / PG.GIORNI_SETTIMANA)}</td></tr>'
+        for r in PG.PLP["tabella"])
+    return ('<div class="tab"><table class="dati stack" data-pg-giorni><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">'
+            f'{h(PG.LEGGE_PPL)}, section 31ABA, read on {pg_letto("plp_act")}.{rim.ref(["plp_act"])} The first two columns of figures are the Act’s; the last two are our arithmetic: '
+            'the difference between them, and the maximum divided by five week days.</caption>'
+            '<thead><tr><th scope="col">Child born</th><th scope="col" class="n">Maximum flexible PPL days</th><th scope="col" class="n">Limit for a claimant with a partner</th>'
+            f'<th scope="col" class="n">Reserved for another claimant</th><th scope="col" class="n">Weeks of five days</th></tr></thead><tbody>{righe}</tbody></table></div>')
+
+
+def pg_calc_minima():
+    i = PG.INIZIO_MW
+    return f"""<section class="card calc" id="calculator" aria-labelledby="fw-calc-h">
+<div class="calc-h"><h2 id="fw-calc-h">{ico("calc")}Minimum wage calculator</h2><span class="pill">from {h(PG.CIFRE["dal"])}</span></div>
+<form data-pg-mw class="calc-g" novalidate>
+<div class="calc-in">
+<div class="calc-2">
+<label>Hours a week<input type="number" name="ore" value="{FW.num(i["ore"])}" min="0" max="168" step="0.25" inputmode="decimal"></label>
+<label>Base hourly rate ($)<input type="number" name="orario" value="{i["orario"]}" min="0" step="0.01" inputmode="decimal"></label>
+</div>
+<div class="calc-2" style="grid-template-columns:1fr"><label>Casual loading (%), if any<input type="number" name="pct" value="{FW.num(i["pct"])}" min="0" max="200" step="0.1" inputmode="decimal"></label></div>
+<p class="small">The hourly rate starts at the national minimum wage published by business.gov.au. Change it to an award rate to work out a week at that rate. The loading starts at 0: we could not read the percentage in the national minimum wage order; the six modern awards we read use {PG.LOADING_AWARD}%. At {FW.num(i["ore"])} hours and the national minimum wage with no loading the result is the published weekly figure; any other hours are hourly rate × hours.</p>
+</div>
+<div class="calc-out"><div data-fw-out id="fw-risultato" aria-live="polite">{PG.html_minima(i["orario"], i["ore"], i["pct"])}</div></div>
+</form>
+<div class="calc-f">Hourly rate × hours for one week, and that week × {PG.SETTIMANE_ANNO}. It does not know which award covers the job, and it does not work out penalty rates, overtime, allowances, tax or super.</div>
+<script type="application/json" id="pg-mw-dati">{json.dumps(PG.DATI_JS_MW, ensure_ascii=False)}</script>
+<script>{PG.JS_MINIMA}</script>
+</section>"""
+
+
+def pg_calc_plp():
+    i = PG.INIZIO_PLP
+    return f"""<section class="card calc" id="calculator" aria-labelledby="fw-calc-h">
+<div class="calc-h"><h2 id="fw-calc-h">{ico("calc")}Parental Leave Pay calculator</h2><span class="pill">child born from {h(PG.CIFRE["dal"])}</span></div>
+<form data-pg-plp class="calc-g" novalidate>
+<div class="calc-in">
+<div class="calc-2">
+<label>Weeks of Parental Leave Pay<input type="number" name="settimane" value="{FW.num(i["settimane"])}" min="0" max="{PG.PLP["settimane"]}" step="0.2" inputmode="decimal"></label>
+<label>National minimum wage per hour ($)<input type="number" name="orario" value="{i["orario"]}" min="0" step="0.01" inputmode="decimal"></label>
+</div>
+<p class="small">A week here is five payable days, so 0.2 of a week is one day; the weeks entered are rounded to the nearest whole day, and the maximum is {PG.PLP["settimane"]} weeks, {PG.PLP["giorni"]} days. A parent with a partner can claim up to {PG.PLP["giorni_con_partner"]} of them, which is {FW.num(PG.PLP["giorni_con_partner"] / PG.GIORNI_SETTIMANA)} weeks. The hourly figure is the one published by business.gov.au; change it when a new national minimum wage starts.</p>
+</div>
+<div class="calc-out"><div data-fw-out id="fw-risultato" aria-live="polite">{PG.html_plp(i["settimane"], i["orario"])}</div></div>
+</form>
+<div class="calc-f">Days × {FW.num(PG.PLP["ore_giorno"])} hours × the hourly national minimum wage, as section 65 of the Act sets the daily amount. Our arithmetic, before tax: it does not test eligibility, and the government's own figure may differ by up to about 50 cents over {PG.PLP["giorni"]} days, depending on how the daily amount is rounded.</div>
+<script type="application/json" id="pg-plp-dati">{json.dumps(PG.DATI_JS_PLP, ensure_ascii=False)}</script>
+<script>{PG.JS_PLP}</script>
+</section>"""
+
+
+def pg_pagina(chiave, percorso, eyebrow, briciola, calcolatore, dopo, sostituzioni, faq_titolo, fonte_riga, letto, icona="doc"):
+    """Scheletro delle due pagine, come fw_pagina: risposta, sezioni (le righe {…} sono tabelle), calcolatore dopo la sezione «dopo», avviso, FAQ, fonti."""
+    rim = Rimandi()
+    T = PG.PAGINE[chiave]
+    cifre = dict(PG.CIFRE, letto=letto)
+
+    def riempi(x):
+        for k, v in sostituzioni.items():
+            if "{" + k + "}" in x:
+                x = x.replace("{" + k + "}", v(rim))
+        for k, v in cifre.items():
+            x = x.replace("{" + k + "}", h(v))
+        return x
+    corpo = (f'<div class="testo pull card" style="margin-bottom:8px">{rim.t(riempi(T["risposta"]))}'
+             f'<p class="small">Source: {fonte_riga}, read on {letto}. Figures before tax. We could not read the national minimum wage order or the Services Australia pages, as explained below.</p></div>')
+    for id_, tit, par in T["sezioni"]:
+        corpo += f'<h2 id="{id_}">{h(tit)}</h2><div class="testo">'
+        for p_ in par:
+            if p_.startswith("{") and p_.endswith("}"):
+                corpo += "</div>" + sostituzioni[p_[1:-1]](rim) + '<div class="testo">'
+            else:
+                corpo += f"<p>{rim.t(riempi(p_))}</p>"
+        corpo += "</div>"
+        if id_ == dopo:
+            corpo += calcolatore + AD
+    corpo = corpo.replace('<div class="testo"></div>', "")
+    corpo += f'<div class="nota">{ico("alert")}<p>{PG.AVVISO}</p></div>'
+    faq_html, faq_ld = faq_blocco(chiave, rim, faq_titolo)
+    corpo += faq_html
+    altre = [(u, t_, d) for u, t_, d in GUIDE if u in PG.PERCORSI + ("casual-loading/", "super-guarantee-rate/", "payday-super/") and u != percorso]
+    corpo += ('<h2 id="related">Related pages</h2><ul class="griglia">' + "".join(f'<li><a href="/{u}">{h(t_)}<small>{h(d)}</small></a></li>' for u, t_, d in altre) + "</ul>")
+    corpo += '<h2>Guides</h2>' + griglia_guide(percorso) + rim.elenco(lavoro=True)
+    testata = banda(eyebrow, T["h1"], h(T["sub"]), corta=True, icona=icona)
+    pagina(percorso, T["titolo"], T["descrizione"], corpo, testata, briciole=[("Home", ""), (briciola, percorso)], jsonld=[faq_ld] if faq_ld else None)
+
+
+def pg_minima():
+    n = PG.NMW
+    ora, ore = FW.cent(n["orario"]), n["ore_settimana"]
+    prodotto = FW.tondo(ora * ore)
+    diff = FW.cent(n["settimanale"]) - prodotto
+    confronto = (f'{ore} hours at {FW.soldi(ora)} come to {FW.soldi(prodotto)}, which is {diff} cents less than the published {FW.soldi(FW.cent(n["settimanale"]))}; '
+                 f'{FW.soldi(FW.cent(n["settimanale"]))} ÷ {ore} = ${n["settimanale"] / ore:.4f}, which rounds to {FW.soldi(ora)} (our arithmetic).')
+    r = PG.paga_minima(n["orario"], 1, PG.LOADING_AWARD)
+    esempio = f'For example, {FW.soldi(ora)} plus {PG.LOADING_AWARD}% is {FW.soldi(r["orario"])} an hour (our arithmetic).'
+    prossimo = (f'On that timetable the order after the present one comes into operation on {PG.data_inglese(PG.prossimo_cambio())} '
+                '(our reading of the section, not an announced date).')
+    pg_pagina("minimum-wage", "minimum-wage/", "Minimum wage · national minimum wage", "Minimum wage", pg_calc_minima(), "rate",
+              {"tabella_nmw": pg_tabella_nmw, "confronto": lambda rim: confronto, "esempio_casual": lambda rim: esempio, "prossimo": lambda rim: prossimo},
+              "Minimum wage in Australia: common questions", "business.gov.au (Australian Government) and the " + h(PG.LEGGE_FW), pg_letto(), icona="scale")
+
+
+def pg_parentale():
+    r = PG.plp(PG.PLP["settimane"], PG.NMW["orario"])
+    ora = FW.cent(PG.NMW["orario"])
+    millesimi = ora * PG.DATI_JS_PLP["decimi_ora"]  # decimi di centesimo: 26.44 × 7.6 = 200.944
+    esatto = f"${millesimi // 1000}.{millesimi % 1000:03d}".rstrip("0").rstrip(".")
+    sintesi = f'By our arithmetic that is about {FW.soldi(r["giorno"])} a day and about ${r["importo"] // 100:,} for all {r["giorni"]} days, before tax.'
+    tondi = r["giorno"] * r["giorni"]  # se si arrotonda il giorno prima di moltiplicare
+    conto = (f'{FW.num(PG.PLP["ore_giorno"])} × {FW.soldi(ora)} is {esatto}. Rounded to the cent that is {FW.soldi(r["giorno"])} a day, so five days come to {FW.soldi(r["giorno"] * 5)} '
+             f'and {r["giorni"]} days to {FW.soldi(tondi)}; without rounding the day, {r["giorni"]} days come to {FW.soldi(r["importo"])}, the figure the calculator shows. '
+             f'The two differ by {abs(r["importo"] - tondi)} cents (our arithmetic).')
+    pg_pagina("parental-leave-pay", "parental-leave-pay/", "Parental Leave Pay · government payment", "Parental Leave Pay", pg_calc_plp(), "weeks",
+              {"tabella_giorni": pg_tabella_giorni, "sintesi": lambda rim: sintesi, "conto_giorno": lambda rim: conto},
+              "Parental Leave Pay and maternity leave pay: common questions", h(PG.LEGGE_PPL) + " and business.gov.au", pg_letto("plp_act"), icona="calendar")
+
+
 def oltre_soglia():
     rim = Rimandi()
     corpo = '<div class="testo pull card" style="margin-bottom:8px">'
@@ -2142,7 +2305,11 @@ def come_controlliamo():
                    "<li>For <a href=\"/redundancy-pay/\">redundancy pay</a>, <a href=\"/annual-leave-loading/\">annual leave loading</a> and <a href=\"/casual-loading/\">casual loading</a>: "
                    "the Fair Work Act 2009 on the Federal Register of Legislation,[[fw_act_term,fw_act_leave,fw_act_casual,fw_act_wages]] and six modern awards on the awards site of the Fair Work Ombudsman, "
                    "the only place the percentages on those pages come from.[[fw_award_retail,fw_award_clerks,fw_award_fastfood,fw_award_hospitality,fw_award_misc,fw_award_manufacturing]] "
-                   "The ATO, the main Fair Work Ombudsman website and the Fair Work Commission refuse our checking server, so those pages carry no tax figure and no figure from the national minimum wage order.[[fw_ato_redundancy,fw_fwo,fw_fwc]]</li></ul></div>")
+                   "The ATO, the main Fair Work Ombudsman website and the Fair Work Commission refuse our checking server, so those pages carry no tax figure and no figure from the national minimum wage order.[[fw_ato_redundancy,fw_fwo,fw_fwc]]</li>"
+                   "<li>For the <a href=\"/minimum-wage/\">national minimum wage</a> and <a href=\"/parental-leave-pay/\">Parental Leave Pay</a>: two pages of business.gov.au, the Australian Government's website for businesses, "
+                   "which is where the dollar figures come from,[[mw_bga_pay,mw_bga_news]] with the Fair Work Act 2009 and the Paid Parental Leave Act 2010 on the Federal Register of Legislation for the rules.[[mw_act,plp_act]] "
+                   "The national minimum wage order itself is on the Fair Work Commission's website, which refuses our checking server, and Services Australia and the Department of Social Services close the connection: "
+                   "none of the three was read, so those pages print no special minimum wage, no casual loading from the order and no current income limit.[[fw_fwc,plp_sa,plp_dss]]</li></ul></div>")
     conteggio = {}
     for k in FONTI:
         pref = k.split("_")[0]
@@ -2150,7 +2317,8 @@ def come_controlliamo():
     nomi = {"portal": "Joint revenue office portal", "nsw": "New South Wales", "vic": "Victoria", "qld": "Queensland", "wa": "Western Australia", "sa": "South Australia",
             "tas": "Tasmania", "act": "Australian Capital Territory", "nt": "Northern Territory", "payday": "Payday Super (Commonwealth)", "ato": "Payday Super (Commonwealth)",
             "super": "Super guarantee rate (Commonwealth)", "lsl": "Long service leave (state sources)", "ph": "Public holidays (state sources and the Fair Work Act)",
-            "fw": "Redundancy pay, leave loading and casual loading (Fair Work Act and modern awards)"}
+            "fw": "Redundancy pay, leave loading and casual loading (Fair Work Act and modern awards)",
+            "mw": "National minimum wage (business.gov.au and the Fair Work Act)", "plp": "Parental Leave Pay (Paid Parental Leave Act)"}
     agg = {}
     for k, n in conteggio.items():
         agg[nomi[k]] = agg.get(nomi[k], 0) + n
@@ -2364,6 +2532,8 @@ def main():
     fw_redundancy()
     fw_ferie()
     fw_casual()
+    pg_minima()
+    pg_parentale()
     oltre_soglia()
     about()
     come_controlliamo()

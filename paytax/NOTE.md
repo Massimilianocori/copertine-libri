@@ -463,3 +463,49 @@ e prova anche 44 anni. (2) Riga nel modulo: «If service is even one day over 1,
 moltiplicare o sommare, in Python (`tondo`, `cent`) e nel JS (`fwTondo`, `fwCent`); 1,005 dà 1,01; 6e confronta JS, `lavoro.py` e un ricalcolo con `Decimal`, uguali al centesimo. (4) Frase sulle imposte e testo del collegamento ATO riscritti.
 (5) s 121(4)(d): «within 6 months before the insolvency, or… due to the insolvency of the employer», con due frasi nuove della legge. (6) FAQ sui casual e le ferie: «Not under the Fair Work Act…» e la clausola 48.1 dell'award manufacturing.
 (7)-(9) Tolti «usually», «many modern awards», «many contracts»: solo ciò che è stato letto; «as we read it» sulle due frasi finali della pagina leave loading. (10) Cashing out per chi non ha award né accordo: s 94 citata (tre frasi nuove).
+
+## Pagine «Minimum wage» e «Parental Leave Pay» (14/12/2026, NON pubblicato, nessun commit)
+
+**Domanda (misurata il 13-14/12 dalla sessione principale, ricerche al mese in Australia, trascritta in `dati/volumi-2026-12-14.json` senza nuove chiamate).** «minimum wage australia» 60.500,
+«what is minimum wage in australia» 9.900, «parental leave pay» / «parental leave payment» 18.100 (date insieme), «maternity leave pay australia» 6.600.
+
+**Fonti lette il 14/12 (client semplice, User-Agent di `raccolta/fonti.py`, nessun blocco aggirato; id `mw_*` e `plp_*`).** Tutte 200, tutte le frasi trovate (55 frasi nuove):
+- `mw_bga_news` business.gov.au, notizia «Changes for businesses from 1 July 2026» (pubblicata il 9 giugno 2026): «the new National Minimum Wage will be $26.44 per hour, or $1,005 per week» dal 1° luglio 2026;
+  primo periodo di paga intero dal 1° luglio; «Paid Parental Leave will increase to 26 weeks from 1 July 2026». **È la sola frase letta che lega la cifra oraria alla data del 1° luglio 2026.**
+- `mw_bga_pay` business.gov.au, «Employees' pay, leave and entitlements»: «$1004.90 per week (for a 38-hour week) or $26.44 per hour»; award, juniors (under 21), apprentices e trainees, disabilità. La pagina non ha
+  una data nel testo (il suo `dcterms.date` dice 15 April 2026): per questo la data viene dalla notizia e `raccolta/paga.py` si ferma se le due pagine danno paghe orarie diverse.
+- `mw_act` Fair Work Act 2009, Compilation No. 73, volume 2 (stesso indirizzo di `fw_act_wages`): sezioni 284, 285, 287 (ordine in vigore il 1° luglio, primo periodo di paga intero), 293, 294 (a chi si applica, minimi speciali, casual loading), 295.
+- `plp_act` Paid Parental Leave Act 2010 (C2010A00104), Compilation No. 50 del 27 novembre 2026 (l'ultima nell'elenco delle versioni): sezioni 3, 4, 11D, 31AA, 31ABA (100/110/120/130 giorni; 90/100/105/110 con partner),
+  32 (295 giorni, 330 ore), guida della Divisione 4 ($150,000 e $350,000 di partenza, poi indicizzati), 42, 64, 65 (7,6 × paga oraria minima), 68, 72, 80, 81 (7 anni), 82, 101 (40 giorni feriali, 12 mesi, ABN), 103 (14 giorni), 104, 109, 115A, 115E (super pagato dal Commissioner of Taxation).
+
+**Non lette e non aggirate.** `fw_fwc` (fwc.gov.au, 403: il national minimum wage order non è stato letto), `fw_fwo` (www.fairwork.gov.au chiude la connessione), `plp_sa` (servicesaustralia.gov.au) e `plp_dss` (dss.gov.au): chiudono la connessione
+secondo il mandato del 14/12; queste ultime due hanno `non_richiesta: true`, cioè `raccolta/fonti.py` **non manda nemmeno la richiesta**. Provati il 14/12 e tenuti fuori: la ricerca per titolo su legislation.gov.au
+(«national minimum wage order», «minimum wage», «wage review»: 0 titoli, l'ordine non è nel Federal Register of Legislation); `business.gov.au/news` (403, non usata: la notizia è stata trovata dalla sitemap, 200).
+Un primo tentativo con guides.dss.gov.au, dewr.gov.au e awards.fairwork.gov.au nella stessa chiamata è stato rifiutato dai permessi dell'ambiente e non è stato ripetuto.
+
+**Che cosa NON c'è e perché.** Nessun minimo speciale (junior, apprendisti, tirocinanti, disabilità) e nessun casual loading dell'order: stanno nell'order, non letto; la pagina dice solo che esistono (sezione 294) e rimanda a
+`/casual-loading/` per il 25 % dei sei award. Nessun limite di reddito corrente del Parental Leave Pay: la legge dà le cifre di partenza e l'indicizzazione al 1° luglio; le cifre correnti stanno su Services Australia, non letta.
+Nessun importo giornaliero «pubblicato»: $200.94 è 7,6 × $26.44 = $200.944 calcolato da noi (blocco `data-nostro`), la legge letta non dà la regola di arrotondamento. **La percentuale dell'aumento (4.75 %) scritta nella notizia non è stampata**
+(verifica 6f la vieta): è dentro la frase controllata ma non serve alla pagina e non è stata confrontata con la cifra dell'anno prima, che non abbiamo letto. Le sezioni del Fair Work Act sull'unpaid parental leave e le PPL rules non sono state lette: nessuna cifra.
+
+**File.** `raccolta/paga.py` (nuovo: scarica le 4 fonti, salva i grezzi in `raccolta/grezzi/paga/`, estrae ogni cifra con la sua frase, si ferma se la cifra oraria con la data non si legge o se le pagine non sono coerenti; scrive `dati/paga.json`);
+`paga.py` (nuovo: calcoli Python, copie JS, testi delle due pagine); `dati/paga.json`, `dati/volumi-2026-12-14.json` (nuovi); `raccolta/fonti.py` (6 fonti nuove, campo `non_richiesta`); `dati/fonti.json`; `dati/faq.json` (10 domande nuove, 143 in tutto);
+`genera.py` (pagine, menu del telefono, piè di pagina, griglia delle guide, RICERCHE_PAGINA, riga nella home e in how-we-check, MODIFICATE_IL); `lavoro.py` (una frase con il collegamento a `/minimum-wage/` nella pagina casual loading);
+`verifica.py` (6f, casi del browser, struttura). Ordine per rifare: `python3 paytax/raccolta/paga.py`, poi `python3 paytax/raccolta/fonti.py mw_bga_pay mw_bga_news mw_act plp_act plp_sa plp_dss`, poi `genera.py` e `verifica.py --browser`.
+
+**Calcolatori.** `/minimum-wage/`: paga oraria (a centesimi) + eventuale loading, × ore = settimana, × 52 = anno. Con $26.44, 38 ore e loading 0 la settimana è la cifra pubblicata $1,004.90 e non 38 × $26.44 = $1,004.72
+(18 centesimi in meno): la pagina lo spiega e dice di pagare almeno la cifra pubblicata. `/parental-leave-pay/`: settimane di cinque giorni (130 giorni della legge / 26 settimane di business.gov.au) → giorni, non oltre 130;
+giorni × 7,6 × paga oraria, arrotondato una volta; contributo super = importo × 12 % (`super_rate_now`), senza la componente di interesse. Default: 26 settimane → 130 giorni → $26,122.72, super $3,134.73.
+
+**Aggiornamento ogni 1° luglio.** Rilanciare `raccolta/paga.py`: se business.gov.au pubblica la notizia dell'anno nuovo con un altro indirizzo, cambiare l'url di `mw_bga_news` e la data attesa (`2026-07-01`) nello script e in verifica 6f.
+Rileggere l'elenco delle versioni del Paid Parental Leave Act (una compilazione nuova cambia l'indirizzo di `plp_act`).
+
+**Limiti noti.** (1) La cifra viene dal sito del governo per le imprese, non dall'order: se le due cose divergono vale l'order. (2) «Settimana» del Parental Leave Pay = 5 giorni pagabili: è una convenzione dedotta da 130 giorni e 26 settimane, non una frase della legge.
+(3) L'arrotondamento dell'importo giornaliero non è nella legge letta. (4) Serve una revisione indipendente prima di pubblicare.
+
+**Dopo la revisione indipendente (14/12, voto 8,5, nessun punto bloccante, 10 minori corretti).** (0) Fonte di conferma `mw_award_c13`: Manufacturing Award [MA000010] sul sito degli award (200), testo consolidato «up to and including 1 July 2026»,
+riga «C13 / V2 1004.90 26.44»; `raccolta/paga.py` salva il file grezzo e si ferma se le due cifre o la data non coincidono; la pagina dice che è un riscontro delle cifre e **non** che l'order sia legato a quella classificazione. Il 4.75 % resta non stampato.
+(1)-(2) Tolta la frase «is safe at the published weekly amount»; aggiunto $1,004.90 ÷ 38 = $26.4447 (conto nostro). (3) Arrotondamento del Parental Leave Pay: 5 × $200.94 = $1,004.70, 130 × $200.94 = $26,122.20 contro $26,122.72 senza arrotondare il giorno (52 centesimi);
+la nota del calcolatore dice «up to about 50 cents over 130 days». (4) «rounded to the nearest whole day»; il JS limita le settimane a 26 come il campo. (5) Riga nel calcolatore del minimum wage: le altre ore sono paga oraria × ore.
+(6) e (9) Tabella: la frase «first full pay period starting on or after 1 July 2026» sta nella colonna della cifra; «Next order comes into operation». (7) «subject to exceptions in the Act (section 31AB)». (8) Super: solo per le nascite dal 1° luglio 2026, la compilazione letta non stampa la data di inizio.
+

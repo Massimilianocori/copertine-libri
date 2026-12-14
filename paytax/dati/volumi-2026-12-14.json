@@ -1,0 +1,27 @@
+{
+ "_nota": "Volumi medi mensili Google in Australia misurati il 13-14/12/2026 dalla sessione principale e passati nel mandato delle pagine /minimum-wage/ e /parental-leave-pay/ (solo frase e volume: cpc e frasi simili non sono stati passati; lo strumento di misura non è indicato nel mandato). Nessuna chiamata fatta da qui, nessuna chiave scritta. «parental leave pay» e «parental leave payment» sono date insieme con 18.100: la cifra è riportata per tutte e due. Usato da genera.py (RICERCHE_PAGINA) e verifica.py (6, 6b).",
+ "fonte": "misura della sessione principale, cifre riportate nel mandato del 14/12/2026",
+ "misurato_il": "2026-12-14",
+ "au": {
+  "minimum wage australia": {
+   "keyword": "minimum wage australia",
+   "volume": 60500
+  },
+  "what is minimum wage in australia": {
+   "keyword": "what is minimum wage in australia",
+   "volume": 9900
+  },
+  "parental leave pay": {
+   "keyword": "parental leave pay",
+   "volume": 18100
+  },
+  "parental leave payment": {
+   "keyword": "parental leave payment",
+   "volume": 18100
+  },
+  "maternity leave pay australia": {
+   "keyword": "maternity leave pay australia",
+   "volume": 6600
+  }
+ }
+}

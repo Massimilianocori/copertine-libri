@@ -1,5 +1,5 @@
 {
- "_nota": "Ogni domanda nasce da una ricerca vera: autocompletamento (dati/domanda.json, gl=au) oppure ricerca con volume misurato in Australia (dati/volumi-2026-11-13.json e dati/volumi-2026-12-07.json, volume > 0); risposte solo dalle fonti indicate; dal 13/12/2026 anche dati/volumi-2026-12-13.json per le domande delle pagine /public-holidays/. Dal 13/12/2026 anche le domande delle pagine /redundancy-pay/, /annual-leave-loading/ e /casual-loading/ (stesso file dei volumi).",
+ "_nota": "Ogni domanda nasce da una ricerca vera: autocompletamento (dati/domanda.json, gl=au) oppure ricerca con volume misurato in Australia (dati/volumi-2026-11-13.json e dati/volumi-2026-12-07.json, volume > 0); risposte solo dalle fonti indicate; dal 13/12/2026 anche dati/volumi-2026-12-13.json per le domande delle pagine /public-holidays/. Dal 13/12/2026 anche le domande delle pagine /redundancy-pay/, /annual-leave-loading/ e /casual-loading/ (stesso file dei volumi). Dal 14/12/2026 anche le domande delle pagine /minimum-wage/ e /parental-leave-pay/ (dati/volumi-2026-12-14.json).",
  "faq": [
   {
    "pagina": "home",
@@ -1306,6 +1306,107 @@
    "fonti": [
     "fw_act_casual",
     "fw_award_manufacturing"
+   ]
+  },
+  {
+   "pagina": "minimum-wage",
+   "ricerca": "what is minimum wage in australia",
+   "q": "What is the minimum wage in Australia?",
+   "a": "From 1 July 2026 the national minimum wage is $26.44 an hour, or $1,004.90 for a 38-hour week, before tax, as published by business.gov.au. It applies to adult employees with no award and no enterprise agreement; most employees are under an award, which has its own minimum rates.",
+   "fonti": [
+    "mw_bga_news",
+    "mw_bga_pay",
+    "mw_act"
+   ]
+  },
+  {
+   "pagina": "minimum-wage",
+   "ricerca": "minimum wage australia",
+   "q": "How much is the minimum wage in Australia per hour?",
+   "a": "$26.44 an hour from 1 July 2026. In the words of business.gov.au, “the new National Minimum Wage will be $26.44 per hour, or $1,005 per week”; its employees' pay page gives the weekly figure to the cent, $1,004.90 for a 38-hour week.",
+   "fonti": [
+    "mw_bga_news",
+    "mw_bga_pay"
+   ]
+  },
+  {
+   "pagina": "minimum-wage",
+   "ricerca": "minimum wage australia",
+   "q": "When does the minimum wage in Australia go up next?",
+   "a": "The Fair Work Commission has to complete an annual wage review in each financial year, and under the Fair Work Act the order it makes “comes into operation on 1 July in the next financial year”. The amount is not known until the Commission decides, and we do not forecast it.",
+   "fonti": [
+    "mw_act"
+   ]
+  },
+  {
+   "pagina": "minimum-wage",
+   "ricerca": "what is minimum wage in australia",
+   "q": "Is the minimum wage in Australia the same for juniors and apprentices?",
+   "a": "No. The order has to set special national minimum wages for junior employees, employees under training arrangements and employees with disability, and awards have their own junior and apprentice rates. We could not read the order, so we print none of those rates.",
+   "fonti": [
+    "mw_act",
+    "mw_bga_pay",
+    "fw_fwc"
+   ]
+  },
+  {
+   "pagina": "minimum-wage",
+   "ricerca": "minimum wage australia",
+   "q": "What is the minimum wage for a casual employee in Australia?",
+   "a": "For a casual with no award and no agreement it is the national minimum wage plus the casual loading in the national minimum wage order, which the Act says must be “expressed as a percentage”. We could not read the order. In the six modern awards we read, the casual loading is 25%.",
+   "fonti": [
+    "mw_act",
+    "fw_fwc",
+    "fw_award_retail"
+   ]
+  },
+  {
+   "pagina": "parental-leave-pay",
+   "ricerca": "parental leave pay",
+   "q": "How many weeks is Parental Leave Pay?",
+   "a": "For a child born on or after 1 July 2026 the Paid Parental Leave Act gives up to 130 days, which business.gov.au describes as 26 weeks. A parent with a partner can claim up to 110 of those days; the rest is reserved for the other parent.",
+   "fonti": [
+    "plp_act",
+    "mw_bga_news"
+   ]
+  },
+  {
+   "pagina": "parental-leave-pay",
+   "ricerca": "parental leave payment",
+   "q": "How much is the Parental Leave Pay payment?",
+   "a": "Each payable day is paid at 7.6 times the hourly national minimum wage, which business.gov.au gives as $26.44 from 1 July 2026. The calculator on this page works out the daily amount and the total before tax; the cents are our arithmetic, not a published figure.",
+   "fonti": [
+    "plp_act",
+    "mw_bga_pay",
+    "mw_bga_news"
+   ]
+  },
+  {
+   "pagina": "parental-leave-pay",
+   "ricerca": "maternity leave pay australia",
+   "q": "Is Parental Leave Pay the same as maternity leave pay in Australia?",
+   "a": "It is the government payment that many people mean by maternity leave pay. It is separate from any paid leave an employer gives: the Act says its support “is intended to complement and supplement existing entitlements to paid or unpaid leave in connection with the birth or adoption of a child”.",
+   "fonti": [
+    "plp_act"
+   ]
+  },
+  {
+   "pagina": "parental-leave-pay",
+   "ricerca": "parental leave pay",
+   "q": "Does the employer pay Parental Leave Pay?",
+   "a": "The government funds it. An employer passes it on through payroll only when an employer determination is made, which needs at least 40 consecutive week days of payment and 12 months of employment, and only once the funds have arrived. Otherwise the government pays the parent directly.",
+   "fonti": [
+    "plp_act"
+   ]
+  },
+  {
+   "pagina": "parental-leave-pay",
+   "ricerca": "parental leave payment",
+   "q": "Is super paid on the Parental Leave Pay payment?",
+   "a": "For the births this page covers, from 1 July 2026, yes. Under the Act the Commissioner of Taxation works out a PPL superannuation contribution on the amounts paid in the income year, multiplied by the super guarantee percentage, adds an interest component and pays it to the parent's super fund. The employer does not pay it.",
+   "fonti": [
+    "plp_act",
+    "super_rate_now"
    ]
   }
  ]

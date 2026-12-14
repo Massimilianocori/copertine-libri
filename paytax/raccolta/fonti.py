@@ -858,6 +858,94 @@ FONTI = {
     "fw_fwc": {
         "url": "https://www.fwc.gov.au/", "titolo": "Fair Work Commission", "chi": "Fair Work Commission", "cerca": [],
         "non_letta": True, "motivo": "answers 403 to our server; the national minimum wage order and its casual loading for award-free employees are published there and are not quoted here"},
+    # ---------------------------------------------------------------- National minimum wage, Parental Leave Pay (14/12/2026)
+    # Pagine /minimum-wage/ e /parental-leave-pay/. Il national minimum wage order è della Fair Work Commission (fwc.gov.au, 403: non letto,
+    # non aggirato): le due cifre vengono da business.gov.au (sito del governo australiano per le imprese, 200), che le scrive in due pagine;
+    # le regole dal Fair Work Act 2009 (Compilation No. 73) e dal Paid Parental Leave Act 2010 (Compilation No. 50, 27 novembre 2026, l'ultima
+    # nell'elenco delle versioni su legislation.gov.au il 14/12/2026). servicesaustralia.gov.au e dss.gov.au chiudono la connessione (esito
+    # scritto nel mandato del 14/12/2026): «non_richiesta» = raccolta/fonti.py non manda nemmeno la richiesta, la fonte resta non letta.
+    "mw_bga_pay": {
+        "url": "https://business.gov.au/people/employees/employees-pay-leave-and-entitlements",
+        "titolo": "Employees' pay, leave and entitlements", "chi": "business.gov.au (Australian Government)",
+        "cerca": ["The national minimum wage is $1004.90 per week (for a 38-hour week) or $26.44 per hour. This is the least you can pay employees.",
+                  "However, an award covers most employees. Awards set minimum wages for different industries and types of work.",
+                  "Some employees have special minimum wages in an award, like juniors (people under 21 years old) or apprentices and trainees",
+                  "Employees with reduced capacity for work because of a disability may receive a percentage of a full wage."]},
+    "mw_bga_news": {
+        "url": "https://business.gov.au/news/changes-for-businesses-from-1-july-2026",
+        "titolo": "Changes for businesses from 1 July 2026 (news, published 9 June 2026)", "chi": "business.gov.au (Australian Government)",
+        "cerca": ["Published: 9 June 2026",
+                  "From 1 July 2026, the National Minimum Wage will increase by 4.75%. This means the new National Minimum Wage will be $26.44 per hour, or $1,005 per week.",
+                  "This increase will apply from the first full pay period starting on or after 1 July 2026. This means if your weekly pay period starts on Thursday, the new rates will apply from Thursday, 2 July 2026.",
+                  "Paid Parental Leave will increase to 26 weeks from 1 July 2026, giving families more time and financial support.",
+                  "While the payments are government-funded, employers will need to manage longer periods of employee leave."]},
+    "mw_act": {
+        "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub/OEBPS/document_2/document_2.html",
+        "titolo": "Fair Work Act 2009 (Cth), Compilation No. 73 (7 July 2026), Volume 2: sections 284 to 287 and 293 to 295", "chi": "Federal Register of Legislation",
+        "cerca": ["Compilation No. 73 Compilation date: 7 July 2026",
+                  "(1) The FWC must establish and maintain a safety net of fair minimum wages, taking into account:",
+                  "Modern award minimum wages are the rates of minimum wages in modern awards, including: (a) wage rates for junior employees, employees to whom training arrangements apply and employees with a disability; and (b) casual loadings; and (c) piece rates.",
+                  "(1) The FWC must conduct and complete an annual wage review in each financial year.",
+                  "(2) In an annual wage review, the FWC: (a) must review: (i) modern award minimum wages; and (ii) the national minimum wage order; and (b) may make one or more determinations varying modern awards to set, vary or revoke modern award minimum wages; and (c) must make a national minimum wage order.",
+                  "(1) A national minimum wage order that is made in an annual wage review comes into operation on 1 July in the next financial year (the year of operation ).",
+                  "(2) The national minimum wage or the casual loading for award/agreement free employees set by the order must be the same for all employees, unless:",
+                  "(5) The order takes effect in relation to a particular employee from the start of the employee’s first full pay period that starts on or after 1 July in the year of operation.",
+                  "An employer must not contravene a term of a national minimum wage order.",
+                  "(1) A national minimum wage order: (a) must set the national minimum wage; and (b) must set special national minimum wages for all award/agreement free employees in the following classes: (i) junior employees; (ii) employees to whom training arrangements apply; (iii) employees with a disability; and (c) must set the casual loading for award/agreement free employees.",
+                  "(a) must require employers to pay employees to whom the national minimum wage applies a base rate of pay that at least equals the national minimum wage;",
+                  "(c) must require employers to pay, to award/agreement free employees who are casual employees, a casual loading that at least equals the casual loading for award/agreement free employees (as applied to the employees’ base rates of pay).",
+                  "(3) The national minimum wage applies to all award/agreement free employees who are not: (a) junior employees; or (b) employees to whom training arrangements apply; or (c) employees with a disability.",
+                  "(a) the national minimum wage, and the special national minimum wages, set by the order must be expressed in a way that produces a monetary amount per hour; and (b) the casual loading for award/agreement free employees must be expressed as a percentage."]},
+    # conferma (14/12/2026, dopo la revisione): le stesse due cifre sono la riga C13 / V2 del Manufacturing Award consolidato al 1° luglio 2026
+    # (stesso indirizzo di fw_award_manufacturing). È un riscontro delle cifre, non la prova che l'order sia legato a quella classificazione.
+    "mw_award_c13": {
+        "url": "https://awards.fairwork.gov.au/MA000010.html",
+        "titolo": "Manufacturing and Associated Industries and Occupations Award 2020 [MA000010], consolidated to 1 July 2026: clause 20, minimum rates", "chi": "Fair Work Ombudsman (modern awards site)",
+        "cerca": ["This Fair Work Commission consolidated modern award incorporates all amendments up to and including 1 July 2026",
+                  "Classification level Minimum weekly rate (full-time employee) Minimum hourly rate $ $ C14 / V1 978.10 25.74 C13 / V2 1004.90 26.44"]},
+    "plp_act": {
+        "url": "https://www.legislation.gov.au/C2010A00104/2026-11-27/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html",
+        "titolo": "Paid Parental Leave Act 2010 (Cth), Compilation No. 50 (27 November 2026)", "chi": "Federal Register of Legislation",
+        "cerca": ["Compilation No. 50 Compilation date: 27 November 2026",
+                  "The financial support provided by this Act is intended to complement and supplement existing entitlements to paid or unpaid leave in connection with the birth or adoption of a child.",
+                  "Parental leave pay is paid in instalments at the daily national minimum wage amount for a day that is a flexible PPL day for the child and for which parental leave pay is payable to the person.",
+                  "Parental leave pay is paid by either the person’s employer (if it is for at least 40 consecutive flexible PPL days for a child that are week days) or the Secretary.",
+                  "the Secretary is required to do that if an employer determination is never made for the person (e.g. the person is a contractor and so does not have an employer)",
+                  "week day means a day that is not a Saturday or a Sunday.",
+                  "A day is a flexible PPL day for a child if the day occurs in the period that: (a) starts on the day the child is born; and (b) ends on the day before the child’s second birthday.",
+                  "To satisfy the income test, the person’s income for a particular income year must not be more than either the individual PPL income limit (which is $150,000 until 30 June 2021 and then indexed) or the family PPL income limit (which is $350,000 until 30 June 2024 and then indexed). If the person has a partner, their partner’s income is also counted towards the family PPL income limit.",
+                  "(c) on that day the person is performing no more than one hour of paid work;",
+                  "(1) For the purposes of subsections 31AB(2), (4) and (5), the number of flexible PPL days for a child is: (a) for a child born before 1 July 2024—100 flexible PPL days for the child; or (b) for a child born between 1 July 2024 and 30 June 2025—110 flexible PPL days for the child; or (c) for a child born between 1 July 2025 and 30 June 2026—120 flexible PPL days for the child; or (d) for a child born on or after 1 July 2026—130 flexible PPL days for the child.",
+                  "(2) For the purposes of subsections 31AB(3) and (6), the number of flexible PPL days for a child is: (a) for a child born before 1 July 2024—90 flexible PPL days for the child; or (b) for a child born between 1 July 2024 and 30 June 2025—100 flexible PPL days for the child; or (c) for a child born between 1 July 2025 and 30 June 2026—105 flexible PPL days for the child; or (d) for a child born on or after 1 July 2026—110 flexible PPL days for the child.",
+                  "The difference between the number of days specified in this subsection and the number of days specified in subsection (2) is reserved for other claimants (see section 31AB).",
+                  "Step 4. Work out whether there is a period (a qualifying period ) of 295 consecutive days in the work test period that are days: (a) on which the person has performed qualifying work; or (b) that fall within a permissible break. Step 5. If the person has performed at least 330 hours of qualifying work in a qualifying period, the person satisfies the work test .",
+                  "the amount of the individual PPL income limit and the amount of the family PPL income limit are to be indexed under this Subdivision on 1 July each year (the indexation day ).",
+                  "(2) If the instalment is to be paid by the person’s employer and there is a regular period for which the person would usually be paid in relation to the person’s performance of work: (a) the person’s instalment period is each such regular period; and (b) the payday for the instalment is the day on which the person would usually be paid in relation to the person’s performance of work for the instalment period to which the instalment relates.",
+                  "(1) The amount of an instalment payable to a person is the sum of the daily national minimum wage amounts for each day, during the instalment period to which the instalment relates, that is: (a) a flexible PPL day for a child of the person; and (b) a day for which parental leave pay is payable to the person.",
+                  "(2) The daily national minimum wage amount for a day is 7.6 times the amount of the national minimum wage (when expressed as a monetary amount per hour) set by a national minimum wage order that is in operation on that day (whether or not the order has also taken effect on that day).",
+                  "An employer or the Secretary (the payer ) may deduct an amount from an instalment that is payable to a person if the payer is required to withhold the amount under section 12 - 110 in Schedule 1 to the Taxation Administration Act 1953 .",
+                  "(1) An employer must pay an instalment to a person on the payday for the instalment if: (a) the instalment is payable to the person; and (b) an employer determination is in force for the employer and the person on a day during the instalment period to which the instalment relates; and (c) as at the payroll cut - off for the instalment, the employer has been paid enough to fund the instalment.",
+                  "An employer must, before the end of the next working day after paying an instalment to a person, give the person the information prescribed by the PPL rules in the form (if any) prescribed by the PPL rules.",
+                  "(1) An employer must make, and keep for 7 years, records of the kind prescribed by the PPL rules in relation to each person for whom an employer determination for the employer comes into force.",
+                  "(f) the person performs more than one hour of paid work for the employer at any time during the person’s continuous flexible period for the child; (g) the person ceases to be employed by the employer before the end of the person’s continuous flexible period for the child;",
+                  "(b) instalments are likely, if the determination is made under this section, to be payable by the employer to the person for at least 40 consecutive flexible PPL days that are week days; and (c) the person has, or will have, been employed by the employer for at least 12 months immediately before:",
+                  "(d) the person has a continuous flexible period for the child and is likely to be an Australian - based employee of the employer during that period;",
+                  "(e) the employer has an ABN;",
+                  "(3A) The Secretary must not make an employer determination for a person and the person’s employer if the person is receiving an income support payment.",
+                  "Within 14 days after the date of the notice given under section 102, the employer must do one of the following: (a) give the Secretary a written notice (the acceptance notice ) that complies with section 104; (b) apply for a review of the employer determination under Part 5 - 1 or 5 - 2.",
+                  "(1) The acceptance notice must contain a declaration to the effect that the employer accepts the employer’s obligation to pay instalments to the person.",
+                  "(1) An employer may elect to pay instalments to one or more employees of the employer by giving the Secretary a notice in accordance with subsections (2) and (3).",
+                  "The Commissioner of Taxation works out the amount of the PPL superannuation contribution on the basis of the sum of all PPL funding amounts and instalments paid for the person during the income year multiplied by the SG charge percentage.",
+                  "An interest component is then added to the amount of the contribution to account for the PPL superannuation contribution being paid at a later time than the PPL funding amounts or instalments.",
+                  "The Commissioner of Taxation generally pays a PPL superannuation contribution (and any underpaid amounts) for a person to the trustee of a complying superannuation fund for crediting to an account of the person within that fund."]},
+    "plp_sa": {
+        "url": "https://www.servicesaustralia.gov.au/parental-leave-pay", "titolo": "Parental Leave Pay", "chi": "Services Australia", "cerca": [],
+        "non_letta": True, "non_richiesta": True,
+        "motivo": "closes the connection to our server without answering; the current indexed income limits and the claim steps are published there and are not quoted here"},
+    "plp_dss": {
+        "url": "https://www.dss.gov.au/", "titolo": "Department of Social Services", "chi": "Department of Social Services", "cerca": [],
+        "non_letta": True, "non_richiesta": True,
+        "motivo": "closes the connection to our server without answering; the department administers the Paid Parental Leave Act, which we read on the Federal Register of Legislation instead"},
 }
 
 RE_AGG = re.compile(r"(Last updated(?: on)?:?\s*[0-9]{1,2}[ /][A-Za-z0-9]+[ /][0-9]{4}|Updated:\s*[0-9]{1,2} [A-Za-z]+ [0-9]{4}|Last published on:\s*[0-9/]+)")
@@ -906,6 +994,8 @@ def testo_di(f, corpo):
 
 
 def controlla(fid, f):
+    if f.get("non_richiesta"):  # 14/12/2026: fonte che non si legge e a cui non si manda nemmeno la richiesta (esito già noto)
+        return {"http": None, "letto_il": date.today().isoformat(), "motivo": f["motivo"], "non_richiesta": True}
     codice, corpo = leggi(f["url"])
     es = {"http": codice, "letto_il": date.today().isoformat()}
     if f.get("non_letta"):

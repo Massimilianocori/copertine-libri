@@ -1,0 +1,98 @@
+{
+ "_nota": "Scritto da raccolta/paga.py: non modificare a mano. Dati delle pagine /minimum-wage/ e /parental-leave-pay/. Ogni cifra ha la fonte (id in dati/fonti.json) e la frase in cui è scritta; verifica.py (6f) rilegge i numeri dentro le frasi. Il national minimum wage order della Fair Work Commission non è stato letto (fwc.gov.au risponde 403): le due cifre della paga vengono da business.gov.au. Nessuna cifra a memoria.",
+ "letto_il": "2026-12-14",
+ "non_lette": [
+  "fw_fwc",
+  "fw_fwo",
+  "plp_sa",
+  "plp_dss"
+ ],
+ "nmw": {
+  "orario": 26.44,
+  "settimanale": 1004.9,
+  "ore_settimana": 38,
+  "settimanale_tonda": 1005.0,
+  "dal": "2026-07-01",
+  "fonte_orario": "mw_bga_news",
+  "frase_orario": "From 1 July 2026, the National Minimum Wage will increase by 4.75%. This means the new National Minimum Wage will be $26.44 per hour, or $1,005 per week.",
+  "pubblicata": "Published: 9 June 2026",
+  "fonte_settimanale": "mw_bga_pay",
+  "frase_settimanale": "The national minimum wage is $1004.90 per week (for a 38-hour week) or $26.44 per hour. This is the least you can pay employees.",
+  "frase_primo_periodo": "This increase will apply from the first full pay period starting on or after 1 July 2026.",
+  "conferma": {
+   "fonte": "mw_award_c13",
+   "frase_consolidamento": "This Fair Work Commission consolidated modern award incorporates all amendments up to and including 1 July 2026",
+   "frase_riga": "Classification level Minimum weekly rate (full-time employee) Minimum hourly rate $ $ C14 / V1 978.10 25.74 C13 / V2 1004.90 26.44",
+   "riga": "C13 / V2"
+  }
+ },
+ "revisione": {
+  "fonte": "mw_act",
+  "frase": "(1) A national minimum wage order that is made in an annual wage review comes into operation on 1 July in the next financial year (the year of operation ).",
+  "giorno": 1,
+  "mese": 7,
+  "compilazione": "Compilation No. 73 Compilation date: 7 July 2026"
+ },
+ "plp": {
+  "fonte": "plp_act",
+  "compilazione": "Compilation No. 50 Compilation date: 27 November 2026",
+  "tabella": [
+   {
+    "da": null,
+    "prima_del": "2024-07-01",
+    "giorni": 100,
+    "giorni_con_partner": 90
+   },
+   {
+    "da": "2024-07-01",
+    "a": "2025-06-30",
+    "giorni": 110,
+    "giorni_con_partner": 100
+   },
+   {
+    "da": "2025-07-01",
+    "a": "2026-06-30",
+    "giorni": 120,
+    "giorni_con_partner": 105
+   },
+   {
+    "da": "2026-07-01",
+    "a": null,
+    "giorni": 130,
+    "giorni_con_partner": 110
+   }
+  ],
+  "frase_giorni": "(1) For the purposes of subsections 31AB(2), (4) and (5), the number of flexible PPL days for a child is: (a) for a child born before 1 July 2024—100 flexible PPL days for the child; or (b) for a child born between 1 July 2024 and 30 June 2025—110 flexible PPL days for the child; or (c) for a child born between 1 July 2025 and 30 June 2026—120 flexible PPL days for the child; or (d) for a child born on or after 1 July 2026—130 flexible PPL days for the child.",
+  "frase_giorni_con_partner": "(2) For the purposes of subsections 31AB(3) and (6), the number of flexible PPL days for a child is: (a) for a child born before 1 July 2024—90 flexible PPL days for the child; or (b) for a child born between 1 July 2024 and 30 June 2025—100 flexible PPL days for the child; or (c) for a child born between 1 July 2025 and 30 June 2026—105 flexible PPL days for the child; or (d) for a child born on or after 1 July 2026—110 flexible PPL days for the child.",
+  "giorni": 130,
+  "giorni_con_partner": 110,
+  "nati_dal": "2026-07-01",
+  "settimane": 26,
+  "fonte_settimane": "mw_bga_news",
+  "frase_settimane": "Paid Parental Leave will increase to 26 weeks from 1 July 2026, giving families more time and financial support.",
+  "ore_giorno": 7.6,
+  "frase_ore_giorno": "(2) The daily national minimum wage amount for a day is 7.6 times the amount of the national minimum wage (when expressed as a monetary amount per hour) set by a national minimum wage order that is in operation on that day (whether or not the order has also taken effect on that day).",
+  "limite_individuale_base": 150000,
+  "limite_individuale_fino": "2021-06-30",
+  "limite_famiglia_base": 350000,
+  "limite_famiglia_fino": "2024-06-30",
+  "frase_reddito": "To satisfy the income test, the person’s income for a particular income year must not be more than either the individual PPL income limit (which is $150,000 until 30 June 2021 and then indexed) or the family PPL income limit (which is $350,000 until 30 June 2024 and then indexed). If the person has a partner, their partner’s income is also counted towards the family PPL income limit.",
+  "frase_indicizzazione": "the amount of the individual PPL income limit and the amount of the family PPL income limit are to be indexed under this Subdivision on 1 July each year (the indexation day ).",
+  "giorni_lavoro": 295,
+  "ore_lavoro": 330,
+  "frase_lavoro": "Step 4. Work out whether there is a period (a qualifying period ) of 295 consecutive days in the work test period that are days: (a) on which the person has performed qualifying work; or (b) that fall within a permissible break. Step 5. If the person has performed at least 330 hours of qualifying work in a qualifying period, the person satisfies the work test .",
+  "frase_un_ora": "(c) on that day the person is performing no more than one hour of paid work;",
+  "giorni_datore": 40,
+  "mesi_datore": 12,
+  "frase_datore": "(b) instalments are likely, if the determination is made under this section, to be payable by the employer to the person for at least 40 consecutive flexible PPL days that are week days; and (c) the person has, or will have, been employed by the employer for at least 12 months immediately before:",
+  "giorni_risposta": 14,
+  "frase_risposta": "Within 14 days after the date of the notice given under section 102, the employer must do one of the following: (a) give the Secretary a written notice (the acceptance notice ) that complies with section 104; (b) apply for a review of the employer determination under Part 5 - 1 or 5 - 2.",
+  "anni_registri": 7,
+  "frase_registri": "(1) An employer must make, and keep for 7 years, records of the kind prescribed by the PPL rules in relation to each person for whom an employer determination for the employer comes into force."
+ },
+ "sg": {
+  "fonte": "super_rate_now",
+  "frase": "charge percentage means 12.",
+  "pct": 12.0
+ }
+}

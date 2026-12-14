@@ -31,6 +31,11 @@ Cosa controlla:
     dati e con le tabelle stampate; le percentuali 17.5% e 25% presenti nella clausola letta di ogni award; i tre calcolatori JS delle
     pagine uguali a lavoro.py e a un ricalcolo indipendente fatto dalle frasi della legge; nessun numero, percentuale o importo nei
     testi che non stia in una frase letta; nessuna cifra nella sezione sulle imposte (sito dell'ATO non leggibile).
+ 6f. National minimum wage e Parental Leave Pay (dati/paga.json, paga.py): ogni cifra riletta dentro la frase della fonte in cui è scritta
+    (paga oraria e settimanale su business.gov.au, 1° luglio nel Fair Work Act, giorni, 7,6 ore, limiti, prove e doveri del datore nel
+    Paid Parental Leave Act) e dentro i file grezzi salvati; le fonti non leggibili restano segnate come non lette e la pagina lo dice;
+    le cifre stampate nelle due pagine uguali ai dati; nessun numero, importo o data nei testi che non stia in una frase letta; i due
+    calcolatori JS uguali a paga.py e a un ricalcolo indipendente con decimali esatti; collegamenti da e verso le pagine vicine.
  7. Struttura: canonical, titoli, descrizioni, link interni e ancore, sitemap = pagine con canonical, file accessori,
     contatore GoatCounter in ogni pagina, fonti con data di controllo in ogni pagina di contenuto; parole del contenuto proprio
     (solo <main>, senza calcolatore, fonti, griglie e avviso): almeno 500, almeno 900 per payday-super, regional-rates,
@@ -840,6 +845,267 @@ def controlla_lavoro():
           f"calcolatori JS = Python = ricalcolo indipendente in {n_casi} casi.")
 
 
+# ---------------------------------------------------------------- 6f. national minimum wage, Parental Leave Pay (14/12/2026)
+PG_RE_RIGHE = re.compile(r"\(a\) for a child born before (\d{1,2} [A-Z][a-z]+ \d{4})—(\d+) flexible PPL days for the child; or \(b\) for a child born between (\d{1,2} [A-Z][a-z]+ \d{4}) and (\d{1,2} [A-Z][a-z]+ \d{4})—(\d+) "
+                         r"flexible PPL days for the child; or \(c\) for a child born between (\d{1,2} [A-Z][a-z]+ \d{4}) and (\d{1,2} [A-Z][a-z]+ \d{4})—(\d+) flexible PPL days for the child; or "
+                         r"\(d\) for a child born on or after (\d{1,2} [A-Z][a-z]+ \d{4})—(\d+) flexible PPL days for the child\.")
+
+
+def pg_testo_citabile(html):
+    """Testo nostro di una delle due pagine: come per le pagine Fair Work, tolte anche le celle data-nostro (numeri calcolati da noi)."""
+    html = re.sub(r"<td\b[^>]*\bdata-nostro\b[^>]*>.*?</td>", " ", html, flags=re.S)
+    return re.sub(r"\b[Ss]ections? \d+[A-Z]*(\(\w+\))*", "section", fw_testo_citabile(html))
+
+
+def pg_senza_virgole(numeri):
+    return {n.replace(",", "") for n in numeri}
+
+
+def controlla_paga():
+    PG = G.PG
+    D = PG.DATI
+    esiti = G.ESITI
+    N, L = D["nmw"], D["plp"]
+    pg_fonti = [i for i in G.FONTI if i.startswith(("mw_", "plp_"))]
+    trovate = {i: [c for c in G.FONTI[i].get("cerca", []) if esiti.get(i, {}).get("trovate", {}).get(c)] for i in G.FONTI}
+    for i in pg_fonti:
+        if G.FONTI[i].get("non_letta"):
+            continue
+        if esiti.get(i, {}).get("http") != 200 or not trovate[i] or len(trovate[i]) != len(G.FONTI[i]["cerca"]):
+            errore(f"minimum wage / Parental Leave Pay: la fonte {i} non è letta con HTTP 200 e tutte le frasi trovate")
+        if not G.FONTI[i]["url"].startswith(("https://business.gov.au/", "https://www.legislation.gov.au/", "https://awards.fairwork.gov.au/")):
+            errore(f"minimum wage / Parental Leave Pay: la fonte {i} non è su un sito ufficiale letto")
+    for i in D["non_lette"]:
+        if not G.FONTI.get(i, {}).get("non_letta") or esiti.get(i, {}).get("sha256") or esiti.get(i, {}).get("trovate"):
+            errore(f"minimum wage / Parental Leave Pay: la fonte {i} deve restare segnata come non letta, senza frasi, finché non si legge davvero")
+    if set(D["non_lette"]) != {"fw_fwc", "fw_fwo", "plp_sa", "plp_dss"}:
+        errore("paga.json: elenco delle fonti non lette cambiato: riscrivere i testi delle due pagine")
+
+    # 1. ogni frase dei dati è dentro una frase trovata della sua fonte e dentro il file grezzo salvato; i numeri si rileggono nella frase
+    import fonti as RF
+    import importlib.util  # raccolta/paga.py ha lo stesso nome del modulo dei testi (G.PG): si carica dal suo percorso
+    spec = importlib.util.spec_from_file_location("raccolta_paga", RADICE / "raccolta" / "paga.py")
+    RP = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(RP)
+    grezzi = {}
+    for fid, nome in RP.FILE_GREZZI.items():
+        f = RP.GREZZI / nome
+        if not f.exists():
+            errore(f"raccolta/grezzi/paga/{nome}: file grezzo mancante (lanciare raccolta/paga.py)")
+            continue
+        grezzi[fid] = RF.testo_html(f.read_bytes())
+
+    def frase_ok(fid, frase, nome):
+        ok = any(frase in c for c in trovate.get(fid, []))
+        if not ok:
+            errore(f"paga.json {nome}: la frase non è dentro una frase trovata della fonte {fid}")
+        if fid in grezzi and frase not in grezzi[fid]:
+            errore(f"paga.json {nome}: la frase non è nel file grezzo salvato della fonte {fid}")
+            ok = False
+        return ok
+
+    def iso(s_):
+        g, m, a = s_.split()
+        return date(int(a), G.MESI.index(m) + 1, int(g)).isoformat()
+
+    def rileggi(fid, frase, nome, modello, attesi, conv=float):
+        if not frase_ok(fid, frase, nome):
+            return
+        m = re.search(modello, frase)
+        if not m or [conv(x.replace(",", "")) if not re.search(r"[A-Za-z]", x) else iso(x) for x in m.groups()] != attesi:
+            errore(f"paga.json {nome}: i numeri dei dati non sono quelli scritti nella frase della fonte ({m.groups() if m else 'modello non trovato'} ≠ {attesi})")
+
+    rileggi(N["fonte_orario"], N["frase_orario"], "paga oraria", r"From (\d{1,2} [A-Z][a-z]+ \d{4}),.*will be \$([\d.,]+) per hour, or \$([\d.,]+) per week\.", [N["dal"], N["orario"], N["settimanale_tonda"]])
+    rileggi(N["fonte_settimanale"], N["frase_settimanale"], "paga settimanale", r"is \$([\d.,]+) per week \(for a (\d+)-hour week\) or \$([\d.,]+) per hour", [N["settimanale"], N["ore_settimana"], N["orario"]])
+    rileggi(N["fonte_orario"], N["frase_primo_periodo"], "primo periodo di paga", r"on or after (\d{1,2} [A-Z][a-z]+ \d{4})\.", [N["dal"]])
+    frase_ok(N["fonte_orario"], N["pubblicata"], "data della notizia")
+    # conferma: le stesse due cifre nella riga C13 / V2 del Manufacturing Award consolidato alla stessa data (riscontro, non equivalenza con l'order)
+    C = N["conferma"]
+    rileggi(C["fonte"], C["frase_riga"], "riga C13 dell'award", r"C13 / V2 ([\d.]+) ([\d.]+)$", [N["settimanale"], N["orario"]])
+    rileggi(C["fonte"], C["frase_consolidamento"], "consolidamento dell'award", r"up to and including (\d{1,2} [A-Z][a-z]+ \d{4})$", [N["dal"]])
+    if N["dal"] != "2026-07-01" or round(N["settimanale"] / N["ore_settimana"], 2) != N["orario"] or round(N["settimanale"]) != N["settimanale_tonda"]:
+        errore("paga.json: paga oraria, settimanale e data non coerenti tra loro (o non del 1° luglio 2026)")
+    R = D["revisione"]
+    if frase_ok(R["fonte"], R["frase"], "sezione 287(1)"):
+        m = re.search(r"comes into operation on (\d{1,2}) ([A-Z][a-z]+) in the next financial year", R["frase"])
+        if not m or (int(m.group(1)), G.MESI.index(m.group(2)) + 1) != (R["giorno"], R["mese"]) or (R["giorno"], R["mese"]) != (1, 7):
+            errore("paga.json revisione: giorno e mese diversi dalla frase della sezione 287(1)")
+    frase_ok(R["fonte"], R["compilazione"], "compilazione del Fair Work Act")
+    frase_ok(L["fonte"], L["compilazione"], "compilazione del Paid Parental Leave Act")
+    for campo in ("compilazione",):
+        if re.search(r"No\. (\d+)", R[campo]).group(1) not in PG.LEGGE_FW or re.search(r"No\. (\d+)", L[campo]).group(1) not in PG.LEGGE_PPL:
+            errore("paga.py: il numero della compilazione scritto nei testi non è quello letto")
+    tab = []
+    for chiave, campo in (("frase_giorni", "giorni"), ("frase_giorni_con_partner", "giorni_con_partner")):
+        if frase_ok(L["fonte"], L[chiave], chiave):
+            g = PG_RE_RIGHE.search(L[chiave]).groups()
+            righe = [(None, iso(g[0]), int(g[1])), (iso(g[2]), iso(g[3]), int(g[4])), (iso(g[5]), iso(g[6]), int(g[7])), (iso(g[8]), None, int(g[9]))]
+            dati = [(r["da"], r.get("prima_del") if r["da"] is None else r["a"], r[campo]) for r in L["tabella"]]
+            if righe != dati:
+                errore(f"paga.json {chiave}: la tabella dei dati non è quella scritta nella frase della legge")
+            tab.append(righe)
+    ultima = L["tabella"][-1]
+    if (L["giorni"], L["giorni_con_partner"], L["nati_dal"]) != (ultima["giorni"], ultima["giorni_con_partner"], ultima["da"]) or L["nati_dal"] != N["dal"]:
+        errore("paga.json: giorni e data dell'ultima riga della tabella diversi dai campi usati nelle pagine")
+    rileggi(L["fonte_settimane"], L["frase_settimane"], "26 settimane", r"increase to (\d+) weeks from (\d{1,2} [A-Z][a-z]+ \d{4})", [L["settimane"], L["nati_dal"]])
+    if L["giorni"] != L["settimane"] * PG.GIORNI_SETTIMANA or PG.GIORNI_SETTIMANA != 5:
+        errore("paga.py: i giorni della legge non sono le settimane di business.gov.au per cinque giorni")
+    rileggi(L["fonte"], L["frase_ore_giorno"], "7,6 ore", r"is ([\d.]+) times the amount of the national minimum wage", [L["ore_giorno"]])
+    rileggi(L["fonte"], L["frase_reddito"], "limiti di reddito", r"which is \$([\d,]+) until (\d{1,2} [A-Z][a-z]+ \d{4}) and then indexed\) or the family PPL income limit \(which is \$([\d,]+) until (\d{1,2} [A-Z][a-z]+ \d{4})",
+            [L["limite_individuale_base"], L["limite_individuale_fino"], L["limite_famiglia_base"], L["limite_famiglia_fino"]])
+    frase_ok(L["fonte"], L["frase_indicizzazione"], "indicizzazione")
+    rileggi(L["fonte"], L["frase_lavoro"], "prova del lavoro", r"of (\d+) consecutive days.*at least (\d+) hours", [L["giorni_lavoro"], L["ore_lavoro"]])
+    frase_ok(L["fonte"], L["frase_un_ora"], "un'ora di lavoro")
+    rileggi(L["fonte"], L["frase_datore"], "datore", r"at least (\d+) consecutive flexible PPL days that are week days; and \(c\).*at least (\d+) months", [L["giorni_datore"], L["mesi_datore"]])
+    rileggi(L["fonte"], L["frase_risposta"], "14 giorni", r"Within (\d+) days", [L["giorni_risposta"]])
+    rileggi(L["fonte"], L["frase_registri"], "7 anni", r"keep for (\d+) years", [L["anni_registri"]])
+    rileggi(D["sg"]["fonte"], D["sg"]["frase"], "super guarantee", r"means ([\d.]+)\.$", [D["sg"]["pct"]])
+    for fid in ("mw_bga_pay", "mw_bga_news", "mw_act", "mw_award_c13", "plp_act"):
+        if esiti.get(fid, {}).get("letto_il", "") < D["letto_il"]:
+            errore(f"fonte {fid}: registrata in fonti.json prima della lettura di paga.json ({D['letto_il']}): rilanciare raccolta/fonti.py per quella fonte")
+
+    # 2. pagine: cifre stampate uguali ai dati, avviso, data di lettura, fonti non lette dette, numeri e date dei testi
+    ammesse = pg_fonti + ["super_rate_now"] + [i for i in G.FONTI if i.startswith("fw_award_")]
+    frasi_tutte = " ".join(c for i in ammesse for c in trovate.get(i, []))
+    numeri_frasi = pg_senza_virgole(lsl_numeri(frasi_tutte))
+    date_ok = {G.data_lunga(esiti[i]["letto_il"]) for i in ammesse if esiti.get(i, {}).get("letto_il")}
+    pag, n_num = {}, 0
+    attese = {
+        "minimum-wage": [PG.CIFRE["ora"], PG.CIFRE["sett"], f'{N["ore_settimana"]}-hour week', G.data_lunga(N["dal"]), "first full pay period", "could not read the order",
+                         f'href="{G.url_fonte("fw_fwc")}"', f'href="{G.url_fonte("mw_bga_pay")}"', f'href="{G.url_fonte("mw_bga_news")}"', f'href="{G.url_fonte("mw_act")}"',
+                         'href="/casual-loading/"', 'href="/parental-leave-pay/"', "annual wage review", f'href="{G.url_fonte("mw_award_c13")}"', "The same two amounts appear as the C13 / V2 minimum rate",
+                         "we do not say the national minimum wage is tied to that classification", "Next order comes into operation", f'first full pay period starting on or after {G.data_lunga(N["dal"])}</td>'],
+        "parental-leave-pay": [f'{L["giorni"]} days', f'{L["settimane"]} weeks', f'{L["giorni_con_partner"]} days', f'{PG.num(L["ore_giorno"])} times', PG.CIFRE["ora"], PG.CIFRE["lim_ind"], PG.CIFRE["lim_fam"],
+                               f'of {L["giorni_lavoro"]} consecutive days', f'at least {L["ore_lavoro"]} hours', f'at least {L["giorni_datore"]} consecutive flexible PPL days', f'at least {L["mesi_datore"]} months',
+                               f'Within {L["giorni_risposta"]} days', f'keep for {L["anni_registri"]} years', "no current limit", f'href="{G.url_fonte("plp_sa")}"', f'href="{G.url_fonte("plp_act")}"',
+                               f'href="{G.url_fonte("fw_fwc")}"', 'href="/minimum-wage/"', 'href="/super-guarantee-rate/"', "paid by the ATO", "rounded to the nearest whole day", "subject to exceptions in the Act",
+                               "For the births this page covers", f'max="{L["settimane"]}"', "fwNum(f,'settimane',0,D.giorni/D.giorni_settimana,0)"],
+    }
+    for nome in PG.PAGINE:
+        f = SITO / nome / "index.html"
+        if not f.exists():
+            errore(f"minimum wage / Parental Leave Pay: manca /{nome}/")
+            continue
+        html_ = pag[nome] = f.read_text(encoding="utf-8")
+        dove = f"{nome}/index.html"
+        for pezzo in attese[nome]:
+            if pezzo not in html_:
+                errore(f"{dove}: manca «{pezzo}» (cifra dei dati, fonte o collegamento)")
+        if "General information, not legal or workplace advice" not in html_ or "General information, not tax advice" in html_:
+            errore(f"{dove}: avviso della pagina mancante, o avviso del payroll tax presente")
+        if f"read on {G.pg_letto()}" not in testo(html_) or "not readable from our checking server" not in html_:
+            errore(f"{dove}: manca la data di lettura della fonte o la riga delle fonti non leggibili")
+        i, j = html_.find('class="ad-slot"'), html_.find('id="calculator"')
+        if j < 0 or (0 <= i < j):
+            errore(f"{dove}: calcolatore assente o spazio pubblicitario prima del calcolatore")
+        t = pg_testo_citabile(html_)
+        for d in re.findall(rf"\b\d{{1,2}} (?:{LSL_MESI}) \d{{4}}\b", t):
+            if d not in date_ok and d not in frasi_tutte:
+                errore(f"{dove}: data «{d}» che non è la data di lettura di una fonte né sta in una frase controllata")
+        t = re.sub(rf"\b\d{{1,2}} (?:{LSL_MESI}) \d{{4}}\b", " ", t)
+        fuori = sorted(pg_senza_virgole(lsl_numeri(t)) - numeri_frasi)
+        if fuori:
+            errore(f"{dove}: numeri che non stanno in nessuna frase letta delle fonti della pagina: {fuori}")
+        n_num += len(lsl_numeri(t))
+        for imp in set(re.findall(r"\$[\d,]+(?:\.\d+)?", t)):
+            if imp.replace(",", "") not in frasi_tutte.replace(",", ""):
+                errore(f"{dove}: importo {imp} che non sta in nessuna frase letta")
+        for pc in set(re.findall(r"\d+(?:\.\d+)?%", t)):
+            if not ((pc == f"{PG.LOADING_AWARD}%" and any(pc in c for i in ammesse if i.startswith("fw_award_") for c in trovate[i]) and 'href="/casual-loading/"' in html_)
+                    or (pc == f"{PG.num(D['sg']['pct'])}%" and 'href="/super-guarantee-rate/"' in html_)):
+                errore(f"{dove}: percentuale {pc} che non viene da una frase letta citata nella pagina")
+    mw = pag.get("minimum-wage", "")
+    if mw:
+        m = re.search(r"<table class=\"dati\" data-pg-nmw>.*?<tbody>(.*?)</tbody>", mw, re.S)
+        celle = re.findall(r"<tr><td>(.*?)</td><td class=\"n\"[^>]*>(.*?)</td>", m.group(1)) if m else []
+        if [unescape(b) for _, b in celle[:3]] != [PG.CIFRE["ora"], PG.CIFRE["sett"], G.data_lunga(N["dal"])] or unescape(celle[4][1]) != G.data_lunga(PG.prossimo_cambio()) \
+                or PG.prossimo_cambio() != f"{int(N['dal'][:4]) + 1}-07-01":
+            errore("minimum-wage: la tabella stampata non ha le cifre dei dati")
+        if re.search(r"4\.75", testo(mw)) or "special national minimum wages" not in mw or "We print none of the special rates" not in mw:
+            errore("minimum-wage: percentuale dell'aumento stampata, o manca la frase sui minimi speciali non letti")
+    pl = pag.get("parental-leave-pay", "")
+    if pl:
+        m = re.search(r"<table class=\"dati stack\" data-pg-giorni>.*?<tbody>(.*?)</tbody>", pl, re.S)
+        righe = [[testo(c) for c in re.findall(r"<td\b[^>]*>(.*?)</td>", r, re.S)] for r in re.findall(r"<tr>(.*?)</tr>", m.group(1), re.S)] if m else []
+        attesa = [[G.pg_nato(r), str(r["giorni"]), str(r["giorni_con_partner"]), str(r["giorni"] - r["giorni_con_partner"]), f"{r['giorni'] / 5:g}"] for r in L["tabella"]]
+        if righe != attesa or len(tab) != 2 or [x[2] for x in tab[0]] != [int(r[1]) for r in righe] or [x[2] for x in tab[1]] != [int(r[2]) for r in righe]:
+            errore("parental-leave-pay: la tabella dei giorni stampata non è quella della sezione 31ABA")
+        m = re.search(r'<h2 id="eligibility">.*?(?=<h2 )', pl, re.S)
+        if not m or "no current limit" not in m.group(0) or re.search(r"\$[\d,]+", re.sub(r"<q>.*?</q>", "", m.group(0), flags=re.S).replace(PG.CIFRE["lim_ind"], "").replace(PG.CIFRE["lim_fam"], "")):
+            errore("parental-leave-pay: la sezione sui limiti di reddito deve dare solo le due cifre di partenza della legge")
+    # collegamenti dalle pagine vicine
+    for da, verso in (("index.html", PG.PERCORSI), ("how-we-check/index.html", PG.PERCORSI), ("casual-loading/index.html", ("minimum-wage/",)),
+                      ("minimum-wage/index.html", ("parental-leave-pay/", "casual-loading/", "super-guarantee-rate/", "payday-super/")),
+                      ("parental-leave-pay/index.html", ("minimum-wage/", "super-guarantee-rate/", "payday-super/"))):
+        f = SITO / da
+        tt = f.read_text(encoding="utf-8") if f.exists() else ""
+        m = re.search(r"<main\b.*?</main>", tt, re.S)
+        corpo = re.sub(r'<ul class="griglia[^"]*">.*?</ul>', " ", m.group(0), flags=re.S) if m else ""
+        for u in verso:
+            if f'href="/{u}"' not in corpo:
+                errore(f"{da}: manca il collegamento nel testo verso /{u}")
+    sm = (SITO / "sitemap.xml").read_text(encoding="utf-8")
+    for u in PG.PERCORSI:
+        if f"<loc>{G.URL_SITO}/{u}</loc>" not in sm or not any(u == x for x, _ in G.MENU_M) or not any(u == x[0] for x in G.GUIDE):
+            errore(f"/{u}: manca nella sitemap, nel menu del telefono o nella griglia delle guide")
+
+    # 3. calcolatori: risultato stampato, JS della pagina = paga.py = ricalcolo indipendente dalle cifre rilette nelle frasi
+    n_casi = 0
+    ora_c, sett_c, ore_s = dec_cent(N["orario"]), dec_cent(N["settimanale"]), N["ore_settimana"]
+    h_g, max_g, sg = Dec(str(L["ore_giorno"])), L["giorni"], Dec(str(D["sg"]["pct"]))
+
+    def dir_mw(o, ore, pc):
+        b = dec_cent(o)
+        extra = dec_tondo(b * Dec(str(pc)) / 100)
+        uff = b == ora_c and pc == 0 and ore == ore_s
+        sett = sett_c if uff else dec_tondo((b + extra) * Dec(str(ore)))
+        return [extra, b + extra, sett, sett * 52, uff]
+
+    def dir_plp(sw, o):
+        giorni = min(max_g, dec_tondo(Dec(str(sw)) * 5))
+        b = dec_cent(o)
+        imp = dec_tondo(giorni * b * h_g)
+        return [giorni, dec_tondo(b * h_g), imp, dec_tondo(imp * sg / 100)]
+
+    g_mw = [(o, ore, pc) for o in (0, 0.01, 1.005, 24.1, 26.44, 26.445, 30, 33.05, 99.99, 1234.5) for ore in (0, 0.25, 1, 7.6, 20, 37.5, 38, 40, 76, 168) for pc in (0, 17.5, 25, 33.3, 100)]
+    g_plp = [(sw, o) for sw in (0, 0.2, 0.4, 0.5, 1, 2.5, 8, 12.6, 18, 22, 25.8, 26, 26.2, 30, 104) for o in (0, 0.01, 1.005, 24.1, 26.44, 26.445, 27.5, 30, 99.99)]
+    for nome, segno, fn, griglia, py, diretto, stampato, campi, id_dati in (
+            ("minimum-wage", "pg-mw", "pgMw", g_mw, lambda c: list(PG.paga_minima(*c).values()), lambda c: dir_mw(*c), PG.html_minima(**PG.INIZIO_MW),
+             "[r.extra,r.orario,r.settimana,r.anno,r.ufficiale]", "pg-mw-dati"),
+            ("parental-leave-pay", "pg-plp", "pgPlp", g_plp, lambda c: list(PG.plp(*c).values()), lambda c: dir_plp(*c), PG.html_plp(**PG.INIZIO_PLP),
+             "[r.giorni,r.giorno,r.importo,r.super]", "pg-plp-dati")):
+        html_ = pag.get(nome, "")
+        if not html_:
+            continue
+        if stampato not in html_:
+            errore(f"{nome}: il risultato stampato del calcolatore non è quello di paga.py")
+        mjs = re.search(rf"/\*{segno}-inizio\*/(.*?)/\*{segno}-fine\*/", html_, re.S)
+        mdati = re.search(rf'<script type="application/json" id="{id_dati}">(.*?)</script>', html_, re.S)
+        maiuto = re.search(r"function fwTondo\(x\)\{.*?\}(?=function fwNum)", html_, re.S)
+        if not mjs or not mdati or not maiuto:
+            errore(f"{nome}: calcolatore, dati del calcolatore o funzione degli importi assenti")
+            continue
+        args = "c[0],c[1],c[2]" if nome == "minimum-wage" else "c[0],c[1]"
+        js = fw_node(maiuto.group(0) + ";" + mjs.group(1) + ";var D=" + mdati.group(1) + ";var casi=" + json.dumps(griglia)
+                     + f";console.log(JSON.stringify(casi.map(function(c){{var r={fn}(D,{args});return {campi};}})));")
+        if js:
+            diversi = sum(1 for c, ris in zip(griglia, js) if list(ris) != py(c) or list(ris) != diretto(c) or min(ris[:4]) < 0)
+            if diversi:
+                errore(f"{nome}: JS, paga.py e ricalcolo con decimali esatti diversi in {diversi} casi su {len(griglia)}")
+            n_casi += len(griglia)
+    # i due casi che la pagina stampa: 38 ore alla paga minima = cifra settimanale pubblicata; tutti i giorni = giorni × 7,6 × paga oraria
+    r = PG.paga_minima(N["orario"], ore_s, 0)
+    if not r["ufficiale"] or r["settimana"] != sett_c or r["anno"] != sett_c * 52 or PG.paga_minima(N["orario"], ore_s, 25)["ufficiale"] or PG.paga_minima(N["orario"], 37, 0)["settimana"] != ora_c * 37:
+        errore("minimum-wage: 38 ore alla paga minima non danno la cifra settimanale pubblicata, o la regola si applica fuori da quel caso")
+    r = PG.plp(L["settimane"], N["orario"])
+    if r["giorni"] != max_g or Dec(r["importo"]) != (max_g * ora_c * h_g).quantize(Dec(1), rounding=ROUND_HALF_UP) or PG.plp(104, N["orario"])["giorni"] != max_g:
+        errore("parental-leave-pay: il totale per tutti i giorni non è giorni × 7,6 × paga oraria, o il massimo della legge non è rispettato")
+    print(f"6f. National minimum wage e Parental Leave Pay: {N['orario']} l'ora e {N['settimanale']} per {ore_s} ore dal {N['dal']} rilette nelle frasi di business.gov.au; "
+          f"1° luglio dalla sezione 287; {max_g} giorni ({L['settimane']} settimane), {L['ore_giorno']} ore al giorno, limiti, prove e doveri del datore riletti nel Paid Parental Leave Act "
+          f"e nei file grezzi; {len(D['non_lette'])} fonti non lette dichiarate; {n_num} numeri nei testi delle {len(pag)} pagine, tutti in frasi lette; "
+          f"calcolatori JS = Python = ricalcolo con decimali esatti in {n_casi} casi.")
+
+
 # ---------------------------------------------------------------- 6b. ricerche misurate -> titoli, h1, descrizioni
 # ---------------------------------------------------------------- 6d. public holidays (13/12/2026)
 PH_GIORNI = "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday"
@@ -1154,7 +1420,7 @@ def controlla_struttura():
         if m and p not in SENZA_FONTI:
             if 'class="fonti-box"' not in t or not re.search(r"checked \d{1,2} [A-Z][a-z]+ 20\d\d", testo(t)):
                 errore(f"{nome}: pagina di contenuto senza elenco delle fonti con data di controllo")
-        if p.startswith("public-holidays/") or p in G.FW.PERCORSI:  # hanno il loro avviso; quello sul payroll tax lì non deve comparire
+        if p.startswith("public-holidays/") or p in G.FW.PERCORSI + G.PG.PERCORSI:  # hanno il loro avviso; quello sul payroll tax lì non deve comparire
             if "General information, not legal or workplace advice" not in t or "General information, not tax advice" in t:
                 errore(f"{nome}: avviso delle festività mancante, o avviso del payroll tax presente")
         elif "General information, not tax advice" not in t:
@@ -1189,6 +1455,7 @@ def controlla_struttura():
                                                                        "what-changed-2026-27/", "payday-super/", "over-the-threshold/", "about/", "how-we-check/", "privacy/"]
     attese += ["public-holidays/"] + [f"public-holidays/{s}/" for s in G.PH.ORDINE]  # 13/12/2026
     attese += list(G.FW.PERCORSI)  # 13/12/2026: redundancy pay, annual leave loading, casual loading
+    attese += list(G.PG.PERCORSI)  # 14/12/2026: minimum wage, Parental Leave Pay
     for p in attese:
         if f"{G.URL_SITO}/{p}" not in canonici:
             errore(f"pagina richiesta dal piano mancante: /{p}")
@@ -1373,6 +1640,15 @@ def browser():
         r = FW.casual(base, pct, ore)
         casi_fw.append({"pagina": "/casual-loading/", "form": "[data-fw-cas]", "campi": {"base": base, "pct": pct, "ore": ore}, "scelte": {},
                         "attesi": [FW.soldi(r["orario"]), FW.soldi(r["extra"]), FW.soldi(r["totale"])]})
+    PG = G.PG  # 14/12/2026: calcolatori delle pagine minimum wage e Parental Leave Pay, numeri attesi da paga.py
+    for orario, ore, pct in [(26.44, 38, 0), (26.44, 20, 25), (31.5, 37.5, 0), (26.44, 7.6, 0), (20, 38, 0)]:
+        r = PG.paga_minima(orario, ore, pct)
+        casi_fw.append({"pagina": "/minimum-wage/", "form": "[data-pg-mw]", "campi": {"ore": ore, "orario": orario, "pct": pct}, "scelte": {},
+                        "attesi": [FW.soldi(r["settimana"]), FW.soldi(r["orario"]), FW.soldi(r["anno"])]})
+    for sett, orario in [(26, 26.44), (22, 26.44), (8, 26.44), (0.2, 26.44), (26, 27.5)]:
+        r = PG.plp(sett, orario)
+        casi_fw.append({"pagina": "/parental-leave-pay/", "form": "[data-pg-plp]", "campi": {"settimane": sett, "orario": orario}, "scelte": {},
+                        "attesi": [FW.soldi(r["importo"]), PG.giorni_parola(r["giorni"]), FW.soldi(r["giorno"])]})
     env = dict(os.environ, CASI_CALC=json.dumps(casi), CASI_FW=json.dumps(casi_fw))
     r = subprocess.run(["node", str(RADICE / "verifica_browser.js")], capture_output=True, text=True, timeout=1500, env=env)
     print(r.stdout.strip())
@@ -1392,6 +1668,7 @@ def main():
     controlla_lsl()
     controlla_festivi()
     controlla_lavoro()
+    controlla_paga()
     controlla_struttura()
     controlla_monetizzazione()
     controlla_contatti()

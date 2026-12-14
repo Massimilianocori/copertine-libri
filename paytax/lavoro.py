@@ -400,7 +400,8 @@ CASUAL = {
         ("award-free", "Casuals with no award and no agreement", [
             "Some jobs are covered by no modern award and no enterprise agreement. For them the Act hands the question to the Fair Work Commission's yearly national minimum wage order, which <q>must set the casual loading for award/agreement free employees</q> "
             "and <q>must require employers to pay, to award/agreement free employees who are casual employees, a casual loading that at least equals the casual loading for award/agreement free employees (as applied to the employees’ base rates of pay).</q>[[fw_act_wages]]",
-            "The order is published by the Fair Work Commission, whose website refuses our checking server, so we do not print the figure it sets.[[fw_fwc]] An employer of an award-free casual should take it from the current order."]),
+            "The order is published by the Fair Work Commission, whose website refuses our checking server, so we do not print the figure it sets.[[fw_fwc]] An employer of an award-free casual should take it from the current order. "
+            "The base rate it is added to is on our <a href=\"/minimum-wage/\">national minimum wage</a> page, which also explains where we read that rate."]),
         ("definition", "Who is a casual employee: section 15A", [
             "Whether the loading is owed starts with whether the person is a casual at all. The Act's general rule has two limbs: <q>An employee is a casual employee of an employer only if: (a) the employment relationship is characterised by an absence of a firm advance commitment to continuing and indefinite work; and "
             "(b) the employee would be entitled to a casual loading or a specific rate of pay for casual employees under the terms of a fair work instrument if the employee were a casual employee, or the employee is entitled to such a loading or rate of pay under the contract of employment.</q>[[fw_act_casual]]",
