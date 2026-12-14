@@ -37,7 +37,7 @@ Finché le visite da Google a EsameB1 restano sotto il 50 % del picco (260 a set
 - OGNI riassunto del mattino: riga EsameB1 con visite da Google e da ChatGPT del giorno prima e della settimana, pagina per pagina sulle 5 pagine perse (/citta/milano/, /ente/cils/, home, /en/b1-exam-dates/, /risultati/cils/) e sugli esempi; clic sul libro. Se una pagina migliorata non risale dopo 10 giorni, si indaga quella pagina lo stesso giorno.
 - OGNI turno di costruzione (lun/mer/ven) e ogni turno serale con tempo libero: il PRIMO lavoro è un miglioramento di EsameB1 (contenuto originale sulle pagine che Google mostrava, esempi d'esame che portano ai clic sul libro, date e scadenze della sessione successiva), senza cambi di struttura fino alla fine dell'aggiornamento di Google. Prima si misura la domanda (strumento dei volumi, max 20 al giorno), poi si costruisce, revisione ≥ 8,5, si pubblica in giornata se i crediti Netlify sono sopra 150.
 - Dopo ogni pubblicazione di EsameB1: elenco degli indirizzi per «Richiedi indicizzazione» a Massimiliano, senza aspettare che lo chieda.
-- Calendario: iscrizioni CILS 4-21/1/2027, esame 11/2/2027. Le pagine devono arrivare a gennaio già pronte.
+- Calendario (sessioni.json e pagina ufficiale CILS 2027, riletta il 14/12): CILS B1 Cittadinanza 18/2/2027 (iscrizioni entro il 18/1) e 8/4; CILS B1 standard solo 10/6 e 2/12/2027; CERT.IT 11/2/2027 (iscrizioni 4-21/1). Le pagine devono arrivare a gennaio già pronte.
 Non aspettare che Massimiliano lo chieda: si fa e gli si scrive il risultato.
 
 ## Stato al 9/10/2026
