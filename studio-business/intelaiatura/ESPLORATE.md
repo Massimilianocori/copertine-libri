@@ -1664,3 +1664,8 @@ Da `ricerca-2026-12-02-sera-segugio-incasso.md`. Misure: elenco pubblico di Apif
 | Voucher piccoli editori Invitalia (fino a 15.000 €) | NO (2): codice 58.11, Camera di Commercio e attività dal 1/1/2020 | ricerca-2026-12-05-pomeriggio-segugio |
 | Etsy digitale (regole IA del 22/10/2026), taglie di sicurezza (programmi chiusi, premi medi in calo), Merch on Demand (compenso dimezzato da giugno 2026) | NO (2-2,5) | ricerca-2026-12-05-pomeriggio-segugio |
 | Licenza dei libri all'IA (Created by Humans), Culture Moves Europe, bandi regionali per editori | NO (1,5-2) | ricerca-2026-12-05-pomeriggio-segugio |
+| Prodotto digitale o abbonamento venduto dal proprio sito (campione di 600 con incassi verificati: nati nel 2026 62 % a zero, 8 % sopra 560 $ al mese) | NO (3; −3.053 / −1.750 / +12.900 con Camera di Commercio) | ricerca-2026-12-14-sera-segugio |
+| App «esaminatore a voce» per l'orale di un esame (caso provato: 11.756 $ in 30 giorni; nicchie: ispezione camion USA, orale concorso docenti) | BLOCCATA (5,5; 0 / 1.500 / 15.600): Apple 99 $, interpello, costo della voce. Rilettura il 14/1/2027 | idem |
+| Pagamenti degli assistenti IA a chi pubblica (Google AI contribution, Cloudflare Pay Per Use) | NO per ora (3,5): a inviti, importi non pubblicati | idem |
+| Invio di lettere per posta da un sito; rivendita eSIM; modelli per programmatori; comprare un prodotto avviato | NO (3-3,5): vendita diretta, zone già chiuse | idem |
+| Contatto a freddo dei clienti come leva (23 prodotti: 70 % a zero) | NO: nessun vantaggio misurato | idem |
