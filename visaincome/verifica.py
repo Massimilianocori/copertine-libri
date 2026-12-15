@@ -3623,8 +3623,8 @@ def controlla_sr():
     if (tassa, bimbi, cop, peg) != (90, 45, 30000, 3.6725):
         errori.append(f"SR: valori ufficiali cambiati ({tassa}, {bimbi}, {cop}, {peg}): ricontrollare i testi delle pagine")
 
-    def r2(x):
-        return Decimal(repr(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    def r2(x):  # stesso arrotondamento del sito (genera.r2: mezzo in su con margine sui float, es. 118482.19499999998 -> .20)
+        return Decimal(repr(math.floor(x * 100 + 0.5 + 1e-9) / 100)).quantize(Decimal("0.01"))
 
     def fmt(x, val):
         d = r2(x)

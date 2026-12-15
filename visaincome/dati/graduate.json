@@ -1,8 +1,8 @@
 {
 "_nota": "Generato da raccolta/graduate.py: non modificare a mano (i valori letti a mano stanno in LETTURE dentro lo script). Fonti: GOV.UK (Open Government Licence v3.0), lette il giorno indicato.",
-"generato_il": "2026-10-30",
-"letto_il": "2026-10-30",
-"impronta": "6ff743e14cbdfb728d53",
+"generato_il": "2026-12-15",
+"letto_il": "2026-12-15",
+"impronta": "b349ea287ca65730f4f1",
 "domanda": {
 "data": "2026-10-30",
 "metodo": "https://suggestqueries.google.com/complete/search?client=firefox&gl=<uk|in|ng|pk>&hl=en&q=…",
@@ -418,8 +418,8 @@
 "titolo": "Graduate visa",
 "http": 200,
 "aggiornata": "2024-10-31",
-"sha256": "68fa36ae446edb0370e6a46a63f177ce4ab06005fa29a93b182743b0db82aa9d",
-"letto_il": "2026-10-30",
+"sha256": "dc8873bae71e7bfe3eb4d6d8f939477f2017a5d78cf981920728cedca72afeee",
+"letto_il": "2026-12-15",
 "titolo_nostro": "Graduate visa (GOV.UK guide)"
 },
 "appendice": {
@@ -428,7 +428,7 @@
 "http": 200,
 "aggiornata": "2026-08-03",
 "sha256": "eb66d2e6cf420a41bc1236d1f5aba8b499af32b6d10f2b7a4de304cfe30e2a2a",
-"letto_il": "2026-10-30",
+"letto_il": "2026-12-15",
 "titolo_nostro": "Immigration Rules: Appendix Graduate"
 },
 "hc1333": {
@@ -437,7 +437,7 @@
 "http": 200,
 "aggiornata": "2025-11-11",
 "sha256": "2f7b71db0ab0535c21f7819fad90b2773963dae8e5593e0a94cfd7e515459857",
-"letto_il": "2026-10-30",
+"letto_il": "2026-12-15",
 "titolo_nostro": "Statement of changes to the Immigration Rules: HC 1333, 14 October 2025"
 },
 "memorandum": {
@@ -446,7 +446,7 @@
 "http": 200,
 "aggiornata": "2025-11-11",
 "sha256": "e15f2a78a6d07e99123c9bdb7201c0c1148fd94b0921f3361060e6abea5299fe",
-"letto_il": "2026-10-30",
+"letto_il": "2026-12-15",
 "titolo_nostro": "Explanatory memorandum to the Statement of changes HC 1333"
 },
 "ihs": {
@@ -455,7 +455,7 @@
 "http": 200,
 "aggiornata": "2024-11-28",
 "sha256": "7e31ed791bbb716c2fec889cd2160e4172e9008f74712ab3eaffd6d99d39b3bd",
-"letto_il": "2026-10-30",
+"letto_il": "2026-12-15",
 "titolo_nostro": "Pay for UK healthcare as part of your immigration application"
 },
 "tariffe": {
@@ -464,7 +464,7 @@
 "http": 200,
 "aggiornata": "2026-09-10",
 "sha256": "7a76ee561c90d18e84bddf525642fc4c9b1a66d58667b1e6418cd3c00d5dbbdf",
-"letto_il": "2026-10-30",
+"letto_il": "2026-12-15",
 "titolo_nostro": "UK visa fees (Home Office)"
 }
 },
