@@ -165,7 +165,10 @@ def riquadro_aff(f):
 
 
 TOGLI_AFFILIATI_SOTTO_CANCELLO = True
-MIN_PROPRIE_AFFILIATI = 230  # 5/12/2026 (studio AdSense, B6): nessun riquadro di affiliazione sotto 200 parole proprie fuori dalle citazioni
+MIN_PROPRIE_AFFILIATI = 255  # 5/12/2026 (studio AdSense, B6): nessun riquadro di affiliazione sotto 200 parole proprie fuori dalle citazioni
+# 15/12/2026: 255. Con 26 pagine sottili fuori indice (MIN_PROPRIE_INDICE) le pagine in indice scendono a 192: a 230 i riquadri restavano su
+# 64 pagine (33,3 %); a 255 escono gli 8 riquadri delle pagine tra 230 e 254 parole proprie (New Brunswick 230, Cechia 234, Air India 241,
+# Queensland 245, Frontier 246, Svizzera 248, Ryanair 250, Austria 251): 56 su 192, 29,2 %.
 # 6/12/2026 sera: 230. Con 30 pagine deboli unite ai loro indici le pagine scendono a 218: a 210 i riquadri restavano su 70 pagine (32,1 %);
 # a 230 escono i 5 riquadri delle pagine tra 210 e 229 parole proprie (Alberta 213, WestJet 216, British Columbia 222, Italo 226,
 # Finlandia 226): 65 su 218, 29,8 %.
@@ -350,6 +353,137 @@ def cancello_pubblicita():
     print(f"Cancello della pubblicità: soglia {MIN_PAROLE_PROPRIE} parole proprie fuori dalle citazioni; script AdSense su {con_script} pagine in indice, tolto da "
           f"{len(SOTTO_CANCELLO)} ({', '.join(f'{k} {v}' for k, v in sorted(fam.items()))}); riquadri di affiliazione tolti da {len(SENZA_AFFILIATI)} "
           f"pagine sotto {MIN_PROPRIE_AFFILIATI} parole proprie")
+
+
+# Pagine sottili fuori indice (15/12/2026, revisione AdSense in corso; un altro sito della rete rifiutato per «Low value content»).
+# Regola fissa e automatica, nessun elenco a mano: una pagina che starebbe in indice con meno di MIN_PROPRIE_INDICE parole proprie resta
+# online e linkata (stesso indirizzo, nessun rinvio), ma esce dall'indice: <meta name="robots" content="noindex, follow">, nessun
+# canonical, fuori dalla sitemap, niente script AdSense (al suo posto il segno «pagina volutamente senza pubblicità») e nessun riquadro
+# di affiliazione. Rientra da sola quando viene arricchita.
+# Misura (quella dello strumento di controllo esterno, diversa dal cancello della pubblicità): parole dentro <main>, tolti script e stili;
+# una parola è propria se non sta in un gruppo di GRUPPO_PAROLE parole di fila presente in almeno MIN_PAGINE_COMUNE pagine in indice.
+# Qui la misura si fa senza i riquadri di affiliazione (il cancello li può togliere dopo) e prima dei blocchi «Related» di recupero():
+# controllo_sottili_finale() la rifà sul sito finito; se una pagina in sitemap è scesa sotto la soglia la scrive tra le «forzate» di
+# dati/sottili.json e ferma la generazione: alla generazione dopo esce dall'indice da sola. Le pagine obbligatorie (ESENTI_SOTTILI) non
+# escono mai dall'indice: sotto la soglia fermano la generazione (vanno arricchite). verifica.py, punto 33, rifà misura e controlli.
+MIN_PROPRIE_INDICE = 300
+MARGINE_FORZATE = 60   # una pagina «forzata» torna alla misura normale quando supera la soglia di almeno queste parole
+MARGINE_RIENTRO = 30   # isteresi: una pagina che era sottile alla generazione precedente rientra in indice solo da soglia + margine (330)
+ESENTI_SOTTILI = {"", "about/", "contact/", "privacy.html", "how-we-check/"}
+SOTTILI = {}           # percorso -> parole proprie, pagine uscite dall'indice con questa regola
+ROBOTS_SOTTILI = '<meta name="robots" content="noindex, follow">'
+_f_sottili = RADICE / "dati" / "sottili.json"
+# Le pagine sottili della generazione precedente: la home (scritta prima della misura) non le mette tra le sue schede. Se la misura di
+# questa generazione ne trova una nuova che la home linka, fuori_indice_sottili() scrive il file e ferma la generazione: basta rigenerare.
+try:
+    SOTTILI_PRIMA = set(json.loads(_f_sottili.read_text(encoding="utf-8")).get("pagine", {}))
+except (OSError, ValueError):
+    SOTTILI_PRIMA = set()
+
+
+def parole_main(html):
+    """Le parole dentro <main> (script e stili tolti), come le conta la misura delle pagine sottili."""
+    m = re.search(r"(?s)<main.*?</main>", html)
+    t = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", m.group(0) if m else html)
+    return unescape(re.sub(r"<[^>]+>", " ", t)).split()
+
+
+def proprie_main(pagine):
+    """{percorso: html} -> {percorso: parole proprie} con la misura delle pagine sottili (gruppi comuni contati solo tra queste pagine)."""
+    from collections import Counter
+    n = GRUPPO_PAROLE
+    parole = {u: parole_main(h) for u, h in pagine.items()}
+    in_pagine = Counter()
+    for w in parole.values():
+        in_pagine.update({tuple(w[i:i + n]) for i in range(len(w) - n + 1)})
+    out = {}
+    for u, w in parole.items():
+        propria = [False] * len(w)
+        for i in range(len(w) - n + 1):
+            if in_pagine[tuple(w[i:i + n])] < MIN_PAGINE_COMUNE:
+                propria[i:i + n] = [True] * n
+        out[u] = sum(propria)
+    return out
+
+
+def _forzate_sottili():
+    try:
+        return set(json.loads(_f_sottili.read_text(encoding="utf-8")).get("forzate", []))
+    except (OSError, ValueError):
+        return set()
+
+
+def _scrivi_sottili(forzate):
+    from collections import Counter
+    fam = Counter("/".join(u.split("/")[:2]) if u.startswith("available-in/") else u.split("/")[0] for u in SOTTILI)
+    _f_sottili.write_text(json.dumps({
+        "_nota": "Scritto da genera.py (fuori_indice_sottili): pagine online ma fuori indice perché hanno meno di «soglia» parole proprie "
+                 "dentro <main> (gruppi di 5 parole presenti in almeno 3 pagine in indice non contano). Hanno noindex, follow; nessun "
+                 "canonical; non sono in sitemap; niente AdSense né riquadri di affiliazione. «forzate»: pagine che la misura rifatta sul "
+                 "sito finito ha trovato sotto la soglia (controllo_sottili_finale). Non modificare a mano: si riscrive a ogni generazione.",
+        "soglia": MIN_PROPRIE_INDICE, "margine_rientro": MARGINE_RIENTRO, "gruppo_parole": GRUPPO_PAROLE, "pagine_per_gruppo_comune": MIN_PAGINE_COMUNE,
+        "pagine_in_indice": len(URLS), "fuori_indice": len(SOTTILI), "per_sezione": dict(sorted(fam.items())),
+        "forzate": sorted(forzate), "pagine": dict(sorted(SOTTILI.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+
+
+def fuori_indice_sottili():
+    """Toglie dall'indice (noindex, follow; via canonical, script AdSense e riquadri di affiliazione; fuori da URLS e quindi dalla sitemap)
+    le pagine con meno di MIN_PROPRIE_INDICE parole proprie. Gira dopo taglio() e prima del cancello della pubblicità e di recupero()."""
+    forzate = _forzate_sottili()
+    tenute = set()
+    while True:
+        pagine = {u: _RE_ESIM.sub(" ", _file_di(u).read_text(encoding="utf-8")) for u in URLS}
+        n = proprie_main(pagine)
+        tenute |= {u for u in forzate if u in n and n[u] < MIN_PROPRIE_INDICE + MARGINE_FORZATE}
+        nuove = {u: n[u] for u in URLS if n[u] < MIN_PROPRIE_INDICE or u in tenute
+                 or (u in SOTTILI_PRIMA and u not in ESENTI_SOTTILI and n[u] < MIN_PROPRIE_INDICE + MARGINE_RIENTRO)}
+        ferme = sorted(u for u in nuove if u in ESENTI_SOTTILI)
+        if ferme:
+            raise SystemExit(f"pagine sottili: pagine obbligatorie sotto {MIN_PROPRIE_INDICE} parole proprie, da arricchire (non escono dall'indice): "
+                             f"{[(u or 'home', nuove[u]) for u in ferme]}")
+        if not nuove:
+            break
+        for u in nuove:
+            f = _file_di(u)
+            h = f.read_text(encoding="utf-8")
+            canonico = f'<link rel="canonical" href="{URL_SITO}/{u}">'
+            assert h.count(canonico) == 1 and h.count("</head>") == 1 and "noindex" not in h[:h.index("</head>")], u
+            h = h.replace(canonico, "").replace("</head>", ROBOTS_SOTTILI + "\n</head>")
+            if ADSENSE_HEAD:
+                assert h.count(ADSENSE_HEAD) == 1, u
+                h = h.replace(ADSENSE_HEAD, ADSENSE_HEAD_NO)
+            if MON.ha_link_sponsorizzati(h):
+                h = _RE_ESIM.sub("", h)
+                h = h.replace(MON.nota_trasparenza("en") + "\n</div>\n</main>", "\n</div>\n</main>")
+                if MON.ha_link_sponsorizzati(h):
+                    raise SystemExit(f"pagine sottili: {u} esce dall'indice ma ha ancora un link di affiliazione fuori dai segni")
+            f.write_text(h, encoding="utf-8")
+            SOTTILI[u] = nuove[u]
+        URLS[:] = [u for u in URLS if u not in SOTTILI]
+    _scrivi_sottili(tenute)
+    dalla_home = sorted(x for x in set(re.findall(r'<a\b[^>]*?\bhref="([^"#?:]*)', _file_di("").read_text(encoding="utf-8"))) if x and x in SOTTILI)
+    if dalla_home:
+        raise SystemExit(f"pagine sottili: la home linka pagine appena uscite dall'indice ({dalla_home}). L'elenco è scritto in dati/sottili.json: "
+                         "rigenerare (la home le lascia fuori da sola).")
+    from collections import Counter
+    fam = Counter("/".join(u.split("/")[:2]) if u.startswith("available-in/") else u.split("/")[0] for u in SOTTILI)
+    print(f"Pagine sottili: {len(SOTTILI)} pagine sotto {MIN_PROPRIE_INDICE} parole proprie fuori indice e senza AdSense, online e linkate "
+          f"({', '.join(f'{k} {v}' for k, v in sorted(fam.items()))}); restano in indice {len(URLS)} pagine")
+
+
+def controllo_sottili_finale():
+    """Sul sito finito: nessuna pagina in sitemap sotto MIN_PROPRIE_INDICE parole proprie, nessuna pagina fuori indice con AdSense."""
+    n = proprie_main({u: _file_di(u).read_text(encoding="utf-8") for u in URLS})
+    sotto = {u: x for u, x in n.items() if x < MIN_PROPRIE_INDICE}
+    if sotto:
+        _scrivi_sottili(_forzate_sottili() | (set(sotto) - ESENTI_SOTTILI))
+        raise SystemExit(f"pagine sottili: sul sito finito {len(sotto)} pagine in sitemap hanno meno di {MIN_PROPRIE_INDICE} parole proprie: "
+                         f"{sorted(sotto.items())[:8]}. Scritte tra le «forzate» di dati/sottili.json: rigenerare (escono dall'indice da sole); "
+                         "le pagine obbligatorie vanno arricchite.")
+    for u in SOTTILI:
+        h = _file_di(u).read_text(encoding="utf-8")
+        if "adsbygoogle" in h or "googlesyndication.com" in h or MON.ha_link_sponsorizzati(h) or ROBOTS_SOTTILI not in h:
+            raise SystemExit(f"pagine sottili: {u} è fuori indice ma ha AdSense, un link di affiliazione o non ha il noindex")
 
 
 def ci_sono_affiliati():
@@ -4965,7 +5099,9 @@ def riassunto_srv(S):
 # 9/12/2026 (indagine Google del 9/12, azione B2): i 6 indici di servizio che salgono da Google hanno in testa un riquadro scritto da noi
 # (che cosa risponde la lista a chi viaggia, come leggere la tabella, data del controllo) e in fondo le domande con la risposta presa dai
 # dati (dati/servizi.json), con fonte e data. Nessun fatto nuovo: conti e nomi dei dati, frasi fisse già usate nelle pagine Paese.
-SRV_GUIDA = ("apple-pay", "spotify", "apple-tv", "starlink", "stripe", "wise")
+# 15/12/2026 (pagine sottili): anche Apple Music e Uber, i due indici di servizio che restavano sotto le 300 parole proprie e che ricevono
+# i rinvii delle pagine Paese unite. Stessi criteri: solo conti e nomi di dati/servizi.json e frasi ufficiali già raccolte.
+SRV_GUIDA = ("apple-pay", "spotify", "apple-tv", "starlink", "stripe", "wise", "apple-music", "uber")
 N_FAQ_UNITE_SRV = 5
 
 
@@ -5010,6 +5146,49 @@ def guida_srv(S):
                          'row of the country you visit: ask the bank before you leave. Apple\'s sentence on where Apple Pay is accepted is '
                          '<a href="#what-the-list-covers">quoted further down</a>, with its sentence on sending money to other people, which is narrower.')
         punti.append(f"“Not on the list” ({len(fuori)} rows) means Apple's page does not name the country. The page gives no reason, and we do not read it as a ban.")
+    elif sl == "apple-music":
+        titolo = "Before you travel: what Apple's page answers about Apple Music"
+        punti.append(f"It answers one question: for which countries and regions does Apple's page show Apple Music among the services offered there? "
+                     f"On {d} that was true for {len(con)} of the {tot} countries and territories in our table.")
+        if no:
+            punti.append(f"“{escape(breve_srv(S, no[0]))}” ({len(no)} rows) is not the same as “Not on the list”: Apple's page does name {nomi(no)}, "
+                         "but shows no Apple Music under that name.")
+        punti.append(f"“Not on the list” ({len(fuori)} rows) means Apple's page does not name the country or region at all. The page gives no reason, "
+                     "and we do not read it as a ban.")
+        if "apple_media_varia" in F:
+            punti.append(f"About what you can do in each place, the same page adds a caution: “{escape(F['apple_media_varia']['frase'])}” It does not say "
+                         "what happens to a subscription you already have when you travel somewhere that is not on it, so we cannot answer that from "
+                         "the official data.")
+        tv = next((x for x in SERVIZI_SRV if x["slug"] == "apple-tv"), None)
+        if tv and tv["fonte"] == S["fonte"]:
+            solo_musica = [c for c in con if stato_srv(tv, c)[0] != "si"]
+            solo_tv = [c for c in tutti if stato_srv(tv, c)[0] == "si" and c not in con]
+            if solo_musica or solo_tv:
+                punti.append(f'Apple keeps one page for all its media services, and the answer can differ from one service to the next. On {d}, '
+                             + (f"{len(solo_musica)} places had Apple Music but not the Apple TV subscription ({nomi(solo_musica)})" if solo_musica
+                                else "no place had Apple Music without the Apple TV subscription")
+                             + (f"; {len(solo_tv)} had the Apple TV subscription but not Apple Music ({nomi(solo_tv)})" if solo_tv else "")
+                             + f'. Our <a href="../apple-tv/">Apple TV table</a> is read from that page too.')
+    elif sl == "uber":
+        titolo = "Before you travel: what Uber's cities page answers"
+        punti.append(f"Uber's page is a list of cities, not of countries. On {d} it named cities in {len(con)} of the {tot} countries and territories "
+                     "in our table: a “Yes” here means that at least one city of that country is on the page, not that Uber covers the whole country.")
+        punti.append("We keep the country, not the city names. To know whether the town or the airport you are going to is covered, open Uber's page "
+                     "and look for that city.")
+        punti.append(f"“Not on the list” ({len(fuori)} rows) means that no city of that country is on Uber's page. The page gives no reason, and we do "
+                     "not read it as a ban.")
+        if "uber_lista" in F:
+            punti.append(f"The only total we quote is Uber's own: “{escape(F['uber_lista']['frase'])}” The page gives no number "
+                         "for each country, and we do not count the cities ourselves.")
+        bolt = next((x for x in SERVIZI_SRV if x["slug"] == "bolt"), None)
+        if bolt:
+            con_b = [c for c in tutti if stato_srv(bolt, c)[0] == "si"]
+            due = [c for c in con if c in con_b]
+            solo_b = [c for c in con_b if c not in con]
+            punti.append(f'Bolt, the other ride app in our tables, publishes its own cities page (checked on {data_controllo_srv(bolt)}). '
+                         f"{len(due)} countries are on both lists and {len(con) - len(due)} only on Uber's"
+                         + (f"; {len(solo_b)} are only on Bolt's: {nomi(solo_b)}" if solo_b else "")
+                         + f'. The <a href="../bolt/">Bolt table</a> has them all.')
     elif sl == "spotify":
         titolo = "Before you travel: what Spotify's list answers"
         punti.append(f"The list is about signing up. On {d} Spotify's page named {len(con)} of the {tot} countries and territories in our table as places "
@@ -5214,13 +5393,18 @@ def pagina_srv_servizio(S):
                        f'<p>Wise also says:</p>{cit_srv(["wise_ovunque"])}')
     # griglia: le pagine più cercate (per Starlink, che dal 12/11/2026 ha una pagina per ogni Paese, solo quelle; le altre dalla tabella)
     griglia = "".join(f'<a href="{rel}{url_srv(S, c)}">{escape(nome_srv(c))}<small>{escape(breve_srv(S, c))}</small></a>' for c in cercate_srv(S) if c in pagine)
+    # 15/12/2026: Starlink non ha più pagine per Paese (unite a questo indice, dati/taglio.json): la griglia dei Paesi più cercati porta
+    # alla riga del Paese nella tabella qui sotto (ancora = codice ISO della riga)
+    salti = S["slug"] in SRV_DOMANDA_PER_PAESE and not pagine
+    if salti:
+        griglia = "".join(f'<a href="#{c.lower()}">{escape(nome_srv(c))}<small>{escape(breve_srv(S, c))}</small></a>' for c in cercate_srv(S) if c in PAESI_ISO)
     faq_h, faq_ld = html_faq_servizio_srv(S)
     corpo = f"""<section class="hero">{h1_diviso(f"Where is {n} available? Official list of countries ({ANNO})")}
 <p class="lead" id="answer">{escape(prima)}</p>{extra_servizio_srv(S)}</section>
 <ul class="stat"><li><strong>{len(con)}</strong>{"“Available”" if S["slug"] == "starlink" else "on the list"}</li>{f'<li><strong>{len(arr)}</strong>“Coming soon”</li>' if S["slug"] == "starlink" else ""}{f'<li><strong>{sum(1 for c in con if S["paesi"][c].get("tocco"))}</strong>with tap to pay</li>' if S["slug"] == "google-wallet" else ""}<li><strong>{d}</strong>last checked</li></ul>
 {fonte_srv(S)}{guida_srv(S)}
 <h2>{"Most searched countries" if S["slug"] in SRV_DOMANDA_PER_PAESE else f"Is {escape(n)} available in my country?"}</h2>
-{f'<p>These are the countries people search for most. The table below has every country and territory in the official data; {len(pagine)} of them (the linked names) have their own page.</p>' if S["slug"] in SRV_DOMANDA_PER_PAESE else ""}
+{('<p>These are the countries people search for most: each name jumps to its row in the table below, which has every country and territory in the official data.</p>' if salti else f'<p>These are the countries people search for most. The table below has every country and territory in the official data; {len(pagine)} of them (the linked names) have their own page.</p>') if S["slug"] in SRV_DOMANDA_PER_PAESE else ""}
 <div class="griglia g-srv">{griglia}</div>
 {AD}
 {riassunto_srv(S)}
@@ -10888,12 +11072,12 @@ def home():
         return (url, f'<a href="{url}">{titolo}<small>{piccolo}</small></a>')
 
     def scelte(voci, n=None):
-        voci = [(u, h) for u, h in voci if resta(u) and not fuori_indice(u)]
+        voci = [(u, h) for u, h in voci if resta(u) and not fuori_indice(u) and u not in SOTTILI_PRIMA]   # 15/12/2026: né pagine sottili fuori indice
         ordine = sorted(range(len(voci)), key=lambda i: (-vis.get(voci[i][0], 0), i))
         return "".join(voci[i][1] for i in (ordine if n is None else ordine[:n]))
 
     def fisse(voci):
-        voci = [h for u, h in voci if resta(u) and not fuori_indice(u)]
+        voci = [h for u, h in voci if resta(u) and not fuori_indice(u) and u not in SOTTILI_PRIMA]
         return "".join(voci)
 
     bagagli = scelte([sk(f'cabin-bags/{C["slug"]}/', escape(C["nome"]), escape(misura_breve(borsa_gratis(C, "sotto") or borsa_gratis(C, "sopra"))) + " free")
@@ -11067,7 +11251,17 @@ def contatti():
 <label>Message<textarea name="message" rows="6" required maxlength="4000"></textarea></label>
 <label class="check"><input type="checkbox" name="consent" value="yes" required><span>I have read the <a href="{rel}privacy.html">privacy notice</a>.</span></label>
 <button class="btn" type="submit">Send</button><p class="errore" data-errore hidden>Sorry, it did not work. Please try again.</p></form>
-<div class="ok" data-ok hidden><strong>Thank you.</strong> We will check the official source and reply by email.</div></section>"""
+<div class="ok" data-ok hidden><strong>Thank you.</strong> We will check the official source and reply by email.</div></section>
+<div class="testo">
+<h2>What helps us most</h2>
+<ul><li><strong>The page</strong> where you saw the rule, and the sentence, size, fee or date you think is wrong or no longer current.</li>
+<li><strong>The official source</strong> that shows the change: the page of the government, airport operator, airline, transport operator or company that sets the rule. We correct a page only after reading that official page again ourselves; blogs, forums, news articles and screenshots are not enough.</li>
+<li><strong>Something to add</strong>: an airport, an airline, a country or a service that is missing. Tell us which one and, if you know it, where its official rule is published. If we cannot read the official page, or it is unclear, we leave it out and say so on the site.</li></ul>
+<h2>What we cannot do</h2>
+<p>We cannot tell you whether you will be allowed to board or to cross a border, check your passport, visa or booking, or follow a refund, a claim or an application for you. {NOME} is an independent information site: there is no travel agency, airline, airport or government office behind it, and we do not sell tickets, visas or travel services. For your own trip the airline, the airport and the border officials of the country you travel to decide: ask them, or the embassy of that country, before you leave.</p>
+<h2>Who you are writing to</h2>
+<p>The site is run from Italy by one person as an independent project (see <a href="{rel}about/">About and sources</a>). The form sends us your email address, the country or airport if you name one, your message and the page you came from; we use them to answer you and to correct the site, as the <a href="{rel}privacy.html">privacy notice</a> explains. Where the rules come from and what happens when an official source changes is in <a href="{rel}{COME_BASE}/">How we check</a>.</p>
+</div>"""
     pagina("contact/", f"Contact | {NOME}", f"Contact {NOME}: report a change in an official travel rule or ask for an airport.", corpo,
            briciole=[("Contact", "contact/")])
 
@@ -11165,7 +11359,7 @@ def date_lastmod():
     reg = json.loads(REGISTRO_LASTMOD.read_text(encoding="utf-8"))["pagine"] if REGISTRO_LASTMOD.exists() else {}
     oggi = OGGI.isoformat()
     nuovo = {}
-    for u in URLS:
+    for u in URLS + sorted(SOTTILI):   # 15/12/2026: le pagine sottili fuori indice restano nel registro (la data torna quella vera se rientrano)
         imp, dato = IMPRONTE[u], LASTMOD.get(u)
         if u in reg and reg[u][1] == imp:
             d = reg[u][0]
@@ -11202,7 +11396,8 @@ def scrivi_sitemap():
         indice.append(f"<sitemap><loc>{URL_SITO}/sitemap-{nome}.xml</loc><lastmod>{max(date_[u] for u in uu)}</lastmod></sitemap>")
     (SITO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex {xmlns}>{"".join(indice)}</sitemapindex>\n')
     # vecchi indirizzi: solo quelli la cui pagina esiste ancora (il vecchio host risponde 301 verso la stessa pagina, che risponde 200)
-    vecchi = [p for p in VECCHI["percorsi"] if (SITO / (p if p.endswith(".html") else p + "index.html")).is_file()]
+    # (15/12/2026: senza le pagine sottili fuori indice: non si chiede a Google di rileggere un indirizzo che porta a un noindex)
+    vecchi = [p for p in VECCHI["percorsi"] if (SITO / (p if p.endswith(".html") else p + "index.html")).is_file() and p not in SOTTILI]
     if vecchi:
         voci = "".join(f"<url><loc>https://{VECCHI['host']}/{p}</loc></url>" for p in vecchi)
         (SITO / "sitemap-vecchi-indirizzi.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {xmlns}>{voci}</urlset>\n')
@@ -11402,8 +11597,11 @@ def scrivi_rinvii():
         if not x["a"]:
             continue
         assert x["a"] in URLS, f"rinvio di {u} verso una pagina che non è in indice: {x['a']}"
-        righe.append(f"https://{vecchio}/{u} {URL_SITO}/{x['a']} 301!")
-        righe.append(f"/{u} /{x['a']} 301")
+        ancora = f"#{x['ancora']}" if x.get("ancora") else ""   # 15/12/2026: pagine sottili unite all'indice: il 301 porta alla riga della tabella
+        if ancora and f' id="{x["ancora"]}"' not in _file_di(x["a"]).read_text(encoding="utf-8"):
+            raise SystemExit(f"rinvio di {u}: l'indice {x['a']} non ha la riga con id {x['ancora']}")
+        righe.append(f"https://{vecchio}/{u} {URL_SITO}/{x['a']}{ancora} 301!")
+        righe.append(f"/{u} /{x['a']}{ancora} 301")
     (SITO / "_redirects").write_text("\n".join(righe) + "\n", encoding="utf-8")
     (DATI / "taglio_stato.json").write_text(json.dumps({
         "_nota": "Scritto da genera.py a ogni generazione: stato del sito dopo il taglio (dati/taglio.json). verifica.py, punto 41.",
@@ -11442,6 +11640,7 @@ def recupero():
     from collections import defaultdict
     pagine = {(f.relative_to(SITO).as_posix()[:-len("index.html")] if f.name == "index.html" else f.relative_to(SITO).as_posix()): f.read_text(encoding="utf-8")
               for f in SITO.rglob("*.html") if f.name != "404.html" and not f.name.startswith("google")}
+    pagine = {u: h for u, h in pagine.items() if u not in SOTTILI}   # 15/12/2026: le pagine sottili fuori indice non prendono blocchi e non ne ricevono
     indic = set(URLS)
     entrata = defaultdict(set)
     uscita = {}
@@ -12140,10 +12339,12 @@ def main():
     contatti()
     privacy()
     taglio()
+    fuori_indice_sottili()   # 15/12/2026: pagine sotto le 300 parole proprie fuori indice (prima del cancello: URLS = pagine in indice)
     cancello_pubblicita()
     cancello_qualita()
     recupero()
     extra()
+    controllo_sottili_finale()
     auto = sum(1 for P in PAESI if P["regola"])
     print(f"«Related» delle pagine di arrivo: {len(RECUPERO['vicine'])} pagine ({len(RECUPERO['arrivo'])} di arrivo + pagine con visite della stessa "
           f"cartella; {len(RECUPERO['vicine_senza'])} senza abbastanza pagine vicine), {sum(len(v) for v in RECUPERO['vicine'].values())} link")

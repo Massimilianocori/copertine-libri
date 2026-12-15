@@ -1,0 +1,12 @@
+{
+"_nota": "Scritto da genera.py (fuori_indice_sottili): pagine online ma fuori indice perché hanno meno di «soglia» parole proprie dentro <main> (gruppi di 5 parole presenti in almeno 3 pagine in indice non contano). Hanno noindex, follow; nessun canonical; non sono in sitemap; niente AdSense né riquadri di affiliazione. «forzate»: pagine che la misura rifatta sul sito finito ha trovato sotto la soglia (controllo_sottili_finale). Non modificare a mano: si riscrive a ogni generazione.",
+"soglia": 300,
+"margine_rientro": 30,
+"gruppo_parole": 5,
+"pagine_per_gruppo_comune": 3,
+"pagine_in_indice": 530,
+"fuori_indice": 0,
+"per_sezione": {},
+"forzate": [],
+"pagine": {}
+}

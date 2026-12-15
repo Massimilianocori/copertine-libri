@@ -1,5 +1,5 @@
 {
-"_nota": "Scritto da raccolta/taglio.py: pagine uscite dal sito con il taglio del 5/12/2026 (regola nello script e in NOTE.md). \"a\": pagina che resta a cui porta il rinvio 301 (sito/_redirects); null = nessuna regola, la pagina risponde 404. genera.py non scrive queste pagine e toglie ogni link verso di loro. Per far tornare una pagina: toglierla da qui e rigenerare. Una nuova misura AGGIUNGE uscite, non toglie quelle già decise.",
+"_nota": "Scritto da raccolta/taglio.py: pagine uscite dal sito con il taglio del 5/12/2026 (regola nello script e in NOTE.md). \"a\": pagina che resta a cui porta il rinvio 301 (sito/_redirects); null = nessuna regola, la pagina risponde 404. genera.py non scrive queste pagine e toglie ogni link verso di loro. Per far tornare una pagina: toglierla da qui e rigenerare. Una nuova misura AGGIUNGE uscite, non toglie quelle già decise. 15/12/2026: aggiunte a mano le pagine sottili unite al loro indice (campo \"ancora\": il 301 porta alla riga della tabella, /indice/#ancora).",
 "deciso_il": "2026-12-05",
 "periodo_visite": "2026-10-17 / 2026-12-04",
 "visite_lette_il": "2026-12-05",
@@ -24,7 +24,7 @@
 "tutte_le_pagine": 1359,
 "pagine_che_restano": 1042
 },
-"con_301": 696,
+"con_301": 720,
 "senza_regola_404": 948,
 "aggiunte_2026_12_06": {
 "deciso_il": "2026-12-06",
@@ -1761,6 +1761,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/apple-tv/china/": {
+"a": "available-in/apple-tv/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 7,
+"era_in_indice": true,
+"proprie_main": 225,
+"ancora": "cn"
+},
 "available-in/apple-tv/croatia/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -2493,11 +2501,27 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/afghanistan/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 13,
+"era_in_indice": true,
+"proprie_main": 135,
+"ancora": "af"
+},
 "available-in/starlink/albania/": {
 "a": null,
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/algeria/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 5,
+"era_in_indice": true,
+"proprie_main": 98,
+"ancora": "dz"
 },
 "available-in/starlink/american-samoa/": {
 "a": null,
@@ -2669,6 +2693,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/british-virgin-islands/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 7,
+"era_in_indice": true,
+"proprie_main": 130,
+"ancora": "vg"
+},
 "available-in/starlink/brunei/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -2692,6 +2724,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/cambodia/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 9,
+"era_in_indice": true,
+"proprie_main": 98,
+"ancora": "kh"
 },
 "available-in/starlink/cameroon/": {
 "a": "available-in/starlink/",
@@ -2737,6 +2777,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/china/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 10,
+"era_in_indice": true,
+"proprie_main": 168,
+"ancora": "cn"
+},
 "available-in/starlink/colombia/": {
 "a": "available-in/starlink/",
 "motivo": "debole",
@@ -2768,6 +2816,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/cuba/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 6,
+"era_in_indice": true,
+"proprie_main": 131,
+"ancora": "cu"
 },
 "available-in/starlink/curacao/": {
 "a": null,
@@ -2811,11 +2867,27 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/dominican-republic/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 4,
+"era_in_indice": true,
+"proprie_main": 94,
+"ancora": "do"
+},
 "available-in/starlink/ecuador/": {
 "a": null,
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/egypt/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 6,
+"era_in_indice": true,
+"proprie_main": 98,
+"ancora": "eg"
 },
 "available-in/starlink/el-salvador/": {
 "a": null,
@@ -2904,6 +2976,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/germany/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 11,
+"era_in_indice": true,
+"proprie_main": 79,
+"ancora": "de"
 },
 "available-in/starlink/ghana/": {
 "a": null,
@@ -3235,6 +3315,14 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/mexico/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 8,
+"era_in_indice": true,
+"proprie_main": 120,
+"ancora": "mx"
+},
 "available-in/starlink/micronesia/": {
 "a": null,
 "motivo": "già fuori indice",
@@ -3267,11 +3355,27 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/morocco/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 7,
+"era_in_indice": true,
+"proprie_main": 98,
+"ancora": "ma"
+},
 "available-in/starlink/mozambique/": {
 "a": null,
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/myanmar/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 7,
+"era_in_indice": true,
+"proprie_main": 98,
+"ancora": "mm"
 },
 "available-in/starlink/namibia/": {
 "a": null,
@@ -3493,11 +3597,27 @@
 "visite": 0,
 "era_in_indice": false
 },
+"available-in/starlink/saudi-arabia/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 30,
+"era_in_indice": true,
+"proprie_main": 114,
+"ancora": "sa"
+},
 "available-in/starlink/senegal/": {
 "a": null,
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"available-in/starlink/serbia/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 5,
+"era_in_indice": true,
+"proprie_main": 98,
+"ancora": "rs"
 },
 "available-in/starlink/seychelles/": {
 "a": null,
@@ -3579,6 +3699,14 @@
 "visite": 1,
 "era_in_indice": false
 },
+"available-in/starlink/sudan/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 5,
+"era_in_indice": true,
+"proprie_main": 128,
+"ancora": "sd"
+},
 "available-in/starlink/suriname/": {
 "a": "available-in/starlink/",
 "motivo": "debole",
@@ -3606,6 +3734,14 @@
 "visite_28_giorni": 3,
 "era_in_indice": true,
 "proprie": 14
+},
+"available-in/starlink/taiwan/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 10,
+"era_in_indice": true,
+"proprie_main": 98,
+"ancora": "tw"
 },
 "available-in/starlink/tajikistan/": {
 "a": null,
@@ -3661,6 +3797,14 @@
 "proprie": 30,
 "somiglianza": 0.693
 },
+"available-in/starlink/turkey/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 21,
+"era_in_indice": true,
+"proprie_main": 101,
+"ancora": "tr"
+},
 "available-in/starlink/turkmenistan/": {
 "a": "available-in/starlink/",
 "motivo": "debole",
@@ -3702,6 +3846,14 @@
 "era_in_indice": true,
 "proprie": 29,
 "somiglianza": 0.658
+},
+"available-in/starlink/united-kingdom/": {
+"a": "available-in/starlink/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 6,
+"era_in_indice": true,
+"proprie_main": 94,
+"ancora": "gb"
 },
 "available-in/starlink/united-states/": {
 "a": "available-in/starlink/",
@@ -7373,6 +7525,14 @@
 "proprie": 127,
 "somiglianza": 0.321
 },
+"india-e-visa-fee/australia/": {
+"a": "india-e-visa-fee/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 9,
+"era_in_indice": true,
+"proprie_main": 176,
+"ancora": "au"
+},
 "india-e-visa-fee/bangladesh/": {
 "a": "india-e-visa-fee/",
 "motivo": "debole",
@@ -7380,6 +7540,14 @@
 "era_in_indice": true,
 "proprie": 153,
 "somiglianza": 0.683
+},
+"india-e-visa-fee/canada/": {
+"a": "india-e-visa-fee/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 3,
+"era_in_indice": true,
+"proprie_main": 197,
+"ancora": "ca"
 },
 "india-e-visa-fee/germany/": {
 "a": "india-e-visa-fee/",
@@ -7436,6 +7604,14 @@
 "motivo": "già fuori indice",
 "visite": 0,
 "era_in_indice": false
+},
+"india-e-visa-fee/new-zealand/": {
+"a": "india-e-visa-fee/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 4,
+"era_in_indice": true,
+"proprie_main": 177,
+"ancora": "nz"
 },
 "india-e-visa-fee/russia/": {
 "a": "india-e-visa-fee/",
@@ -9465,6 +9641,20 @@
 "proprie": 57,
 "somiglianza": 0.59
 },
+"liquids/tenerife-north/": {
+"a": "liquids/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 3,
+"era_in_indice": true,
+"proprie_main": 188
+},
+"liquids/tenerife-south/": {
+"a": "liquids/",
+"motivo": "pagina sottile (meno di 300 parole proprie dentro <main>, misura del 15/12/2026): unita al suo indice il 15/12/2026, la riga resta nella tabella dell'indice",
+"visite": 7,
+"era_in_indice": true,
+"proprie_main": 187
+},
 "liquids/thessaloniki/": {
 "a": "liquids/",
 "motivo": "debole",
@@ -11315,5 +11505,6 @@
 "proprie": 131,
 "somiglianza": 0.337
 }
-}
+},
+"aggiunte_2026_12_15": 24
 }

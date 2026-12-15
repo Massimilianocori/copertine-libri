@@ -199,6 +199,9 @@ Uso (dalla radice del repository, dopo python3 beforeyoufly/genera.py):
 33. Pagine fuori indice e pagine senza pubblicità (12/11/2026, revisione AdSense; regole e motivi in dati/noindex.json): ogni pagina che
     rientra in una regola ha <meta name="robots" content="noindex">, nessun canonical, non è nella sitemap e non ha codice AdSense (ha il
     segno di monetizzazione.py); ogni altra pagina (tranne la 404) ha canonical, è nella sitemap, non ha noindex e ha lo script AdSense,
+    (15/12/2026, pagine sottili: una pagina con meno di 300 parole proprie dentro <main> resta online e linkata ma fuori indice, con
+    «noindex, follow», senza canonical, fuori dalla sitemap, senza AdSense e senza affiliazioni; errore se una pagina in sitemap è sotto
+    le 300 parole proprie, se una pagina noindex ha AdSense, se una pagina obbligatoria esce dall'indice; elenco in dati/sottili.json)
     tranne le pagine di servizio elencate in "senza_pubblicita" (404, contatti, privacy: in indice, senza AdSense) e le pagine sotto il
     cancello della pubblicità (26/11/2026, audit AdSense: meno di 100 parole proprie, misura rifatta qui e confrontata con
     dati/cancello_pubblicita.json: senza script, senza riquadro eSIM, fuori da «Most used pages» della home, ma in indice); il numero di pagine di
@@ -291,7 +294,20 @@ SITO = G.SITO
 # rinvio 301 dove il file lo dice e che le sitemap siano uguali alle pagine online lo controlla il punto 41.
 _TAGLIO_V = json.loads((SITO.parent / "dati" / "taglio.json").read_text(encoding="utf-8"))
 RIM_V = set(_TAGLIO_V["rimosse"])
-SFOLTITE_V = RIM_V  # nome di prima (sfoltimento del 2/12): i controlli che lo usano saltano le pagine uscite
+# 15/12/2026: pagine sottili fuori indice (regola in genera.py, MIN_PROPRIE_INDICE): online e linkate, con «noindex, follow», senza
+# canonical, fuori dalla sitemap, senza AdSense né affiliazioni. L'elenco si legge QUI dai file del sito (non da genera.py); il punto 33
+# (controlla_sottili) lo confronta con dati/sottili.json e rifà la misura delle parole proprie sulle pagine in sitemap.
+ROBOTS_SOTTILI_V = '<meta name="robots" content="noindex, follow">'
+SOGLIA_INDICE_V = 300
+MARGINE_RIENTRO_V = 30
+SOTTILI_V = set()
+for _f in SITO.rglob("*.html"):
+    if _f.name != "404.html" and not _f.name.startswith("google"):
+        _t = _f.read_text(encoding="utf-8")
+        if ROBOTS_SOTTILI_V in _t[:_t.find("</head>")]:
+            _r = _f.relative_to(SITO).as_posix()
+            SOTTILI_V.add(_r[:-len("index.html")] if _r.endswith("index.html") else _r)
+SFOLTITE_V = RIM_V | SOTTILI_V  # nome di prima (sfoltimento del 2/12): i controlli che lo usano saltano le pagine uscite dal sito o dall'indice
 
 
 def c_e(u):
@@ -661,7 +677,7 @@ def controlla_struttura():
         if f'<meta name="google-site-verification" content="{G.GOOGLE_VERIFICA}">' not in t:
             errori.append(f"meta Google mancante in {f.relative_to(SITO)}")
         # pagine fuori indice (dati/noindex.json): senza canonical, le controlla il punto 33
-        if f.name != "404.html" and f'<link rel="canonical" href="{G.URL_SITO}/{_percorso(f)}">' not in t:
+        if f.name != "404.html" and _percorso(f) not in SOTTILI_V and f'<link rel="canonical" href="{G.URL_SITO}/{_percorso(f)}">' not in t:
             errori.append(f"canonical mancante in {f.relative_to(SITO)}")
         # ammessi solo il contatore GoatCounter e lo script AdSense (quello lo controlla il punto 19, monetizzazione.py); il tag Grow è
         # uno script in linea senza src (crea lui faves.grow.me/main.js): lo controlla il punto 35
@@ -674,7 +690,7 @@ def controlla_struttura():
     if 'rel="canonical"' in nf or 'content="noindex"' not in nf:
         errori.append("404: deve essere noindex e senza canonical")
     sm = leggi("sitemap.xml")
-    n_pagine = sum(1 for f in SITO.rglob("*.html") if f.name != "404.html" and not f.name.startswith("google"))
+    n_pagine = sum(1 for f in SITO.rglob("*.html") if f.name != "404.html" and not f.name.startswith("google")) - len(SOTTILI_V)
     if sm.count("<url>") != n_pagine or "404.html" in sm:
         errori.append("sitemap: numero di URL sbagliato o 404 presente")
     if f"Sitemap: {G.URL_SITO}/sitemap.xml" not in (SITO / "robots.txt").read_text():
@@ -1057,7 +1073,7 @@ def controlla_liquidi_0511():
             continue
         conti["nuovi"] += 1
         t = leggi(rel)
-        if f'href="../liquids/{s_}/"' not in idx or f'href="{escape(a["url"])}"' not in idx or f"<loc>{G.URL_SITO}/liquids/{s_}/</loc>" not in sm:
+        if f'href="../liquids/{s_}/"' not in idx or f'href="{escape(a["url"])}"' not in idx or (f"<loc>{G.URL_SITO}/liquids/{s_}/</loc>" not in sm and f"liquids/{s_}/" not in SOTTILI_V):
             errori.append(f"liquidi nuovo {s_}: manca nell'indice (riga o fonte) o nella sitemap")
         tit = unescape(re.search(r"<title>(.*?)</title>", t).group(1))
         uk = a.get("paese") == "United Kingdom"  # dal 14/11/2026: titolo britannico senza sigla
@@ -2106,9 +2122,9 @@ PAGINE_ESTERE_BROWSER = _pagine_estere()
 # 5/12/2026: dopo il taglio le pagine di prova sono quelle rimaste (stesse sezioni, altri Paesi); la sezione in italiano non c'è più
 PAGINE_IT_BROWSER = []
 # 6/12/2026 sera: spotify/russia, youtube-premium/china, wise/vietnam e le 3 pagine Paese × patente unite ai loro indici: si provano gli indici
-PAGINE_SRV_BROWSER = ["/available-in/", "/available-in/starlink/", "/available-in/starlink/china/", "/available-in/spotify/",
+PAGINE_SRV_BROWSER = ["/available-in/", "/available-in/starlink/", "/available-in/spotify/",
                       "/available-in/youtube-premium/", "/available-in/google-wallet/", "/available-in/google-wallet/turkey/",
-                      "/available-in/wise/", "/available-in/starlink/germany/"]
+                      "/available-in/wise/"]
 PAGINE_PAT_BROWSER = ["/driving-abroad/", "/driving-abroad/uk-licence/", "/driving-abroad/canadian-licence/", "/driving-abroad/australian-licence/"]
 PAGINE_PED_BROWSER = ["/tolls-rental-car/", "/tolls-rental-car/portugal/", "/tolls-rental-car/austria/", "/tolls-rental-car/france/"]
 PAGINE_GOM_BROWSER = ["/winter-tyres-rental-car/", "/winter-tyres-rental-car/italy/", "/winter-tyres-rental-car/austria/", "/winter-tyres-rental-car/france/"]
@@ -5442,7 +5458,7 @@ srv.listen(0, async () => {
 });
 """
 # 6/12/2026 sera: united-kingdom e sri-lanka unite all'indice: si provano japan e canada
-PAGINE_IN_BROWSER = ["/india-e-visa-fee/", "/india-e-visa-fee/japan/", "/india-e-visa-fee/australia/", "/india-e-visa-fee/canada/",
+PAGINE_IN_BROWSER = ["/india-e-visa-fee/", "/india-e-visa-fee/japan/", "/india-e-visa-fee/singapore/", "/india-e-visa-fee/philippines/",
                      "/india-e-visa-fee/indien-e-visum-kosten/", "/india-e-visa-fee/prix-e-visa-inde/", "/india-visa-on-arrival/", "/india-e-arrival-card/"]
 
 
@@ -5510,7 +5526,7 @@ def controlla_recupero():
     except Exception as e:  # noqa: BLE001
         errori.append(f"sitemap: XML non valido ({e})")
     in_indice = {_percorso(f) for f in SITO.rglob("*.html") if f.name != "404.html" and not f.name.startswith("google")
-                 and 'content="noindex"' not in f.read_text(encoding="utf-8")[:6000]}
+                 and 'content="noindex"' not in f.read_text(encoding="utf-8")[:6000] and _percorso(f) not in SOTTILI_V}
     if len(voci) != len({u for u, _ in voci}) or {u for u, _ in voci} != in_indice:
         errori.append(f"sitemap di sezione: {len(voci)} URL, pagine in indice {len(in_indice)}: gli insiemi devono essere uguali e senza doppioni")
     oggi = G.OGGI.isoformat()
@@ -6285,7 +6301,7 @@ def controlla_amazon_esim():
     # ogni pagina destinazione: fornitori e ordine attesi ricalcolati qui (Roamable primo; Vodafone se l'elenco comprende il Paese, assente se non lo
     # comprende; Pocket solo se il suo elenco lo comprende; destinazione senza codice ISO: Roamable, Vodafone, Pocket)
     accese = [k for k in ("esim", "esim_vodafone", "esim_pocket") if (G.AFFILIATI.get(k) or {}).get("url")]
-    sotto = senza_aff()  # 5/12/2026: nessun riquadro sotto le 200 parole proprie fuori dalle citazioni
+    sotto = set(senza_aff()) | SOTTILI_V  # 5/12/2026: nessun riquadro sotto le 200 parole proprie fuori dalle citazioni; 15/12: né sulle pagine sottili fuori indice
     if G.MAX_ESIM != 1 or any(len(r) > 1 for r in righe_esim.values()):
         errori.append("eSIM: più di una voce eSIM in una pagina (audit AdSense del 26/11/2026: al massimo una)")
     el = {k: set((G.ESIM["fornitori"].get(f) or {}).get("paesi", {})) for k, (_, f) in ESIM_ALTRI.items()}
@@ -6561,7 +6577,7 @@ def senza_aff():
 # Soglie scritte QUI a mano, non lette da genera.py (5/12/2026: 100 parole proprie fuori dalle citazioni per lo script AdSense, 200 per i
 # riquadri di affiliazione; la regola delle citazioni del 3/12 è assorbita dalla misura, che le lascia fuori). 6/12/2026: script AdSense
 # da 200 parole proprie in su (come gli altri siti); SOGLIA_SCRIPT_MIN_V e PAGINE_SOTTO_200_V impediscono di tornare indietro.
-SOGLIA_SCRIPT_V, SOGLIA_AFF_V = 200, 230  # 6/12/2026 sera: riquadri di affiliazione da 230 (vedi MIN_PROPRIE_AFFILIATI in genera.py)
+SOGLIA_SCRIPT_V, SOGLIA_AFF_V = 200, 255  # 6/12/2026 sera: riquadri di affiliazione da 230; 15/12/2026: da 255 (vedi MIN_PROPRIE_AFFILIATI in genera.py)
 SOGLIA_SCRIPT_MIN_V = 200
 # pagine che l'audit del 6/12 ha trovato con lo script e meno di 200 parole proprie: se sono online, mai con lo script
 PAGINE_SOTTO_200_V = ("liquids/stockholm-arlanda/", "liquids/berlin/", "liquids/hong-kong/", "liquids/belfast-international/",
@@ -6641,8 +6657,8 @@ def controlla_noindex():
     if C["pagine"] != sotto:
         errori.append(f"cancello_pubblicita.json: l'elenco «pagine» non è quello delle pagine sotto {SOGLIA_SCRIPT_V} parole proprie di «parole_proprie»")
     qui, pj = _CANCELLO["qui"], C["parole_proprie"]
-    if set(pj) != set(qui) - {"404.html"}:
-        errori.append(f"cancello_pubblicita.json: «parole_proprie» non ha le stesse pagine del sito online: {sorted(set(pj) ^ (set(qui) - {'404.html'}))[:5]}")
+    if set(pj) != set(qui) - {"404.html"} - SOTTILI_V:
+        errori.append(f"cancello_pubblicita.json: «parole_proprie» non ha le stesse pagine in indice del sito online: {sorted(set(pj) ^ (set(qui) - {'404.html'} - SOTTILI_V))[:5]}")
     # genera.py misura prima di recupero(), che aggiunge i blocchi di link («Most used pages», pagine vicine): un titolo ripetuto in quei
     # blocchi può rendere comuni poche parole che nel file erano proprie. Ammesse fino a 25 parole di scarto, mai a cavallo di una soglia.
     larghe = sorted(u for u in pj if u in qui and (pj[u] > qui[u] + 25 or any(pj[u] >= x > qui[u] for x in (SOGLIA_SCRIPT_V, SOGLIA_AFF_V))))
@@ -6675,9 +6691,15 @@ def controlla_noindex():
             if ads or segno not in testa:
                 errori.append("404: non deve avere codice AdSense (pagina di errore)")
             continue
+        if rel in SOTTILI_V:   # 15/12/2026: pagina sottile fuori indice (regola automatica): online, senza canonical, sitemap, AdSense, affiliazioni
+            c["sottili"] = c.get("sottili", 0) + 1
+            if ('rel="canonical"' in testa or rel in in_sitemap or ads or segno not in testa or G.MON.ha_link_sponsorizzati(t)
+                    or len(re.findall(r'<meta name="(?:robots|googlebot)"', testa)) != 1):
+                errori.append(f"{rel}: pagina sottile fuori indice con canonical, in sitemap, con AdSense, con un link di affiliazione o con più di un meta robots")
+            continue
         if noindex or G.fuori_indice(rel):
             c["fuori"] += 1
-            errori.append(f"{rel}: pagina online con il noindex (dal 5/12/2026 non ce ne devono essere)")
+            errori.append(f"{rel}: pagina online con il noindex fuori dalla regola delle pagine sottili (dal 5/12/2026 non ce ne devono essere)")
             continue
         c["indice"] += 1
         if not canon or rel not in in_sitemap:
@@ -6733,9 +6755,75 @@ def controlla_noindex():
     for h in re.findall(r'href="([^"]+)"', blocco.group(1) if blocco else ""):
         if h in sotto:
             errori.append(f"home, «Most used pages»: link a {h}, che ha {sotto[h]} parole proprie (sotto il cancello)")
-    if in_sitemap != set(pagine) - {"404.html"}:
-        errori.append(f"sitemap: {len(in_sitemap)} URL invece delle {c['indice']} pagine online: {sorted(in_sitemap ^ (set(pagine) - {'404.html'}))[:5]}")
+    if in_sitemap != set(pagine) - {"404.html"} - SOTTILI_V:
+        errori.append(f"sitemap: {len(in_sitemap)} URL invece delle {c['indice']} pagine in indice: {sorted(in_sitemap ^ (set(pagine) - {'404.html'} - SOTTILI_V))[:5]}")
+    errori += controlla_sottili(pagine, in_sitemap, c)
     return errori, c
+
+
+def controlla_sottili(pagine, in_sitemap, c):
+    """Punto 33, pagine sottili (15/12/2026). Misura rifatta qui con codice scritto a parte: parole dentro <main> (script e stili tolti);
+    una parola è propria se non sta in un gruppo di 5 parole di fila presente in almeno 3 pagine della sitemap. Errori: una pagina in
+    sitemap sotto SOGLIA_INDICE_V parole proprie; una pagina fuori indice con AdSense; elenco di dati/sottili.json diverso dai file;
+    una pagina obbligatoria (home, About, contatti, privacy, How we check) fuori indice; soglia di genera.py diversa da quella scritta qui."""
+    from collections import Counter
+    errori = []
+    testi = {}
+    for u in in_sitemap:
+        if u not in pagine:
+            continue
+        m = re.search(r"(?s)<main.*?</main>", pagine[u])
+        x = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", m.group(0) if m else pagine[u])
+        testi[u] = unescape(re.sub(r"<[^>]+>", " ", x)).split()
+    quante = Counter()
+    for w in testi.values():
+        quante.update(set(zip(*(w[i:] for i in range(5)))))
+    minimo = None
+    for u, w in testi.items():
+        sua = [False] * len(w)
+        for i, g in enumerate(zip(*(w[j:] for j in range(5)))):
+            if quante[g] < 3:
+                for j in range(i, i + 5):
+                    sua[j] = True
+        n = sum(sua)
+        minimo = n if minimo is None else min(minimo, n)
+        if n < SOGLIA_INDICE_V:
+            errori.append(f"{u or 'home'}: pagina in sitemap con {n} parole proprie (meno di {SOGLIA_INDICE_V}): deve uscire dall'indice o essere arricchita")
+    c["sottili_minimo"] = minimo
+    for u, t in pagine.items():
+        if u != "404.html" and re.search(r'<meta name="(?:robots|googlebot)" content="noindex', t[:t.find("</head>")]) and ("adsbygoogle" in t or "googlesyndication.com" in t):
+            errori.append(f"{u}: pagina noindex con il codice AdSense")
+    f = SITO.parent / "dati" / "sottili.json"
+    J = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    if set(J.get("pagine", {})) != SOTTILI_V or J.get("soglia") != SOGLIA_INDICE_V or G.MIN_PROPRIE_INDICE != SOGLIA_INDICE_V:
+        errori.append(f"dati/sottili.json: elenco o soglia diversi dalle pagine «noindex, follow» del sito ({sorted(set(J.get('pagine', {})) ^ SOTTILI_V)[:5]}; "
+                      f"soglia {J.get('soglia')}, genera.py {G.MIN_PROPRIE_INDICE}, qui {SOGLIA_INDICE_V})")
+    # isteresi (MARGINE_RIENTRO): una pagina già sottile alla generazione precedente rientra solo da soglia + margine
+    if any(x >= SOGLIA_INDICE_V + MARGINE_RIENTRO_V for u, x in J.get("pagine", {}).items() if u not in J.get("forzate", [])) or G.MARGINE_RIENTRO != MARGINE_RIENTRO_V:
+        errori.append(f"dati/sottili.json: una pagina fuori indice ha {SOGLIA_INDICE_V + MARGINE_RIENTRO_V} parole proprie o più (e non è tra le «forzate»), o margine diverso in genera.py")
+    obbligatorie = {"", "about/", "contact/", "privacy.html", f"{G.COME_BASE}/"}
+    if obbligatorie & SOTTILI_V or not obbligatorie <= set(in_sitemap) or obbligatorie != G.ESENTI_SOTTILI:
+        errori.append(f"pagine obbligatorie fuori indice o fuori dalla sitemap: {sorted((obbligatorie & SOTTILI_V) | (obbligatorie - set(in_sitemap)))}")
+    # nessuna griglia e nessun blocco di link («Most used», «Related») di una pagina in indice porta a una pagina fuori indice
+    import posixpath
+    for u, t in pagine.items():
+        if u in SOTTILI_V or u == "404.html":
+            continue
+        base = "/" + (u if u.endswith("/") or not u else u.rsplit("/", 1)[0] + "/" if "/" in u else "")
+        for blocco in re.findall(r'(?s)<div class="griglia[^"]*">.*?</div>|' + re.escape(G.B_INIZIO) + ".*?" + re.escape(G.B_FINE), t):
+            for h in re.findall(r'href="([^"#?:]+)"', blocco):
+                d = posixpath.normpath(posixpath.join(base, h)).lstrip("/")
+                d = "" if d == "." else d if d.endswith(".html") else d + "/"
+                if d in SOTTILI_V:
+                    errori.append(f"{u or 'home'}: una griglia o un blocco di link porta alla pagina fuori indice {d}")
+    # nessun vicolo cieco: ogni pagina sottile è linkata dal suo indice di sezione, che è in sitemap
+    for u in sorted(SOTTILI_V):
+        su = u.rstrip("/").rsplit("/", 1)[0] + "/"
+        if su not in in_sitemap:
+            errori.append(f"{u}: pagina sottile fuori indice sotto un indice ({su}) che non è in sitemap")
+        elif f'href="{u[len(su):]}"' not in pagine[su] and f'/{u}"' not in pagine[su]:
+            errori.append(f"{u}: pagina sottile fuori indice non linkata dal suo indice {su}")
+    return errori
 
 
 def controlla_nuovi_srv():
@@ -6883,7 +6971,7 @@ def controlla_nuovi_srv():
             tit = unescape(re.search(r"<title>(.*?)</title>", t).group(1))
             des = unescape(re.search(r'<meta name="description" content="(.*?)">', t).group(1))
             c["titoli"] += 1
-            if len(tit) > 65 or len(des) > 160 or (not G.fuori_indice(rel) and (len(titoli.get(tit, [])) != 1 or len(descr.get(des, [])) != 1)):
+            if len(tit) > 65 or len(des) > 160 or (not G.fuori_indice(rel) and rel not in SOTTILI_V and (len(titoli.get(tit, [])) != 1 or len(descr.get(des, [])) != 1)):
                 errori.append(f"{rel}: titolo > 65 o descrizione > 160 o non unici nel sito: {tit}")
             # link in entrata: indice, pagina del servizio, tabella "Other services" delle altre pagine dello stesso Paese
             if (f'href="../{rel}"' not in indice or f'href="../../{rel}"' not in pag_s) and rel not in SFOLTITE_V:
@@ -7016,7 +7104,7 @@ def controlla_taglio():
     rim = T["rimosse"]
     c["uscite"] = len(rim)
     online = {_percorso(f): f for f in SITO.rglob("*.html") if not f.name.startswith("google")}
-    c["online"] = len(online) - 1  # senza la 404
+    c["online"] = len(online) - 1 - len(SOTTILI_V)  # senza la 404 e senza le pagine sottili fuori indice (15/12/2026)
     # a)
     for u in rim:
         f = SITO / (u if u.endswith(".html") else u + "index.html")
@@ -7059,8 +7147,11 @@ def controlla_taglio():
     for u, x in sorted(rim.items()):
         if x["a"]:
             c["con_301"] += 1
-            attese.append([f"https://{G.VECCHI['host']}/{u}", f"{G.URL_SITO}/{x['a']}", "301!"])
-            attese.append([f"/{u}", f"/{x['a']}", "301"])
+            anc = f"#{x['ancora']}" if x.get("ancora") else ""   # 15/12/2026: pagine sottili unite all'indice, rinvio alla riga della tabella
+            attese.append([f"https://{G.VECCHI['host']}/{u}", f"{G.URL_SITO}/{x['a']}{anc}", "301!"])
+            attese.append([f"/{u}", f"/{x['a']}{anc}", "301"])
+            if anc and x["a"] in online and f' id="{x["ancora"]}"' not in online[x["a"]].read_text(encoding="utf-8"):
+                errori.append(f"taglio: il rinvio di {u} porta a un'ancora che non esiste ({x['a']}{anc})")
             if x["a"] not in online or x["a"] in rim or x["a"] == "404.html":
                 errori.append(f"taglio: il rinvio di {u} porta a {x['a']}, che non è una pagina online")
             elif 'content="noindex' in online[x["a"]].read_text(encoding="utf-8")[:6000]:
@@ -7093,8 +7184,8 @@ def controlla_taglio():
             else:
                 sm.add(loc)
     c["sitemap"] = len(file_sm)
-    if sm != set(online) - {"404.html"}:
-        errori.append(f"taglio: le sitemap ({len(sm)} URL) sono diverse dalle pagine online ({len(online) - 1}): {sorted(sm ^ (set(online) - {'404.html'}))[:5]}")
+    if sm != set(online) - {"404.html"} - SOTTILI_V:
+        errori.append(f"taglio: le sitemap ({len(sm)} URL) sono diverse dalle pagine in indice ({len(online) - 1 - len(SOTTILI_V)}): {sorted(sm ^ (set(online) - {'404.html'} - SOTTILI_V))[:5]}")
     for f in SITO.glob("sitemap*.xml"):
         if f.name not in file_sm and f.name != "sitemap-vecchi-indirizzi.xml":
             errori.append(f"taglio: {f.name} è sul sito ma l'indice delle sitemap non la nomina (sitemap di una sezione uscita?)")
@@ -7102,7 +7193,7 @@ def controlla_taglio():
     if any(v in rim for v in vecchi):
         errori.append(f"taglio: la sitemap dei vecchi indirizzi ha ancora pagine uscite ({[v for v in vecchi if v in rim][:3]})")
     for u, f in online.items():
-        if u != "404.html" and re.search(r'<meta name="(?:robots|googlebot)" content="noindex', f.read_text(encoding="utf-8")[:6000]):
+        if u != "404.html" and u not in SOTTILI_V and re.search(r'<meta name="(?:robots|googlebot)" content="noindex', f.read_text(encoding="utf-8")[:6000]):
             errori.append(f"taglio: {u} è online con il noindex")
     # f) stato scritto da genera.py
     f_s = SITO.parent / "dati" / "taglio_stato.json"
@@ -8340,7 +8431,9 @@ def main():
           f"descrizioni <= 160 unici nel sito, link dall'indice, dalla pagina del servizio e da {c32['link_entrata']} pagine di altri servizi, riquadro eSIM "
           f"in {c32['esim']} pagine nel posto giusto: {len(e32)} errori")
     e33, c33 = controlla_noindex()
-    print(f"33. Indice e pubblicità dopo il taglio del 5/12: {c33['fuori']} pagine online fuori indice (non ce ne devono essere), {c33['indice']} pagine in indice "
+    print(f"33. Pagine sottili (15/12): {c33.get('sottili', 0)} pagine sotto {SOGLIA_INDICE_V} parole proprie online ma fuori indice (noindex, follow; senza canonical, "
+          f"sitemap, AdSense e affiliazioni); la pagina in sitemap con meno parole proprie ne ha {c33.get('sottili_minimo')}")
+    print(f"33. Indice e pubblicità dopo il taglio del 5/12: {c33['fuori']} pagine online fuori indice per altre regole (non ce ne devono essere), {c33['indice']} pagine in indice "
           f"= URL della sitemap, di cui {c33['senza_ads']} pagine di servizio senza AdSense (più la 404); cancello della pubblicità (parole proprie "
           f"fuori dalle citazioni, soglia {SOGLIA_SCRIPT_V}; misura rifatta qui sul sito online, mai più bassa di quella del file): script AdSense su "
           f"{c33['con_ads']} pagine, tolto da {c33['cancello']} sotto la soglia ({c33['piu_severo']} solo perché il file conta i modelli delle pagine uscite) "

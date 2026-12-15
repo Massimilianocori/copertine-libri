@@ -1,5 +1,5 @@
 {
- "_nota": "Dal taglio del 5/12/2026 nessuna pagina resta online fuori indice: le pagine che stavano qui (sezione in italiano, pagine servizio × Paese senza visite, 9 pagine Pets, K9 Jets) sono uscite dal sito (dati/taglio.json) o sono tornate in indice perché visitate. Resta \"senza_pubblicita\": pagine di servizio (errore, modulo, privacy) in indice ma senza AdSense. \"fuori_indice\" resta vuoto: genera.py lo legge ancora (una regola qui rimette il noindex), ma verifica.py, punto 33, non ammette pagine online fuori indice.",
+ "_nota": "Dal taglio del 5/12/2026 nessuna pagina resta online fuori indice: le pagine che stavano qui (sezione in italiano, pagine servizio × Paese senza visite, 9 pagine Pets, K9 Jets) sono uscite dal sito (dati/taglio.json) o sono tornate in indice perché visitate. Resta \"senza_pubblicita\": pagine di servizio (errore, modulo, privacy) in indice ma senza AdSense. \"fuori_indice\" resta vuoto: genera.py lo legge ancora (una regola qui rimette il noindex), ma verifica.py, punto 33, non ammette pagine online fuori indice per regole scritte qui. Dal 15/12/2026 le sole pagine online fuori indice sono le pagine sottili (meno di 300 parole proprie): regola automatica in genera.py (MIN_PROPRIE_INDICE), elenco in dati/sottili.json.",
  "misurato_il": "2026-11-12",
  "periodo_visite": "2026-10-15 / 2026-11-11",
  "fuori_indice": [],

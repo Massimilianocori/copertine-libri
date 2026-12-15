@@ -2,8 +2,8 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultimo cambio del testo principale, impronta, data del dato se la pagina ne ha una]. Seme del 25-26/11/2026 da git e dalle date dei dati (raccolta/lastmod_seme.py). Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-13",
-"90825842c78da750f69f"
+"2026-12-15",
+"fd8f44a9743b24b33d08"
 ],
 "about/": [
 "2026-12-14",
@@ -14,13 +14,13 @@
 "4cf9f9949daef56d4ee1"
 ],
 "available-in/": [
-"2026-12-05",
-"493896131d035b952966",
+"2026-12-07",
+"5c05c31faad1450fe377",
 "2026-12-07"
 ],
 "available-in/apple-music/": [
-"2026-10-28",
-"d1851a5bbdc34773d43c",
+"2026-12-07",
+"fe0923bb98e7a9c46976",
 "2026-12-07"
 ],
 "available-in/apple-pay/": [
@@ -29,13 +29,8 @@
 "2026-12-07"
 ],
 "available-in/apple-tv/": [
-"2026-12-09",
-"40fc31ea3d265647beae",
-"2026-12-07"
-],
-"available-in/apple-tv/china/": [
-"2026-10-28",
-"8a99a8a54aa2848d4239",
+"2026-12-15",
+"b6f436d0e821ed24bc70",
 "2026-12-07"
 ],
 "available-in/bolt/": [
@@ -64,98 +59,8 @@
 "2026-12-07"
 ],
 "available-in/starlink/": [
-"2026-12-09",
-"c274d5dca0190d663dee",
-"2026-12-07"
-],
-"available-in/starlink/afghanistan/": [
-"2026-10-28",
-"31c377283d09aeaf3875",
-"2026-12-07"
-],
-"available-in/starlink/algeria/": [
-"2026-11-12",
-"f656bac021f6384ab821",
-"2026-12-07"
-],
-"available-in/starlink/british-virgin-islands/": [
-"2026-10-28",
-"4a1feb14290d826cf89e",
-"2026-12-07"
-],
-"available-in/starlink/cambodia/": [
-"2026-10-28",
-"ab8e26f4c6eeea5e06df",
-"2026-12-07"
-],
-"available-in/starlink/china/": [
-"2026-10-28",
-"a1d92f5c60e0879bc5db",
-"2026-12-07"
-],
-"available-in/starlink/cuba/": [
-"2026-10-28",
-"eb5ed9263525b3feaebf",
-"2026-12-07"
-],
-"available-in/starlink/dominican-republic/": [
-"2026-10-28",
-"51f77c8b11da802ac593",
-"2026-12-07"
-],
-"available-in/starlink/egypt/": [
-"2026-11-12",
-"d60ed4524f59d0bb744f",
-"2026-12-07"
-],
-"available-in/starlink/germany/": [
-"2026-10-28",
-"9e09cbd844b281732613",
-"2026-12-07"
-],
-"available-in/starlink/mexico/": [
-"2026-10-28",
-"ec3394d3624f218f21c2",
-"2026-12-07"
-],
-"available-in/starlink/morocco/": [
-"2026-11-12",
-"bcf1b55f1d617a4c6f69",
-"2026-12-07"
-],
-"available-in/starlink/myanmar/": [
-"2026-11-12",
-"43e3d5ac6cff582c39a1",
-"2026-12-07"
-],
-"available-in/starlink/saudi-arabia/": [
-"2026-10-28",
-"2b573cf2f5e152df0610",
-"2026-12-07"
-],
-"available-in/starlink/serbia/": [
-"2026-11-12",
-"97ca9a35c113a79635ea",
-"2026-12-07"
-],
-"available-in/starlink/sudan/": [
-"2026-11-12",
-"5a2322e0f73e26704fce",
-"2026-12-07"
-],
-"available-in/starlink/taiwan/": [
-"2026-10-28",
-"6d6f24989fe746987587",
-"2026-12-07"
-],
-"available-in/starlink/turkey/": [
-"2026-10-28",
-"507b1f9075958e897fb8",
-"2026-12-07"
-],
-"available-in/starlink/united-kingdom/": [
-"2026-10-28",
-"fc7a2c1ecda8364cef84",
+"2026-12-15",
+"35b7c7c12d867a389208",
 "2026-12-07"
 ],
 "available-in/stripe/": [
@@ -164,8 +69,8 @@
 "2026-12-07"
 ],
 "available-in/uber/": [
-"2026-11-07",
-"fb23dc0bb32a1f115622",
+"2026-12-15",
+"a635398c18b3f38172a1",
 "2026-12-07"
 ],
 "available-in/wise/": [
@@ -304,8 +209,8 @@
 "dd3499406d79999e5744"
 ],
 "contact/": [
-"2026-10-11",
-"62947a1885ecd8de93a6"
+"2026-12-15",
+"4a74985412fb3d7b33f4"
 ],
 "dog-airlines/": [
 "2026-11-20",
@@ -416,18 +321,8 @@
 "2026-12-14"
 ],
 "india-e-visa-fee/": [
-"2026-12-14",
-"3c4111f30f2c13b0d0be",
-"2026-12-14"
-],
-"india-e-visa-fee/australia/": [
-"2026-12-14",
-"8415a1726c47799b09f1",
-"2026-12-14"
-],
-"india-e-visa-fee/canada/": [
-"2026-12-14",
-"3d0b4677bce0d1e62819",
+"2026-12-15",
+"77bae7a5a60d62392426",
 "2026-12-14"
 ],
 "india-e-visa-fee/indien-e-visum-kosten/": [
@@ -436,18 +331,13 @@
 "2026-12-14"
 ],
 "india-e-visa-fee/japan/": [
-"2026-12-14",
-"e6190bc0a6bfb5cc611c",
-"2026-12-14"
-],
-"india-e-visa-fee/new-zealand/": [
-"2026-12-14",
-"8fa8f8546e138fcc078a",
+"2026-12-15",
+"0ff5a8622e90fe0f8f74",
 "2026-12-14"
 ],
 "india-e-visa-fee/philippines/": [
-"2026-12-14",
-"a776b8a9f190799b7574",
+"2026-12-15",
+"21148bb82c634b43abf7",
 "2026-12-14"
 ],
 "india-e-visa-fee/prix-e-visa-inde/": [
@@ -456,8 +346,8 @@
 "2026-12-14"
 ],
 "india-e-visa-fee/singapore/": [
-"2026-12-14",
-"a2a904ada32514b96b29",
+"2026-12-15",
+"447705f6237499beef23",
 "2026-12-14"
 ],
 "india-visa-on-arrival/": [
@@ -471,8 +361,8 @@
 "2026-12-10"
 ],
 "liquids/barcelona/": [
-"2026-12-03",
-"960fc32d5a62b495853e",
+"2026-12-15",
+"6c73dfe91f3e424ce191",
 "2026-12-02"
 ],
 "liquids/belfast-international/": [
@@ -496,13 +386,13 @@
 "2026-12-10"
 ],
 "liquids/madrid/": [
-"2026-12-05",
-"0852676f858dbe94fb39",
+"2026-12-15",
+"ba291db2c8427c00a289",
 "2026-12-05"
 ],
 "liquids/malta/": [
-"2026-10-17",
-"24d8102562c758f45cfd",
+"2026-12-10",
+"fc5bb92d9197dafa2fa7",
 "2026-12-10"
 ],
 "liquids/milan-linate/": [
@@ -525,24 +415,14 @@
 "1e08175a0c897ce895f0",
 "2026-11-25"
 ],
-"liquids/tenerife-north/": [
-"2026-11-05",
-"f6357f659619188fc8b8",
-"2026-11-05"
-],
-"liquids/tenerife-south/": [
-"2026-11-05",
-"85076c73cc976be7c1f0",
-"2026-11-05"
-],
 "liquids/us-airports-tsa/": [
 "2026-10-10",
 "0de996197464504e2dae",
 "2026-11-25"
 ],
 "liquids/vienna/": [
-"2026-10-10",
-"c308586f01bfeab97518",
+"2026-12-10",
+"1b46f8256141eb33ba8e",
 "2026-12-10"
 ],
 "passport-validity/": [

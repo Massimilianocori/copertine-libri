@@ -1408,6 +1408,159 @@ def applica_soglia_adsense():
     return con, tolte, link, pag_link
 
 
+# ---------------------------------------------------------------- Pagine sottili fuori indice (15/12/2026)
+# Revisione AdSense in corso; un altro sito della rete è stato rifiutato per «Low value content». Regola fissa e automatica, nessun elenco
+# a mano: una pagina che starebbe in indice con meno di MIN_PROPRIE_INDICE parole proprie resta online e linkata (stesso indirizzo, nessun
+# rinvio), ma esce dall'indice: <meta name="robots" content="noindex, follow">, nessun canonical, fuori dalla sitemap, niente script
+# AdSense e nessun riquadro di affiliazione. Rientra da sola quando viene arricchita. È l'unica eccezione alla regola del 5/12 («nessuna
+# pagina noindex online oltre alla 404»): le pagine dell'elenco congelato di dati/rimozione.json restano tolte.
+# Misura (quella dello strumento di controllo esterno, diversa dal cancello della pubblicità): parole dentro <main>, tolti script e stili;
+# una parola è propria se non sta in un gruppo di 5 parole di fila presente in almeno 3 pagine in indice. Qui la misura si fa senza i
+# riquadri di affiliazione (applica_soglia_adsense() li può togliere dopo) e prima dei blocchi «Most used»; controllo_sottili_finale() la
+# rifà sul sito finito: se una pagina in sitemap è scesa sotto la soglia la scrive tra le «forzate» di dati/sottili.json e ferma la
+# generazione (alla generazione dopo esce dall'indice da sola). Le pagine obbligatorie (ESENTI_SOTTILI) non escono mai dall'indice: sotto
+# la soglia fermano la generazione (vanno arricchite). verifica.py, controllo 48, rifà misura e controlli con codice scritto a parte.
+MIN_PROPRIE_INDICE = 300
+MARGINE_FORZATE = 60   # una pagina «forzata» torna alla misura normale quando supera la soglia di almeno queste parole
+MARGINE_RIENTRO = 30   # isteresi: una pagina che era sottile alla generazione precedente rientra in indice solo da soglia + margine
+ESENTI_SOTTILI = {"", "about/", "contact/", "privacy.html", "how-it-works/"}
+_RE_ALT_LINGUA = re.compile(r'<link rel="alternate" hreflang="[^"]*" href="([^"]*)">\n?')
+SOTTILI = {}           # percorso -> parole proprie, pagine uscite dall'indice con questa regola
+ROBOTS_SOTTILI = '<meta name="robots" content="noindex, follow">'
+FILE_SOTTILI = DATI / "sottili.json"
+# Le pagine sottili della generazione precedente: la home e i blocchi scritti prima della misura non le elencano.
+try:
+    SOTTILI_PRIMA = set(json.loads(FILE_SOTTILI.read_text(encoding="utf-8")).get("pagine", {}))
+except (OSError, ValueError):
+    SOTTILI_PRIMA = set()
+
+
+def parole_main(html):
+    """Le parole dentro <main> (script e stili tolti), come le conta la misura delle pagine sottili."""
+    m = re.search(r"(?s)<main.*?</main>", html)
+    t = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", m.group(0) if m else html)
+    return unescape(re.sub(r"<[^>]+>", " ", t)).split()
+
+
+def proprie_main(pagine):
+    """{percorso: html} -> {percorso: parole proprie} con la misura delle pagine sottili (gruppi comuni contati solo tra queste pagine)."""
+    from collections import Counter
+    n = 5
+    parole = {u: parole_main(h) for u, h in pagine.items()}
+    in_pagine = Counter()
+    for w in parole.values():
+        in_pagine.update({tuple(w[i:i + n]) for i in range(len(w) - n + 1)})
+    out = {}
+    for u, w in parole.items():
+        propria = [False] * len(w)
+        for i in range(len(w) - n + 1):
+            if in_pagine[tuple(w[i:i + n])] < 3:
+                propria[i:i + n] = [True] * n
+        out[u] = sum(propria)
+    return out
+
+
+def _file_pagina(u):
+    return SITO / (u if u.endswith(".html") else u + "index.html")
+
+
+def _sezione_sottile(u):
+    return u.split("/")[0] if "/" in u.rstrip("/") else "(radice)"
+
+
+def _forzate_sottili():
+    try:
+        return set(json.loads(FILE_SOTTILI.read_text(encoding="utf-8")).get("forzate", []))
+    except (OSError, ValueError):
+        return set()
+
+
+def _scrivi_sottili(forzate):
+    from collections import Counter
+    fam = Counter(_sezione_sottile(u) for u in SOTTILI)
+    FILE_SOTTILI.write_text(json.dumps({
+        "_nota": "Scritto da genera.py (fuori_indice_sottili): pagine online ma fuori indice perché hanno meno di «soglia» parole proprie "
+                 "dentro <main> (gruppi di 5 parole presenti in almeno 3 pagine in indice non contano). Hanno noindex, follow; nessun "
+                 "canonical; non sono in sitemap; niente AdSense né riquadri di affiliazione. «forzate»: pagine che la misura rifatta sul "
+                 "sito finito ha trovato sotto la soglia (controllo_sottili_finale). Non modificare a mano: si riscrive a ogni generazione.",
+        "soglia": MIN_PROPRIE_INDICE, "margine_rientro": MARGINE_RIENTRO, "gruppo_parole": 5, "pagine_per_gruppo_comune": 3,
+        "pagine_in_indice": len(URLS), "fuori_indice": len(SOTTILI), "per_sezione": dict(sorted(fam.items())),
+        "forzate": sorted(forzate), "pagine": dict(sorted(SOTTILI.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+
+
+def fuori_indice_sottili():
+    """Toglie dall'indice (noindex, follow; via canonical, script AdSense e riquadri di affiliazione; fuori da URLS e quindi dalla sitemap)
+    le pagine con meno di MIN_PROPRIE_INDICE parole proprie. Gira in extra(), dopo l'ultima pagina e prima di lastmod, sitemap e cancello."""
+    forzate = _forzate_sottili()
+    tenute = set()
+    senza = MON.script_adsense(SITO_ID, False)
+    while True:
+        pagine = {u: _RE_RIQUADRO_AFF.sub(" ", _file_pagina(u).read_text(encoding="utf-8")) for u in URLS}
+        n = proprie_main(pagine)
+        tenute |= {u for u in forzate if u in n and n[u] < MIN_PROPRIE_INDICE + MARGINE_FORZATE}
+        nuove = {u: n[u] for u in URLS if n[u] < MIN_PROPRIE_INDICE or u in tenute
+                 or (u in SOTTILI_PRIMA and u not in ESENTI_SOTTILI and n[u] < MIN_PROPRIE_INDICE + MARGINE_RIENTRO)}
+        ferme = sorted(u for u in nuove if u in ESENTI_SOTTILI)
+        if ferme:
+            raise SystemExit(f"pagine sottili: pagine obbligatorie sotto {MIN_PROPRIE_INDICE} parole proprie, da arricchire (non escono dall'indice): "
+                             f"{[(u or 'home', nuove[u]) for u in ferme]}")
+        if not nuove:
+            break
+        for u in nuove:
+            f = _file_pagina(u)
+            h = f.read_text(encoding="utf-8")
+            canonico = f'<link rel="canonical" href="{URL_SITO}/{u}">'
+            assert h.count(canonico) == 1 and h.count("</head>") == 1 and "noindex" not in h[:h.index("</head>")], u
+            h = h.replace(canonico, "").replace("</head>", ROBOTS_SOTTILI + "\n</head>")
+            h = _RE_ALT_LINGUA.sub("", h)   # una pagina fuori indice non dichiara versioni in altre lingue
+            if ADSENSE_HEAD and ADSENSE_HEAD in h:
+                h = h.replace(ADSENSE_HEAD, senza, 1)
+            h = _RE_RIQUADRO_AFF.sub("", h)
+            if 'rel="sponsored' in h:
+                raise SystemExit(f"pagine sottili: {u} esce dall'indice ma ha ancora un link di affiliazione fuori da un riquadro aff-r")
+            f.write_text(h, encoding="utf-8")
+            SOTTILI[u] = nuove[u]
+        URLS[:] = [u for u in URLS if u not in SOTTILI]
+    # le pagine in indice non indicano come versione in un'altra lingua una pagina uscita dall'indice; se resta solo l'alternato
+    # verso sé stessa, via anche quello
+    if SOTTILI:
+        fuori = {f"{URL_SITO}/{u}" for u in SOTTILI}
+        for u in URLS:
+            f = _file_pagina(u)
+            h = f.read_text(encoding="utf-8")
+            alt = _RE_ALT_LINGUA.findall(h)
+            if not any(a in fuori for a in alt):
+                continue
+            restano = [a for a in alt if a not in fuori]
+            solo_se = set(restano) <= {f"{URL_SITO}/{u}"}
+            h = _RE_ALT_LINGUA.sub(lambda m: "" if m.group(1) in fuori or solo_se else m.group(0), h)
+            f.write_text(h, encoding="utf-8")
+    _scrivi_sottili(tenute)
+    from collections import Counter
+    fam = Counter(_sezione_sottile(u) for u in SOTTILI)
+    print(f"Pagine sottili: {len(SOTTILI)} pagine sotto {MIN_PROPRIE_INDICE} parole proprie fuori indice e senza AdSense, online e linkate "
+          f"({', '.join(f'{k} {v}' for k, v in sorted(fam.items()))}); restano in indice {len(URLS)} pagine")
+
+
+def controllo_sottili_finale():
+    """Sul sito finito: nessuna pagina in sitemap sotto MIN_PROPRIE_INDICE parole proprie, nessuna pagina fuori indice con AdSense."""
+    n = proprie_main({u: _file_pagina(u).read_text(encoding="utf-8") for u in URLS})
+    sotto = {u: x for u, x in n.items() if x < MIN_PROPRIE_INDICE}
+    if sotto:
+        _scrivi_sottili(_forzate_sottili() | (set(sotto) - ESENTI_SOTTILI))
+        raise SystemExit(f"pagine sottili: sul sito finito {len(sotto)} pagine in sitemap hanno meno di {MIN_PROPRIE_INDICE} parole proprie: "
+                         f"{sorted(sotto.items())[:8]}. Scritte tra le «forzate» di dati/sottili.json: rigenerare (escono dall'indice da sole); "
+                         "le pagine obbligatorie vanno arricchite.")
+    for u in SOTTILI:
+        h = _file_pagina(u).read_text(encoding="utf-8")
+        if "adsbygoogle" in h or "googlesyndication.com" in h or 'rel="sponsored' in h or ROBOTS_SOTTILI not in h or 'rel="canonical"' in h:
+            raise SystemExit(f"pagine sottili: {u} è fuori indice ma ha AdSense, un link di affiliazione, il canonical o non ha il noindex")
+    dalla_home = sorted(x for x in set(re.findall(r'<a\b[^>]*?\bhref="([^"#?:]*)', _file_pagina("").read_text(encoding="utf-8"))) if x and x in SOTTILI)
+    if dalla_home:
+        raise SystemExit(f"pagine sottili: la home linka pagine appena uscite dall'indice ({dalla_home}). L'elenco è scritto in dati/sottili.json: "
+                         "rigenerare (la home le lascia fuori da sola).")
+
+
 # ---------------------------------------------------------------- Rimozione del 5/12/2026 (STUDIO-ADSENSE-RECUPERO-2026-12-05.md, V1-V4)
 # Il noindex non nasconde una pagina a chi rivede il sito per AdSense: le pagine fuori indice («in scala» del 12/11, sfoltimento del 4/12)
 # NON si generano più, e 64 pagine deboli delle cerimonie australiane e dei test d'inglese sono unite all'indice della loro sezione.
@@ -1708,7 +1861,9 @@ _INDICI_PIU = None
 
 def visite_sezione(indice):
     """Pagine della sezione (percorsi sotto l'indice) con le visite minime, dalla più visitata."""
-    voci = [(n, p) for p, n in PIU_USATE.items() if p.startswith(indice) and p != indice and n >= MIN_VISITE_PIU_SEZ]
+    # 15/12/2026: senza le pagine sottili fuori indice della generazione precedente (SOTTILI_PRIMA, dati/sottili.json): il blocco elenca solo
+    # pagine in indice, e un indice lo ha solo se gliene restano abbastanza
+    voci = [(n, p) for p, n in PIU_USATE.items() if p.startswith(indice) and p != indice and n >= MIN_VISITE_PIU_SEZ and p not in SOTTILI_PRIMA]
     return [p for n, p in sorted(voci, key=lambda x: (-x[0], x[1]))]
 
 
@@ -1742,7 +1897,8 @@ def blocco_piu(percorso):
         lingua_pag = H1_PAGINE[percorso][1]
         titolo = TITOLI_PIU[lingua_pag]
     if len(scelte) < (N_PIU_HOME if percorso == "" else MIN_PIU_SEZ):
-        raise SystemExit(f"più usate: {percorso or 'home'} con solo {len(scelte)} pagine in indice")
+        raise SystemExit(f"più usate: {percorso or 'home'} con solo {len(scelte)} pagine in indice"
+                         + (" (pagine appena uscite dall'indice perché sottili: l'elenco è in dati/sottili.json, rigenerare)" if SOTTILI else ""))
     rel = REL_PAGINE[percorso]
     voci = []
     for p in scelte:
@@ -1894,7 +2050,7 @@ def date_lastmod():
     reg = json.loads(REGISTRO_LASTMOD.read_text(encoding="utf-8"))["pagine"] if REGISTRO_LASTMOD.exists() else {}
     oggi = OGGI.isoformat()
     nuovo = {}
-    for u in URLS:   # 5/12/2026: le pagine tolte (RIMOZIONE) escono anche dal registro
+    for u in URLS + sorted(SOTTILI):   # 5/12/2026: le pagine tolte (RIMOZIONE) escono anche dal registro; 15/12: le pagine sottili fuori indice restano (riga «Updated on»)
         imp = IMPRONTE[u]
         if u in reg and reg[u][1] == imp:
             d = reg[u][0]
@@ -2190,6 +2346,9 @@ def pagina_programma(P):
            briciole=[(P["paese"], f"country/{P['paese_slug']}/"), (nome_prog(P), f"{P['slug']}/")])
 
 
+LINGUA_UFF = {}   # lingua del nome ufficiale per Paese (attributo lang): vuoto = nessun attributo
+
+
 def pagina_paese(slug):
     rel = "../../"
     nome = PAESI[slug]
@@ -2204,10 +2363,24 @@ def pagina_paese(slug):
             righe.append(f'<tr><td><a href="{rel}{P["slug"]}/">{escape(P["nome"])}</a>{(" – " + escape(V["nome"])) if len(P["varianti"]) > 1 else ""}</td>'
                          f'<td class="n">{soldi(o["mensile"], val)}{x_pag(o)}</td><td class="n">{soldi(o["annuale"], val)}</td><td class="n">{fam}</td>'
                          f'<td><a href="{escape(P["fonti"][0]["url"])}" rel="noopener">official</a>, {data_lunga(P["fonti"][0]["controllato_il"])}</td></tr>')
+    # 15/12/2026 (pagine sottili): sotto la tabella, per ogni visto, che cosa è, quale reddito conta e la regola da cui esce l'importo.
+    # Solo testi già in dati/programmi.json (descrizione, reddito, regola delle varianti, motivo quando la regola non fissa un importo
+    # per i familiari), gli stessi della pagina del visto: nessun fatto nuovo.
+    come = []
+    for P in pp:
+        regole = "".join(f'<li>{("<strong>" + escape(V["nome"]) + ":</strong> ") if len(P["varianti"]) > 1 else ""}{escape(V["regola"])}'
+                         + (f' Family members: {escape(V["famiglia"]["motivo"])}' if V["famiglia"]["tipo"] == "nessuno" and V["famiglia"].get("motivo") else "")
+                         + "</li>" for V in P["varianti"] if V.get("regola"))
+        come.append(f'<h3><a href="{rel}{P["slug"]}/">{escape(P["nome"])}</a></h3>\n<p>{escape(P["descrizione"])} Official name: <span lang="{LINGUA_UFF.get(slug, "")}">{escape(P["nome_ufficiale"])}</span>.</p>\n'
+                    f'<p><strong>Income that counts:</strong> {escape(P["reddito"])}</p>\n' + (f"<ul>{regole}</ul>" if regole else ""))
+    come_html = ('<div class="testo"><h2>How each amount is set</h2>\n<p class="small">The rule behind each figure in the table, as the official source states it on the date shown; '
+                 "the page of each visa has the full calculation, the notes and the sources.</p>\n" + "\n".join(come) + "</div>") if come else ""
+    come_html = come_html.replace(' lang=""', "")
     corpo = f"""<section class="hero"><h1>Visa income requirements in {escape(nome)} {ANNO}</h1>
 <p class="lead">The official minimum income or salary for each {escape(nome)} visa we cover, calculated from the official rule, with a calculator for family members and other currencies.</p></section>
 <div class="tab"><table><thead><tr><th>Visa or permit</th><th class="n">Main applicant, a month</th><th class="n">A year</th><th class="n">Family of 4, a month</th><th>Source</th></tr></thead><tbody>{''.join(righe)}</tbody></table></div>
 <p class="small">Monthly amounts for annual thresholds are the annual amount divided by 12. "× 14": the amount is paid 14 times a year. "Not set": the official rule sets no amount for family members (see each page).</p>
+{come_html}
 {modulo_calcolatore(rel=rel, paese=nome)}
 {AVVISO}
 {AD}
@@ -2548,6 +2721,8 @@ def contatti():
 <ul><li><strong>The page</strong> where you saw the figure, and the figure you think is wrong or out of date.</li>
 <li><strong>The official source</strong> that shows the new amount: a law, an official gazette, a ministry, consulate or immigration authority page. We change a figure only after reading it there ourselves; blogs, agencies and forums are not enough.</li>
 <li><strong>A visa or a country to add</strong>: tell us which one and, if you know it, where the official rule is published.</li></ul>
+<h2>Before you write</h2>
+<p>Next to every amount on this site there is a link to the official rule and the date we last read it. If the official page now shows a different figure from ours, that link and the new figure are all we need: we read the page again and correct ours. If the two figures match and the rule itself seems wrong or unfair to you, we cannot change it; only the authority that published it can.</p>
 <h2>What we cannot do</h2>
 <p>We cannot assess your documents, say whether your application will be approved or follow a case for you. {NOME} is an independent information site: we are not a government office, a consulate, a law firm or a visa agency, and we take no applications or payments. For your own case, ask the consulate or the immigration authority that decides it, or a registered immigration adviser or lawyer.</p>
 <h2>Who you are writing to</h2>
@@ -3531,6 +3706,42 @@ def pagina_rif_facile(p):
            cit=dict(gruppo="facile", dati=f"European Commission, {A1}", righe=kf, fonte=fonte_cifre(False, csv=False)))
 
 
+def lettura_rif_stato(s, p1, p0, rank, t1):
+    """«Reading {state}'s figures»: Stati vicini in classifica, dove si concentrano le domande, dove il tasso è salito o sceso di più.
+    Solo conti sulle righe della Commissione già nella pagina."""
+    frasi = []
+    i = rank.index(s)
+    tx = lambda x: tasso(PER_STATO[A1][x])
+    vic = []
+    if i > 0:
+        vic.append(f"{rank[i - 1]} just below it with {pct(tx(rank[i - 1]))} ({abs(tx(rank[i - 1]) - t1) * 100:.1f} points lower)")
+    if i + 1 < len(rank):
+        vic.append(f"{rank[i + 1]} just above it with {pct(tx(rank[i + 1]))} ({abs(tx(rank[i + 1]) - t1) * 100:.1f} points higher)")
+    if vic:
+        frasi.append(f"In the ranking of Schengen countries by share of visas not issued, {s} has {' and '.join(vic)}.")
+    tot = sum(v[0] for v in p1.values())
+    grandi = sorted(p1.items(), key=lambda x: -x[1][0])[:3]
+    if tot and len(grandi) == 3:
+        q = sum(v[0] for _, v in grandi) / tot * 100
+        frasi.append(f"{q:.1f}% of the applications to {s} in {A1} were lodged in three places: "
+                     + ", ".join(f"{nome_paese(p)} ({v[0] / tot * 100:.1f}% of the total)" for p, v in grandi) + ".")
+    var = [((tasso(v) - tasso(p0[p])) * 100, p, v) for p, v in p1.items()
+           if p in p0 and decisioni(v) >= SOGLIA_POCO and decisioni(p0[p]) >= SOGLIA_POCO]
+    if len(var) >= 4:
+        var.sort(key=lambda x: x[0])
+        giu, su = [x for x in var[:2] if x[0] < 0], [x for x in reversed(var[-2:]) if x[0] > 0]
+        v_ = lambda x: f"{nome_paese(x[1])} (from {pct(tasso(p0[x[1]]))} to {pct(tasso(x[2]))}, {abs(x[0]):.1f} points)"
+        if su:
+            frasi.append(f"Among places with at least {SOGLIA_POCO} decisions in both years, the rate rose most for applications lodged in {' and '.join(v_(x) for x in su)}.")
+        if giu:
+            frasi.append(f"It fell most in {' and '.join(v_(x) for x in giu)}.")
+        saliti = sum(1 for x in var if x[0] > 0)
+        frasi.append(f"Overall the rate went up in {saliti} of these {len(var)} places and down or unchanged in {len(var) - saliti}.")
+    if len(frasi) < 2:
+        return ""
+    return f'<h2>Reading {escape(s)}\'s figures</h2>\n<p>{escape(" ".join(frasi))}</p>\n<p class="small">Shares and differences are our calculation on the Commission\'s figures in the tables above; a change from one year to the next in a place with few decisions can be large by chance.</p>'
+
+
 def pagina_rif_stato(s):
     rel = "../../../"
     v1, v0 = PER_STATO[A1][s], PER_STATO[A0].get(s)
@@ -3575,6 +3786,7 @@ def pagina_rif_stato(s):
 <h2>{escape(s)}'s busiest consulates</h2>
 <div class="tab compatta"><table class="ord"><thead><tr>{th_ord("Consulate", False, "ascending")}{th_ord("Country", False, "ascending")}{th_ord("Rate", primo="ascending")}{th_ord("Applications")}</tr></thead><tbody>{righe_c}</tbody></table></div>
 {fonte_ue_p(A1)}
+{lettura_rif_stato(s, p1, p0, rank, t1)}
 {box_assicurazione(rel)}
 {link_sr_stato(s, rel)}<h2>Other Schengen countries</h2>
 <div class="griglia">{''.join(scheda_stato(x, "../") for x in STATI_UE if x != s)}</div>
@@ -5284,6 +5496,42 @@ def nota_segni(c, g, anni):
 
 
 # ---------- pagina nazionalità × Paese (Eurostat)
+def contesto_eu(c, g, nf, cit, rank, r1, ue1):
+    """«How {country} compares»: vicini in classifica, motivi rispetto al totale UE, anno più alto e più basso. Solo conti sulle righe Eurostat."""
+    if g not in rank or len(rank) < 5 or not r1 or not r1[0]:
+        return ""
+    t1 = r1[0]
+    i = rank.index(g)
+    v = lambda x: riga_eu(c, x, Y1)[0]
+    n_ = lambda x: art(NOMI_GEO[x])
+    frasi = []
+    sopra = [f"{n_(x)} ({intero(v(x))}, {intero(v(x) - t1)} more)" for x in rank[max(0, i - 2):i]]
+    sotto = [f"{n_(x)} ({intero(v(x))}, {intero(t1 - v(x))} fewer)" for x in rank[i + 1:i + 3]]
+    if sopra:
+        frasi.append(f"Just above {nf} in the {Y1} ranking for {cit}: {' and '.join(sopra)}.")
+    else:
+        frasi.append(f"No EU country issued more first permits to {cit} than {nf} in {Y1}.")
+    if sotto:
+        frasi.append(f"Just below: {' and '.join(sotto)}.")
+    if ue1 and ue1[0]:
+        conf = []
+        for k, nome in MOTIVI_TR:
+            if r1[k] is None or ue1[k] is None:
+                continue
+            a, b = r1[k] / t1 * 100, ue1[k] / ue1[0] * 100
+            conf.append(f"{nome.lower()} {a:.1f}% in {nf} against {b:.1f}% across the EU ({'+' if a >= b else '−'}{abs(a - b):.1f} points)")
+        if conf:
+            frasi.append(f"Share of permits by reason, compared with all 27 EU countries together for {cit}: {'; '.join(conf)}.")
+        if r1[7] is not None and ue1[7] is not None:
+            frasi.append(f"Permits valid for 12 months or more were {r1[7] / t1 * 100:.1f}% of the total in {nf} and {ue1[7] / ue1[0] * 100:.1f}% across the EU.")
+    serie = [(riga_eu(c, g, a)[0], a) for a in anni_naz(c) if riga_eu(c, g, a) and riga_eu(c, g, a)[0] is not None]
+    if len(serie) >= 3:
+        mx, mn = max(serie), min(serie)
+        if mx[0] != mn[0]:
+            frasi.append(f"In the years on this page ({serie[0][1]}–{serie[-1][1]}) the highest figure for {nf} was {intero(mx[0])} in {mx[1]} and the lowest {intero(mn[0])} in {mn[1]}.")
+    return f'<h2>How {escape(nf)} compares with the rest of the EU</h2>\n<p>{" ".join(frasi)}</p>\n{fonte_es_p("Shares and differences are our calculation on the Eurostat figures. ")}'
+
+
 def pagina_tr_eu(c, d):
     slug, X, cit, _, _, parola = NAZ_TR[c]
     _, g, nt, nf = DEST_TR[d]
@@ -5365,6 +5613,7 @@ def pagina_tr_eu(c, d):
 <div class="tab compatta"><table><caption class="sr">First residence permits issued by {escape(nt)} to {escape(cit)}, {anni[0]}–{Y1}</caption><thead><tr><th scope="col">Year</th><th class="n" scope="col">All reasons</th><th class="n" scope="col">Family</th><th class="n" scope="col">Education</th><th class="n" scope="col">Work</th><th class="n" scope="col">Other</th><th class="n" scope="col">Valid 12+ months</th></tr></thead><tbody>{"".join(righe_s)}</tbody></table></div>
 {fonte_es_p("Eurostat revises past years when countries correct their data. ")}
 {f'<p class="small">{nota}{nota_uk}</p>' if nota or nota_uk else ''}{box_wise(percorso)}
+{contesto_eu(c, g, nf, cit, rank, r1, ue1) if in_ue else ''}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
 <h2>Visas and statistics for {escape(nf)} on this site</h2>
@@ -7116,6 +7365,33 @@ ESENZIONE_SEDE_DTV = {"United States": "For tourist trips of up to 30 days, US p
                       "United Kingdom": "For tourist trips of up to 30 days, British and Irish passport holders can enter Thailand without a visa (Embassy in London)."}
 
 
+def confronto_costo_dtv(L):
+    """«How the fee in {sede} compares»: posto tra le sedi lette che scrivono la tariffa, in euro ai cambi BCE, e le sedi più vicine per importo."""
+    c = L.get("costo")
+    if not c or not eur_dtv(c):
+        return ""
+    voci = sorted(((eur_dtv(x["costo"]), x["sede"], x) for x in LET_DTV if x.get("costo") and eur_dtv(x["costo"])), key=lambda v: (v[0], v[1]))
+    if len(voci) < 6:
+        return ""
+    i = next(k for k, v in enumerate(voci) if v[2] is L)
+    qui = voci[i][0]
+    eu = lambda v: "€" + intero(round(v))
+    voce = lambda v, parola: (f"{v[1]} ({costo_dtv(v[2]['costo'])}" + ("" if v[2]["costo"]["valuta"] == "EUR" else f", about {eu(v[0])}")
+                              + f": {eu(abs(round(v[0]) - round(qui)))} {parola})")
+    meno, piu = sum(1 for v in voci if round(v[0]) < round(qui)), sum(1 for v in voci if round(v[0]) > round(qui))
+    frasi = [f"Converted to euros at the ECB rates of {data_lunga(CAMBI['data'])}, the fee in {L['sede']} is about {eu(qui)}. "
+             f"Of the other {len(voci) - 1} Thai missions whose page gives a DTV fee, {meno} charge less than {L['sede']} and {piu} charge more."]
+    giu, su = voci[max(0, i - 2):i], voci[i + 1:i + 3]
+    if giu:
+        frasi.append(f"The closest cheaper fees: {' and '.join(voce(v, 'less') for v in reversed(giu))}.")
+    if su:
+        frasi.append(f"The closest higher fees: {' and '.join(voce(v, 'more') for v in su)}.")
+    frasi.append(f"The cheapest of all is {voci[0][1]} (about {eu(voci[0][0])}) and the most expensive {voci[-1][1]} (about {eu(voci[-1][0])}). "
+                 "The difference is of little practical use since 31 August 2026: you apply where you live permanently, not where the fee is lowest.")
+    return (f'<h2>How the fee in {escape(L["sede"])} compares</h2>\n<p>{escape(" ".join(frasi))}</p>\n'
+            f'<p class="fonte">Source: the fee on each mission\'s official page, read on {data_lunga(LETTO_DTV)}; <a href="../fee/">every fee with its source</a>. Conversion and ranking are our calculation.</p>')
+
+
 def pagina_dtv_sede(L):
     rel = "../../"
     percorso = f"{SEZ_DTV}{L['id']}/"
@@ -7208,6 +7484,7 @@ def pagina_dtv_sede(L):
 <div class="tab compatta"><table id="t-sede"><caption class="sr">DTV rules at the {escape(chi)}</caption><thead><tr><th scope="col">Item</th><th scope="col">Official wording</th><th scope="col">Page</th></tr></thead><tbody>{tab}</tbody></table></div>
 {fonte_dtv_p(L)}
 {nota_paese}
+{confronto_costo_dtv(L)}
 {regola_dtv(rel, breve=True)}
 {esenzione_dtv(rel, breve=True)}
 {altri_paese}
@@ -9172,6 +9449,36 @@ def pagina_mx_tasse():
     pagina(percorso, titolo, descr, corpo, jsonld_extra=[ld_faq(domande)], briciole=[("Mexico residency", SEZ_MX), (f"Fees {ANNO}", percorso)])
 
 
+def confronto_cons_mx(C):
+    """«How {sede} compares with the other consulates»: la stessa regola in pesos, convertita da ogni consolato con il proprio cambio.
+    Conti nostri: cifra del reddito di ogni consolato riportata in pesos ai cambi BCE e differenza con questo consolato."""
+    v = C["valuta"]
+    qui = conv_mx(C["tr"]["reddito"]["importo"], v, "MXN")
+    regola = pesos_uma(GIORNI_MX["tr"][0])
+    voci = sorted(((conv_mx(X["tr"]["reddito"]["importo"], X["valuta"], "MXN"), X["sede"], X) for X in CONS_MX), key=lambda a: (a[0], a[1]))
+    if len(voci) < 5 or not qui:
+        return ""
+    i = next(k for k, a in enumerate(voci) if a[2] is C)
+    voce = lambda a, parola: f"{a[1]} ({importo_mx(a[2]['tr']['reddito']['importo'], a[2]['valuta'])}, about {mxn(round(a[0]))}: {mxn(round(abs(a[0] - qui)))} {parola})"
+    frasi = [f"At ECB rates of {data_lunga(CAMBI['data'])} the monthly income asked in {C['sede']} is worth about {mxn(round(qui))}, "
+             f"{abs(qui / regola - 1) * 100:.1f}% {'above' if qui >= regola else 'below'} the {mxn(regola)} of the guidelines. "
+             f"That puts {C['sede']} {i + 1}{'st' if i == 0 else 'nd' if i == 1 else 'rd' if i == 2 else 'th'} lowest of the {len(voci)} consulates we read."]
+    giu, su = voci[max(0, i - 2):i], voci[i + 1:i + 3]
+    if giu:
+        frasi.append(f"Just below it: {' and '.join(voce(a, 'less') for a in reversed(giu))}.")
+    if su:
+        frasi.append(f"Just above it: {' and '.join(voce(a, 'more') for a in su)}.")
+    stessa = [X for X in CONS_MX if X["valuta"] == v and X is not C]
+    if stessa:
+        d = lambda X: X["tr"]["reddito"]["importo"] - C["tr"]["reddito"]["importo"]
+        frasi.append("In the same currency, without any conversion: " + "; ".join(
+            f"{X['sede']} asks {importo_mx(X['tr']['reddito']['importo'], v)} a month ({'the same' if d(X) == 0 else importo_mx(abs(d(X)), v) + (' more' if d(X) > 0 else ' less')}) "
+            f"and {importo_mx(X['tr']['saldo']['importo'], v)} in savings" for X in sorted(stessa, key=lambda X: X["sede"])) + ".")
+    frasi.append("Each consulate applies the figure written on its own page, so read that page again before you book an appointment.")
+    return (f'<h2>How {escape(C["sede"])} compares with the other consulates</h2>\n<p>{escape(" ".join(frasi))}</p>\n'
+            f'<p class="fonte">Source: the official page of each consulate, read on {data_lunga(LETTO_MX)}; <a href="../income-requirements/">every figure with its source</a>. Conversion and ranking are our calculation.</p>')
+
+
 def pagina_mx_cons(C):
     rel = "../../"
     percorso = f"{SEZ_MX}{C['id']}/"
@@ -9243,6 +9550,7 @@ def pagina_mx_cons(C):
 <h2>How the figure compares with the rule in pesos</h2>
 <p>{confronto}</p>
 {fonte_mx_p(("lineamientos", "uma"))}
+{confronto_cons_mx(C)}
 <h2>Check your income</h2>
 {calc_mx("../", "MXN" if v == "MXN" else v)}
 <h2>After the visa: the resident card</h2>
@@ -11465,6 +11773,39 @@ def andamento_cer(r, percorso):
             f'from those figures (councils shown as "&lt;5" count as zero in the totals).</p>')
 
 
+MIN_CONFRONTO_CER = 20   # la classifica delle quote conta solo i council con almeno 20 persone in attesa (sotto, una persona sposta molti punti)
+
+
+def confronto_cer(r):
+    """15/12/2026 (pagine sottili): dove sta il council tra tutti i council d'Australia e tra quelli vicini per numero nel suo Stato, e come
+    si colloca la sua quota di persone in attesa da più di 3 mesi. Solo conti nostri sulle righe di Home Affairs (dati/cerimonie.json)."""
+    breve, stato = nome_cer(r, True), STATI_CER[r[1]]
+    con_n = sorted([x for x in RIGHE_CER if x[2]], key=lambda x: (-x[2], x[0]))
+    k = next(i for i, x in enumerate(con_n, 1) if x[0] == r[0])
+    tot = sum(x[2] for x in con_n)
+    st = sorted([x for x in stato_cer(r) if x[2]], key=lambda x: (-x[2], x[0]))
+    i = next(j for j, x in enumerate(st) if x[0] == r[0])
+    sopra, sotto = st[max(0, i - 2):i], st[i + 1:i + 3]
+    piu = lambda x: f"{escape(nome_cer(x, True))} ({intero(x[2])}, {intero(abs(x[2] - r[2]))} {'more' if x[2] >= r[2] else 'fewer'})"  # noqa: E731
+    vicini = []
+    if sopra:
+        vicini.append(f"just above it {' and '.join(piu(x) for x in sopra)}")
+    if sotto:
+        vicini.append(f"just below it {' and '.join(piu(x) for x in sotto)}")
+    p1 = (f"By number of people waiting, {escape(nome_cer(r))} had the {ordinale(k)} largest queue of the {len(con_n)} councils with a published number in Australia on "
+          f"{data_lunga(AL_CER)}: {r[2] * 100 / tot:.1f}% of the {intero(tot)} people waiting nationally."
+          + (f" In {escape(stato)} the queues closest in size were {'; '.join(vicini)}." if vicini and r[1] != "ACT" else ""))
+    oltre = r[4] + r[5]
+    gruppo = [x for x in stato_cer(r) if (x[2] or 0) >= MIN_CONFRONTO_CER and x[0] != r[0]]
+    p2 = f"{oltre}% of the people waiting with {escape(breve)} had been approved more than 3 months earlier ({r[4]}% between 3 and 6 months, {r[5]}% over 6 months)."
+    if len(gruppo) >= 3 and r[2] >= MIN_CONFRONTO_CER:
+        alti, bassi = sum(1 for x in gruppo if x[4] + x[5] > oltre), sum(1 for x in gruppo if x[4] + x[5] < oltre)
+        p2 += (f" Of the other {len(gruppo)} councils in {escape(stato)} with at least {MIN_CONFRONTO_CER} people waiting, {alti} had a higher share than {escape(breve)}, "
+               f"{bassi} a lower one and {len(gruppo) - alti - bassi} the same.")
+    return (f'<h2>Where {escape(breve)} stands</h2>\n<p>{p1}</p>\n<p>{p2}</p>\n'
+            '<p class="small">Ranks, differences and shares: our calculation from the Home Affairs council figures (councils shown as "&lt;5" have no number and are left out of the ranks).</p>')
+
+
 def pagina_cer_council(r):
     rel = "../../"
     percorso = f"{SEZ_CER}{SLUG_CER[r[0]]}/"
@@ -11517,6 +11858,7 @@ def pagina_cer_council(r):
 <tr><td>Australia</td>{"".join(f'<td class="n">{pc_cer(med_au[i])}</td>' for i in range(3))}</tr></tbody></table></div>
 <p class="small">State and national shares: our calculation from the council figures, weighted by the number of people waiting (councils shown as "&lt;5" left out).</p>
 {nota_citta}
+{confronto_cer(r)}
 {andamento_cer(r, percorso)}
 <h2>What the numbers mean</h2>
 <p>{COSA_CER}</p>
@@ -12392,6 +12734,75 @@ def tabella_esempi_stato_ee(s, l):
                 f'<th scope="col">{"Estancia" if es else "Estadia"}</th>{cab_v}</tr></thead><tbody>{"".join(righe)}</tbody></table></div>')
 
 
+def confronto_ee(s, l):
+    """Lo stesso soggiorno negli altri Stati Schengen: importo della tabella della Commissione e differenza con questo Stato.
+    Solo conti sulle cifre di schengen_residenti.json (stessa funzione del calcolatore); con più varianti vale la prima."""
+    es = l == "es"
+    regs = regole_ee(s)
+    if not regs:
+        return ""
+    g = next((d for d in (15, 7, 5, 1) if calcola_ee(regs[0], d, 1) is not None), None)
+    if g is None:
+        return ""
+    qui = in_eur_ee(calcola_ee(regs[0], g, 1), regs[0]["val"])
+    n = nome_ee(s, l)
+    n_art = n if es or s == "Portugal" else f"a {n}"           # pt: "que a Alemanha", "que Portugal"
+    n_a = n if es else (f"a {n}" if s == "Portugal" else f"à {n}")   # pt: "igual à Alemanha", "igual a Portugal"
+    righe, piu, meno, uguali, senza = [], 0, 0, 0, []
+    voci = []
+    for o in STATI_EE:
+        if o == s:
+            continue
+        ro = regole_ee(o)
+        x = calcola_ee(ro[0], g, 1) if ro else None
+        if x is None:
+            senza.append(nome_ee(o, l))
+            continue
+        voci.append((in_eur_ee(x, ro[0]["val"]), o, ro))
+    for eur, o, ro in sorted(voci, key=lambda v: (v[0], nome_ee(v[1], l))):
+        d = r2(eur - qui)
+        if d > 0:
+            piu += 1
+            diff = f"{soldi_ee(d, 'EUR', l)} {'más que' if es else 'a mais que'} {n_art}"
+        elif d < 0:
+            meno += 1
+            diff = f"{soldi_ee(-d, 'EUR', l)} {'menos que' if es else 'a menos que'} {n_art}"
+        else:
+            uguali += 1
+            diff = f"igual que {n}" if es else f"igual {n_a}"
+        var = NOMI_VAR_EE.get((o, ro[0]["id"]), ("", ""))[I_L[l]] if len(ro) > 1 else ""
+        nome = escape(nome_ee(o, l)) + (f' <span class="small">({escape(var[0].lower() + var[1:])})</span>' if var else "")
+        righe.append(f'<tr><th scope="row">{nome}</th><td class="n">{esempio_ee(o, l, g)}</td><td class="n">{diff}</td></tr>')
+    if len(righe) < 5:
+        return ""
+    tot = piu + meno + uguali
+    gg = f"{g} {'días' if es else 'dias'}"
+    v_qui = NOMI_VAR_EE.get((s, regs[0]["id"]), ("", ""))[I_L[l]] if len(regs) > 1 else ""
+    if es:
+        intro = (f"Para {gg} y una persona, {n} pide {esempio_ee(s, l, g)}{' (' + v_qui[0].lower() + v_qui[1:] + ')' if v_qui else ''}. "
+                 f"De los otros {tot} países Schengen para los que la tabla permite calcular esa estancia, {piu} piden más que {n}, {meno} piden menos"
+                 f"{f' y {uguali} lo mismo' if uguali else ''}. "
+                 + (f"Para {len(senza)} no hay cifra de {gg}: {', '.join(senza)}. " if senza else "")
+                 + "Cada país aplica su propio importe en su frontera: la comparación sirve si todavía estás eligiendo por dónde entrar.")
+        cab = f'<th scope="col">País</th><th scope="col">{gg}, 1 persona</th><th scope="col">Diferencia</th>'
+        h2, cap = f"El mismo viaje en otros países Schengen", "Comparación con otros países"
+        nota = "Cuando un país tiene varias cifras usamos la primera de nuestra calculadora (la indicamos entre paréntesis). Importes en otra moneda convertidos a euros con el tipo de referencia del BCE."
+    else:
+        dove = f"{'' if s == 'Portugal' else 'a '}{n}"
+        intro = (f"Para {gg} e uma pessoa, {dove} pede {esempio_ee(s, l, g)}{' (' + v_qui[0].lower() + v_qui[1:] + ')' if v_qui else ''}. "
+                 f"Dos outros {tot} países Schengen para os quais a tabela permite calcular essa estadia, {piu} pedem mais que {n_art}, {meno} pedem menos"
+                 f"{f' e {uguali} o mesmo' if uguali else ''}. "
+                 + (f"Para {len(senza)} não há valor de {gg}: {', '.join(senza)}. " if senza else "")
+                 + "Cada país aplica o próprio valor na sua fronteira: a comparação serve se você ainda está escolhendo por onde entrar.")
+        intro = intro[0].upper() + intro[1:]
+        cab = f'<th scope="col">País</th><th scope="col">{gg}, 1 pessoa</th><th scope="col">Diferença</th>'
+        h2, cap = f"A mesma viagem em outros países Schengen", "Comparação com outros países"
+        nota = "Quando um país tem vários valores usamos o primeiro da nossa calculadora (indicado entre parênteses). Valores em outra moeda convertidos em euros pela taxa de referência do BCE."
+    return (f'<h2>{h2}</h2>\n<p>{escape(intro)}</p>\n'
+            + pila(f'<div class="tab compatta ee"><table id="t-ee-otros"><caption class="sr">{cap}</caption><thead><tr>{cab}</tr></thead><tbody>{"".join(righe)}</tbody></table></div>')
+            + f'\n<p class="small">{nota}</p>\n' + fonte_rif_ee(l, "Cálculo nuestro con las cifras de la tabla." if es else "Cálculo nosso com os valores da tabela."))
+
+
 def condiciones_ee(l):
     """Le condizioni dell'art. 6 del Codice frontiere Schengen, citate nella lingua della pagina."""
     p = "es" if l == "es" else "pt"
@@ -12789,6 +13200,7 @@ def pagina_ee_stato(l, s):
 {fonte_rif_ee(l, (("Cálculo nuestro con las cifras de la tabla." if es else "Cálculo nosso com os valores da tabela.") if not (s == "Spain" and SMI_CAMBIATO) else
                    (f"Cálculo nuestro con el salario mínimo de {ANNO_SMI} ({SMI_ORA['decreto_es']})." if es else f"Cálculo nosso com o salário mínimo de {ANNO_SMI} ({SMI_ORA['decreto_es']}).")) + (" " + conv + "." if conv else ""))}
 {specifico}
+{confronto_ee(s, l)}
 <h2>{"Además del dinero" if es else "Além do dinheiro"}</h2>
 <p>{"Para estancias de hasta 90 días en cualquier período de 180 días, el artículo 6 del Código de fronteras Schengen pide:" if es else "Para estadias de até 90 dias em qualquer período de 180 dias, o artigo 6 do Código das Fronteiras Schengen exige:"}</p>
 {condiciones_ee(l)}
@@ -13890,6 +14302,13 @@ def pagina_vl_pt(visto, naz):
             breve = "D8 nómada digital"
         else:
             h1 = f"Visto D8 Portugal para brasileiros ({ANNO}): renda e valor"
+            m1_d7 = mensile_d7_vl(1, 0)
+            tab_d8 = tabella_vl(["Visto", "Para quem", "Renda por mês", f"Por mês em {val}", f"12 meses em {val}"],
+                                [["D8", "trabalho remoto para fora de Portugal", soldi_vl(m, "EUR", l), approx_vl(m, val, l), approx_vl(12 * m, val, l)],
+                                 ["D7", "aposentadoria ou renda passiva, 1 adulto", soldi_vl(m1_d7, "EUR", l), approx_vl(m1_d7, val, l), approx_vl(12 * m1_d7, val, l)],
+                                 ["D7", "2 adultos", soldi_vl(mensile_d7_vl(2, 0), "EUR", l), approx_vl(mensile_d7_vl(2, 0), val, l), approx_vl(12 * mensile_d7_vl(2, 0), val, l)],
+                                 ["D7", "2 adultos + 1 filho", soldi_vl(mensile_d7_vl(2, 1), "EUR", l), approx_vl(mensile_d7_vl(2, 1), val, l), approx_vl(12 * mensile_d7_vl(2, 1), val, l)]],
+                                "t-vl-d8-d7", "D8 e D7 em reais")
             lead = (f"O visto D8 de Portugal para nômades digitais pede renda média de pelo menos <strong>{soldi_vl(m, 'EUR', l)} por mês</strong> nos últimos três meses "
                     f"({approx_vl(m, val, l)}), quatro salários mínimos portugueses de {ANNO}, segundo o Ministério dos Negócios Estrangeiros (lido em {data_lv('pt_res', l)}); "
                     f"a taxa do visto é de {t110}.")
@@ -13899,6 +14318,11 @@ def pagina_vl_pt(visto, naz):
 <p>O Ministério pede: {cita_vl("pt_d8_4")}. Com a {cita_vl("pt_rmmg")}, são {soldi_vl(m, 'EUR', l)} por mês, {approx_vl(m, val, l)}. A regra não soma um valor por familiar: os familiares que acompanham seguem a Portaria 1563/2007 ({cita_vl("pt_familia_1563")}); pergunte ao consulado como os valores se combinam.</p>
 {fonte_vl(["pt_res", "pt_meios"], l)}
 {nota_cambio_vl(val, l)}
+<h2>D8 ou D7? Os dois valores lado a lado</h2>
+<p>O D8 é para quem trabalha à distância para fora de Portugal; o D7 é para quem vive de aposentadoria ou de renda passiva. A diferença de renda é grande: o D8 pede {soldi_vl(m, 'EUR', l)} por mês, {soldi_vl(m - m1_d7, 'EUR', l)} a mais que os {rm} do D7 para o primeiro adulto. No D7 a renda sobe com a família (com dois adultos, {soldi_vl(mensile_d7_vl(2, 0), 'EUR', l)}; com dois adultos e um filho, {soldi_vl(mensile_d7_vl(2, 1), 'EUR', l)}); no D8 a regra do Ministério dá um valor só.</p>
+{tab_d8}
+<p class="small">Três meses de renda do D8 somam {soldi_vl(3 * m, 'EUR', l)} ({approx_vl(3 * m, val, l)}): é uma multiplicação nossa, a regra fala de média mensal. Detalhes do outro visto em <a href="../{VISTI_VL['pt_d7']['pt'].format(pl='brasileiros')}/">visto D7 para brasileiros</a>.</p>
+{fonte_vl(["pt_res", "pt_meios"], l)}
 <h2>Taxa do visto</h2>
 <p>{fr_tasa}</p>
 {fonte_vl(f_tasa, l)}
@@ -14006,7 +14430,16 @@ def pagina_vl_pt(visto, naz):
 <p>Não há data oficial de retorno, por isso não publicamos nenhuma.</p>
 {fonte_vl(["pt_proc", "pt_tipo"], l)}
 <h2>Outros vistos para brasileiros</h2>
-<p>Os vistos que estão disponíveis hoje, com valores oficiais: <a href="../{VISTI_VL['pt_cplp']['pt']}/">visto CPLP</a>, <a href="../{VISTI_VL['pt_d7']['pt'].format(pl='brasileiros')}/">D7</a>, <a href="../{VISTI_VL['pt_d8']['pt'].format(pl='brasileiros')}/">D8</a> e <a href="../{VISTI_VL['pt_est']['pt'].format(pl='brasileiros')}/">estudante</a>.</p>"""
+<p>Enquanto o visto de procura de trabalho não volta, estes são os vistos de longa duração que o Ministério mantém abertos, com a renda que cada um pede segundo as páginas oficiais:</p>
+<ul class="testo">
+<li><a href="../{VISTI_VL['pt_cplp']['pt']}/">Visto CPLP</a>: regime próprio para os nacionais dos Estados em que o Acordo de Mobilidade está em vigor, como o Brasil; os meios de subsistência podem ser dispensados com termo de responsabilidade ou com admissão no ensino superior.</li>
+<li><a href="../{VISTI_VL['pt_d8']['pt'].format(pl='brasileiros')}/">Visto D8</a> (trabalho remoto para fora de Portugal): renda média de {soldi_vl(mensile_d8_vl(), 'EUR', l)} por mês nos últimos três meses, {approx_vl(mensile_d8_vl(), val, l)}.</li>
+<li><a href="../{VISTI_VL['pt_d7']['pt'].format(pl='brasileiros')}/">Visto D7</a> (aposentadoria ou renda passiva): {rm} por mês para o primeiro adulto, {approx_vl(mensile_d7_vl(1, 0), val, l)}; {soldi_vl(mensile_d7_vl(2, 0), 'EUR', l)} para dois adultos.</li>
+<li><a href="../{VISTI_VL['pt_est']['pt'].format(pl='brasileiros')}/">Visto de estudante</a>: sem prova de meios para o brasileiro admitido no ensino superior; nos outros casos, {soldi_vl(12 * RMMG_VL, 'EUR', l)} por 12 meses ({approx_vl(12 * RMMG_VL, val, l)}).</li>
+</ul>
+<p>A taxa é a mesma para os quatro: {t110} por um visto nacional ({approx_vl(L_VL['pt_110']['valore'], val, l)}). Para o D8 o trabalho já precisa existir: o Ministério pede contrato de trabalho ou declaração do empregador, ou contrato de sociedade ou de prestação de serviços.</p>
+{fonte_vl(["pt_meios", "pt_res", "pt_cplp"], l)}
+{nota_cambio_vl(val, l)}"""
         faq = faq_vl(p, [
             ("visto de procura de trabalho portugal voltou", "O visto de procura de trabalho voltou?",
              f"Não. Em {data_lv('pt_proc', l)} o Ministério dos Negócios Estrangeiros diz que ainda não está disponível nos postos consulares, à espera da regulamentação do artigo 57.º-A da Lei de Estrangeiros."),
@@ -15123,7 +15556,8 @@ def scrivi_sitemap(date_):
     (SITO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex {_XMLNS}>{indice}</sitemapindex>\n')
     # vecchi indirizzi: solo quelli la cui pagina esiste oggi (il 301 del vecchio host porta allo stesso percorso)
     # (4/12/2026: le pagine uscite con lo sfoltimento restano qui, come le pagine in scala: il 301 del vecchio indirizzo porta al noindex)
-    vivi = [p for p in VECCHI_INDIRIZZI["percorsi"] if (SITO / (p if p.endswith(".html") else p + "index.html")).is_file()]
+    # (15/12/2026: senza le pagine sottili fuori indice: non si chiede a Google di rileggere un indirizzo che porta a un noindex)
+    vivi = [p for p in VECCHI_INDIRIZZI["percorsi"] if (SITO / (p if p.endswith(".html") else p + "index.html")).is_file() and p not in SOTTILI]
     voci = "".join(f'<url><loc>{VECCHI_INDIRIZZI["host"]}/{p}</loc></url>' for p in vivi)
     (SITO / SITEMAP_VECCHI).write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {_XMLNS}>{voci}</urlset>\n')
 
@@ -15165,6 +15599,7 @@ def extra():
     scrivi_cambi_live()  # cambi BCE dal vivo serviti da questo sito (non in sitemap, non linkato)
     (SITO / f"{CHIAVE_INDEXNOW}.txt").write_text(CHIAVE_INDEXNOW)  # file chiave IndexNow: non in sitemap, non linkato
     MON.scrivi_ads_txt(SITO_ID, SITO)  # sito/ads.txt solo con AdSense acceso (monetizzazione.json)
+    fuori_indice_sottili()   # 15/12/2026: pagine sotto le 300 parole proprie fuori indice, prima di lastmod, sitemap e cancello (URLS = pagine in indice)
     date_ = date_lastmod()
     scrivi_date_esperimento(date_)  # esperimento citazioni (31/10/2026): data "Updated on" e dateModified = lastmod della pagina
     scrivi_sitemap(date_)
@@ -15209,8 +15644,9 @@ def extra():
     if NON_GENERATE != TOLTE:
         raise SystemExit(f"rimozione: l'elenco di dati/rimozione.json e le pagine del generatore non coincidono "
                          f"(nell'elenco ma non generate: {sorted(TOLTE - NON_GENERATE)[:5]})")
-    if not RIENTRATE <= set(URLS):
+    if not RIENTRATE <= set(URLS) | set(SOTTILI):
         raise SystemExit(f"rimozione: pagine rientrate non in indice: {sorted(RIENTRATE - set(URLS))}")
+    controllo_sottili_finale()
 
 
 def copia_grafica():

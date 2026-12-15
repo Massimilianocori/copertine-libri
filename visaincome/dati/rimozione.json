@@ -1,5 +1,5 @@
 {
-"_nota": "Elenco CONGELATO delle pagine tolte dal sito il 5/12/2026 (STUDIO-ADSENSE-RECUPERO-2026-12-05.md, V1-V3). Scritto da raccolta/rimozione.py (regole lì): non modificare a mano. genera.py non genera le pagine di 'rimosse' e di 'unite', toglie ogni link interno verso di loro e scrive sito/_redirects con i 301 ('rinvio' = percorso di arrivo; null = nessuna regola, il vecchio indirizzo risponde 404). 'rientrate' = pagine fuori indice con almeno 3 visite: tornano in indice senza pubblicità.",
+"_nota": "Elenco CONGELATO delle pagine tolte dal sito il 5/12/2026 (STUDIO-ADSENSE-RECUPERO-2026-12-05.md, V1-V3). Scritto da raccolta/rimozione.py (regole lì): non modificare a mano. genera.py non genera le pagine di 'rimosse' e di 'unite', toglie ogni link interno verso di loro e scrive sito/_redirects con i 301 ('rinvio' = percorso di arrivo; null = nessuna regola, il vecchio indirizzo risponde 404). 'rientrate' = pagine fuori indice con almeno 3 visite: tornano in indice senza pubblicità. 15/12/2026: aggiunte a 'unite' (campo sottile_2026_12_15) 17 pagine dei test d'inglese sotto le 300 parole proprie dentro <main> (7 città, 10 Paesi con pochi centri): unite all'indice come le altre, anche con 3 o più visite.",
 "fatto_il": "2026-12-05",
 "commit_pubblicato": "654c1982c",
 "periodo_visite": "2026-10-17 / 2026-12-05",
@@ -300,6 +300,12 @@
 "somiglianza": 0.695,
 "rinvio": "australian-citizenship-ceremony-wait-times/#c-yarra"
 },
+"uk-english-test/albania/": {
+"visite": 3,
+"parole_proprie_main": 236,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-albania"
+},
 "uk-english-test/armenia/": {
 "visite": 1,
 "parole_proprie": 83,
@@ -312,11 +318,35 @@
 "somiglianza": 0.837,
 "rinvio": "uk-english-test/#centres-belfast"
 },
+"uk-english-test/birmingham/": {
+"visite": 5,
+"parole_proprie_main": 234,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-birmingham"
+},
+"uk-english-test/bristol/": {
+"visite": 10,
+"parole_proprie_main": 216,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-bristol"
+},
+"uk-english-test/cambridge/": {
+"visite": 3,
+"parole_proprie_main": 202,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-cambridge"
+},
 "uk-english-test/chile/": {
 "visite": 1,
 "parole_proprie": 73,
 "somiglianza": 0.743,
 "rinvio": "uk-english-test/#centres-chile"
+},
+"uk-english-test/colombia/": {
+"visite": 2,
+"parole_proprie_main": 233,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-colombia"
 },
 "uk-english-test/edinburgh/": {
 "visite": 1,
@@ -330,11 +360,23 @@
 "somiglianza": 0.894,
 "rinvio": "uk-english-test/#centres-exeter"
 },
+"uk-english-test/georgia/": {
+"visite": 5,
+"parole_proprie_main": 231,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-georgia"
+},
 "uk-english-test/glasgow/": {
 "visite": 2,
 "parole_proprie": 69,
 "somiglianza": 0.835,
 "rinvio": "uk-english-test/#centres-glasgow"
+},
+"uk-english-test/iran/": {
+"visite": 8,
+"parole_proprie_main": 216,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-iran"
 },
 "uk-english-test/leeds/": {
 "visite": 1,
@@ -348,17 +390,35 @@
 "somiglianza": 0.818,
 "rinvio": "uk-english-test/#centres-liverpool"
 },
+"uk-english-test/maidstone/": {
+"visite": 8,
+"parole_proprie_main": 156,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-maidstone"
+},
 "uk-english-test/manchester/": {
 "visite": 2,
 "parole_proprie": 95,
 "somiglianza": 0.806,
 "rinvio": "uk-english-test/#centres-manchester"
 },
+"uk-english-test/milton-keynes/": {
+"visite": 6,
+"parole_proprie_main": 170,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-milton-keynes"
+},
 "uk-english-test/newcastle/": {
 "visite": 1,
 "parole_proprie": 95,
 "somiglianza": 0.821,
 "rinvio": "uk-english-test/#centres-newcastle"
+},
+"uk-english-test/oxford/": {
+"visite": 4,
+"parole_proprie_main": 148,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-oxford"
 },
 "uk-english-test/peru/": {
 "visite": 1,
@@ -384,17 +444,59 @@
 "somiglianza": 0.831,
 "rinvio": "uk-english-test/#centres-southampton"
 },
+"uk-english-test/tajikistan/": {
+"visite": 7,
+"parole_proprie_main": 220,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-tajikistan"
+},
 "uk-english-test/uxbridge/": {
 "visite": 2,
 "parole_proprie": 38,
 "somiglianza": 0.88,
 "rinvio": "uk-english-test/#centres-uxbridge"
 },
+"uk-english-test/wolverhampton/": {
+"visite": 4,
+"parole_proprie_main": 147,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-wolverhampton"
+},
 "uk-english-test/zambia/": {
 "visite": 1,
 "parole_proprie": 98,
 "somiglianza": 0.79,
 "rinvio": "uk-english-test/#centres-zambia"
+},
+"uk-english-test/cyprus-south/": {
+"visite": 1,
+"parole_proprie_main": 271,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-cyprus-south"
+},
+"uk-english-test/israel/": {
+"visite": 4,
+"parole_proprie_main": 247,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-israel"
+},
+"uk-english-test/qatar/": {
+"visite": 1,
+"parole_proprie_main": 264,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-qatar"
+},
+"uk-english-test/taiwan/": {
+"visite": 1,
+"parole_proprie_main": 275,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-taiwan"
+},
+"uk-english-test/tunisia/": {
+"visite": 1,
+"parole_proprie_main": 261,
+"sottile_2026_12_15": true,
+"rinvio": "uk-english-test/#centres-tunisia"
 }
 },
 "rimosse": {
