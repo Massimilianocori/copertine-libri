@@ -23,27 +23,33 @@
       "fonti": {
         "risultati": {
           "nome": "Università per Stranieri di Siena, Risultati degli esami",
-          "url": "https://cils.unistrasi.it/1/127/201/Risultati_degli_esami.htm", "letta_il": "2026-12-14"
+          "url": "https://cils.unistrasi.it/1/127/201/Risultati_degli_esami.htm",
+          "letta_il": "2026-12-14"
         },
         "pagina": {
           "nome": "Unistrasi, «Il mio risultato»",
-          "url": "https://online.unistrasi.it/riscils.asp", "letta_il": "2026-12-14"
+          "url": "https://online.unistrasi.it/riscils.asp",
+          "letta_il": "2026-12-14"
         },
         "faq": {
           "nome": "FAQ CILS",
-          "url": "https://cils.unistrasi.it/1/210/412/FAQ.htm", "letta_il": "2026-12-14"
+          "url": "https://cils.unistrasi.it/1/210/412/FAQ.htm",
+          "letta_il": "2026-12-14"
         },
         "valutazione": {
           "nome": "CILS, La valutazione",
-          "url": "https://cils.unistrasi.it/1/117/83/La_valutazione.htm", "letta_il": "2026-12-14"
+          "url": "https://cils.unistrasi.it/1/117/83/La_valutazione.htm",
+          "letta_il": "2026-12-14"
         },
         "b1c": {
           "nome": "CILS, esame B1 Cittadinanza",
-          "url": "https://cils.unistrasi.it/1/89/382/Prove_Liv._B1_c.htm", "letta_il": "2026-12-14"
+          "url": "https://cils.unistrasi.it/1/89/382/Prove_Liv._B1_c.htm",
+          "letta_il": "2026-12-14"
         },
         "criteri": {
           "nome": "Criteri di valutazione B1 Cittadinanza (PDF)",
-          "url": "https://cils.unistrasi.it/public/articoli/382/Criteri%20di%20valutazione%20B1%20cittadinanza_nuovi.pdf", "letta_il": "2026-12-14"
+          "url": "https://cils.unistrasi.it/public/articoli/382/Criteri%20di%20valutazione%20B1%20cittadinanza_nuovi.pdf",
+          "letta_il": "2026-12-14"
         }
       },
       "voci": {
@@ -400,6 +406,21 @@
         "iscrizione": {
           "nome": "CERT.IT, Iscrizione agli esami",
           "url": "https://certificazioneitaliano.uniroma3.it/gli-esami/iscrizione-agli-esami/"
+        },
+        "struttura": {
+          "nome": "CERT.IT, Livello B1: struttura dell'esame e punti",
+          "url": "https://certificazioneitaliano.uniroma3.it/il-sistema-di-certificazione/livello-b1-livello-soglia/",
+          "letta_il": "2026-12-15"
+        },
+        "svolgimento": {
+          "nome": "CERT.IT, Indicazioni sullo svolgimento",
+          "url": "https://certificazioneitaliano.uniroma3.it/gli-esami/indicazioni-sullo-svolgimento/",
+          "letta_il": "2026-12-15"
+        },
+        "procedura": {
+          "nome": "CERT.IT, Iscrizione agli esami: procedura a Roma Tre",
+          "url": "https://certificazioneitaliano.uniroma3.it/gli-esami/iscrizione-agli-esami/",
+          "letta_il": "2026-12-15"
         }
       },
       "voci": {
@@ -432,6 +453,67 @@
           "testo": "Per il B1 la pagina delle iscrizioni indica solo la quota dell'esame intero (80 € a Roma Tre); le quote per singole sezioni ci sono solo per B2, C1 e C2. Il sito non dice se nel B1 puoi ripetere solo una parte: chiedilo alla sede. A Roma Tre, chi deve iscriversi a una singola sezione scrive a certificazioneitaliano@uniroma3.it.",
           "fonti": [
             "iscrizione"
+          ]
+        },
+        "punti": {
+          "testo": "La pagina ufficiale del livello B1 scrive quanti punti vale ogni sezione dell'esame. Conoscerli ti aiuta a leggere il risultato quando la sede te lo comunica, e a capire dove hai perso punti.",
+          "righe": [
+            [
+              "Ascolto",
+              3,
+              20
+            ],
+            [
+              "Lettura",
+              4,
+              30
+            ],
+            [
+              "Produzione scritta",
+              2,
+              20
+            ],
+            [
+              "Produzione orale",
+              3,
+              30
+            ]
+          ],
+          "dopo": [
+            "Un conto fatto da noi con questi numeri: Ascolto, Lettura e Produzione scritta insieme valgono 70 punti, e il 60% di 70 fa 42 punti; la Produzione orale vale 30 punti, e il 60% di 30 fa 18 punti. Le due soglie si contano separate: un orale molto buono non compensa uno scritto sotto la soglia, e uno scritto molto buono non compensa un orale sotto la soglia.",
+            "Nella Produzione scritta scrivi due testi brevi: nell'esempio della pagina ufficiale ognuno va da 50 a 80 parole e vale 10 punti (un messaggio al gruppo del condominio e una lettera di reclamo). Nella Produzione orale le tre prove, cioè intervista, simulazione di ruolo e monologo, valgono 10 punti l'una."
+          ],
+          "fonti": [
+            "struttura"
+          ]
+        },
+        "chiedere": {
+          "testo": "Il sito non ha una pagina dei risultati, quindi conviene fare una domanda completa già la prima volta. Nel messaggio alla sede, o alla segreteria di Roma Tre se hai fatto l'esame in via Ostiense, metti:",
+          "lista": [
+            "nome e cognome scritti come sul documento che hai usato per iscriverti, e la tua data di nascita;",
+            "il livello (B1) e il giorno della sessione in cui hai fatto l'esame;",
+            "la sede dove l'hai fatto: Roma Tre oppure il nome del centro convenzionato;",
+            "le tre cose che il sito lascia aperte: quando esce il risultato, come ricevi il certificato e, se una sezione è andata male, se devi rifare tutto l'esame."
+          ],
+          "dopo": [
+            "Se hai fatto l'esame in un centro convenzionato parti dal centro: è lì che ti sei iscritto e hai pagato. Conserva la risposta scritta. La pagina sullo svolgimento dice che la prova orale si fa in presenza e viene registrata; a Roma Tre lo scritto del B1 si fa al computer, nei centri convenzionati su carta."
+          ],
+          "fonti": [
+            "svolgimento"
+          ]
+        },
+        "usare": {
+          "testo": "La pagina del livello B1 di Roma Tre ricorda che chi chiede la cittadinanza italiana deve avere una conoscenza dell'italiano non inferiore al livello B1 e consegnare, con la domanda, una certificazione rilasciata dall'ente certificatore. Quando hai il certificato in mano, fai tre controlli.",
+          "lista": [
+            "Il livello: le sessioni CERT.IT sono sessioni A2/B1, e sul tuo certificato deve esserci scritto B1.",
+            "I tuoi dati: nome, cognome e data di nascita devono essere uguali a quelli dei tuoi documenti. Se vedi un errore, scrivi subito alla sede.",
+            "I tempi: se la sessione è passata da un pezzo e non sai niente, chiedi adesso, senza aspettare la sessione successiva."
+          ],
+          "dopo": [
+            "Se il certificato va bene per la tua domanda lo decide la Prefettura: questo sito non dà consulenza."
+          ],
+          "fonti": [
+            "struttura"
           ]
         }
       },

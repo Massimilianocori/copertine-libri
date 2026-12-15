@@ -349,6 +349,85 @@ def pagina_esame(G, lg, prossime):
 
 
 # ---------------------------------------------------------------- costo
+def costo_in_piu(G, lg, F):
+    """Testo proprio della pagina costo in ucraino e in rumeno (15/12/2026, dopo il rifiuto AdSense per «contenuti di scarso valore»): un esempio di
+    prezzo, quanto costa il secondo tentativo, gli altri costi, come scegliere. Cifre da enti.json (LG.fatti), dalla tabella di risultati.json,
+    da cittadinanza.json (contributo) e dal numero di sedi per ente; se una frase italiana cambia, la generazione si ferma (LG.num)."""
+    T = {s: r["tabella"] for s, r in G.RISULTATI["enti"].items()}
+    n = {s: sum(1 for x in G.sedi if x["ente"] == s) for s in T}
+    c = lambda x: eur(lg, x, False)  # noqa: E731
+    cils_m = LG.num(T["CILS"]["ripeti"], r"entro (\d+) mesi")
+    celi_a, celi_pc = LG.num(T["CELI"]["ripeti"], r"Entro (\d+) anno"), LG.num(T["CELI"]["ripeti"], r"(\d+)%")
+    pl_m = LG.num(T["PLIDA"]["ripeti"], r"Entro (\d+) mesi")
+    pl_da, pl_a = LG.num(T["PLIDA"]["ripeti"], r"da (\d+) a (\d+) abilità"), LG.num(T["PLIDA"]["ripeti"], r"da (\d+) a (\d+) abilità", 2)
+    LG.num(T["CERT.IT"]["ripeti"], r"(Il sito non lo dice per il B1)")
+    if celi_a != "1" or not int(F["certit"]) < int(F["cils"]):
+        raise SystemExit("genera_lingue_pagine: dati cambiati, rileggere costo_in_piu()")
+    contributo = c(G.CITT["contributo_eur"])
+    g = LG.GUIDE[lg]
+    esempi, esame, domanda = (next(x[0] for x in g if x[1] == i and x[0] != g[2][0]) for i in ("libro", "lista", "edificio"))
+    if H(lg):
+        centri = lambda s: f'{n[s]} {LG.pl_uk(n[s], "центр", "центри", "центрів")}'  # noqa: E731
+        return f"""<section>
+<h2 id="pryklad">{G.ic("euro")}Приклад: як читати ціну центру</h2>
+<p>Ціна, яку називає центр, часто складається з двох частин. Добрий приклад — оголошення Міланського університету про CELI 2 i cittadinanza (оголошення 2026 року):
+{c(F["celi_tassa"])} — це екзаменаційний збір, {c(F["celi_spese"])} — адміністративний збір самого центру, разом {c(F["celi_tot"])}. Коли телефонуєте чи пишете
+до центру, поставте чотири запитання: який екзаменаційний збір, чи додаються адміністративні збори, чи ця ціна стосується іспиту для громадянства, чи звичайного
+B1, і який останній день оплати. Для CILS тип іспиту має значення: B1 Cittadinanza коштує {c(F["cils"])} у будь-якому центрі, а ціну B1 standard встановлює
+центр ({c(F["padova"])} у Мовному центрі Падуанського університету). Після оплати збережіть квитанцію, а в день іспиту візьміть дійсний документ, що посвідчує особу.</p>
+<h2 id="druha-sproba">{G.ic("attenzione")}Скільки коштує друга спроба</h2>
+<p>Збір покриває одну спробу, тому правило перескладання — теж частина ціни.</p>
+<ul>
+<li><strong>CILS B1 Cittadinanza</strong>: увесь іспит складають заново. На CILS B1 standard протягом {cils_m} місяців перескладають лише ті частини, які не зараховано.</li>
+<li><strong>CELI</strong>: протягом {celi_a} року перескладають тільки нескладену частину, письмову або усну, і регламент визначає її ціну — {celi_pc}% збору.</li>
+<li><strong>PLIDA</strong>: протягом {pl_m} місяців можна перескласти від {pl_da} до {pl_a} частин іспиту (навичок), навіть в іншому центрі.</li>
+<li><strong>CERT.IT</strong>: для рівня B1 сайт цього не пояснює.</li>
+</ul>
+<p>Окрім відсотка для CELI, ціну перескладання називає центр, тож запитайте про неї ще до того, як обирати іспит.</p>
+<h2 id="inshi-vytraty">{G.ic("doc")}Іспит — не єдина витрата</h2>
+<p>Сертифікат — лише одна зі статей витрат на шляху до громадянства. Як зазначено на сторінці Міністерства внутрішніх справ Італії, для заяви на громадянство сплачують внесок
+{contributo} і потрібні дані електронної гербової марки (marca da bollo). Екзаменаційний збір не включає підготовчих курсів. Усі чотири установи безкоштовно
+публікують офіційні зразки іспиту, тож ви можете побачити справжні завдання, перш ніж платити за уроки:
+<a href="../{esempi}">безкоштовні зразки іспиту</a> · <a href="../{domanda}">як подати заяву на громадянство</a>.</p>
+<h2 id="yak-obraty">{G.ic("ok")}Найдешевший іспит — не завжди найкращий вибір</h2>
+<p>CERT.IT в Університеті Рим Тре коштує {c(F["certit"])}, тобто менше, ніж CILS, але ця ціна діє у власному центрі університету в Римі; інші центри з його переліку
+(усього їх {n["CERT.IT"]}) встановлюють свою. CILS має фіксований збір і {centri("CILS")} в Італії, проте на іспиті для громадянства не можна перескласти лише
+одну частину. CELI ({centri("CELI")}) і PLIDA ({centri("PLIDA")}) дозволяють перескладати тільки те, що не вдалося. Зважуйте разом чотири речі: дату, відстань,
+ціну, яку назвав саме ваш центр, і правило перескладання. Як проходить кожен іспит і скільки він триває — на сторінці
+<a href="../{esame}">«Іспит B1 для громадянства»</a>.</p>
+</section>"""
+    centri = lambda s: f'{n[s]} {LG.pl_ro(n[s], "centru", "centre")}'  # noqa: E731
+    return f"""<section>
+<h2 id="exemplu">{G.ic("euro")}Un exemplu concret: cum citiți prețul unui centru</h2>
+<p>Prețul afișat de un centru are adesea două componente. Anunțul Universității din Milano pentru CELI 2 i cittadinanza (anunț din 2026) arată bine acest lucru:
+{c(F["celi_tassa"])} reprezintă taxa de examen, iar {c(F["celi_spese"])} taxele administrative ale centrului, în total {c(F["celi_tot"])}. Când sunați sau
+scrieți unui centru, puneți patru întrebări: cât este taxa de examen, dacă se adaugă taxe administrative, dacă prețul este pentru examenul de cetățenie sau
+pentru B1 standard și care este ultima zi de plată. La CILS tipul examenului contează: B1 Cittadinanza costă {c(F["cils"])} în orice centru, pe când prețul
+pentru B1 standard îl stabilește centrul ({c(F["padova"])} la Centrul Lingvistic al Universității din Padova). După plată păstrați chitanța, iar în ziua
+examenului luați cu dumneavoastră un act de identitate valabil.</p>
+<h2 id="a-doua-incercare">{G.ic("attenzione")}Cât costă a doua încercare</h2>
+<p>Taxa acoperă o singură încercare, așa că regula de reexaminare face parte din preț.</p>
+<ul>
+<li><strong>CILS B1 Cittadinanza</strong>: susțineți din nou întregul examen. La CILS B1 standard, în {cils_m} luni repetați doar probele nepromovate.</li>
+<li><strong>CELI</strong>: în termen de {celi_a} an repetați doar partea nepromovată, scrisă sau orală, iar regulamentul îi fixează prețul la {celi_pc}% din taxă.</li>
+<li><strong>PLIDA</strong>: în {pl_m} luni puteți recupera între {pl_da} și {pl_a} probe, chiar și la alt centru.</li>
+<li><strong>CERT.IT</strong>: pentru nivelul B1 site-ul nu precizează regula.</li>
+</ul>
+<p>Cu excepția procentului de la CELI, prețul reexaminării vi-l spune centrul: întrebați înainte de a alege examenul.</p>
+<h2 id="alte-costuri">{G.ic("doc")}Examenul nu este singura cheltuială</h2>
+<p>Certificatul este doar unul dintre costurile drumului spre cetățenie. Potrivit paginii Ministerului de Interne, pentru cererea de cetățenie se plătește o
+contribuție de {contributo} și sunt necesare datele unui timbru fiscal electronic (marca da bollo). Taxa de examen nu include cursuri de pregătire. Toate cele
+patru instituții publică gratuit modele oficiale de examen, astfel că puteți vedea subiectele reale înainte de a plăti pentru lecții:
+<a href="../{esempi}">modele de examen gratuite</a> · <a href="../{domanda}">cum se depune cererea de cetățenie</a>.</p>
+<h2 id="cum-alegeti">{G.ic("ok")}Cel mai ieftin examen nu este neapărat cel mai potrivit</h2>
+<p>CERT.IT la Roma Tre costă {c(F["certit"])}, mai puțin decât CILS, dar acest preț este al centrului propriu al universității, la Roma; celelalte centre de pe
+lista sa, care are {centri("CERT.IT")} în total, își stabilesc singure prețul. CILS are taxă fixă și {centri("CILS")} în Italia, însă la examenul pentru cetățenie nu se poate
+repeta doar o probă. CELI ({centri("CELI")}) și PLIDA ({centri("PLIDA")}) vă lasă să repetați numai ce nu a mers. Puneți în balanță patru lucruri: data, distanța,
+prețul comunicat de centrul dumneavoastră și regula de reexaminare. Cum se desfășoară fiecare examen și cât durează găsiți pe pagina
+<a href="../{esame}">„Examenul B1 pentru cetățenie”</a>.</p>
+</section>"""
+
+
 def pagina_costo(G, lg):
     uk = H(lg)
     F = LG.fatti(G)
@@ -409,6 +488,7 @@ def pagina_costo(G, lg):
 {LG.nota_esame(G, lg)}
 <div class="fatti">{schede}</div>
 {G.avviso(av)}
+{costo_in_piu(G, lg, F)}
 <div class="due">
 <section>
 <h2>{G.ic("pin")}{h2}</h2>

@@ -269,6 +269,7 @@ Nelle sue FAQ scrive del B1: {Q('cils_faq', 'richiesto anche')}. Se ti serve il 
 # ---------------------------------------------------------------- /esempi/a1/, /esempi/c1/, /esempi/c2/
 def pagina_livello(G, liv, prossime):
     nome = liv.upper()
+    in_piu = ""  # sezione propria di un livello (15/12/2026: solo C1)
     certit_nota = "Per le note legali di Roma Tre non mettiamo link diretti ai file: li scarichi dalla pagina ufficiale."
     if liv == "a1":
         gruppi = ("cils_a1", "cils_a1i", "celi_a1", "celi_a1i", "plida_a1", "certit_a1")
@@ -345,6 +346,39 @@ def pagina_livello(G, liv, prossime):
                             f"struttura e descrizione della prova, facsimile del foglio delle risposte, valutazione e punteggi in PDF. Scrive anche che per l'università "
                             f"{Q('celi_generici', 'il CELI 4 e il CELI 5')}."), "celi_generici"),
         ]
+        # 15/12/2026: durata, punti e quote del CERT.IT C1 (dati/esempi_livelli.json, «strutture»), un piano di prova e le tre regole dei punti
+        st = D["strutture"]["certit_c1"]
+        scritte = [x for x in st["sezioni"] if x["nome"] != "Produzione orale"]
+        orale = next(x for x in st["sezioni"] if x["nome"] == "Produzione orale")
+        tot = sum(x["minuti"] for x in scritte)
+        if sum(x["quota_eur"] for x in st["sezioni"]) != st["quota_intera_eur"]:
+            raise SystemExit("genera_livelli: quote CERT.IT C1 cambiate, rileggere il testo di /esempi/c1/")
+        righe_st = "".join(f'<tr><td data-l="Sezione"><strong>{escape(x["nome"])}</strong></td><td data-l="Durata">{x["minuti"]} minuti</td>'
+                           f'<td data-l="Punti">{x["punti"]} punti</td><td data-l="Quota della sezione sola">{x["quota_eur"]} €</td></tr>' for x in st["sezioni"])
+        in_piu = f"""
+<section class="ris-sez">
+<h2 id="durata">{G.ic("orologio")}CERT.IT C1: quanto dura e quanto vale ogni sezione</h2>
+<p>Prima di stampare i file conviene sapere quanto tempo ti serve. Per il CERT.IT C1 la pagina ufficiale di Roma Tre ha una tabella con cinque sezioni:
+la riportiamo qui, insieme alla quota che la pagina delle iscrizioni scrive per chi sostiene una sezione sola.</p>
+<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Sezione</th><th scope="col">Durata</th><th scope="col">Punti</th>
+<th scope="col">Quota della sezione sola</th></tr></thead><tbody>{righe_st}</tbody></table></div>
+<p>La tabella ha cinque sezioni, la frase sul 60% ne nomina tre: la pagina ufficiale non spiega come si raccordano.</p>
+<p>Il conto è nostro: le quattro sezioni prima dell'orale fanno {tot} minuti, cioè {tot // 60} ore e {tot % 60} minuti, più {orale["minuti"]} minuti di orale.
+Nella Produzione scritta i testi sono due, ognuno tra {st["parole_testo_scritto"][0]} e {st["parole_testo_scritto"][1]} parole: nell'esempio descritto dalla pagina,
+un testo di opinione a partire da un estratto e poi, a scelta, una petizione o una lettera di reclamo. L'orale ha due parti: una presentazione seguita da una simulazione
+di ruolo, e un monologo su un testo dato dall'esaminatore. La quota intera è {st["quota_intera_eur"]} €, cioè la somma delle cinque sezioni.</p>
+<div class="fonte">{G.ic("doc")}<span>Fonti: {" · ".join(A(k) for k in st["fonti"])} · rilette il {G.data_breve(st["letta_il"])}</span></div>
+<h3>Un piano in due mezze giornate, con i file CILS</h3>
+<p>Un esempio con i file CILS TRE-C1 di questa pagina. Primo giorno: l'ascolto, con l'MP3 fatto partire una volta sola, poi la lettura (1 ora e 10 minuti) e
+l'analisi delle strutture di comunicazione (1 ora e 15 minuti). Secondo giorno: la scrittura (1 ora e 30 minuti) sui due fogli della produzione scritta e l'orale,
+registrandoti con il telefono mentre rispondi alle tracce del file delle prove di produzione orale. Alla fine correggi ascolto, lettura e grammatica con il file
+delle soluzioni e riascolta la registrazione con i criteri di valutazione davanti: è il solo modo di dare un voto onesto alla parte parlata se non hai un insegnante.</p>
+<h3>Tre enti, tre modi di contare i punti</h3>
+<p>CILS: cinque abilità da 20 punti e ne servono almeno 11 in ognuna; con 11 punti in tutte e cinque arrivi a 55, che è proprio il minimo totale scritto nelle Linee guida.
+PLIDA: almeno 18 su 30 in ognuna delle quattro abilità, e quelle andate male si recuperano nei 18 mesi successivi. CERT.IT: la pagina scrive il 60% del punteggio totale
+delle tre sezioni e, subito dopo, parla di sezioni superate che si possono capitalizzare entro due anni; come si combinano le due frasi chiedilo alla sede prima di iscriverti.
+Con CILS e PLIDA, quindi, una sola abilità debole basta a non avere il certificato: quando fai la prova d'esempio guarda il punteggio più basso, non la media.</p>
+</section>"""
         usi = ('<p>Il C1 è un livello avanzato: di solito si chiede per studio o per lavoro. Per la cittadinanza basta il B1: '
                '<a href="../">le prove d\'esempio B1</a> · <a href="../b2/">prove d\'esempio B2</a> · <a href="../../esonero-test-italiano/">quali titoli esonerano dal B1</a>.</p>')
         domande = [
@@ -413,7 +447,7 @@ def pagina_livello(G, liv, prossime):
 <section>
 <h2 id="enti">{G.ic("lista")}Cosa scrive ogni ente</h2>
 {"".join(schede)}
-</section>
+</section>{in_piu}
 <section class="ris-sez">
 <h2 id="a-cosa-serve">{G.ic("info")}A cosa serve il livello {nome}</h2>
 {usi}

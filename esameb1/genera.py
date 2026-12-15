@@ -81,7 +81,10 @@ GRUPPO_PAROLE = 5
 MAX_SOMIGLIANZA_ADSENSE = 0.6
 # Pagine senza script decise a mano, con il motivo. /cpia/torino-2/: l'audit dal vivo del 6/12/2026 la misura 0,60–0,63 (testo della
 # pagina online, con testata e riquadri); con la misura qui sopra sui file di oggi fa 0,578 (pagina più simile: /cpia/parma/).
-SENZA_ADSENSE_A_MANO = {}  # fino al 14/12/2026: cpia/torino-2/ e cpia/brescia-1/ (audit del 6/12/2026); ora sono sezioni di /cpia/
+# 15/12/2026: /esempi/c1/ ha una sezione propria in più (durata, punti e quote del C1) e la somiglianza con /esempi/c2/ scende da 0,618 a 0,52,
+# sotto la soglia. Le due pagine restano senza script finché l'audit non viene rifatto: sono in SENZA_SCRIPT_AUDIT di verifica.py.
+_MOTIVO_AUDIT_C = "audit dal vivo del 6/12/2026 (somiglianza 0,60-0,63 misurata sulla pagina online): senza script finché l'audit non viene rifatto"
+SENZA_ADSENSE_A_MANO = {"esempi/c1/index.html": _MOTIVO_AUDIT_C, "esempi/c2/index.html": _MOTIVO_AUDIT_C}  # fino al 14/12/2026 anche cpia/torino-2/ e cpia/brescia-1/, ora sezioni di /cpia/
 
 
 def parole_principali(corpo):
@@ -4068,6 +4071,9 @@ def pagina_risultati_ente(e, prossime):
     voci = r["voci"]
     f0 = r["fonti"][r["fonte_risposta"]]
     v = data_breve(max(RISULTATI["verificato_il"], f0.get("letta_il", "")))  # la fonte della risposta può avere una lettura più recente (letta_il)
+    # 15/12/2026: se una voce usa fonti rilette dopo (CERT.IT, punti di ogni sezione), l'occhiello dice tutte e due le date (il calendario PLIDA ha la sua riga)
+    ultima = max([x.get("letta_il", "") for k_, x in r["fonti"].items() if k_ != "calendario" and any(k_ in vv.get("fonti", []) for vv in voci.values())] or [""])
+    v_occhiello = v if not ultima or data_breve(ultima) == v or ultima < max(RISULTATI["verificato_il"], f0.get("letta_il", "")) else f"{v} e il {data_breve(ultima)}"
     t = r["tabella"]
     bott = r["bottone"]
     # in breve: tre schede
@@ -4097,6 +4103,15 @@ def pagina_risultati_ente(e, prossime):
             return ""
         testo = f'<p>{con_mail(escape(x["testo"]))}</p>' if x.get("testo") else f"<p>{vuoto}</p>"
         extra = tabella_date_risultati(s) if chiave == "tempi" else ""  # date dei risultati scritte nel calendario (PLIDA 2027)
+        # 15/12/2026: voci con i punti di ogni sezione ("righe": sezione, numero di prove, punti), un elenco ("lista") e paragrafi finali ("dopo")
+        if x.get("righe"):
+            extra += ('<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Sezione</th><th scope="col">Prove</th>'
+                      '<th scope="col">Punti</th></tr></thead><tbody>'
+                      + "".join(f'<tr><td data-l="Sezione"><strong>{escape(a_)}</strong></td><td data-l="Prove">{b_} prove</td><td data-l="Punti">{c_} punti</td></tr>'
+                                for a_, b_, c_ in x["righe"]) + "</tbody></table></div>")
+        if x.get("lista"):
+            extra += '<ul class="passi-lista">' + "".join(f"<li>{con_mail(escape(v_))}</li>" for v_ in x["lista"]) + "</ul>"
+        extra += "".join(f"<p>{con_mail(escape(v_))}</p>" for v_ in x.get("dopo", []))
         return f'<section class="ris-sez"><h2 id="{id_}">{ic(icona)}{titolo}</h2>{testo}{extra}{fonte_ris(r, x["fonti"], "Fonti lette" if not x.get("testo") else "Fonte")}</section>'
 
     tempi_vuoto = (f"Nelle pagine ufficiali che abbiamo letto, {escape(s)} ({nome_ente}) non scrive dopo quanto tempo escono i risultati. "
@@ -4107,7 +4122,10 @@ def pagina_risultati_ente(e, prossime):
         sezione("lettere", "lettere", "lista", "Come si legge il risultato", ""),
         sezione("certificato", "certificato", "doc", f"Il certificato {escape(s)}", cert_vuoto),
         sezione("punteggio", "punteggio", "ok", "Quale punteggio serve per superare", ""),
+        sezione("punti", "punti", "lista", f"I punti del {escape(r['esame'])}, sezione per sezione", ""),
         sezione("non_superato", "non-superato", "attenzione", "Se non hai superato l'esame", ""),
+        sezione("chiedere", "chiedere", "mail", "Cosa scrivere quando chiedi il risultato", ""),
+        sezione("usare", "usare", "scudo", "Prima di usare il certificato per la cittadinanza", ""),
         sezione("prove", "prove", "archivio", "Vedere le prove e fare ricorso", ""),
         sezione("chiarimenti", "chiarimenti", "mail", "Domande sul risultato", ""),
     ])
@@ -4122,7 +4140,7 @@ def pagina_risultati_ente(e, prossime):
     altri = "".join(f'<a href="../{RISULTATI["enti"][x]["slug"]}/">Risultati {escape(x)}</a>' for x in ENTE if x != s)
     corpo = f"""<section class="hero">
 {briciole(("EsameB1", "../../"), ("Risultati", "../"), (s, None))}
-<span class="occhiello">{ic("scudo")}{nome_ente} · fonti lette il {v}</span>
+<span class="occhiello">{ic("scudo")}{nome_ente} · fonti lette il {v_occhiello}</span>
 <h1>Risultati {escape(r["esame"])}: {escape(r["titolo"])}</h1>
 <p class="lead">{con_mail(escape(r["risposta"]))} Fonte: <a href="{escape(f0["url"])}" rel="noopener">{escape(f0["nome"])}</a>, letta il {v}.{fonte_calendario}</p>
 <div class="azioni"><a class="btn" href="{escape(bott["url"])}" rel="noopener">{ic("freccia")}{escape(bott["testo"])}</a><a class="btn btn-2" href="#date">{ic("cal")}Prossime date {escape(s)}</a></div>

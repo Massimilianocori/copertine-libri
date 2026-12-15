@@ -731,6 +731,236 @@ At Roma Tre the CERT.IT B1 written part is done on a computer, but always at the
     pagina_en(G, "en/italian-b1-exam-for-citizenship/", titolo, descr, corpo, it="come-funziona/index.html", jsonld=ld)
 
 
+# ---------------------------------------------------------------- approfondimenti delle pagine ente e della pagina costo (15/12/2026)
+def _mese_dopo(iso, mesi):
+    """«May 2027»: il mese che viene `mesi` mesi dopo la data (stima scritta come tale nel testo)."""
+    g = d(iso)
+    m = g.month - 1 + int(mesi)
+    return f"{MONTHS[m % 12]} {g.year + m // 12}"
+
+
+def approfondimento_ente(G, sigla, p):
+    """Testo proprio di ogni pagina ente (15/12/2026, dopo il rifiuto AdSense per «contenuti di scarso valore»): quale esame prenotare,
+    il giorno dell'esame, come funziona il punteggio con un esempio, risultati e certificato. Un testo diverso per ente, non un modello:
+    ogni cifra è letta con num() da enti.json o risultati.json (se la frase italiana cambia, la generazione si ferma)."""
+    f = G.ENTE[sigla]["fatti"]
+    r = G.RISULTATI["enti"][sigla]
+    v, t = r["voci"], r["tabella"]
+    dur, ora = f["durata"]["testo"], f["orale"]["testo"]
+    fonti = lambda *k: " · ".join(a(r["fonti"][x]["url"], r["fonti"][x]["nome"]) for x in k)  # noqa: E731
+    h = lambda id_, icona, titolo: f'<h2 id="{id_}">{G.ic(icona)}{titolo}</h2>'  # noqa: E731
+    if sigla == "CILS":
+        cap = num(t["ripeti"], r"entro (\d+) mesi")
+        mesi = num(t["tempi"], r"circa (\d+) mesi")
+        num(f["documenti"]["testo"], r"(penna nera)")
+        num(v["certificato"]["testo"], r"(non ha scadenza)")
+        passi = G.ENTE[sigla]["iscrizione_passi"]["passi"]
+        num(passi[0]["x"], r"(«B1 C»)")
+        num(passi[2]["x"], r"(Le richieste mandate dai singoli candidati non vengono considerate)")
+        esempio = ""
+        if p and p.get("scadenza") and "Cittadinanza" in p["esami"][0]:
+            esempio = (f"Take the session of {data_en(p['data'])}: registration closes on {data_en(p['scadenza'])}, earlier at some centres, and the result should be online "
+                       f"around {_mese_dopo(p['data'], mesi)}. That month is our own estimate from the «about {mesi} months» rule, not an official date. ")
+        return f"""<section>
+{h("which-exam", "lista", "Which CILS exam to book for citizenship")}
+<p>The University for Foreigners of Siena writes that for an Italian citizenship application the level to choose is «B1 C», the CILS B1 Cittadinanza.
+It has one fee at every centre, but one rule is easy to miss: you cannot keep the parts you passed. If a single skill goes wrong, you sit the whole
+exam again at a later session. The CILS B1 standard works differently: candidates who do not pass every skill receive a statement listing the skills passed
+and failed, and within {cap} months they can retake only the failed ones, also at a different centre. Ask your centre which of the two exams it runs on the
+date you want, because the price of the standard exam is set by the centre.</p>
+{h("exam-day", "cal", "Exam day, step by step")}
+<p>Bring an identity document and a black pen: Siena says pencils and pens of other colours are not valid. The written papers come first: listening
+(about {num(dur, r"ascolto circa (\d+) minuti")} minutes), reading with grammar ({num(dur, r"lettura e grammatica (\d+) minuti")} minutes) and writing
+({num(dur, r"scrittura (\d+) minuti")} minutes). The speaking test usually follows in the afternoon of the same day and is recorded. The figures that follow are those of the CILS syllabus: about
+{num(dur, r"orale circa (\d+) minuti")} minutes for the whole test, first a short personal presentation of about {num(ora, r"\((\d+) minuto circa")} minute,
+starting from a list of questions, then a conversation of {num(ora, r"di (\d+-\d+) minuti")} minutes with the examiner.</p>
+<p>If you need special arrangements, for example because of a hearing problem or difficulty using your arms or hands, hand the medical documents to the
+centre when you register. The centre forwards them to the CILS office in Siena; requests sent by individual candidates are not considered.</p>
+{h("marks", "ok", "How the mark works")}
+<p>You need a pass in each of the four skills, so a very good listening paper does not make up for a weak writing paper. In the B1 Cittadinanza each skill is
+worth at most {num(v["punteggio"]["testo"], r"al massimo (\d+) punti")} points. The official pages we read do not state the minimum number of points for a pass,
+so we do not print one here.</p>
+{h("after", "doc", "Results and certificate: a worked example")}
+<p>Results arrive about {mesi} months after the exam, and the CILS office does not mark papers early on request. {esempio}To see the result, open the
+«Il mio risultato» page and type your candidate number (matricola), your date of birth and the answer to a small sum shown on the page; no account is needed.
+If nothing appears, your exam has not been marked yet. The CILS FAQ says you can download the certificate from that page; the results page says that to collect it you go to the centre where
+you sat the exam. At present the CILS certificate has no expiry date.</p>
+<p>To see your papers or to appeal, write to <a href="mailto:trasparenzacertificazioni@unistrasi.it">trasparenzacertificazioni@unistrasi.it</a> within
+{num(v["prove"]["testo"], r"entro (\d+) giorni")} days of the results being published, with your personal details, your candidate number, a copy of a valid
+identity document and the payment of the access fee.</p>
+<h3>Three mistakes to avoid</h3>
+<ul>
+<li>Waiting for the national deadline: your centre may stop taking registrations before that day.</li>
+<li>Arriving with a blue pen or a pencil, or without the identity document.</li>
+<li>Fixing the date of your citizenship application before you have the result: count the months of marking first.</li>
+</ul>
+<div class="fonte">{G.ic("doc")}<span>Sources (in Italian): {fonti("b1c", "valutazione", "risultati", "faq")} · {a(f["durata"]["fonti"][0]["url"], f["durata"]["fonti"][0]["nome"])}</span></div>
+</section>"""
+    if sigla == "CELI":
+        sup = t["superare"]
+        sc, scmax = num(sup, r"scritto almeno (\d+)/(\d+)"), num(sup, r"scritto almeno (\d+)/(\d+)", 2)
+        orm = num(sup, r"orale almeno (\d+)")
+        tot, totmax = num(sup, r"in tutto almeno (\d+)/(\d+)"), num(sup, r"in tutto almeno (\d+)/(\d+)", 2)
+        pt = v["punteggio"]["testo"]
+        s1, s2 = num(pt, r"da (\d+) a (\d+)"), num(pt, r"da (\d+) a (\d+)", 2)
+        num(pt, r"(conta doppio)")
+        if int(sc) + 2 * int(orm) < int(tot):
+            raise SystemExit("genera_en: punteggi CELI cambiati, rileggere l'esempio di approfondimento_ente()")
+        num(v["lettere"]["testo"], r"(A \(ottimo\), B \(buono\) e C \(sufficiente\))")
+        num(v["certificato"]["testo"], r"(documento provvisorio)")
+        num(G.ENTE[sigla]["cittadinanza"], r"(solo nei centri in Italia)")
+        return f"""<section>
+{h("which-exam", "lista", "Which CELI exam to book for citizenship")}
+<p>The University for Foreigners of Perugia has an exam made for this purpose, the CELI 2 i cittadinanza (level B1). It is held only at centres in Italy.
+The general CELI 2, also level B1, is valid too. Treat them as two separate exams: if you later have to retake one part, it must be the same level and the same
+type of exam you sat the first time. There is no single national price. Each centre sets its fee under its agreement with Perugia, which is why two centres
+can ask different amounts for the same paper.</p>
+{h("exam-day", "cal", "Exam day, step by step")}
+<p>Bring a valid identity document: you show it before the written papers and again before the speaking test. Write with a black or blue pen. Phones,
+dictionaries and books are handed in at the entrance. Reading and writing are done together and take {num(dur, r"Lettura e scrittura (\d+) ore")} hours;
+listening takes {num(dur, r"ascolto (\d+) minuti")} minutes and speaking {num(dur, r"orale (\d+-\d+) minuti")} minutes.</p>
+<p>The speaking test counts for {num(ora, r"vale il (\d+)%")}% of the final mark. You introduce yourself, describe some pictures, answer open questions on
+intercultural topics and civic education, and act out a role play.</p>
+{h("marks", "ok", "How the mark works, with an example")}
+<p>According to the CELI regulations and marking criteria, for the CELI 2 i cittadinanza the written part (reading, writing and listening) is passed with at least {sc} points out of {scmax}. The speaking test is
+passed with at least {orm} points on a scale from {s1} to {s2}, and that mark then counts double. The whole exam is passed with at least {tot} out of {totmax}.
+You must pass both parts. Example: a candidate with exactly the minimum in both parts has {sc} written points plus {orm} speaking points counted twice, which
+is already above the overall minimum of {tot}. A candidate with a high written score and a speaking mark below {orm} has not passed, whatever the total.</p>
+<p>The result comes as a letter. A (excellent), B (good) and C (pass) mean you passed and will receive the certificate; D (insufficient) and E (seriously
+insufficient) mean you did not.</p>
+{h("after", "doc", "Results, certificate and retakes")}
+<p>According to the CELI regulations, results are published about {num(t["tempi"], r"circa (\d+) giorni lavorativi")} working days after the papers reach Perugia. Working days leave out
+weekends, so by our estimate that is around four calendar months or more: plan your citizenship application with that wait in mind. You look the result up in
+the CELI candidates' area with your candidate number (matricola) and your date of birth. The centre gives you the matricola, at the earliest
+{num(v["dove"]["nota"], r"almeno (\d+) giorni")} days after registration closes. Keep it: you use the same number for any later CELI exam.</p>
+<p>The certificate is digital. Perugia sends it to the centre, and the centre gives it to you. If you need proof sooner, you can download a provisional
+document from the candidates' area; the CELI regulations do not say whether that document is enough for a citizenship application, so ask the Prefecture.
+The CELI certificate has no expiry date. If you passed only the written part or only the speaking test, within {num(t["ripeti"], r"Entro (\d+) anno")} year
+you can retake just the other part, paying {num(t["ripeti"], r"(\d+)%")}% of the full fee. Questions about a result go to
+<a href="mailto:certificazione@unistrapg.it">certificazione@unistrapg.it</a>.</p>
+<div class="fonte">{G.ic("doc")}<span>Sources (in Italian): {fonti("regolamento", "criteri", "esami")} · {a(f["durata"]["fonti"][0]["url"], f["durata"]["fonti"][0]["nome"])}</span></div>
+</section>"""
+    if sigla == "PLIDA":
+        sup = t["superare"]
+        pmin, pmax = num(sup, r"almeno (\d+)/(\d+)"), num(sup, r"almeno (\d+)/(\d+)", 2)
+        mesi = num(t["ripeti"], r"Entro (\d+) mesi")
+        da, a_ = num(t["ripeti"], r"da (\d+) a (\d+) abilità"), num(t["ripeti"], r"da (\d+) a (\d+) abilità", 2)
+        num(v["non_superato"]["testo"], r"(Codice personale)")
+        num(v["certificato"]["testo"], r"(icona della stampante)")
+        num(f["nota"]["testo"], r"(Non serve aver fatto prima un corso)")
+        cit = " ".join(c["testo"] for c in G.ENTE[sigla]["iscrizione_passi"]["citazioni"])
+        num(cit, r"(penna a inchiostro non cancellabile blu o nero)")
+        num(cit, r"(Gli apparecchi elettronici devono restare spenti)")
+        esempio = ""
+        if p and p.get("risultati_urgenti") and p.get("risultati_ordinari"):
+            esempio = (f" For the session of {data_en(p['data'])} the official calendar gives {data_en(p['risultati_urgenti'])} in the «Risultati urgenti» column and "
+                       f"{data_en(p['risultati_ordinari'])} in the «Risultati ordinari» column; the dates of the other sessions are in the table above.")
+        return f"""<section>
+{h("before", "lista", "Before you register: the account and the email")}
+<p>PLIDA is the certificate of the Società Dante Alighieri. There is no special citizenship version: you book the ordinary PLIDA B1, which the official PLIDA
+FAQ describes as valid for a citizenship application. Before registering you must open an account on the dante.global website, and when you register you give
+the centre the same email address. This matters later, because the result and the certificate are reached with that email and your password; if you forget which
+address you used, it is the centre that can tell you. You find the nearest centre on the map on the PLIDA website. The centre gives you the price and its own
+registration deadline: the national calendar fixes the exam dates, not the deadlines. You do not need to have attended a course first.</p>
+{h("exam-day", "cal", "Exam day, step by step")}
+<p>The exam is held only in person, at authorised centres. There are four papers: listening (about {num(dur, r"ascolto circa (\d+) minuti")} minutes), reading
+({num(dur, r"lettura (\d+) minuti")} minutes), writing ({num(dur, r"scrittura (\d+) minuti")} minutes) and speaking (about {num(dur, r"orale circa (\d+) minuti")}
+minutes). The PLIDA rules ask for a pen with non-erasable blue or black ink. Electronic devices stay switched off for the whole exam, and notes, dictionaries
+and books are not allowed.</p>
+{h("marks", "ok", "How the mark works, with an example")}
+<p>Each of the four skills (Ascoltare, Leggere, Scrivere, Parlare) is marked out of {pmax}, and you need at least {pmin} in every one of them; a high mark in
+one skill does not lift another. If you fall short in {da} to {a_} skills, you keep the ones you passed and can retake the others in the following {mesi} months,
+at any session of the PLIDA calendar and more than once. Example: a candidate who passes listening, reading and speaking but not writing books only Scrivere at
+a later session. It can even be at a different PLIDA centre, by showing the personal code (Codice personale) received at the first registration.</p>
+{h("after", "doc", "Results and certificate")}
+<p>Results are on certificazioneplida.dante.global. Mind the address: it is not the one you used to register. Click «Accedi», log in and open «I miei esami
+PLIDA» to see your scores. For the certificate, open «I miei certificati PLIDA» and click the printer icon: you download it yourself, without going back to
+the centre.{esempio}</p>
+<div class="fonte">{G.ic("doc")}<span>Sources (in Italian): {fonti("faq", "istruzioni", "account", "quaderno")}</span></div>
+</section>"""
+    # CERT.IT: punti di ogni sezione (risultati.json, voce «punti», letta sulla pagina ufficiale del livello B1 il 15/12/2026)
+    righe = {n: (prove, punti) for n, prove, punti in v["punti"]["righe"]}
+    pc = int(num(t["superare"], r"(\d+)% dei punti nello scritto"))
+    scritto = sum(righe[x][1] for x in ("Ascolto", "Lettura", "Produzione scritta"))
+    orale = righe["Produzione orale"][1]
+    conto = v["punti"]["dopo"][0]
+    if num(conto, r"valgono (\d+) punti") != str(scritto) or num(conto, r"fa (\d+) punti;") != str(scritto * pc // 100) or num(conto, r"fa (\d+) punti\.") != str(orale * pc // 100):
+        raise SystemExit("genera_en: punti CERT.IT cambiati in risultati.json, rileggere approfondimento_ente()")
+    testi = v["punti"]["dopo"][1]
+    num(v["chiedere"]["dopo"][0], r"(viene registrata)")
+    return f"""<section>
+{h("marks", "ok", "How the CERT.IT B1 is marked")}
+<p>CERT.IT is the Italian language certificate of Roma Tre University, in Rome. Its official B1 page lists the points of each section: listening
+{righe["Ascolto"][1]} points ({righe["Ascolto"][0]} tasks), reading {righe["Lettura"][1]} points ({righe["Lettura"][0]} tasks), writing
+{righe["Produzione scritta"][1]} points ({righe["Produzione scritta"][0]} tasks) and speaking {orale} points ({righe["Produzione orale"][0]} tasks). You pass with
+{pc}% of the points in listening, reading and writing counted together, and {pc}% of the points in speaking. Our own arithmetic from those figures: the three
+written sections add up to {scritto} points, so the bar is {scritto * pc // 100}; speaking is worth {orale}, so the bar is {orale * pc // 100}. The two bars are
+separate: a strong speaking test does not rescue a written paper that is below the bar.</p>
+{h("paper", "lista", "What the paper looks like")}
+<p>Listening, reading and writing take {num(dur, r"(\d+) minuti in tutto")} minutes in total. In the sample described on the official page, the writing section
+asks for two short texts of {num(testi, r"da (\d+) a (\d+) parole")} to {num(testi, r"da (\d+) a (\d+) parole", 2)} words, worth {num(testi, r"vale (\d+) punti")}
+points apiece: a message to the residents' group chat of your building and a letter of complaint. The speaking test lasts {num(dur, r"Orale: (\d+) minuti")}
+minutes and has three parts worth {num(testi, r"valgono (\d+) punti l'una")} points each: an interview with questions about yourself, a role play (for example
+complaining politely to a neighbour) and a monologue (for example a voice message to a friend). It is face to face and it is recorded. At Roma Tre the written
+sections are taken on a computer; at partner centres they are on paper.</p>
+{h("register", "edificio", "Registering: Roma Tre or a partner centre")}
+<p>There are two routes. At a partner centre you register and pay at the centre, which tells you its price and its deadline. At the Roma Tre centre in Via
+Ostiense you follow the university's online procedure: you sign up on the portal, book the exam, upload a PDF copy of your identity document or passport and
+of your codice fiscale, and pay the fee through PagoPA or with a printed payment slip. Signing up on the portal is not enough by itself: the booking and the
+payment complete the registration. Roma Tre writes that an unpaid booking lapses after the deadline, that no other way of registering is accepted and that
+fees are not refunded.</p>
+{h("after", "doc", "After the exam: what to ask")}
+<p>The CERT.IT website has no results page, and it does not say when results come out or how the certificate reaches you. Ask the centre where you sat the
+exam; if that was Roma Tre, write to <a href="mailto:certificazioneitaliano@uniroma3.it">certificazioneitaliano@uniroma3.it</a>. Give your full name as on the
+document you registered with, your date of birth, the level and the date of your session, and ask three things: when the result is out, how you receive the
+certificate, and whether a failed section means retaking the whole exam (for the B1 the website lists only the fee for the whole exam). When the certificate
+arrives, check that the level written on it is B1 and that your personal details match your documents.</p>
+<div class="fonte">{G.ic("doc")}<span>Sources (in Italian): {fonti("struttura", "svolgimento", "procedura")} · read on {data_en(r["fonti"]["struttura"]["letta_il"])}</span></div>
+</section>"""
+
+
+def costo_in_piu(G, F):
+    """Testo proprio della pagina costo (15/12/2026): un esempio di prezzo, il costo di un secondo tentativo, gli altri costi, come scegliere.
+    Cifre: enti.json (fatti_brevi), tabella di risultati.json, cittadinanza.json (contributo), numero di sedi per ente."""
+    T = {s: r["tabella"] for s, r in G.RISULTATI["enti"].items()}
+    n = {s: sum(1 for x in G.sedi if x["ente"] == s) for s in T}
+    cils_m = num(T["CILS"]["ripeti"], r"entro (\d+) mesi")
+    celi_a, celi_pc = num(T["CELI"]["ripeti"], r"Entro (\d+) anno"), num(T["CELI"]["ripeti"], r"(\d+)%")
+    pl_m = num(T["PLIDA"]["ripeti"], r"Entro (\d+) mesi")
+    pl_da, pl_a = num(T["PLIDA"]["ripeti"], r"da (\d+) a (\d+) abilità"), num(T["PLIDA"]["ripeti"], r"da (\d+) a (\d+) abilità", 2)
+    num(T["CERT.IT"]["ripeti"], r"(Il sito non lo dice per il B1)")
+    if not int(F["certit"]) < int(F["cils"]):
+        raise SystemExit("genera_en: prezzi cambiati, rileggere costo_in_piu()")
+    return f"""<section>
+<h2 id="example">{G.ic("euro")}A worked example: reading a centre's price</h2>
+<p>The price a centre prints is often made of two parts. The University of Milan's notice for the CELI 2 i cittadinanza (2026 notice) shows it well: {eur(F["celi_tassa"], False)}
+is the exam fee and {eur(F["celi_spese"], False)} is the centre's administrative fee, {eur(F["celi_tot"], False)} in all. When you phone or email a centre, ask
+four things: the exam fee, any administrative fee on top, whether the price is for the citizenship exam or for the standard B1, and the last day to pay.
+For CILS the question about the exam type matters. The B1 Cittadinanza costs {eur(F["cils"], False)} at every centre, while the price of the B1 standard is set
+by the centre ({eur(F["padova"], False)} at the Language Centre of the University of Padua). Keep the receipt after you pay.</p>
+<h2 id="retake">{G.ic("attenzione")}What a second attempt costs</h2>
+<p>The fee pays for one attempt, so the retake rule is part of the price.</p>
+<ul>
+<li><strong>CILS B1 Cittadinanza</strong>: you sit the whole exam again. With the CILS B1 standard, within {cils_m} months you sit only the skills you did not pass.</li>
+<li><strong>CELI</strong>: within {celi_a} year you sit only the part you did not pass, written or speaking, and the regulations set the price at {celi_pc}% of the fee.</li>
+<li><strong>PLIDA</strong>: within {pl_m} months you can sit again from {pl_da} to {pl_a} skills, also at another centre.</li>
+<li><strong>CERT.IT</strong>: for the B1 the website does not say.</li>
+</ul>
+<p>Apart from the CELI percentage, the price of a second attempt is whatever the centre tells you, so ask before you choose.</p>
+<h2 id="other-costs">{G.ic("doc")}The exam is not the only cost of citizenship</h2>
+<p>The certificate is one item in a longer list. According to the Ministry of the Interior's page, the citizenship application requires a contribution of
+{eur(G.CITT["contributo_eur"], False)} and the details of an electronic revenue stamp (marca da bollo). The exam fee does not include a preparation course.
+The four bodies publish official sample papers free of charge, so you can look at the real tasks before paying for lessons:
+<a href="../sample-papers/">free sample papers</a> · <a href="../apply-italian-citizenship-by-residence/">how to apply for citizenship</a>.</p>
+<h2 id="choose">{G.ic("ok")}The cheapest exam is not always the right one</h2>
+<p>At {eur(F["certit"], False)}, CERT.IT at Roma Tre costs less than CILS, but that price belongs to the university's own centre in Rome; the other centres on
+its list of {n["CERT.IT"]} set their own. CILS has a fixed fee and {n["CILS"]} centres in Italy, but no partial retake for the citizenship exam. CELI
+({n["CELI"]} centres) and PLIDA ({n["PLIDA"]} centres) let you sit again only what went wrong. Weigh four things together: the date, the distance, the price
+your centre quotes and the retake rule. Each body has its own page: <a href="../cils/">CILS</a> · <a href="../celi/">CELI</a> · <a href="../plida/">PLIDA</a> ·
+<a href="../cert-it/">CERT.IT</a>.</p>
+</section>"""
+
+
 def pagina_costo(G):
     F = fatti_brevi(G)
     E = G.ENTE
@@ -761,6 +991,7 @@ the CERT.IT B1 costs {eur(F["certit"], False)} at Roma Tre, and for CELI and PLI
 {nota_esame(G)}
 {schede}
 {avviso(G, f"Always ask the centre for the <strong>final price</strong> before you pay: some centres add administrative fees (at the University of Milan, for example, {eur(F['celi_spese'], False)} of the {eur(F['celi_tot'], False)} for the CELI 2 i cittadinanza).")}
+{costo_in_piu(G, F)}
 <div class="due">
 <section>
 <h2>{G.ic("pin")}Find a centre and ask the price</h2>
@@ -900,7 +1131,7 @@ def pagina_ente(G, e, prossime):
 <div class="fatto"><div class="f-et">{G.ic("euro")}<span>Cost</span></div><p>{escape(costo)}. <a href="../b1-exam-cost/">All prices</a>.</p></div>
 <div class="fatto"><div class="f-et">{G.ic("orologio")}<span>How long it lasts</span></div><p>{escape("; ".join(f'{", ".join(PROVE_EN[x] for x in q["prove"]).capitalize()}: {tempo_en(q["tempo"])}' for q in dur["parti"]))}. In total {escape(totale_en(dur["totale"]))}.</p></div>
 <div class="fatto"><div class="f-et">{G.ic("ok")}<span>Results</span></div><p>{escape(R[0] if R[1] == "ask the centre" else f"{R[0]}. You need: {R[1]}. When: {R[2]}")}. <a href="../b1-exam-results/">Results of all bodies</a>.</p></div>
-<div class="fatto"><div class="f-et">{G.ic("lista")}<span>To pass, and if you fail</span></div><p>{escape(R[3][0].upper() + R[3][1:])}. {escape(R[4])}</p></div>
+<div class="fatto"><div class="f-et">{G.ic("lista")}<span>To pass, and if you fail</span></div><p>{escape(R[3][0].upper() + R[3][1:])}. {escape("Retakes: the website does not say for the B1; ask the centre." if sigla == "CERT.IT" else R[4])}</p></div>
 <div class="fatto"><div class="f-et">{G.ic("libro")}<span>Free sample paper</span></div><p>The official sample exam is free on the {sigla} website.</p><a class="btn btn-2" href="{escape(es["url"])}" rel="noopener">Open the sample paper {G.ic("freccia")}</a></div>
 </div>
 <div class="fonte">{G.ic("doc")}<span>Sources (in Italian): {a(e["sito"], "official " + sigla + " website")} · {a(e["pagina_date"], "official calendar")} · {a(e["pagina_sedi"], "official list of centres")}</span></div>"""
@@ -923,6 +1154,7 @@ def pagina_ente(G, e, prossime):
 {schede}
 {tabella_date_risultati_en(G, sigla)}
 </section>
+{approfondimento_ente(G, sigla, p)}
 <section>
 <h2 id="centres">{G.ic("edificio")}{len(sue)} {sigla} exam centres in Italy</h2>
 <p>The full list by region, with addresses, phone numbers and emails, is on our Italian page: <a href="../../ente/{G.SLUG_ENTE[sigla]}/#sedi" hreflang="it" lang="it">sedi {sigla} in Italia</a>.

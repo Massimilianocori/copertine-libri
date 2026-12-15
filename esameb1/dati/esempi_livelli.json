@@ -2197,5 +2197,52 @@
   }
  },
  "verificato_il_prove": "2026-11-26",
- "_nota_prove": "Pagine del 26/11/2026: /esempi/ascolto/ e /esempi/prova-orale/ (genera_livelli.py). Hanno una data di controllo loro, 'verificato_il_prove': file aperti uno per uno il 26/11/2026 (stato, tipo, byte; durata degli MP3 letta con ffprobe; pagine dei PDF con pdfinfo; contenuto degli zip con unzip). Gruppi 'asc_*' e 'ora_*'; 'parziale': il gruppo elenca solo una parte dei file della pagina ufficiale. Fonte con 'zip' e 'dentro': un PDF dentro uno zip dell'ente (letto, mai linkato). CELI: solo cvcl.unistrapg.it; www.unistrapg.it non si apre dal nostro server e non l'abbiamo aperto. Pagina /esempi/celi-2/ (26/11/2026, scheda 2026-11-26-esameb1-celi2.md): gruppi 'c2_*' e lo zip di 'asc_celi2'. Il 26/11/2026 il sito cvcl.unistrapg.it serve 3 file che riguardano il B1: lo zip «esempio 2» del CELI 2 i (scaricato intero: 42.326.291 byte, 5 file; 'contenuto_zip' = nome, byte, pagine o durata letti con unzip, pdfinfo, ffprobe; i due PDF letti con pdftotext, i due .DOC letti come testo) e le due guide PDF del pre-test online dei CELI generici (aperte e lette). Gli altri 18 link delle due pagine del CVCL (9 del CELI 2, 9 del CELI 2 i) portano a www.unistrapg.it: non aperti, gruppi 'c2_celi2' e 'c2_celi2i' con 'link_diretti': false; 'atteso' = nome del file che la pagina del CVCL deve ancora linkare."
+ "_nota_prove": "Pagine del 26/11/2026: /esempi/ascolto/ e /esempi/prova-orale/ (genera_livelli.py). Hanno una data di controllo loro, 'verificato_il_prove': file aperti uno per uno il 26/11/2026 (stato, tipo, byte; durata degli MP3 letta con ffprobe; pagine dei PDF con pdfinfo; contenuto degli zip con unzip). Gruppi 'asc_*' e 'ora_*'; 'parziale': il gruppo elenca solo una parte dei file della pagina ufficiale. Fonte con 'zip' e 'dentro': un PDF dentro uno zip dell'ente (letto, mai linkato). CELI: solo cvcl.unistrapg.it; www.unistrapg.it non si apre dal nostro server e non l'abbiamo aperto. Pagina /esempi/celi-2/ (26/11/2026, scheda 2026-11-26-esameb1-celi2.md): gruppi 'c2_*' e lo zip di 'asc_celi2'. Il 26/11/2026 il sito cvcl.unistrapg.it serve 3 file che riguardano il B1: lo zip «esempio 2» del CELI 2 i (scaricato intero: 42.326.291 byte, 5 file; 'contenuto_zip' = nome, byte, pagine o durata letti con unzip, pdfinfo, ffprobe; i due PDF letti con pdftotext, i due .DOC letti come testo) e le due guide PDF del pre-test online dei CELI generici (aperte e lette). Gli altri 18 link delle due pagine del CVCL (9 del CELI 2, 9 del CELI 2 i) portano a www.unistrapg.it: non aperti, gruppi 'c2_celi2' e 'c2_celi2i' con 'link_diretti': false; 'atteso' = nome del file che la pagina del CVCL deve ancora linkare.",
+ "strutture": {
+  "_nota": "15/12/2026: tabella «Struttura della prova» della pagina ufficiale CERT.IT del livello C1 (durata e punti di ogni sezione) e quote per sezione della pagina «Iscrizione agli esami», lette con urllib (HTTP 200) il giorno letta_il. Usate da genera_livelli.py in /esempi/c1/.",
+  "certit_c1": {
+   "letta_il": "2026-12-15",
+   "fonti": [
+    "certit_c1",
+    "certit_iscrizione"
+   ],
+   "quota_intera_eur": 200,
+   "parole_testo_scritto": [
+    200,
+    300
+   ],
+   "sezioni": [
+    {
+     "nome": "Ascolto",
+     "minuti": 40,
+     "punti": 100,
+     "quota_eur": 40
+    },
+    {
+     "nome": "Lettura",
+     "minuti": 90,
+     "punti": 100,
+     "quota_eur": 40
+    },
+    {
+     "nome": "Usi e forme dell'italiano",
+     "minuti": 60,
+     "punti": 100,
+     "quota_eur": 40
+    },
+    {
+     "nome": "Produzione scritta",
+     "minuti": 90,
+     "punti": 100,
+     "quota_eur": 40
+    },
+    {
+     "nome": "Produzione orale",
+     "minuti": 10,
+     "punti": 100,
+     "quota_eur": 40
+    }
+   ]
+  }
+ }
 }
