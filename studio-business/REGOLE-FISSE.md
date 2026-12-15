@@ -32,6 +32,12 @@ Da controllare PRIMA di proporre un business, non dopo.
 4. Ogni proposta va con prove che la gente paga e con almeno un'alternativa a confronto.
 5. Le regole non si cambiano a metà.
 
+## PUBBLICAZIONI E CREDITI NETLIFY (regola fissa dal 15/12/2026, richiesta di Massimiliano)
+- Massimo **1 pubblicazione al giorno per tutta la rete**, alla sera, con tutto il lavoro rivisto della giornata insieme. Ogni sito pubblicato costa crediti: niente pubblicazioni separate per lo stesso giorno.
+- Si pubblica solo ciò che cambia qualcosa che conta: AdSense, visite da Google, cifre sbagliate o scadute. Riletture di fonti con valori invariati, date di controllo e ritocchi minori **non** giustificano una pubblicazione: aspettano la prossima pubblicazione utile.
+- Eccezione: un errore che dà un'informazione sbagliata al lettore (cifra, data, regola) si corregge in giornata.
+- Mai chiedere a Massimiliano di ricaricare crediti prima del rinnovo mensile del 19: si pianifica il lavoro sui crediti del mese.
+
 ## PRIORITÀ ESAMEB1 (regola rigida, Massimiliano 14/12/2026: «l'unico sito che ci dà qualcosa con le vendite del libro è giù», «devi farlo riprendere», «non te lo devo chiedere ogni volta, devi essere proattivo»)
 Finché le visite da Google a EsameB1 restano sotto il 50 % del picco (260 a settimana, 9-15/11/2026; il 7-13/12 erano 33):
 - OGNI riassunto del mattino: riga EsameB1 con visite da Google e da ChatGPT del giorno prima e della settimana, pagina per pagina sulle 5 pagine perse (/citta/milano/, /ente/cils/, home, /en/b1-exam-dates/, /risultati/cils/) e sugli esempi; clic sul libro. Se una pagina migliorata non risale dopo 10 giorni, si indaga quella pagina lo stesso giorno.
