@@ -36,6 +36,7 @@ Da controllare PRIMA di proporre un business, non dopo.
 - Massimo **1 pubblicazione al giorno per tutta la rete**, alla sera, con tutto il lavoro rivisto della giornata insieme. Ogni sito pubblicato costa crediti: niente pubblicazioni separate per lo stesso giorno.
 - Si pubblica solo ciò che cambia qualcosa che conta: AdSense, visite da Google, cifre sbagliate o scadute. Riletture di fonti con valori invariati, date di controllo e ritocchi minori **non** giustificano una pubblicazione: aspettano la prossima pubblicazione utile.
 - Eccezione: un errore che dà un'informazione sbagliata al lettore (cifra, data, regola) si corregge in giornata.
+- **Ogni pubblicazione deve essere efficace** (Massimiliano, 15/12/2026): prima di pubblicare, nella riga di DA-PUBBLICARE si scrive lo scopo (quale numero deve muovere: AdSense, visite da Google su quali pagine, clic sul libro), il valore di partenza e la data del controllo (14 giorni dopo). Al controllo si scrive l'esito nel cruscotto; se una pubblicazione dello stesso tipo non ha mosso niente due volte di fila, quel tipo di lavoro si ferma.
 - Mai chiedere a Massimiliano di ricaricare crediti prima del rinnovo mensile del 19: si pianifica il lavoro sui crediti del mese.
 
 ## PRIORITÀ ESAMEB1 (regola rigida, Massimiliano 14/12/2026: «l'unico sito che ci dà qualcosa con le vendite del libro è giù», «devi farlo riprendere», «non te lo devo chiedere ogni volta, devi essere proattivo»)
