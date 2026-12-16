@@ -1669,3 +1669,9 @@ Da `ricerca-2026-12-02-sera-segugio-incasso.md`. Misure: elenco pubblico di Apif
 | Pagamenti degli assistenti IA a chi pubblica (Google AI contribution, Cloudflare Pay Per Use) | NO per ora (3,5): a inviti, importi non pubblicati | idem |
 | Invio di lettere per posta da un sito; rivendita eSIM; modelli per programmatori; comprare un prodotto avviato | NO (3-3,5): vendita diretta, zone già chiuse | idem |
 | Contatto a freddo dei clienti come leva (23 prodotti: 70 % a zero) | NO: nessun vantaggio misurato | idem |
+| Guida KDP per le famiglie sulla nuova invalidità civile dal 1/1/2027 («invalidità civile» 60.500; frasi con 2027 a 0) | NO per ora (4,5; 100 / 900 / 5.100): nessuna vendita misurata, patronati gratis; si riapre solo con foto BookBeam | ricerca-2026-12-16-segugio-prezzo |
+| Manuale KDP per principianti del mahjong americano («how to play mahjong» 33.100; «mahjong book» 720) | NO (4; 0 / 430 / 3.900): 39 titoli in una pagina, 8 del 2026, più Penguin | idem |
+| Manuale KDP su carta d'identità elettronica, IT-Wallet e telefono per anziani («it wallet» 33.100; «manuale smartphone per anziani» 0) | NO (4; 50 / 400 / 2.800) | idem |
+| Guida KDP in tedesco sui pannelli da balcone («balkonkraftwerk buch» 0) | NO (3,5; 0 / 300 / 2.500) | idem |
+| Manuali di telefoni nuovi per anziani (USA); inglese per camionisti (USA) | NO (2-3): 0 ricerche | idem |
+| Libri d'esame contati e non riaperti: guida turistica, radioamatori USA (banca nuova dal 1/7/2027), patentino del cane in Germania, 34a | NO (2-3,5): classe chiusa il 29/11 | idem |
