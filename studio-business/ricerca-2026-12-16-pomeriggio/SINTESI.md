@@ -24,3 +24,6 @@ Chi vende preparazione a esami di cittadinanza incassa 0,06-0,19 $ per visitator
 
 ## Prove già aperte che aspettano solo BookBeam
 Making Tax Digital e CSCS (amazon.co.uk), guida «Italy by Train» finita (in pausa dal 10/10 per decisione di Massimiliano).
+
+## Aggiunta: esami di mestiere a prezzo alto (esami-mestiere.md)
+Nessun candidato sicuro sopra 3.000 € centrali. Migliore: collana «Journeyman Electrician Exam» Texas (26.303 esami/anno TDLR FY2025, concorrenti cari 37-99 $), 1.500 € centrali per un titolo, voto 5; arboricoltore ISA 4,5; immobiliare Florida 4. Contenuto ufficiale non riusabile (NEC, manuale ISA protetti) e servirebbe un revisore con licenza. Questa famiglia era già stata scartata da Massimiliano il 29/11 («non sono idee buone»): si riapre solo se lo chiede lui.
