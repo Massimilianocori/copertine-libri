@@ -37,6 +37,8 @@ Controlla, su tutte le pagine HTML:
   anche senza rigenerare) e non compare in titolo e description; ogni data scritta nel blocco è una data di dati/sessioni.json, il risultato atteso contato sulla regola dell'ente, o il giorno di
   un controllo; una data già passata compare solo come esame fatto, termine passato o giorno di un controllo; ogni frase tra «» è in adesso.json;
   nessun link sponsorizzato o al libro dentro i blocchi; description senza date passate (salvo la sessione fatta di /risultati/cils/).
+- libro dopo l'esercizio (16/12/2026): riquadro del libro sotto i file ufficiali o dopo la parte «come esercitarsi» solo in 8 pagine di /esempi/, un evento dei clic
+  per pagina (esameb1.eu/clic/libro-dopo-…), un solo pulsante, link diretto senza codice, nessun prezzo, promessa o scadenza.
 Nato dallo script di controllo usato nelle revisioni del 31/10-12/11/2026 (scratchpad), scritto qui il 13/11/2026.
 """
 import collections
@@ -254,6 +256,7 @@ def controlli_cancello(err):
         corpo = re.sub(r'<section class="card prep".*?</section>', " ", m.group(1), flags=re.S)
         corpo = re.sub(r'<section class="card libro-cils" id="libro-cils".*?</section>', " ", corpo, flags=re.S)  # 28/11/2026: riquadro «libro CILS in preparazione», fuori dalla misura
         corpo = re.sub(r'<a class="sede-tu".*?</a>', " ", corpo, flags=re.S)  # 27/11/2026: pulsante «Sei questa sede?» delle schede, fuori dalla misura
+        corpo = RE_LIBRO_DOPO.sub(" ", corpo)  # 16/12/2026: riquadro del libro dopo l'esercizio, fuori dalla misura
         corpo = re.sub(r"<(nav|script|style|svg|select)\b.*?</\1>", " ", corpo, flags=re.S | re.I)
         testi[str(f.relative_to(SITO))] = (re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", corpo)).lower()), h)
     quante = collections.Counter()
@@ -726,6 +729,66 @@ def escape_(u):
     return u.replace("&", "&amp;")
 
 
+# 16/12/2026: riquadro del libro «dopo l'esercizio» (genera.libro_dopo). Pagina -> (evento dei clic, titolo dopo il quale deve stare,
+# titoli prima dei quali deve stare): sotto i file ufficiali in CILS, CELI, PLIDA e CERT.IT, dopo «come usare/esercitarti» nelle altre;
+# scritti qui a mano apposta: devono coincidere con genera.CLIC_LIBRO_DOPO.
+RE_LIBRO_DOPO = re.compile(r'<div class="libro-mini libro-dopo"[^>]*>.*?</a></div></div>', re.S)
+_PRIMA = ('id="date"', 'id="preparati"')  # il riquadro sta sempre prima delle date e del riquadro «Preparati»
+LIBRO_DOPO = {"esempi/": ("libro-dopo-esempi", 'id="esercitarti"', _PRIMA), "esempi/cils/": ("libro-dopo-cils", 'id="file"', ('id="prove"',)),
+              "esempi/celi/": ("libro-dopo-celi", 'id="file"', ('id="prove"',)), "esempi/plida/": ("libro-dopo-plida", 'id="file"', ('id="prove"',)),
+              "esempi/certit/": ("libro-dopo-certit", 'id="file"', ('id="prove"',)),
+              "esempi/cils-b1-standard/": ("libro-dopo-b1standard", 'id="come-usare"', _PRIMA),
+              "esempi/a2/": ("libro-dopo-a2", 'id="come-usare"', _PRIMA), "esempi/b2/": ("libro-dopo-b2", 'id="come-usare"', _PRIMA)}
+
+
+def controlli_libro_dopo(err):
+    """16/12/2026: riquadro del libro dopo l'esercizio. a) solo nelle 8 pagine di LIBRO_DOPO, una volta, dentro il <main>, al suo posto
+    (sotto i file ufficiali, o dopo la parte «come esercitarsi» e prima delle date e del riquadro «Preparati»); b) due link (copertina e pulsante) più quello alla pagina degli audio; i primi due al nostro
+    libro su Amazon, senza codice affiliato e senza rel sponsored, con l'evento della pagina: ogni evento sta in una pagina sola, così ogni
+    posizione si misura a parte; c) un solo pulsante; d) nessun prezzo, nessuna promessa di superare l'esame, nessuna fretta; i numeri
+    scritti sono solo quelli delle simulazioni del libro (1-4) e dei livelli; e) elenco uguale a genera.CLIC_LIBRO_DOPO.
+    Restituisce il numero di pagine con il riquadro."""
+    import genera
+    if {k: v[0] for k, v in LIBRO_DOPO.items()} != genera.CLIC_LIBRO_DOPO:
+        err.append("libro dopo l'esercizio: l'elenco di verifica.py è diverso da genera.CLIC_LIBRO_DOPO")
+    n = 0
+    for f in sorted(SITO.rglob("*.html")):
+        rel = str(f.relative_to(SITO)).replace("index.html", "")
+        h = f.read_text(encoding="utf-8")
+        riquadri = RE_LIBRO_DOPO.findall(h)
+        if rel not in LIBRO_DOPO:
+            if riquadri or "libro-dopo" in h:
+                err.append(f"{rel}: riquadro o evento del libro dopo l'esercizio fuori dalle pagine previste")
+            continue
+        evento, titolo, prima = LIBRO_DOPO[rel]
+        main = m_main(h)
+        if len(riquadri) != 1 or riquadri[0] not in main:
+            err.append(f"{rel}: riquadro del libro dopo l'esercizio assente, doppio o fuori dal <main>")
+            continue
+        n += 1
+        r, i = riquadri[0], main.find(riquadri[0])
+        poi = [main.find(x) for x in prima if x in main]  # dei titoli che devono venire dopo, quelli che la pagina ha (almeno uno)
+        if not 0 <= main.find(titolo) < i or not poi or any(i >= x for x in poi):
+            err.append(f"{rel}: il riquadro del libro dopo l'esercizio non è tra «{titolo}» e «{'», «'.join(prima)}»")
+        # 3 link: copertina e pulsante al libro, più il link alla pagina degli audio del libro (interno, senza evento)
+        link = re.findall(r"<a ([^>]*)>", r)
+        audio = [x for x in link if x == f'href="{"../" * rel.count("/")}audio-libro/"']
+        link = [x for x in link if x not in audio]
+        if len(audio) != 1:
+            err.append(f"{rel}: nel riquadro del libro dopo l'esercizio manca il link alla pagina degli audio del libro (uno solo)")
+        if len(link) != 2 or any(f'href="https://www.amazon.it/dp/{LIBRO_NOSTRO}"' not in x or 'data-libro-proprio="si"' not in x or "sponsored" in x
+                                 or f'data-goatcounter-click="esameb1.eu/clic/{evento}"' not in x for x in link):
+            err.append(f"{rel}: i link del riquadro del libro dopo l'esercizio non sono 2, al nostro libro, senza codice e con l'evento {evento}")
+        if r.count('class="btn"') != 1 or h.count(f"/clic/{evento}\"") != 2 or "tag=" in r:
+            err.append(f"{rel}: il riquadro del libro dopo l'esercizio deve avere un solo pulsante e l'evento {evento} solo lì")
+        t = testo(r)
+        if re.search(r"€|euro|prezz|scont|offerta|gratis per|solo oggi|ultim[ie]|affrettati|garant|sicur|superi|promoss|recension|stelle|pagine\b", t, re.I):
+            err.append(f"{rel}: nel riquadro del libro dopo l'esercizio c'è un prezzo, una promessa, una recensione o una scadenza")
+        if set(re.findall(r"\d+", re.sub(r"\b[ABC][12]\b", " ", t))) - {"1", "2", "3", "4"}:
+            err.append(f"{rel}: nel riquadro del libro dopo l'esercizio c'è un numero che non è quello delle simulazioni: {t}")
+    return n
+
+
 def m_main(h):
     m = re.search(r"<main[^>]*>(.*?)</main>", h, re.S)
     return m.group(1) if m else ""
@@ -773,6 +836,9 @@ def controlli_libro_cils(err, registro, sotto_soglia):
             continue
         if len(riquadri) != 1 or h.count('id="libro-cils"') != 1 or riquadri[0] not in m_main(h):
             err.append(f"{rel}: riquadro del libro CILS assente, doppio o fuori dal <main>")
+        # 16/12/2026: in /esempi/cils/ sta dopo «Come usare questo esempio» e prima di «Esercitazioni online» (sotto i file c'è il libro uscito)
+        if rel == "esempi/cils/index.html" and not 0 <= h.find('id="come-usare"') < h.find('id="libro-cils"') < h.find('id="esercitazioni"'):
+            err.append(f"{rel}: il riquadro del libro CILS non è tra «Come usare questo esempio» e «Esercitazioni online»")
             continue
         r = riquadri[0]
         # b) evento
@@ -954,6 +1020,7 @@ def main():
     n_cils = controlli_libro_cils(err, registro, sotto_soglia)
     n_riq, parole_guida, n_evid = controlli_indagine(err)
     n_adesso = controlli_adesso(err)
+    n_dopo = controlli_libro_dopo(err)
     print(f"cancello della pubblicità (misura rifatta qui, soglia {SOGLIA_PAROLE_PROPRIE} parole proprie): script AdSense su {con_script} pagine, "
           f"{sotto} pagine in indice sotto la soglia senza script e senza link di affiliazione, {len(simili)} pagine con somiglianza da {SOGLIA_SOMIGLIANZA} "
           f"o dell'audit del 6/12 senza script ({', '.join(f'{k} {v}' for k, v in sorted(simili.items()))}), privacy senza script, home con lo script")
@@ -969,6 +1036,8 @@ def main():
     print(f"indagine del 9/12: riquadro «Prossimo esame e iscrizioni» sotto il titolo in {n_riq} città; sezione «Iscriversi» in {len(parole_guida)} città ("
           + ", ".join(f"{k} {v} parole" for k, v in parole_guida.items()) + f"); blocco «in evidenza» su {n_evid} pagine, nessuna data passata in vista")
     print(f"blocchi «adesso» del 14/12: {n_adesso} blocchi al posto giusto, date uguali a sessioni.json, nessuna data passata presentata come futura, frasi citate in adesso.json")
+    print(f"libro dopo l'esercizio del 16/12: riquadro su {n_dopo} pagine di /esempi/, un evento per pagina ({', '.join(v[0] for v in LIBRO_DOPO.values())}), "
+          "un solo pulsante, link diretto senza codice, nessun prezzo e nessuna promessa, fuori dall'impronta del lastmod e dalla misura delle parole")
     print(f"pagine {len(pagine)}, in sitemap {len(sitemap)}, link interni {n_link}, domande FAQ {n_faq}, errori {len(err)}")
     for e in err[:60]:
         print("ERRORE:", e)

@@ -122,6 +122,7 @@ def _parole_main(html):
     t = _RE_RIQUADRO_AFF.sub(" ", m.group(1))  # il riquadro di affiliazione non conta: sotto la soglia viene tolto (stessa misura prima e dopo)
     t = re.sub(r'<section class="card libro-cils" id="libro-cils".*?</section>', " ", t, flags=re.S)  # 28/11/2026: riquadro «libro CILS in preparazione», fuori dalla misura (misura uguale a prima)
     t = re.sub(r'<a class="sede-tu".*?</a>', " ", t, flags=re.S)  # 27/11/2026: il pulsante «Sei questa sede?» non è testo della pagina (misura uguale a prima)
+    t = re.sub(r'<div class="libro-mini libro-dopo"[^>]*>.*?</a></div></div>', " ", t, flags=re.S)  # 16/12/2026: riquadro del libro dopo l'esercizio, fuori dalla misura (misura uguale a prima)
     t = re.sub(r"<(nav|script|style|svg|select)\b.*?</\1>", " ", t, flags=re.S | re.I)
     return re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", t)).lower())
 
@@ -242,14 +243,15 @@ def url_affiliato(voce):
     return url
 
 
-def riquadro_preparati(rel, gratis=None, scritto=False, solo_libro=False):
+def riquadro_preparati(rel, gratis=None, scritto=False, solo_libro=False, libro=True):
     """Riquadro «Preparati alla prova orale» (dal 30/10/2026): insegnante di italiano su italki (voce "italki" di dati/affiliati.json),
     accanto sempre un link gratuito alle prove d'esame ufficiali e, sotto, un link discreto ai libri su Amazon.it (voce "amazon",
     una ricerca con tag=guideesami-21) con la frase obbligatoria di Amazon. Vuoto se nessuna delle due voci ha "url".
     Al massimo uno per pagina; mai nella privacy e nella 404. Nessun prezzo e nessuna promessa di superare l'esame.
     solo_libro=True (pagine città, 5/12/2026, studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md, azione E2): niente italki e niente
     ricerca libri su Amazon, quindi nessun link di affiliazione e nessuna riga di trasparenza; restano il link gratuito alle prove
-    ufficiali e la striscia del libro proprio (link diretto senza codice affiliato)."""
+    ufficiali e la striscia del libro proprio (link diretto senza codice affiliato).
+    libro=False (/esempi/, 16/12/2026): senza la striscia del libro, perché la pagina ha già il riquadro in alto e quello dopo «Come esercitarti»."""
     url = "" if solo_libro else url_affiliato("italki")
     amazon = "" if solo_libro else url_affiliato("amazon")
     if not url and not amazon and not solo_libro:
@@ -266,7 +268,7 @@ def riquadro_preparati(rel, gratis=None, scritto=False, solo_libro=False):
 <h2 id="preparati-titolo">{"Fatti correggere i testi" if scritto else "Preparati alla prova orale"}</h2>
 <p>{"Per la scrittura aiuta far correggere i tuoi testi da un insegnante madrelingua, anche online: ti dice gli errori che ripeti." if scritto else "La prova orale è la parte che preoccupa molte persone. Per prepararti aiuta parlare spesso con un insegnante madrelingua, anche online."}{italki_txt}</p>
 <div class="azioni">{italki_btn}<a class="btn btn-2" href="{gratis}">{ic("libro")}Prove d'esame ufficiali gratuite</a></div>
-{libro_mini(rel)}{libri}
+{libro_mini(rel) if libro else ""}{libri}
 {MON.nota_trasparenza("it") if url or amazon else ""}
 </div>
 </section>"""
@@ -1234,6 +1236,15 @@ def modulo(citta_scelta=""):
 # quindi niente rel="sponsored" e niente riga di trasparenza; monetizzazione.py lo riconosce dall'attributo data-libro-proprio="si".
 LIBRO_URL = "https://www.amazon.it/dp/B0HRS46GSB"  # libro cartaceo (15/11: prima puntava al Kindle B0HQ2TTHPY)
 LIBRO_TITOLO = "Esame B1 Cittadinanza Italiana"
+# Le simulazioni del libro, una per ente, lette dai titoli delle tracce audio (dati/audio_libro.json: «Simulazione 1 (CILS) · …»):
+# {"CILS": 1, "CELI": 2, "PLIDA": 3, "CERT.IT": 4}. I riquadri del libro scrivono solo questo, non si inventa niente.
+SIMULAZIONI_LIBRO = {}
+for _t in json.loads((DATI / "audio_libro.json").read_text(encoding="utf-8"))["tracce"]:
+    _m = re.match(r"Simulazione (\d+) \(([^)]+)\)", _t["titolo"])
+    if _m:
+        SIMULAZIONI_LIBRO.setdefault(_m.group(2), int(_m.group(1)))
+if sorted(SIMULAZIONI_LIBRO.values()) != [1, 2, 3, 4] or set(SIMULAZIONI_LIBRO) != {"CILS", "CELI", "PLIDA", "CERT.IT"}:
+    raise SystemExit(f"audio_libro.json: le simulazioni del libro non sono più 4, una per ente: {SIMULAZIONI_LIBRO}")
 
 
 def riquadro_libro(rel="../"):
@@ -1241,8 +1252,8 @@ def riquadro_libro(rel="../"):
     il prezzo lo mostra Amazon. Rimanda anche alla pagina gratuita con gli audio del libro."""
     return f"""<section class="card libro libro-top" id="libro">
 <div class="modulo-testa">{('<a href="' + LIBRO_URL + '" rel="noopener" target="_blank" data-libro-proprio="si" data-goatcounter-click="esameb1.eu/clic/libro-esempi" class="cop"><img src="' + rel + COPERTINA_LIBRO + '" alt="Copertina del libro ' + LIBRO_TITOLO + '" width="80" height="104" loading="lazy" style="border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.25)"></a>') if (RADICE / "assets" / COPERTINA_LIBRO).exists() else '<span class="bolla">' + ic("libro") + '</span>'}<div>
-<h2>Il libro «{LIBRO_TITOLO}» è uscito</h2>
-<p class="small" style="margin:4px 0 0">Guida a tutti e 4 gli esami, 4 simulazioni con soluzioni, modelli di email e orale.
+<h2>Libro «{LIBRO_TITOLO}»: 4 simulazioni con le soluzioni</h2>
+<p class="small" style="margin:4px 0 0">Una simulazione per ogni ente ({", ".join(SIMULAZIONI_LIBRO)}), guida ai 4 esami, modelli di email e orale.
 Le tracce audio delle prove d'ascolto sono gratis sulla pagina <a href="{rel}audio-libro/">audio del libro</a>.</p></div></div>
 <div class="azioni"><a class="btn" href="{LIBRO_URL}" rel="noopener" target="_blank" data-libro-proprio="si" data-goatcounter-click="esameb1.eu/clic/libro-esempi">{ic("libro")}Vedi il libro su Amazon</a></div>
 </section>"""
@@ -1319,7 +1330,9 @@ def riquadro_pass(rel, qui=False):
 # Prova di domanda del libro «CILS B1 Cittadinanza» (28/11/2026, studio-business/schede/2026-11-28-libro-cils-prova.md), dal 30/11 al
 # 20/12/2026 (al più tardi 10/1/2027). Solo sulle 3 pagine CILS; il riquadro va subito prima del blocco indicato qui (un pezzo di
 # HTML che la pagina ha una volta sola): dopo i file ufficiali, dopo «Come prepararti», dopo «Se non hai superato l'esame».
-LIBRO_CILS_PRIMA = {"esempi/cils/": '<h2 id="prove">', "ente/cils/": '<section class="card prep" id="preparati"', "risultati/cils/": '<h2 id="prove">'}
+# 16/12/2026: in /esempi/cils/ la lista d'attesa scende dopo «Come usare questo esempio» (prima di «Esercitazioni online»): sotto i file
+# ufficiali ora sta il riquadro del libro che c'è già (libro_dopo), come nelle pagine degli altri enti.
+LIBRO_CILS_PRIMA = {"esempi/cils/": '<h2 id="esercitazioni">', "ente/cils/": '<section class="card prep" id="preparati"', "risultati/cils/": '<h2 id="prove">'}
 CLIC_LIBRO_CILS = "libro-cils"       # evento GoatCounter esameb1.eu/clic/libro-cils (clic su «Avvisami quando esce»)
 FONTE_LIBRO_CILS = "libro-cils"      # campo nascosto «fonte» del modulo Netlify «avvisami»: distingue queste iscrizioni
 LIBRO_CILS_DECISIONE = "2027-01-10"  # ultimo giorno per decidere se fare il libro (scheda: 20/12/2026, prolungabile al 10/1/2027)
@@ -1387,8 +1400,47 @@ def libro_mini(rel="", clic="libro-pagine"):
     else:
         cop = ""
     return (f'<div class="libro-mini">{cop}<div><strong>Libro: {LIBRO_TITOLO}</strong>'
-            f'<small>Tutti e 4 gli esami, 4 simulazioni con soluzioni, modelli di email e orale.</small>'
-            f'<a class="btn" href="{LIBRO_URL}" rel="noopener" target="_blank" data-libro-proprio="si" data-goatcounter-click="esameb1.eu/clic/{clic}">{ic("libro")}Compra su Amazon</a></div></div>')
+            f'<small>Una simulazione con soluzioni per ogni ente ({", ".join(SIMULAZIONI_LIBRO)}), modelli di email e orale.</small>'
+            f'<a class="btn" href="{LIBRO_URL}" rel="noopener" target="_blank" data-libro-proprio="si" data-goatcounter-click="esameb1.eu/clic/{clic}">{ic("libro")}Vedi il libro su Amazon</a></div></div>')
+
+
+# 16/12/2026: riquadro del libro «dopo l'esercizio». Dati 23/11-15/12/2026 (GoatCounter): 1.226 visite, 47 clic sul libro (3,8 %); le
+# pagine più viste sono quelle di /esempi/, dove il riquadro stava solo in alto o in fondo. Qui sta dove chi legge ha appena finito
+# di esercitarsi: subito sotto i file ufficiali (CILS, CELI, PLIDA, CERT.IT; in CILS la lista d'attesa del libro CILS è scesa dopo
+# «Come usare questo esempio»), o dopo «Come esercitarti» (/esempi/), «Cosa farne» (B1 standard, A2, B2). Ogni posizione ha la sua etichetta dei clic
+# (esameb1.eu/clic/libro-dopo-<pagina>), per misurarla a parte da quelle in alto e in fondo. Nessun prezzo, nessuna promessa di superare
+# l'esame, nessuna scadenza: solo i fatti del libro già scritti nel repository (4 simulazioni con soluzioni, una per ente: i titoli
+# delle tracce in dati/audio_libro.json; modelli di email e orale; audio gratis sul sito). Stessa striscia di libro_mini (classe in più
+# «libro-dopo»): resta fuori dall'impronta del lastmod (_RE_LIBRO) e dalle misure delle parole (_parole_main e verifica.py).
+CLIC_LIBRO_DOPO = {"esempi/": "libro-dopo-esempi", "esempi/cils/": "libro-dopo-cils", "esempi/celi/": "libro-dopo-celi",
+                   "esempi/plida/": "libro-dopo-plida", "esempi/certit/": "libro-dopo-certit", "esempi/cils-b1-standard/": "libro-dopo-b1standard",
+                   "esempi/a2/": "libro-dopo-a2", "esempi/b2/": "libro-dopo-b2"}
+_RE_LIBRO_DOPO = re.compile(r'<div class="libro-mini libro-dopo"[^>]*>.*?</a></div></div>', re.S)
+
+
+def libro_dopo(percorso, titolo=None, testo=None):
+    """Riquadro del libro dopo l'esercizio, per le pagine di CLIC_LIBRO_DOPO. Senza titolo e testo: quelli della pagina di un ente
+    (la simulazione del libro fatta sull'esame di quell'ente) o, per /esempi/, delle 4 simulazioni."""
+    clic, rel = CLIC_LIBRO_DOPO[percorso], "../" * percorso.count("/")
+    enti = ", ".join(SIMULAZIONI_LIBRO)
+    sigla = next((s for s in SIMULAZIONI_LIBRO if SLUG_ENTE[s] == percorso.split("/")[1]), None) if not titolo else None
+    if sigla:
+        altre = [s for s in SIMULAZIONI_LIBRO if s != sigla]
+        titolo = f"Dopo l'esempio ufficiale {sigla}: nel libro c'è una simulazione in più sul modello {sigla}"
+        testo = (f"«{LIBRO_TITOLO}»: la simulazione {SIMULAZIONI_LIBRO[sigla]} è sull'esame {sigla}, con le soluzioni. Ci sono anche le simulazioni "
+                 f"{', '.join(altre[:-1])} e {altre[-1]}, i modelli per l'email e per l'orale.")
+    elif not titolo:
+        titolo = "Dopo gli esempi ufficiali: nel libro ci sono altre 4 simulazioni"
+        testo = f"«{LIBRO_TITOLO}»: una simulazione con le soluzioni per ogni ente ({enti}), i modelli per l'email e per l'orale."
+    # la frase sugli audio è uguale in tutte le pagine e la scrive il riquadro, con il link alla pagina degli audio (come riquadro_libro)
+    audio = f' Gli <a href="{rel}audio-libro/">audio</a> dell\'ascolto sono gratis su questo sito.'
+    attr = f'href="{LIBRO_URL}" rel="noopener" target="_blank" data-libro-proprio="si" data-goatcounter-click="esameb1.eu/clic/{clic}"'
+    cop = (f'<a {attr} class="cop"><img src="{rel}{COPERTINA_LIBRO}" alt="Copertina del libro {LIBRO_TITOLO}" width="64" height="83" loading="lazy"></a>'
+           if (RADICE / "assets" / COPERTINA_LIBRO).exists() else "")
+    # stile scritto qui e non nel foglio comune: così cambiano solo le pagine che hanno il riquadro
+    return (f'<div class="libro-mini libro-dopo" style="margin:22px 0;padding:14px">{cop}<div><strong style="font-size:1.05rem;line-height:1.3">{escape(titolo)}</strong>'
+            f'<small style="font-size:.92rem;margin:4px 0 10px">{escape(testo)}{audio}</small>'
+            f'<a class="btn" {attr}>{ic("libro")}Vedi il libro su Amazon</a></div></div>')
 
 
 def libro_top(rel=""):
@@ -1860,9 +1912,9 @@ def scrivi_piu_usate(urls):
 # è nuova o è cambiata adesso, oggi. Il vecchio indirizzo esameb1.netlify.app nel JSON-LD conta come quello nuovo.
 REGISTRO_LASTMOD = DATI / "lastmod.json"
 _RE_CONTA = re.compile(r'(<span class="conta)[^"]*("[^>]*>)[^<]*(</span>)')
-_RE_LIBRO_PROPRIO = re.compile(r'<div class="libro-mini">.*?</a></div></div>|<section class="card libro libro-top" id="libro">.*?</section>'
+_RE_LIBRO_PROPRIO = re.compile(r'<div class="libro-mini(?: libro-dopo"[^>]*|")>.*?</a></div></div>|<section class="card libro libro-top" id="libro">.*?</section>'
                                r'|<aside class="libro-top".*?</aside>', re.S)  # i tre riquadri del nostro libro (libro_mini, riquadro_libro, libro_top)
-_RE_LIBRO = re.compile(r'<div class="libro-mini">.*?</a></div></div>|<section class="card libro libro-top" id="libro">.*?</section>'
+_RE_LIBRO = re.compile(r'<div class="libro-mini(?: libro-dopo"[^>]*|")>.*?</a></div></div>|<section class="card libro libro-top" id="libro">.*?</section>'
                        r'|<aside class="libro-top".*?</aside>|<section class="card pass" id="pass".*?</section>'
                        r'|<section class="card libro-cils" id="libro-cils".*?</section>'
                        r'|<a class="sede-tu".*?</a>', re.S)  # 27/11/2026: pulsante «Sei questa sede?» sulle schede delle pagine città
@@ -4767,10 +4819,11 @@ Le prove d'esempio si scaricano e si fanno online, a casa; l'esame vero invece s
 <h2 id="esercitarti">{ic("ok")}Come esercitarti</h2>
 <p>Cinque consigli presi dai documenti ufficiali degli enti.</p>
 <ol class="passi">{passi}</ol>
+{libro_dopo("esempi/")}
 </section>
 <aside>{modulo()}</aside>
 </div>
-{riquadro_preparati("../", gratis="#confronto")}
+{riquadro_preparati("../", gratis="#confronto", libro=False)}
 <section>
 <h2 id="esonero">{ic("scudo")}Devi davvero fare l'esame?</h2>
 <p>Non tutti devono presentare il certificato B1 per la cittadinanza: per esempio chi ha il permesso di soggiorno UE per soggiornanti di lungo periodo o ha firmato l'accordo di integrazione.
@@ -4863,6 +4916,7 @@ def pagina_esempi_ente(e, prossime):
 <h2 id="file">{ic("archivio")}{titolo_file}</h2>
 <div class="es-card es-{s.replace(".", "")}">{blocco_file(e)}</div>{altre_prove_cils(v) if s == "CILS" else ""}
 </section>
+{libro_dopo(f"esempi/{sl}/")}
 <section>
 <h2 id="prove">{ic("lista")}Com'è fatto l'esame {escape(e["esame"])}, prova per prova</h2>
 {tabella_struttura(e)}

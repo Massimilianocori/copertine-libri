@@ -5,12 +5,12 @@
  "soglia_somiglianza": 0.6,
  "pagine_simili": {
   "esempi/c1/index.html": {
-   "somiglianza": 0.519,
+   "somiglianza": 0.52,
    "pagina_piu_simile": "esempi/c2/index.html",
    "motivo": "audit dal vivo del 6/12/2026 (somiglianza 0,60-0,63 misurata sulla pagina online): senza script finché l'audit non viene rifatto"
   },
   "esempi/c2/index.html": {
-   "somiglianza": 0.519,
+   "somiglianza": 0.52,
    "pagina_piu_simile": "esempi/c1/index.html",
    "motivo": "audit dal vivo del 6/12/2026 (somiglianza 0,60-0,63 misurata sulla pagina online): senza script finché l'audit non viene rifatto"
   }

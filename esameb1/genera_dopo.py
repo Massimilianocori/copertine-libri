@@ -765,6 +765,9 @@ def pagina_livello(G, livello, prossime):
 <li><div><strong>Scrivi e parla davvero</strong><p>Fai le tracce di scrittura contando le parole e registra la tua risposta alle tracce dell'orale.</p></div></li>
 </ol>
 </section>
+{G.libro_dopo(f"esempi/{livello}/", "Ti serve il B1 per la cittadinanza? Il nostro libro è sul B1",
+              f"«{G.LIBRO_TITOLO}» non è un libro di livello {nome}: è sugli esami B1 per la cittadinanza. Dentro c'è una simulazione con le soluzioni per ogni ente "
+              f"({', '.join(G.SIMULAZIONI_LIBRO)}), con i modelli per l'email e per l'orale.")}
 <div class="due">
 <section>
 <h2 id="date">{G.ic("cal")}Le prossime date dell'esame B1</h2>
@@ -819,7 +822,7 @@ def controlli(G):
     for p, ricerche in RICERCHE.items():
         h = (G.SITO / p / "index.html").read_text(encoding="utf-8")
         main = h[h.find("<main"):h.find("</main>")]
-        testo = unescape(re.sub(r"<[^>]+>", "", main))
+        testo = unescape(re.sub(r"<[^>]+>", "", G._RE_LIBRO.sub("", main)))  # 16/12/2026: il riquadro del libro non è testo citato (come in genera_livelli.py)
         for frase in re.findall(r"«([^»]+)»", testo):
             if frase.lower() not in da_fonti:
                 errori.append(f"{p}: il testo tra virgolette «{frase}» non è tra le frasi citate")

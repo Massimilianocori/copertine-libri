@@ -240,7 +240,10 @@ Nelle sue FAQ scrive del B1: {Q('cils_faq', 'richiesto anche')}. Se ti serve il 
 <a href="../../ente/cils/">date, costo e sedi CILS</a> · <a href="../../esonero-test-italiano/">chi è esonerato dal B1</a>.</p>
 {fonte(G, 'cils_faq')}
 </section>
-{come_usare(G, " Se poi farai il B1 Cittadinanza, allenati con il suo esempio: le prove sono diverse.")}"""
+{come_usare(G, " Se poi farai il B1 Cittadinanza, allenati con il suo esempio: le prove sono diverse.")}
+{G.libro_dopo("esempi/cils-b1-standard/", "Ti serve il B1 per la cittadinanza? Nel libro ci sono 4 simulazioni",
+              f"«{G.LIBRO_TITOLO}» è sugli esami B1 per la cittadinanza: una simulazione con le soluzioni per ogni ente ({', '.join(G.SIMULAZIONI_LIBRO)}), "
+              "i modelli per l'email e per l'orale.")}"""
     domande = [
         ("Dove trovo le prove d'esame CILS B1 in PDF?",
          "Sulla pagina ufficiale «Prove Liv. B1» del Centro CILS (Università per Stranieri di Siena): quaderno del candidato, trascrizioni, due fogli della produzione "
@@ -901,7 +904,12 @@ def controlli(G):
         for q in json.loads(ld.group(1))["mainEntity"]:
             if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
                 errori.append(f"{p}: domanda frequente non visibile: {q['name']}")
-        libro = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', main)
+        # 16/12/2026: il riquadro «dopo l'esercizio» (G.libro_dopo) ha la sua etichetta e si conta a parte: 2 link dove la pagina lo ha
+        dopo = G.CLIC_LIBRO_DOPO.get(p)
+        libro_dopo = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', "".join(G._RE_LIBRO_DOPO.findall(main)))
+        if len(libro_dopo) != (2 if dopo else 0) or any(f'data-goatcounter-click="esameb1.eu/clic/{dopo}"' not in x for x in libro_dopo):
+            errori.append(f"{p}: riquadro del libro dopo l'esercizio assente, doppio, fuori posto o con un'altra etichetta dei clic")
+        libro = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', G._RE_LIBRO_DOPO.sub("", main))
         if len(libro) not in (1, 2) or any(f'data-goatcounter-click="esameb1.eu/clic/{CLIC_PAGINA.get(p, CLIC_LIBRO)}"' not in x for x in libro):
             errori.append(f"{p}: riquadro del libro assente, doppio o con un'altra etichetta dei clic")
         tab = main[main.find('liv-tab'):]
