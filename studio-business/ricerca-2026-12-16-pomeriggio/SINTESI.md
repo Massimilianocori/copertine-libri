@@ -27,3 +27,6 @@ Making Tax Digital e CSCS (amazon.co.uk), guida «Italy by Train» finita (in pa
 
 ## Aggiunta: esami di mestiere a prezzo alto (esami-mestiere.md)
 Nessun candidato sicuro sopra 3.000 € centrali. Migliore: collana «Journeyman Electrician Exam» Texas (26.303 esami/anno TDLR FY2025, concorrenti cari 37-99 $), 1.500 € centrali per un titolo, voto 5; arboricoltore ISA 4,5; immobiliare Florida 4. Contenuto ufficiale non riusabile (NEC, manuale ISA protetti) e servirebbe un revisore con licenza. Questa famiglia era già stata scartata da Massimiliano il 29/11 («non sono idee buone»): si riapre solo se lo chiede lui.
+
+## Decisione di Massimiliano (16/12/2026 sera)
+Libro «Examen civique» Francia: NO («non credo sia una buona idea visto che sto facendo libri che valgono di più»). Vale anche per gli altri libri proposti oggi (Einbürgerungstest, prove B1 bis, Moving to Italy, successione, esami di mestiere): sotto il valore dei libri che sta già facendo. Regola per le prossime ricerche: un libro si propone solo se la stima centrale è almeno pari ai suoi libri attuali; altrimenti non si propone.

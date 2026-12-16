@@ -1675,3 +1675,14 @@ Da `ricerca-2026-12-02-sera-segugio-incasso.md`. Misure: elenco pubblico di Apif
 | Guida KDP in tedesco sui pannelli da balcone («balkonkraftwerk buch» 0) | NO (3,5; 0 / 300 / 2.500) | idem |
 | Manuali di telefoni nuovi per anziani (USA); inglese per camionisti (USA) | NO (2-3): 0 ricerche | idem |
 | Libri d'esame contati e non riaperti: guida turistica, radioamatori USA (banca nuova dal 1/7/2027), patentino del cane in Germania, 34a | NO (2-3,5): classe chiusa il 29/11 | idem |
+
+## Ricerca del 16/12/2026 pomeriggio (6+1 strade, studio-business/ricerca-2026-12-16-pomeriggio/)
+| Nicchia | Esito | Studio |
+|---|---|---|
+| Libro KDP «Examen civique» Francia (collana) | NO di Massimiliano 16/12 («sto facendo libri che valgono di più»), centrale 2.850 € | ricerca-2026-12-16-pomeriggio |
+| Libri Einbürgerungstest bilingue, prove B1 bis, Moving to Italy, dichiarazione di successione | NO (stesso motivo; centrali 660-1.860 €) | ricerca-2026-12-16-pomeriggio |
+| Esami di mestiere USA (elettricista TX, arboricoltore ISA, immobiliare FL) | NO (già NO del 29/11; centrale 1.080-1.500 € a titolo) | ricerca-2026-12-16-pomeriggio |
+| Prodotti venduti dai nostri siti (Pass, modelli, kit) | NO (traffico basso + ~3.000 €/anno fissi; Paddle vieta esami) | ricerca-2026-12-16-pomeriggio |
+| Etsy prodotti digitali, Gumroad/Notion/preset/mockup | NO (Etsy vieta guide IA dal 22/10/2026; mercati saturi) | ricerca-2026-12-16-pomeriggio |
+| Trasparenza retributiva, bilanci UK solo da programma, IVA associazioni | NO (obblighi minimi per PMI o rinviati al 2028/2036) | ricerca-2026-12-16-pomeriggio |
+| Apify/API con i nostri dati | NO confermato (attori simili 0-3 utenti/mese) | ricerca-2026-12-16-pomeriggio |
