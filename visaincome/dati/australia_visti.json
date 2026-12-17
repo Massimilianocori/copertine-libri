@@ -1,10 +1,10 @@
 {
  "_nota": "Generato da raccolta/australia_visti.py: non modificare a mano. Letture, punti e tariffe sono frammenti dei testi ufficiali, ricontrollati a ogni lancio; gli importi si leggono dai frammenti.",
- "letto_il": "2026-11-27",
+ "letto_il": "2026-12-17",
  "compilazione": {
-  "id": "F2026C01242",
-  "numero": 293,
-  "data": "2026-11-13"
+  "id": "F2026C01333",
+  "numero": 295,
+  "data": "2026-12-05"
  },
  "modifica": {
   "id": "F2026L00874",
@@ -16,8 +16,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1334024,
+   "letto_il": "2026-12-17",
+   "byte": 1342657,
    "sha256_testo": "eb7d7013fa2ffeacf1873d9b952a28b1105426f52e6e2b8daddc67e4952f10ec",
    "aggiornata": "4/11/2026"
   },
@@ -26,8 +26,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-nominated-190/points-table",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1335111,
+   "letto_il": "2026-12-17",
+   "byte": 1343744,
    "sha256_testo": "ddfa03b55d1f4b7c0c312853e3e0ac82e5ba18fbb8d3f7fd6ae6fea11250c35d",
    "aggiornata": "16/07/2026"
   },
@@ -36,8 +36,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-work-regional-provisional-491/points-table",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1336019,
+   "letto_il": "2026-12-17",
+   "byte": 1344652,
    "sha256_testo": "acdef0afb44eda75a0dfeafbcbc76e758de6914bcf56748f5af92311d0c724c5",
    "aggiornata": "16/07/2026"
   },
@@ -46,38 +46,38 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-tested",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1390838,
-   "sha256_testo": "63b90e76b390ebd84e42458e3b9319697728f453498722ca72e5aae5a7318820",
-   "aggiornata": "5/11/2026"
+   "letto_il": "2026-12-17",
+   "byte": 1401395,
+   "sha256_testo": "568625d9f102c9aa0c1becbd5ff62199f3703435b5e116c64071b8fcb19f5ddf",
+   "aggiornata": "17/12/2026"
   },
   "v190": {
    "titolo": "Skilled Nominated visa (subclass 190)",
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-nominated-190",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1391402,
-   "sha256_testo": "b153ecadf3b900c8c302c476a38761f415e23e3533ea16b9def1ad4fa8f85679",
-   "aggiornata": "10/11/2026"
+   "letto_il": "2026-12-17",
+   "byte": 1400121,
+   "sha256_testo": "b345e299c9bf90260b94ad6ca66406f222230d1081618dc3d74005dcce7c87cb",
+   "aggiornata": "17/12/2026"
   },
   "v491": {
    "titolo": "Skilled Work Regional (Provisional) visa (subclass 491), main applicant",
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-work-regional-provisional-491/application",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1402540,
-   "sha256_testo": "d205351dd1ddc8b0e286b71ae1695df8f68f85da274f4f192ee399bae18ecb55",
-   "aggiornata": "10/11/2026"
+   "letto_il": "2026-12-17",
+   "byte": 1410763,
+   "sha256_testo": "0018cf20d5b29f2fbd237eafcb7e827911066bcb4e9ce6cb57ec9c2091b0c0bc",
+   "aggiornata": "17/12/2026"
   },
   "v482": {
    "titolo": "Skills in Demand visa (subclass 482)",
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1308024,
+   "letto_il": "2026-12-17",
+   "byte": 1316660,
    "sha256_testo": "dba3368f9a2300ae258d7292660ead2c41f243f30775290660e16c5ec55ed04d",
    "aggiornata": "2/11/2026"
   },
@@ -86,8 +86,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1431155,
+   "letto_il": "2026-12-17",
+   "byte": 1439791,
    "sha256_testo": "e2e2851d403af21750d97d28190ddce1fd626b82e30723f1d7c32b1ea59abf6b",
    "aggiornata": "12/10/2026"
   },
@@ -96,8 +96,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/specialist-skills-stream",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1434797,
+   "letto_il": "2026-12-17",
+   "byte": 1443433,
    "sha256_testo": "861f1d27651bb96ecdc1cb6e62da64987a8bedb2d2d868f3507308906c0afa75",
    "aggiornata": "12/10/2026"
   },
@@ -106,18 +106,18 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1466444,
-   "sha256_testo": "85c4f18bfc25806c2f17f331002c9391e8f6abeaf93d5c396d4e4ce45f38230c",
-   "aggiornata": "9/11/2026"
+   "letto_il": "2026-12-17",
+   "byte": 1478083,
+   "sha256_testo": "04f80467effbb43101904195759c5b5ff94ceefe1df0c1ac01c7b622c491d9a2",
+   "aggiornata": "4/12/2026"
   },
   "v417": {
    "titolo": "Working Holiday visa (subclass 417)",
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1307645,
+   "letto_il": "2026-12-17",
+   "byte": 1316363,
    "sha256_testo": "23c56edf8b7bb341eea152a10e6ca3ca78f318587f35d811d052700e7ce3a5dc",
    "aggiornata": "9/12/2024"
   },
@@ -126,8 +126,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/first-working-holiday-417",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1364774,
+   "letto_il": "2026-12-17",
+   "byte": 1373410,
    "sha256_testo": "d5d1d9329482d9049e8958593bca06559e81af09f54e06602845683f1f0e0e22",
    "aggiornata": "5/11/2026"
   },
@@ -136,18 +136,28 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-462/first-work-holiday-462",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1391087,
+   "letto_il": "2026-12-17",
+   "byte": 1399723,
    "sha256_testo": "718c754cc472b9ff9f6205d968bc9de074993f954a5ad98471a84877ff9ddc4e",
    "aggiornata": "27/11/2026"
+  },
+  "whm_modifiche": {
+   "titolo": "Changes to Working Holiday Maker visa application rules (subclasses 417 and 462)",
+   "editore": "Australian Government Department of Home Affairs",
+   "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462",
+   "http": 200,
+   "letto_il": "2026-12-17",
+   "byte": 1326915,
+   "sha256_testo": "7d1532d8c8327ec04c715e6a33091fcaa02c56d3b2da35cff739e04c60643bb4",
+   "aggiornata": "17/12/2026"
   },
   "v600": {
    "titolo": "Visitor visa (subclass 600)",
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1307759,
+   "letto_il": "2026-12-17",
+   "byte": 1316395,
    "sha256_testo": "cf2b2ad7331171695cc0c07e0456b8735f6385767c688f65736867672b6bbe56",
    "aggiornata": "23/09/2024"
   },
@@ -156,28 +166,28 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1354280,
-   "sha256_testo": "e9b7c030b1e87d610923956f1a0a6c17351adce3d29aba5533d5802bcdb0d808",
-   "aggiornata": "5/11/2026"
+   "letto_il": "2026-12-17",
+   "byte": 1363015,
+   "sha256_testo": "701dff3e8b31a37892994269be3678edfe92bfe02e4d80579f3b564b68130846",
+   "aggiornata": "28/11/2026"
   },
   "v820": {
    "titolo": "Partner visa (apply in Australia) (subclass 820 and 801)",
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/partner-onshore",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1308048,
-   "sha256_testo": "30d733fa9c4c410f2853755cf80faa5798f95b2fad3fee4ca34ecf815f2d4836",
-   "aggiornata": "10/08/2026"
+   "letto_il": "2026-12-17",
+   "byte": 1316684,
+   "sha256_testo": "4e3a596e47a63e5304fefbb1af7eac66eeefff59d90724bd1b90f5ddcead8ee2",
+   "aggiornata": "28/11/2026"
   },
   "v309": {
    "titolo": "Partner visa (apply overseas) (subclass 309 and 100)",
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/partner-offshore",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1308054,
+   "letto_il": "2026-12-17",
+   "byte": 1316690,
    "sha256_testo": "39f388426d79471a72cd9a226c78f30dad1d65e614fdb99cae12b315bec67389",
    "aggiornata": "10/08/2026"
   },
@@ -186,8 +196,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/fees-and-charges/current-visa-pricing",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1314287,
+   "letto_il": "2026-12-17",
+   "byte": 1324526,
    "sha256_testo": "b7cbbe08c838f78ef30eb7ce37147e70fdf7945c53a76147627cefeee94788d7",
    "aggiornata": "1/07/2026"
   },
@@ -196,8 +206,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://immi.homeaffairs.gov.au/help-support/who-can-help-with-your-application/overview",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1313982,
+   "letto_il": "2026-12-17",
+   "byte": 1322607,
    "sha256_testo": "a37532a27406eb8a64aaf31b50a620688c8a48e1ab82db8d60cd43b716114b2b",
    "aggiornata": "16/04/2026"
   },
@@ -206,8 +216,8 @@
    "editore": "Australian Government Department of Home Affairs",
    "url": "https://www.homeaffairs.gov.au/access-and-accountability/using-our-website/copyright-and-disclaimer",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 1384888,
+   "letto_il": "2026-12-17",
+   "byte": 1397299,
    "sha256_testo": "ba62aa30246f34305f586f21e6b8f8d9fe28d5c5b9244eabe1d4ff6d307aa155",
    "aggiornata": "21/10/2026"
   },
@@ -216,8 +226,8 @@
    "editore": "Office of the Migration Agents Registration Authority",
    "url": "https://www.mara.gov.au/",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 163317,
+   "letto_il": "2026-12-17",
+   "byte": 164848,
    "sha256_testo": "dda5770ffb7bfed17770199406ec1ff392c51da4e2afd02b905d0555f4603341",
    "aggiornata": "18/08/2026"
   },
@@ -226,10 +236,10 @@
    "editore": "Migration Expert",
    "url": "https://www.migrationexpert.com.au/",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 283777,
+   "letto_il": "2026-12-17",
+   "byte": 283807,
    "partner": true,
-   "sha256_testo": "75f0b354528592952c341220ddc2102f080093917fe0c29a1d755e7508755c01",
+   "sha256_testo": "e42329e511dd395e2ebb7b1ad608aa01ace8fcaf0593f5174bf830a60f5b3629",
    "aggiornata": null
   },
   "reg_ultima": {
@@ -237,39 +247,59 @@
    "editore": "Federal Register of Legislation (Australian Government)",
    "url": "https://www.legislation.gov.au/F1996B03551/latest/text",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 646218,
-   "sha256_testo": "a8ca8dab6566b9d1e98be57fe6360169745cfd528c4b25e4b38ed3df4ea4bdfe"
+   "letto_il": "2026-12-17",
+   "byte": 651245,
+   "sha256_testo": "229e7d0881700fd9354050473e51e59311d2d17951e1f1a1820fc47d9d438a0c"
   },
   "reg1": {
-   "titolo": "Migration Regulations 1994, compilation No. 293 (13 November 2026), volume 1: regulations and Schedule 1",
+   "titolo": "Migration Regulations 1994, compilation No. 295 (5 December 2026), volume 1: regulations and Schedule 1",
    "editore": "Federal Register of Legislation (Australian Government)",
-   "url": "https://www.legislation.gov.au/F1996B03551/2026-11-13/2026-11-13/text/original/epub/OEBPS/document_1/document_1.html",
+   "url": "https://www.legislation.gov.au/F1996B03551/2026-12-05/2026-12-05/text/original/epub/OEBPS/document_1/document_1.html",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 4094536,
+   "letto_il": "2026-12-17",
+   "byte": 4118155,
    "pubblico": "https://www.legislation.gov.au/F1996B03551/latest/text",
-   "sha256_testo": "e58b2b5e9ef50b525dd9a85997d25e6bf4e917e19325f9c95c3d4c556ed96fd8"
+   "sha256_testo": "8c669be2a4ca2f9564693c28f192a858a06abaabd458c1c696fbbc2c6374a06b"
   },
   "reg3": {
-   "titolo": "Migration Regulations 1994, compilation No. 293 (13 November 2026), volume 3: Schedule 6D (general points test)",
+   "titolo": "Migration Regulations 1994, compilation No. 295 (5 December 2026), volume 3: Schedule 6D (general points test)",
    "editore": "Federal Register of Legislation (Australian Government)",
-   "url": "https://www.legislation.gov.au/F1996B03551/2026-11-13/2026-11-13/text/original/epub/OEBPS/document_3/document_3.html",
+   "url": "https://www.legislation.gov.au/F1996B03551/2026-12-05/2026-12-05/text/original/epub/OEBPS/document_3/document_3.html",
    "http": 200,
-   "letto_il": "2026-11-27",
-   "byte": 2008661,
+   "letto_il": "2026-12-17",
+   "byte": 2018871,
    "pubblico": "https://www.legislation.gov.au/F1996B03551/latest/text",
-   "sha256_testo": "bacb5003341ae4624e0cb7014e99b26f758ede23f5da18d14788331319d9e31a"
+   "sha256_testo": "ef8ca17f1ed7a89249ca39f7287569d2a7b688b6b653b41df26c0d859d39eb97"
   },
   "amd": {
    "titolo": "Home Affairs Legislation Amendment (2026 Measures No. 1) Regulations 2026 (F2026L00874), Schedule 3: fees for visa applications",
    "editore": "Federal Register of Legislation (Australian Government)",
    "url": "https://www.legislation.gov.au/F2026L00874/asmade/2026-06-30/text/original/epub/OEBPS/document_1/document_1.html",
    "http": 200,
-   "letto_il": "2026-11-27",
+   "letto_il": "2026-12-17",
    "byte": 673527,
    "pubblico": "https://www.legislation.gov.au/F2026L00874/asmade/text",
    "sha256_testo": "4a1ecb5805d8828f03030d9b5085ae8a0256f7ffaec2ff7f2ace7faa9624b45b"
+  },
+  "onshore_amd": {
+   "titolo": "Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026 (F2026L01607), as made",
+   "editore": "Federal Register of Legislation (Australian Government)",
+   "url": "https://www.legislation.gov.au/F2026L01607/asmade/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html",
+   "http": 200,
+   "letto_il": "2026-12-17",
+   "byte": 31489,
+   "pubblico": "https://www.legislation.gov.au/F2026L01607/asmade/text",
+   "sha256_testo": "55ff7933df2d5c7672dd9d9caf65a2069ba6114bedcacba9f15ebe0ea91bb1c6"
+  },
+  "wh_amd": {
+   "titolo": "Migration Amendment (Ballots for Second and Third Working Holiday Maker Applications and Other Measures) Regulations 2026 (F2026L01609), as made",
+   "editore": "Federal Register of Legislation (Australian Government)",
+   "url": "https://www.legislation.gov.au/F2026L01609/asmade/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html",
+   "http": 200,
+   "letto_il": "2026-12-17",
+   "byte": 49899,
+   "pubblico": "https://www.legislation.gov.au/F2026L01609/asmade/text",
+   "sha256_testo": "c31fb0c1f9e8123c3fe48ea09e85cb952904a0919f64ed23b73c5ecc924f54b3"
   }
  },
  "letture": {
@@ -565,6 +595,10 @@
     "be able to show an understanding that studying in Australia is the primary reason of your Student visa."
    ]
   },
+  "v500_onshore": {
+   "fonte": "v500",
+   "frammento": "If you meet an exemption to apply for a Student visa in Australia, an extra Onshore Application Charge may apply to you and any eligible family members in your application."
+  },
   "v500_concessione": {
    "fonte": "v500",
    "frammento": "A lower visa cost applies to eligible Pacific Island and Timor-Leste citizens, eligible ASEAN citizens and applicants in the ELICOS and Non-Award sector who lodge a valid Student visa application."
@@ -639,8 +673,53 @@
   },
   "reg_462_eta": {
    "fonte": "reg1",
-   "frammento": "(aab) The applicant must be aged at least 18 and no more than: (i) unless subparagraph (ii) applies—35; or (ii) if the instrument mentioned in paragraph (a) specifies a younger age for the foreign country that issued the passport the applicant holds (or, if paragraph (aaa) applies, held)—that age.",
+   "frammento": "(aab) The applicant must be aged at least 18 and no more than: (i) unless subparagraph (ii) applies—35; or (ii) if the instrument mentioned in paragraph (aa) specifies a younger age for a foreign country, being the foreign country that issued the work and holiday eligible passport the applicant holds (or, if paragraph (aaa) applies, held)—that age.",
    "valore": 35
+  },
+  "reg_417_seconda": {
+   "fonte": "reg1",
+   "frammento": "(c) if, disregarding any COVID-19 affected visa, the applicant has held only one Subclass 417 (Working Holiday) visa in Australia—the applicant must be a selected participant for an applicable visa pre-application process conducted under subsection 46C(1) of the Act in relation to a second Subclass 417 (Working Holiday) visa and the application must be accompanied by a declaration by the applicant that the applicant has carried out specified Subclass 417 work for a total period of at least 4 months as the holder of that visa;",
+   "valore": 4
+  },
+  "reg_462_seconda": {
+   "fonte": "reg1",
+   "frammento": "(ii) if, disregarding any COVID-19 affected visa, the applicant has held only one Subclass 462 (Work and Holiday) visa in Australia—the applicant must be a selected participant for an applicable visa pre-application process conducted under subsection 46C(1) of the Act in relation to a second Subclass 462 (Work and Holiday) visa and the application must be accompanied by a declaration by the applicant that the applicant has carried out specified Subclass 462 work for a total period of at least 4 months as the holder of that visa;",
+   "valore": 4
+  },
+  "whm_tutti": {
+   "fonte": "whm_modifiche",
+   "frammento": "From 1 March 2027, all applicants for a second or third WHM visa (except UK passport holders) must register and be invited to apply."
+  },
+  "whm_giorni": {
+   "fonte": "whm_modifiche",
+   "frammento": "The specified work requirement for a second WHM visa will also increase from three months to four months (88 days to 120 days).",
+   "valore": 120
+  },
+  "whm_uk": {
+   "fonte": "whm_modifiche",
+   "frammento": "UK passport holders are exempt from the new registration and invitation process and the specified work requirements for second and third WHM visas."
+  },
+  "whm_transizione": {
+   "fonte": "whm_modifiche",
+   "frammento": "If you are applying for a second or third WHM visa before 1 March 2027, you can continue to apply directly online, as long as you: complete your required specified work by 28 February 2027 meet all other relevant visa eligibility requirements.",
+   "elenco": [
+    "If you are applying for a second or third WHM visa before 1 March 2027, you can continue to apply directly online, as long as you:",
+    "complete your required specified work by 28 February 2027",
+    "meet all other relevant visa eligibility requirements."
+   ]
+  },
+  "whm_terzo": {
+   "fonte": "whm_modifiche",
+   "frammento": "There is no change to the specified work requirement of 179 days for a third WHM visa.",
+   "valore": 179
+  },
+  "wh_17201": {
+   "fonte": "wh_amd",
+   "frammento": "(1) Subject to subclause (2), the amendments of these Regulations made by Schedules 1 and 2 to the Migration Amendment (Ballots for Second and Third Working Holiday Maker Applications and Other Measures) Regulations 2026 (the amending regulations) apply in relation to an application for a visa made on or after 28 November 2026."
+  },
+  "wh_transizione": {
+   "fonte": "wh_amd",
+   "frammento": "(2) The amendments of these Regulations made by Schedule 1 to the amending regulations do not apply in relation to an application for a visa made during the period beginning on 28 November 2026 and ending on 28 February 2027, if: (a) at the time of application, the applicant satisfies: (i) the requirements of Schedule 1 to these Regulations, as in force immediately before 28 November 2026; and (ii) the requirements of Schedule 2 to these Regulations, as in force immediately before 28 November 2026, that need to be satisfied at the time of application; and (b) the applicant is not applying for a first Subclass 462 (Work and Holiday) visa (disregarding any COVID-19 affected visas)."
   },
   "v600_cosa": {
    "fonte": "v600",
@@ -695,7 +774,32 @@
   },
   "reg_212c": {
    "fonte": "reg1",
-   "frammento": "the visa application charge (if any) in relation to an application for a visa of a class to which an item of Schedule 1 relates is the sum of: (a) the first instalment (which is payable when the application is made), consisting of the following components: (i) the base application charge or the additional applicant charge; (ii) any subsequent temporary application charge; (iii) any non-Internet application charge; and (b) the second instalment (which is payable before the grant of the visa)."
+   "frammento": "the visa application charge (if any) in relation to an application for a visa of a class to which an item of Schedule 1 relates is the sum of: (a) the first instalment (which is payable when the application is made), consisting of the following components: (i) the base application charge or the additional applicant charge; (ii) any subsequent temporary application charge; (iii) any non-Internet application charge; (iv) any onshore application charge; and (b) the second instalment (which is payable before the grant of the visa)."
+  },
+  "reg_onshore_chi": {
+   "fonte": "reg1",
+   "frammento": "(10) For the first instalment of visa application charge, onshore application charge is payable by an applicant for a visa if: (a) at the time of making the application: (i) the applicant is in Australia; or (ii) in the case that the application is combined, or sought to be combined, with an application made by an applicant (the primary applicant) who is seeking to satisfy the primary criteria for the grant of the visa—the applicant or the primary applicant is in Australia;"
+  },
+  "reg_onshore_500": {
+   "fonte": "reg1",
+   "frammento": "8 Student (Temporary) (Class TU) visa The base application charge or an additional applicant charge mentioned in subparagraph 1222(2)(a)(ii) of Schedule 1"
+  },
+  "reg_onshore_820": {
+   "fonte": "reg1",
+   "frammento": "4 Partner (Residence) (Class BS) visa The base application charge or an additional applicant charge mentioned in subparagraph 1124B(2)(a)(iii), (v), (vii), (ix), (xi), (xiii), (xv) or (xvii) of Schedule 1"
+  },
+  "reg_onshore": {
+   "fonte": "reg1",
+   "frammento": "(11) The amount of the onshore application charge is $1 500.",
+   "valore": 1500
+  },
+  "onshore_inizio": {
+   "fonte": "onshore_amd",
+   "frammento": "1. The whole of this instrument 28 November 2026."
+  },
+  "onshore_16901": {
+   "fonte": "onshore_amd",
+   "frammento": "16901 Operation of amendments The amendments made by Parts 1 and 2 of Schedule 1 to the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026 apply in relation to an application for a visa made on or after the commencement of that Schedule."
   },
   "reg_alternativi": {
    "fonte": "reg1",
@@ -716,11 +820,11 @@
   },
   "reg_compilazione": {
    "fonte": "reg1",
-   "frammento": "Compilation No. 293 Compilation date: 13 November 2026"
+   "frammento": "Compilation No. 295 Compilation date: 5 December 2026"
   },
   "reg_testo": {
    "fonte": "reg1",
-   "frammento": "This is a compilation of the Migration Regulations 1994 that shows the text of the law as amended and in force on 13 November 2026"
+   "frammento": "This is a compilation of the Migration Regulations 1994 that shows the text of the law as amended and in force on 5 December 2026"
   },
   "amd_data": {
    "fonte": "amd",
@@ -2669,5 +2773,5 @@
    }
   }
  },
- "impronta": "da5d39ff7b387f5105d7"
+ "impronta": "a5f30d31a20c0e9e3bde"
 }

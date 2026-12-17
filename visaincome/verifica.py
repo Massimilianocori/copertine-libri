@@ -7055,7 +7055,7 @@ def controlla_av(online=True):
             errori.append(f"40: fonte {k} senza https o su un dominio non ufficiale ({host})")
     L = D["letture"]
     for k, v in L.items():
-        if "valore" in v and str(v["valore"]) not in re.findall(r"\d+", v["frammento"].replace(",", "")):
+        if "valore" in v and str(v["valore"]) not in re.findall(r"\d+", re.sub(r"(?<=\d)[, ](?=\d{3}(?!\d))", "", v["frammento"])):  # «$1 500»: spazio delle migliaia
             errori.append(f"40: valore di {k} ({v['valore']}) non scritto nel frammento")
         if "elenco" in v and " ".join(v["elenco"]) != v["frammento"]:
             errori.append(f"40: elenco di {k} diverso dal frammento")
@@ -7089,7 +7089,7 @@ def controlla_av(online=True):
     pezzi |= {r["frammento"] for t in D["tariffe"].values() for r in t["righe"]} | {r["parole"] for r in D["punti"] + D["nomina"]}
     numeri_ok = {n for t in D["tariffe"].values() for r in t["righe"] for n in r["importi"]}
     for v in L.values():
-        numeri_ok |= {int(x.replace(",", "")) for x in re.findall(r"(?:AUD|\$)\s?(\d{1,3}(?:,\d{3})+|\d+)", v["frammento"])}
+        numeri_ok |= {int(re.sub(r"[, ]", "", x)) for x in re.findall(r"(?:AUD|\$)\s?(\d{1,3}(?:[, ]\d{3})+(?!\d)|\d+)", v["frammento"])}  # «$1 500»: nel regolamento uno spazio separa le migliaia
     frasi_titolo = {G.SEZ_AV: "australia visa", G.SEZ_AV_CALC: "australia pr points calculator", G.SEZ_AV_TAR: "australia visa fees",
                     "189-visa/": "189 visa", "190-visa/": "190 visa", "491-visa/": "491 visa", "482-visa/": "482 visa", "student-visa-500/": "student visa australia",
                     "working-holiday-visa/": "working holiday visa australia", "visitor-visa-600/": "visitor visa australia", "partner-visa/": "partner visa australia"}

@@ -10,15 +10,18 @@ Fonti (lette il 18/11/2026 con richieste HTTP dirette, nessun browser; i file gr
   189, 190, 491, 482 (Skills in Demand, Core Skills e Specialist Skills), 500, 417, 462, 600, 820/801, 309/100, la pagina
   "Who can help you with your application?" e la licenza (CC BY 3.0 AU). Il testo sta nell'HTML, dentro campi nascosti in JSON
   (sequenze \\uXXXX): lo script le scioglie e toglie i marcatori.
-- Federal Register of Legislation (legislation.gov.au): Migration Regulations 1994, compilazione n. 293 del 13 novembre 2026
-  (F2026C01242), volume 1 (regolamento 1.03 e 2.12C, Schedule 1 = visa application charge di ogni classe di visto) e volume 3
+- Federal Register of Legislation (legislation.gov.au): Migration Regulations 1994, compilazione n. 295 del 5 dicembre 2026
+  (F2026C01333), volume 1 (regolamento 1.03 e 2.12C, Schedule 1 = visa application charge di ogni classe di visto) e volume 3
   (Schedule 6D = test a punti); Home Affairs Legislation Amendment (2026 Measures No. 1) Regulations 2026 (F2026L00874), che dal
-  1° luglio 2026 ha riscritto gli importi della Schedule 1.
+  1° luglio 2026 ha riscritto gli importi della Schedule 1; Migration Amendment (Onshore Application Charge and Other Measures)
+  Regulations 2026 (F2026L01607, in vigore dal 28/11/2026: onshore application charge di $1 500, reg. 2.12C(10)-(11)) e Migration
+  Amendment (Ballots for Second and Third Working Holiday Maker Applications and Other Measures) Regulations 2026 (F2026L01609, in
+  vigore dal 28/11/2026: sorteggio e 4 mesi di lavoro per il secondo visto 417/462), lette per la data di inizio e le norme transitorie.
 - NON usata: la tabella dei prezzi di Home Affairs (pagina "current visa pricing"). La pagina è leggibile, ma gli importi non sono
   nell'HTML: arrivano da un'interfaccia separata che qui non interroghiamo. Tutti gli importi vengono quindi dalla Schedule 1.
   Per lo stesso motivo le pagine dei visti di Home Affairs non mostrano il costo ("From" senza cifra).
 - LETTURE: ogni frammento è stato letto A MANO il 18/11/2026. A ogni lancio si controlla che sia ancora nella fonte: se ne manca
-  uno, o se la compilazione in vigore non è più la F2026C01242, il JSON NON si aggiorna (codice 1) finché qualcuno non rilegge.
+  uno, o se la compilazione in vigore non è più la F2026C01333, il JSON NON si aggiorna (codice 1) finché qualcuno non rilegge.
 - PUNTI: ogni riga ha le parole della tabella di Home Affairs (controllate nelle tre tabelle, con il punteggio subito dopo) e la
   voce della Schedule 6D con lo stesso punteggio.
 - TARIFFE: gli importi NON sono scritti a mano: si leggono dal frammento della Schedule 1 ("$6 135" -> 6135).
@@ -44,8 +47,8 @@ UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 HA = "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/"
 ED_HA = "Australian Government Department of Home Affairs"
 ED_LEG = "Federal Register of Legislation (Australian Government)"
-COMPILAZIONE = "F2026C01242"     # compilazione n. 293 delle Migration Regulations 1994, del 13 novembre 2026 (registrata il 27/11/2026; cambia solo la voce 1229, subclass 485, che non usiamo. Prima: n. 292, F2026C01219, del 12 novembre; fino al 25/11/2026: n. 291, F2026C01194, del 3 novembre)
-EPUB = "https://www.legislation.gov.au/F1996B03551/2026-11-13/2026-11-13/text/original/epub/OEBPS/"
+COMPILAZIONE = "F2026C01333"     # compilazione n. 295 delle Migration Regulations 1994, del 5 dicembre 2026 (registrata il 15/12/2026, letta il 17/12/2026; aggiunge solo F2026L01690, Bridging Visa Reform). Le modifiche che ci toccano sono nella n. 294 (dal 28 novembre 2026, registrata il 10/12/2026): F2026L01607 onshore application charge (reg. 2.12C(10)-(11)), F2026L01609 sorteggio per il secondo e terzo visto 417/462 (4 mesi di lavoro per il secondo), F2026L01503 condizione 8503 (no further stay) per il visto 600. Prima: n. 293, F2026C01242, del 13 novembre 2026 (registrata il 27/11/2026; cambia solo la voce 1229, subclass 485, che non usiamo. Prima: n. 292, F2026C01219, del 12 novembre; fino al 25/11/2026: n. 291, F2026C01194, del 3 novembre)
+EPUB = "https://www.legislation.gov.au/F1996B03551/2026-12-05/2026-12-05/text/original/epub/OEBPS/"
 PUBBLICO_REG = "https://www.legislation.gov.au/F1996B03551/latest/text"
 
 FONTI = {
@@ -62,6 +65,8 @@ FONTI = {
     "v417": {"titolo": "Working Holiday visa (subclass 417)", "url": HA + "work-holiday-417"},
     "v417first": {"titolo": "First Working Holiday visa (subclass 417)", "url": HA + "work-holiday-417/first-working-holiday-417"},
     "v462first": {"titolo": "First Work and Holiday visa (subclass 462)", "url": HA + "work-holiday-462/first-work-holiday-462"},
+    "whm_modifiche": {"titolo": "Changes to Working Holiday Maker visa application rules (subclasses 417 and 462)",
+                      "url": HA + "changes-to-whm-visa-application-rules-subclasses-417-462"},
     "v600": {"titolo": "Visitor visa (subclass 600)", "url": HA + "visitor-600"},
     "v600tour": {"titolo": "Visitor visa (subclass 600), Tourist stream (apply outside Australia)", "url": HA + "visitor-600/tourist-stream-overseas"},
     "v820": {"titolo": "Partner visa (apply in Australia) (subclass 820 and 801)", "url": HA + "partner-onshore"},
@@ -74,13 +79,19 @@ FONTI = {
     "migexp": {"titolo": "Migration Expert, home page (the company's own description; not an official source)", "editore": "Migration Expert",
                "url": "https://www.migrationexpert.com.au/", "partner": True},
     "reg_ultima": {"titolo": "Migration Regulations 1994, latest version (page of the register)", "editore": ED_LEG, "url": PUBBLICO_REG, "legge": True},
-    "reg1": {"titolo": "Migration Regulations 1994, compilation No. 293 (13 November 2026), volume 1: regulations and Schedule 1", "editore": ED_LEG,
+    "reg1": {"titolo": "Migration Regulations 1994, compilation No. 295 (5 December 2026), volume 1: regulations and Schedule 1", "editore": ED_LEG,
              "url": EPUB + "document_1/document_1.html", "pubblico": PUBBLICO_REG, "legge": True},
-    "reg3": {"titolo": "Migration Regulations 1994, compilation No. 293 (13 November 2026), volume 3: Schedule 6D (general points test)", "editore": ED_LEG,
+    "reg3": {"titolo": "Migration Regulations 1994, compilation No. 295 (5 December 2026), volume 3: Schedule 6D (general points test)", "editore": ED_LEG,
              "url": EPUB + "document_3/document_3.html", "pubblico": PUBBLICO_REG, "legge": True},
     "amd": {"titolo": "Home Affairs Legislation Amendment (2026 Measures No. 1) Regulations 2026 (F2026L00874), Schedule 3: fees for visa applications",
             "editore": ED_LEG, "url": "https://www.legislation.gov.au/F2026L00874/asmade/2026-06-30/text/original/epub/OEBPS/document_1/document_1.html",
             "pubblico": "https://www.legislation.gov.au/F2026L00874/asmade/text", "legge": True},
+    "onshore_amd": {"titolo": "Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026 (F2026L01607), as made",
+                    "editore": ED_LEG, "url": "https://www.legislation.gov.au/F2026L01607/asmade/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html",
+                    "pubblico": "https://www.legislation.gov.au/F2026L01607/asmade/text", "legge": True},
+    "wh_amd": {"titolo": "Migration Amendment (Ballots for Second and Third Working Holiday Maker Applications and Other Measures) Regulations 2026 (F2026L01609), as made",
+               "editore": ED_LEG, "url": "https://www.legislation.gov.au/F2026L01609/asmade/2026-11-27/text/original/epub/OEBPS/document_1/document_1.html",
+               "pubblico": "https://www.legislation.gov.au/F2026L01609/asmade/text", "legge": True},
 }
 
 # ---------------------------------------------------------------- test a punti
@@ -243,6 +254,7 @@ LETTURE = {
     "v500_scuola": ("v500", "If you are including any school-age children in your application, add schooling costs of at least AUD13,502 per year for each child.", {"valore": 13502}),
     "v500_reddito": ("v500", "Alternatively, you can give evidence that your parents or your partner had a personal annual income of at least AUD87,856 in the 12 months before you apply. If you bring family members, your parents' or partner's income must be at least AUD102,500 in the 12 months before you apply.", {"valore": 87856}),
     "v500_genuino": ("v500", ["be a genuine student for entry", "be able to show an understanding that studying in Australia is the primary reason of your Student visa."]),
+    "v500_onshore": ("v500", "If you meet an exemption to apply for a Student visa in Australia, an extra Onshore Application Charge may apply to you and any eligible family members in your application."),
     "v500_concessione": ("v500", "A lower visa cost applies to eligible Pacific Island and Timor-Leste citizens, eligible ASEAN citizens and applicants in the ELICOS and Non-Award sector who lodge a valid Student visa application."),
     "reg_5a": ("reg1", "(5A) For the purposes of subparagraphs (2)(a)(ib) and (ic) and (3)(da)(i), the following countries are specified: (a) Brunei; (b) Cambodia; (c) Indonesia; (d) Laos; (e) Malaysia; (f) Myanmar; (g) Philippines; (h) Singapore; (i) Thailand; (j) Vietnam."),
     # 417 / 462
@@ -254,7 +266,16 @@ LETTURE = {
     "v462_denaro": ("v462first", "This is usually about AUD5,000 for your initial stay, plus the fare to where you are going after leaving Australia.", {"valore": 5000}),
     "v462_concessione": ("v462first", "From 1 July 2026, a lower visa cost applies to eligible Papua New Guinea passport holders who lodge a valid first Work and Holiday (subclass 462) visa application."),
     "reg_417_eta": ("reg1", "(3AA) The applicant is aged at least 18 and no more than: (a) unless paragraph (b) applies—35; or (b) if the instrument mentioned in subitem (3) specifies a younger age for the foreign country that issued the passport the applicant holds (or, if paragraph (3BC)(b) applies, held)—that younger age.", {"valore": 35}),
-    "reg_462_eta": ("reg1", "(aab) The applicant must be aged at least 18 and no more than: (i) unless subparagraph (ii) applies—35; or (ii) if the instrument mentioned in paragraph (a) specifies a younger age for the foreign country that issued the passport the applicant holds (or, if paragraph (aaa) applies, held)—that age.", {"valore": 35}),
+    "reg_462_eta": ("reg1", "(aab) The applicant must be aged at least 18 and no more than: (i) unless subparagraph (ii) applies—35; or (ii) if the instrument mentioned in paragraph (aa) specifies a younger age for a foreign country, being the foreign country that issued the work and holiday eligible passport the applicant holds (or, if paragraph (aaa) applies, held)—that age.", {"valore": 35}),
+    "reg_417_seconda": ("reg1", "(c) if, disregarding any COVID-19 affected visa, the applicant has held only one Subclass 417 (Working Holiday) visa in Australia—the applicant must be a selected participant for an applicable visa pre-application process conducted under subsection 46C(1) of the Act in relation to a second Subclass 417 (Working Holiday) visa and the application must be accompanied by a declaration by the applicant that the applicant has carried out specified Subclass 417 work for a total period of at least 4 months as the holder of that visa;", {"valore": 4}),
+    "reg_462_seconda": ("reg1", "(ii) if, disregarding any COVID-19 affected visa, the applicant has held only one Subclass 462 (Work and Holiday) visa in Australia—the applicant must be a selected participant for an applicable visa pre-application process conducted under subsection 46C(1) of the Act in relation to a second Subclass 462 (Work and Holiday) visa and the application must be accompanied by a declaration by the applicant that the applicant has carried out specified Subclass 462 work for a total period of at least 4 months as the holder of that visa;", {"valore": 4}),
+    "whm_tutti": ("whm_modifiche", "From 1 March 2027, all applicants for a second or third WHM visa (except UK passport holders) must register and be invited to apply."),
+    "whm_giorni": ("whm_modifiche", "The specified work requirement for a second WHM visa will also increase from three months to four months (88 days to 120 days).", {"valore": 120}),
+    "whm_uk": ("whm_modifiche", "UK passport holders are exempt from the new registration and invitation process and the specified work requirements for second and third WHM visas."),
+    "whm_transizione": ("whm_modifiche", ["If you are applying for a second or third WHM visa before 1 March 2027, you can continue to apply directly online, as long as you:", "complete your required specified work by 28 February 2027", "meet all other relevant visa eligibility requirements."]),
+    "whm_terzo": ("whm_modifiche", "There is no change to the specified work requirement of 179 days for a third WHM visa.", {"valore": 179}),
+    "wh_17201": ("wh_amd", "(1) Subject to subclause (2), the amendments of these Regulations made by Schedules 1 and 2 to the Migration Amendment (Ballots for Second and Third Working Holiday Maker Applications and Other Measures) Regulations 2026 (the amending regulations) apply in relation to an application for a visa made on or after 28 November 2026."),
+    "wh_transizione": ("wh_amd", "(2) The amendments of these Regulations made by Schedule 1 to the amending regulations do not apply in relation to an application for a visa made during the period beginning on 28 November 2026 and ending on 28 February 2027, if: (a) at the time of application, the applicant satisfies: (i) the requirements of Schedule 1 to these Regulations, as in force immediately before 28 November 2026; and (ii) the requirements of Schedule 2 to these Regulations, as in force immediately before 28 November 2026, that need to be satisfied at the time of application; and (b) the applicant is not applying for a first Subclass 462 (Work and Holiday) visa (disregarding any COVID-19 affected visas)."),
     # 600
     "v600_cosa": ("v600", "For tourists, business visitors or to visit family for 3, 6 or 12 months"),
     "v600_devi": ("v600", ["be a genuine visitor", "have enough funds to support your stay and leave"]),
@@ -268,13 +289,19 @@ LETTURE = {
     "reg_1214c": ("reg1", "1214C Partner (Temporary) (Class UK) (1) Form: The approved form specified by the Minister in a legislative instrument made for this item under subregulation 2.07(5). (2) Visa application charge: Nil. (3) Other: (a) Application must be made at the same time and place as an application for a Partner (Residence) (Class BS) visa."),
     "reg_1220a": ("reg1", "(2) Visa application charge: Nil. (3) Other: (a) An application must be made at the place, and in the manner, (if any) specified by the Minister in a legislative instrument made for this item under subregulation 2.07(5). (b) Applicant must be outside Australia. (c) Application must be made at the same time and place as an application for a Partner (Migrant) (Class BC) visa."),
     # tariffe: regole generali
-    "reg_212c": ("reg1", "the visa application charge (if any) in relation to an application for a visa of a class to which an item of Schedule 1 relates is the sum of: (a) the first instalment (which is payable when the application is made), consisting of the following components: (i) the base application charge or the additional applicant charge; (ii) any subsequent temporary application charge; (iii) any non-Internet application charge; and (b) the second instalment (which is payable before the grant of the visa)."),
+    "reg_212c": ("reg1", "the visa application charge (if any) in relation to an application for a visa of a class to which an item of Schedule 1 relates is the sum of: (a) the first instalment (which is payable when the application is made), consisting of the following components: (i) the base application charge or the additional applicant charge; (ii) any subsequent temporary application charge; (iii) any non-Internet application charge; (iv) any onshore application charge; and (b) the second instalment (which is payable before the grant of the visa)."),
+    "reg_onshore_chi": ("reg1", "(10) For the first instalment of visa application charge, onshore application charge is payable by an applicant for a visa if: (a) at the time of making the application: (i) the applicant is in Australia; or (ii) in the case that the application is combined, or sought to be combined, with an application made by an applicant (the primary applicant) who is seeking to satisfy the primary criteria for the grant of the visa—the applicant or the primary applicant is in Australia;"),
+    "reg_onshore_500": ("reg1", "8 Student (Temporary) (Class TU) visa The base application charge or an additional applicant charge mentioned in subparagraph 1222(2)(a)(ii) of Schedule 1"),
+    "reg_onshore_820": ("reg1", "4 Partner (Residence) (Class BS) visa The base application charge or an additional applicant charge mentioned in subparagraph 1124B(2)(a)(iii), (v), (vii), (ix), (xi), (xiii), (xv) or (xvii) of Schedule 1"),
+    "reg_onshore": ("reg1", "(11) The amount of the onshore application charge is $1 500.", {"valore": 1500}),
+    "onshore_inizio": ("onshore_amd", "1. The whole of this instrument 28 November 2026."),
+    "onshore_16901": ("onshore_amd", "16901 Operation of amendments The amendments made by Parts 1 and 2 of Schedule 1 to the Migration Amendment (Onshore Application Charge and Other Measures) Regulations 2026 apply in relation to an application for a visa made on or after the commencement of that Schedule."),
     "reg_alternativi": ("reg1", "Base application charge and additional applicant charge are alternatives. An applicant does not pay both components for the one application."),
     "reg_familiare": ("reg1", "Additional applicant charge is paid by an applicant who claims to be a member of the family unit of another applicant and seeks to combine the application with that applicant's application."),
     "reg_successiva": ("reg1", "(6) The amount of subsequent temporary application charge is $700.", {"valore": 700}),
     "reg_pacifico": ("reg1", "Pacific-regional country means each of the following: (a) Federated States of Micronesia; (b) Fiji; (c) Kiribati; (d) Nauru; (e) Palau; (f) Papua New Guinea; (g) Republic of the Marshall Islands; (h) Samoa; (i) Solomon Islands; (j) Timor-Leste; (k) Tonga; (l) Tuvalu; (m) Vanuatu."),
-    "reg_compilazione": ("reg1", "Compilation No. 293 Compilation date: 13 November 2026"),
-    "reg_testo": ("reg1", "This is a compilation of the Migration Regulations 1994 that shows the text of the law as amended and in force on 13 November 2026"),
+    "reg_compilazione": ("reg1", "Compilation No. 295 Compilation date: 5 December 2026"),
+    "reg_testo": ("reg1", "This is a compilation of the Migration Regulations 1994 that shows the text of the law as amended and in force on 5 December 2026"),
     "amd_data": ("amd", "1. The whole of this instrument 1 July 2026."),
     "amd_titolo": ("amd", "Schedule 3—Fees for visa applications"),
     "pr_tabella": ("prezzi", "Use the Visa Prices table to help find the price of your visa. The table groups visas by what you plan to do in Australia."),
@@ -470,7 +497,7 @@ def main():
         domanda = nuova_domanda()
     cont = {"url": {k: f["url"] for k, f in fonti.items()}, "letture": letture, "punti": punti, "nomina": nomina, "tariffe": tariffe, "domanda": domanda}
     out = {"_nota": "Generato da raccolta/australia_visti.py: non modificare a mano. Letture, punti e tariffe sono frammenti dei testi ufficiali, ricontrollati a ogni lancio; gli importi si leggono dai frammenti.",
-           "letto_il": oggi, "compilazione": {"id": COMPILAZIONE, "numero": 293, "data": "2026-11-13"}, "modifica": {"id": "F2026L00874", "dal": "2026-07-01"},
+           "letto_il": oggi, "compilazione": {"id": COMPILAZIONE, "numero": 295, "data": "2026-12-05"}, "modifica": {"id": "F2026L00874", "dal": "2026-07-01"},
            "fonti": fonti, "letture": letture, "punti": punti, "nomina": nomina, "tariffe": tariffe, "domanda": domanda}
     out["impronta"] = hashlib.sha256(json.dumps(cont, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]
     USCITA.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

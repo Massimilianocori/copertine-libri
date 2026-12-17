@@ -18472,9 +18472,11 @@ def costi_av(visti, h="h2"):
     return out
 
 
+ON = "AUD 1,500"  # onshore application charge, reg. 2.12C(10)-(11), per le domande fatte dal 28/11/2026 (F2026L01607, Schedule 13 clausola 16901; nel testo consolidato dalla compilazione n. 294)
+
 NOTA_COSTI_AV = ("The Home Affairs price table and its Visa Pricing Estimator are loaded by the Department's own tool, which we do not query, so every amount on this page comes "
-                 "from Schedule 1 of the Migration Regulations. The charge does not include other costs: the Regulations add a subsequent temporary application charge "
-                 "and a non-Internet application charge in some cases, and the Department's pages mention health checks, police certificates and biometrics. "
+                 "from Schedule 1 of the Migration Regulations. The charge does not include other costs: the Regulations add a subsequent temporary application charge, "
+                 "a non-Internet application charge and, for applications made on or after 28 November 2026, an onshore application charge of $1,500 for some visas applied for in Australia, and the Department's pages mention health checks, police certificates and biometrics. "
                  "The Regulations give no card surcharge and no fee of a state, an assessing authority or an agent.")
 
 # ------------------------------------------------------------ calcolatore dei punti
@@ -18724,16 +18726,18 @@ PAG_AV = [
                        ("Lower charge", f"{aud(riga_tar_av('500', 'asean')['importi'][0])} with a passport of a listed ASEAN country or for an ELICOS or non-award course; {aud(riga_tar_av('500', 'pac')['importi'][0])} with a passport of a Pacific-regional country"),
                        ("Money", "12-month living costs: AUD 29,710 for the student, AUD 10,394 for a partner, AUD 4,449 for a child, plus course fees and travel"),
                        ("Work", "Up to 48 hours a fortnight while the course is in session"), ("Stay", "Up to 6 years, in line with your enrolment"),
-                       ("Where to apply", "From 2 October 2026 most applications must be lodged outside Australia")],
+                       ("Where to apply", "From 2 October 2026 most applications must be lodged outside Australia"),
+                       ("Applying in Australia", f"For applications made on or after 28 November 2026, when the applicant, or the main applicant of the same application, is in Australia: the onshore application charge of {ON} is added to the standard charge, not to the lower charges")],
      "blocchi": [("What you must have", "", ["v500_devi", "v500_genuino", "v500_fuori"], ""),
                  ("Money for your stay", "", ["v500_denaro", "v500_costi", "v500_scuola", "v500_reddito"], ""),
                  ("With this visa you can", "", ["v500_puoi", "v500_durata"], ""),
-                 ("Who pays a lower charge", "", ["v500_concessione", "reg_5a"], "")],
+                 ("Who pays a lower charge", "", ["v500_concessione", "reg_5a"], ""),
+                 ("Applying in Australia: onshore application charge", "For applications made on or after 28 November 2026 the Regulations add this charge for the Student visa when the applicant, or the main applicant of the same application, is in Australia, on the standard charge of subparagraph 1222(2)(a)(ii) only.", ["v500_onshore", "reg_onshore_chi", "reg_onshore_500", "reg_onshore", "onshore_inizio", "onshore_16901"], "")],
      "non_dice": "What these sources do not say on this page: the English test scores, the evidence each education provider or country needs, and the price of health cover. "
                  "The Home Affairs page has them, and they depend on your course and passport.",
      "faq": [("student visa australia", "How much money do I need for a student visa in Australia?", "Home Affairs says: " + fr_av("v500_denaro") + " It lists: " + fr_av("v500_costi") + " Course fees and travel costs are added to these."),
              ("student visa australia requirements", "What are the requirements for a student visa in Australia?", "Home Affairs lists, among others: " + fr_av("v500_devi") + ". You must also " + fr_av("v500_genuino")),
-             ("student visa fees australia", f"How much is the Australian student visa fee in {ANNO_FIN_AV}?", lambda: f"The base application charge is {aud(base_av('500'))} for the main applicant, {aud(riga_tar_av('500')['importi'][1])} for each additional applicant aged 18 or over and {aud(riga_tar_av('500')['importi'][2])} for each one under 18 (Migration Regulations, Schedule 1, item 1222, amounts set from {data_lunga(DAL_AV)}). Home Affairs says: " + fr_av("v500_concessione")),
+             ("student visa fees australia", f"How much is the Australian student visa fee in {ANNO_FIN_AV}?", lambda: f"The base application charge is {aud(base_av('500'))} for the main applicant, {aud(riga_tar_av('500')['importi'][1])} for each additional applicant aged 18 or over and {aud(riga_tar_av('500')['importi'][2])} for each one under 18 (Migration Regulations, Schedule 1, item 1222, amounts set from {data_lunga(DAL_AV)}). For applications made on or after 28 November 2026, when the applicant, or the main applicant of the same application, is in Australia, an applicant who pays this standard charge also pays the onshore application charge of {ON} (regulation 2.12C(10) and (11)). Home Affairs says: " + fr_av("v500_concessione")),
              ("500 visa", "How many hours can I work on a 500 visa?", "Home Affairs says that with this visa you can: " + fr_av("v500_puoi"))]},
     {"id": "working-holiday-visa", "nome": "Working holiday visa (417 and 462)", "ico": "sun", "visti": ["417", "462"], "punti": False,
      "h1": "Working holiday visa Australia (subclass 417 and 462): official fee, age limit and requirements",
@@ -18746,13 +18750,20 @@ PAG_AV = [
      "righe": lambda: [("Visa application charge", _costo_breve_av("417") + f"; {aud(riga_tar_av('462', 'pac')['importi'][0])} with a passport of a Pacific-regional country (462)"),
                        ("Age", "Home Affairs pages: 18 to 30, or 35 for some countries (417); 18 to 30 inclusive (462). The Regulations now set 35 unless a younger age is specified for your country"),
                        ("Money", "Usually about AUD 5,000 for the initial stay, plus the fare to leave"), ("Family", "You apply on your own; no dependent children with you"),
-                       ("Stay", "12 months; a second visa after 3 months of specified work")],
+                       ("Stay", "12 months"), ("Second visa", "From 1 March 2027 (applications made from 28 November 2026 that do not meet the earlier rules): 4 months (120 days) of specified work and selection in a ballot; UK passport holders are exempt.")],
      "blocchi": [("Working Holiday visa (subclass 417): you must", "", ["v417_primo", "v417_denaro"], ""),
                  ("Work and Holiday visa (subclass 462): you must", "", ["v462_primo", "v462_denaro"], ""),
-                 ("With a first Working Holiday visa you can", "", ["v417_puoi"], ""),
+                 ("With a first Working Holiday visa you can", "", ["v417_puoi"], "From 1 March 2027 a second visa needs 4 months (120 days) of specified work and selection in a ballot, except for UK passport holders: see below."),
                  ("The age limit in the Migration Regulations",
                   "The Home Affairs pages above still give 30 as the general limit. The Regulations in force on the compilation date say something different, so we quote both and do not choose between them.",
                   ["reg_417_eta", "reg_462_eta"], "The instrument that lists the age for each country is separate from the Regulations and we did not read it: check the age for your passport on the Home Affairs page."),
+                 ("Second and third visas in the Migration Regulations",
+                  "The Home Affairs visa pages above still say 3 months; its page on the changes says 120 days from 1 March 2027. For applications made on or after 28 November 2026 the Regulations say 4 months and add a visa pre-application process (a ballot). "
+                  "Home Affairs says that from 1 March 2027 every applicant for a second or third visa must register and be selected in the ballot, except UK passport holders, who are also exempt from the specified work requirement. "
+                  "The work for a second visa goes from 88 to 120 days; the 179 days for a third visa do not change. "
+                  "Up to and including 28 February 2027 you can still apply under the earlier rules (88 days, no ballot) if you have completed the work and meet them; first 462 applications are not covered by this transition.",
+                  ["whm_tutti", "whm_giorni", "whm_uk", "whm_transizione", "whm_terzo", "reg_417_seconda", "reg_462_seconda", "wh_17201", "wh_transizione"],
+                  "How to register and how the ballot works: " + link_f_av("whm_modifiche") + " (Home Affairs)."),
                  ("Who pays a lower charge", "", ["v462_concessione"], "")],
      "non_dice": "What these sources do not say on this page: the list of eligible countries for each visa and the age the instrument gives for each one, the education and English "
                  "conditions of the subclass 462 visa for your country, and the work that counts as specified work.",
@@ -18787,20 +18798,20 @@ PAG_AV = [
                f"Partner visa Australia: charge {aud(base_av('820'))} from 1 July 2026, one payment for both visas. Official sources."],
      "lead": f"A partner visa lets the spouse or de facto partner of an Australian citizen, permanent resident or eligible New Zealand citizen live in Australia. You apply for the temporary "
              f"and the permanent visa together and pay one charge: {aud(base_av('820'))} for the main applicant from {data_lunga(DAL_AV)}, whether you apply in Australia "
-             "(subclass 820 and 801) or outside (subclass 309 and 100).",
+             f"(subclass 820 and 801) or outside (subclass 309 and 100). For applications made on or after 28 November 2026, when the applicant, or the main applicant of the same application, is in Australia, an application for the partner visa in Australia (subclass 820 and 801) also pays the onshore application charge of {ON}, unless the charge paid is a lower one for a holder of a Pacific-regional passport or the nil charge.",
      "righe": lambda: [("Visa application charge", _costo_breve_av("820")), ("Temporary visa (820 or 309)", "Nil: the charge is on the permanent visa class, applied for at the same time"),
-                       ("Second instalment", "Nil"), ("Holder of a Prospective Marriage visa", aud(riga_tar_av("820", "pmv")["importi"][0])),
+                       ("Second instalment", "Nil"), ("Applying in Australia (820 and 801)", f"Plus the onshore application charge of {ON} for applications from 28 November 2026, unless you hold a Pacific-regional passport"), ("Holder of a Prospective Marriage visa", aud(riga_tar_av("820", "pmv")["importi"][0]) + " (plus AUD 1,500 if applying in Australia)"),
                        ("Who can apply", "Spouse or de facto partner of an Australian citizen, permanent resident or eligible New Zealand citizen")],
      "blocchi": [("What the visa is", "", ["v820_cosa"], ""),
-                 ("Applying in Australia (subclass 820 and 801)", "", ["v820_devi"], ""),
+                 ("Applying in Australia (subclass 820 and 801)", "", ["v820_devi", "reg_onshore_chi", "reg_onshore_820", "reg_onshore", "onshore_inizio", "onshore_16901"], ""),
                  ("Applying outside Australia (subclass 309 and 100)", "", ["v309_devi"], ""),
                  ("Why there is one charge for two visas", "In Schedule 1 the temporary visa has no charge of its own and must be applied for together with the permanent one.", ["reg_1214c", "reg_1220a"], "")],
      "non_dice": "What these sources do not say on this page: the evidence of the relationship, the rules for sponsors, and how long the permanent stage takes. Schedule 1 has more "
                  "rows for rare cases (old entry permits, people without a substantive visa) that this page does not list: read item 1124B at the source if one applies to you.",
-     "faq": [("partner visa australia", "How much is a partner visa in Australia?", lambda: f"The base application charge is {aud(base_av('820'))} for the main applicant, {aud(riga_tar_av('820')['importi'][1])} for each additional applicant aged 18 or over and {aud(riga_tar_av('820')['importi'][2])} for each one under 18 (Migration Regulations, Schedule 1, items 1124B and 1129, amounts set from {data_lunga(DAL_AV)})."),
+     "faq": [("partner visa australia", "How much is a partner visa in Australia?", lambda: f"The base application charge is {aud(base_av('820'))} for the main applicant, {aud(riga_tar_av('820')['importi'][1])} for each additional applicant aged 18 or over and {aud(riga_tar_av('820')['importi'][2])} for each one under 18 (Migration Regulations, Schedule 1, items 1124B and 1129, amounts set from {data_lunga(DAL_AV)}). For applications made on or after 28 November 2026, when the applicant, or the main applicant of the same application, is in Australia, an application for the partner visa in Australia (subclass 820 and 801) also pays the onshore application charge of {ON}, unless the charge paid is a lower one for a holder of a Pacific-regional passport or the nil charge."),
              ("partner visa australia cost", "Do I pay twice for the temporary and the permanent partner visa?", "No. Home Affairs says: " + fr_av("v820_cosa") + " In Schedule 1 the temporary class has a nil charge and the second instalment of the permanent class is nil."),
              ("partner visa australia requirements", "What are the partner visa requirements in Australia?", "For an application in Australia Home Affairs says: " + fr_av("v820_devi") + ". For an application outside Australia: " + fr_av("v309_devi") + "."),
-             ("820 visa", "What is the difference between the 820 and the 309 visa?", "Subclass 820 (with 801) is the partner visa applied for in Australia; subclass 309 (with 100) is applied for outside Australia. The charge in Schedule 1 is the same.")]},
+             ("820 visa", "What is the difference between the 820 and the 309 visa?", f"Subclass 820 (with 801) is the partner visa applied for in Australia; subclass 309 (with 100) is applied for outside Australia. The charge in Schedule 1 is the same. For applications made on or after 28 November 2026 an application in Australia also pays the onshore application charge of {ON}, unless the main applicant holds a Pacific-regional passport.")]},
 ]
 V_AV = {v["id"]: v for v in PAG_AV}
 SEZ_AV_CALC = f"{SEZ_AV}pr-points-calculator/"
@@ -18829,8 +18840,8 @@ FAQ_TAR_AV = [
     ("australia visa fees", f"What are the Australia visa fees in {ANNO_FIN_AV}?", lambda: f"The table on this page lists them. From {data_lunga(DAL_AV)}: Visitor visa (subclass 600) {aud(base_av('600'))} outside Australia; working holiday visas {aud(base_av('417'))}; Student visa {aud(base_av('500'))}; Skills in Demand visa {aud(base_av('482'))}; skilled visas 189, 190 and 491 from {aud(base_av('189'))}; partner visas {aud(base_av('820'))}."),
     ("australian visa fees", "When do Australian visa fees change?", f"The amounts on this page were set from {data_lunga(DAL_AV)} by amending regulations that say: " + fr_av("amd_data") + " In recent years the charges have been changed by regulations that commenced on 1 July; we read the Regulations again every month."),
     ("australia visa price", "What is the visa application charge made of?", "The Migration Regulations say: " + fr_av("reg_212c") + " They add: " + fr_av("reg_alternativi")),
-    ("student visa fees australia", f"How much is the Australian student visa fee?", lambda: f"{aud(base_av('500'))} for the main applicant from {data_lunga(DAL_AV)}; {aud(riga_tar_av('500', 'asean')['importi'][0])} with a passport of a country listed in subitem (5A) or for an ELICOS or non-award course; {aud(riga_tar_av('500', 'pac')['importi'][0])} with a passport of a Pacific-regional country."),
-    ("partner visa fees australia", "How much is the partner visa fee in Australia?", lambda: f"{aud(base_av('820'))} for the main applicant from {data_lunga(DAL_AV)}, for an application in Australia (subclass 820 and 801) or outside (subclass 309 and 100); the temporary visa class has a nil charge of its own."),
+    ("student visa fees australia", f"How much is the Australian student visa fee?", lambda: f"{aud(base_av('500'))} for the main applicant from {data_lunga(DAL_AV)}; {aud(riga_tar_av('500', 'asean')['importi'][0])} with a passport of a country listed in subitem (5A) or for an ELICOS or non-award course; {aud(riga_tar_av('500', 'pac')['importi'][0])} with a passport of a Pacific-regional country. For applications made on or after 28 November 2026, when the applicant, or the main applicant of the same application, is in Australia, an applicant who pays the standard charge also pays the onshore application charge of {ON}."),
+    ("partner visa fees australia", "How much is the partner visa fee in Australia?", lambda: f"{aud(base_av('820'))} for the main applicant from {data_lunga(DAL_AV)}, for an application in Australia (subclass 820 and 801) or outside (subclass 309 and 100); the temporary visa class has a nil charge of its own. For applications made on or after 28 November 2026, when the applicant, or the main applicant of the same application, is in Australia, an application for the partner visa in Australia (subclass 820 and 801) also pays the onshore application charge of {ON}, unless the charge paid is a lower one for a holder of a Pacific-regional passport or the nil charge."),
     ("482 visa fees", "How much is the 482 visa fee?", lambda: f"{aud(base_av('482'))} for the main applicant and for each additional applicant aged 18 or over, and {aud(riga_tar_av('482')['importi'][2])} for each one under 18, from {data_lunga(DAL_AV)}."),
 ]
 FAQ_AV = {SEZ_AV: [f for f, _, _ in FAQ_IDX_AV], SEZ_AV_CALC: [f for f, _, _ in FAQ_CALC_AV], SEZ_AV_TAR: [f for f, _, _ in FAQ_TAR_AV],
@@ -18985,6 +18996,7 @@ def pagina_av_tariffe():
 {AVVISO_AV}
 <h2>How the charge is built</h2>
 <div class="testo"><ul class="testo">{voci_av("reg_212c")}{voci_av("reg_alternativi")}{voci_av("reg_familiare")}{voci_av("reg_successiva")}</ul>{fonte_av_p(["reg_212c"])}
+<h3>Applying in Australia: the onshore application charge</h3><p>For applications made on or after 28 November 2026 the Regulations add a component of $1,500 when the applicant, or the main applicant of the same application, is in Australia at the time of applying, for the classes listed in regulation 2.12C(10). Among the visas on this page these are the Student visa (subclass 500) and the partner visa applied for in Australia (subclass 820 and 801), and only for the Schedule 1 rows the regulation names: for the Student visa, the standard charge of subparagraph 1222(2)(a)(ii), not the lower charges for a Pacific-regional or listed ASEAN passport or an ELICOS or non-award course; for the partner visa, every row of item 1124B except the rows for a Pacific-regional passport and the nil row.</p><ul class="testo">{voci_av("reg_onshore_chi")}{voci_av("reg_onshore_500")}{voci_av("reg_onshore_820")}{voci_av("reg_onshore")}{voci_av("onshore_inizio")}{voci_av("onshore_16901")}</ul>{fonte_av_p(["reg_onshore", "onshore_inizio"])}
 <h3>When the amounts were set</h3><ul class="testo">{voci_av("amd_titolo")}{voci_av("amd_data")}{voci_av("reg_compilazione")}{voci_av("reg_testo")}</ul>{fonte_av_p(["amd_data", "reg_compilazione"])}
 <h3>Lower charges for some passports</h3><ul class="testo">{voci_av("pr_concessione")}{voci_av("v189_concessione")}{voci_av("reg_pacifico")}</ul>{fonte_av_p(["pr_concessione", "v189_concessione", "reg_pacifico"])}
 <h3>What Home Affairs says about its own price table</h3><ul class="testo">{voci_av("pr_tabella")}{voci_av("pr_stima")}</ul>{fonte_av_p(["pr_tabella"])}</div>
