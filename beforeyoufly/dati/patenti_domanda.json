@@ -1,6 +1,6 @@
 {
  "_nota": "Ricerche vere (autocompletamento di Google, client=firefox, hl=en) sul permesso internazionale o sulla patente in un Paese. Una pagina Paese × patente esiste solo per queste coppie. Senza patente nominata, la ricerca vale per la patente del Paese da cui si cerca (gl=uk -> britannica, gl=ca -> canadese, gl=au -> australiana; gl=us solo se la ricerca nomina la patente). Riscritto da raccolta/patenti.py --domanda.",
- "letto_il": "2026-10-28",
+ "letto_il": "2026-12-18",
  "modelli": [
   "do i need an international driving permit for",
   "do i need an idp for",
@@ -16,17 +16,19 @@
   "au"
  ],
  "lettere": "a-z dopo il modello",
- "richieste_lette": 648,
+ "richieste_lette": 647,
  "patenti": {
   "uk": {
    "AE": [
-    "do i need an idp for dubai [gl=uk]",
+    "do i need an international driving permit for dubai [gl=uk]",
+    "do i need an idp for uae [gl=uk]",
     "international driving permit for dubai [gl=uk]",
-    "can i drive in dubai with uk license [gl=uk]",
+    "international driving permit for uae [gl=uk]",
     "can i drive in dubai with saudi license [gl=uk]",
+    "can i drive in dubai with uk driving licence [gl=uk]",
     "can i drive in uae with uk license [gl=uk]",
-    "can i drive in dubai with uk license [gl=ca]",
-    "can i drive in dubai with uk license [gl=au]"
+    "can i drive in dubai with uk driving licence [gl=ca]",
+    "can i drive in dubai with uk driving licence [gl=au]"
    ],
    "AL": [
     "do i need an international driving permit for albania [gl=uk]",
@@ -38,14 +40,12 @@
     "international driving permit for argentina [gl=uk]"
    ],
    "AT": [
-    "do i need an international driving permit for austria [gl=uk]",
     "do i need an idp for austria [gl=uk]",
     "international driving permit for austria [gl=uk]"
    ],
    "AU": [
     "do i need an international driving permit for australia [gl=uk]",
     "do i need an international driving permit for australia from uk [gl=uk]",
-    "do i need an international driving permit for australia from singapore [gl=uk]",
     "do i need an international driving permit for australia from uk [gl=us]",
     "do i need an international driving permit for australia from uk [gl=ca]",
     "do i need an international driving permit for australia from uk [gl=au]",
@@ -55,9 +55,13 @@
     "do i need an idp for australia from uk [gl=ca]",
     "do i need an idp for australia from uk [gl=au]",
     "international driving permit for australia [gl=uk]",
+    "international driving permit for australia from uk [gl=uk]",
+    "international driving permit for australia from uk [gl=us]",
+    "international driving permit for australia from uk [gl=ca]",
+    "international driving permit for australia from uk [gl=au]",
     "can i drive in australia with a uk license [gl=uk]",
-    "can i drive in australia with singapore license [gl=uk]",
-    "can i drive in australia with uk license [gl=au]"
+    "can i drive in australia with uk license [gl=au]",
+    "driving in australia with uk license [gl=au]"
    ],
    "BA": [
     "do i need an international driving permit for bosnia [gl=uk]",
@@ -66,16 +70,17 @@
    ],
    "BB": [
     "do i need an international driving permit for barbados [gl=uk]",
-    "do i need an idp for barbados [gl=uk]"
+    "do i need an idp for barbados [gl=uk]",
+    "international driving permit for barbados [gl=uk]"
    ],
    "BD": [
-    "international driving permit for bangladesh [gl=uk]",
-    "can i drive in bangladesh with uk licence [gl=uk]"
+    "international driving permit for bangladesh [gl=uk]"
    ],
    "BE": [
     "do i need an international driving permit for belgium [gl=uk]",
     "do i need an idp for belgium [gl=uk]",
-    "international driving permit for belgium [gl=uk]"
+    "can i drive in belgium with a uk licence [gl=uk]",
+    "can i drive in belgium with a uk licence [gl=ca]"
    ],
    "BG": [
     "do i need an international driving permit for bulgaria [gl=uk]",
@@ -108,17 +113,18 @@
    ],
    "CH": [
     "do i need an international driving permit for switzerland [gl=uk]",
-    "do i need an idp for switzerland [gl=uk]"
+    "do i need an idp for switzerland [gl=uk]",
+    "international driving permit for switzerland [gl=uk]"
    ],
    "CL": [
+    "do i need an international driving permit for chile [gl=uk]",
     "do i need an idp for chile [gl=uk]",
     "international driving permit for chile [gl=uk]"
    ],
    "CN": [
     "do i need an idp for china [gl=uk]",
     "international driving permit for china [gl=uk]",
-    "can i drive in china [gl=uk]",
-    "can i drive in china with uk licence [gl=uk]"
+    "can i drive in china [gl=uk]"
    ],
    "CO": [
     "do i need an idp for colombia [gl=uk]",
@@ -126,7 +132,8 @@
    ],
    "CR": [
     "do i need an international driving permit for costa rica [gl=uk]",
-    "do i need an idp for costa rica [gl=uk]"
+    "do i need an idp for costa rica [gl=uk]",
+    "international driving permit for costa rica [gl=uk]"
    ],
    "CY": [
     "do i need an international driving permit for cyprus [gl=uk]",
@@ -144,12 +151,14 @@
     "do i need an idp for germany [gl=uk]",
     "international driving permit for germany [gl=uk]",
     "can i drive in germany with uk license [gl=uk]",
+    "can i drive in germany with uae license [gl=uk]",
     "can i drive in germany with uk license [gl=ca]",
     "can i drive in germany with uk license [gl=au]"
    ],
    "DK": [
-    "do i need an international driving permit for denmark [gl=uk]",
-    "international driving permit for denmark [gl=uk]"
+    "international driving permit for denmark [gl=uk]",
+    "can i drive in denmark with a uk license [gl=uk]",
+    "can i drive in denmark with a uk license [gl=ca]"
    ],
    "DO": [
     "do i need an idp for dominican republic [gl=uk]"
@@ -159,7 +168,9 @@
    ],
    "EG": [
     "international driving permit for egypt [gl=uk]",
-    "can i drive in egypt with uae license [gl=uk]"
+    "can i drive in egypt with uk license [gl=uk]",
+    "can i drive in egypt with uk license [gl=ca]",
+    "can i drive in egypt with uk license [gl=au]"
    ],
    "ES": [
     "do i need an international driving permit for spain [gl=uk]",
@@ -180,13 +191,19 @@
     "do i need an idp for spain from uk [gl=au]",
     "international driving permit for spain [gl=uk]",
     "international driving permit for spain from uk [gl=uk]",
+    "international driving permit for tenerife [gl=uk]",
     "international driving permit for spain from uk [gl=us]",
     "international driving permit for spain from uk [gl=ca]",
     "international driving permit for spain from uk [gl=au]",
     "can i drive in spain with a uk license [gl=uk]"
    ],
    "FI": [
+    "do i need an international driving permit for finland [gl=uk]",
+    "do i need an idp for finland [gl=uk]",
     "international driving permit for finland [gl=uk]"
+   ],
+   "FJ": [
+    "do i need an idp for fiji [gl=uk]"
    ],
    "FR": [
     "do i need an international driving permit for france [gl=uk]",
@@ -202,7 +219,7 @@
     "can i drive in france with a uk license [gl=au]"
    ],
    "GE": [
-    "do i need an international driving permit for georgia [gl=uk]",
+    "do i need an idp for georgia [gl=uk]",
     "international driving permit for georgia [gl=uk]"
    ],
    "GH": [
@@ -210,18 +227,16 @@
    ],
    "GR": [
     "do i need an international driving permit for greece [gl=uk]",
-    "do i need an international driving permit for crete [gl=uk]",
     "do i need an international driving permit for greece from uk [gl=uk]",
-    "do i need an international driving permit for rhodes [gl=uk]",
     "do i need an international driving permit for greece from uk [gl=us]",
     "do i need an international driving permit for greece from uk [gl=ca]",
     "do i need an international driving permit for greece from uk [gl=au]",
     "do i need an idp for greece [gl=uk]",
     "do i need an idp for crete [gl=uk]",
     "international driving permit for greece [gl=uk]",
-    "can i drive in greece with uk license [gl=uk]",
-    "can i drive in greece with uk license [gl=ca]",
-    "can i drive in greece with uk license [gl=au]"
+    "can i drive in greece with a uk license [gl=uk]",
+    "can i drive in greece with a uk license [gl=ca]",
+    "can i drive in greece with a uk license [gl=au]"
    ],
    "HK": [
     "international driving permit for hong kong [gl=uk]",
@@ -246,14 +261,12 @@
    ],
    "IE": [
     "do i need an international driving permit for ireland [gl=uk]",
-    "do i need an international driving permit for republic of ireland [gl=uk]",
     "do i need an idp for ireland [gl=uk]",
     "international driving permit for ireland [gl=uk]",
     "can i drive in ireland with a uk license [gl=uk]",
     "can i drive in republic of ireland with a uk license [gl=uk]",
-    "can i drive in republic of ireland with a uk license [gl=ca]",
-    "can i drive in republic of ireland with a uk license [gl=au]",
-    "driving in republic of ireland with uk licence [gl=uk]"
+    "can i drive in republic of ireland with a uk license [gl=us]",
+    "can i drive in republic of ireland with a uk license [gl=au]"
    ],
    "IN": [
     "do i need an international driving permit for india [gl=uk]",
@@ -261,6 +274,7 @@
     "international driving permit for india [gl=uk]",
     "international driving permit for india from uk [gl=uk]",
     "international driving permit for india from uk [gl=us]",
+    "international driving permit for india from uk [gl=ca]",
     "international driving permit for india from uk [gl=au]",
     "can i drive in india with uk license [gl=uk]",
     "can i drive in india with uae license [gl=uk]",
@@ -268,37 +282,35 @@
    ],
    "IS": [
     "do i need an international driving permit for iceland [gl=uk]",
-    "do i need an idp for iceland [gl=uk]",
-    "international driving permit for iceland [gl=uk]"
+    "do i need an idp for iceland [gl=uk]"
    ],
    "IT": [
     "do i need an international driving permit for italy [gl=uk]",
     "do i need an international driving permit for italy from uk [gl=uk]",
     "do i need an international driving permit for sicily [gl=uk]",
-    "do i need an international driving permit for sardinia [gl=uk]",
     "do i need an international driving permit for italy from uk [gl=us]",
     "do i need an international driving permit for italy from uk [gl=ca]",
     "do i need an international driving permit for italy from uk [gl=au]",
     "do i need an idp for italy [gl=uk]",
     "do i need an idp for italy from uk [gl=uk]",
     "do i need an idp for sardinia [gl=uk]",
+    "do i need an idp for sicily [gl=uk]",
     "do i need an idp for italy from uk [gl=us]",
     "do i need an idp for italy from uk [gl=ca]",
     "do i need an idp for italy from uk [gl=au]",
     "international driving permit for italy [gl=uk]",
     "international driving permit for italy from uk [gl=uk]",
-    "international driving permit for sicily [gl=uk]",
-    "international driving permit for sardinia [gl=uk]",
     "international driving permit for italy from uk [gl=us]",
     "international driving permit for italy from uk [gl=ca]",
     "international driving permit for italy from uk [gl=au]",
-    "can i drive in italy with uk license [gl=uk]"
+    "can i drive in italy with a uk license [gl=uk]"
    ],
    "JE": [
     "do i need an international driving permit for jersey [gl=uk]"
    ],
    "JM": [
-    "international driving permit for jamaica [gl=uk]"
+    "international driving permit for jamaica [gl=uk]",
+    "can i drive in jamaica with a uk license [gl=uk]"
    ],
    "JO": [
     "do i need an international driving permit for jordan [gl=uk]",
@@ -319,8 +331,7 @@
     "international driving permit for japan from uk [gl=au]",
     "can i drive in japan with a uk license [gl=uk]",
     "can i drive in japan [gl=uk]",
-    "can i drive in japan with uk driving licence [gl=uk]",
-    "can i drive in japan with a uk license [gl=us]",
+    "can i drive in japan with singapore license [gl=uk]",
     "can i drive in japan with a uk license [gl=ca]",
     "can i drive in japan with a uk license [gl=au]"
    ],
@@ -331,6 +342,7 @@
     "do i need an idp for kyrgyzstan [gl=uk]"
    ],
    "KH": [
+    "do i need an international driving permit for cambodia [gl=uk]",
     "international driving permit for cambodia [gl=uk]"
    ],
    "KR": [
@@ -340,23 +352,30 @@
     "do i need an idp for south korea [gl=uk]",
     "international driving permit for korea [gl=uk]",
     "international driving permit for south korea [gl=uk]",
-    "can i drive in korea [gl=uk]"
+    "can i drive in korea with singapore license [gl=uk]",
+    "can i drive in korea [gl=uk]",
+    "can i drive in korea with uk license [gl=uk]",
+    "can i drive in korea with uk license [gl=us]",
+    "can i drive in korea with uk license [gl=ca]",
+    "can i drive in korea with uk license [gl=au]"
    ],
    "KW": [
     "international driving permit for kuwait [gl=uk]",
-    "can i drive in kuwait with uae license [gl=uk]",
-    "can i drive in kuwait with uk license [gl=uk]",
-    "can i drive in kuwait with uk license [gl=ca]",
-    "can i drive in kuwait with uk license [gl=au]"
+    "can i drive in kuwait with uae license [gl=uk]"
    ],
    "KZ": [
-    "international driving permit for kazakhstan [gl=uk]",
-    "can i drive in kazakhstan with uae driving license [gl=uk]"
+    "international driving permit for kazakhstan [gl=uk]"
+   ],
+   "LA": [
+    "international driving permit for laos [gl=uk]"
    ],
    "LK": [
     "do i need an international driving permit for sri lanka [gl=uk]",
     "do i need an idp for sri lanka [gl=uk]",
     "international driving permit for sri lanka [gl=uk]"
+   ],
+   "LT": [
+    "international driving permit for lithuania [gl=uk]"
    ],
    "MA": [
     "do i need an international driving permit for morocco [gl=uk]",
@@ -370,14 +389,10 @@
     "do i need an international driving permit for montenegro [gl=uk]",
     "do i need an idp for montenegro [gl=uk]",
     "international driving permit for montenegro [gl=uk]",
-    "can i drive in montenegro with uk license [gl=uk]",
-    "can i drive in montenegro with uk license [gl=au]"
-   ],
-   "MK": [
-    "do i need an international driving permit for north macedonia [gl=uk]"
+    "can i drive in montenegro with uk license [gl=uk]"
    ],
    "MT": [
-    "do i need an international driving permit for malta [gl=uk]"
+    "international driving permit for malta [gl=uk]"
    ],
    "MU": [
     "do i need an international driving permit for mauritius [gl=uk]",
@@ -393,29 +408,31 @@
     "do i need an international driving permit for malaysia [gl=uk]",
     "do i need an idp for malaysia [gl=uk]",
     "international driving permit for malaysia [gl=uk]",
+    "can i drive in malaysia with singapore license [gl=uk]",
     "can i drive in malaysia with uk license [gl=uk]",
-    "can i drive in malaysia with uae license [gl=uk]",
     "can i drive in malaysia with uk license [gl=ca]",
     "can i drive in malaysia with uk license [gl=au]"
    ],
    "NA": [
-    "do i need an international driving permit for namibia [gl=uk]",
     "international driving permit for namibia [gl=uk]"
    ],
    "NG": [
-    "international driving permit for nigeria [gl=uk]"
+    "international driving permit for nigeria [gl=uk]",
+    "can i drive in nigeria with a uk license [gl=uk]"
    ],
    "NL": [
+    "do i need an idp for netherlands [gl=uk]",
     "do i need an idp for the netherlands [gl=uk]",
     "international driving permit for netherlands [gl=uk]"
    ],
    "NO": [
     "do i need an international driving permit for norway [gl=uk]",
-    "international driving permit for norway [gl=uk]",
-    "can i drive in norway with uk license [gl=uk]"
+    "do i need an idp for norway [gl=uk]",
+    "international driving permit for norway [gl=uk]"
    ],
    "NP": [
-    "international driving permit for nepal [gl=uk]"
+    "international driving permit for nepal [gl=uk]",
+    "can i drive in nepal with uk license [gl=uk]"
    ],
    "NZ": [
     "do i need an international driving permit for new zealand [gl=uk]",
@@ -424,20 +441,21 @@
     "do i need an international driving permit for new zealand from uk [gl=ca]",
     "do i need an international driving permit for new zealand from uk [gl=au]",
     "do i need an idp for new zealand [gl=uk]",
-    "international driving permit for new zealand [gl=uk]",
-    "can i drive in new zealand with a uk license [gl=uk]",
-    "can i drive in new zealand with a uk license [gl=ca]",
-    "can i drive in new zealand with a uk license [gl=au]"
+    "international driving permit for new zealand [gl=uk]"
    ],
    "OM": [
     "do i need an international driving permit for oman [gl=uk]",
+    "do i need an idp for oman [gl=uk]",
     "international driving permit for oman [gl=uk]",
-    "can i drive in oman with uae license [gl=uk]",
-    "can i drive in oman with uk license [gl=uk]",
-    "can i drive in oman with uk license [gl=au]"
+    "can i drive in oman with uae license [gl=uk]"
+   ],
+   "PE": [
+    "international driving permit for peru [gl=uk]"
    ],
    "PH": [
-    "international driving permit for philippines [gl=uk]"
+    "do i need an idp for philippines [gl=uk]",
+    "international driving permit for philippines [gl=uk]",
+    "can i drive in philippines with uk license [gl=uk]"
    ],
    "PK": [
     "international driving permit for pakistan [gl=uk]",
@@ -450,7 +468,7 @@
     "can i drive in pakistan with uk license [gl=au]"
    ],
    "PL": [
-    "do i need an international driving permit for poland [gl=uk]",
+    "do i need an idp for poland [gl=uk]",
     "international driving permit for poland [gl=uk]",
     "can i drive in poland with a uk license [gl=uk]",
     "can i drive in poland with a uk license [gl=ca]",
@@ -463,33 +481,44 @@
     "do i need an international driving permit for portugal from uk [gl=us]",
     "do i need an international driving permit for portugal from uk [gl=ca]",
     "do i need an international driving permit for portugal from uk [gl=au]",
-    "do i need an idp for portugal [gl=uk]",
     "do i need an idp for madeira [gl=uk]",
-    "international driving permit for madeira [gl=uk]",
+    "do i need an idp for portugal [gl=uk]",
     "international driving permit for portugal [gl=uk]",
     "can i drive in portugal with a uk license [gl=uk]",
-    "can i drive in portugal with a uk license [gl=ca]",
-    "can i drive in portugal with a uk license [gl=au]"
+    "can i drive in portugal with a uk license [gl=ca]"
    ],
    "QA": [
     "do i need an international driving permit for qatar [gl=uk]",
+    "do i need an idp for qatar [gl=uk]",
     "international driving permit for qatar [gl=uk]",
-    "can i drive in qatar with uae license [gl=uk]"
+    "can i drive in qatar with uae license [gl=uk]",
+    "can i drive in qatar with a uk license [gl=uk]",
+    "can i drive in qatar with oman license [gl=uk]",
+    "can i drive in qatar with a uk license [gl=us]",
+    "can i drive in qatar with a uk license [gl=ca]",
+    "can i drive in qatar with a uk license [gl=au]",
+    "driving in qatar with uk license [gl=uk]",
+    "driving in qatar with uk license [gl=ca]",
+    "driving in qatar with uk license [gl=au]"
    ],
    "RO": [
     "do i need an international driving permit for romania [gl=uk]",
     "international driving permit for romania [gl=uk]",
     "can i drive in romania with uk license [gl=uk]",
     "can i drive in romania with uk license [gl=us]",
-    "can i drive in romania with uk license [gl=ca]",
     "can i drive in romania with uk license [gl=au]"
    ],
    "RU": [
     "international driving permit for russia [gl=uk]",
-    "can i drive in russia with uae license [gl=uk]"
+    "can i drive in russia with uk license [gl=uk]",
+    "can i drive in russia with uk license [gl=us]",
+    "can i drive in russia with uk license [gl=au]"
    ],
-   "SA": [
-    "international driving permit for saudi arabia [gl=uk]"
+   "SE": [
+    "do i need an international driving permit for sweden [gl=uk]"
+   ],
+   "SG": [
+    "international driving permit for singapore [gl=uk]"
    ],
    "SI": [
     "do i need an international driving permit for slovenia [gl=uk]",
@@ -500,10 +529,10 @@
     "do i need an idp for thailand [gl=uk]",
     "international driving permit for thailand [gl=uk]",
     "international driving permit for thailand from uk [gl=uk]",
+    "international driving permit for thailand for indians [gl=uk]",
     "international driving permit for thailand from uk [gl=us]",
     "international driving permit for thailand from uk [gl=ca]",
-    "international driving permit for thailand from uk [gl=au]",
-    "can i drive in thailand with uk license [gl=uk]"
+    "international driving permit for thailand from uk [gl=au]"
    ],
    "TN": [
     "do i need an idp for tunisia [gl=uk]"
@@ -511,10 +540,10 @@
    "TR": [
     "do i need an international driving permit for turkey [gl=uk]",
     "do i need an idp for turkey [gl=uk]",
-    "international driving permit for turkey [gl=uk]",
-    "can i drive in turkey with uk license [gl=uk]"
+    "international driving permit for turkey [gl=uk]"
    ],
    "TW": [
+    "do i need an international driving permit for taiwan [gl=uk]",
     "do i need an idp for taiwan [gl=uk]",
     "international driving permit for taiwan [gl=uk]"
    ],
@@ -522,32 +551,36 @@
     "do i need an international driving permit for usa [gl=uk]",
     "do i need an international driving permit for usa from uk [gl=uk]",
     "do i need an international driving permit for america [gl=uk]",
-    "do i need an international driving permit for california [gl=uk]",
     "do i need an international driving permit for california from uk [gl=uk]",
     "do i need an international driving permit for florida [gl=uk]",
     "do i need an international driving permit for the usa [gl=uk]",
     "do i need an international driving permit for usa from uk [gl=us]",
     "do i need an international driving permit for california from uk [gl=us]",
-    "do i need an international driving permit for california from uk [gl=ca]",
     "do i need an international driving permit for usa from uk [gl=ca]",
+    "do i need an international driving permit for california from uk [gl=ca]",
     "do i need an international driving permit for california from uk [gl=au]",
     "do i need an international driving permit for usa from uk [gl=au]",
     "do i need an idp for usa [gl=uk]",
     "do i need an idp for america [gl=uk]",
     "do i need an idp for california [gl=uk]",
     "do i need an idp for florida [gl=uk]",
-    "do i need an idp for the us [gl=uk]",
+    "do i need an idp for the usa [gl=uk]",
     "do i need an idp for new york [gl=uk]",
-    "international driving permit for usa [gl=uk]",
     "international driving permit for america [gl=uk]",
     "international driving permit for florida [gl=uk]",
     "international driving permit for hawaii [gl=uk]",
-    "international driving permit for the us [gl=uk]",
+    "international driving permit for usa [gl=uk]",
+    "international driving permit for usa from uk [gl=uk]",
+    "international driving permit for usa from uk [gl=us]",
+    "international driving permit for usa from uk [gl=ca]",
+    "international driving permit for usa from uk [gl=au]",
     "can i drive in america with a uk license [gl=uk]",
-    "can i drive in florida with an out of state license [gl=uk]",
+    "can i drive in california with an out of state license [gl=uk]",
     "can i drive in the us with a g2 [gl=uk]",
     "can i drive in usa with a uk license [gl=uk]",
-    "can i drive in usa with uk license [gl=us]"
+    "can i drive in usa with uk license [gl=us]",
+    "can i drive in usa with a uk license [gl=au]",
+    "driving in usa with uk license [gl=uk]"
    ],
    "VN": [
     "do i need an international driving permit for vietnam [gl=uk]",
@@ -559,6 +592,7 @@
     "international driving permit for vietnam from uk [gl=au]",
     "can i drive in vietnam [gl=uk]",
     "can i drive in vietnam with uk license [gl=uk]",
+    "can i drive in vietnam with singapore license [gl=uk]",
     "can i drive in vietnam with uk license [gl=ca]"
    ],
    "ZA": [
@@ -582,8 +616,10 @@
   },
   "ca": {
    "AE": [
-    "do i need an idp for dubai [gl=ca]",
+    "do i need an international driving permit for dubai [gl=ca]",
+    "do i need an idp for uae [gl=ca]",
     "international driving permit for dubai [gl=ca]",
+    "international driving permit for uae [gl=ca]",
     "can i drive in dubai with canadian license [gl=uk]",
     "can i drive in dubai with canadian license [gl=ca]",
     "can i drive in dubai with saudi license [gl=ca]",
@@ -601,17 +637,18 @@
     "international driving permit for argentina [gl=ca]"
    ],
    "AT": [
-    "do i need an international driving permit for austria [gl=ca]",
     "do i need an idp for austria [gl=ca]",
     "international driving permit for austria [gl=ca]",
     "can i drive in austria with canadian license [gl=ca]"
    ],
    "AU": [
     "do i need an international driving permit for australia [gl=ca]",
-    "do i need an international driving permit for australia from singapore [gl=ca]",
     "do i need an idp for australia [gl=ca]",
     "international driving permit for australia [gl=ca]",
+    "can i drive in australia with a canadian license [gl=uk]",
     "can i drive in australia with a canadian license [gl=ca]",
+    "can i drive in australia with a canadian drivers licence [gl=ca]",
+    "can i drive in australia with a canadian license [gl=au]",
     "driving in australia with canadian license [gl=ca]"
    ],
    "BA": [
@@ -622,15 +659,15 @@
    "BB": [
     "do i need an international driving permit for barbados [gl=ca]",
     "do i need an idp for barbados [gl=ca]",
-    "can i drive in barbados with a canadian license [gl=ca]"
+    "international driving permit for barbados [gl=ca]"
    ],
    "BD": [
-    "international driving permit for bangladesh [gl=ca]"
+    "international driving permit for bangladesh [gl=ca]",
+    "can i drive in bangladesh with canadian licence [gl=ca]"
    ],
    "BE": [
     "do i need an international driving permit for belgium [gl=ca]",
-    "do i need an idp for belgium [gl=ca]",
-    "international driving permit for belgium [gl=ca]"
+    "do i need an idp for belgium [gl=ca]"
    ],
    "BG": [
     "do i need an international driving permit for bulgaria [gl=ca]",
@@ -646,9 +683,11 @@
    "CH": [
     "do i need an international driving permit for switzerland [gl=ca]",
     "do i need an idp for switzerland [gl=ca]",
+    "international driving permit for switzerland [gl=ca]",
     "driving in switzerland with canadian license [gl=ca]"
    ],
    "CL": [
+    "do i need an international driving permit for chile [gl=ca]",
     "do i need an idp for chile [gl=ca]",
     "international driving permit for chile [gl=ca]"
    ],
@@ -663,7 +702,8 @@
    ],
    "CR": [
     "do i need an international driving permit for costa rica [gl=ca]",
-    "do i need an idp for costa rica [gl=ca]"
+    "do i need an idp for costa rica [gl=ca]",
+    "international driving permit for costa rica [gl=ca]"
    ],
    "CY": [
     "do i need an international driving permit for cyprus [gl=ca]",
@@ -676,12 +716,11 @@
     "do i need an international driving permit for germany [gl=ca]",
     "do i need an idp for germany [gl=ca]",
     "international driving permit for germany [gl=ca]",
-    "can i drive in germany with canadian license [gl=uk]",
-    "can i drive in germany with canadian license [gl=ca]",
-    "can i drive in germany with canadian license [gl=au]"
+    "can i drive in germany with a canadian license [gl=uk]",
+    "can i drive in germany with a canadian license [gl=ca]",
+    "can i drive in germany with a canadian license [gl=au]"
    ],
    "DK": [
-    "do i need an international driving permit for denmark [gl=ca]",
     "international driving permit for denmark [gl=ca]"
    ],
    "DO": [
@@ -692,7 +731,7 @@
    ],
    "EG": [
     "international driving permit for egypt [gl=ca]",
-    "can i drive in egypt with uae license [gl=ca]"
+    "can i drive in egypt with canadian license [gl=ca]"
    ],
    "ES": [
     "do i need an international driving permit for spain [gl=ca]",
@@ -704,10 +743,17 @@
     "do i need an idp for mallorca [gl=ca]",
     "do i need an idp for tenerife [gl=ca]",
     "international driving permit for spain [gl=ca]",
+    "international driving permit for tenerife [gl=ca]",
     "can i drive in spain with a canadian license [gl=ca]"
    ],
    "FI": [
-    "international driving permit for finland [gl=ca]"
+    "do i need an international driving permit for finland [gl=ca]",
+    "do i need an idp for finland [gl=ca]",
+    "international driving permit for finland [gl=ca]",
+    "can i drive in finland with a canadian license [gl=ca]"
+   ],
+   "FJ": [
+    "do i need an idp for fiji [gl=ca]"
    ],
    "FR": [
     "do i need an international driving permit for france [gl=ca]",
@@ -724,7 +770,6 @@
     "do i need an international driving permit for uk from canada [gl=us]",
     "do i need an international driving permit for england [gl=ca]",
     "do i need an international driving permit for united kingdom [gl=ca]",
-    "do i need an international driving permit for northern ireland [gl=ca]",
     "do i need an international driving permit for scotland [gl=ca]",
     "do i need an international driving permit for the uk [gl=ca]",
     "do i need an international driving permit for uk [gl=ca]",
@@ -735,21 +780,19 @@
     "do i need an idp for the uk [gl=ca]",
     "do i need an idp for uk [gl=ca]",
     "international driving permit for england [gl=ca]",
-    "international driving permit for scotland [gl=ca]",
-    "international driving permit for the uk [gl=ca]",
     "international driving permit for uk [gl=ca]",
     "can i drive in england with a canadian license [gl=uk]",
     "can i drive in the uk with a canadian license [gl=uk]",
-    "can i drive in uk with canadian license [gl=uk]",
-    "can i drive in uk with canadian license [gl=ca]",
+    "can i drive in the uk with a canadian license [gl=ca]",
     "can i drive in england with a canadian license [gl=ca]",
     "can i drive in scotland with a canadian license [gl=ca]",
-    "can i drive in the uk with a canadian license [gl=ca]",
     "can i drive in the uk with a canadian license as a tourist [gl=ca]",
+    "can i drive in uk with canadian license [gl=ca]",
+    "can i drive in uk with canadian license as a visitor [gl=ca]",
     "driving in uk on canadian licence [gl=ca]"
    ],
    "GE": [
-    "do i need an international driving permit for georgia [gl=ca]",
+    "do i need an idp for georgia [gl=ca]",
     "international driving permit for georgia [gl=ca]"
    ],
    "GH": [
@@ -757,14 +800,10 @@
    ],
    "GR": [
     "do i need an international driving permit for greece [gl=ca]",
-    "do i need an international driving permit for crete [gl=ca]",
-    "do i need an international driving permit for rhodes [gl=ca]",
     "do i need an idp for greece [gl=ca]",
     "do i need an idp for crete [gl=ca]",
     "international driving permit for greece [gl=ca]",
-    "can i drive in greece with a canadian license [gl=uk]",
-    "can i drive in greece with a canadian license [gl=ca]",
-    "can i drive in greece with a canadian license [gl=au]"
+    "can i drive in greece with a canadian license [gl=ca]"
    ],
    "HK": [
     "international driving permit for hong kong [gl=ca]",
@@ -788,7 +827,6 @@
    ],
    "IE": [
     "do i need an international driving permit for ireland [gl=ca]",
-    "do i need an international driving permit for republic of ireland [gl=ca]",
     "do i need an idp for ireland [gl=ca]",
     "international driving permit for ireland [gl=ca]",
     "can i drive in ireland with canadian license [gl=ca]"
@@ -800,15 +838,15 @@
     "can i drive in india with canadian license [gl=uk]",
     "can i drive in india with canadian license [gl=ca]",
     "can i drive in india with my canadian license [gl=ca]",
-    "can i drive in india with canadian licence [gl=ca]"
+    "can i drive in india with ontario license [gl=ca]",
+    "can i drive in india with a canadian driver's license [gl=ca]",
+    "can i drive in india with canadian licence [gl=ca]",
+    "driving in india with canadian license [gl=ca]"
    ],
    "IS": [
     "do i need an international driving permit for iceland [gl=ca]",
     "do i need an idp for iceland [gl=ca]",
-    "international driving permit for iceland [gl=ca]",
-    "can i drive in iceland with canadian license [gl=ca]",
-    "can i drive in iceland [gl=ca]",
-    "driving in iceland with canadian license [gl=ca]"
+    "can i drive in iceland with canadian license [gl=ca]"
    ],
    "IT": [
     "do i need an international driving permit for italy from canada [gl=uk]",
@@ -816,17 +854,12 @@
     "do i need an international driving permit for italy from canada [gl=ca]",
     "do i need an international driving permit for italy [gl=ca]",
     "do i need an international driving permit for sicily [gl=ca]",
-    "do i need an international driving permit for sardinia [gl=ca]",
     "do i need an international driving permit for italy from canada [gl=au]",
     "do i need an idp for italy [gl=ca]",
     "do i need an idp for sardinia [gl=ca]",
+    "do i need an idp for sicily [gl=ca]",
     "international driving permit for italy [gl=ca]",
-    "international driving permit for italy from canada [gl=ca]",
-    "international driving permit for sicily [gl=ca]",
-    "international driving permit for sardinia [gl=ca]",
-    "can i drive in italy with a canadian license [gl=uk]",
     "can i drive in italy with a canadian license [gl=ca]",
-    "can i drive in italy with ontario license [gl=ca]",
     "can i drive in italy [gl=ca]"
    ],
    "JE": [
@@ -851,8 +884,9 @@
     "international driving permit for japan from canada [gl=au]",
     "can i drive in japan with canadian license [gl=uk]",
     "can i drive in japan with canadian license [gl=ca]",
-    "can i drive in japan [gl=ca]",
     "can i drive in japan with canadian driver license [gl=ca]",
+    "can i drive in japan [gl=ca]",
+    "can i drive in japan with singapore license [gl=ca]",
     "can i drive in japan with canadian license [gl=au]"
    ],
    "KE": [
@@ -862,6 +896,7 @@
     "do i need an idp for kyrgyzstan [gl=ca]"
    ],
    "KH": [
+    "do i need an international driving permit for cambodia [gl=ca]",
     "international driving permit for cambodia [gl=ca]"
    ],
    "KR": [
@@ -872,6 +907,7 @@
     "international driving permit for korea [gl=ca]",
     "international driving permit for south korea [gl=ca]",
     "can i drive in korea with canadian license [gl=ca]",
+    "can i drive in korea with singapore license [gl=ca]",
     "can i drive in korea [gl=ca]"
    ],
    "KW": [
@@ -879,14 +915,22 @@
     "can i drive in kuwait with uae license [gl=ca]"
    ],
    "KZ": [
-    "international driving permit for kazakhstan [gl=ca]",
-    "can i drive in kazakhstan with uae driving license [gl=ca]"
+    "international driving permit for kazakhstan [gl=ca]"
+   ],
+   "LA": [
+    "international driving permit for laos [gl=ca]"
+   ],
+   "LB": [
+    "can i drive in lebanon with canadian license [gl=ca]"
    ],
    "LK": [
     "do i need an international driving permit for sri lanka [gl=ca]",
     "do i need an idp for sri lanka [gl=ca]",
     "international driving permit for sri lanka [gl=ca]",
     "can i drive in sri lanka with canadian license [gl=ca]"
+   ],
+   "LT": [
+    "international driving permit for lithuania [gl=ca]"
    ],
    "MA": [
     "do i need an international driving permit for morocco [gl=ca]",
@@ -899,11 +943,8 @@
     "do i need an idp for montenegro [gl=ca]",
     "international driving permit for montenegro [gl=ca]"
    ],
-   "MK": [
-    "do i need an international driving permit for north macedonia [gl=ca]"
-   ],
    "MT": [
-    "do i need an international driving permit for malta [gl=ca]"
+    "international driving permit for malta [gl=ca]"
    ],
    "MU": [
     "do i need an international driving permit for mauritius [gl=ca]",
@@ -920,10 +961,10 @@
     "do i need an international driving permit for malaysia [gl=ca]",
     "do i need an idp for malaysia [gl=ca]",
     "international driving permit for malaysia [gl=ca]",
-    "can i drive in malaysia with canadian license [gl=ca]"
+    "can i drive in malaysia with canadian license [gl=ca]",
+    "can i drive in malaysia with singapore license [gl=ca]"
    ],
    "NA": [
-    "do i need an international driving permit for namibia [gl=ca]",
     "international driving permit for namibia [gl=ca]"
    ],
    "NG": [
@@ -931,80 +972,83 @@
     "can i drive in nigeria with a canadian license [gl=ca]"
    ],
    "NL": [
+    "do i need an idp for netherlands [gl=ca]",
     "do i need an idp for the netherlands [gl=ca]",
-    "international driving permit for netherlands [gl=ca]",
-    "can i drive in netherlands with canadian license [gl=ca]"
+    "international driving permit for netherlands [gl=ca]"
    ],
    "NO": [
     "do i need an international driving permit for norway [gl=ca]",
+    "do i need an idp for norway [gl=ca]",
     "international driving permit for norway [gl=ca]",
     "can i drive in norway with a canadian license [gl=ca]"
    ],
    "NP": [
-    "international driving permit for nepal [gl=ca]"
+    "international driving permit for nepal [gl=ca]",
+    "can i drive in nepal with canadian license [gl=ca]"
    ],
    "NZ": [
     "do i need an international driving permit for new zealand [gl=ca]",
     "do i need an idp for new zealand [gl=ca]",
     "international driving permit for new zealand [gl=ca]",
-    "can i drive in new zealand with a canadian license [gl=uk]",
-    "can i drive in new zealand with a canadian license [gl=ca]",
-    "driving in new zealand with canadian license [gl=ca]"
+    "can i drive in new zealand with a canadian license [gl=ca]"
    ],
    "OM": [
     "do i need an international driving permit for oman [gl=ca]",
-    "international driving permit for oman [gl=ca]"
+    "do i need an idp for oman [gl=ca]",
+    "international driving permit for oman [gl=ca]",
+    "can i drive in oman with canadian license [gl=uk]",
+    "can i drive in oman with canadian license [gl=ca]",
+    "can i drive in oman with canadian license [gl=au]"
+   ],
+   "PE": [
+    "international driving permit for peru [gl=ca]"
    ],
    "PH": [
+    "do i need an idp for philippines [gl=ca]",
     "international driving permit for philippines [gl=ca]",
     "can i drive in philippines with canadian license [gl=uk]",
-    "can i drive in philippines with canadian license [gl=ca]",
-    "can i drive in the philippines with canadian driver's license [gl=ca]"
+    "can i drive in philippines with canadian license [gl=ca]"
    ],
    "PK": [
     "international driving permit for pakistan [gl=ca]",
     "can i drive in pakistan with canadian license [gl=ca]"
    ],
    "PL": [
-    "do i need an international driving permit for poland [gl=ca]",
+    "do i need an idp for poland [gl=ca]",
     "international driving permit for poland [gl=ca]",
-    "can i drive in poland with canadian license [gl=ca]"
+    "can i drive in poland with a canadian licence [gl=ca]"
    ],
    "PT": [
-    "do i need an international driving permit for portugal [gl=ca]",
     "do i need an international driving permit for madeira [gl=ca]",
-    "do i need an idp for portugal [gl=ca]",
+    "do i need an international driving permit for portugal [gl=ca]",
     "do i need an idp for madeira [gl=ca]",
+    "do i need an idp for portugal [gl=ca]",
     "international driving permit for portugal [gl=ca]",
-    "international driving permit for madeira [gl=ca]",
     "can i drive in portugal with a canadian driver's license [gl=uk]",
-    "can i drive in madeira with a canadian license [gl=ca]",
-    "can i drive in portugal with a canadian driver's license [gl=ca]",
-    "can i drive in portugal with canadian license [gl=ca]"
+    "can i drive in portugal with a canadian driver's license [gl=ca]"
    ],
    "QA": [
     "do i need an international driving permit for qatar [gl=ca]",
+    "do i need an idp for qatar [gl=ca]",
     "international driving permit for qatar [gl=ca]",
     "can i drive in qatar with canadian license [gl=ca]",
     "can i drive in qatar with uae license [gl=ca]"
    ],
    "RO": [
     "do i need an international driving permit for romania [gl=ca]",
-    "international driving permit for romania [gl=ca]",
-    "can i drive in romania with canadian license [gl=uk]",
-    "can i drive in romania with canadian license [gl=us]",
-    "can i drive in romania with canadian license [gl=ca]",
-    "can i drive in romania with canadian license [gl=au]"
-   ],
-   "RS": [
-    "can i drive in serbia with canadian license [gl=ca]"
+    "international driving permit for romania [gl=ca]"
    ],
    "RU": [
-    "international driving permit for russia [gl=ca]",
-    "can i drive in russia with uae license [gl=ca]"
+    "international driving permit for russia [gl=ca]"
    ],
    "SA": [
-    "international driving permit for saudi arabia [gl=ca]"
+    "can i drive in saudi arabia with canadian license [gl=ca]"
+   ],
+   "SE": [
+    "do i need an international driving permit for sweden [gl=ca]"
+   ],
+   "SG": [
+    "international driving permit for singapore [gl=ca]"
    ],
    "SI": [
     "do i need an international driving permit for slovenia [gl=ca]",
@@ -1013,7 +1057,9 @@
    "TH": [
     "do i need an international driving permit for thailand [gl=ca]",
     "do i need an idp for thailand [gl=ca]",
-    "international driving permit for thailand [gl=ca]"
+    "international driving permit for thailand [gl=ca]",
+    "international driving permit for thailand for indians [gl=ca]",
+    "can i drive in thailand with canadian licence [gl=ca]"
    ],
    "TN": [
     "do i need an idp for tunisia [gl=ca]"
@@ -1021,51 +1067,49 @@
    "TR": [
     "do i need an international driving permit for turkey [gl=ca]",
     "do i need an idp for turkey [gl=ca]",
-    "international driving permit for turkey [gl=ca]",
-    "can i drive in turkey with canadian license [gl=ca]"
+    "international driving permit for turkey [gl=ca]"
    ],
    "TW": [
+    "do i need an international driving permit for taiwan [gl=ca]",
     "do i need an idp for taiwan [gl=ca]",
     "international driving permit for taiwan [gl=ca]"
    ],
    "US": [
     "do i need an international driving permit for usa [gl=ca]",
     "do i need an international driving permit for america [gl=ca]",
-    "do i need an international driving permit for california [gl=ca]",
     "do i need an international driving permit for florida [gl=ca]",
     "do i need an international driving permit for the usa [gl=ca]",
     "do i need an idp for usa [gl=ca]",
     "do i need an idp for america [gl=ca]",
     "do i need an idp for california [gl=ca]",
     "do i need an idp for florida [gl=ca]",
-    "do i need an idp for the us [gl=ca]",
+    "do i need an idp for the usa [gl=ca]",
     "do i need an idp for new york [gl=ca]",
     "international driving permit for america [gl=ca]",
     "international driving permit for florida [gl=ca]",
     "international driving permit for hawaii [gl=ca]",
-    "international driving permit for the us [gl=ca]",
     "international driving permit for usa [gl=ca]",
-    "can i drive in california with a canadian license [gl=uk]",
     "can i drive in the us with a canadian license [gl=uk]",
     "can i drive in usa with canadian license [gl=uk]",
     "can i drive in the us with a canadian license [gl=us]",
     "can i drive in usa with canadian license [gl=us]",
+    "can i drive in us with a canadian license [gl=us]",
     "can i drive in the us with a canadian license [gl=ca]",
     "can i drive in the us with a g2 [gl=ca]",
-    "can i drive in america with a canadian g2 [gl=ca]",
     "can i drive in america with a canadian license [gl=ca]",
+    "can i drive in america with a canadian g2 [gl=ca]",
     "can i drive in california with a canadian license [gl=ca]",
     "can i drive in florida with a canadian license [gl=ca]",
     "can i drive in hawaii with canadian license [gl=ca]",
-    "can i drive in the us with a canadian g2 license [gl=ca]",
-    "can i drive in the us with a canadian g license [gl=ca]",
+    "can i drive in the us with a canadian n license [gl=ca]",
+    "can i drive in the us with a g1 [gl=ca]",
+    "can i drive in the us with a temporary canadian license [gl=ca]",
     "can i drive in usa with canadian license [gl=ca]",
     "can i drive in usa with canadian g2 license [gl=ca]",
-    "can i drive in us with g2 [gl=ca]",
-    "can i drive in usa with g2 [gl=ca]",
-    "can i drive in usa with canadian g license [gl=ca]",
     "can i drive in us with canadian driver license [gl=ca]",
-    "can i drive in us with canadian g2 [gl=ca]",
+    "can i drive in us with g2 [gl=ca]",
+    "can i drive in us with ontario g license [gl=ca]",
+    "can i drive in us with a canadian license [gl=ca]",
     "driving in us with canadian license [gl=ca]"
    ],
    "VN": [
@@ -1079,7 +1123,8 @@
    "ZA": [
     "do i need an international driving permit for south africa [gl=ca]",
     "do i need an idp for south africa [gl=ca]",
-    "international driving permit for south africa [gl=ca]"
+    "international driving permit for south africa [gl=ca]",
+    "can i drive in south africa with a canadian license [gl=ca]"
    ],
    "ZW": [
     "international driving permit for zimbabwe [gl=ca]"
@@ -1087,13 +1132,14 @@
   },
   "au": {
    "AE": [
-    "do i need an idp for dubai [gl=au]",
+    "do i need an international driving permit for dubai [gl=au]",
+    "do i need an idp for uae [gl=au]",
     "international driving permit for dubai [gl=au]",
-    "can i drive in dubai with australian license [gl=uk]",
-    "can i drive in dubai with australian license [gl=ca]",
+    "international driving permit for uae [gl=au]",
     "can i drive in dubai with australian license [gl=au]",
     "can i drive in dubai with saudi license [gl=au]",
-    "can i drive in uae with australian license [gl=au]"
+    "can i drive in uae with australian license [gl=au]",
+    "driving in dubai with australian license [gl=au]"
    ],
    "AL": [
     "do i need an international driving permit for albania [gl=au]",
@@ -1105,7 +1151,6 @@
     "international driving permit for argentina [gl=au]"
    ],
    "AT": [
-    "do i need an international driving permit for austria [gl=au]",
     "do i need an idp for austria [gl=au]",
     "international driving permit for austria [gl=au]"
    ],
@@ -1116,7 +1161,8 @@
    ],
    "BB": [
     "do i need an international driving permit for barbados [gl=au]",
-    "do i need an idp for barbados [gl=au]"
+    "do i need an idp for barbados [gl=au]",
+    "international driving permit for barbados [gl=au]"
    ],
    "BD": [
     "international driving permit for bangladesh [gl=au]",
@@ -1125,7 +1171,7 @@
    "BE": [
     "do i need an international driving permit for belgium [gl=au]",
     "do i need an idp for belgium [gl=au]",
-    "international driving permit for belgium [gl=au]"
+    "can i drive in belgium with australian licence [gl=au]"
    ],
    "BG": [
     "do i need an international driving permit for bulgaria [gl=au]",
@@ -1142,21 +1188,18 @@
     "do i need an international driving permit for canada [gl=au]",
     "do i need an idp for canada [gl=au]",
     "international driving permit for canada [gl=au]",
-    "can i drive in canada with australian license [gl=uk]",
     "can i drive in canada with australian license [gl=ca]",
     "can i drive in canada with australian license [gl=au]",
-    "can i drive in canada on an australian licence [gl=au]",
-    "driving in canada with australian license [gl=au]"
+    "can i drive in canada with an australian drivers licence [gl=au]"
    ],
    "CH": [
     "do i need an international driving permit for switzerland [gl=au]",
     "do i need an idp for switzerland [gl=au]",
+    "international driving permit for switzerland [gl=au]",
     "can i drive in switzerland with australian license [gl=au]"
    ],
-   "CK": [
-    "can i drive in cook islands with australian license [gl=au]"
-   ],
    "CL": [
+    "do i need an international driving permit for chile [gl=au]",
     "do i need an idp for chile [gl=au]",
     "international driving permit for chile [gl=au]",
     "can i drive in chile with an australian licence [gl=au]"
@@ -1169,11 +1212,13 @@
    ],
    "CO": [
     "do i need an idp for colombia [gl=au]",
-    "international driving permit for colombia [gl=au]"
+    "international driving permit for colombia [gl=au]",
+    "can i drive in colombia with australian license [gl=au]"
    ],
    "CR": [
     "do i need an international driving permit for costa rica [gl=au]",
-    "do i need an idp for costa rica [gl=au]"
+    "do i need an idp for costa rica [gl=au]",
+    "international driving permit for costa rica [gl=au]"
    ],
    "CY": [
     "do i need an international driving permit for cyprus [gl=au]",
@@ -1186,14 +1231,11 @@
     "do i need an international driving permit for germany [gl=au]",
     "do i need an idp for germany [gl=au]",
     "international driving permit for germany [gl=au]",
-    "can i drive in germany with australian license [gl=uk]",
-    "can i drive in germany with australian license [gl=ca]",
-    "can i drive in germany with australian license [gl=au]"
+    "can i drive in germany with australian license [gl=au]",
+    "can i drive in germany with an australian licence [gl=au]"
    ],
    "DK": [
-    "do i need an international driving permit for denmark [gl=au]",
-    "international driving permit for denmark [gl=au]",
-    "driving in denmark with australian licence [gl=au]"
+    "international driving permit for denmark [gl=au]"
    ],
    "DO": [
     "do i need an idp for dominican republic [gl=au]"
@@ -1202,8 +1244,7 @@
     "do i need an international driving permit for estonia [gl=au]"
    ],
    "EG": [
-    "international driving permit for egypt [gl=au]",
-    "can i drive in egypt with uae license [gl=au]"
+    "international driving permit for egypt [gl=au]"
    ],
    "ES": [
     "do i need an international driving permit for spain [gl=au]",
@@ -1215,24 +1256,25 @@
     "do i need an idp for mallorca [gl=au]",
     "do i need an idp for tenerife [gl=au]",
     "international driving permit for spain [gl=au]",
+    "international driving permit for tenerife [gl=au]",
     "can i drive in spain with an australian licence [gl=au]"
    ],
    "FI": [
+    "do i need an international driving permit for finland [gl=au]",
+    "do i need an idp for finland [gl=au]",
     "international driving permit for finland [gl=au]",
     "can i drive in finland with an australian license [gl=au]"
    ],
    "FJ": [
-    "can i drive in fiji with an australian license [gl=au]",
-    "driving in fiji with australian license [gl=au]"
+    "do i need an idp for fiji [gl=au]",
+    "can i drive in fiji with an australian license [gl=au]"
    ],
    "FR": [
     "do i need an international driving permit for france [gl=au]",
     "do i need an idp for france [gl=au]",
     "international driving permit for france [gl=au]",
     "can i drive in france with an australian licence [gl=uk]",
-    "can i drive in france with an australian licence [gl=ca]",
     "can i drive in france with an australian licence [gl=au]",
-    "can i drive in france [gl=au]",
     "driving in france with australian licence [gl=au]"
    ],
    "GB": [
@@ -1242,7 +1284,6 @@
     "do i need an international driving permit for uk from australia [gl=au]",
     "do i need an international driving permit for england [gl=au]",
     "do i need an international driving permit for united kingdom [gl=au]",
-    "do i need an international driving permit for northern ireland [gl=au]",
     "do i need an international driving permit for scotland [gl=au]",
     "do i need an international driving permit for the uk [gl=au]",
     "do i need an international driving permit for uk [gl=au]",
@@ -1250,35 +1291,31 @@
     "do i need an idp for scotland [gl=au]",
     "do i need an idp for the uk [gl=au]",
     "do i need an idp for uk [gl=au]",
-    "international driving permit for uk [gl=au]",
     "international driving permit for england [gl=au]",
-    "international driving permit for scotland [gl=au]",
-    "international driving permit for the uk [gl=au]",
+    "international driving permit for uk [gl=au]",
     "can i drive in the uk on an australian licence [gl=uk]",
     "can i drive in the uk on an australian licence [gl=au]",
     "can i drive in england with an australian licence [gl=au]",
     "can i drive in scotland with an australian licence [gl=au]",
+    "can i drive in the uk with an australian p2 licence [gl=au]",
+    "can i drive in the uk on an australian provisional licence [gl=au]",
     "can i drive in uk with australian licence [gl=au]",
-    "can i drive in uk with australian provisional license [gl=au]",
-    "driving in uk on australian licence [gl=uk]",
+    "can i drive in uk with australian license [gl=au]",
     "driving in uk on australian licence [gl=au]",
-    "driving in uk with aus licence [gl=au]"
+    "driving in uk with australian license [gl=au]"
    ],
    "GE": [
-    "do i need an international driving permit for georgia [gl=au]",
+    "do i need an idp for georgia [gl=au]",
     "international driving permit for georgia [gl=au]"
    ],
    "GH": [
     "international driving permit for ghana [gl=au]"
    ],
    "GR": [
-    "do i need an international driving permit for crete [gl=au]",
     "do i need an international driving permit for greece [gl=au]",
-    "do i need an international driving permit for rhodes [gl=au]",
     "do i need an idp for greece [gl=au]",
     "do i need an idp for crete [gl=au]",
     "international driving permit for greece [gl=au]",
-    "can i drive in greece with an australian licence [gl=uk]",
     "can i drive in greece with an australian licence [gl=au]"
    ],
    "HK": [
@@ -1304,11 +1341,11 @@
     "international driving permit for bali from australia [gl=au]",
     "international driving permit for indonesia [gl=au]",
     "can i drive in bali with australian license [gl=au]",
+    "can i drive in bali [gl=au]",
     "can i drive in indonesia with australian license [gl=au]"
    ],
    "IE": [
     "do i need an international driving permit for ireland [gl=au]",
-    "do i need an international driving permit for republic of ireland [gl=au]",
     "do i need an idp for ireland [gl=au]",
     "international driving permit for ireland [gl=au]",
     "can i drive in ireland with an australian licence [gl=au]"
@@ -1317,30 +1354,24 @@
     "do i need an international driving permit for india [gl=au]",
     "do i need an idp for india [gl=au]",
     "international driving permit for india [gl=au]",
+    "can i drive in india with australian licence [gl=uk]",
     "can i drive in india with australian licence [gl=au]",
-    "can i drive in india with australian license [gl=au]"
+    "can i drive in india with australia license [gl=au]"
    ],
    "IS": [
     "do i need an international driving permit for iceland [gl=au]",
-    "do i need an idp for iceland [gl=au]",
-    "international driving permit for iceland [gl=au]",
-    "can i drive in iceland with australian license [gl=au]"
+    "do i need an idp for iceland [gl=au]"
    ],
    "IT": [
-    "do i need an international driving permit for italy from australia [gl=uk]",
-    "do i need an international driving permit for italy from australia [gl=us]",
-    "do i need an international driving permit for italy from australia [gl=ca]",
     "do i need an international driving permit for italy [gl=au]",
-    "do i need an international driving permit for italy from australia [gl=au]",
     "do i need an international driving permit for sicily [gl=au]",
-    "do i need an international driving permit for sardinia [gl=au]",
     "do i need an idp for italy [gl=au]",
     "do i need an idp for sardinia [gl=au]",
+    "do i need an idp for sicily [gl=au]",
     "international driving permit for italy [gl=au]",
-    "international driving permit for sicily [gl=au]",
-    "can i drive in italy with an australian licence [gl=au]",
-    "can i drive in italy with an australian drivers licence [gl=au]",
-    "can i drive in italy [gl=au]"
+    "can i drive in italy with australian licence [gl=au]",
+    "can i drive in italy [gl=au]",
+    "can i drive in italy with my australian licence [gl=au]"
    ],
    "JE": [
     "do i need an international driving permit for jersey [gl=au]"
@@ -1362,11 +1393,14 @@
     "international driving permit for japan [gl=au]",
     "international driving permit for japan from australia [gl=au]",
     "can i drive in japan with an australian license [gl=uk]",
+    "can i drive in japan with an australian license [gl=us]",
     "can i drive in japan with an australian license [gl=ca]",
     "can i drive in japan with an australian license [gl=au]",
     "can i drive in japan [gl=au]",
     "can i drive in japan with australian provisional license [gl=au]",
-    "can i drive in japan with australian drivers licence [gl=au]"
+    "can i drive in japan with australian licence [gl=au]",
+    "can i drive in japan with singapore license [gl=au]",
+    "driving in japan with australian license [gl=au]"
    ],
    "KE": [
     "international driving permit for kenya [gl=au]"
@@ -1375,7 +1409,9 @@
     "do i need an idp for kyrgyzstan [gl=au]"
    ],
    "KH": [
-    "international driving permit for cambodia [gl=au]"
+    "do i need an international driving permit for cambodia [gl=au]",
+    "international driving permit for cambodia [gl=au]",
+    "can i drive in cambodia with australian license [gl=au]"
    ],
    "KR": [
     "do i need an international driving permit for korea [gl=au]",
@@ -1388,6 +1424,7 @@
     "can i drive in korea with australian license [gl=us]",
     "can i drive in korea with australian license [gl=ca]",
     "can i drive in korea with australian license [gl=au]",
+    "can i drive in korea with singapore license [gl=au]",
     "can i drive in korea [gl=au]"
    ],
    "KW": [
@@ -1395,17 +1432,19 @@
     "can i drive in kuwait with uae license [gl=au]"
    ],
    "KZ": [
-    "international driving permit for kazakhstan [gl=au]",
-    "can i drive in kazakhstan with uae driving license [gl=au]"
+    "international driving permit for kazakhstan [gl=au]"
    ],
-   "LB": [
-    "can i drive in lebanon with australian license [gl=au]"
+   "LA": [
+    "international driving permit for laos [gl=au]"
    ],
    "LK": [
     "do i need an international driving permit for sri lanka [gl=au]",
     "do i need an idp for sri lanka [gl=au]",
     "international driving permit for sri lanka [gl=au]",
     "can i drive in sri lanka with australian licence [gl=au]"
+   ],
+   "LT": [
+    "international driving permit for lithuania [gl=au]"
    ],
    "MA": [
     "do i need an international driving permit for morocco [gl=au]",
@@ -1417,17 +1456,13 @@
     "do i need an idp for montenegro [gl=au]",
     "international driving permit for montenegro [gl=au]"
    ],
-   "MK": [
-    "do i need an international driving permit for north macedonia [gl=au]"
-   ],
    "MT": [
-    "do i need an international driving permit for malta [gl=au]"
+    "international driving permit for malta [gl=au]"
    ],
    "MU": [
     "do i need an international driving permit for mauritius [gl=au]",
     "do i need an idp for mauritius [gl=au]",
-    "international driving permit for mauritius [gl=au]",
-    "can i drive in mauritius with australian license [gl=au]"
+    "international driving permit for mauritius [gl=au]"
    ],
    "MX": [
     "do i need an international driving permit for mexico [gl=au]",
@@ -1441,27 +1476,28 @@
     "can i drive in malaysia with australian license [gl=uk]",
     "can i drive in malaysia with australian license [gl=ca]",
     "can i drive in malaysia with australian license [gl=au]",
-    "driving in malaysia with australian license [gl=au]"
+    "can i drive in malaysia with australian drivers license [gl=au]",
+    "can i drive in malaysia with singapore license [gl=au]"
    ],
    "NA": [
-    "do i need an international driving permit for namibia [gl=au]",
     "international driving permit for namibia [gl=au]"
    ],
    "NG": [
     "international driving permit for nigeria [gl=au]"
    ],
    "NL": [
+    "do i need an idp for netherlands [gl=au]",
     "do i need an idp for the netherlands [gl=au]",
-    "international driving permit for netherlands [gl=au]",
-    "driving in netherlands with australian license [gl=au]"
+    "international driving permit for netherlands [gl=au]"
    ],
    "NO": [
     "do i need an international driving permit for norway [gl=au]",
-    "international driving permit for norway [gl=au]",
-    "can i drive in norway with australian license [gl=au]"
+    "do i need an idp for norway [gl=au]",
+    "international driving permit for norway [gl=au]"
    ],
    "NP": [
     "international driving permit for nepal [gl=au]",
+    "can i drive in nepal with australian license [gl=uk]",
     "can i drive in nepal with australian license [gl=au]"
    ],
    "NZ": [
@@ -1475,43 +1511,46 @@
     "can i drive in new zealand with an australian licence [gl=uk]",
     "can i drive in new zealand with an australian licence [gl=ca]",
     "can i drive in new zealand with an australian licence [gl=au]",
-    "can i drive in new zealand with a malaysian license [gl=au]",
     "can i drive in new zealand on an australian driver's licence [gl=au]",
-    "can i drive in new zealand on my green ps [gl=au]"
+    "driving in new zealand on australian p2 licence [gl=au]"
    ],
    "OM": [
     "do i need an international driving permit for oman [gl=au]",
+    "do i need an idp for oman [gl=au]",
     "international driving permit for oman [gl=au]",
     "can i drive in oman with uae license [gl=au]"
    ],
+   "PE": [
+    "international driving permit for peru [gl=au]"
+   ],
    "PH": [
+    "do i need an idp for philippines [gl=au]",
     "international driving permit for philippines [gl=au]",
-    "can i drive in philippines with australian license [gl=uk]",
+    "can i drive in the philippines with australian license [gl=uk]",
     "can i drive in the philippines with australian license [gl=au]",
     "can i drive in philippines with australian license [gl=au]"
    ],
    "PK": [
     "international driving permit for pakistan [gl=au]",
-    "can i drive in pakistan on my australian license [gl=au]"
+    "can i drive in pakistan on my australian license [gl=au]",
+    "can i drive in pakistan with australian license [gl=au]"
    ],
    "PL": [
-    "do i need an international driving permit for poland [gl=au]",
+    "do i need an idp for poland [gl=au]",
     "international driving permit for poland [gl=au]",
     "can i drive in poland with australian license [gl=au]"
    ],
    "PT": [
     "do i need an international driving permit for madeira [gl=au]",
     "do i need an international driving permit for portugal [gl=au]",
-    "do i need an idp for portugal [gl=au]",
     "do i need an idp for madeira [gl=au]",
-    "international driving permit for madeira [gl=au]",
-    "international driving permit for portugal [gl=au]",
-    "can i drive in portugal with an australian licence [gl=au]"
+    "do i need an idp for portugal [gl=au]",
+    "international driving permit for portugal [gl=au]"
    ],
    "QA": [
     "do i need an international driving permit for qatar [gl=au]",
+    "do i need an idp for qatar [gl=au]",
     "international driving permit for qatar [gl=au]",
-    "can i drive in qatar with australian license [gl=au]",
     "can i drive in qatar with uae license [gl=au]"
    ],
    "RO": [
@@ -1519,14 +1558,16 @@
     "international driving permit for romania [gl=au]"
    ],
    "RU": [
-    "international driving permit for russia [gl=au]",
-    "can i drive in russia with uae license [gl=au]"
+    "international driving permit for russia [gl=au]"
    ],
    "SA": [
-    "international driving permit for saudi arabia [gl=au]",
     "can i drive in saudi arabia with australian license [gl=au]"
    ],
+   "SE": [
+    "do i need an international driving permit for sweden [gl=au]"
+   ],
    "SG": [
+    "international driving permit for singapore [gl=au]",
     "can i drive in singapore with australian license [gl=au]"
    ],
    "SI": [
@@ -1537,8 +1578,10 @@
     "do i need an international driving permit for thailand [gl=au]",
     "do i need an idp for thailand [gl=au]",
     "international driving permit for thailand [gl=au]",
-    "can i drive in phuket with australian license [gl=au]",
-    "can i drive in thailand with australian license [gl=au]"
+    "international driving permit for thailand for indians [gl=au]",
+    "can i drive in thailand with australian license [gl=uk]",
+    "can i drive in thailand with australian license [gl=au]",
+    "can i drive in phuket with australian license [gl=au]"
    ],
    "TN": [
     "do i need an idp for tunisia [gl=au]"
@@ -1550,43 +1593,39 @@
     "can i drive in turkey with australian licence [gl=au]"
    ],
    "TW": [
+    "do i need an international driving permit for taiwan [gl=au]",
     "do i need an idp for taiwan [gl=au]",
     "international driving permit for taiwan [gl=au]",
-    "can i drive in taiwan with australian license [gl=au]",
-    "can i drive in taiwan [gl=au]"
+    "can i drive in taiwan with australian license [gl=au]"
    ],
    "US": [
     "do i need an international driving permit for usa from australia [gl=uk]",
     "do i need an international driving permit for usa from australia [gl=us]",
     "do i need an international driving permit for usa from australia [gl=ca]",
     "do i need an international driving permit for usa from australia [gl=au]",
+    "do i need an international driving permit for usa [gl=au]",
     "do i need an international driving permit for america [gl=au]",
-    "do i need an international driving permit for california [gl=au]",
     "do i need an international driving permit for florida [gl=au]",
     "do i need an international driving permit for the usa [gl=au]",
-    "do i need an international driving permit for usa [gl=au]",
     "do i need an idp for usa [gl=au]",
     "do i need an idp for america [gl=au]",
     "do i need an idp for california [gl=au]",
     "do i need an idp for florida [gl=au]",
-    "do i need an idp for the us [gl=au]",
+    "do i need an idp for the usa [gl=au]",
     "do i need an idp for new york [gl=au]",
-    "international driving permit for usa [gl=au]",
     "international driving permit for america [gl=au]",
     "international driving permit for florida [gl=au]",
     "international driving permit for hawaii [gl=au]",
-    "international driving permit for the us [gl=au]",
+    "international driving permit for usa [gl=au]",
     "can i drive in usa with australian license [gl=uk]",
     "can i drive in usa with australian license [gl=us]",
     "can i drive in usa with australian license [gl=au]",
     "can i drive in california with australian license [gl=au]",
+    "can i drive in hawaii with australian license [gl=au]",
     "can i drive in the us with an australian drivers license [gl=au]",
     "can i drive in the us on an australian license [gl=au]",
-    "can i drive in usa [gl=au]",
-    "can i drive in us with australian license [gl=au]",
-    "can i drive in usa with australian drivers licence [gl=au]",
-    "driving in hawaii with australian license [gl=au]",
-    "driving in usa with australian license [gl=au]"
+    "can i drive in usa with an australian licence [gl=au]",
+    "driving in us with australian licence [gl=au]"
    ],
    "VN": [
     "do i need an international driving permit for vietnam [gl=au]",
@@ -1600,9 +1639,6 @@
    ],
    "VU": [
     "can i drive in vanuatu with australian license [gl=au]"
-   ],
-   "WS": [
-    "can i drive in samoa with australian license [gl=au]"
    ],
    "ZA": [
     "do i need an international driving permit for south africa [gl=au]",
@@ -1619,10 +1655,11 @@
   "uk": [
    "AE",
    "AU",
-   "BD",
+   "BE",
    "CA",
-   "CN",
    "DE",
+   "DK",
+   "EG",
    "ES",
    "FR",
    "GR",
@@ -1630,20 +1667,23 @@
    "IE",
    "IN",
    "IT",
+   "JM",
    "JP",
-   "KW",
+   "KR",
    "MA",
    "ME",
    "MY",
-   "NO",
+   "NG",
+   "NP",
    "NZ",
-   "OM",
+   "PH",
    "PK",
    "PL",
    "PT",
+   "QA",
    "RO",
+   "RU",
    "TH",
-   "TR",
    "US",
    "VN",
    "ZM",
@@ -1653,12 +1693,14 @@
    "AE",
    "AT",
    "AU",
-   "BB",
+   "BD",
    "BR",
    "CH",
    "CN",
    "DE",
+   "EG",
    "ES",
+   "FI",
    "FR",
    "GB",
    "GR",
@@ -1671,36 +1713,38 @@
    "JM",
    "JP",
    "KR",
+   "LB",
    "LK",
    "MA",
    "MX",
    "MY",
    "NG",
-   "NL",
    "NO",
+   "NP",
    "NZ",
+   "OM",
    "PH",
    "PK",
    "PL",
    "PT",
    "QA",
-   "RO",
-   "RS",
-   "TR",
+   "SA",
+   "TH",
    "US",
-   "VN"
+   "VN",
+   "ZA"
   ],
   "au": [
    "AE",
    "BD",
+   "BE",
    "BR",
    "CA",
    "CH",
-   "CK",
    "CL",
    "CN",
+   "CO",
    "DE",
-   "DK",
    "ES",
    "FI",
    "FJ",
@@ -1711,23 +1755,17 @@
    "ID",
    "IE",
    "IN",
-   "IS",
    "IT",
    "JP",
+   "KH",
    "KR",
-   "LB",
    "LK",
-   "MU",
    "MY",
-   "NL",
-   "NO",
    "NP",
    "NZ",
    "PH",
    "PK",
    "PL",
-   "PT",
-   "QA",
    "SA",
    "SG",
    "TH",
@@ -1736,7 +1774,6 @@
    "US",
    "VN",
    "VU",
-   "WS",
    "ZA"
   ]
  }

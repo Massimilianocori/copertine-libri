@@ -1,6 +1,6 @@
 {
  "_nota": "Ricerche vere (autocompletamento di Google, client=firefox, hl=en, gl=gb) sugli animali in viaggio dalla Gran Bretagna. Una pagina Paese esiste solo se una ricerca sul Paese ha suggerimenti; ogni FAQ della sezione pets/ ha la sua 'query' qui. Riscritto da raccolta/animali.py --domanda.",
- "letto_il": "2026-10-31",
+ "letto_il": "2026-12-18",
  "modelli": [
   "taking dog to {p}",
   "taking dog to {p} from uk",
@@ -45,7 +45,6 @@
     "taking dog to austria",
     "bringing dog to austria",
     "can i take my dog to europe from australia",
-    "how to take my dog to another country",
     "can i bring my dog to italy"
    ],
    "taking dog to austria from uk": [
@@ -85,7 +84,6 @@
     "taking dog to belgium from uk",
     "can i take my dog to belgium from uk",
     "can i take my dog to belgium",
-    "taking dog to eu from uk",
     "is belgium dog friendly"
    ],
    "dog to belgium from uk": [
@@ -98,9 +96,7 @@
    ],
    "taking cat to belgium": [
     "bringing cat to belgium",
-    "can i bring my cat to the netherlands",
-    "can i take my dog to belgium",
-    "how to take your cat abroad"
+    "can i take my dog to belgium"
    ]
   },
   "BG": {
@@ -110,14 +106,12 @@
     "can i take my dog to belgium"
    ],
    "taking dog to bulgaria from uk": [
-    "can i take my dog to bulgaria from uk",
-    "bringing a dog from bulgaria to uk"
+    "can i take my dog to bulgaria from uk"
    ],
    "dog to bulgaria from uk": [
     "dog from bulgaria to uk",
     "can i take my dog to bulgaria from uk",
-    "bringing a dog from bulgaria to uk",
-    "how to drive to bulgaria from uk"
+    "bringing a dog from bulgaria to uk"
    ],
    "taking cat to bulgaria": []
   },
@@ -141,8 +135,7 @@
     "importing a dog from croatia to uk",
     "can i bring my dog to croatia",
     "how to get to croatia from uk",
-    "how to drive to croatia from uk",
-    "can you fly direct to croatia from uk"
+    "how to drive to croatia from uk"
    ],
    "taking cat to croatia": []
   },
@@ -151,10 +144,12 @@
     "taking dog to cyprus from uk",
     "taking dog to cyprus",
     "taking pets to cyprus from uk",
-    "bringing dog to cyprus",
+    "bringing a dog to cyprus",
     "moving dog to cyprus",
     "taking pets to cyprus",
-    "can i take my dog to cyprus"
+    "taking my.dog.to cyprus",
+    "can i take my dog to cyprus",
+    "how to get my dog to cyprus"
    ],
    "taking dog to cyprus from uk": [
     "taking dog to cyprus from uk",
@@ -165,22 +160,21 @@
    "dog to cyprus from uk": [
     "taking dog to cyprus from uk",
     "flying dog to cyprus from uk",
+    "flying my dog to cyprus from uk",
     "pet travel to cyprus from uk",
     "can i take my dog to cyprus from uk",
     "how to get a dog to cyprus from uk",
     "dog flights from cyprus to uk",
     "dog from uk to cyprus",
     "adopt a dog from cyprus to uk",
-    "bringing a dog from cyprus to uk",
-    "moving dog from uk to cyprus"
+    "bringing a dog from cyprus to uk"
    ],
    "taking cat to cyprus": [
     "taking cats to cyprus",
     "taking a cat to cyprus from uk",
     "can i take my cat to cyprus",
     "how to take a cat home from cyprus",
-    "early taming of the cat in cyprus",
-    "taking a car to cyprus from uk"
+    "early taming of the cat in cyprus"
    ]
   },
   "CZ": {
@@ -205,7 +199,6 @@
     "bringing a dog to denmark",
     "moving dog to denmark",
     "taking pets to denmark",
-    "bring your dog to denmark",
     "is denmark dog friendly",
     "is copenhagen dog friendly"
    ],
@@ -222,9 +215,7 @@
     "bringing cat to denmark",
     "moving cat to denmark",
     "taking a cat to denmark",
-    "can you take your cat to another country",
-    "can i bring my cat to portugal",
-    "how to take your cat abroad"
+    "can i bring my cat to portugal"
    ]
   },
   "EE": {
@@ -236,18 +227,17 @@
   "FI": {
    "taking dog to finland": [
     "taking dog to finland",
+    "bringing dog to finland",
     "taking a dog to finland from uk",
     "moving with dog to finland from usa",
     "is finland dog friendly",
     "how to get a dog in finland",
-    "how to buy a dog in finland",
     "can i bring my dog to the netherlands"
    ],
    "taking dog to finland from uk": [
     "taking a dog to finland from uk",
     "can i take my dog to finland from uk",
-    "how to get a dog in finland",
-    "how to buy a dog in finland"
+    "how to get a dog in finland"
    ],
    "dog to finland from uk": [
     "taking a dog to finland from uk",
@@ -256,9 +246,6 @@
    ],
    "taking cat to finland": [
     "bringing cat to finland",
-    "how to take your cat abroad",
-    "can you take your cat to another country",
-    "can i bring my cat to the netherlands",
     "can i bring my cat to another country"
    ]
   },
@@ -266,14 +253,14 @@
    "taking dog to france": [
     "taking dog to france from uk",
     "taking dog to france",
-    "taking dog to france from us",
-    "taking dog to france rules",
     "taking dog to france on holiday",
-    "taking dog to france with eu pet passport",
     "taking dog to france eurotunnel",
     "taking dog to france requirements",
+    "taking dog to france from us",
     "taking dog to france and spain from uk",
-    "taking dog to france from jersey"
+    "taking dog to france from jersey",
+    "taking dog to france on ferry",
+    "taking dog to france eurotunnel from uk"
    ],
    "taking dog to france from uk": [
     "taking dog to france from uk",
@@ -281,11 +268,11 @@
     "taking pets to france from uk",
     "bringing dog to france from uk",
     "taking puppy to france from uk",
+    "taking your dog to france from uk",
     "taking dog food to france from uk",
     "taking a dog to france from uk by car",
     "taking dog to france eurotunnel from uk",
-    "taking a dog to france from uk cost",
-    "rules for taking dog to france from uk"
+    "taking a dog to france from uk cost"
    ],
    "dog to france from uk": [
     "dog to france from uk",
@@ -297,7 +284,7 @@
     "driving dog to france from uk",
     "dogs going to france from uk",
     "taking dogs to france from uk after brexit",
-    "taking a dog to france from uk by car"
+    "taking your dog to france from uk"
    ],
    "taking cat to france": [
     "taking cat to france",
@@ -317,8 +304,8 @@
     "taking dog to germany from uk",
     "taking dog to germany",
     "taking dog to germany from us",
-    "taking dogs to germany from usa",
     "bringing dog to germany",
+    "bringing dog to germany from us",
     "moving dog to germany",
     "taking pets to germany",
     "taking pets to germany military",
@@ -361,7 +348,6 @@
     "bring dog to greece from usa",
     "bringing dog to greece",
     "taking pets to greece",
-    "taking my dog to greece",
     "moving a dog to greece",
     "can you take dog to greece"
    ],
@@ -383,9 +369,8 @@
    "taking cat to greece": [
     "taking cat to greece",
     "taking pets to greece",
-    "bringing cat to greece",
+    "bringing a cat to greece",
     "taking a cat from greece to uk",
-    "can i bring my cat to greece",
     "can i take my cat to greece",
     "can i bring a cat home from greece",
     "how to bring a cat back from greece"
@@ -393,8 +378,7 @@
   },
   "HU": {
    "taking dog to hungary": [
-    "bring dog to.hungary",
-    "taking a dog to hungary"
+    "bring dog to.hungary"
    ],
    "taking dog to hungary from uk": [],
    "dog to hungary from uk": [
@@ -409,26 +393,26 @@
    "taking dog to ireland": [
     "taking dog to ireland from uk",
     "taking dog to ireland",
-    "taking dog to ireland on ferry",
     "taking dog to ireland from usa",
+    "taking dog to ireland on ferry",
     "taking dog to ireland from england",
-    "bringing dog to ireland",
     "taking pets to ireland from uk",
+    "bringing dog to ireland",
     "bringing dog to ireland from uk",
     "taking pets to ireland",
-    "bringing dog to ireland from usa"
+    "bringing dog to ireland from canada"
    ],
    "taking dog to ireland from uk": [
     "taking dog to ireland from uk",
     "taking pets to ireland from uk",
     "bringing dog to ireland from uk",
     "taking dog to northern ireland from uk",
+    "taking my dog to ireland from uk",
     "taking dog to southern ireland from uk",
     "taking pet dog to ireland from uk",
     "taking dog to ireland from england",
     "taking dog to republic of ireland from uk",
-    "rules for taking dogs to ireland from uk",
-    "can you take dogs to ireland from uk"
+    "rules for taking dogs to ireland from uk"
    ],
    "dog to ireland from uk": [
     "dog to ireland from uk",
@@ -437,10 +421,10 @@
     "bringing dog to ireland from uk",
     "dogs to northern ireland from uk",
     "dogs going to ireland from uk",
+    "taking my dog to ireland from uk",
     "dog friendly ferry to ireland from uk",
     "taking pet dog to ireland from uk",
-    "taking dog to northern ireland from uk",
-    "taking dog to southern ireland from uk"
+    "taking dog to northern ireland from uk"
    ],
    "taking cat to ireland": [
     "taking cat to ireland from uk",
@@ -451,8 +435,8 @@
     "bringing cat to ireland",
     "moving cat to ireland",
     "bringing cat to ireland from canada",
-    "taking pets to ireland from south africa",
-    "taking pets to ireland from usa"
+    "taking pets to ireland from usa",
+    "taking pets to ireland from south africa"
    ]
   },
   "IT": {
@@ -462,11 +446,11 @@
     "taking dog to italy from us",
     "taking dog to italy from usa",
     "taking dog to italy from canada",
-    "bring dog to italy",
     "taking pets to italy",
     "moving dog to italy",
     "taking pets to italy from usa",
-    "bringing dog to italy for vacation"
+    "taking my dog to italy",
+    "taking a dog to italy from uk by car"
    ],
    "taking dog to italy from uk": [
     "taking dog to italy from uk",
@@ -490,15 +474,14 @@
    ],
    "taking cat to italy": [
     "taking cat to italy",
+    "taking cat to italy from uk",
     "bringing cat to italy",
     "taking pets to italy",
     "moving cat to italy",
     "taking pets to italy from usa",
     "taking a cat to italy from usa",
-    "taking your cat to italy",
-    "bringing a cat to italy from usa",
-    "bringing a cat to italy from canada",
-    "taking a cat from uk to italy"
+    "taking my cat to italy",
+    "can i bring my cat to italy"
    ]
   },
   "LV": {
@@ -562,7 +545,6 @@
    "taking cat to malta": [
     "taking pets to malta",
     "bringing cat to malta",
-    "how to take your cat abroad",
     "can i bring my cat to malaysia",
     "why are there so many cats in malta"
    ]
@@ -575,7 +557,7 @@
     "bring dog to netherlands",
     "moving dog to netherlands",
     "taking pets to netherlands",
-    "bring my dog to netherlands",
+    "taking my dog to netherlands",
     "can i bring my dog to the netherlands",
     "can i take my dog to amsterdam",
     "how to get a dog in the netherlands"
@@ -584,9 +566,7 @@
     "taking dog to netherlands from uk",
     "taking dog to holland from uk",
     "can i bring my dog to the netherlands",
-    "how to bring a dog to the netherlands",
     "can i take my dog to amsterdam from uk",
-    "taking a dog to netherlands",
     "can i take my dog to amsterdam"
    ],
    "dog to netherlands from uk": [
@@ -595,7 +575,6 @@
     "ferry to netherlands from uk with dog",
     "travelling to netherlands from uk with dog",
     "bringing dog from netherlands to uk",
-    "how to bring a dog to the netherlands",
     "can i bring my dog to the netherlands",
     "can i take my dog to amsterdam from uk",
     "how to get a dog in the netherlands"
@@ -604,9 +583,7 @@
     "taking cat to netherlands",
     "bringing cat to netherlands",
     "moving cat to netherlands",
-    "taking a cat from uk to netherlands",
-    "can i bring my cat to the netherlands",
-    "getting a cat in the netherlands"
+    "taking a cat from uk to netherlands"
    ]
   },
   "PL": {
@@ -622,7 +599,7 @@
    "taking dog to poland from uk": [
     "taking dog to poland from uk",
     "can i take my dog to poland from uk",
-    "taking a dog to poland"
+    "importing a dog from poland to uk"
    ],
    "dog to poland from uk": [
     "taking dog to poland from uk",
@@ -632,8 +609,7 @@
     "dog from uk to poland",
     "bringing dog from poland to uk",
     "importing dog from poland to uk",
-    "is poland dog friendly",
-    "taking a dog to poland"
+    "is poland dog friendly"
    ],
    "taking cat to poland": [
     "taking cat to poland from uk",
@@ -665,12 +641,12 @@
     "flying dog to portugal from uk",
     "can i take my dog to portugal from uk",
     "cost of flying a dog to portugal from uk",
+    "can i fly my dog to portugal from uk",
     "dog from uk to portugal",
     "ferry to portugal from uk with dog",
     "bring dog from portugal to uk",
     "travel with dog from portugal to uk",
-    "moving dog from uk to portugal",
-    "can i take my dog to portugal"
+    "moving dog from.uk to.portugal"
    ],
    "taking cat to portugal": [
     "taking cat to portugal",
@@ -685,6 +661,7 @@
   "RO": {
    "taking dog to romania": [
     "taking a dog to romania",
+    "bringing a dog to romania",
     "can i take my dog to romania"
    ],
    "taking dog to romania from uk": [],
@@ -707,8 +684,7 @@
   "SI": {
    "taking dog to slovenia": [
     "bringing dog to slovenia",
-    "is slovenia dog friendly",
-    "how to take dog to another country"
+    "is slovenia dog friendly"
    ],
    "taking dog to slovenia from uk": [],
    "dog to slovenia from uk": [],
@@ -722,10 +698,10 @@
     "taking dog to spain from ireland",
     "taking dog to spain on holiday",
     "taking dogs to spain by ferry",
+    "bringing dog to spain from ireland",
     "bringing dog to spain",
     "bringing dog to spain from usa",
-    "taking pets to spain",
-    "taking pets to spain from uk"
+    "taking pets to spain"
    ],
    "taking dog to spain from uk": [
     "taking dog to spain from uk",
@@ -771,16 +747,15 @@
     "bring dog to sweden from usa",
     "bring dog to sweden",
     "moving dog to sweden",
+    "bringing dog to sweden from us",
     "taking pets to sweden",
     "taking your dog to sweden",
     "bringing my dog to sweden",
-    "taking a dog from sweden to norway",
-    "can i take my dog to sweden"
+    "taking a dog from sweden to norway"
    ],
    "taking dog to sweden from uk": [
     "taking dog to sweden from uk",
-    "can i take my dog to sweden from uk",
-    "can i take my dog to sweden"
+    "can i take my dog to sweden from uk"
    ],
    "dog to sweden from uk": [
     "taking dog to sweden from uk",
@@ -788,12 +763,11 @@
     "travelling to sweden from uk with dog",
     "importing dog from sweden to uk",
     "bring dog from sweden to uk",
-    "can i take my dog to sweden",
     "how to get to sweden from uk"
    ],
    "taking cat to sweden": [
-    "bring cat to sweden from usa",
     "bringing cat to sweden",
+    "bring cat to sweden from usa",
     "moving cat to sweden",
     "taking pets to sweden",
     "taking a cat to sweden",
@@ -810,7 +784,7 @@
     "moving dog to norway",
     "taking pets to norway",
     "taking my dog to norway",
-    "bringing your dog to norway",
+    "bringing my dog to norway",
     "taking a dog from sweden to norway",
     "taking my dog from uk to norway"
    ],
@@ -834,10 +808,7 @@
    "taking cat to norway": [
     "taking cat to norway",
     "bringing cat to norway",
-    "moving cat to norway",
-    "how to take your cat abroad",
-    "can i bring my cat to the netherlands",
-    "can you take your cat to another country"
+    "moving cat to norway"
    ]
   }
  },
@@ -847,11 +818,11 @@
    "animal health certificate cost",
    "animal health certificate near me",
    "animal health certificate uk",
+   "animal health certificate pdf free download",
    "animal health certificate online",
    "animal health certificate pdf",
-   "animal health certificate pdf free download",
    "animal health certificates uk north",
-   "animal health certificate folkestone",
+   "animal health certificate for travel",
    "animal health certificate (ahc)"
   ],
   "animal health certificate dog": [
@@ -861,7 +832,7 @@
    "animal health certificate veterinary",
    "animal health certificate for dogs near me",
    "animal health certificate vs pet passport",
-   "animal health certificate eu pet passport",
+   "an animal health certificate for eu pet passport",
    "dog animal health certificate cost",
    "cheapest animal health certificate near me for dogs",
    "cost of animal health certificate uk for dogs"
@@ -880,15 +851,15 @@
   ],
   "pet passport uk": [
    "pet passport uk",
-   "pet passport uk price",
    "pet passport uk to france",
-   "pet passport uk to ireland",
    "pet passport uk to eu",
+   "pet passport uk to ireland",
    "pet passport uk coming back",
+   "pet passport uk news",
    "pet passport uk update",
-   "pet passport uk to ireland requirements",
-   "pet passport uk 2027",
-   "pet passport uk to usa"
+   "pet passport uk return",
+   "pet passport uk to usa",
+   "pet passport uk changes"
   ],
   "pet passport uk to eu": [
    "pet passport uk to eu",
@@ -898,9 +869,7 @@
    "eu pet passport uk to france",
    "how to get a pet passport uk to europe",
    "eu pet passport travel to uk",
-   "eu pet passport entry to uk",
-   "how to get an eu pet passport in uk",
-   "pet passport uk cost"
+   "eu pet passport entry to uk"
   ],
   "uk pet passport 2027": [
    "uk pet passport 2027",
@@ -918,10 +887,11 @@
    "pet passport example"
   ],
   "new pet passport rules uk": [
-   "new pet passport rules uk for dogs",
    "new pet passport rules uk",
+   "new pet passport rules uk for dogs",
    "pet passport rules uk",
    "pet passport rules uk to france",
+   "new pet passport rules",
    "pet passport rules"
   ],
   "taking dog to europe from uk": [
@@ -933,8 +903,8 @@
    "bringing dog to europe from uk",
    "taking pet to eu from uk",
    "bringing dog to eu from uk",
-   "taking dog on holiday to europe from uk",
-   "rules for taking dogs to europe from uk"
+   "taking my dog to europe from uk",
+   "taking dog on holiday to europe from uk"
   ],
   "taking dog abroad": [
    "taking dog abroad from uk",
@@ -945,8 +915,8 @@
    "taking dog abroad by car",
    "taking dogs abroad by plane",
    "taking dogs abroad by plane from uk",
-   "taking dogs abroad by plane ryanair",
-   "taking dogs abroad rules"
+   "taking dogs abroad rules",
+   "taking dogs abroad by plane ryanair"
   ],
   "taking a dog abroad from uk": [
    "taking a dog abroad from uk",
@@ -962,8 +932,8 @@
    "pet travel rabies vaccine",
    "rabies vaccine for dogs travelling to europe",
    "rabies vaccine for dogs travelling to france",
-   "rabies vaccine for dogs travelling to spain",
    "rabies vaccine for dogs travelling to usa",
+   "rabies vaccine for dogs travelling to spain",
    "rabies vaccine for dogs travelling to ireland",
    "rabies vaccine for dogs travelling to uk",
    "rabies vaccine before travel dog",
@@ -971,12 +941,11 @@
   ],
   "how long after rabies vaccine can dog travel": [
    "how long after rabies vaccine can dog travel",
-   "how long after rabies booster can dogs travel",
    "how long after rabies vaccine can dogs go out"
   ],
   "tapeworm treatment for dogs travelling": [
-   "tapeworm treatment for dogs travelling to uk",
    "tapeworm treatment for dogs travelling to ireland",
+   "tapeworm treatment for dogs travelling to uk",
    "tapeworm treatment for dogs travelling to france",
    "tapeworm treatment for dogs travel",
    "tapeworm treatment for dogs travel cost",
@@ -988,29 +957,30 @@
   "dog tapeworm treatment before travel": [],
   "bringing dog back to uk": [
    "bringing dog back to uk",
+   "bringing dog back to uk from france",
    "bringing dog back to uk from eu",
+   "bringing dog back to uk from ireland",
    "bringing dog back to uk from spain",
+   "bringing pet back to uk",
    "bringing a dog back to uk from australia",
-   "bring back dog licence uk",
-   "what are the rules for bringing a dog into the uk",
-   "can i bring a dog back from ireland to uk",
-   "bringing a dog to uk"
+   "bringing your dog back to uk",
+   "rules for bringing dog back to uk",
+   "bring back dog licence uk"
   ],
   "bringing dog back to uk from france": [
-   "bringing dog back to uk from france",
-   "can i bring a dog back from ireland to uk"
+   "bringing dog back to uk from france"
   ],
   "bringing dog to uk": [
-   "bringing dog to uk from usa",
    "bringing dog to uk",
-   "bringing dog to uk from poland",
+   "bringing dog to uk from usa",
    "bringing dog to uk from eu",
    "bringing dog to uk from ireland",
    "bringing dog to uk quarantine",
    "bringing dog to uk from canada",
    "bringing dog to uk from france",
    "bringing dog to uk from philippines",
-   "bringing dog to uk requirements"
+   "bringing dog to uk requirements",
+   "bringing dog to uk from poland"
   ],
   "pet friendly airlines to uk": [
    "pet friendly airlines to uk",
@@ -1018,23 +988,23 @@
    "pet friendly airlines uk to usa",
    "pet friendly airlines uk to australia",
    "pet friendly flights to uk",
-   "dog friendly airlines uk to europe",
    "dog friendly airlines uk to spain",
+   "dog friendly airlines uk to europe",
+   "dog friendly flights to uk",
    "dog friendly flights uk to italy",
-   "dog friendly flights uk to spain",
-   "dog friendly flights uk to canada"
+   "dog friendly flights uk to spain"
   ],
   "dog friendly ferry": [
-   "dog friendly ferry to france",
-   "dog friendly ferry",
-   "dog friendly ferry to ireland",
    "dog friendly ferry uk to spain",
-   "dog friendly ferry to jersey",
-   "dog friendly ferry to ireland from uk",
-   "dog friendly ferry to spain",
-   "dog friendly ferry to amsterdam",
+   "dog friendly ferry to france",
+   "dog friendly ferry to ireland",
+   "dog friendly ferry",
    "dog friendly ferry ireland to france",
-   "dog friendly ferry sydney"
+   "dog friendly ferry to spain",
+   "dog friendly ferry to ireland from uk",
+   "dog friendly ferry to jersey from uk",
+   "dog friendly ferry to amsterdam",
+   "dog friendly ferry to isle of man"
   ],
   "ferry with dog to": [
    "ferry with dog to spain",
@@ -1046,49 +1016,49 @@
    "ferry to dog island",
    "ferry to dog island florida",
    "ferry to jersey with dog",
-   "ferry to santander with dog"
+   "ferry to spain with dog cabin"
   ],
   "eurotunnel dog": [
    "eurotunnel dogs",
-   "eurotunnel dog rules",
+   "eurotunnel dog requirements",
    "eurotunnel dogs allowed",
    "eurotunnel dog travel",
-   "eurotunnel dog requirements",
+   "eurotunnel dog friendly",
    "eurotunnel dogs uk to france",
    "eurotunnel dog check in",
-   "eurotunnel dog friendly",
    "eurotunnel dog cost",
-   "eurotunnel dogs to uk"
+   "eurotunnel dogs to uk",
+   "eurotunnel dogs worming"
   ],
   "flying dog to uk": [
-   "flying dog to uk",
    "flying dog to uk from usa",
+   "flying dog to uk",
    "flying dog to uk from australia",
    "flying dog to uk from canada",
    "flying dogs to uk from aus",
    "flying dog uk to spain",
+   "flying pets to uk",
    "dog flight to uk",
    "fly dog uk to australia",
-   "fly dog uk to new zealand",
-   "fly dog uk to france"
+   "fly dog uk to new zealand"
   ],
   "approved routes pet travel uk": [],
   "dogs on eurostar": [
    "dogs on eurostar",
    "dogs on eurostar in car",
+   "dogs on eurostar to amsterdam",
    "dogs on eurostar to paris",
-   "can dogs on eurostar",
-   "sniffer dogs on eurostar",
-   "bringing dogs on eurostar",
-   "service dogs on eurostar",
-   "why no dogs on eurostar",
-   "can you travel on eurostar with a dog",
-   "why are dogs not allowed on eurostar"
+   "dogs on eurostar amsterdam to paris",
+   "dogs on eurostar to london",
+   "dogs allowed on eurostar",
+   "taking dogs on eurostar",
+   "small dogs on eurostar",
+   "can dogs on eurostar"
   ],
   "can you take dogs on eurostar": [
    "can you take dogs on eurostar",
-   "can you take dogs on eurostar london to paris",
    "can you take dogs on eurostar train",
+   "can you take dogs on eurostar london to paris",
    "can you take dogs on eurostar to paris",
    "can you take dogs on eurostar to amsterdam",
    "can you take dogs on eurostar from uk",
@@ -1099,687 +1069,39 @@
   ],
   "dog passport uk": [
    "dog passport uk",
-   "dog passport uk to france",
    "dog passport uk price",
-   "dog passport uk to spain",
    "dog passport uk to ireland",
+   "dog passport uk to spain",
+   "dog passport uk to france",
    "dog passport uk to france cost",
-   "dog passport uk to usa",
    "dog passport uk to europe",
-   "dog passport uk to italy",
-   "dog passport uk how long does it last"
+   "dog passport uk to usa",
+   "dog passport uk to northern ireland",
+   "dog passport uk to poland"
   ],
   "pet passport cost": [
-   "pet passport cost",
    "pet passport cost uk",
-   "pet passport cost philippines",
    "pet passport cost in india",
    "pet passport cost ireland",
    "pet passport cost netherlands",
    "pet passport cost france",
+   "pet passport cost philippines",
    "pet passport cost usa",
    "pet.passport costa rica",
-   "pet passport cost greece"
+   "pet passport cost greece",
+   "pet passport cost spain"
   ],
   "animal health certificate cost": [
    "animal health certificate cost",
    "animal health certificate cost vets4pets",
    "animal health certificate cost near me",
    "animal health certificate cost uk",
-   "animal health certificate cost pets at home",
    "animal health certificate cost medivet",
-   "animal health certificate cost vets for pets",
+   "animal health certificate cost pets at home",
    "animal health certificate cost london",
+   "animal health certificate cost vets for pets",
    "animal health certificate cost scotland",
    "animal health certificate cost manchester"
   ]
- },
- "aggiunte_il": {
-  "dogs on eurostar": "2026-11-18",
-  "can you take dogs on eurostar": "2026-11-18",
-  "dog passport uk": "2026-11-18",
-  "pet passport cost": "2026-11-18",
-  "animal health certificate cost": "2026-11-18"
- },
- "volumi": {
-  "_nota": "Volume medio mensile di Google Ads (api.seodata.dev /v1/keyword), letto il 18/11/2026 per il giro dei titoli della sezione. Chiave: 'frase [paese]'.",
-  "misurato_il": "2026-11-18",
-  "frasi": {
-   "animal health certificate [gb]": {
-    "paese": "gb",
-    "volume": 3600,
-    "cpc": 3.62
-   },
-   "animal health certificate cost [gb]": {
-    "paese": "gb",
-    "volume": 720,
-    "cpc": 2.74
-   },
-   "ahc cost [gb]": {
-    "paese": "gb",
-    "volume": 90,
-    "cpc": 3.08
-   },
-   "how much is an animal health certificate [gb]": {
-    "paese": "gb",
-    "volume": 210,
-    "cpc": 1.97
-   },
-   "ahc for dogs [gb]": {
-    "paese": "gb",
-    "volume": 70,
-    "cpc": 3.5
-   },
-   "taking dog abroad [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to europe [gb]": {
-    "paese": "gb",
-    "volume": 390,
-    "cpc": 2.03
-   },
-   "taking a dog to europe from uk [gb]": {
-    "paese": "gb",
-    "volume": 590,
-    "cpc": 0.94
-   },
-   "pet travel to europe [gb]": {
-    "paese": "gb",
-    "volume": 210,
-    "cpc": 3.14
-   },
-   "pet passport [gb]": {
-    "paese": "gb",
-    "volume": 6600,
-    "cpc": 2.26
-   },
-   "pet passport uk [gb]": {
-    "paese": "gb",
-    "volume": 4400,
-    "cpc": 2.14
-   },
-   "dog passport [gb]": {
-    "paese": "gb",
-    "volume": 6600,
-    "cpc": 1.31
-   },
-   "dog passport uk [gb]": {
-    "paese": "gb",
-    "volume": 2900,
-    "cpc": 1.48
-   },
-   "pet passport uk cost [gb]": {
-    "paese": "gb",
-    "volume": 260,
-    "cpc": 1.05
-   },
-   "pet passport cost [gb]": {
-    "paese": "gb",
-    "volume": 590,
-    "cpc": 0.95
-   },
-   "dog passport cost [gb]": {
-    "paese": "gb",
-    "volume": 880,
-    "cpc": 0.95
-   },
-   "uk pet passport 2027 [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "how to get a pet passport [gb]": {
-    "paese": "gb",
-    "volume": 590,
-    "cpc": 0.79
-   },
-   "new pet passport rules [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "can you take dogs on eurostar [gb]": {
-    "paese": "gb",
-    "volume": 1000,
-    "cpc": 2.4
-   },
-   "eurotunnel dogs [gb]": {
-    "paese": "gb",
-    "volume": 480,
-    "cpc": 0
-   },
-   "eurotunnel with dog [gb]": {
-    "paese": "gb",
-    "volume": 480,
-    "cpc": 0.95
-   },
-   "le shuttle dogs [gb]": {
-    "paese": "gb",
-    "volume": 70,
-    "cpc": 0
-   },
-   "dog friendly ferries [gb]": {
-    "paese": "gb",
-    "volume": 90,
-    "cpc": 1.23
-   },
-   "ferry with dog to france [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "dog friendly ferries to france [gb]": {
-    "paese": "gb",
-    "volume": 110,
-    "cpc": 1.95
-   },
-   "bringing a dog to the uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "bringing dog back to uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "flying dog to uk [gb]": {
-    "paese": "gb",
-    "volume": 210,
-    "cpc": 1.48
-   },
-   "how long after rabies vaccine can dog travel [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "tapeworm treatment for dogs [gb]": {
-    "paese": "gb",
-    "volume": 720,
-    "cpc": 1.29
-   },
-   "pet travel calculator [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "rabies vaccination for dogs [gb]": {
-    "paese": "gb",
-    "volume": 1900,
-    "cpc": 2.12
-   },
-   "flying with a dog to usa from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to austria [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to austria [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to austria from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to austria from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to belgium [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to belgium [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to belgium from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to belgium from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to bulgaria [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to bulgaria [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to bulgaria from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to bulgaria from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to croatia [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to croatia [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to croatia from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to croatia from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to cyprus [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to cyprus [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to cyprus from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to cyprus from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to czech republic [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to czech republic [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to czech republic from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to czech republic from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to denmark [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to denmark [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to denmark from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to denmark from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to finland [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to finland [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to finland from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to finland from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to france [gb]": {
-    "paese": "gb",
-    "volume": 2400,
-    "cpc": 1.59
-   },
-   "taking a dog to france [gb]": {
-    "paese": "gb",
-    "volume": 2900,
-    "cpc": 0.97
-   },
-   "taking dog to france from uk [gb]": {
-    "paese": "gb",
-    "volume": 260,
-    "cpc": 4.19
-   },
-   "taking a dog to france from uk [gb]": {
-    "paese": "gb",
-    "volume": 260,
-    "cpc": 4.19
-   },
-   "taking dog to germany [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to germany [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to germany from uk [gb]": {
-    "paese": "gb",
-    "volume": 50,
-    "cpc": 0.74
-   },
-   "taking a dog to germany from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to greece [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to greece [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to greece from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to greece from uk [gb]": {
-    "paese": "gb",
-    "volume": 30,
-    "cpc": 0.8
-   },
-   "taking dog to hungary [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to hungary [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to hungary from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to hungary from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to ireland [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to ireland [gb]": {
-    "paese": "gb",
-    "volume": 390,
-    "cpc": 0.7
-   },
-   "taking dog to ireland from uk [gb]": {
-    "paese": "gb",
-    "volume": 260,
-    "cpc": 3.19
-   },
-   "taking a dog to ireland from uk [gb]": {
-    "paese": "gb",
-    "volume": 210,
-    "cpc": 0.59
-   },
-   "taking dog to italy [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to italy [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to italy from uk [gb]": {
-    "paese": "gb",
-    "volume": 40,
-    "cpc": 0.94
-   },
-   "taking a dog to italy from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to lithuania [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to lithuania [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to lithuania from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to lithuania from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to malta [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to malta [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to malta from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to malta from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to netherlands [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to netherlands [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to netherlands from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to netherlands from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to norway [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to norway [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to norway from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to norway from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to poland [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to poland [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to poland from uk [gb]": {
-    "paese": "gb",
-    "volume": 30,
-    "cpc": 0.75
-   },
-   "taking a dog to poland from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to portugal [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to portugal [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to portugal from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to portugal from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to romania [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to romania [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to romania from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to romania from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to spain [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to spain [gb]": {
-    "paese": "gb",
-    "volume": 260,
-    "cpc": 0.76
-   },
-   "taking dog to spain from uk [gb]": {
-    "paese": "gb",
-    "volume": 110,
-    "cpc": 1.15
-   },
-   "taking a dog to spain from uk [gb]": {
-    "paese": "gb",
-    "volume": 110,
-    "cpc": 1.15
-   },
-   "taking dog to sweden [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to sweden [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking dog to sweden from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "taking a dog to sweden from uk [gb]": {
-    "paese": "gb",
-    "volume": 0,
-    "cpc": 0
-   },
-   "dogs on eurostar [gb]": {
-    "paese": "gb",
-    "volume": 1300,
-    "cpc": 0
-   }
-  }
  }
 }

@@ -1,6 +1,6 @@
 {
  "_nota": "Ricerche vere (autocompletamento di Google, client=firefox, hl=en, gl=us e gl=uk) sui pedaggi con l'auto a noleggio. Ogni domanda delle FAQ della sezione tolls-rental-car/ deve essere una di queste ricerche (campo 'query' in pedaggi_manuali.json). Riscritto da raccolta/pedaggi.py --domanda (tutte) o --domanda-nuove (solo le ricerche non ancora lette, aggiunte; data in 'aggiunte_il').",
- "letto_il": "2026-10-30",
+ "letto_il": "2026-12-18",
  "modelli": [
   "{p} tolls rental car",
   "{p} tolls hire car",
@@ -63,28 +63,28 @@
     ],
     "portugal vignette rental car": [],
     "how to pay tolls in portugal": [
-     "how to pay tolls in portugal",
      "how to pay tolls in portugal with a rental car",
+     "how to pay tolls in portugal",
      "how to pay tolls in portugal online",
      "how to pay tolls in portugal rental car online",
      "how to pay tolls in portugal rental car sixt",
      "how to pay toll roads in portugal",
      "how to pay electronic tolls in portugal",
-     "how to pay highway tolls in portugal",
      "how to pay motorway tolls in portugal",
-     "how to pay missed tolls in portugal"
+     "how to pay missed tolls in portugal",
+     "how to pay motorway tolls in portugal online"
     ],
     "portugal tolls": [
      "portugal tolls",
      "portugal tolls website",
-     "portugal tolls rental car",
      "portugal tolls pay after",
-     "portugal tolls online",
      "portugal tolls pay online",
-     "portugal tolls map",
      "portugal tolls registration",
-     "portugal tolls how to pay",
-     "portugal tolls cost"
+     "portugal tolls rental car",
+     "portugal tolls online",
+     "portugal tolls foreign cars",
+     "portugal tolls official website",
+     "toll roads in portugal"
     ]
    },
    "uk": {
@@ -133,21 +133,21 @@
      "how to pay tolls in portugal rental car sixt",
      "how to pay toll roads in portugal",
      "how to pay electronic tolls in portugal",
-     "how to pay highway tolls in portugal",
      "how to pay motorway tolls in portugal",
-     "how to pay missed tolls in portugal"
+     "how to pay missed tolls in portugal",
+     "how to pay motorway tolls in portugal online"
     ],
     "portugal tolls": [
      "portugal tolls",
-     "portugal tolls pay after",
+     "portugal tolls pay online",
      "portugal tolls website",
+     "portugal tolls registration",
+     "portugal tolls pay after",
      "portugal tolls rental car",
      "portugal tolls online",
-     "portugal tolls pay online",
-     "portugal tolls map",
-     "portugal tolls registration",
-     "portugal tolls how to pay",
-     "portugal tolls cost"
+     "portugal tolls foreign cars",
+     "portugal tolls official website",
+     "toll roads in portugal"
     ]
    }
   },
@@ -187,26 +187,26 @@
     "how to pay tolls in ireland": [
      "how to pay tolls in ireland",
      "how to pay tolls in ireland with rental car",
-     "how to pay tolls in ireland online",
      "how to pay tolls in ireland m50",
      "how to pay tolls in ireland m1",
      "how to pay toll roads in ireland",
      "how to pay motorway tolls in ireland",
      "how to pay highway tolls in ireland",
      "how to pay tolls in northern ireland",
-     "how to pay tolls in dublin ireland"
+     "how to pay tolls in dublin ireland",
+     "how do tourists pay tolls in ireland"
     ],
     "ireland tolls": [
      "ireland tolls",
-     "ireland tolls pay",
      "ireland tolls rental car",
+     "ireland tolls pay",
      "ireland tolls map",
      "ireland tolls cost",
      "ireland tolls pay online",
      "ireland tolls credit card",
-     "ireland tolls payment",
-     "ireland tolls card",
-     "ireland tolls tag"
+     "ireland tolls price",
+     "tolls ireland contact number",
+     "irish tolls fees"
     ]
    },
    "uk": {
@@ -244,14 +244,14 @@
     "how to pay tolls in ireland": [
      "how to pay tolls in ireland",
      "how to pay tolls in ireland with rental car",
-     "how to pay tolls in ireland online",
      "how to pay tolls in ireland m50",
      "how to pay tolls in ireland m1",
      "how to pay toll roads in ireland",
      "how to pay motorway tolls in ireland",
      "how to pay highway tolls in ireland",
      "how to pay tolls in northern ireland",
-     "how to pay tolls in dublin ireland"
+     "how to pay tolls in dublin ireland",
+     "how do tourists pay tolls in ireland"
     ],
     "ireland tolls": [
      "ireland tolls",
@@ -261,9 +261,9 @@
      "ireland tolls cost",
      "ireland tolls pay online",
      "ireland tolls credit card",
-     "ireland tolls payment",
-     "ireland tolls card",
-     "ireland tolls tag"
+     "ireland tolls price",
+     "tolls ireland contact number",
+     "irish tolls fees"
     ]
    }
   },
@@ -272,20 +272,19 @@
     "norway tolls rental car": [
      "norway tolls rental car",
      "norway road tolls rental car",
-     "norway toll roads cost",
      "how much are tolls in norway",
      "do rental car companies pay for tolls",
      "road tolls in norway"
     ],
     "norway tolls hire car": [
      "norway tolls rental car",
-     "norway toll roads hire car",
-     "norway toll roads cost",
+     "norway road tolls rental car",
      "how much are tolls in norway",
      "hiring a car in norway",
      "does hertz charge for tolls"
     ],
     "tolls in norway rental car": [
+     "tolls in norway rental car",
      "toll roads norway rental car",
      "how to pay tolls in norway rental car",
      "how much are tolls in norway",
@@ -296,7 +295,6 @@
     ],
     "norway toll roads rental car": [
      "norway toll roads rental car",
-     "norway toll roads cost",
      "road tolls in norway",
      "how much are tolls in norway",
      "do rental car companies pay for tolls"
@@ -309,18 +307,17 @@
      "how to pay toll roads in norway",
      "how to pay highway tolls in norway",
      "how to pay tolls and ferries in norway",
-     "how are.tolls.paid in norway",
+     "how are tolls paid in norway",
      "how much are tolls in norway",
-     "toll roads in norway",
-     "norway toll roads cost"
+     "toll roads in norway"
     ],
     "norway tolls": [
      "norway tolls",
-     "norway tolls rental car",
-     "norway tolls map",
-     "norway tolls app",
-     "norway tolls calculator",
      "norway tolls how to pay",
+     "norway tolls calculator",
+     "norway tolls map",
+     "norway tolls rental car",
+     "norway tolls app",
      "norway tolls price",
      "norway tolls and ferries",
      "norway tolls payment",
@@ -331,21 +328,19 @@
     "norway tolls rental car": [
      "norway tolls rental car",
      "norway road tolls rental car",
-     "norway toll roads cost",
      "how much are tolls in norway",
      "do rental car companies pay for tolls",
      "road tolls in norway"
     ],
     "norway tolls hire car": [
      "norway tolls rental car",
-     "norway toll roads hire car",
      "norway road tolls rental car",
-     "norway toll roads cost",
      "how much are tolls in norway",
      "hiring a car in norway",
      "does hertz charge for tolls"
     ],
     "tolls in norway rental car": [
+     "tolls in norway rental car",
      "toll roads norway rental car",
      "how to pay tolls in norway rental car",
      "how much are tolls in norway",
@@ -356,7 +351,6 @@
     ],
     "norway toll roads rental car": [
      "norway toll roads rental car",
-     "norway toll roads cost",
      "road tolls in norway",
      "how much are tolls in norway",
      "do rental car companies pay for tolls"
@@ -369,18 +363,17 @@
      "how to pay toll roads in norway",
      "how to pay highway tolls in norway",
      "how to pay tolls and ferries in norway",
-     "how are.tolls.paid in norway",
+     "how are tolls paid in norway",
      "how much are tolls in norway",
-     "toll roads in norway",
-     "norway toll roads cost"
+     "toll roads in norway"
     ],
     "norway tolls": [
      "norway tolls",
-     "norway tolls rental car",
-     "norway tolls map",
-     "norway tolls app",
-     "norway tolls calculator",
      "norway tolls how to pay",
+     "norway tolls calculator",
+     "norway tolls map",
+     "norway tolls rental car",
+     "norway tolls app",
      "norway tolls price",
      "norway tolls and ferries",
      "norway tolls payment",
@@ -400,21 +393,23 @@
     "italy tolls hire car": [
      "italy tolls rental car",
      "italy toll roads rental car",
+     "hire car italy tolls",
      "how to pay tolls in italy with rental car",
      "are there toll roads in italy",
-     "do you italy car hire contact number",
      "do you italy car hire",
      "how much does it cost to rent a car in italy"
     ],
     "tolls in italy rental car": [
      "tolls in italy rental car",
+     "paying tolls in italy rental car",
+     "toll roads in italy with rental car",
      "how to pay tolls in italy with rental car online",
      "how to pay tolls in italy with rental car without",
+     "how do tolls work in italy with rental cars",
      "how do you pay tolls in italy with a rental car",
      "how do i pay tolls in italy with a rental car",
      "are there toll roads in italy",
-     "how much are tolls in italy",
-     "how do you pay for toll roads in italy"
+     "how much are tolls in italy"
     ],
     "italy toll roads rental car": [
      "italy toll roads rental car",
@@ -431,22 +426,22 @@
      "how to pay tolls in italy online",
      "how to pay tolls in italy with credit card",
      "how to pay tolls in italy without telepass",
-     "how to pay tolls in italy highway",
      "how to pay tolls in italy with rental car without",
+     "how to pay tolls in italy highway",
      "how to pay tolls in italy as a tourist",
      "how to pay tolls in italy roads"
     ],
     "italy tolls": [
      "italy tolls",
-     "italy tolls rental car",
-     "italy tolls calculator",
      "italy tolls how to pay",
-     "italy tolls price",
-     "italy tolls payment",
+     "italy tolls rental car",
      "italy tolls pay by card",
+     "italy tolls price",
      "italy tolls telepass",
+     "italy tolls payment",
+     "italy tolls map",
      "italy tolls explained",
-     "how much are tolls in italy"
+     "italy tolls pay online"
     ]
    },
    "uk": {
@@ -460,9 +455,9 @@
     "italy tolls hire car": [
      "italy tolls rental car",
      "italy toll roads rental car",
+     "hire car italy tolls",
      "how to pay tolls in italy with rental car",
      "are there toll roads in italy",
-     "do you italy car hire contact number",
      "do you italy car hire",
      "how much does it cost to rent a car in italy"
     ],
@@ -474,9 +469,9 @@
      "how to pay tolls in italy with rental car without",
      "how do tolls work in italy with rental cars",
      "how do you pay tolls in italy with a rental car",
+     "how do i pay tolls in italy with a rental car",
      "are there toll roads in italy",
-     "how much are tolls in italy",
-     "how do you pay for toll roads in italy"
+     "how much are tolls in italy"
     ],
     "italy toll roads rental car": [
      "italy toll roads rental car",
@@ -493,22 +488,22 @@
      "how to pay tolls in italy online",
      "how to pay tolls in italy with credit card",
      "how to pay tolls in italy without telepass",
-     "how to pay tolls in italy highway",
      "how to pay tolls in italy with rental car without",
+     "how to pay tolls in italy highway",
      "how to pay tolls in italy as a tourist",
      "how to pay tolls in italy roads"
     ],
     "italy tolls": [
      "italy tolls",
-     "italy tolls calculator",
-     "italy tolls rental car",
      "italy tolls how to pay",
-     "italy tolls price",
-     "italy tolls payment",
+     "italy tolls rental car",
      "italy tolls pay by card",
+     "italy tolls price",
      "italy tolls telepass",
+     "italy tolls payment",
+     "italy tolls map",
      "italy tolls explained",
-     "how much are tolls in italy"
+     "italy tolls pay online"
     ]
    }
   },
@@ -536,6 +531,7 @@
      "paying tolls in france rental car",
      "how do tolls work in france rental car",
      "how to pay tolls in france with rental car online",
+     "how do you pay tolls in france with rental car",
      "are there tolls in france",
      "toll roads in france",
      "how to use tolls in france",
@@ -551,28 +547,28 @@
     ],
     "france vignette rental car": [],
     "how to pay tolls in france": [
-     "how to pay tolls in france with rental car",
      "how to pay tolls in france",
-     "how to pay tolls in france online",
+     "how to pay tolls in france with rental car",
      "how to pay tolls in france and spain",
      "how to pay tolls in france and italy",
      "how to pay tolls in france with rental car online",
      "how to pay tolls in france as a tourist",
      "how to pay tolls in france and belgium",
      "how to pay tolls in france a13",
-     "how to pay toll roads in france"
+     "how to pay toll roads in france",
+     "how to pay motorway tolls in france"
     ],
     "france tolls": [
      "france tolls",
      "france tolls rental car",
-     "france tolls calculator",
      "france tolls how to pay",
-     "france tolls cost",
-     "france tolls pay online",
+     "france tolls calculator",
      "france tolls map",
-     "france tolls payment",
-     "france tolls motorway",
-     "france tolls tag"
+     "france tolls pay online",
+     "france tolls tag",
+     "france tolls price",
+     "france tolls online",
+     "france tolls payment"
     ]
    },
    "uk": {
@@ -598,6 +594,7 @@
      "paying tolls in france rental car",
      "how do tolls work in france rental car",
      "how to pay tolls in france with rental car online",
+     "how do you pay tolls in france with rental car",
      "are there tolls in france",
      "toll roads in france",
      "how to use tolls in france",
@@ -615,26 +612,26 @@
     "how to pay tolls in france": [
      "how to pay tolls in france",
      "how to pay tolls in france with rental car",
-     "how to pay tolls in france online",
      "how to pay tolls in france and spain",
      "how to pay tolls in france and italy",
      "how to pay tolls in france with rental car online",
      "how to pay tolls in france as a tourist",
      "how to pay tolls in france and belgium",
      "how to pay tolls in france a13",
-     "how to pay toll roads in france"
+     "how to pay toll roads in france",
+     "how to pay motorway tolls in france"
     ],
     "france tolls": [
      "france tolls",
-     "france tolls calculator",
      "france tolls how to pay",
-     "france tolls cost",
-     "france tolls pay online",
+     "france tolls calculator",
      "france tolls rental car",
      "france tolls map",
-     "france tolls payment",
-     "france tolls motorway",
-     "france tolls tag"
+     "france tolls pay online",
+     "france tolls tag",
+     "france tolls price",
+     "france tolls online",
+     "france tolls payment"
     ]
    }
   },
@@ -645,7 +642,6 @@
      "spain toll roads rental car",
      "are there toll roads in spain",
      "spanish car rental companies",
-     "are toll roads in spain free",
      "tolls in france rental car",
      "how much to rent a car in spain"
     ],
@@ -653,8 +649,7 @@
      "spain tolls rental car",
      "spain toll roads rental car",
      "are there toll roads in spain",
-     "can you hire a car in france and drive to spain",
-     "can you drive a spanish hire car into gibraltar"
+     "can you hire a car in france and drive to spain"
     ],
     "tolls in spain rental car": [
      "tolls in spain rental car",
@@ -662,40 +657,37 @@
      "how do tolls work in spain with rental cars",
      "are there toll roads in spain",
      "tolls in france rental car",
-     "can you take tolls in a rental car",
-     "are toll roads in spain free"
+     "can you take tolls in a rental car"
     ],
     "spain toll roads rental car": [
      "spain toll roads rental car",
      "are there toll roads in spain",
-     "are toll roads in spain free",
-     "are there still toll roads in spain",
      "how much are toll roads in spain"
     ],
     "spain vignette rental car": [],
     "how to pay tolls in spain": [
-     "how to pay tolls in spain",
      "how to pay tolls in spain with a rental car",
      "how to pay tolls in spain online",
      "how to pay toll roads in spain",
      "how to pay highway tolls in spain",
      "how to pay motorway tolls in spain",
+     "how to pay car tolls in spain",
      "how to pay tolls in france and spain",
+     "how do you pay tolls in spain",
      "how to pay tolls on ap7 spain",
-     "how are tolls paid in spain",
-     "how to pay road.tolls.in france and spain"
+     "how are tolls paid in spain"
     ],
     "spain tolls": [
      "spain tolls",
-     "spain tolls map",
      "spain tolls how to pay",
+     "spain tolls map",
      "spain tolls calculator",
      "spain tolls rental car",
      "spain tolls price",
+     "spanish tolls",
      "spain highway tolls",
      "spain road tolls",
-     "spain motorway tolls",
-     "ap7 spain tolls"
+     "spain motorway tolls"
     ]
    },
    "uk": {
@@ -704,7 +696,6 @@
      "spain toll roads rental car",
      "are there toll roads in spain",
      "spanish car rental companies",
-     "are toll roads in spain free",
      "tolls in france rental car",
      "how much to rent a car in spain"
     ],
@@ -712,8 +703,7 @@
      "spain tolls rental car",
      "spain toll roads rental car",
      "are there toll roads in spain",
-     "can you hire a car in france and drive to spain",
-     "can you drive a spanish hire car into gibraltar"
+     "can you hire a car in france and drive to spain"
     ],
     "tolls in spain rental car": [
      "tolls in spain rental car",
@@ -721,40 +711,37 @@
      "how do tolls work in spain with rental cars",
      "are there toll roads in spain",
      "tolls in france rental car",
-     "can you take tolls in a rental car",
-     "are toll roads in spain free"
+     "can you take tolls in a rental car"
     ],
     "spain toll roads rental car": [
      "spain toll roads rental car",
      "are there toll roads in spain",
-     "are toll roads in spain free",
-     "are there still toll roads in spain",
      "how much are toll roads in spain"
     ],
     "spain vignette rental car": [],
     "how to pay tolls in spain": [
-     "how to pay tolls in spain",
      "how to pay tolls in spain with a rental car",
      "how to pay tolls in spain online",
      "how to pay toll roads in spain",
      "how to pay highway tolls in spain",
      "how to pay motorway tolls in spain",
+     "how to pay car tolls in spain",
      "how to pay tolls in france and spain",
+     "how do you pay tolls in spain",
      "how to pay tolls on ap7 spain",
-     "how are tolls paid in spain",
-     "how to pay road.tolls.in france and spain"
+     "how are tolls paid in spain"
     ],
     "spain tolls": [
      "spain tolls",
-     "spain tolls map",
      "spain tolls how to pay",
+     "spain tolls map",
      "spain tolls calculator",
      "spain tolls rental car",
      "spain tolls price",
+     "spanish tolls",
      "spain highway tolls",
      "spain road tolls",
-     "spain motorway tolls",
-     "ap7 spain tolls"
+     "spain motorway tolls"
     ]
    }
   },
@@ -767,7 +754,6 @@
      "austria highway toll rental car",
      "austria digital vignette rental car",
      "are there toll roads in austria",
-     "how much is it to rent a car in austria",
      "renting a car in austria",
      "do rental car companies pay for tolls",
      "does hertz charge for tolls"
@@ -775,10 +761,8 @@
     "austria tolls hire car": [
      "austria tolls rental car",
      "austria vignette hire car",
-     "austria vignette rental car",
      "toll roads austria rental car",
      "are there toll roads in austria",
-     "how much is it to rent a car in austria",
      "how to pay tolls in austria",
      "renting a car in austria",
      "does hertz charge for tolls"
@@ -788,13 +772,13 @@
      "toll roads austria rental car",
      "how to pay tolls in austria rental car",
      "are there toll roads in austria",
-     "how much is it to rent a car in austria",
      "renting a car in austria",
      "tolls in france rental car",
      "how do i pay tolls with a rental car"
     ],
     "austria toll roads rental car": [
      "austria highway toll rental car",
+     "toll roads austria rental car",
      "are there toll roads in austria",
      "do rental car companies pay for tolls",
      "toll roads with a rental car",
@@ -804,7 +788,6 @@
      "austria vignette rental car",
      "austria digital vignette rental car",
      "renting a car in austria",
-     "how much is it to rent a car in austria",
      "do you need a vignette for austria",
      "austria vignette price"
     ],
@@ -815,22 +798,22 @@
      "how to pay toll roads in austria",
      "how to pay highway tolls in austria",
      "how to pay motorway tolls in austria",
+     "how to pay tolls in germany and austria",
      "how are tolls paid in austria",
-     "how to pay austrian toll roads",
-     "are there toll roads in austria",
-     "tolls in austria motorways"
+     "how to pay austrian tolls",
+     "how to pay austrian toll roads"
     ],
     "austria tolls": [
      "austria tolls",
-     "austria tolls rental car",
-     "austria tolls map",
      "austria tolls how to pay",
+     "austria tolls map",
+     "austria tolls rental car",
      "austria tolls cost",
      "austria tolls online",
+     "austria tolls price",
      "austria tolls road",
      "austria tolls reddit",
-     "austria tolls highway",
-     "tolls austria motorways"
+     "austria tolls highway"
     ]
    },
    "uk": {
@@ -841,7 +824,6 @@
      "austria highway toll rental car",
      "austria digital vignette rental car",
      "are there toll roads in austria",
-     "how much is it to rent a car in austria",
      "renting a car in austria",
      "do rental car companies pay for tolls",
      "does hertz charge for tolls"
@@ -849,10 +831,8 @@
     "austria tolls hire car": [
      "austria tolls rental car",
      "austria vignette hire car",
-     "austria vignette rental car",
      "toll roads austria rental car",
      "are there toll roads in austria",
-     "how much is it to rent a car in austria",
      "how to pay tolls in austria",
      "renting a car in austria",
      "does hertz charge for tolls"
@@ -862,13 +842,13 @@
      "toll roads austria rental car",
      "how to pay tolls in austria rental car",
      "are there toll roads in austria",
-     "how much is it to rent a car in austria",
      "renting a car in austria",
      "tolls in france rental car",
      "how do i pay tolls with a rental car"
     ],
     "austria toll roads rental car": [
      "austria highway toll rental car",
+     "toll roads austria rental car",
      "are there toll roads in austria",
      "do rental car companies pay for tolls",
      "toll roads with a rental car",
@@ -878,33 +858,32 @@
      "austria vignette rental car",
      "austria digital vignette rental car",
      "renting a car in austria",
-     "how much is it to rent a car in austria",
      "do you need a vignette for austria",
      "austria vignette price"
     ],
     "how to pay tolls in austria": [
      "how to pay tolls in austria",
-     "how to pay tolls in austria with rental car",
+     "how to pay tolls in austria rental car",
      "how to pay tolls in austria online",
      "how to pay toll roads in austria",
      "how to pay highway tolls in austria",
      "how to pay motorway tolls in austria",
-     "how do i pay tolls in austria",
+     "how to pay tolls in germany and austria",
      "how are tolls paid in austria",
-     "how to pay austrian toll roads",
-     "are there toll roads in austria"
+     "how to pay austrian tolls",
+     "how to pay austrian toll roads"
     ],
     "austria tolls": [
      "austria tolls",
-     "austria tolls map",
-     "austria tolls cost",
-     "austria tolls rental car",
      "austria tolls how to pay",
+     "austria tolls map",
+     "austria tolls rental car",
+     "austria tolls cost",
      "austria tolls online",
+     "austria tolls price",
      "austria tolls road",
      "austria tolls reddit",
-     "austria tolls highway",
-     "tolls austria motorways"
+     "austria tolls highway"
     ]
    }
   },
@@ -913,6 +892,7 @@
     "switzerland tolls rental car": [
      "switzerland tolls rental car",
      "switzerland vignette rental car",
+     "switzerland toll roads rental car",
      "switzerland toll pass rental car",
      "are there toll roads in switzerland",
      "toll roads in switzerland cost",
@@ -922,6 +902,7 @@
     ],
     "switzerland tolls hire car": [
      "switzerland tolls rental car",
+     "switzerland toll roads rental car",
      "switzerland vignette rental car",
      "do you pay tolls in switzerland",
      "are there toll roads in switzerland",
@@ -943,6 +924,7 @@
     ],
     "switzerland toll roads rental car": [
      "switzerland toll roads rental car",
+     "swiss toll roads rental car",
      "are there toll roads in switzerland",
      "toll roads in switzerland cost",
      "how do toll roads work in switzerland",
@@ -950,12 +932,12 @@
     ],
     "switzerland vignette rental car": [
      "switzerland vignette rental car",
+     "swiss vignette rental car",
      "swiss motorway vignette rental car",
      "e vignette switzerland rental car",
      "driving in switzerland vignette rental car",
      "driving in switzerland vignette cost",
      "can i drive in switzerland without a vignette",
-     "driving rental car from germany to switzerland",
      "can i rent a car in italy and drive to switzerland"
     ],
     "how to pay tolls in switzerland": [
@@ -987,6 +969,7 @@
     "switzerland tolls rental car": [
      "switzerland tolls rental car",
      "switzerland vignette rental car",
+     "switzerland toll roads rental car",
      "switzerland toll pass rental car",
      "are there toll roads in switzerland",
      "toll roads in switzerland cost",
@@ -996,6 +979,7 @@
     ],
     "switzerland tolls hire car": [
      "switzerland tolls rental car",
+     "switzerland toll roads rental car",
      "switzerland vignette rental car",
      "do you pay tolls in switzerland",
      "are there toll roads in switzerland",
@@ -1017,6 +1001,7 @@
     ],
     "switzerland toll roads rental car": [
      "switzerland toll roads rental car",
+     "swiss toll roads rental car",
      "are there toll roads in switzerland",
      "toll roads in switzerland cost",
      "how do toll roads work in switzerland",
@@ -1024,17 +1009,17 @@
     ],
     "switzerland vignette rental car": [
      "switzerland vignette rental car",
+     "swiss vignette rental car",
      "swiss motorway vignette rental car",
      "e vignette switzerland rental car",
      "driving in switzerland vignette rental car",
      "driving in switzerland vignette cost",
      "can i drive in switzerland without a vignette",
-     "driving rental car from germany to switzerland",
      "can i rent a car in italy and drive to switzerland"
     ],
     "how to pay tolls in switzerland": [
-     "how to pay tolls in switzerland with rental car",
      "how to pay tolls in switzerland",
+     "how to pay tolls in switzerland with rental car",
      "how to pay vignette in switzerland",
      "how to pay highway tolls in switzerland",
      "how do tourists pay tolls in switzerland",
@@ -1087,7 +1072,6 @@
      "slovenia toll roads rental car",
      "using toll roads in a rental car",
      "toll roads with a rental car",
-     "driving rental car from italy to slovenia",
      "do rental cars pay for tolls"
     ],
     "slovenia vignette rental car": [
@@ -1095,7 +1079,6 @@
      "slovenia e vignette rental car",
      "do you need a vignette for slovenia",
      "slovenia vignette price",
-     "driving rental car from italy to slovenia",
      "renting a car in slovenia"
     ],
     "how to pay tolls in slovenia": [
@@ -1112,13 +1095,13 @@
      "slovenia tolls",
      "slovenia tolls rental car",
      "slovenia tolls map",
-     "slovenia tolls payment",
-     "slovenia tolls or vignette",
+     "slovenia vignette tolls",
      "slovenia tolls price",
      "slovenia road tolls",
      "slovenia motorway tolls",
      "slovenia highway tolls",
-     "slovenia road tolls map"
+     "slovenia road tolls map",
+     "slovenia driving tolls"
     ]
    },
    "uk": {
@@ -1149,7 +1132,6 @@
      "slovenia toll roads rental car",
      "using toll roads in a rental car",
      "toll roads with a rental car",
-     "driving rental car from italy to slovenia",
      "do rental cars pay for tolls"
     ],
     "slovenia vignette rental car": [
@@ -1157,7 +1139,6 @@
      "slovenia e vignette rental car",
      "do you need a vignette for slovenia",
      "slovenia vignette price",
-     "driving rental car from italy to slovenia",
      "renting a car in slovenia"
     ],
     "how to pay tolls in slovenia": [
@@ -1174,13 +1155,13 @@
      "slovenia tolls",
      "slovenia tolls rental car",
      "slovenia tolls map",
-     "slovenia tolls payment",
-     "slovenia tolls or vignette",
+     "slovenia vignette tolls",
      "slovenia tolls price",
      "slovenia road tolls",
      "slovenia motorway tolls",
      "slovenia highway tolls",
-     "slovenia road tolls map"
+     "slovenia road tolls map",
+     "slovenia driving tolls"
     ]
    }
   },
@@ -1189,7 +1170,6 @@
     "czech republic tolls rental car": [
      "how to pay tolls in czech republic rental car",
      "renting a car in czech republic",
-     "can you drive a rental car from germany to czech republic",
      "tolls in france rental car"
     ],
     "czech republic tolls hire car": [],
@@ -1197,8 +1177,7 @@
      "how to pay tolls in czech republic rental car",
      "toll roads in czech republic",
      "tolls in france rental car",
-     "renting a car in czech republic",
-     "can you drive a rental car from germany to czech republic"
+     "renting a car in czech republic"
     ],
     "czech republic toll roads rental car": [],
     "czech republic vignette rental car": [],
@@ -1229,7 +1208,6 @@
     "czech republic tolls rental car": [
      "how to pay tolls in czech republic rental car",
      "renting a car in czech republic",
-     "can you drive a rental car from germany to czech republic",
      "tolls in france rental car"
     ],
     "czech republic tolls hire car": [],
@@ -1237,8 +1215,7 @@
      "how to pay tolls in czech republic rental car",
      "toll roads in czech republic",
      "tolls in france rental car",
-     "renting a car in czech republic",
-     "can you drive a rental car from germany to czech republic"
+     "renting a car in czech republic"
     ],
     "czech republic toll roads rental car": [],
     "czech republic vignette rental car": [],
@@ -1281,11 +1258,12 @@
     "how to pay tolls in hungary": [
      "how to pay tolls in hungary",
      "how to pay toll roads in hungary",
-     "how to pay highway toll in hungary",
+     "how to pay highway tolls in hungary",
      "toll roads in hungary",
      "how do i pay for tolls online",
      "how to pay tolls online",
-     "hungary vignette price"
+     "hungary vignette price",
+     "how to pay tolls in morocco"
     ],
     "hungary tolls": [
      "hungary tolls",
@@ -1314,11 +1292,12 @@
     "how to pay tolls in hungary": [
      "how to pay tolls in hungary",
      "how to pay toll roads in hungary",
-     "how to pay highway toll in hungary",
+     "how to pay highway tolls in hungary",
      "toll roads in hungary",
      "how do i pay for tolls online",
      "how to pay tolls online",
-     "hungary vignette price"
+     "hungary vignette price",
+     "how to pay tolls in morocco"
     ],
     "hungary tolls": [
      "hungary tolls",
@@ -1341,7 +1320,6 @@
      "renting a car in croatia",
      "is it easy to rent a car in croatia",
      "croatia toll roads how to pay",
-     "cheap car rental in croatia",
      "do rental car companies pay for tolls"
     ],
     "croatia tolls hire car": [
@@ -1358,8 +1336,7 @@
      "is it easy to rent a car in croatia",
      "renting a car in croatia",
      "how much to rent a car in croatia",
-     "can you rent a car in croatia",
-     "cheap car rental in croatia"
+     "can you rent a car in croatia"
     ],
     "croatia toll roads rental car": [
      "toll road croatia rental car",
@@ -1372,25 +1349,22 @@
     "croatia vignette rental car": [],
     "how to pay tolls in croatia": [
      "how to pay tolls in croatia",
-     "how to pay tolls in croatia with rental car",
      "how to pay toll roads in croatia",
-     "how to pay highway tolls in croatia",
      "how to pay motorway tolls in croatia",
      "how are tolls paid in croatia",
-     "can you pay in euros in croatia",
      "croatia toll prices"
     ],
     "croatia tolls": [
      "croatia tolls",
      "croatia tolls rental car",
      "croatia tolls payment",
-     "croatia tolls calculator",
-     "croatia tolls price",
      "croatia tolls map",
      "croatia tolls how to pay",
+     "croatia tolls or vignette",
      "croatia tolls calculator online",
      "croatia tolls reddit",
-     "croatia tolls or vignette"
+     "croatia tolls online",
+     "croatia road tolls"
     ]
    },
    "uk": {
@@ -1399,7 +1373,6 @@
      "renting a car in croatia",
      "is it easy to rent a car in croatia",
      "croatia toll roads how to pay",
-     "cheap car rental in croatia",
      "do rental car companies pay for tolls"
     ],
     "croatia tolls hire car": [
@@ -1416,8 +1389,7 @@
      "is it easy to rent a car in croatia",
      "renting a car in croatia",
      "how much to rent a car in croatia",
-     "can you rent a car in croatia",
-     "cheap car rental in croatia"
+     "can you rent a car in croatia"
     ],
     "croatia toll roads rental car": [
      "toll road croatia rental car",
@@ -1430,25 +1402,22 @@
     "croatia vignette rental car": [],
     "how to pay tolls in croatia": [
      "how to pay tolls in croatia",
-     "how to pay tolls in croatia with rental car",
      "how to pay toll roads in croatia",
-     "how to pay highway tolls in croatia",
      "how to pay motorway tolls in croatia",
      "how are tolls paid in croatia",
-     "can you pay in euros in croatia",
      "croatia toll prices"
     ],
     "croatia tolls": [
      "croatia tolls",
      "croatia tolls payment",
-     "croatia tolls calculator",
-     "croatia tolls price",
-     "croatia tolls map",
      "croatia tolls rental car",
+     "croatia tolls map",
      "croatia tolls how to pay",
+     "croatia tolls or vignette",
      "croatia tolls calculator online",
      "croatia tolls reddit",
-     "croatia tolls or vignette"
+     "croatia tolls online",
+     "croatia road tolls"
     ]
    }
   },
@@ -1480,14 +1449,13 @@
     "greece toll roads rental car": [],
     "greece vignette rental car": [],
     "how to pay tolls in greece": [
-     "how to pay tolls in greece with rental car",
      "how to pay tolls in greece",
+     "how to pay tolls in greece with rental car",
      "how to pay toll roads in greece",
      "how to pay highway tolls in greece",
      "how are tolls paid in greece",
      "toll roads in greece",
      "how to pay european tolls",
-     "how to pay for toll roads in europe",
      "how to pay tolls in italy"
     ],
     "greece tolls": [
@@ -1497,10 +1465,10 @@
      "greece tolls price",
      "greece tolls calculator by car",
      "greece tolls rental car",
+     "greece tolls how to pay",
      "greece tolls tag",
      "greek tolls",
-     "greek tolls app",
-     "greece road tolls"
+     "greek tolls app"
     ]
    },
    "uk": {
@@ -1530,27 +1498,26 @@
     "greece toll roads rental car": [],
     "greece vignette rental car": [],
     "how to pay tolls in greece": [
-     "how to pay tolls in greece with rental car",
      "how to pay tolls in greece",
+     "how to pay tolls in greece with rental car",
      "how to pay toll roads in greece",
      "how to pay highway tolls in greece",
      "how are tolls paid in greece",
      "toll roads in greece",
      "how to pay european tolls",
-     "how to pay for toll roads in europe",
      "how to pay tolls in italy"
     ],
     "greece tolls": [
-     "greece tolls calculator",
      "greece tolls",
+     "greece tolls calculator",
      "greece tolls map",
      "greece tolls price",
      "greece tolls calculator by car",
      "greece tolls rental car",
+     "greece tolls how to pay",
      "greece tolls tag",
      "greek tolls",
-     "greek tolls app",
-     "greece road tolls"
+     "greek tolls app"
     ]
    }
   },
@@ -1561,8 +1528,7 @@
      "ireland m50 toll rental car",
      "dublin m50 toll rental car",
      "pay m50 toll rental car",
-     "where is the eflow toll on m50",
-     "how to pay m50 toll for uk car"
+     "where is the eflow toll on m50"
     ],
     "m50 toll hire car": [
      "m50 toll hire car",
@@ -1570,13 +1536,12 @@
      "ireland m50 toll rental car",
      "dublin m50 toll rental car",
      "pay m50 toll rental car",
-     "how to pay m50 toll for uk car",
      "do you have to pay m50 toll both ways",
      "m50 toll rules"
     ],
     "autopass rental car": [
-     "autopass rental car",
      "autopass rental car norway",
+     "autopass rental car",
      "autopass rent a car",
      "do avis rental cars have ez pass",
      "how much is held on a credit card for a rental car",
@@ -1592,18 +1557,16 @@
     ],
     "austria vignette hire car": [
      "austria vignette hire car",
-     "austria vignette rental car",
      "austria digital vignette rental car",
      "do you need a vignette for austria",
-     "austria vignette price",
-     "how much is it to rent a car in austria"
+     "austria vignette price"
     ],
     "swiss vignette rental car": [
      "swiss vignette rental car",
+     "switzerland vignette rental car",
      "swiss motorway vignette rental car",
      "swiss e vignette rental car",
      "swiss vignette cost",
-     "swiss road vignette cost",
      "what is a swiss vignette",
      "driving in switzerland vignette cost",
      "vignette swiss price"
@@ -1613,8 +1576,8 @@
      "croatia toll roads",
      "croatia toll roads how to pay",
      "croatia toll roads map",
-     "croatia toll road payment",
      "croatia toll road calculator",
+     "croatia toll road payment",
      "croatia toll roads vignette",
      "croatia toll roads price",
      "croatia digital toll system",
@@ -1623,7 +1586,6 @@
     "croatia new toll system": [
      "croatia new toll system",
      "cost of toll bridges in denmark",
-     "new toll fee",
      "croatia toll prices"
     ],
     "croatia tolls 2027": []
@@ -1634,19 +1596,19 @@
      "ireland m50 toll rental car",
      "dublin m50 toll rental car",
      "pay m50 toll rental car",
-     "where is the eflow toll on m50",
-     "how to pay m50 toll for uk car"
+     "where is the eflow toll on m50"
     ],
     "m50 toll hire car": [
      "m50 toll hire car",
      "m50 toll rental car",
      "ireland m50 toll rental car",
      "dublin m50 toll rental car",
-     "how to pay m50 toll for uk car",
+     "pay m50 toll rental car",
      "do you have to pay m50 toll both ways",
      "m50 toll rules"
     ],
     "autopass rental car": [
+     "autopass rental car norway",
      "autopass rental car",
      "autopass rent a car",
      "do avis rental cars have ez pass",
@@ -1663,18 +1625,16 @@
     ],
     "austria vignette hire car": [
      "austria vignette hire car",
-     "austria vignette rental car",
      "austria digital vignette rental car",
      "do you need a vignette for austria",
-     "austria vignette price",
-     "how much is it to rent a car in austria"
+     "austria vignette price"
     ],
     "swiss vignette rental car": [
      "swiss vignette rental car",
+     "switzerland vignette rental car",
      "swiss motorway vignette rental car",
      "swiss e vignette rental car",
      "swiss vignette cost",
-     "swiss road vignette cost",
      "what is a swiss vignette",
      "driving in switzerland vignette cost",
      "vignette swiss price"
@@ -1684,8 +1644,8 @@
      "croatia toll roads",
      "croatia toll roads how to pay",
      "croatia toll roads map",
-     "croatia toll road payment",
      "croatia toll road calculator",
+     "croatia toll road payment",
      "croatia toll roads vignette",
      "croatia toll roads price",
      "croatia digital toll system",
@@ -1694,12 +1654,10 @@
     "croatia new toll system": [
      "croatia new toll system",
      "cost of toll bridges in denmark",
-     "new toll fee",
      "croatia toll prices"
     ],
     "croatia tolls 2027": []
    }
   }
- },
- "aggiunte_il": "2026-10-31"
+ }
 }
