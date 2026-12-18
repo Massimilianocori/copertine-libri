@@ -31,7 +31,8 @@ import genera_en as EN
 DATI = Path(__file__).resolve().parent / "dati"
 LING = json.loads((DATI / "lingue.json").read_text(encoding="utf-8"))
 
-ORDINE = ["it", "en", "uk", "ro"]
+# 18/12/2026: sezioni /uk/ e /ro/ tolte (dati/struttura.json, «rinvii»). Le definizioni restano per poterle riaprire.
+ORDINE = ["it", "en"]
 NOME_LINGUA = {"it": "Italiano", "en": "English", "uk": "Українська", "ro": "Română"}
 CODICE = {"it": "IT", "en": "EN", "uk": "УКР", "ro": "RO"}
 HOME = {"it": "index.html", "en": "en/", "uk": "uk/", "ro": "ro/"}
@@ -88,6 +89,8 @@ def _gruppi():
     for en, it, _ in EN.COPPIE:
         aggiungi({"en": en, "it": it})
     for lg, righe in PAGINE.items():
+        if lg not in ORDINE:
+            continue
         for p, it, en, _, _ in righe:
             aggiungi({lg: p, "it": it, "en": en})
     return indice

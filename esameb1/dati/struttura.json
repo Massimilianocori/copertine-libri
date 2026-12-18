@@ -153,7 +153,28 @@
   "cpia/torino-2/": "cpia/",
   "cpia/verona/": "cpia/",
   "cpia/vicenza/": "cpia/",
-  "per-le-scuole/": "contatti/"
+  "per-le-scuole/": "contatti/",
+  "uk/": "",
+  "uk/ispyt-b1-dlia-hromadianstva/": "come-funziona/",
+  "uk/daty-ispytu-b1/": "",
+  "uk/vartist-ispytu-b1/": "costo/",
+  "uk/zrazky-ispytu-b1/": "esempi/",
+  "uk/zvilnennia-vid-ispytu/": "esonero-test-italiano/",
+  "uk/dokhid-dlia-hromadianstva/": "reddito-minimo-cittadinanza/",
+  "uk/hromadianstvo-italii/": "cittadinanza/",
+  "uk/karta-di-soggiorno/": "carta-di-soggiorno/",
+  "uk/vozziednannia-simi/": "reddito-ricongiungimento-familiare/",
+  "uk/tymchasovyi-zakhyst/": "carta-di-soggiorno/",
+  "ro/": "",
+  "ro/examen-b1-cetatenie/": "come-funziona/",
+  "ro/date-examen-b1/": "",
+  "ro/cost-examen-b1/": "costo/",
+  "ro/modele-examen-b1/": "esempi/",
+  "ro/scutire-test-italiana/": "esonero-test-italiano/",
+  "ro/venit-minim-cetatenie/": "reddito-minimo-cittadinanza/",
+  "ro/cetatenie-italiana/": "cittadinanza/",
+  "ro/carta-di-soggiorno/": "carta-di-soggiorno/",
+  "ro/rezidenta-italia-cetateni-ue/": "cittadinanza/"
  },
  "sotto_soglia_note": [
   "citta/alessandria/index.html",
@@ -183,5 +204,6 @@
   "risultati/cert-it/index.html",
   "ro/cost-examen-b1/index.html",
   "uk/vartist-ispytu-b1/index.html"
- ]
+ ],
+ "_nota_lingue": "18/12/2026: sezioni /uk/ e /ro/ tolte (21 pagine: /uk/ 3 e /ro/ 7 visite in 30 giorni; Search Console: 112 indirizzi «Rilevata, ma non indicizzata»). Ogni pagina rinvia (301) all'equivalente italiano, o inglese se manca."
 }

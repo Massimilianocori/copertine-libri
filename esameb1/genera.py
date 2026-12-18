@@ -7108,9 +7108,11 @@ def extra(urls):
 """ + "".join(f'[[redirects]]\n  from = "/citta/{v}/*"\n  to = "/{rinvio_finale(f"citta/{n}/")}"\n  status = 301\n  force = true\n\n'
               f'[[redirects]]\n  from = "/citta/{v}"\n  to = "/{rinvio_finale(f"citta/{n}/")}"\n  status = 301\n  force = true\n\n' for v, n in sorted(CITTA_UNITE.items())) + """# Struttura del 14/12/2026 (dati/struttura.json, «rinvii»): pagine città con poche visite, pagine delle singole Prefetture, pagine dei
 # singoli CPIA e /per-le-scuole/ non esistono più; ogni vecchio indirizzo rinvia alla pagina che ne ha preso il contenuto.
+# Ordine: prima i percorsi più lunghi (18/12/2026): Netlify usa la prima regola che corrisponde, e «/uk/*» prima di
+# «/uk/vartist-ispytu-b1/*» mandava tutto alla home. verifica.py simula l'ordine.
 # Netlify non documenta i rinvii verso un'ancora (#): si rinvia alla pagina, che ha in cima l'indice per arrivare alla sezione.
 """ + "".join(f'[[redirects]]\n  from = "/{da}*"\n  to = "/{a}"\n  status = 301\n  force = true\n\n'
-              f'[[redirects]]\n  from = "/{da.rstrip("/")}"\n  to = "/{a}"\n  status = 301\n  force = true\n\n' for da, a in sorted(RINVII.items())) + """[[headers]]
+              f'[[redirects]]\n  from = "/{da.rstrip("/")}"\n  to = "/{a}"\n  status = 301\n  force = true\n\n' for da, a in sorted(RINVII.items(), key=lambda kv: (-len(kv[0]), kv[0]))) + """[[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
@@ -7277,10 +7279,10 @@ def main():
     urls.append("privacy.html")
     pagina_audio_libro()  # noindex: non va in sitemap
     urls += EN.genera(sys.modules[__name__], prossime)  # sezione inglese /en/ (genera_en.py)
-    urls += LG.genera(sys.modules[__name__], prossime)  # sezioni /uk/ e /ro/ (genera_lingue.py, pagine in genera_lingue_pagine.py)
+    urls += LG.genera(sys.modules[__name__], prossime) if "uk" in LG.ORDINE else []  # sezioni /uk/ e /ro/ (tolte il 18/12/2026) (genera_lingue.py, pagine in genera_lingue_pagine.py)
     extra(urls)
     n_en = EN.controlli(sys.modules[__name__])  # cifre /en/ = cifre italiane, link tra le lingue
-    n_l = LG.controlli(sys.modules[__name__])
+    n_l = LG.controlli(sys.modules[__name__]) if "uk" in LG.ORDINE else {"uk": 0, "ro": 0}  # 18/12/2026: /uk/ e /ro/ tolte
     DP.controlli(sys.modules[__name__])  # frasi tra «» = frasi citate, ricerche misurate, FAQ visibili
     PV.controlli(sys.modules[__name__])  # prova B1 online: 24 domande, avviso «non ufficiale», un solo riquadro del Pass
     LV.controlli(sys.modules[__name__])  # esempi per livello: frasi tra «» = frasi citate, FAQ visibili, file solo sui siti degli enti, riquadro del libro

@@ -111,520 +111,126 @@
 
 # Struttura del 14/12/2026 (dati/struttura.json, «rinvii»): pagine città con poche visite, pagine delle singole Prefetture, pagine dei
 # singoli CPIA e /per-le-scuole/ non esistono più; ogni vecchio indirizzo rinvia alla pagina che ne ha preso il contenuto.
+# Ordine: prima i percorsi più lunghi (18/12/2026): Netlify usa la prima regola che corrisponde, e «/uk/*» prima di
+# «/uk/vartist-ispytu-b1/*» mandava tutto alla home. verifica.py simula l'ordine.
 # Netlify non documenta i rinvii verso un'ancora (#): si rinvia alla pagina, che ha in cima l'indice per arrivare alla sezione.
 [[redirects]]
-  from = "/citta/ancona/*"
-  to = "/sedi/"
+  from = "/ro/rezidenta-italia-cetateni-ue/*"
+  to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/ancona"
-  to = "/sedi/"
+  from = "/ro/rezidenta-italia-cetateni-ue"
+  to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/arezzo/*"
-  to = "/sedi/"
+  from = "/uk/ispyt-b1-dlia-hromadianstva/*"
+  to = "/come-funziona/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/arezzo"
-  to = "/sedi/"
+  from = "/uk/ispyt-b1-dlia-hromadianstva"
+  to = "/come-funziona/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/arzignano/*"
-  to = "/citta/vicenza/"
+  from = "/uk/dokhid-dlia-hromadianstva/*"
+  to = "/reddito-minimo-cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/arzignano"
-  to = "/citta/vicenza/"
+  from = "/uk/dokhid-dlia-hromadianstva"
+  to = "/reddito-minimo-cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/ascoli-piceno/*"
-  to = "/sedi/"
+  from = "/cittadinanza/reggio-emilia/*"
+  to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/ascoli-piceno"
-  to = "/sedi/"
+  from = "/cittadinanza/reggio-emilia"
+  to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/asti/*"
-  to = "/sedi/"
+  from = "/ro/scutire-test-italiana/*"
+  to = "/esonero-test-italiano/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/asti"
-  to = "/sedi/"
+  from = "/ro/scutire-test-italiana"
+  to = "/esonero-test-italiano/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/avellino/*"
-  to = "/sedi/"
+  from = "/ro/venit-minim-cetatenie/*"
+  to = "/reddito-minimo-cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/avellino"
-  to = "/sedi/"
+  from = "/ro/venit-minim-cetatenie"
+  to = "/reddito-minimo-cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/belluno/*"
-  to = "/sedi/"
+  from = "/uk/zvilnennia-vid-ispytu/*"
+  to = "/esonero-test-italiano/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/belluno"
-  to = "/sedi/"
+  from = "/uk/zvilnennia-vid-ispytu"
+  to = "/esonero-test-italiano/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/bolzano/*"
-  to = "/sedi/"
+  from = "/uk/hromadianstvo-italii/*"
+  to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/bolzano"
-  to = "/sedi/"
+  from = "/uk/hromadianstvo-italii"
+  to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/brindisi/*"
-  to = "/sedi/"
+  from = "/ro/examen-b1-cetatenie/*"
+  to = "/come-funziona/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/brindisi"
-  to = "/sedi/"
+  from = "/ro/examen-b1-cetatenie"
+  to = "/come-funziona/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/cagliari/*"
-  to = "/sedi/"
+  from = "/uk/tymchasovyi-zakhyst/*"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/cagliari"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/campobasso/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/campobasso"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/caserta/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/caserta"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/chieti/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/chieti"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/cosenza/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/cosenza"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/cremona/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/cremona"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/cuneo/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/cuneo"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/ferrara/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/ferrara"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/foggia/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/foggia"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/forli/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/forli"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/frosinone/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/frosinone"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/grosseto/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/grosseto"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/isernia/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/isernia"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/l-aquila/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/l-aquila"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/la-spezia/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/la-spezia"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/lecce/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/lecce"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/livorno/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/livorno"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/lodi/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/lodi"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/lucca/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/lucca"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/mantova/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/mantova"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/massa/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/massa"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/messina/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/messina"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/novara/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/novara"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/padova/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/padova"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/palermo/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/palermo"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pavia/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pavia"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pesaro/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pesaro"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pescara/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pescara"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/piacenza/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/piacenza"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pisa/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pisa"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pordenone/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/pordenone"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/potenza/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/potenza"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/ragusa/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/ragusa"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/ravenna/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/ravenna"
-  to = "/sedi/"
+  from = "/uk/tymchasovyi-zakhyst"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
@@ -641,218 +247,50 @@
   force = true
 
 [[redirects]]
-  from = "/citta/rimini/*"
-  to = "/sedi/"
+  from = "/ro/carta-di-soggiorno/*"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/rimini"
-  to = "/sedi/"
+  from = "/ro/carta-di-soggiorno"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/citta/rovigo/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/rovigo"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/salerno/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/salerno"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/sassari/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/sassari"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/savona/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/savona"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/siena/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/siena"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/siracusa/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/siracusa"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/taranto/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/taranto"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/terni/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/terni"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/trapani/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/trapani"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/trento/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/trento"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/treviglio/*"
-  to = "/citta/bergamo/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/treviglio"
-  to = "/citta/bergamo/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/treviso/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/treviso"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/trieste/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/trieste"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/varese/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/varese"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/viterbo/*"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/citta/viterbo"
-  to = "/sedi/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/ancona/*"
+  from = "/ro/cetatenie-italiana/*"
   to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/ancona"
+  from = "/ro/cetatenie-italiana"
   to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/bari/*"
-  to = "/cittadinanza/"
+  from = "/uk/karta-di-soggiorno/*"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/bari"
-  to = "/cittadinanza/"
+  from = "/uk/karta-di-soggiorno"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/vozziednannia-simi/*"
+  to = "/reddito-ricongiungimento-familiare/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/vozziednannia-simi"
+  to = "/reddito-ricongiungimento-familiare/"
   status = 301
   force = true
 
@@ -917,18 +355,6 @@
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/cuneo/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/cuneo"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/cittadinanza/firenze/*"
   to = "/cittadinanza/"
   status = 301
@@ -941,6 +367,102 @@
   force = true
 
 [[redirects]]
+  from = "/cittadinanza/palermo/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/palermo"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/perugia/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/perugia"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/ravenna/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/ravenna"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/treviso/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/treviso"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/venezia/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/venezia"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/vartist-ispytu-b1/*"
+  to = "/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/vartist-ispytu-b1"
+  to = "/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ascoli-piceno/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ascoli-piceno"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/ancona/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/ancona"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/cittadinanza/genova/*"
   to = "/cittadinanza/"
   status = 301
@@ -948,30 +470,6 @@
 
 [[redirects]]
   from = "/cittadinanza/genova"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/lecco/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/lecco"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/lucca/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/lucca"
   to = "/cittadinanza/"
   status = 301
   force = true
@@ -1013,13 +511,109 @@
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/palermo/*"
+  from = "/cittadinanza/rimini/*"
   to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/palermo"
+  from = "/cittadinanza/rimini"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/torino/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/torino"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/varese/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/varese"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/verona/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/verona"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ro/modele-examen-b1/*"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ro/modele-examen-b1"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/zrazky-ispytu-b1/*"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/zrazky-ispytu-b1"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/cuneo/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/cuneo"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/lecco/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/lecco"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/lucca/*"
+  to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cittadinanza/lucca"
   to = "/cittadinanza/"
   status = 301
   force = true
@@ -1049,18 +643,6 @@
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/perugia/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/perugia"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/cittadinanza/prato/*"
   to = "/cittadinanza/"
   status = 301
@@ -1068,78 +650,6 @@
 
 [[redirects]]
   from = "/cittadinanza/prato"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/ravenna/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/ravenna"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/reggio-emilia/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/reggio-emilia"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/rimini/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/rimini"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/roma/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/roma"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/torino/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/torino"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/treviso/*"
-  to = "/cittadinanza/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cittadinanza/treviso"
   to = "/cittadinanza/"
   status = 301
   force = true
@@ -1157,38 +667,218 @@
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/varese/*"
+  from = "/cittadinanza/bari/*"
   to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/varese"
+  from = "/cittadinanza/bari"
   to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/venezia/*"
+  from = "/cittadinanza/roma/*"
   to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/venezia"
+  from = "/cittadinanza/roma"
   to = "/cittadinanza/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/verona/*"
-  to = "/cittadinanza/"
+  from = "/ro/cost-examen-b1/*"
+  to = "/costo/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cittadinanza/verona"
-  to = "/cittadinanza/"
+  from = "/ro/cost-examen-b1"
+  to = "/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ro/date-examen-b1/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ro/date-examen-b1"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/daty-ispytu-b1/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/daty-ispytu-b1"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/campobasso/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/campobasso"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/arzignano/*"
+  to = "/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/arzignano"
+  to = "/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/frosinone/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/frosinone"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/la-spezia/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/la-spezia"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pordenone/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pordenone"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/treviglio/*"
+  to = "/citta/bergamo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/treviglio"
+  to = "/citta/bergamo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/avellino/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/avellino"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/brindisi/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/brindisi"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/cagliari/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/cagliari"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/grosseto/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/grosseto"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/l-aquila/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/l-aquila"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/piacenza/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/piacenza"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/siracusa/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/siracusa"
+  to = "/sedi/"
   status = 301
   force = true
 
@@ -1205,14 +895,254 @@
   force = true
 
 [[redirects]]
-  from = "/cpia/ferrara/*"
-  to = "/cpia/"
+  from = "/citta/belluno/*"
+  to = "/sedi/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cpia/ferrara"
-  to = "/cpia/"
+  from = "/citta/belluno"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/bolzano/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/bolzano"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/caserta/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/caserta"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/cosenza/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/cosenza"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/cremona/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/cremona"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ferrara/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ferrara"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/isernia/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/isernia"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/livorno/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/livorno"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/mantova/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/mantova"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/messina/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/messina"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/palermo/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/palermo"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pescara/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pescara"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/potenza/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/potenza"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ravenna/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ravenna"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/salerno/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/salerno"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/sassari/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/sassari"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/taranto/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/taranto"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/trapani/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/trapani"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/treviso/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/treviso"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/trieste/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/trieste"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/viterbo/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/viterbo"
+  to = "/sedi/"
   status = 301
   force = true
 
@@ -1225,6 +1155,306 @@
 [[redirects]]
   from = "/cpia/milano-5"
   to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpia/torino-2/*"
+  to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpia/torino-2"
+  to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/per-le-scuole/*"
+  to = "/contatti/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/per-le-scuole"
+  to = "/contatti/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ancona/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ancona"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/arezzo/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/arezzo"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/chieti/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/chieti"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/foggia/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/foggia"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/novara/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/novara"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/padova/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/padova"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pesaro/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pesaro"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ragusa/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/ragusa"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/rimini/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/rimini"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/rovigo/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/rovigo"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/savona/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/savona"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/trento/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/trento"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/varese/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/varese"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpia/ferrara/*"
+  to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpia/ferrara"
+  to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpia/vicenza/*"
+  to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpia/vicenza"
+  to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/cuneo/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/cuneo"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/forli/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/forli"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/lecce/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/lecce"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/lucca/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/lucca"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/massa/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/massa"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pavia/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pavia"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/siena/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/siena"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/terni/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/terni"
+  to = "/sedi/"
   status = 301
   force = true
 
@@ -1265,18 +1495,6 @@
   force = true
 
 [[redirects]]
-  from = "/cpia/parma/*"
-  to = "/cpia/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cpia/parma"
-  to = "/cpia/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/cpia/rovigo/*"
   to = "/cpia/"
   status = 301
@@ -1301,18 +1519,6 @@
   force = true
 
 [[redirects]]
-  from = "/cpia/torino-2/*"
-  to = "/cpia/"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/cpia/torino-2"
-  to = "/cpia/"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/cpia/verona/*"
   to = "/cpia/"
   status = 301
@@ -1325,26 +1531,74 @@
   force = true
 
 [[redirects]]
-  from = "/cpia/vicenza/*"
+  from = "/citta/asti/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/asti"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/lodi/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/lodi"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pisa/*"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citta/pisa"
+  to = "/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cpia/parma/*"
   to = "/cpia/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/cpia/vicenza"
+  from = "/cpia/parma"
   to = "/cpia/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/per-le-scuole/*"
-  to = "/contatti/"
+  from = "/ro/*"
+  to = "/"
   status = 301
   force = true
 
 [[redirects]]
-  from = "/per-le-scuole"
-  to = "/contatti/"
+  from = "/ro"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk/*"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/uk"
+  to = "/"
   status = 301
   force = true
 

@@ -62,8 +62,8 @@
 "49578e255f3fb9103fb9"
 ],
 "citta/macerata/": [
-"2026-12-16",
-"2d6c99755b924591ba7c"
+"2026-12-18",
+"fa12f8609737ec70232c"
 ],
 "citta/milano/": [
 "2026-12-16",
@@ -118,16 +118,16 @@
 "4067c28815d2d934fbf7"
 ],
 "citta/vicenza/": [
-"2026-12-16",
-"f1edd80f3d95be0db45a"
+"2026-12-18",
+"90131e81f54052c4e9a6"
 ],
 "cittadinanza-per-matrimonio/": [
 "2026-11-15",
 "99f7bd6a0417f537fa4a"
 ],
 "cittadinanza/": [
-"2026-12-16",
-"f3a16e2485d35444fc5b"
+"2026-12-18",
+"87c34341e610dd3fcc03"
 ],
 "come-funziona/": [
 "2026-12-14",
@@ -421,46 +421,6 @@
 "2026-12-14",
 "3ea20a381be8bc3dd4e3"
 ],
-"ro/": [
-"2026-12-14",
-"0c6e4de91a5bbc687da6"
-],
-"ro/carta-di-soggiorno/": [
-"2026-11-13",
-"d6491deb9eba902d10b4"
-],
-"ro/cetatenie-italiana/": [
-"2026-12-14",
-"4235fc2842dd8848a084"
-],
-"ro/cost-examen-b1/": [
-"2026-12-15",
-"cf5a0c74b36e648c8045"
-],
-"ro/date-examen-b1/": [
-"2026-12-14",
-"43710a9ad548aaa314f9"
-],
-"ro/examen-b1-cetatenie/": [
-"2026-12-14",
-"5059373ce2c3e250eee1"
-],
-"ro/modele-examen-b1/": [
-"2026-11-12",
-"5b23b7c431e96cf5a654"
-],
-"ro/rezidenta-italia-cetateni-ue/": [
-"2026-11-12",
-"d27dde8535a0ab132f7c"
-],
-"ro/scutire-test-italiana/": [
-"2026-11-12",
-"b7073fd8aec76ea41c77"
-],
-"ro/venit-minim-cetatenie/": [
-"2026-11-12",
-"e229e68841c6c85dd9b8"
-],
 "sedi/": [
 "2026-12-14",
 "5194890f1db82601a9ae"
@@ -468,50 +428,6 @@
 "test-italiano-a2/": [
 "2026-11-15",
 "c22db47a112111d73786"
-],
-"uk/": [
-"2026-12-14",
-"9e9283ae2ad3dce51adf"
-],
-"uk/daty-ispytu-b1/": [
-"2026-12-14",
-"f62518a97048ac02d05c"
-],
-"uk/dokhid-dlia-hromadianstva/": [
-"2026-11-12",
-"d7886c3a7ee4f07e91dd"
-],
-"uk/hromadianstvo-italii/": [
-"2026-12-14",
-"c41ed975b11fdb99b9e7"
-],
-"uk/ispyt-b1-dlia-hromadianstva/": [
-"2026-12-14",
-"5d16ec6506be93805b2c"
-],
-"uk/karta-di-soggiorno/": [
-"2026-11-13",
-"0bf2e5ea92e80355e5db"
-],
-"uk/tymchasovyi-zakhyst/": [
-"2026-11-12",
-"ba50aa6e64fbfa5f54e0"
-],
-"uk/vartist-ispytu-b1/": [
-"2026-12-15",
-"29af89235d9b588f4fc5"
-],
-"uk/vozziednannia-simi/": [
-"2026-11-12",
-"e96e32c89d6a0114e496"
-],
-"uk/zrazky-ispytu-b1/": [
-"2026-11-12",
-"7eeb36c3caf2b7ab4974"
-],
-"uk/zvilnennia-vid-ispytu/": [
-"2026-11-12",
-"947c0ad0df5bb3b5a937"
 ]
 }
 }

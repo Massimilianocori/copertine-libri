@@ -165,6 +165,21 @@ def controlli_struttura(err, sitemap, proprie):
                 err.append(f"{da}: manca il rinvio 301 da {forma} a /{a} in netlify.toml")
         if a in rinvii or not (SITO / a / "index.html").exists() or URL + a not in sitemap:
             err.append(f"{da}: il rinvio porta a /{a}, che non esiste, non è in sitemap o è a sua volta rinviata")
+    # 18/12/2026: Netlify usa la PRIMA regola che corrisponde. Simula l'ordine vero: ogni indirizzo tolto (con e senza «/»,
+    # e una sottopagina) deve arrivare alla sua pagina, non a quella di una regola più generale scritta prima.
+    ordinate = [r for r in toml.get("redirects", []) if "://" not in r["from"]]
+
+    def prima_regola(percorso):
+        for r in ordinate:
+            f = r["from"]
+            if (f.endswith("*") and percorso.startswith(f[:-1])) or (not f.endswith("*") and percorso.rstrip("/") == f.rstrip("/")):
+                return r
+        return None
+    for da, a in rinvii.items():
+        for prova in ("/" + da, "/" + da.rstrip("/"), "/" + da + "x/"):
+            r = prima_regola(prova)
+            if not r or r.get("to") != "/" + a:
+                err.append(f"{da}: {prova} arriva a {r and r.get('to')} invece di /{a} (ordine delle regole in netlify.toml)")
     for r in toml.get("redirects", []):  # nessun 301 del sito porta a un indirizzo tolto (niente catene)
         if r["to"].startswith("/") and r["to"].lstrip("/") in rinvii:
             err.append(f"netlify.toml: il rinvio da {r['from']} porta a {r['to']}, che è un indirizzo tolto")
