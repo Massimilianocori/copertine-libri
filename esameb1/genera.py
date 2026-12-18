@@ -246,7 +246,7 @@ def url_affiliato(voce):
 def riquadro_preparati(rel, gratis=None, scritto=False, solo_libro=False, libro=True):
     """Riquadro «Preparati alla prova orale» (dal 30/10/2026): insegnante di italiano su italki (voce "italki" di dati/affiliati.json),
     accanto sempre un link gratuito alle prove d'esame ufficiali e, sotto, un link discreto ai libri su Amazon.it (voce "amazon",
-    una ricerca con tag=guideesami-21) con la frase obbligatoria di Amazon. Vuoto se nessuna delle due voci ha "url".
+    una ricerca con tag=guideesami-21) con la frase obbligatoria di Amazon. Con le due voci vuote (18/12/2026) resta il link gratuito alle prove ufficiali e, dove ammessa, la striscia del libro proprio.
     Al massimo uno per pagina; mai nella privacy e nella 404. Nessun prezzo e nessuna promessa di superare l'esame.
     solo_libro=True (pagine città, 5/12/2026, studio-business/STUDIO-ADSENSE-RECUPERO-2026-12-05.md, azione E2): niente italki e niente
     ricerca libri su Amazon, quindi nessun link di affiliazione e nessuna riga di trasparenza; restano il link gratuito alle prove
@@ -254,8 +254,8 @@ def riquadro_preparati(rel, gratis=None, scritto=False, solo_libro=False, libro=
     libro=False (/esempi/, 16/12/2026): senza la striscia del libro, perché la pagina ha già il riquadro in alto e quello dopo «Come esercitarti»."""
     url = "" if solo_libro else url_affiliato("italki")
     amazon = "" if solo_libro else url_affiliato("amazon")
-    if not url and not amazon and not solo_libro:
-        return ""
+    # 18/12/2026: senza italki e senza ricerca Amazon (dati/affiliati.json spenti) il riquadro resta come nelle pagine città:
+    # link gratuito alle prove ufficiali e, dove ammessa, la striscia del libro proprio.
     gratis = gratis or f"{rel}esempi/"
     italki_txt = ("\nSu italki scegli tu un insegnante di italiano: fai lezioni 1 a 1 e paghi a lezione." if url else "")
     italki_btn = (f'<a class="btn" href="{escape(url)}" rel="sponsored noopener" target="_blank">{ic("voce")}Trova un insegnante di italiano su italki</a>'
@@ -265,8 +265,8 @@ def riquadro_preparati(rel, gratis=None, scritto=False, solo_libro=False, libro=
     return f"""<section class="card prep" id="preparati" aria-labelledby="preparati-titolo">
 <span class="bolla">{ic("voce")}</span>
 <div>
-<h2 id="preparati-titolo">{"Fatti correggere i testi" if scritto else "Preparati alla prova orale"}</h2>
-<p>{"Per la scrittura aiuta far correggere i tuoi testi da un insegnante madrelingua, anche online: ti dice gli errori che ripeti." if scritto else "La prova orale è la parte che preoccupa molte persone. Per prepararti aiuta parlare spesso con un insegnante madrelingua, anche online."}{italki_txt}</p>
+<h2 id="preparati-titolo">{("Fatti correggere i testi" if url else "Esercitati sulla prova scritta") if scritto else "Preparati alla prova orale"}</h2>
+<p>{("Per la scrittura aiuta far correggere i tuoi testi da un insegnante madrelingua, anche online: ti dice gli errori che ripeti." if url else "Per la scrittura aiuta esercitarsi sulle prove ufficiali: scrivi il testo nel tempo dato e poi confrontalo con le istruzioni della prova.") if scritto else ("La prova orale è la parte che preoccupa molte persone. Per prepararti aiuta parlare spesso con un insegnante madrelingua, anche online." if url else "La prova orale è la parte che preoccupa molte persone. Per prepararti aiuta leggere ad alta voce le tracce delle prove ufficiali e rispondere a voce, cronometrandoti.")}{italki_txt}</p>
 <div class="azioni">{italki_btn}<a class="btn btn-2" href="{gratis}">{ic("libro")}Prove d'esame ufficiali gratuite</a></div>
 {libro_mini(rel) if libro else ""}{libri}
 {MON.nota_trasparenza("it") if url or amazon else ""}
@@ -805,7 +805,7 @@ table.conf td.si{color:var(--brand-ink);font-weight:650}
 table.conf td.no{color:var(--ink-3)}
 ol.passi li>div p{margin:4px 0 0;color:var(--ink-2);font-size:.95rem}
 ol.passi li .fonte{margin-top:6px}
-/* riquadro "Preparati alla prova orale" (link di affiliazione + link gratuito) */
+/* riquadro "Preparati alla prova orale" (link gratuito alle prove ufficiali) */
 /* calcolatore dei redditi e pagine prefettura (31/10/2026) */
 .calc{max-width:560px;margin-top:0}
 .calc-esito{display:grid;gap:10px;margin-top:16px;max-width:720px}
@@ -6937,7 +6937,7 @@ PLIDA (Società Dante Alighieri) o CERT.IT (Università Roma Tre). CILS, CELI, P
 <li><span><strong>Non vendiamo esami e non raccogliamo iscrizioni</strong>: ci si iscrive presso la sede d'esame.</span></li>
 <li><span><strong>Non diamo consulenza</strong> sulla pratica di cittadinanza o sul permesso di soggiorno: per il tuo caso decide la Prefettura o la Questura.</span></li>
 </ul>
-<h2 id="pubblicita">{ic("euro")}Pubblicità e link di affiliazione</h2>
+<h2 id="pubblicita">{ic("euro")}Pubblicità e indipendenza</h2>
 {testo_pubblicita()}
 <h2 id="contatti">{ic("mail")}Contatti</h2>
 <p>Per scriverci c'è la pagina <a href="../contatti/">Contatti</a>. Per segnalare un errore o chiedere una correzione usa il <a href="../come-lavoriamo/#segnala">modulo «Segnala un errore»</a>.
