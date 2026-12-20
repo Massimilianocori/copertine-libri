@@ -11,3 +11,7 @@ Giorno 4: reddito-ricongiungimento-familiare/, ricongiungimento-familiare-docume
 Giorno 5: en/income-requirement-italian-citizenship/, en/family-reunification-income/, en/carta-di-soggiorno-requirements/, contatti/, en/privacy/
 
 Controllo efficacia: 1/1/2027 (pagine indicizzate e visite da Google, insieme alla pubblicazione del 18/12).
+
+## PagaCCNL (dopo la pubblicazione del 20/12)
+20/12 fatte: multiservizi-pulizie/, logistica-trasporto-merci/livello-g1/ (poi «quota superata»).
+Da fare, dopo le 10 di EsameB1 del giorno (EsameB1 ha la precedenza): multiservizi-pulizie/1-livello/, multiservizi-pulizie/2-livello/, logistica-trasporto-merci/5-livello/, multiservizi-pulizie/4-livello/, logistica-trasporto-merci/livello-a3/, multiservizi-pulizie/5-livello/, logistica-trasporto-merci/livello-i/, metalmeccanici-industria/livello-d1/
