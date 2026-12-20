@@ -1,0 +1,13 @@
+# EsameB1: pagine vive mai lette da Google (dal rapporto «Rilevata, ma attualmente non indicizzata», 20/12/2026)
+
+112 indirizzi nel rapporto: 67 sono pagine tolte che già rimandano (301) altrove, nessuna azione.
+45 sono pagine vive in sitemap che Google non ha mai letto («Ultima scansione N/D»). Tutte rispondono 200 (controllo 20/12).
+Azione: Search Console → «Controlla URL» → «Richiedi indicizzazione», 10 al giorno, in quest'ordine (prima quelle con più visite e clic sul libro).
+
+Giorno 1 (20/12): esempi/b2/, esempi/celi/, esempi/a2/, citta/verona/, citta/brescia/, esempi/certit/, esempi/confronto/, prova-b1-online/, esempi/simulazione/, dopo-esame/
+Giorno 2: esempi/prova-scritta/, reddito-minimo-cittadinanza/, carta-di-soggiorno/, ricongiungimento-familiare/, cittadinanza-per-matrimonio/, dopo-esame/celi/, dopo-esame/cils/, dopo-esame/non-superato/, citta/firenze/, en/italian-b1-exam-for-citizenship/
+Giorno 3: esempi/cils-a2/, esempi/cils-b2/, esempi/plida-a2/, esempi/plida-b2/, esempi/celi-1/, esempi/celi-3/, test-italiano-a2/, risultati/celi/, dopo-esame/cert-it/, dopo-esame/plida/
+Giorno 4: reddito-ricongiungimento-familiare/, ricongiungimento-familiare-documenti/, permesso-soggiorno-motivi-familiari/, idoneita-alloggiativa/, pratica-cittadinanza/, citta/macerata/, en/b1-exam-cost/, en/celi/, en/plida/, en/language-test-exemptions/
+Giorno 5: en/income-requirement-italian-citizenship/, en/family-reunification-income/, en/carta-di-soggiorno-requirements/, contatti/, en/privacy/
+
+Controllo efficacia: 1/1/2027 (pagine indicizzate e visite da Google, insieme alla pubblicazione del 18/12).
