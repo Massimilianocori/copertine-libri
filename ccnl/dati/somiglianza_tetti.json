@@ -1,0 +1,727 @@
+{
+ "_nota": "Registro scritto a mano il 20/12/2026 (verifica.py, controlla_somiglianza). Coppie di pagine in sitemap che oggi superano 0,60 di somiglianza (quick_ratio sulle parole del <main>, senza script e stili). Ogni coppia ha come tetto la sua misura arrotondata in su al centesimo: può solo scendere. Ogni altra coppia sopra 0,60 è un errore. Quando una coppia scende sotto 0,60 verifica.py avvisa: toglierla da qui. Non aggiungere coppie per far passare la verifica: si riscrive la pagina.",
+ "misurato_il": "2026-12-20",
+ "soglia": 0.6,
+ "coppie": [
+  {
+   "a": "logistica-trasporto-merci/livello-c3/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.8782,
+   "tetto": 0.88
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-h1/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.8735,
+   "tetto": 0.88
+  },
+  {
+   "a": "multiservizi-pulizie/6-livello/",
+   "b": "multiservizi-pulizie/7-livello/",
+   "misura": 0.8579,
+   "tetto": 0.86
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-a3/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.8418,
+   "tetto": 0.85
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-c3/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.8385,
+   "tetto": 0.84
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "multiservizi-pulizie/7-livello/",
+   "misura": 0.8384,
+   "tetto": 0.84
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "multiservizi-pulizie/6-livello/",
+   "misura": 0.825,
+   "tetto": 0.83
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-a3/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.8204,
+   "tetto": 0.83
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-c3/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.8142,
+   "tetto": 0.82
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-g1/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.8131,
+   "tetto": 0.82
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-a3/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.8129,
+   "tetto": 0.82
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-h1/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.8102,
+   "tetto": 0.82
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "multiservizi-pulizie/6-livello/",
+   "misura": 0.8079,
+   "tetto": 0.81
+  },
+  {
+   "a": "logistica-trasporto-merci/livello-c3/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.7989,
+   "tetto": 0.8
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "multiservizi-pulizie/7-livello/",
+   "misura": 0.7914,
+   "tetto": 0.8
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "terziario-commercio/7-livello/",
+   "misura": 0.7904,
+   "tetto": 0.8
+  },
+  {
+   "a": "multiservizi-pulizie/3-livello/",
+   "b": "multiservizi-pulizie/4-livello/",
+   "misura": 0.784,
+   "tetto": 0.79
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "multiservizi-pulizie/5-livello/",
+   "misura": 0.7832,
+   "tetto": 0.79
+  },
+  {
+   "a": "metalmeccanici-industria/livello-d1/",
+   "b": "metalmeccanici-industria/livello-c2/",
+   "misura": 0.7809,
+   "tetto": 0.79
+  },
+  {
+   "a": "multiservizi-pulizie/2-livello/",
+   "b": "multiservizi-pulizie/3-livello/",
+   "misura": 0.7726,
+   "tetto": 0.78
+  },
+  {
+   "a": "multiservizi-pulizie/7-livello/",
+   "b": "multiservizi-pulizie/quadro/",
+   "misura": 0.7388,
+   "tetto": 0.74
+  },
+  {
+   "a": "logistica-trasporto-merci/3-livello/",
+   "b": "logistica-trasporto-merci/4-livello/",
+   "misura": 0.7384,
+   "tetto": 0.74
+  },
+  {
+   "a": "logistica-trasporto-merci/6-livello/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.7336,
+   "tetto": 0.74
+  },
+  {
+   "a": "logistica-trasporto-merci/6-livello/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.7335,
+   "tetto": 0.74
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "multiservizi-pulizie/quadro/",
+   "misura": 0.7316,
+   "tetto": 0.74
+  },
+  {
+   "a": "multiservizi-pulizie/2-livello/",
+   "b": "multiservizi-pulizie/4-livello/",
+   "misura": 0.7306,
+   "tetto": 0.74
+  },
+  {
+   "a": "multiservizi-pulizie/4-livello/",
+   "b": "multiservizi-pulizie/5-livello/",
+   "misura": 0.7289,
+   "tetto": 0.73
+  },
+  {
+   "a": "multiservizi-pulizie/6-livello/",
+   "b": "multiservizi-pulizie/quadro/",
+   "misura": 0.7271,
+   "tetto": 0.73
+  },
+  {
+   "a": "logistica-trasporto-merci/6-livello/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.7271,
+   "tetto": 0.73
+  },
+  {
+   "a": "logistica-trasporto-merci/4-livello/",
+   "b": "logistica-trasporto-merci/5-livello/",
+   "misura": 0.7252,
+   "tetto": 0.73
+  },
+  {
+   "a": "logistica-trasporto-merci/6-livello/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.7243,
+   "tetto": 0.73
+  },
+  {
+   "a": "logistica-trasporto-merci/6-livello/",
+   "b": "logistica-trasporto-merci/livello-c3/",
+   "misura": 0.7229,
+   "tetto": 0.73
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "multiservizi-pulizie/quadro/",
+   "misura": 0.7213,
+   "tetto": 0.73
+  },
+  {
+   "a": "tredicesima/terziario-commercio/",
+   "b": "tredicesima/multiservizi-pulizie/",
+   "misura": 0.7193,
+   "tetto": 0.72
+  },
+  {
+   "a": "logistica-trasporto-merci/5-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.7183,
+   "tetto": 0.72
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.7172,
+   "tetto": 0.72
+  },
+  {
+   "a": "multiservizi-pulizie/3-livello/",
+   "b": "multiservizi-pulizie/5-livello/",
+   "misura": 0.7062,
+   "tetto": 0.71
+  },
+  {
+   "a": "terziario-commercio/4-livello/",
+   "b": "terziario-commercio/5-livello/",
+   "misura": 0.704,
+   "tetto": 0.71
+  },
+  {
+   "a": "logistica-trasporto-merci/3-livello/",
+   "b": "logistica-trasporto-merci/5-livello/",
+   "misura": 0.6992,
+   "tetto": 0.7
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "multiservizi-pulizie/7-livello/",
+   "misura": 0.693,
+   "tetto": 0.7
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "multiservizi-pulizie/3-livello/",
+   "misura": 0.6905,
+   "tetto": 0.7
+  },
+  {
+   "a": "multiservizi-pulizie/2-livello/",
+   "b": "multiservizi-pulizie/5-livello/",
+   "misura": 0.6905,
+   "tetto": 0.7
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "multiservizi-pulizie/2-livello/",
+   "misura": 0.6893,
+   "tetto": 0.69
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "multiservizi-pulizie/1-livello/",
+   "misura": 0.689,
+   "tetto": 0.69
+  },
+  {
+   "a": "multiservizi-pulizie/4-livello/",
+   "b": "multiservizi-pulizie/6-livello/",
+   "misura": 0.6818,
+   "tetto": 0.69
+  },
+  {
+   "a": "multiservizi-pulizie/7-livello/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.6771,
+   "tetto": 0.68
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/3-livello/",
+   "misura": 0.6765,
+   "tetto": 0.68
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.675,
+   "tetto": 0.68
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.6718,
+   "tetto": 0.68
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.6718,
+   "tetto": 0.68
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/5-livello/",
+   "misura": 0.6712,
+   "tetto": 0.68
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.6705,
+   "tetto": 0.68
+  },
+  {
+   "a": "multiservizi-pulizie/4-livello/",
+   "b": "multiservizi-pulizie/7-livello/",
+   "misura": 0.6704,
+   "tetto": 0.68
+  },
+  {
+   "a": "multiservizi-pulizie/7-livello/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.6696,
+   "tetto": 0.67
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "multiservizi-pulizie/4-livello/",
+   "misura": 0.6681,
+   "tetto": 0.67
+  },
+  {
+   "a": "multiservizi-pulizie/3-livello/",
+   "b": "multiservizi-pulizie/6-livello/",
+   "misura": 0.668,
+   "tetto": 0.67
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "multiservizi-pulizie/6-livello/",
+   "misura": 0.6655,
+   "tetto": 0.67
+  },
+  {
+   "a": "multiservizi-pulizie/7-livello/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.6652,
+   "tetto": 0.67
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.6645,
+   "tetto": 0.67
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.6637,
+   "tetto": 0.67
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.6635,
+   "tetto": 0.67
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.662,
+   "tetto": 0.67
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/4-livello/",
+   "misura": 0.6608,
+   "tetto": 0.67
+  },
+  {
+   "a": "logistica-trasporto-merci/4-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.6605,
+   "tetto": 0.67
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "logistica-trasporto-merci/livello-c3/",
+   "misura": 0.6601,
+   "tetto": 0.67
+  },
+  {
+   "a": "multiservizi-pulizie/3-livello/",
+   "b": "multiservizi-pulizie/7-livello/",
+   "misura": 0.6588,
+   "tetto": 0.66
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.6579,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/7-livello/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.6578,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "logistica-trasporto-merci/livello-c3/",
+   "misura": 0.6571,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/6-livello/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.6568,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/7-livello/",
+   "b": "logistica-trasporto-merci/livello-c3/",
+   "misura": 0.6553,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/2-livello/",
+   "b": "multiservizi-pulizie/6-livello/",
+   "misura": 0.6551,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/6-livello/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.6541,
+   "tetto": 0.66
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.6537,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/1-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.6527,
+   "tetto": 0.66
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "multiservizi-pulizie/1-livello/",
+   "misura": 0.6516,
+   "tetto": 0.66
+  },
+  {
+   "a": "terziario-commercio/3-livello/",
+   "b": "terziario-commercio/4-livello/",
+   "misura": 0.6513,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/6-livello/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.6513,
+   "tetto": 0.66
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "multiservizi-pulizie/7-livello/",
+   "misura": 0.6507,
+   "tetto": 0.66
+  },
+  {
+   "a": "multiservizi-pulizie/6-livello/",
+   "b": "logistica-trasporto-merci/livello-c3/",
+   "misura": 0.6495,
+   "tetto": 0.65
+  },
+  {
+   "a": "multiservizi-pulizie/2-livello/",
+   "b": "multiservizi-pulizie/7-livello/",
+   "misura": 0.649,
+   "tetto": 0.65
+  },
+  {
+   "a": "multiservizi-pulizie/6-livello/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.649,
+   "tetto": 0.65
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.6489,
+   "tetto": 0.65
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "logistica-trasporto-merci/livello-c3/",
+   "misura": 0.6484,
+   "tetto": 0.65
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/livello-c3/",
+   "misura": 0.6481,
+   "tetto": 0.65
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.6464,
+   "tetto": 0.65
+  },
+  {
+   "a": "multiservizi-pulizie/4-livello/",
+   "b": "multiservizi-pulizie/quadro/",
+   "misura": 0.6451,
+   "tetto": 0.65
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.6444,
+   "tetto": 0.65
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.6433,
+   "tetto": 0.65
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.6416,
+   "tetto": 0.65
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "multiservizi-pulizie/6-livello/",
+   "misura": 0.6407,
+   "tetto": 0.65
+  },
+  {
+   "a": "multiservizi-pulizie/3-livello/",
+   "b": "multiservizi-pulizie/quadro/",
+   "misura": 0.6397,
+   "tetto": 0.64
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.6364,
+   "tetto": 0.64
+  },
+  {
+   "a": "terziario-commercio/3-livello/",
+   "b": "terziario-commercio/5-livello/",
+   "misura": 0.6363,
+   "tetto": 0.64
+  },
+  {
+   "a": "multiservizi-pulizie/7-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.6357,
+   "tetto": 0.64
+  },
+  {
+   "a": "multiservizi-pulizie/2-livello/",
+   "b": "multiservizi-pulizie/quadro/",
+   "misura": 0.6342,
+   "tetto": 0.64
+  },
+  {
+   "a": "multiservizi-pulizie/6-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.6338,
+   "tetto": 0.64
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.6327,
+   "tetto": 0.64
+  },
+  {
+   "a": "logistica-trasporto-merci/3-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.632,
+   "tetto": 0.64
+  },
+  {
+   "a": "annuncio-di-lavoro/",
+   "b": "annuncio-di-lavoro/cosa-scrivere/",
+   "misura": 0.6296,
+   "tetto": 0.63
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "logistica-trasporto-merci/livello-a3/",
+   "misura": 0.6287,
+   "tetto": 0.63
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.6283,
+   "tetto": 0.63
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "logistica-trasporto-merci/livello-c3/",
+   "misura": 0.625,
+   "tetto": 0.63
+  },
+  {
+   "a": "terziario-commercio/",
+   "b": "multiservizi-pulizie/",
+   "misura": 0.6242,
+   "tetto": 0.63
+  },
+  {
+   "a": "tredicesima/metalmeccanici-industria/",
+   "b": "tredicesima/lavoro-domestico/",
+   "misura": 0.6239,
+   "tetto": 0.63
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.6217,
+   "tetto": 0.63
+  },
+  {
+   "a": "logistica-trasporto-merci/2-livello/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.6203,
+   "tetto": 0.63
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "logistica-trasporto-merci/livello-i/",
+   "misura": 0.6198,
+   "tetto": 0.62
+  },
+  {
+   "a": "preavviso/multiservizi-pulizie/",
+   "b": "preavviso/logistica-trasporto-merci/",
+   "misura": 0.6191,
+   "tetto": 0.62
+  },
+  {
+   "a": "terziario-commercio/quadro/",
+   "b": "multiservizi-pulizie/5-livello/",
+   "misura": 0.6175,
+   "tetto": 0.62
+  },
+  {
+   "a": "lavoro-domestico/livello-cs/",
+   "b": "colf-badanti/",
+   "misura": 0.6171,
+   "tetto": 0.62
+  },
+  {
+   "a": "terziario-commercio/7-livello/",
+   "b": "multiservizi-pulizie/5-livello/",
+   "misura": 0.6167,
+   "tetto": 0.62
+  },
+  {
+   "a": "logistica-trasporto-merci/5-livello/",
+   "b": "logistica-trasporto-merci/livello-g1/",
+   "misura": 0.6167,
+   "tetto": 0.62
+  },
+  {
+   "a": "tredicesima/terziario-commercio/",
+   "b": "tredicesima/logistica-trasporto-merci/",
+   "misura": 0.6074,
+   "tetto": 0.61
+  },
+  {
+   "a": "tredicesima/multiservizi-pulizie/",
+   "b": "tredicesima/logistica-trasporto-merci/",
+   "misura": 0.6064,
+   "tetto": 0.61
+  },
+  {
+   "a": "preavviso/metalmeccanici-industria/",
+   "b": "tredicesima/metalmeccanici-industria/",
+   "misura": 0.6061,
+   "tetto": 0.61
+  },
+  {
+   "a": "multiservizi-pulizie/",
+   "b": "multiservizi-pulizie/1-livello/",
+   "misura": 0.6054,
+   "tetto": 0.61
+  },
+  {
+   "a": "logistica-trasporto-merci/5-livello/",
+   "b": "logistica-trasporto-merci/livello-h1/",
+   "misura": 0.6031,
+   "tetto": 0.61
+  },
+  {
+   "a": "lavoro-domestico/",
+   "b": "lavoro-domestico/livello-cs/",
+   "misura": 0.6027,
+   "tetto": 0.61
+  },
+  {
+   "a": "multiservizi-pulizie/5-livello/",
+   "b": "logistica-trasporto-merci/6-livello/",
+   "misura": 0.6011,
+   "tetto": 0.61
+  }
+ ]
+}

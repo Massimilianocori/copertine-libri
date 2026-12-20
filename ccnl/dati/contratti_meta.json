@@ -67,6 +67,30 @@
        "Assistente ad animali domestici",
        "Operaio comune"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_245143",
+      "dove": "art. 9",
+      "declaratoria": [
+       "Appartengono a questo livello gli assistenti familiari, non addetti all’assistenza di persone che svolgono con competenza le proprie mansioni, relative ai profili lavorativi indicati, a livello esecutivo e sotto il diretto controllo del datore di lavoro."
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Addetto alle pulizie. Svolge esclusivamente mansioni relative alla pulizia della casa",
+         "Addetto alla lavanderia. Svolge esclusivamente mansioni relative alla lavanderia",
+         "Aiuto di cucina. Svolge esclusivamente mansioni di supporto al cuoco",
+         "Stalliere. Svolge mansioni di normale pulizia della stalla e di cura generica del/ dei cavallo/i",
+         "Assistente ad animali domestici. Svolge esclusivamente mansioni di assistenza ad animali domestici",
+         "Addetto alla pulizia ed annaffiatura delle aree verdi",
+         "Operaio comune. Svolge esclusivamente mansioni manuali, di fatica, sia per le grandi pulizie, sia nell’ambito di interventi di piccola manutenzione"
+        ]
+       }
+      ],
+      "note_a_verbale": [
+       "Il lavoratore addetto allo svolgimento di mansioni promiscue ha diritto all’inquadramento nel livello corrispondente alle mansioni prevalenti."
+      ]
      }
     },
     {
@@ -80,6 +104,22 @@
       "testo": "Addetto alla compagnia. Svolge esclusivamente mansioni di mera compagnia a persone adulte autosufficienti",
       "profili": [
        "Addetto alla compagnia"
+      ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_245143",
+      "dove": "art. 9",
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Addetto alla compagnia. Svolge esclusivamente mansioni di mera compagnia a persone adulte autosufficienti, senza effettuare alcuna altra prestazione di lavoro"
+        ]
+       }
+      ],
+      "note_a_verbale": [
+       "Il lavoratore addetto allo svolgimento di mansioni promiscue ha diritto all’inquadramento nel livello corrispondente alle mansioni prevalenti.",
+       "Per persona autosufficiente si intende il soggetto in grado di compiere le più importanti attività relative alla cura della propria persona ed alla vita di relazione."
       ]
      }
     },
@@ -101,6 +141,31 @@
        "Operaio qualificato",
        "Autista"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_245143",
+      "dove": "art. 9",
+      "declaratoria": [
+       "Appartengono a questo livello gli assistenti familiari che svolgono con specifica competenza le proprie mansioni, ancorché a livello esecutivo."
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Collaboratore familiare generico polifunzionale. Svolge le plurime incombenze relative al normale andamento della vita familiare, compiendo, promiscuamente, mansioni di pulizia e riassetto della casa, di addetto alla cucina, di addetto alla lavanderia, di assistente ad animali domestici, nonché altri compiti nell’ambito del livello di appartenenza",
+         "Custode di abitazione privata. Svolge mansioni di vigilanza dell’abitazione del datore di lavoro e relative pertinenze, nonché, se fornito di alloggio nella proprietà, di custodia",
+         "Addetto alla stireria. Svolge mansioni relative alla stiratura",
+         "Cameriere. Svolge servizio di tavola e di camera",
+         "Giardiniere. Addetto alla cura delle aree verdi ed ai connessi interventi di manutenzione",
+         "Operaio qualificato. Svolge mansioni manuali nell’ambito di interventi, anche complessi, di manutenzione",
+         "Autista. Svolge mansioni di conduzione di automezzi adibiti al trasporto di persone ed effetti familiari, effettuando anche la relativa ordinaria manutenzione e pulizia",
+         "Addetto al riassetto camere e servizio di prima colazione anche per persone ospiti del datore di lavoro. Svolge le ordinarie mansioni previste per il collaboratore generico polifunzionale, oltreché occuparsi del rifacimento camere e servizio di tavola della prima colazione per gli ospiti del datore di lavoro"
+        ]
+       }
+      ],
+      "note_a_verbale": [
+       "Il lavoratore addetto allo svolgimento di mansioni promiscue ha diritto all’inquadramento nel livello corrispondente alle mansioni prevalenti."
+      ]
      }
     },
     {
@@ -116,6 +181,23 @@
        "Assistente familiare di persone autosufficienti",
        "Baby sitter (assistente familiare che assiste bambini)"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_245143",
+      "dove": "art. 9",
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Assistente familiare che assiste persone autosufficienti, ivi comprese, se richieste, le attività connesse alle esigenze del vitto e della pulizia della casa ove vivono gli assistiti",
+         "Assistente familiare che assiste bambini (baby sitter), ivi comprese, se richieste, le attività connesse alle esigenze del vitto e della pulizia della casa ove vivono gli assistiti"
+        ]
+       }
+      ],
+      "note_a_verbale": [
+       "Il lavoratore addetto allo svolgimento di mansioni promiscue ha diritto all’inquadramento nel livello corrispondente alle mansioni prevalenti.",
+       "Per persona autosufficiente si intende il soggetto in grado di compiere le più importanti attività relative alla cura della propria persona ed alla vita di relazione."
+      ]
      }
     },
     {
@@ -130,6 +212,24 @@
       "profili": [
        "Cuoco"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_245143",
+      "dove": "art. 9",
+      "declaratoria": [
+       "Appartengono a questo livello gli assistenti familiari che, in possesso di specifiche conoscenze di base, sia teoriche che tecniche, relative allo svolgimento dei compiti assegnati, operano con totale autonomia e responsabilità."
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Cuoco. Svolge mansioni di addetto alla preparazione dei pasti ed ai connessi compiti di cucina, nonché di approvvigionamento delle materie prime"
+        ]
+       }
+      ],
+      "note_a_verbale": [
+       "Il lavoratore addetto allo svolgimento di mansioni promiscue ha diritto all’inquadramento nel livello corrispondente alle mansioni prevalenti."
+      ]
      }
     },
     {
@@ -143,6 +243,29 @@
       "testo": "Assistente familiare che assiste persone non autosufficienti (non formato)",
       "profili": [
        "Badante di persone non autosufficienti, senza formazione specifica"
+      ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_245143",
+      "dove": "art. 9",
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Assistente familiare che assiste persone non autosufficienti (non formato), ivi comprese, se richieste, le attività connesse alle esigenze del vitto e della pulizia della casa ove vivono gli assistiti"
+        ]
+       }
+      ],
+      "note_a_verbale": [
+       "Il lavoratore addetto allo svolgimento di mansioni promiscue ha diritto all’inquadramento nel livello corrispondente alle mansioni prevalenti.",
+       "Per persona autosufficiente si intende il soggetto in grado di compiere le più importanti attività relative alla cura della propria persona ed alla vita di relazione.",
+       "La formazione del personale per l’assistenza a persona non autosufficiente, laddove prevista per l’attribuzione della qualifica, si intende conseguita quando il lavoratore sia in possesso di diploma nello specifico campo oggetto della propria mansione, conseguito in Italia o all’estero, purché equipollente, anche con corsi di formazione aventi la durata minima prevista dalla legislazione regionale e comunque non inferiore a 500 ore."
+      ],
+      "altri_articoli": [
+       {
+        "dove": "art. 10, comma 1",
+        "testo": "Al personale non infermieristico espressamente assunto per discontinue prestazioni assistenziali di attesa notturna in favore di soggetti autosufficienti (bambini, anziani, portatori di handicap o ammalati), e conseguentemente inquadrato nel livello B Super, ovvero per discontinue prestazioni assistenziali notturne in favore di soggetti non autosufficienti, e conseguentemente inquadrato nel livello C Super (se non formato) o nel livello D Super (se formato), qualora la collocazione temporale della prestazione sia ricompresa tra le ore 20.00 e le ore 8.00 sarà corrisposta la retribuzione prevista dalla tabella D allegata al presente contratto, relativa al livello di inquadramento, fermo restando quanto previsto dal successivo art. 14."
+       }
       ]
      }
     },
@@ -163,6 +286,29 @@
        "Capo giardiniere",
        "Istitutore"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_245143",
+      "dove": "art. 9",
+      "declaratoria": [
+       "Appartengono a questo livello gli assistenti familiari che, in possesso dei necessari requisiti professionali, ricoprono specifiche posizioni di lavoro caratterizzate da responsabilità, autonomia decisionale e/o coordinamento."
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Amministratore dei beni di famiglia. Svolge mansioni connesse all’amministrazione del patrimonio familiare",
+         "Maggiordomo. Svolge mansioni di gestione e di coordinamento relative a tutte le esigenze connesse ai servizi rivolti alla vita familiare",
+         "Governante. Svolge mansioni di coordinamento relative alle attività di cameriere di camera, di stireria, di lavanderia, di guardaroba e simili",
+         "Capo cuoco. Svolge mansioni di gestione e di coordinamento relative a tutte le esigenze connesse alla preparazione dei cibi e, in generale, ai compiti della cucina e della dispensa",
+         "Capo giardiniere. Svolge mansioni di gestione e di coordinamento relative a tutte le esigenze connesse alla cura delle aree verdi e relativi interventi di manutenzione",
+         "Istitutore. Svolge mansioni di istruzione e/o educazione dei componenti il nucleo familiare"
+        ]
+       }
+      ],
+      "note_a_verbale": [
+       "Il lavoratore addetto allo svolgimento di mansioni promiscue ha diritto all’inquadramento nel livello corrispondente alle mansioni prevalenti."
+      ]
      }
     },
     {
@@ -178,6 +324,26 @@
        "Badante formata di persone non autosufficienti",
        "Direttore di casa",
        "Assistente familiare educatore formato"
+      ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_245143",
+      "dove": "art. 9",
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Assistente familiare che assiste persone non autosufficienti (formato), ivi comprese, se richieste, le attività connesse alle esigenze del vitto e della pulizia della casa ove vivono gli assistiti",
+         "Direttore di casa. Svolge mansioni di gestione e di coordinamento relative a tutte le esigenze connesse all’andamento della casa",
+         "Assistente familiare educatore formato. Lavoratore che, nell’ambito di progetti educativi e riabilitativi elaborati da professionisti individuati dal datore di lavoro, attua specifici interventi volti a favorire l’inserimento o il reinserimento nei rapporti sociali, in autonomia, di persone in condizioni di difficoltà perché affette da disabilità psichica oppure da disturbi dell’apprendimento o relazionali"
+        ]
+       }
+      ],
+      "note_a_verbale": [
+       "Il lavoratore addetto allo svolgimento di mansioni promiscue ha diritto all’inquadramento nel livello corrispondente alle mansioni prevalenti.",
+       "La formazione del personale per l’assistenza a persona non autosufficiente, laddove prevista per l’attribuzione della qualifica, si intende conseguita quando il lavoratore sia in possesso di diploma nello specifico campo oggetto della propria mansione, conseguito in Italia o all’estero, purché equipollente, anche con corsi di formazione aventi la durata minima prevista dalla legislazione regionale e comunque non inferiore a 500 ore.",
+       "Ai fini del diritto all’inquadramento nel livello D Super, è onere del lavoratore comunicare per iscritto al datore di lavoro il conseguimento, anche in corso di rapporto di lavoro, di detto diploma e consegnarne copia.",
+       "Le parti firmatarie, in merito al profilo 3. “Assistente familiare educatore formato” inquadrato nel livello DS, precisano che per il profilo indicato non si intende la figura professionale dell’educatore professionale disciplinata dal c.d. “Legge Iori” (art. 1, comma 594 e seguenti, L. n. 205 del 2017)."
       ]
      }
     }
@@ -241,6 +407,24 @@
       "fonte": "cnel_246574",
       "dove": "art. 125",
       "testo": "i prestatori di lavoro subordinato, esclusi i dirigenti, che svolgano con carattere conti- nuativo funzioni direttive loro attribuite di rilevante importanza"
+     },
+     "inquadramento": {
+      "fonte": "cnel_246574",
+      "dove": "art. 125",
+      "declaratoria": [
+       "Appartengono alla categoria dei Quadri, in ottemperanza a quanto previsto dalla Legge 13 maggio 1985, n. 190, i prestatori di lavoro subordinato, esclusi i dirigenti, che svolgano con carattere continuativo funzioni direttive loro attribuite di rilevante importanza per lo sviluppo e l’attuazione degli obiettivi dell’impresa nell’ambito di strategie e programmi aziendali definiti, in organizzazioni di adeguata dimensione e struttura anche decentrata e quindi:"
+      ],
+      "alternative": [
+       "abbiano poteri di discrezionalità decisionale e responsabilità gestionali anche nella conduzione e nel coordinamento di risorse e persone, in settori o servizi di particolare complessità operativa",
+       "siano preposti, in condizioni di autonomia decisionale, responsabilità ed elevata professionalità di tipo specialistico, alla ricerca ed alla definizione di progetti di rilevante importanza per lo sviluppo e l’attuazione degli obiettivi dell’impresa, verificandone la fattibilità economico-tecnica, garantendo adeguato supporto sia nella fase di impostazione sia in quella di sperimentazione e realizzazione, controllandone la regolare esecuzione e rispondendo dei risultati"
+      ],
+      "prova": {
+       "dove": "art. 124",
+       "righe": [
+        "Quadri e Primo Livello 6 mesi"
+       ],
+       "nota": "Il periodo indicato per Quadri e Primo livello deve essere computato in giorni di calendario."
+      }
      }
     },
     {
@@ -256,6 +440,36 @@
        "Capo di servizio e di ufficio tecnico, amministrativo, commerciale, marketing, legale",
        "Gestore o gerente di negozio, filiale o supermercato"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_246574",
+      "dove": "art. 115",
+      "declaratoria": [
+       "A questo livello appartengono i lavoratori con funzioni ad alto contenuto professionale anche con responsabilità di direzione esecutiva, che sovraintendono alle unità produttive o ad una funzione organizzativa con carattere di iniziativa e di autonomia operativa nell’ambito delle responsabilità ad essi delegate, e cioè:"
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "capo di servizio e di ufficio tecnico, amministrativo, commerciale (vendita o acquisti), marketing, legale",
+         "gestore o gerente di negozio, di filiale, o di supermercato alimentare anche se integrato in un grande magazzino o magazzino a prezzo unico",
+         "responsabile laureato in chimica - farmacia previsto dalle leggi sanitarie per magazzini all’ingrosso di prodotti farmaceutici e specialità medicinali",
+         "gerente o capo di officina o di sede assistenziale con la completa responsabilità sia tecnica che amministrativa",
+         "responsabile di elaborazione e realizzazione di progetti",
+         "product manager",
+         "esperto di sviluppo organizzativo",
+         "capo dei processi formativi",
+         "altre qualifiche di valore equivalente non espressamente comprese nella predetta elencazione"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 124",
+       "righe": [
+        "Quadri e Primo Livello 6 mesi"
+       ],
+       "nota": "Il periodo indicato per Quadri e Primo livello deve essere computato in giorni di calendario."
+      }
      }
     },
     {
@@ -270,6 +484,56 @@
       "profili": [
        "Ispettore"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_246574",
+      "dove": "art. 115",
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori di concetto che svolgono compiti operativamente autonomi e/o con funzioni di coordinamento e controllo, nonché il personale che esplica la propria attività con carattere di creatività nell’ambito di una specifica professionalità tecnica e/o scientifica, e cioè:"
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "ispettore",
+         "cassiere principale che sovraintenda a più casse",
+         "propagandista scientifico",
+         "addetto alla esecuzione di progetti o di parti di essi",
+         "capo di reparto o settore anche se non addetto ad operazioni di vendita",
+         "contabile con mansioni di concetto",
+         "segretario di direzione con mansioni di concetto",
+         "consegnatario responsabile di magazzino",
+         "agente acquisitore nelle aziende di legname",
+         "agente esterno consegnatario delle merci",
+         "determinatore di costi",
+         "estimatore nelle aziende di arte e antichità",
+         "spedizioniere patentato",
+         "enotecnico diplomato, enologo e tecnico oleario",
+         "chimico di laboratorio",
+         "capitano di rimorchiatore",
+         "tecnico chimico anche con funzioni di vendita nel settore commercio chimico",
+         "interprete o traduttore simultaneo",
+         "collaudatore e/o accettatore: il lavoratore che in piena autonomia provvede ad effettuare la prova e la diagnosi dell’autoveicolo, predispone il piano di lavorazione, effettua il controllo di accettazione e quello di delibera, provvede a valutare il costo della riparazione e ad intrattenere con la clientela rapporti rappresentativi nell’ambito della sua specifica funzione",
+         "capo piazzale: coordina su specifico incarico del gestore il personale e le vendite in quegli impianti che per struttura ed importanza richiedono tale funzione; svolge inoltre le normali mansioni di pompista specializzato",
+         "programmatore di officina: il lavoratore che svolge congiuntamente i seguenti compiti: coordina l’attività di più linee di accettazione e, sulla base di piani di lavorazione sulle singole commesse predisposte dai vari accettatori, pianifica, in piena autonomia operativa, l’attività dell’officina, ne predispone il piano di lavoro stabilendo la sequenza degli interventi sui singoli autoveicoli, determina autonomamente i relativi tempi di consegna e fornisce i dati e le relative imputazioni dei costi per la contabilità di officina",
+         "assistente del product manager",
+         "internal auditor",
+         "specialista di controllo di qualità",
+         "analista di procedure organizzative",
+         "optometrista laureato in Ottica e Optometria con abilitazione all’esercizio dell’arte ausiliaria sanitaria di Ottico ai sensi dell’art. 6 decreto del Ministro della Sanità del 23 aprile 1992 o dell’art. 140 R.D. 27 luglio 1934, n. 1265",
+         "farmacista di parafarmacia",
+         "programmatore analista",
+         "altre qualifiche di valore equivalente non espressamente comprese nella predetta elencazione"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 124",
+       "righe": [
+        "Secondo e Terzo Livello 60 giorni"
+       ],
+       "nota": "I giorni indicati per i restanti livelli devono intendersi di lavoro effettivo."
+      }
      }
     },
     {
@@ -284,6 +548,58 @@
       "profili": [
        "Disegnatore tecnico"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_246574",
+      "dove": "art. 115",
+      "declaratoria": [
+       "A questo livello appartengono i lavoratori che svolgono mansioni di concetto o prevalentemente tali che comportino particolari conoscenze tecniche ed adeguata esperienza, e i lavoratori specializzati provetti che, in condizioni di autonomia operativa nell’ambito delle proprie mansioni, svolgono lavori che comportano una specifica ed adeguata capacità professionale acquisita mediante approfondita preparazione teorica e tecnico-pratica comunque conseguita, e cioè:"
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "disegnatore tecnico",
+         "figurinista",
+         "vetrinista",
+         "creatore o redattore di rapporti negli istituti di informazioni commerciali, con discrezionalità di valutazione dei dati informativi",
+         "commesso stimatore di gioielleria",
+         "ottico diplomato da scuola riconosciuta a norma dell’art. 140, R.D. 27 luglio 1934, n. 1265; ottico patentato a norma degli artt. 30, 31, 32 R.D. 31 maggio 1928, n. 1334",
+         "meccanico ortopedico ed ernista munito di patente a norma di legge",
+         "commesso di libreria che abbia la responsabilità tecnica per il rifornimento librario della azienda o di un reparto di essa, che sappia provvedere alla corrispondenza inerente al rifornimento stesso e che abbia sufficiente conoscenza di una lingua estera e della bibliografia",
+         "addetto a pratiche doganali e valutarie",
+         "operaio specializzato provetto",
+         "addetto alla vendita di autoveicoli con funzioni di stima dell’usato",
+         "operaio specializzato provetto nel settore automobilistico: • il meccanico riparatore di gruppo/i (elettrico e/o meccanico e/o idraulico e/o alimentazione), nonché l’addetto alla carrozzeria (lattoniere, verniciatore), che svolgono le mansioni in autonomia operativa, sulla base di cognizioni teoriche e pratiche approfondite, anche mediante l’uso appropriato di specifiche strumentazioni, individuando, dal punto di vista tecnico economico, nell’ambito di specifiche direttive aziendali, le opportunità e le modalità di esecuzione, di intervento e di definizione delle cause dei difetti e ne effettuano la delibera funzionale; • il manutentore meccanico, elettrico, autronico, meccatronico, l’aggiustatore, il riparatore che, in condizioni di autonomia operativa, con l'interpretazione critica del disegno o dello schema, individua e valuta i guasti, sceglie la successione e le modalità degli interventi ed esegue qualsiasi intervento di elevato grado di difficoltà per aggiustaggio, riparazione, manutenzione di macchine o impianti, curandone la messa a punto ed effettuandone la delibera funzionale",
+         "commesso specializzato provetto anche nel settore alimentare: personale con mansioni di concetto, di comprovata professionalità derivante da esperienza acquisita in azienda, al quale è riconosciuta autonomia operativa e adeguata determinante iniziativa, con l’incarico di svolgere congiuntamente i seguenti compiti: fornire attive azioni di consulenza per il buon andamento dell’attività commerciale, assicurare nell’ambito delle proprie mansioni l’ottimale gestione delle merceologie affidategli, intervenendo sulla composizione degli stocks e sulla determinazione dei prezzi, intrattenere rapporti commerciali e di vendita al pubblico anche attraverso opportune azioni promozionali, espletare operazioni di incasso, porre la sua esperienza al fine dell’ addestramento e della formazione professionale degli altri lavoratori",
+         "contabile/impiegato amministrativo: personale che in condizioni di autonomia operativa e di adeguata determinante iniziativa nell’ambito delle proprie mansioni, sulla base di istruzioni e applicando procedure operative complesse relative al sistema contabile e/o amministrativo adottato nell’ambito dello specifico campo di competenza, è incaricato di svolgere congiuntamente i seguenti compiti: rilevare, riscontrare, imputare, contabilizzare dati e chiudere conti, elaborare situazioni contabili ed effettuare operazioni anche funzionali a bilanci preventivi o consuntivi, evidenziare posizioni irregolari e gestire i conseguenti interventi operativi",
+         "addetto al controllo del materiale in entrata e uscita che organizza lo stoccaggio dei prodotti e le attività dei preparatori di commissioni, nelle aziende commerciali dei settori ferro e acciai, metalli non ferrosi e rottami",
+         "operaio specializzato provetto, nelle aziende commerciali dei settori ferro e acciai, metalli non ferrosi e rottami",
+         "il manutentore meccanico, il manutentore elettrico, l’aggiustatore, il riparatore che, in condizioni di autonomia operativa, con l’interpretazione critica del disegno o dello schema, individua e valuta i guasti, sceglie la successione e le modalità degli interventi ed esegue qualsiasi intervento di elevato grado di difficoltà per aggiustaggio, riparazione, manutenzione di macchine o impianti, curandone la messa a punto ed effettuandone la delibera funzionale",
+         "il primo operatore di linea di comprovata professionalità derivante da esperienza acquisita nel settore, incaricato, oltre che dei compiti propri della mansione, di svolgere congiuntamente, in condizioni di autonomia operativa i seguenti compiti: operare, scegliendo il lavoro da compiere, interventi su organi, apparati e/o impianti con la relativa prova di avviamento, effettuare eventualmente su qualsiasi tipo di apparecchiatura operazioni consistenti in sostanziali riparazioni, messe a punto, verifiche e manutenzioni, contribuire con la sua esperienza all’addestramento e alla formazione professionale degli altri operatori",
+         "addetto alla distribuzione dei fascettari, nell’ambito dei reparti di lavorazione con controllo delle spedizioni, nelle aziende di distribuzione di libri e stampe periodiche",
+         "conducente di autotreni e di autoarticolati pesanti che, in condizioni di autonomia operativa, svolge anche funzioni di manutenzione e riparazione dell’automezzo in dotazione",
+         "tecnico riparatore del settore elettrodomestici: l’aggiustatore ed il riparatore che, in condizione di autonomia operativa, con interpretazione critica del disegno e dello schema, individua e valuta i guasti, sceglie la successione e le modalità degli interventi ed esegue qualsiasi intervento di elevato grado di difficoltà per l’aggiustaggio, la riparazione e la manutenzione di apparecchiature complesse curandone la messa a punto ed effettuandone la delibera funzionale, anche presso il domicilio del cliente; compila, se del caso, la necessaria documentazione relativa alla prestazione effettuata ed incassa il corrispettivo previsto dalle tariffe dell’azienda",
+         "tecnico riparatore del settore macchine per ufficio: l’aggiustatore ed il riparatore che, in condizione di autonomia operativa, con interpretazione critica del disegno e dello schema, individua e valuta i guasti, sceglie la successione e le modalità degli interventi ed esegue qualsiasi intervento di elevato grado di difficoltà per l’aggiustaggio, la riparazione e la manutenzione di macchine ed apparecchiature complesse curandone la messa a punto ed effettuandone la delibera funzionale, anche presso il domicilio del cliente; compila, se del caso, la necessaria documentazione relativa alla prestazione effettuata ed incassa il corrispettivo previsto dalle tariffe dell’azienda",
+         "macellaio specializzato provetto: è il lavoratore con specifiche ed adeguate capacità professionali acquisite mediante approfondita preparazione teorico e tecnico-pratica che, in autonomia operativa, nell’ambito delle mansioni assegnate, esegue con perizia tutte le seguenti fasi di lavoro: taglio anatomico, disossatura, sfesatura, rimondatura, taglio a filo, a mano e a macchina, presentazione in vassoio, rifilatura dei tagli e riconfezionamento delle confezioni ritirate dal banco",
+         "organizzatore didattico dei processi formativi di gestione economica, analisi e definizione dei fabbisogni",
+         "altre qualifiche di valore equivalente non espressamente comprese nella predetta elencazione"
+        ]
+       }
+      ],
+      "note": [
+       {
+        "titolo": "Dichiarazione a verbale",
+        "testo": "Nelle aziende a integrale libero servizio, in contesti organizzativi per i quali l’orario di servizio al pubblico non consenta la presenza continuativa di figure che svolgono funzioni di coordinamento e controllo, sono ricompresi nell’ambito della declaratoria del terzo livello quei lavoratori che, limitatamente al reparto di loro competenza, svolgano anche compiti accessori di raccordo organizzativo per l’applicazione e la verifica delle disposizioni ricevute dalle suddette figure di coordinamento e controllo."
+       }
+      ],
+      "prova": {
+       "dove": "art. 124",
+       "righe": [
+        "Secondo e Terzo Livello 60 giorni"
+       ],
+       "nota": "I giorni indicati per i restanti livelli devono intendersi di lavoro effettivo."
+      }
      }
     },
     {
@@ -300,6 +616,67 @@
        "Cassiere comune",
        "Traduttore (sole traduzioni scritte)"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_246574",
+      "dove": "art. 115",
+      "declaratoria": [
+       "Al quarto livello appartengono i lavoratori che eseguono compiti operativi anche di vendita e relative operazioni complementari, nonché i lavoratori adibiti ai lavori che richiedono specifiche conoscenze tecniche e particolari capacità tecnico-pratiche comunque acquisite, e cioè:"
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "contabile d’ordine; addetto all’amministrazione; addetto all’amministrazione del personale",
+         "cassiere comune",
+         "traduttore (adibito alle sole traduzioni scritte)",
+         "astatore",
+         "controllore di settore tecnico di centro elaborazione dati, compreso il settore delle telecomunicazioni",
+         "operatore meccanografico",
+         "commesso alla vendita al pubblico",
+         "addetto alle operazioni ausiliarie alla vendita nelle aziende a integrale libero servizio (grandi magazzini, magazzini a prezzo unico, supermercati ed esercizi similari): addetto all’insieme delle operazioni ausiliarie alla vendita, intendendosi per tale l’esercizio delle funzioni di incasso e relativa registrazione, di preparazione delle confezioni, di prezzatura, di marcatura, di segnalazione dello scoperto dei banchi, di rifornimento degli stessi, di movimentazione fisica delle merci",
+         "addetto all’insieme delle operazioni nei magazzini di smistamento, centro di distribuzione e/o depositi nelle aziende a integrale libero servizio (grandi magazzini, magazzini a prezzo unico, supermercati ed esercizi similari)",
+         "commesso di rosticceria, friggitoria e gastronomia, anche se addetto normalmente alla preparazione e confezione",
+         "magazziniere; magazziniere anche con funzioni di vendita",
+         "indossatrice",
+         "estetista, anche con funzioni di vendita",
+         "addetto a mansioni d’ordine di segreteria",
+         "propagandista di prodotti con mansioni che non richiedono cognizioni di carattere scientifico",
+         "esattore, esclusi i fattorini e portapacchi autorizzati a riscuotere l’importo della merce all’atto della consegna",
+         "pittore o disegnatore esecutivo",
+         "allestitore esecutivo di vetrine e display",
+         "addetto al ricevimento ed esecuzione delle mansioni di bordo",
+         "autotrenista conducente di automezzi pesanti",
+         "banconiere di spacci di carne",
+         "operaio specializzato",
+         "operaio specializzato nel settore automobilistico: esegue lavori di media complessità per la riparazione e la manutenzione, con cognizioni tecnico-pratiche comunque acquisite",
+         "addetto di macelleria gastronomia, salumeria, pescheria, formaggi, pasticceria, anche con funzioni di vendita",
+         "allestitore di commissioni nei magazzini di ingrosso medicinali con conoscenza delle specialità farmaceutiche",
+         "telefonista addetto agli ordini nei magazzini di ingrosso medicinali con conoscenza delle specialità farmaceutiche anche con utilizzo del sistema digitale e informatico",
+         "addetto al controllo delle partite di resa in arrivo da distributori e da rivenditori delle aziende di distribuzione di libri e stampe periodiche",
+         "addetto al collaudo: lavoratore che effettua prove sull’autoveicolo ed operazioni di semplice collaudo sempre su istruzioni del capo officina o del collaudatore senza compiti di diagnosi",
+         "pompista specializzato: attende alla erogazione dei carburanti ed alla vendita di tutti i prodotti esitati dal punto di vendita; attende ai servizi di assistenza tecnica, piccola manutenzione e ricambi nei confronti dell’utenza; provvede alla riscossione con responsabilità di cassa, alla fatturazione, alla pulizia del proprio posto di lavoro; fornisce informazioni ed assistenza",
+         "operaio specializzato nelle aziende commerciali dei settori ferro e acciai, metalli non ferrosi e rottami: a) il primo operatore alle linee di spianatura e taglio trasversale e/o longitudinale, il primo operatore su cesoia a ghigliottina o pressa a piega con alimentazione e scarico automatico, l’operatore di macchina ossitaglio a pantografo automatica, il primo operatore di linea di taglio e foratura travi, il primo operatore di linea a bandellare o di profilatura, i quali tutti con comprovata professionalità derivante da esperienza acquisita nel settore, operando in condizioni di relativa autonomia, su istruzioni di massima ricevute, scegliendo la successione delle operazioni, dei mezzi e delle modalità di esecuzione, compiono lavori di preparazione, di avviamento e di conduzione dell’impianto, affidato eventualmente anche ad altro personale, con la predisposizione di strumenti di misura ed intervento durante la lavorazione per la correzione di eventuali anomalie; b) addetto ai mezzi di trasporto e movimento: il manovratore di autogru che effettua manovre di precisione per il sollevamento, trasporto, carico e scarico di materiali; il conduttore di carrello elevatore appositamente attrezzato per il sollevamento, trasporto, carico e scarico di materiali alloggiati su cantilever; il conduttore di locomotore (anche in collegamento con le FF.SS) per il trasporto di materiali su vagoni che effettua anche semplici interventi di registrazioni e manutenzione coni mezzi disponibili a bordo; il manovratore di gru a carroponte o a cavalletto, per la movimentazione di materiali, attrezzato con mezzi speciali che richiedono grande precisione ed elevata complessità per il sollevamento, trasporto, ribaltamento, posizionamento dei materiali (ragni per rottame, grandi elettromagneti, pinze ribalta coils, pinze graffa coils, oppure con altre attrezzature, quando ciò avvenga con equivalente capacità professionale tale da conseguire gli stessi risultati consentiti dall’uso dei mezzi speciali di cui sopra); c) il montatore di coltelli per linea di taglio longitudinale che scegliendo la successione delle operazioni - sulla scorta delle disposizioni ricevute - provvede al montaggio dei coltelli circolari formando e predisponendo la testata per il taglio dei coils; d) il demolitore alla fiamma nel settore dei rottami che, con comprovata professionalità derivante da esperienza acquisita nel settore, operando in condizioni di relativa autonomia, su istruzioni di massima ricevute, scegliendo la successione delle operazioni, dei mezzi e delle modalità di esecuzione, effettua la demolizione dei capannoni industriali o di altre strutture complesse che richiedano interventi di analogo contenuto professionale; e) operatore alla pressocesoia nel settore dei rottami; f) operatore al frantoio nel settore dei rottami; g) il qualificatore di prodotti metalsiderurgici che, con comprovata professionalità derivante da esperienza acquisita nel settore, operando in condizioni di relativa autonomia, su istruzioni di massima ricevute, esegue oltre le rilevazioni dimensionali, prove di normale difficoltà per il controllo delle caratteristiche fisiche dei materiali scegliendo i mezzi e le modalità di esecuzione e con l’ausilio di apparecchiature mobili, da predisporre, se del caso, e provvede alla registrazione dei dati; h) il manutentore meccanico, elettrico, aggiustatore, riparatore che con cognizioni tecnico-pratiche comunque acquisite, individuando guasti di normale rilevazione, esegue lavori di media complessità per la riparazione, la manutenzione elettrico e/o meccanica, la messa a punto di macchine o di impianti",
+         "addetto alle variazioni dei servizi diffusionari nelle aziende di distribuzione di libri e stampe periodiche",
+         "addetto vendita a distanza; addetto e-commerce che gestisce, verifica gli ordini e predispone gli articoli e i prodotti per la spesa online",
+         "addetto ai processi formativi di gestione economica, analisi e definizione dei fabbisogni",
+         "altre qualifiche di valore equivalente non espressamente comprese nella predetta elencazione"
+        ]
+       }
+      ],
+      "note_piede": [
+       {
+        "profilo": "addetto alle operazioni ausiliarie alla vendita nelle aziende a integrale libero servizio",
+        "testo": "L’esercizio delle funzioni di incasso e relativa registrazione non sono determinanti ai fini dell’attribuzione di questa figura al Quarto livello nei tempi stabiliti dal presente contratto."
+       }
+      ],
+      "prova": {
+       "dove": "art. 124",
+       "righe": [
+        "Quarto e Quinto Livello 60 giorni"
+       ],
+       "nota": "I giorni indicati per i restanti livelli devono intendersi di lavoro effettivo."
+      }
      }
     },
     {
@@ -315,6 +692,60 @@
        "Fatturista",
        "Preparatore di commissioni"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_246574",
+      "dove": "art. 115",
+      "declaratoria": [
+       "A questo livello appartengono i lavoratori che eseguono lavori qualificati per la cui esecuzione sono richieste normali conoscenze e adeguate capacità tecnico pratiche, comunque conseguite e cioè:"
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "fatturista anche con utilizzo di schemi o programmi già predisposti e con utilizzo di programmi di videoscrittura",
+         "preparatore di commissioni",
+         "informatore negli istituti di informazioni commerciali",
+         "addetto di biblioteca circolante",
+         "addetto al controllo delle vendite",
+         "addetto ai negozi o filiali di esposizioni",
+         "addetto al riscontro, controllo e conteggio presso le aziende di distribuzione di libri, riviste e giornali e le agenzie giornalistiche",
+         "pratico di laboratorio chimico",
+         "dattilografo con utilizzo dei programmi di videoscrittura, calcolo presentazioni e simili",
+         "archivista, protocollista; data entry agent: cura l’inserimento di dati ed il caricamento di flussi dati all’interno del sistema informativo aziendale",
+         "codificatore (traduce in codice dati contabili, statistici, ecc.)",
+         "campionarista, prezzista (addetto alla compilazione dei listini dell’azienda)",
+         "addetto all’applicazione dei prezzi unitari sulle copie delle note di accompagnamento presso le aziende di distribuzione di giornali, libri e riviste",
+         "addetto alla materiale distribuzione di giornali e riviste nelle agenzie giornalistiche",
+         "addetto al controllo e alla verifica delle merci",
+         "addetto al centralino telefonico e/o contact center",
+         "aiuto-commesso nelle aziende di vendita di prodotti dell’alimentazione generale (salumeria, pizzicheria, alimentari misti, negozi e rivendite di ortaggi e frutta, negozi e spacci di prodotti della pesca, esercizi al dettaglio di latte e derivati)",
+         "aiuto banconiere di spacci di carne",
+         "aiutante commesso",
+         "conducente di autovetture e/o di autoveicoli fino a 3,5 tonnellate",
+         "addetto alle operazioni ausiliarie alla vendita nelle aziende a integrale libero servizio (grandi magazzini, magazzini a prezzo unico, supermercati, dark store ed esercizi similari); addetto all’insieme delle operazioni ausiliarie alla vendita, intendendosi per tali l’esercizio promiscuo delle funzioni di incasso e relativa registrazione, di preparazione delle confezioni, di prezzatura, di marcatura, di segnalazione dello scoperto dei banchi, di rifornimento degli stessi, di movimentazione fisica delle merci, per i primi 18 mesi di servizio",
+         "addetto all’insieme delle operazioni nei magazzini di smistamento, centri di distribuzione e/o depositi nelle aziende ad integrale libero servizio (grandi magazzini, magazzini a prezzo unico, supermercati, dark store ed esercizi similari), per i primi 18 mesi di servizio",
+         "operaio qualificato",
+         "operaio qualificato nelle aziende commerciali dei settori ferro ed acciai, metalli non ferrosi e rottami: a) il secondo operatore alle linee di spianatura e taglio trasversale e/o longitudinale, il secondo operatore alla cesoia a ghigliottina o pressa a piega con alimentazione e scarico automatico, il secondo operatore alla linea di taglio e foratura travi, il secondo operatore alla linea a bandellare o profilare, i quali tutti, sorvegliando le macchine operatrici, compiono anche operazioni di preparazione, avviamento e conduzione coadiuvando il primo operatore; b) l’operatore su macchine operatrici non richiedenti elevate capacità professionali, che provvede, sulla base di dettagliate istruzioni, ad effettuare manovre di normale difficoltà per la realizzazione del ciclo di lavorazione, il tagliatore alle seghe meccaniche anche con avanzamento automatico, il tagliatore con ossitaglio manuale o semi-automatico, l’addetto alle presse, il sagomatore di tondo per cemento armato, l’addetto alla piegatrice e l’addetto alla cesoia a ghigliottina; il tagliatore alla fiamma; c) l’operatore su impianti di legatura e impilamento automatico; d) il manovratore di gru a ponte e di gru a cavalletto con normali attrezzature per il sollevamento, trasporto, carico e scarico di materiali; e) l’addetto alla manovra vagoni; f) il conduttore di carrelli elevatori; g) il pesatore che provvede, con qualsiasi tipo di pesa, a pesare il materiale e alle relative registrazioni di peso; h) il manutentore meccanico o elettrico che esegue le operazioni di manutenzione e semplici riparazioni di guasti ripetitivi",
+         "addetto alla preparazione e/o suddivisione del fascettario nelle aziende di distribuzione di libri e stampe periodiche",
+         "addetto vendita a distanza e addetto e-commerce, per i primi 18 mesi",
+         "altre qualifiche di valore equivalente non espressamente comprese nella predetta elencazione"
+        ]
+       }
+      ],
+      "note_piede": [
+       {
+        "profilo": "aiutante commesso",
+        "testo": "L’aiutante commesso è il lavoratore addetto alla vendita che non ha compiuto l’apprendistato nel settore merceologico nel quale è chiamato a prestare servizio (o perché ha superato l’età o perché proviene da altri settori). L’aiutante commesso permane al Quinto livello per un periodo di 18 mesi."
+       }
+      ],
+      "prova": {
+       "dove": "art. 124",
+       "righe": [
+        "Quarto e Quinto Livello 60 giorni"
+       ],
+       "nota": "I giorni indicati per i restanti livelli devono intendersi di lavoro effettivo."
+      }
      }
     },
     {
@@ -331,6 +762,52 @@
        "Imballatore",
        "Impaccatore"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_246574",
+      "dove": "art. 115",
+      "declaratoria": [
+       "A questo livello appartengono i lavoratori che compiono lavori che richiedono il possesso di semplici conoscenze pratiche, e cioè:"
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "dimostratore (addetto alla propaganda e dimostrazione con mansioni prevalentemente manuali)",
+         "usciere",
+         "imballatore",
+         "impaccatore",
+         "conducente di motofurgone",
+         "conducente di motobarca",
+         "guardiano di deposito",
+         "fattorino",
+         "portapacchi con o senza facoltà di esazione",
+         "custode",
+         "avvolgitore",
+         "fascettatore e tagliatore di testate nelle aziende di distribuzione di giornali",
+         "portiere",
+         "ascensorista",
+         "addetto al carico e scarico",
+         "operaio comune",
+         "pompista comune senza responsabilità di cassa; lavatore; asciugatore",
+         "operaio comune nelle aziende commerciali dei settori ferro e acciaio, metalli non ferrosi e rottami: a) l’imbragatore che esegue l’imbragaggio di merci e/o materiali guidandone il sollevamento, il trasporto, il deposito; b) il legatore che provvede alla legatura del materiale anche con apparecchiature manuali",
+         "altre qualifiche di valore equivalente non espressamente comprese nella predetta elencazione"
+        ]
+       }
+      ],
+      "note": [
+       {
+        "titolo": "Nota a verbale",
+        "testo": "Per gli addetti al carico e scarico manuale dei colli pesanti si applica la deroga di cui all’art. 27 comma IV del D.Lgs. n. 198/2006."
+       }
+      ],
+      "prova": {
+       "dove": "art. 124",
+       "righe": [
+        "Sesto e Settimo Livello 45 giorni"
+       ],
+       "nota": "I giorni indicati per i restanti livelli devono intendersi di lavoro effettivo."
+      }
      }
     },
     {
@@ -346,6 +823,29 @@
        "Addetto alle pulizie anche con mezzi meccanici",
        "Garzone"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_246574",
+      "dove": "art. 115",
+      "declaratoria": [
+       "A questo livello appartengono i lavoratori che svolgono mansioni di pulizia o equivalenti e cioè:"
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "addetto alle pulizie anche con mezzi meccanici",
+         "garzone"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 124",
+       "righe": [
+        "Sesto e Settimo Livello 45 giorni"
+       ],
+       "nota": "I giorni indicati per i restanti livelli devono intendersi di lavoro effettivo."
+      }
      }
     }
    ],
@@ -418,6 +918,58 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "i lavoratori che svolgono attività produttive, amministrative o di servizio ele- mentari relative a un limitato numero di posizioni di lavoro"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori che svolgono attività produttive, amministrative o di servizio elementari relative a un limitato numero di posizioni di lavoro di uno specifico ambito operativo/funzionale secondo istruzioni di lavoro definite. Per questo ruolo non sono richieste conoscenze e/o abilità professionali specifiche ma competenze digitali, aritmetiche e di comunicazione di base.",
+       "In funzione dei contesti aziendali tali lavoratori sono coordinati nella partecipazione alle iniziative di miglioramento aziendale."
+      ],
+      "campo": "Campo D - Ruoli operativi: livelli D1 e D2",
+      "passaggi": [
+       {
+        "gruppo": "A) Lavoratori con la qualifica giuridica di operaio.",
+        "righe": [
+         "I passaggi dal livello D1 al Livello D2 avverranno come segue:",
+         "a) i lavoratori senza specifica pratica di lavoro, provenienti da scuole professionali ed in possesso del relativo titolo di studio (livello 4 QEQ) saranno inseriti nel livello D2 dopo 3 mesi dall’assunzione;",
+         "b) per i lavoratori inseriti in figure professionali articolate su più livelli, l’assegnazione al livello D2 avverrà entro il termine di 18 mesi di svolgimento della prestazione; per i lavoratori che abbiano acquisito conoscenze e capacità in corsi professionali specifici di Livello 3 QEQ l’inserimento in D2 avverrà entro il termine di 9 mesi;",
+         "c) per i lavoratori del livello D1 connessi al ciclo produttivo, il cui sviluppo nei livelli superiori è collegato a modifiche di carattere organizzativo o tecnologico comportanti un cambio di ruolo, il passaggio al livello D2 avverrà comunque entro il termine di 36 mesi di svolgimento della prestazione. Tali passaggi non comporteranno necessariamente un cambiamento di mansioni.",
+         "d) Per i lavoratori del livello D1 addetti alle linee a catena o a cadenza si darà luogo al passaggio al Livello D2 al termine dei 36 mesi di svolgimento della prestazione in linee di montaggio. Tale passaggio non presuppone necessariamente un cambiamento delle mansioni."
+        ]
+       },
+       {
+        "gruppo": "B) Lavoratori con qualifica giuridica di impiegato.",
+        "righe": [
+         "c) i lavoratori inquadrati nel Livello D1 dopo 18 mesi di ininterrotta permanenza passeranno al Livello D2."
+        ]
+       }
+      ],
+      "passaggi_dove": "Sezione quarta, Titolo II, art. 1, punto 1.2",
+      "discontinui": "D) (corrispondente al livello D1): – inservienti e simili, custodi, fattorini, uscieri, lavoratori con compiti di vigilanza o di sorveglianza del patrimonio aziendale.",
+      "discontinui_dove": "Sezione quarta, Titolo II, art. 6 (addetti a mansioni discontinue o di semplice attesa o custodia), punto V",
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "D1, D2 e C1",
+         "1 mese e ½",
+         "1 mese"
+        ],
+        "riga": "D1, D2 e C1 1 mese e ½ 1 mese",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     },
     {
@@ -429,6 +981,37 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "i lavoratori che con limitata autonomia svolgono attività produttive, tecniche, amministrative o di servizio ordinarie"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori che con limitata autonomia svolgono attività produttive, tecniche, amministrative o di servizio ordinarie in un’area di lavoro determinata di uno specifico ambito operativo/produttivo o funzionale. Sono richieste conoscenze e abilità specifiche adeguate all’applicazione di istruzioni e procedure di lavoro utilizzando strumenti e sistemi, anche digitali, preimpostati.",
+       "In funzione dei contesti aziendali esercitano una limitata iniziativa di adattamento, manutenzione e regolazione su attività e strumenti, interagiscono col proprio gruppo di lavoro, riportano autonomamente gli avanzamenti operativi e le anomalie identificate, utilizzando rapporti preimpostati o informatizzati e semplici strumenti di comunicazione digitale, adottando la corretta terminologia tecnica di base anche di origine straniera. Tali lavoratori sono normalmente coinvolti utilizzando le metodologie prescritte nelle eventuali iniziative o sistemi di miglioramento aziendale."
+      ],
+      "campo": "Campo D - Ruoli operativi: livelli D1 e D2",
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "D1, D2 e C1",
+         "1 mese e ½",
+         "1 mese"
+        ],
+        "riga": "D1, D2 e C1 1 mese e ½ 1 mese",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     },
     {
@@ -440,6 +1023,37 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "che svolgono le attività di un'area di lavoro determinata di uno specifico ambito operativo funzionale con polivalenza, riconosciuta autonomia"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori con le caratteristiche di cui alla declaratoria del livello precedente che svolgono le attività di un’area di lavoro determinata di uno specifico ambito operativo funzionale con polivalenza, riconosciuta autonomia, con capacità di diagnosi tecnico-specifiche e di comunicazione e lavoro in gruppo.",
+       "In funzione dei contesti aziendali svolgono con carattere di continuità attività di collegamento operativo non gerarchico all’interno del team o con i team connessi, di tutoraggio e formazione in affiancamento ai colleghi secondo piani e modalità definiti. Propongono interventi di semplici modifiche e adattamenti e forniscono un apporto attivo ai processi di miglioramento con autonomia nell’ applicazione delle metodologie disponibili."
+      ],
+      "campo": "Campo C - Ruoli tecnico specifici: livelli C1, C2 e C3",
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "D1, D2 e C1",
+         "1 mese e ½",
+         "1 mese"
+        ],
+        "riga": "D1, D2 e C1 1 mese e ½ 1 mese",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     },
     {
@@ -451,6 +1065,51 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "i lavoratori che apportano, con normale autonomia nella scelta esecutiva dei procedimenti, il contributo individuale"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori che apportano, con normale autonomia nella scelta esecutiva dei procedimenti, il contributo individuale nell’ambito di attività produttive, tecniche, amministrative o di servizio ricorrenti, complesse e di elevata precisione, sulla base di conoscenze ed abilità complete della tecnologia e della disciplina specifica con la capacità di interpretare istruzioni, disegni, schemi, modelli di normale utilizzo e di applicare nell’ambito di procedure generali, le più opportune tecniche e strumenti, anche digitali, di analisi ed intervento, con la responsabilità della corretta esecuzione.",
+       "Nell’ambito di tale autonomia esecutiva, in base alle definizioni organizzative guidano un gruppo di altri lavoratori.",
+       "In funzione dei contesti aziendali, contribuiscono all’adattamento, manutenzione e regolazione dei processi relativi al proprio gruppo di lavoro, comunicando gli avanzamenti operativi e le anomalie identificate nelle modalità prescritte, anche utilizzando strumenti di comunicazione e semplice ricerca ed elaborazione digitale dei dati e delle informazioni, con utilizzo elementare di terminologia nella lingua straniera rilevante. Operano in un ampio ambito operativo o funzionale e con consapevolezza interdisciplinare sono capaci di interagire con altre funzioni aziendali e con i clienti e fornitori, anche esterni.",
+       "I lavoratori partecipano attivamente alle iniziative o sistemi di miglioramento assicurando il corretto utilizzo delle metodologie adottate e coordinando operativamente i gruppi di lavoro e miglioramento."
+      ],
+      "campo": "Campo C - Ruoli tecnico specifici: livelli C1, C2 e C3",
+      "passaggi": [
+       {
+        "gruppo": "B) Lavoratori con qualifica giuridica di impiegato.",
+        "righe": [
+         "b) i lavoratori in possesso di diploma di scuole medie superiori (Livello QEQ 4 – limitatamente a percorsi quinquennali), in fase di inserimento nell’azienda, verranno inquadrati nel Livello C2.",
+         "Tali lavoratori passeranno in ogni caso al Livello C3 dopo 24 mesi di ininterrotta permanenza in attività inerenti al diploma conseguito;"
+        ]
+       }
+      ],
+      "passaggi_dove": "Sezione quarta, Titolo II, art. 1, punto 1.2",
+      "discontinui": "B) (corrispondente al livello C2): – infermieri professionali, autisti esterni meccanici, motoscafisti, addetti cabine di produzione e trasformazione di energia elettrica, addetti alla sorveglianza, presidio e/o conduzione di apparecchiature ed impianti ed addetti servizio estinzione incendi con interventi di manutenzione ordinaria, portieri;",
+      "discontinui_dove": "Sezione quarta, Titolo II, art. 6 (addetti a mansioni discontinue o di semplice attesa o custodia), punto V",
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "C2, C3 e B1",
+         "3 mesi",
+         "2 mesi"
+        ],
+        "riga": "C2, C3 e B1 3 mesi 2 mesi",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     },
     {
@@ -462,6 +1121,39 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "i lavoratori che hanno responsabilità sullo svolgimento ed i risultati di speci- fiche attività produttive, tecniche, amministrative o di servizio"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori che hanno responsabilità sullo svolgimento ed i risultati di specifiche attività produttive, tecniche, amministrative o di servizio con le opportune autonomie di iniziativa nell’ambito delle previsioni aziendali a fronte delle variabilità dei processi.",
+       "Nell’ambito di tale autonomia di iniziativa, in base alle definizioni organizzative guidano e controllano gruppi o squadre articolate di altri lavoratori con eventuale interfaccia verso altre unità e funzioni.",
+       "Possiedono complete ed articolate competenze delle tecnologie e delle discipline specifiche che permettono di affrontare autonomamente operazioni e lavori complessi e di elevata difficoltà, anche non ricorrenti, ed effettuano diagnosi e definiscono metodi e strumenti nell’ambito di direttive generali, con l’utilizzo di dispositivi ed applicazioni digitali, specialistiche e complesse non predeterminate. Svolgono con autonomo contributo di diagnosi ed analisi, adattamento, manutenzione e regolazione di sistemi complessi, comunicando gli avanzamenti operativi, le anomalie e le soluzioni identificate nei modi adeguati anche utilizzando strumenti di comunicazione, reperimento dell’informazione ed elaborazione digitale.",
+       "In funzione dei contesti aziendali coordinano le attività con definizione delle priorità operative a fronte delle esigenze di clienti e fornitori, anche esterni, con adeguato utilizzo della lingua straniera in uso. Operano su una famiglia di processi con elevata consapevolezza interdisciplinare ed in interazione con altre funzioni aziendali e con i clienti e fornitori esterni. Tali lavoratori guidano iniziative o attività riferite ai sistemi di miglioramento assicurando la scelta ed il corretto utilizzo delle metodologie nell’ambito delle direttive generali."
+      ],
+      "campo": "Campo C - Ruoli tecnico specifici: livelli C1, C2 e C3",
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "C2, C3 e B1",
+         "3 mesi",
+         "2 mesi"
+        ],
+        "riga": "C2, C3 e B1 3 mesi 2 mesi",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     },
     {
@@ -473,6 +1165,40 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "con ampia autonomia operativa e responsabilità dei risultati svolgono attività pro- duttive, tecniche, amministrative o di servizio di elevato livello tecnico"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori che nell’ambito di importanti funzioni o aree di specializzazione, con ampia autonomia operativa e responsabilità dei risultati svolgono attività produttive, tecniche, amministrative o di servizio di elevato livello tecnico. Possiedono competenza e perizia tecnico-specifiche elevate derivanti da articolati percorsi di esperienza e formazione.",
+       "In base alle definizioni organizzative guidano, coordinano e conducono con apporto di elevata competenza tecnico-pratica un gruppo di altri lavoratori.",
+       "In funzione dei contesti aziendali propongono e realizzano, in fase di esecuzione e nel rispetto delle procedure e dei livelli di responsabilità, modifiche e varianti, con autonomia di diagnosi, analisi, definizione e regolazione dei processi e degli strumenti, con autonomia nella presentazione delle attività e dei problemi utilizzando con perizia strumenti di comunicazione ed elaborazione digitale, esprimendosi adeguatamente nella lingua straniera in uso.",
+       "Contribuiscono con competenze ed attività riferite ad ambiti funzionali anche in diverse aree operative aziendali e con i clienti e fornitori esterni e interni.",
+       "Sono supportati nello sviluppo di un proprio percorso di apprendimento continuo e contribuiscono allo sviluppo di competenza dei propri collaboratori.",
+       "Guidano in funzione di significativi obiettivi iniziative o sistemi di miglioramento aziendale."
+      ],
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "C2, C3 e B1",
+         "3 mesi",
+         "2 mesi"
+        ],
+        "riga": "C2, C3 e B1 3 mesi 2 mesi",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     },
     {
@@ -484,6 +1210,36 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "i lavoratori direttivi dotati di competenze specialistiche rilevanti per l'effi- cienza e la continuità tecnico produttiva dell'azienda"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori direttivi dotati di competenze specialistiche rilevanti per l’efficienza e la continuità tecnico produttiva dell’azienda. In base alle definizioni organizzative esercitano, con discrezionalità di decisione nell’ambito di direttive generali, responsabilità autonoma di unità e/o progetti, assicurando la gestione organizzativa ed economica delle risorse assegnate. Sono in grado di svolgere e coordinare con definizione delle priorità operative attività complesse in condizioni normalmente prevedibili ma soggette a cambiamento, diagnosticando le soluzioni e scegliendo l’utilizzo dei metodi e degli strumenti specialistici e generali pertinenti. Sviluppano attivamente il proprio percorso di apprendimento continuo. Sono dotati di un’avanzata capacità di reperire e trattare tutte le informazioni tecnico economiche necessarie e di impostare analisi e presentazioni complesse coordinando contributi utilizzando con perizia strumenti di comunicazione ed elaborazione digitale, comunicando nella lingua straniera in uso.",
+       "In funzione dei contesti aziendali, guidano lo sviluppo di competenza dei colleghi nelle aree di propria specializzazione e la motivazione dei propri collaboratori, stabilendo con le parti rilevanti le risorse di mezzi e tempi. Contribuiscono su ampie famiglie di tecnologie e funzioni, in diverse aree operative aziendali ed ambiti in relazione con altre funzioni aziendali e clienti e fornitori esterni in autonomia nell’ambito delle direttive generali. Promuovono e validano le modifiche ed innovazioni tecniche, metodologiche ed organizzative, e contribuendo con autonomia ai progetti di investimento, rappresentano la propria area in attività interfunzionali di miglioramento e progetto."
+      ],
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "B2, B3 e A1",
+         "6 mesi",
+         "3 mesi"
+        ],
+        "riga": "B2, B3 e A1 6 mesi 3 mesi",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     },
     {
@@ -495,6 +1251,36 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "presidiano competenze distintive ed, in funzione dei contesti azien- dali, assicurano attività di gestione e supervisione"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori che, oltre alle caratteristiche indicate nella declaratoria del livello precedente, presidiano competenze distintive ed, in funzione dei contesti aziendali, assicurano attività di gestione e supervisione di funzioni, servizi, enti produttivi e/o progetti fondamentali per l’azienda. Possiedono alta specializzazione sostenuta da percorsi di formazione avanzata ed esperienza specifica con la capacità di gestire anche cambiamenti o problemi non determinabili a priori, sviluppando soluzioni innovative in risposta a problemi complessi e negoziando autonomamente in contesti articolati e di incertezza.",
+       "In funzione dei contesti aziendali pianificano e perseguono lo sviluppo di competenza e motivazione dei propri collaboratori, svolgono attività di coordinamento, integrazione e innovazione, organizzano e governano processi di modifica ed innovazione tecnica, metodologica ed organizzativa, contribuiscono alla configurazione dei progetti di investimento e rappresentano la propria area in ambiti interfunzionali di miglioramento e innovazione."
+      ],
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "B2, B3 e A1",
+         "6 mesi",
+         "3 mesi"
+        ],
+        "riga": "B2, B3 e A1 6 mesi 3 mesi",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     },
     {
@@ -506,6 +1292,41 @@
       "fonte": "cnel_157071",
       "dove": "Sezione quarta, Titolo II (CCNL 5 febbraio 2021)",
       "testo": "i lavoratori con qualifica di quadro che, oltre alle caratteristiche indicate nella declaratoria del livello precedente"
+     },
+     "inquadramento": {
+      "fonte": "cnel_157071",
+      "dove": "Sezione quarta, Titolo II, art. 1 (CCNL 5 febbraio 2021)",
+      "declaratoria": [
+       "Appartengono a questo livello: i lavoratori con qualifica di quadro che, oltre alle caratteristiche indicate nella declaratoria del livello precedente, con carattere di continuità e limitate deleghe di poteri e rappresentanza esercitano ampia autonomia nell’ambito degli obiettivi generali dell’impresa per il presidio di importanti aree di competenza specialistica e per la conduzione di uno o più servizi, unità e/o progetti, anche di grandi dimensioni e complessità e rilievo strategico, coordinando funzioni diverse ed assicurando la gestione dei fattori tecnologici, umani, organizzativi ed economici del perimetro assegnato proponendo obiettivi specifici e contribuendo alla definizione degli stessi obiettivi generali in un contesto di cambiamento non determinabile a priori. Possiedono elevate capacità tecniche, gestionali, organizzative ed avanzata conoscenza del settore in cui operano e delle connessioni con i settori correlati. Sono in grado di operare e gestire per obiettivi nell’ambito di complessi processi aziendali governando le strategie di ottimizzazione e sviluppo delle risorse: umane, materiali ed immateriali. Promuovono ed orientano processi di cambiamento strutturale tecnico ed organizzativo utilizzando un articolato portafoglio di competenze tecnologiche, organizzative, personali e sociali. Normativa Quadri.",
+       "L’azienda ai sensi del combinato disposto dell’articolo 2049 del Codice civile e dell’articolo 5 della legge 13 maggio 1985, n. 190 è responsabile per i danni conseguenti a colpa arrecati dal quadro nello svolgimento della sua attività.",
+       "La suddetta responsabilità può essere garantita anche mediante la sottoscrizione di apposita polizza assicurativa.",
+       "L’azienda garantirà al quadro dipendente, anche attraverso eventuale polizza assicurativa, l’assistenza legale fino alla sentenza definitiva, per i procedimenti civili e penali nei confronti del quadro medesimo per fatti che siano direttamente connessi all’esercizio delle funzioni attribuitegli.",
+       "Previa autorizzazione aziendale, ai quadri è riconosciuta la possibilità di pubblicazione nominativa, di ricerche o lavori relativi alle attività svolte e di utilizzazione dei dati e delle informazioni acquisite nell’ambito dell’attività lavorativa medesima.",
+       "In relazione alle loro esigenze, le aziende di norma promuoveranno, anche avvalendosi delle Commissioni territoriali per la formazione professionale, la partecipazione dei quadri a iniziative di formazione finalizzate al miglioramento delle capacità professionali.",
+       "La partecipazione dei singoli a corsi, seminari o altre iniziative formative sarà concordata tra l’azienda ed il lavoratore interessato."
+      ],
+      "prova": {
+       "dove": "Sezione quarta, Titolo I, art. 2",
+       "righe": [
+        "I periodi di prova sono ridotti nelle misure sopra indicate per i lavoratori:",
+        "a) che con identiche mansioni abbiano prestato servizio per almeno un biennio presso altre aziende;",
+        "b) che abbiano completato presso altre aziende il periodo complessivo di apprendistato professionalizzante con riferimento allo stesso profilo professionale di assunzione."
+       ],
+       "tabella": {
+        "intestazione": [
+         "Livello",
+         "Durata ordinaria",
+         "Durata ridotta"
+        ],
+        "celle": [
+         "B2, B3 e A1",
+         "6 mesi",
+         "3 mesi"
+        ],
+        "riga": "B2, B3 e A1 6 mesi 3 mesi",
+        "riga_intestazione": "Livello Durata ordinaria Durata ridotta"
+       }
+      }
      }
     }
    ]
@@ -570,6 +1391,33 @@
        "Manovale non addetto a comuni servizi di pulizia"
       ],
       "nota": "Lo stesso articolo assegna a questo livello anche i lavoratori del 2° livello di prima assunzione nel settore, per i primi nove mesi di effettivo servizio."
+     },
+     "inquadramento": {
+      "fonte": "cnel_105782",
+      "dove": "art. 10 del CCNL 31 maggio 2011",
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che svolgono attività semplici, a contenuto manuale, anche con attrezzature per le quali non occorrono conoscenze professionali ma è sufficiente un periodo minimo di pratica e che non necessitano di autorizzazioni.",
+       "Appartengono altresì a questo livello i lavoratori del II livello di prima assunzione nel settore per i primi nove mesi di svolgimento di effettivo servizio."
+      ],
+      "profili": [
+       {
+        "profilo": null,
+        "esempi": [
+         "Guardiano",
+         "Manovale non addetto a comuni servizi di pulizia"
+        ]
+       }
+      ],
+      "parametro": {
+       "valore": 100,
+       "riga": "I 100"
+      },
+      "prova": {
+       "dove": "art. 8 del CCNL 31 maggio 2011",
+       "righe": [
+        "26 giorni di effettivo lavoro, per i lavoratori con mansioni di operaio inquadrati al 1°, 2° e 3° livello"
+       ]
+      }
      }
     },
     {
@@ -587,6 +1435,94 @@
        "Addetti alla rotazione trasporto sacchi"
       ],
       "nota": "Le cifre di questa pagina sono quelle del parametro 109. Le tabelle del Ministero riportano anche un 2° livello con parametro 115, che non pubblichiamo perché l'accordo non ne stampa il minimo."
+     },
+     "inquadramento": {
+      "fonte": "cnel_105782",
+      "dove": "art. 10 del CCNL 31 maggio 2011",
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che, con un breve periodo di pratica/addestramento, sono adibiti ad operazioni per la cui esecuzione si richiede il possesso di (semplici) conoscenze pratiche, anche con macchine e mezzi meccanici senza autorizzazione.",
+       "Appartengono a questo livello anche i lavoratori che svolgono mansioni esecutive che richiedono una generica preparazione professionale e conoscenze elementari di prodotti chimici.",
+       "Appartengono altresì a questo livello, per i primi 18 mesi di effettivo servizio, gli impiegati esecutivi che svolgono semplici attività amministrative o tecniche che non richiedono particolare preparazione."
+      ],
+      "profili": [
+       {
+        "profilo": "Lavoratori che eseguono attività di pulizia e manutenzione degli ambienti anche con l’utilizzo di semplici attrezzature e macchine operatrici automatiche o semiautomatiche attrezzate",
+        "esempi": [
+         "Pulitori addetti al lavaggio con sistemi automatici o normali, addetti ai lavori di pulizia anche con l’uso di lucidatrici ed aspiratori, nonché ai lavori di pulizia dei vetri",
+         "Addetti al riassetto e rigoverno di locali, foresterie e assimilabili",
+         "Operai comuni addetti alla manutenzione, falciatura, potatura, concimazione e pulizia aree verdi",
+         "Conducente di piccoli mezzi di trasporto per i quali non è richiesta la patente",
+         "Addetti alla rotazione trasporto sacchi",
+         "Addetti alla selezione e/o separazione dei residui di lavorazione e/o di materiale da raccolte differenziate",
+         "Operai comuni addetti alla pulizia di sale operatorie, pronto soccorso, etc.",
+         "Operai comuni addetti alle cabine e linee di verniciatura",
+         "Operai comuni addetti ad altre attività ausiliarie di supporto in ambito scolastico, sanitario"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che effettuano attività di controllo di locali, accessi, aree delimitate, apparecchiature con strumenti preregolati e/o predisposti",
+        "esempi": [
+         "Operai comuni addetti al controllo impianti automatici",
+         "Portiere, custode, guardiano, sorveglianza non armata",
+         "Operai comuni addetti alla reception, servizi copia"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che eseguono anche con mezzi a semplice conduzione il trasporto e la movimentazione e la distribuzione di materiali",
+        "esempi": [
+         "Addetti ai lavori di facchinaggio e movimentazione interna all'appalto",
+         "Operai comuni addetti ad attività di fattorinaggio",
+         "Addetti al carico/scarico di aeromobili e altri mezzi di trasporto nell’area confinata"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che svolgono semplici attività di servizi alla ristorazione",
+        "esempi": [
+         "Operai comuni addetti alle pulizie e servizi alla ristorazione"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che, coadiuvando lavoratori di categoria superiore, eseguono semplici lavori di manutenzione",
+        "esempi": [
+         "Operaio comune manutentore, meccanico, idraulico, elettrico, edile",
+         "Operaio comune manutentore e montatore"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che, seguendo istruzioni e procedure prestabilite, svolgono attività con compiti esecutivi semplici",
+        "esempi": [
+         "dattilografia/stenodattilografia anche con videoscrittura",
+         "compiti semplici di ufficio",
+         "centralino"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che effettuano attività di controllo e custodia di locali, aree, beni ed attrezzature in musei, aree archeologiche, fiere, parcheggi, edifici.",
+        "esempi": [
+         "Addetto al controllo degli accessi ed alla verifica dei relativi documenti",
+         "Addetto alla custodia degli accessi e delle sale di musei, esposizioni, parchi, aree archeologiche",
+         "Addetto al controllo degli accessi ed alla custodia in edifici privati e pubblici",
+         "Addetto alla custodia di parcheggi e aree di sosta non a pagamento"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che eseguono attività di disinfestazione, disinfezione, derattizzazione, diserbo, depolveratura, sanificazione e manutenzione degli ambienti sia interni che esterni anche con l’utilizzo di attrezzature e macchine operatrici semplici e con prodotti pronti all’uso e/o diluibili in acqua, secondo le istruzioni ricevute. I lavoratori di questo livello devono conseguire abilitazione professionale adeguata tramite la frequenza di un corso di formazione specifico che, realizzabile da qualsiasi struttura formativa, dovrà comunque comprendere le specifiche ed i contenuti predisposti dall’ONBSI, sulla base delle Direttive e dei Protocolli Comunitari del settore.",
+        "esempi": [
+         "Tecnici disinfestatori comuni"
+        ]
+       }
+      ],
+      "parametro": {
+       "valore": 109,
+       "riga": "II 109"
+      },
+      "prova": {
+       "dove": "art. 8 del CCNL 31 maggio 2011",
+       "righe": [
+        "mesi 2 per i lavoratori con mansioni impiegatizie inquadrati al 5°, 4°, 3° e 2° livello",
+        "26 giorni di effettivo lavoro, per i lavoratori con mansioni di operaio inquadrati al 1°, 2° e 3° livello"
+       ]
+      }
      }
     },
     {
@@ -603,6 +1539,96 @@
        "Addetti al trattamento/pulitura delle facciate",
        "Operai qualificati addetti alle operazioni di sterilizzazione"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_105782",
+      "dove": "art. 10 del CCNL 31 maggio 2011",
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori qualificati, adibiti ad operazioni di media complessità (amministrative, commerciali, tecniche) per la cui esecuzione sono richieste normali conoscenze ed adeguate capacità tecnico-pratiche comunque acquisite, anche coordinando lavoratori inquadrati in livelli inferiori od uguali."
+      ],
+      "profili": [
+       {
+        "profilo": "Lavoratori che eseguono attività di pulizia e manutenzione degli ambienti, chiusi ed aperti, con l’utilizzo di attrezzature e macchine operatrici complesse",
+        "esempi": [
+         "Addetti al risanamento ambientale",
+         "Addetti al trattamento/pulitura delle facciate",
+         "Conducente autospazzatrici e/o macchine operatrici per le quali è richiesto il possesso della patente B",
+         "Pulitori finiti (che operano con l’uso di macchine industriali o scale e/o piattaforme aeree montate su semoventi) o polivalenti (caratterizzati da esperienza, flessibilità, più aree e servizi di intervento, utilizzo di tecniche innovative)",
+         "Addetti alla potature ed al trattamento di alberi, di siepi, agli sfalci ed alla piantumazione",
+         "Operai qualificati addetti alle cabine e linee di verniciatura",
+         "Operai qualificati addetti alle operazioni di sterilizzazione"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che sulla base di indicazioni o documenti equivalenti svolgono attività di conduzione impianti, effettuando manovre di normale difficoltà.",
+        "esempi": [
+         "Addetti alle attività di base nella conduzione impianti civili ed industriali"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che eseguono attività di trasporto e movimentazione di materiali con mezzi complessi.",
+        "esempi": [
+         "Conducenti di autoveicoli e motocarri inferiori ai 35 quintali (per i quali non è richiesta la patente C e D)",
+         "Conduttore di carrelli elevatori per il trasporto, smistamento e sistemazione di materiali, addetto ai carri – ponte",
+         "Aiuto magazziniere",
+         "Operatori che con l’ausilio di mezzi telematici effettuano attività di movimentazione"
+        ]
+       },
+       {
+        "profilo": "Addetti ai servizi alla ristorazione",
+        "esempi": []
+       },
+       {
+        "profilo": "Lavoratori che, sulla base di dettagliate indicazioni e/o disegni, eseguono anche con l’individuazione di semplici guasti attività di manutenzione e di riparazione con normale difficoltà di esecuzione.",
+        "esempi": [
+         "Operaio qualificato manutentore meccanico – idraulico – elettrico – edile",
+         "Operaio qualificato installatore di impianti, saldatore"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che svolgono attività d’ordine di natura tecnico o amministrativa richiedenti in modo particolare preparazione e pratica di ufficio o corrispondente esperienza di lavoro",
+        "esempi": [
+         "Operatore addetto al terminale, e/o sistemi di videoscrittura",
+         "Centralinista/assistenza telefonica",
+         "Addetti al controllo dei documenti contabili relativi al controllo di materiali, addetti al controllo fatture",
+         "Fattorino addetto a mansioni semplici di segreteria",
+         "Altri compiti di ufficio"
+        ]
+       },
+       {
+        "profilo": "Impiegati che pur svolgendo direttamente mansioni affidate sono responsabili di attività di media complessità e di controllo di operatori a queste addetti in musei, aree archeologiche, biblioteche.",
+        "esempi": [
+         "Addetto alla vendita di biglietti e al controllo dell’accesso, anche con vendita di libri e gadgets",
+         "Addetto alla sala di biblioteche ed altre attività museali",
+         "Addetto al controllo di sistemi di sorveglianza e sicurezza",
+         "Addetto di attività di receptions e accompagnamento dei visitatori"
+        ]
+       },
+       {
+        "profilo": "Lavoratori con funzioni operative di controllo e custodia e con il coordinamento di addetti inquadrati nei livelli inferiori.",
+        "esempi": [
+         "Coordinatore di lavoratori addetti al controllo di accessi in fiere, mostre, teatri, impianti sportivi, aree confinate, edifici",
+         "Autista addetto all’accompagnamento di gruppi con automezzi di limitata capienza e senza specifiche limitazioni ed operante esclusivamente all’interno dei siti archeologici, fieristici, museali, aree ed edifici"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che eseguono attività di disinfestazione, disinfezione, derattizzazione, diserbo, depolveratura, sanificazione e manutenzione degli ambienti sia interni che esterni con l’utilizzo di attrezzature e macchine operatrici complesse e con prodotti pronti all’uso, diluibili in acqua o altro veicolo o miscele di prodotti diversi, secondo le istruzioni ricevute. I lavoratori di questo livello devono conseguire abilitazione professionale adeguata tramite la frequenza di un corso di formazione specifico che, realizzabile da qualsiasi struttura formativa, dovrà comunque comprendere le specifiche ed i contenuti predisposti dall’ONBSI, sulla base delle Direttive e dei Protocolli Comunitari del settore.",
+        "esempi": [
+         "Tecnici disinfestatori qualificati"
+        ]
+       }
+      ],
+      "parametro": {
+       "valore": 118,
+       "riga": "III 118"
+      },
+      "prova": {
+       "dove": "art. 8 del CCNL 31 maggio 2011",
+       "righe": [
+        "mesi 2 per i lavoratori con mansioni impiegatizie inquadrati al 5°, 4°, 3° e 2° livello",
+        "26 giorni di effettivo lavoro, per i lavoratori con mansioni di operaio inquadrati al 1°, 2° e 3° livello"
+       ]
+      }
      }
     },
     {
@@ -619,6 +1645,89 @@
        "Capisquadra o capigruppo che, pur lavorando essi stessi manualmente, coordinano e sorvegliano l'attività dei lavoratori componenti la squadra",
        "Addetti alle bonifiche ambientali dei siti e/o serbatoi e cisterne"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_105782",
+      "dove": "art. 10 del CCNL 31 maggio 2011",
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che, in possesso di qualificate conoscenze di tipo specialistico, esplicano attività tecnico - operative di adeguata complessità, ovvero svolgono attività amministrative, commerciali, tecniche; i lavoratori adibiti ad operazioni e compiti (esecutivi) per la cui attuazione sono richieste specifiche conoscenze tecniche e/o particolari capacità tecnico pratiche comunque acquisite, anche coordinando e sorvegliando attività svolte da altri lavoratori."
+      ],
+      "profili": [
+       {
+        "profilo": "Lavoratori che, in autonomia ed avendo pratica dei processi, eseguono attività di natura complessa nella pulizia e manutenzione degli ambienti.",
+        "esempi": [
+         "Laminatori, levigatori, vetrificatori di pavimenti in legno, lucidatori a piombo",
+         "Capisquadra o capigruppo che, pur lavorando essi stessi manualmente, coordinano e sorvegliano l’attività dei lavoratori componenti la squadra, il gruppo o l'unità operativa",
+         "Addetti alle bonifiche ambientali dei siti e/o serbatoi e cisterne",
+         "Addetti alle potature, alle piantumazioni, alla messa in opera di palificazioni e staccionate, allo sfalcio con mezzi di potatura di potenza"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che, sulla base di indicazioni o documenti di massima equivalenti, ed avendo pratica dei processi, effettuano la conduzione di impianti con interventi di natura complessa per manovre e regolazione dei parametri.",
+        "esempi": [
+         "Addetti alla conduzione impianti civili ed industriali",
+         "Operai specializzati addetti alle cabine e linee di verniciatura negli impianti industriali"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che eseguono attività di trasporto e movimentazione di materiali con mezzi complessi e pesanti.",
+        "esempi": [
+         "Autisti e conducenti veicoli per i quali sia previsto il possesso della patente C o superiore",
+         "Conducente di semoventi, pale caricatrici, autogru, trattorista con patente C",
+         "Magazziniere che opera anche con ausilio di supporti informatici"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che sulla base di indicazioni o schemi equivalenti procedono alla individuazione dei guasti, eseguono lavori di elevata precisione e di natura complessa per la riparazione, la manutenzione, la messa a punto e l’installazione di macchine e di impianti.",
+        "esempi": [
+         "Operaio specializzato manutentore, meccanico, idraulico, elettrico, edile",
+         "Operaio specializzato installatore di impianti, saldatore"
+        ]
+       },
+       {
+        "profilo": "Impiegati tecnici ed amministrativi aventi mansioni esecutive che richiedono una specifica preparazione professionale",
+        "esempi": [
+         "Contabile d’ordine",
+         "Segretario, archivista",
+         "Operatore sistemi informatici con pacchetti integrati"
+        ]
+       },
+       {
+        "profilo": "Impiegati che svolgono mansioni di rapporto diretto con gli utenti con compiti di organizzazione e gestione di attività specifiche. Impiegati d'ordine che pur svolgendo direttamente mansioni affidate sono responsabili di attività di media complessità e di controllo di operatori a queste addetti.",
+        "esempi": [
+         "Capogruppo attività di vendita di prodotti, libri e gadget con più addetti, all’interno di aree chiuse e limitate",
+         "Capogruppo delle attività di vendita biglietti e di controllo degli accessi con coordinamento e controllo di più addetti",
+         "Capogruppo delle attività di controllo di biblioteche, sale di lettura, aree espositive e museali con funzioni di supporto agli utenti",
+         "Capogruppo attività di receptions e accompagnamento dei visitatori",
+         "Addetto all’accompagnamento di gruppi di visitatori ed attività analoghe che prevedano anche la conoscenza di lingue straniere",
+         "Addetto alla vendita di biglietti ed al controllo dell’accesso, con conoscenza di una o più lingue straniere ove richieste dall’attività"
+        ]
+       },
+       {
+        "profilo": "Operai responsabili di squadre e gruppi di operatori impegnati nel controllo di accessi e aree confinate.",
+        "esempi": [
+         "Capogruppo di operatori addetti al controllo degli accessi e dei documenti di ingresso",
+         "Capogruppo di operatori addetti alla custodia di immobili o beni"
+        ]
+       },
+       {
+        "profilo": "Lavoratori che, in autonomia ed avendo pratica dei processi, eseguono attività di natura complessa nella disinfestazione, disinfezione, derattizzazione, diserbo, depolveratura, sanificazione e manutenzione degli ambienti sia interni che esterni. I lavoratori per acquisire il IV° livello devono conseguire abilitazione professionale adeguata tramite la frequenza di un corso di formazione specifico che, realizzabile da qualsiasi struttura formativa, dovrà comunque comprendere le specifiche ed i contenuti predisposti dall’ONBSI, sulla base delle Direttive e dei Protocolli Comunitari del settore.",
+        "esempi": [
+         "Tecnici disinfestatori specializzati"
+        ]
+       }
+      ],
+      "parametro": {
+       "valore": 128,
+       "riga": "IV 128"
+      },
+      "prova": {
+       "dove": "art. 8 del CCNL 31 maggio 2011",
+       "righe": [
+        "mesi 2 per i lavoratori con mansioni impiegatizie inquadrati al 5°, 4°, 3° e 2° livello",
+        "30 giorni di effettivo lavoro, per i lavoratori con mansioni di operaio inquadrati al 4° e 5° livello"
+       ]
+      }
      }
     },
     {
@@ -634,6 +1743,51 @@
        "Tecnico responsabile di conduzione di impianti",
        "Manutentore polivalente"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_105782",
+      "dove": "art. 10 del CCNL 31 maggio 2011",
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che svolgono mansioni di concetto o prevalentemente tali, in condizioni di autonomia esecutiva nei limiti delle procedure valide nel campo di attività in cui operano e con possesso di capacità professionali e gestionali nonché di preparazione teorica e tecnico-pratica specialistica.",
+       "Appartengono a questo livello anche coloro che, pur lavorando essi stessi manualmente, svolgono con autonomia operativa, nell’ambito delle direttive ricevute, e con apporto di capacità tecniche che comportano la conoscenza delle tecnologie del lavoro e del funzionamento degli apparati, funzioni di coordinamento e di controllo dell’attività di squadre o gruppi, se operanti in complessi diversi."
+      ],
+      "profili": [
+       {
+        "profilo": "Lavoratori che oltre a possedere tutte le caratteristiche proprie del IV° livello, compiono, con maggiore autonomia esecutiva e con l’apporto di significative competenze, operazioni su impianti o attrezzature complesse",
+        "esempi": [
+         "Tecnico responsabile di conduzione di impianti",
+         "Responsabile gruppi operativi nei settori ambientale, pulizie, manutenzione e installazione, logistica",
+         "Manutentore polivalente",
+         "Addetti alla disinfestazione, derattizzazione e disinfezione, demuscazione anche con l’ausilio di apparecchiature per l’irrorazione di sostanze chimiche ai sensi delle disposizioni di legge in materia"
+        ]
+       },
+       {
+        "profilo": "Impiegati che svolgono attività tecniche e amministrative caratterizzate da elevata autonomia operativa",
+        "esempi": [
+         "Contabile e contabile cliente, preventivista",
+         "Supervisore",
+         "Programmatore"
+        ]
+       },
+       {
+        "profilo": "Impiegati che svolgono mansioni di rapporto diretto con gli utenti con responsabilità di organizzazione e gestione di attività specifiche.",
+        "esempi": [
+         "Responsabile delle attività di vendita biglietti e di controllo degli accessi",
+         "Responsabile di attività di reception, accoglienza, accompagnamento, custodia"
+        ]
+       }
+      ],
+      "parametro": {
+       "valore": 140,
+       "riga": "V 140"
+      },
+      "prova": {
+       "dove": "art. 8 del CCNL 31 maggio 2011",
+       "righe": [
+        "mesi 2 per i lavoratori con mansioni impiegatizie inquadrati al 5°, 4°, 3° e 2° livello",
+        "30 giorni di effettivo lavoro, per i lavoratori con mansioni di operaio inquadrati al 4° e 5° livello"
+       ]
+      }
      }
     },
     {
@@ -650,6 +1804,42 @@
        "Specialista di controllo qualità, sicurezza ed ambiente",
        "Contabile"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_105782",
+      "dove": "art. 10 del CCNL 31 maggio 2011",
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che svolgono funzioni di concetto inerenti attività complesse, che comportano elevata e consolidata preparazione, adeguata capacità professionale e gestionale nonché adeguata esperienza.",
+       "Appartengono a questo livello i lavoratori con mansioni che richiedono specifiche specializzazioni ed un elevato livello di qualificazione e requisiti professionali/abilitativi.",
+       "Tali funzioni sono svolte con facoltà di decisione ed autonomia di iniziative nei limiti delle direttive generali loro impartite."
+      ],
+      "profili": [
+       {
+        "profilo": null,
+        "esempi": [
+         "Impiegato di concetto tecnico/amministrativo",
+         "Specialista di controllo qualità, sicurezza ed ambiente",
+         "Analista programmatore, tecnico programmatore",
+         "Approvvigionatore",
+         "Assistente di Direzione",
+         "Contabile",
+         "Coordinatore di servizi",
+         "Ispettore",
+         "Operatore responsabile conduzione di impianti complessi",
+         "Responsabile di gruppi operativi autonomi di medie dimensioni nei settori ambientale, pulizie, manutenzione e installazione, logistica"
+        ]
+       }
+      ],
+      "parametro": {
+       "valore": 174,
+       "riga": "VI 174"
+      },
+      "prova": {
+       "dove": "art. 8 del CCNL 31 maggio 2011",
+       "righe": [
+        "mesi 3 per i lavoratori inquadrati al 6° livello"
+       ]
+      }
      }
     },
     {
@@ -661,6 +1851,23 @@
       "fonte": "cnel_105782",
       "dove": "art. 10 del CCNL 31 maggio 2011",
       "testo": "i lavoratori che svolgono funzioni direttive che richiedono una specifica preparazione e capacità professionale con la necessaria autonomia e discrezionalità di poteri e iniziativa"
+     },
+     "inquadramento": {
+      "fonte": "cnel_105782",
+      "dove": "art. 10 del CCNL 31 maggio 2011",
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che svolgono funzioni direttive che richiedono una specifica preparazione e capacità professionale con la necessaria autonomia e discrezionalità di poteri e iniziativa (nell'ambito del processo di competenza) e che sono responsabili circa i risultati attesi/obiettivi da conseguire."
+      ],
+      "parametro": {
+       "valore": 201,
+       "riga": "VII 201"
+      },
+      "prova": {
+       "dove": "art. 8 del CCNL 31 maggio 2011",
+       "righe": [
+        "mesi 4 per i lavoratori inquadrati al 7° livello"
+       ]
+      }
      }
     },
     {
@@ -673,6 +1880,34 @@
       "dove": "art. 10 del CCNL 31 maggio 2011",
       "testo": "il personale con mansioni direttive che oltre alle caratteristiche indicate nella declaratoria di cui al VII livello ed a possedere esperienza acquisita a seguito di prolungato esercizio delle funzioni",
       "nota": "Per i quadri lo stesso articolo prevede un'indennità di funzione di 25,82 euro mensili lordi, che non è compresa nel minimo di questa pagina."
+     },
+     "inquadramento": {
+      "fonte": "cnel_105782",
+      "dove": "art. 10 del CCNL 31 maggio 2011",
+      "premessa": "Ai sensi e per gli effetti della legge 13 maggio 1985 n. 190 come modificata dalla legge 2 aprile 1986, n. 106, le Parti convengono quanto segue:",
+      "disposizioni": [
+       "la determinazione dei requisiti di appartenenza alla categoria di “quadro” viene effettuato dalle parti stipulanti con il presente contratto nazionale di lavoro.",
+       "In relazione a quanto sopra definito, in sede di prima applicazione, i datori di lavoro attribuiranno la qualifica di quadro ai lavoratori interessati con decorrenza 1/7/1989.",
+       "L’azienda, ai sensi del combinato disposto dall’art. 2049 c.c. e dall’art. 5 della legge 190/1985 è responsabile per i danni conseguenti a colpa arrecati dal quadro nello svolgimento della sua attività. La suddetta responsabilità può essere garantita anche mediante la sottoscrizione di apposita polizza assicurativa. L’azienda garantirà al quadro dipendente, anche attraverso eventuale polizza assicurativa, l’assistenza legale fino alla sentenza definitiva, per i procedimenti civili e penali, nei confronti del quadro medesimo per fatti che siano direttamente connessi all’esercizio delle funzioni attribuitegli.",
+       "Oltre quanto previsto dalla vigente normativa di legge in materia di brevetti e diritti d’autore, previa autorizzazione aziendale, è riconosciuta ai quadri la possibilità di pubblicazione nominativa di ricerche o lavori relativi alle attività svolte e di utilizzazione dei dati e delle informazioni acquisite nell’ambito dell’attività lavorativa medesima.",
+       "In relazione alle loro esigenze, le aziende di norma promuoveranno, anche avvalendosi delle Associazioni territoriali imprenditoriali di competenza, la partecipazione dei quadri ad iniziative di formazione finalizzate al miglioramento delle capacità professionali.",
+       "A decorrere dalla data di riconoscimento della qualifica di quadro da parte dell’azienda, verrà corrisposta ai lavoratori interessati una indennità di funzione di importo pari a € 25,82 mensili lorde da computarsi su tutti gli istituti contrattuali.",
+       "Per quanto qui non espressamente contemplato si fa concorde rinvio alle disposizioni proprie per la categoria degli impiegati.",
+       "Le parti si danno atto che, con la presente regolamentazione, si è data piena attuazione al disposto della legge 13 maggio 1985 n. 190 per quanto riguarda la categoria dei “quadri”."
+      ],
+      "declaratoria": [
+       "Appartengono a questo livello il personale con mansioni direttive che oltre alle caratteristiche indicate nella declaratoria di cui al VII livello ed a possedere esperienza acquisita a seguito di prolungato esercizio delle funzioni, sia preposto ad attività di coordinamento di servizi ed uffici fondamentali o svolga attività di alta specializzazione ed importanza ai fini dello sviluppo e della realizzazione degli obiettivi."
+      ],
+      "parametro": {
+       "valore": 220,
+       "riga": "Q 220"
+      },
+      "prova": {
+       "dove": "art. 8 del CCNL 31 maggio 2011",
+       "righe": [
+        "mesi 6 per i lavoratori inquadrati al livello Quadro"
+       ]
+      }
      }
     }
    ]
@@ -735,6 +1970,53 @@
       "dove": "art. 6",
       "testo": "i lavoratori che, pur non appartenendo alla categoria dei dirigenti, esplicano con carattere di continuità attività direttive di rilevante importanza per l'Azienda",
       "nota": "Ai quadri è riconosciuta un'indennità di funzione pari a 51,65 euro mensili lorde, che non è compresa nel minimo di questa pagina."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 169,
+       "riga": "Quadri – parametro 169"
+      },
+      "disposizioni": [
+       "Le parti si danno atto che con la definizione del livello Quadri è data attuazione al disposto della legge n. 190/85 sui quadri intermedi.",
+       "L'azienda, ai sensi del combinato disposto dell'art. 2049 Codice Civile e dell'articolo 5 della legge n. 190/85, è responsabile per i danni conseguenti a colpa arrecati dal quadro nello svolgimento della sua attività. La suddetta responsabilità può essere garantita anche mediante la sottoscrizione di apposita polizza assicurativa. L'azienda garantirà al quadro dipendente, anche attraverso polizza assicurativa, l'assistenza legale fino alla sentenza definitiva per i procedimenti civili e penali nei confronti del quadro medesimo per fatti che siano direttamente connessi all'esercizio delle funzioni attribuitegli.",
+       "In relazione alle loro esigenze, le aziende di norma promuoveranno la partecipazione dei singoli quadri a iniziative di formazione finalizzate al miglioramento delle capacità professionali.",
+       "Ai quadri è riconosciuta un’indennità di funzione pari a 51,65 euro mensili lorde."
+      ],
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che, pur non appartenendo alla categoria dei dirigenti, esplicano con carattere di continuità attività direttive di rilevante importanza per l'Azienda, con un elevato grado di responsabilità diretta su obiettivi e su risultati aziendali e autonomia decisionale per la soluzione di problemi caratterizzati da elevata complessità, variabilità ed eterogeneità, sulla base di politiche ed indirizzi generali impartiti dai dirigenti o dai titolari dell’azienda, richiedenti un alto grado di competenze specialistiche e/o manageriali.",
+       "Tali attività, che richiedono capacità di coordinamento, gestione, organizzazione, controllo, ricerca e progettazione, possono essere svolte o tramite la responsabilità di unità organizzative e/o strutture professionali di rilevante importanza per l'Azienda, o attraverso l'applicazione di notevoli competenze e conoscenze tecnico-specialistiche che richiedono il più alto livello di professionalità.",
+       "Tale livello è previsto nell’ambito di unità produttive multifunzionali con più di 40 dipendenti ed il lavoratore per essere inquadrato in questo livello, oltre a rispondere a tutte le caratteristiche sopra dettagliate, deve avere alle proprie dipendenze almeno 8 impiegati."
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Responsabili di filiale, agenzia, docks, silos e sito, capi servizio, capi reparto o capi ufficio con poteri di coordinamento, gestione, organizzazione e controllo dell'attività del ramo cui sono preposti, quando lo stesso ha le caratteristiche numeriche previste in declaratoria",
+         "responsabile aeroportuale delle attività di import-export e distribuzione (air couriers)",
+         "i gestori e reggenti autonomi di docks o silos",
+         "responsabile ICT",
+         "responsabile dei sistemi di elaborazione e delle nuove tecnologie",
+         "responsabile informatico dell’automazione",
+         "responsabile della conformità e dei rischi",
+         "logistic engineer: responsabile della gestione del controllo del flusso delle merci e del ciclo produttivo e dell’organizzazione dei magazzini",
+         "responsabile acquisti tecnologici",
+         "responsabile e-commerce",
+         "responsabile big-data",
+         "responsabile della qualità",
+         "responsabile della formazione",
+         "responsabile marketing e delle relazioni commerciali",
+         "responsabile della comunicazione"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "6 mesi per i quadri"
+       ]
+      }
      }
     },
     {
@@ -753,6 +2035,30 @@
        "Capo contabile o contabile incaricato di compilare il bilancio di gestione dell'azienda",
        "Impiegati muniti di patente di spedizioniere doganale"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 159,
+       "riga": "1° Livello – parametro 159"
+      },
+      "declaratoria": [
+       "Appartengono a questo livello gli impiegati sia tecnici che amministrativi, interni od esterni, che hanno funzioni direttive non rientranti in quelle previste per i quadri, nonché quelli aventi mansioni di concetto svolte in autonomia decisionale di particolare ampiezza e importanza, nei limiti delle sole direttive generali loro impartite. Profili esemplificativi ● Responsabili di filiale, agenzia, docks, silos e sito, capi servizio o capi reparto, capi movimento, ispettori, capi ufficio con mansioni di analoga importanza non rientranti nel livello superiore; ● capo contabile o contabile incaricato di compilare il bilancio di gestione dell'azienda; ● impiegati muniti di patente di spedizioniere doganale, quando la patente viene utilizzata per conto dell'azienda; ● produttori o acquisitori di traffici internazionali che svolgano, con specifiche conoscenze tecniche, lavoro autonomo ed abbiano la padronanza di lingue straniere; ● analista/programmatore responsabile della conduzione di progetti in autonomia o del centro elaborazione dati; ● capi magazzinieri con responsabilità tecnica ed amministrativa; ● capo turno Terminal; ● capo servizio manutenzione meccanica, elettrica ed elettronica; ● responsabile politiche tariffarie; ● capo operatore traffico traslochi, capo traffico traslochi; ● impiegati contenzionisti e segretari di direzione in quanto abbiano le funzioni specificate nella declaratoria; ● cassiere principale o che sovrintenda a più casse; ● incaricato controllo di gestione; ● coordinatore aeroportuale (air couriers); ● capo centro smistamento e distribuzione (air couriers); ● responsabile di laboratorio chimico-fisico; ● responsabile di terminal container gestito direttamente dall'azienda; ● responsabile ICT; ● responsabile dei sistemi di elaborazione e delle nuove tecnologie; ● responsabile informatico dell’automazione; ● responsabile della conformità e dei rischi; ● logistic engineer: responsabile della gestione del controllo del flusso delle merci e del ciclo produttivo e dell’organizzazione dei magazzini; ● responsabile acquisti tecnologici; ● responsabile e-commerce; ● responsabile big-data; ● responsabile della qualità; ● responsabile della formazione; ● responsabile marketing e delle relazioni commerciali; ● responsabile della comunicazione."
+      ],
+      "norma_transitoria": [
+       "I seguenti profili soppressi e non rinominati si intendono vigenti fino all’esaurimento del personale in forza alla data del 6.12.2024:",
+       "corrispondente in proprio in lingue estere con padronanza di almeno due lingue estere",
+       "Profili rinominati:",
+       "capo tariffista di traffico nazionale e/o internazionale o tariffista autonomo per traffici internazionali, in responsabile politiche tariffarie",
+       "incaricato della compilazione del budget aziendale, in incaricato controllo di gestione"
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "5 mesi per i dipendenti del 1° livello"
+       ]
+      }
      }
     },
     {
@@ -772,6 +2078,65 @@
        "Cassieri con responsabilità e oneri per errore",
        "Magazzinieri con responsabilità del carico e dello scarico"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 146,
+       "riga": "2° Livello – parametro 146"
+      },
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori con mansioni di concetto, che con specifica collaborazione svolgono attività amministrativa o tecnica caratterizzata da autonomia operativa e decisionale nei limiti delle direttive loro assegnate e che richiedono una particolare competenza professionale e/o formazione tecnico pratica ed una notevole esperienza nell’esercizio della funzione stessa."
+      ],
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Altri capi reparto o capi ufficio, anche distaccati",
+         "contabili che esplicano la loro attività con discrezionalità e autonomia per tutti gli articoli della contabilità aziendale, salvo quelli di fine gestione necessari per la formazione del bilancio",
+         "spedizioniere coadiutore",
+         "segretari/ assistenti di direzione con uso corrente di lingue straniere, in possesso di particolare competenza professionale",
+         "cassieri con responsabilità e oneri per errore",
+         "lavoratori con mansioni autonome operanti nel settore tecnico o commerciale",
+         "magazzinieri con responsabilità del carico e dello scarico",
+         "impiegati con mansioni autonome incaricati del servizio paghe e/o stipendi",
+         "addetto alle attività di marketing e sviluppo commerciale",
+         "magazziniere – capo piazzale responsabile del carico e dello scarico dei terminal containers",
+         "specialista IT",
+         "impiegati addetti alle spedizioni internazionali con mansioni comportanti la conoscenza specifica delle disposizioni valutarie, commerciali e doganali nel settore in cui operano, svolte con la discrezionalità propria dell’impiegato di concetto",
+         "pianificatore carico nave",
+         "capo officina manutenzione",
+         "supervisori operativi o servizio clienti (air couriers)",
+         "altri contenzionisti (ad esempio gli addetti alla definizione o quanto meno alla completa istruzione delle pratiche di contenzioso relative a danni e/o avarie e/o furti e/o mancanze e/o eccedenze delle merci trasportate)",
+         "esperti operanti in imprese di controllo con conoscenza completa delle tecniche di campionamento, cernita e selezione delle merci, misurazioni, calibrazioni nel loro specifico settore di attività",
+         "assistenti e/o esecutori di analisi, prove chimiche, fisiche, meccaniche, organolettiche, effettuate sia in azienda che in ambienti esterni operanti in imprese di controllo",
+         "acquisitori di traffici internazionali e/o nazionali",
+         "traduttori e/o interpreti",
+         "tariffisti per traffici internazionali marittimi e/o terrestri e/o tariffisti autonomi per traffici nazionali anche se si esprimono mediante codice",
+         "supervisore ufficio fatturazione",
+         "tecnico specializzato in sopralluoghi, preventivazione di tempi e costi, pianificazione delle operazioni di trasloco",
+         "specialista sicurezza digitale",
+         "gestore dei trasporti"
+        ]
+       }
+      ],
+      "norma_transitoria": [
+       "I seguenti profili soppressi e non rinominati si intendono vigenti fino all’esaurimento del personale in forza alla data del 6.12.2024:",
+       "impiegati addetti prevalentemente alle casse anticipate e/o inoltri",
+       "stenodattilografi in lingue estere anche operanti con sistemi di videoscrittura",
+       "addetti alla emissione in autonomia di lettere di vettura aeree",
+       "Profili rinominati:",
+       "operatore/programmatore che esegue e controlla sulla base di istruzioni superiori e con riferimento a procedure esistenti i vari cicli di lavoro dell'elaboratore assicurandone la regolarità. Traduce in programmi i problemi tecnici e/o amministrativi, componendone i relativi diagrammi, in specialista IT",
+       "operatore Ced in unità articolate, in specialista IT",
+       "capi fatturisti, in supervisione ufficio fatturazione"
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "4 mesi per i dipendenti del 2° livello e per i conducenti di autoveicoli inquadrati nella qualifica 3 parametro A, B, C e nella qualifica 2 parametro D, E, F"
+       ]
+      }
      }
     },
     {
@@ -789,6 +2154,72 @@
        "Gruisti addetti alle gru su automezzi semoventi di portata maggiore di 20 tonnellate",
        "Conduzione di macchine operatrici particolarmente complesse"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 132,
+       "riga": "3° Livello Super – parametro 132"
+      },
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori con mansioni di concetto o con cognizioni tecnico-pratiche inerenti alla impiantistica, alla tecnologia del lavoro ed alla utilizzazione delle macchine, o particolari capacità ed abilità conseguite mediante diplomi di istituti professionali e che guidino e controllino altri lavoratori con limitata iniziativa per il risultato e la condotta degli stessi. Inoltre, appartengono al presente livello gli operai aventi specifica professionalità ed alta specializzazione addetti alla guida di mezzi particolarmente impegnativi, alla riparazione di motori - sempre che siano in grado di effettuare il completo smontaggio e rimontaggio di qualsiasi parte di esso - e collaudo per l'esame complessivo della funzionalità degli automezzi."
+      ],
+      "profili": [
+       {
+        "gruppo": "Operai",
+        "esempi": [
+         "gruisti addetti alle gru su automezzi semoventi di portata maggiore di 20 tonnellate",
+         "conduzione di macchine operatrici particolarmente complesse, con esperienza operativa sui vari tipi di terreno e operatore gru portainer di banchina polivalente per mezzi di traslazione e sollevamento con responsabilità della manutenzione ordinaria dei mezzi",
+         "tecnico specialista in una o più delle seguenti specializzazioni: elettrotecnica, elettronica, meccanica, impiantistica che con interpretazione critica di disegni e schemi funzionali esegue con autonomia operativa lavori di particolare impegno e complessità relativa alla costruzione e modifica di impianti e macchinari e i cui interventi risultino risolutivi",
+         "operatore di quadri sinottici complessi per l’introduzione, la manipolazione e la riconsegna delle merci nei silos granari portuali",
+         "tecnico frigorista responsabile della sala macchine e del funzionamento e manutenzione elettromeccanica degli impianti e della rete di distribuzione del freddo",
+         "motoristi e/o collaudatori",
+         "capi operai"
+        ]
+       },
+       {
+        "gruppo": "Impiegati",
+        "esempi": [
+         "Personale ausiliario dello spedizioniere doganale che opera nell’ambito delle dogane o della sezione doganale con autorizzazione doganale (CCNL Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+         "addetti al servizio clienti senior dopo 24 mesi (Customer Service)",
+         "telesales senior dopo 24 mesi",
+         "city couriers senior dopo 18 mesi (Air couriers)",
+         "operatore addetto alle trilaterali automatizzate",
+         "assistente alla pesatura e/o taratura delle merci con certificazione",
+         "addetti ai campionamenti e finalizzazione dei campioni",
+         "addetti al controllo imballaggi con certificazione",
+         "pianificatore (piazzale, personale e mezzi, ferrovia)",
+         {
+          "testo": "addetti alla gestione di: contabilità generale; contabilità industriale; controllo gestione commesse; stipendi e paghe (CCNL Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+          "pezzi": [
+           "addetti alla gestione di: contabilità generale;",
+           "contabilità industriale;",
+           "controllo gestione commesse;",
+           "stipendi e paghe;",
+           "(CCNL Parte speciale, Sezione seconda -",
+           "Ex CCNL magazzini generali, depositi",
+           "per conto terzi e aziende produttrici di",
+           "energia refrigerante e ghiaccio)"
+          ]
+         },
+         "responsabile magazzino ricambi e materiale tecnico di consumo",
+         "ausiliari doganali",
+         "vice magazzinieri",
+         "addetto operativo per la gestione dei traffici/disponente"
+        ]
+       }
+      ],
+      "norma_transitoria": [
+       "Profili rinominati:",
+       "dichiaranti doganali in sottordine, in ausiliari doganali"
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "3 mesi per i dipendenti del 3° livello Super, 3° livello, 4° livello, 4° livello Junior e per i conducenti di autoveicoli inquadrati nella qualifica 1 parametro G, H"
+       ]
+      }
      }
     },
     {
@@ -807,6 +2238,85 @@
        "Capisquadra normalmente addetti a traslochi di mobilio ed ai trasporti eccezionali",
        "Addetti a gru semoventi con portata inferiore a 20 tonnellate e a gru a ponte cabinate"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 128,
+       "riga": "3° Livello – parametro 128"
+      },
+      "declaratoria": [
+       "Appartengono a questo livello lavoratori che svolgono attività richiedenti preparazione risultante da diplomi di istituti o centri professionali oppure acquisita attraverso conoscenza diretta mediante una corrispondente esperienza di lavoro che consenta anche di effettuare riparazioni di notevole entità degli impianti, il loro montaggio e smontaggio in dipendenza delle riparazioni stesse. I lavoratori che con specifica collaborazione svolgono attività esecutive di natura tecnico-amministrativa che richiedono una particolare preparazione e pratica di ufficio o corrispondente esperienza di lavoro; le mansioni sono svolte con autonomia della esecuzione del lavoro e conseguente variabilità delle condizioni operative che si manifesta nella integrazione o nell'adattamento delle procedure assegnate alle concrete situazioni di lavoro."
+      ],
+      "profili": [
+       {
+        "gruppo": "Operai",
+        "esempi": [
+         "conducenti di motobarche",
+         "conducenti di natanti azionati da propulsione meccanica",
+         "trattoristi (CCNL Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+         "capisquadra normalmente addetti a traslochi di mobilio ed ai trasporti eccezionali",
+         "addetti a gru semoventi con portata inferiore a 20 tonnellate e a gru a ponte cabinate",
+         "conducenti di carrelli elevatori di portata superiore a 30 quintali e operatori di autoscale nell’attività di trasloco oltre i 34 metri di altezza (CCNL Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+         "lavoratori che possedendo le necessarie capacità tecniche ed adeguate esperienze professionali svolgono funzioni di: falegnami provetti, idraulici provetti, elettricisti provetti, saldatori elettrici o autogeni provetti, meccanici provetti",
+         "esecuzione di qualsiasi lavoro di natura complessa, sulla base di indicazioni, schizzi di massima, per l’imballaggio di attrezzature, macchine o loro parti, provvedendo alla costruzione delle casse o gabbie",
+         "imballatori",
+         "operai specializzati d'officina",
+         "macchinisti frigoristi con patente e con certificato di abilitazione alle operazioni relative all'impiego di gas tossici, ove sia richiesto dalle vigenti leggi",
+         "conducenti con abilitazione F.S. al traino di vagoni ferroviari",
+         "lavoratori che, possedendo la necessaria capacità tecnica sono adibiti a condurre più mezzi meccanici tali da richiedere patenti o impegno tecnico di notevole livello con responsabilità della manutenzione ordinaria e anche altri mezzi di traslazione e movimento compreso carrelli porta containers",
+         "attività di operatore di piattaforma aerea",
+         "operazioni di magazzino con l’utilizzo anche di mappe informatiche per la gestione fisica delle merci",
+         "meccanici aggiustatori provetti di bilance automatiche",
+         "bilancisti addetti alle bilance automatiche dei soli silos portuali",
+         "preposti alla conduzione di nastri trasportatori dei silos che compiono lavori ed operazioni di notevole difficoltà, delicatezza e complessità e piccole riparazioni la cui corretta esecuzione richieda specifiche capacità tecnico-pratiche",
+         "operatori di pompe di azionamento di torrette e conduttori di pompe di aspirazione di silos",
+         "pesatore pubblico munito di apposita patente",
+         "deckman",
+         "capisquadra di magazzino, ribalta e trasloco che coordinino più di 3 operai"
+        ]
+       },
+       {
+        "gruppo": "Impiegati",
+        "esempi": [
+         "Impiegati addetti alla cassa o ai prelevamenti o versamenti, con esclusione dei semplici portavalori",
+         "impiegati muniti di delega o di procura limitata per le operazioni ferroviarie, postali e bancarie",
+         "impiegati addetti al servizio di esazione, sempreché siano autorizzati a quietanzare e a versare",
+         "personale ausiliario dello spedizioniere doganale che opera nell’ambito delle dogane o della sezione doganale con autorizzazione doganale (CCNL Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+         "agenti esterni consegnatari di merci con il carico-scarico e spedizioni di merci",
+         "magazzinieri con responsabilità del carico e scarico del magazzino merci, sempreché non compiano abitualmente mansioni manuali",
+         "fatturisti su tariffe già stabilite anche operanti su videoterminali",
+         "compilatori di polizze di carico e lettere di vettura aerea anche operanti su videoterminali",
+         "compilatori di bolle doganali",
+         "fattorini con mansioni impiegatizie che prevalentemente facciano prelevamenti o versamenti in banca per l'azienda e non per terzi, pagamenti e/o incassi fatture, pagamento noli, trasporti, ecc. (CCNL Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+         "operatori su sistemi di potenzialità medio-piccola e terminalisti che eseguono operazioni di inserimento di dati per la lettura da documenti oppure che ricevono dati video o a stampa utilizzando programmi preesistenti",
+         "city couriers junior (air couriers)",
+         "agente di smistamento/operatore aeroportuale senior dopo 24 mesi (air couriers)",
+         "addetti al servizio clienti junior (Customer Service)",
+         "telesales junior",
+         "impiegati addetti alla compilazione di lettere di vettura e/o bollette di spedizione comportante la specifica conoscenza delle procedure aggiuntive come contrassegni, anticipate e altre, anche con sistemi computerizzati",
+         "addetto alla segreteria di funzione",
+         "addetto agli affari e servizi generali",
+         "tecnico informatico",
+         "dispatcher",
+         "mediatore culturale che favorisca la comprensione e la comunicazione tra individui, gruppi, organizzazioni e servizi"
+        ]
+       }
+      ],
+      "norma_transitoria": [
+       "I seguenti profili soppressi e non rinominati si intendono vigenti fino all’esaurimento del personale in forza alla data del 6.12.2024:",
+       "archivisti (Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+       "telefonisti esclusivi e/o centralinisti (Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+       "telescriventi in lingua italiana o su testi già predisposti in lingua estera",
+       "contabili d’ordine (Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)"
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "3 mesi per i dipendenti del 3° livello Super, 3° livello, 4° livello, 4° livello Junior e per i conducenti di autoveicoli inquadrati nella qualifica 1 parametro G, H"
+       ]
+      }
      }
     },
     {
@@ -825,6 +2335,76 @@
        "Gruisti, conduttori di gru a pulsantiera e analoghe attrezzature per la movimentazione e stivaggio delle merci",
        "Facchino specializzato"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 122,
+       "riga": "4° Livello – parametro 122"
+      },
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che svolgono attività per abilitarsi alle quali occorrono periodi di tirocinio o corsi di addestramento per compiere lavori ed operazioni delicate e complesse, la cui corretta esecuzione richiede specifiche e non comuni capacità tecnico-pratiche. I lavoratori che con mansioni d'ordine e con specifica collaborazione svolgono attività amministrative e/o tecnico-operative che richiedono una preparazione acquisibile attraverso l’esperienza di lavoro e/o la formazione professionale. Le mansioni sono svolte sulla base di disposizioni o procedure predeterminate e comportano limitate responsabilità e autonomia."
+      ],
+      "profili": [
+       {
+        "gruppo": "Operai",
+        "esempi": [
+         "Operai con mansioni multiple di magazzino e/o terminal (carico; scarico; spunta documenti, prelievo e approntamento delle merci)",
+         "operatore di terminal contenitori che segnala i danni a contenitori, il posizionamento e la movimentazione degli stessi in base a disposizioni ricevute",
+         "gruisti, conduttori di gru a pulsantiera e analoghe attrezzature per la movimentazione e stivaggio delle merci",
+         "lavoratori che esercitando normalmente le funzioni di pesatura, sono autorizzati dall'azienda a rilasciare a terzi i documenti del peso eseguito",
+         "addetti alla preparazione ordini, gestione della linea, ricezione, smistamento, spedizione della merce, che compiono lavori ed operazioni delicate e complesse",
+         "addetti alla costruzione, al montaggio e all’allestimento di elementi complessi",
+         "facchino specializzato: lavoratore che esegue le proprie mansioni con cognizioni tecnico pratiche inerenti l'utilizzazione di una pluralità di macchine, tecnologie e mezzi di sollevamento in analogia ai profili professionali del presente livello ovvero facchino con responsabilità del carico – scarico",
+         "conducenti di carrelli elevatori di portata inferiore a 30 q.li e operatori di autoscale nell’attività di trasloco sino a 34 metri di altezza (CCNL Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+         "operai qualificati quali: elettricisti, falegnami, idraulici, meccanici",
+         "bilancisti addetti alle bilance automatiche",
+         "addetti alla conduzioni di nastri trasportatori",
+         "personale di custodia che svolge controlli, sorveglianze e verifiche delle merci e degli impianti",
+         "aiuto macchinisti frigoristi",
+         "trattoristi (CCNL Parte speciale, Sezione seconda – Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+         "carrellisti (CCNL Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+         "attività di manovratori sui raccordi ferroviari insistenti su aree geografiche intersecanti sedi stradali interpedonali",
+         "altri capisquadra",
+         "tecnico a bordo treni",
+         "operaio addetto alla risoluzione di problematiche relative ai mezzi di movimentazione e ai sistemi tecnologici"
+        ]
+       },
+       {
+        "gruppo": "Impiegati",
+        "esempi": [
+         "Altri compilatori di lettere di vettura, bollette di spedizione, ecc., non rientranti nel 3° livello anche con sistemi computerizzati",
+         "fattorini di ufficio non rientranti nel 3° livello",
+         "agente di smistamento ed operatore aeroportuale junior (air couriers)",
+         "commessi contatori di calata",
+         "spuntatori",
+         "receptionist – addetto al centralino",
+         "chat operator",
+         "impiegato addetto amministrativo"
+        ]
+       }
+      ],
+      "norma_transitoria": [
+       "I seguenti profili soppressi e non rinominati si intendono vigenti fino all’esaurimento del personale in forza alla data del 6.12.2024:",
+       "muratori",
+       "fattorini di ufficio non rientranti nel 3° livello (Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+       "dattilografi, anche con sistemi di videoscrittura (Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+       "fattorini con mansioni impiegatizie d’ufficio o magazzino che prevalentemente facciano prelevamenti in banca, pagamenti e incassi di fatture, pagamenti di noli, trasporti, ecc. (Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+       "archivisti (Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+       "centralinista responsabile anche del servizio di comunicazioni automatiche (office automation) e reception aziendale (Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+       "contabili d’ordine (Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+       "compilatori di polizze di carico e bolle di accompagnamento e lettere di vettura (Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+       "aiuto contabile d’ordine (Parte speciale, Sezione prima - Ex CCNL autotrasporto, spedizione merci e logistica)",
+       "Profili rinominati:",
+       "preparatori di ordini addetti anche al montaggio e riempimento di elementi prefabbricati, casse, gabbie, scatole, palette, ecc. e addetti alla reggettatura, in addetti alla preparazione ordini, gestione della linea, ricezione, smistamento, spedizione della merce, che compiono lavori ed operazioni delicate e complesse"
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "3 mesi per i dipendenti del 3° livello Super, 3° livello, 4° livello, 4° livello Junior e per i conducenti di autoveicoli inquadrati nella qualifica 1 parametro G, H"
+       ]
+      }
      }
     },
     {
@@ -839,6 +2419,23 @@
       "dove": "art. 6",
       "testo": "i lavoratori adibiti a lavori che richiedono specifiche conoscenze tecniche e capacità pratiche",
       "nota": "Il contratto vi comprende gli addetti alla movimentazione merci che usano attrezzature e mezzi di sollevamento complessi per i quali non serve la patente di guida prevista per le aree pubbliche, esclusi i conducenti dei carrelli elevatori dei livelli superiori."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 119,
+       "riga": "4° Livello Junior – parametro 119"
+      },
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori adibiti a lavori che richiedono specifiche conoscenze tecniche e capacità pratiche. Gli addetti alle attività di movimentazione merci che, fermi restando i requisiti professionali di cui sopra, impiegano attrezzature e mezzi di sollevamento complessi per i quali non è necessaria la patente di guida prevista per le aree pubbliche e con esclusione dei conducenti dei carrelli elevatori di cui ai livelli superiori."
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "3 mesi per i dipendenti del 3° livello Super, 3° livello, 4° livello, 4° livello Junior e per i conducenti di autoveicoli inquadrati nella qualifica 1 parametro G, H"
+       ]
+      }
      }
     },
     {
@@ -857,6 +2454,73 @@
        "Facchino qualificato",
        "Attività di carico e scarico merci con utilizzo anche di transpallets manuali ed elettrici, conducenti di carrelli elettrici"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 116,
+       "riga": "5° Livello – parametro 116"
+      },
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che svolgono lavori qualificati per la cui esecuzione sono richieste adeguate conoscenze professionali. Le mansioni sono svolte sulla base di disposizioni o procedure predeterminate e comportano responsabilità e autonomia limitatamente alla corretta esecuzione del proprio lavoro. Rientrano in questo livello anche le attività di movimentazione merci e di magazzini che comportano l’utilizzo di mezzi meccanici e/o elettrici di limitata complessità che richiedono normale capacità esecutiva."
+      ],
+      "profili": [
+       {
+        "gruppo": "Operai",
+        "esempi": [
+         "Addetto rizzaggio/derizzaggio",
+         "attività di addetto al magazzino comprese le attività di ricevimento, controllo e stoccaggio delle masserizie nelle attività di trasloco",
+         "facchino qualificato: lavoratore con adeguate conoscenze professionali che svolge attività di carico e scarico merci per le quali utilizza strumenti con contenuto tecnologico",
+         "attività di carico e scarico merci con utilizzo anche di transpallets manuali ed elettrici, conducenti di carrelli elettrici",
+         "attività di carico e scarico merci e di montaggio arredi con utilizzo anche di transpallets manuali ed elettrici, conducenti di carrelli elettrici nonché di PAL BAC – MULTILIFT nell’attività di trasloco",
+         "semplici attività comuni di supporto alla produzione od ai servizi",
+         "operazioni semplici di imbragaggio di materiale o merci",
+         "attività di conducenti di macchine operatrici di piccole dimensioni che richiedono normale capacità esecutiva",
+         "attività di preparazione degli ordini completa oppure che prevede una serie di operazioni (picking e/o ventilazione e/o confezionamento a fine filiera) con conseguente montaggio e riempimento di elementi prefabbricati (casse, gabbie, scatole, pallet, roller, ecc.) e di reggettatura, per le quali utilizza strumenti con contenuto tecnologico",
+         "manovra di gru che effettuano operazioni di sollevamento, trasporto e deposito di materiali o merci, ovvero operazioni di carico e scarico mezzi anche a bordo di mezzi a conduzione semplice (gru regolate a terra)",
+         "guardiani e portinai notturni e diurni con semplici compiti di sorveglianza dell'accesso agli impianti",
+         "uomini di garage (lavaggio vetture, riparazioni gomme, pulizia locali garage)",
+         "operai comuni di manutenzione di garage e di officina",
+         "chiattaioli",
+         "barcaioli",
+         "fattorini addetti alla presa e consegna",
+         "attività di manutentore sui raccordi ferroviari di limitata complessità",
+         "manovratori di paranco a bandiera",
+         "addetto nell’attività di trasloco"
+        ]
+       },
+       {
+        "gruppo": "Impiegati",
+        "nota_gruppo": {
+         "testo": "(CCNL Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+         "pezzi": [
+          "(CCNL",
+          "Parte speciale, Sezione seconda - Ex CCNL magazzini",
+          "generali, depositi per conto terzi e aziende produttrici di",
+          "energia refrigerante e ghiaccio)"
+         ]
+        },
+        "esempi": [
+         "Fattorini",
+         "addetti a mansioni semplici di segreteria"
+        ]
+       }
+      ],
+      "norma_transitoria": [
+       "I seguenti profili soppressi e non rinominati si intendono vigenti fino all’esaurimento del personale in forza alla data del 6.12.2024:",
+       "dattilografi (Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+       "telefonisti e centralinisti addetti ad impianti fino a tre linee esterne (Parte speciale, Sezione seconda - Ex CCNL magazzini generali, depositi per conto terzi e aziende produttrici di energia refrigerante e ghiaccio)",
+       "Profili rinominati:",
+       "attività di preparazione degli ordini (Picking) con conseguente montaggio e riempimento di elementi prefabbricati (casse, gabbie, scatole, pallet, roller ecc) e di reggettatura, in attività di preparazione degli ordini completa oppure che prevede una serie di operazioni (picking e/o ventilazione e/o confezionamento a fine filiera) con conseguente montaggio e riempimento di elementi prefabbricati (casse, gabbie, scatole, pallet, roller, ecc.) e di reggettatura, per le quali utilizza strumenti con contenuto tecnologico"
+      ],
+      "nota_a_verbale": "Le parti stipulanti il CCNL ribadiscono che le attività previste al presente livello sono da riferirsi anche alla tipologia merceologica che riguarda la movimentazione e preparazione di documentazione, plichi, dossier o corrispondenza e che la semplice manipolazione di documenti inerente alla stessa preparazione, non implica attività diverse da quelle ricomprese al presente livello.",
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "1 mese per tutti gli altri lavoratori"
+       ]
+      }
      }
     },
     {
@@ -875,6 +2539,39 @@
        "Addetto recupero di contenitori ed attrezzature di imballaggio",
        "Guardiani e/o personale di custodia alla porta"
       ]
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "parametro": {
+       "valore": 109,
+       "riga": "6° Livello – parametro 109"
+      },
+      "declaratoria": [
+       "Appartengono a questo livello i lavoratori che svolgono attività produttive che richiedono limitate conoscenze professionali; le attività previste in questo livello non comportano responsabilità ed autonomia. In particolare appartengono a questo livello i lavoratori addetti alla movimentazione merci che utilizzano mezzi di sollevamento semplici."
+      ],
+      "profili": [
+       {
+        "gruppo": "Operai",
+        "esempi": [
+         "Attività manuali di scarico e carico merci – facchino comune, addetto magazzino comune",
+         "addetto recupero di contenitori ed attrezzature di imballaggio",
+         "addetto comuni lavori di pulizia anche con l'ausilio di mezzi meccanici e/o elettrici",
+         "manovali comuni, compresi quelli di officina",
+         "guardiani e/o personale di custodia alla porta"
+        ]
+       }
+      ],
+      "norma_transitoria": [
+       "Profili rinominati:",
+       "facchino, in facchino comune, addetto magazzino comune"
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "1 mese per tutti gli altri lavoratori"
+       ]
+      }
      }
     },
     {
@@ -893,6 +2590,35 @@
        "Trasporti per i quali è necessario operare con specifiche attrezzature (es. bisarche"
       ],
       "nota": "Qualifica 3, lettera C, parametro 133,5."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Conducenti in possesso di patente C – E che conducono veicoli per i quali è previsto il possesso delle rispettive abilitazioni e dotati di apparato cronotachigrafo, che svolgono attività di guida e le operazioni accessorie ai trasporti, nei confronti dei quali trovano applicazione le disposizioni di cui all’art 11 bis."
+      ],
+      "parametro": {
+       "valore": 133.5,
+       "riga": "Lettera C parametro 133,5"
+      },
+      "qualifica": 3,
+      "lettera": "C",
+      "profili": [
+       {
+        "gruppo": "Conducenti adibiti a",
+        "esempi": [
+         "Servizi di trasporto merci in ambito nazionale e internazionale soggetti a specifiche normative e abilitazioni professionali (ATP, ADR, HACCP, trasporto animali vivi, etc.), per i quali spetta l’indennità di trasferta di cui all’art. 62",
+         "Trasporti per i quali è necessario operare con specifiche attrezzature (es. bisarche, veicoli dotati di apparati di sollevamento e gru di portata superiore a 20 tonnellate, cisterne dotate di apparecchiature di carico e scarico pneumatico, frigoriferi, nonché i trasporti eccezionali, etc.)"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "4 mesi per i dipendenti del 2° livello e per i conducenti di autoveicoli inquadrati nella qualifica 3 parametro A, B, C e nella qualifica 2 parametro D, E, F"
+       ]
+      }
      }
     },
     {
@@ -910,6 +2636,34 @@
        "Servizi di trasporto in ambito nazionale e internazionale (non sottoposti a particolari abilitazioni, es. container, casse mobili, groupage, centinati, etc.)"
       ],
       "nota": "Qualifica 3, lettera B, parametro 133."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Conducenti in possesso di patente C – E che conducono veicoli per i quali è previsto il possesso delle rispettive abilitazioni e dotati di apparato cronotachigrafo, che svolgono attività di guida e le operazioni accessorie ai trasporti, nei confronti dei quali trovano applicazione le disposizioni di cui all’art 11 bis."
+      ],
+      "parametro": {
+       "valore": 133.0,
+       "riga": "Lettera B parametro 133"
+      },
+      "qualifica": 3,
+      "lettera": "B",
+      "profili": [
+       {
+        "gruppo": "Conducenti adibiti a",
+        "esempi": [
+         "Servizi di trasporto in ambito nazionale e internazionale (non sottoposti a particolari abilitazioni, es. container, casse mobili, groupage, centinati, etc.) per i quali spetta l’indennità di trasferta di cui all’art. 62"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "4 mesi per i dipendenti del 2° livello e per i conducenti di autoveicoli inquadrati nella qualifica 3 parametro A, B, C e nella qualifica 2 parametro D, E, F"
+       ]
+      }
      }
     },
     {
@@ -928,6 +2682,35 @@
        "Servizi di trasporto ripetitivi, che hanno origine dalla stessa area"
       ],
       "nota": "Qualifica 3, lettera A, parametro 132,5."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Conducenti in possesso di patente C – E che conducono veicoli per i quali è previsto il possesso delle rispettive abilitazioni e dotati di apparato cronotachigrafo, che svolgono attività di guida e le operazioni accessorie ai trasporti, nei confronti dei quali trovano applicazione le disposizioni di cui all’art 11 bis."
+      ],
+      "parametro": {
+       "valore": 132.5,
+       "riga": "Lettera A parametro 132,5"
+      },
+      "qualifica": 3,
+      "lettera": "A",
+      "profili": [
+       {
+        "gruppo": "Conducenti adibiti a",
+        "esempi": [
+         "Servizi di trasporto effettuati all’interno di aree produttive, logistiche, portuali, terminalistiche, interportuali e cave",
+         "Servizi di trasporto ripetitivi, che hanno origine dalla stessa area e per le quali l’impegno giornaliero termina presso lo stesso luogo di inizio del servizio"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "4 mesi per i dipendenti del 2° livello e per i conducenti di autoveicoli inquadrati nella qualifica 3 parametro A, B, C e nella qualifica 2 parametro D, E, F"
+       ]
+      }
      }
     },
     {
@@ -936,7 +2719,36 @@
      "nome": "Livello F2 (viaggiante)",
      "slug": "livello-f2",
      "gruppo": "viaggiante",
-     "gruppo_nome": "Personale viaggiante"
+     "gruppo_nome": "Personale viaggiante",
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Conducenti che utilizzano autocarri isolati per i quali è previsto il possesso della patente C dotati di apparato cronotachigrafo che svolgono attività di guida e le operazioni accessorie ai trasporti, nei confronti dei quali trovano applicazione le disposizioni di cui all’art 11 bis."
+      ],
+      "parametro": {
+       "valore": 129.5,
+       "riga": "Lettera F parametro 129,5"
+      },
+      "qualifica": 2,
+      "lettera": "F",
+      "profili": [
+       {
+        "gruppo": "Conducenti adibiti a",
+        "esempi": [
+         "Servizi di trasporto merci in ambito nazionale e internazionale soggetti a specifiche normative e abilitazioni professionali (ATP, ADR, HACCP, trasporto animali vivi, etc.), per i quali spetta l’indennità di trasferta di cui all’art. 62"
+        ]
+       }
+      ],
+      "nota_nostra": "Per la lettera F il contratto dà la declaratoria della qualifica 2 e gli esempi qui sopra; le cifre di questo livello non le pubblichiamo (minimo ed EPA non sommano al totale stampato).",
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "4 mesi per i dipendenti del 2° livello e per i conducenti di autoveicoli inquadrati nella qualifica 3 parametro A, B, C e nella qualifica 2 parametro D, E, F"
+       ]
+      }
+     }
     },
     {
      "id": "e2",
@@ -953,6 +2765,34 @@
        "Operazioni di trasporto merci in ambito nazionale e internazionale (non sottoposte a particolari abilitazioni, es. container, casse mobili, groupage, centinati, etc.)"
       ],
       "nota": "Qualifica 2, lettera E, parametro 129."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Conducenti che utilizzano autocarri isolati per i quali è previsto il possesso della patente C dotati di apparato cronotachigrafo che svolgono attività di guida e le operazioni accessorie ai trasporti, nei confronti dei quali trovano applicazione le disposizioni di cui all’art 11 bis."
+      ],
+      "parametro": {
+       "valore": 129.0,
+       "riga": "Lettera E parametro 129"
+      },
+      "qualifica": 2,
+      "lettera": "E",
+      "profili": [
+       {
+        "gruppo": "Conducenti adibiti a",
+        "esempi": [
+         "Operazioni di trasporto merci in ambito nazionale e internazionale (non sottoposte a particolari abilitazioni, es. container, casse mobili, groupage, centinati, etc.) per le quali spetta l’indennità di trasferta di cui all’art. 62"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "4 mesi per i dipendenti del 2° livello e per i conducenti di autoveicoli inquadrati nella qualifica 3 parametro A, B, C e nella qualifica 2 parametro D, E, F"
+       ]
+      }
      }
     },
     {
@@ -971,6 +2811,36 @@
        "Servizi di trasporto effettuati con veicoli dotati di apparati di sollevamento e gru di portata inferiore alle 20 tonnellate"
       ],
       "nota": "Qualifica 2, lettera D, parametro 128,5."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Conducenti che utilizzano autocarri isolati per i quali è previsto il possesso della patente C dotati di apparato cronotachigrafo che svolgono attività di guida e le operazioni accessorie ai trasporti, nei confronti dei quali trovano applicazione le disposizioni di cui all’art 11 bis."
+      ],
+      "parametro": {
+       "valore": 128.5,
+       "riga": "Lettera D parametro 128,5"
+      },
+      "qualifica": 2,
+      "lettera": "D",
+      "profili": [
+       {
+        "gruppo": "Conducenti adibiti a",
+        "esempi": [
+         "Servizi di trasporto effettuati all’interno di aree produttive, logistiche, portuali, terminalistiche, interportuali e cave",
+         "Servizi di trasporto ripetitivi, che hanno origine dalla stessa area e per le quali l’impegno giornaliero termina presso lo stesso luogo di inizio del servizio",
+         "Servizi di trasporto effettuati con veicoli dotati di apparati di sollevamento e gru di portata inferiore alle 20 tonnellate"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "4 mesi per i dipendenti del 2° livello e per i conducenti di autoveicoli inquadrati nella qualifica 3 parametro A, B, C e nella qualifica 2 parametro D, E, F"
+       ]
+      }
      }
     },
     {
@@ -990,6 +2860,35 @@
        "Personale in possesso di attestato di abilitazione all'esercizio del servizio di scorta tecnica"
       ],
       "nota": "Qualifica 1, lettera H, parametro 124,5."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Conducenti che utilizzano veicoli per i quali è previsto il possesso della patente B non dotati di apparato cronotachigrafo, adibiti in attività di logistica distributiva e di corriere espresso che svolgono attività di guida e le operazioni accessorie ai trasporti."
+      ],
+      "parametro": {
+       "valore": 124.5,
+       "riga": "Lettera H parametro 124,5"
+      },
+      "qualifica": 1,
+      "lettera": "H",
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Conducenti in possesso di particolari abilitazioni, ad es. conducenti che trasportano materiali radioattivi e/o esplosivi",
+         "Personale in possesso di attestato di abilitazione all’esercizio del servizio di scorta tecnica che viene adibito esclusivamente alla guida di veicoli per i quali è richiesta la patente B"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "3 mesi per i dipendenti del 3° livello Super, 3° livello, 4° livello, 4° livello Junior e per i conducenti di autoveicoli inquadrati nella qualifica 1 parametro G, H"
+       ]
+      }
      }
     },
     {
@@ -1008,6 +2907,35 @@
        "Conducenti adibiti in attività di logistica distributiva e di corriere espresso che svolgono attività di guida e operazioni accessorie ai trasporti"
       ],
       "nota": "Qualifica 1, lettera G, parametro 124."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Conducenti che utilizzano veicoli per i quali è previsto il possesso della patente B non dotati di apparato cronotachigrafo, adibiti in attività di logistica distributiva e di corriere espresso che svolgono attività di guida e le operazioni accessorie ai trasporti."
+      ],
+      "parametro": {
+       "valore": 124.0,
+       "riga": "Lettera G parametro 124"
+      },
+      "qualifica": 1,
+      "lettera": "G",
+      "profili": [
+       {
+        "gruppo": null,
+        "esempi": [
+         "Conducenti adibiti in attività di logistica distributiva e di corriere espresso che svolgono attività di guida e operazioni accessorie ai trasporti",
+         "Conducenti che utilizzano veicoli per i quali è previsto il possesso della patente B non dotati di apparato cronotachigrafo adibiti a trasporti a lungo raggio ai quali spetta l’indennità di trasferta di cui all’art. 62"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "3 mesi per i dipendenti del 3° livello Super, 3° livello, 4° livello, 4° livello Junior e per i conducenti di autoveicoli inquadrati nella qualifica 1 parametro G, H"
+       ]
+      }
      }
     },
     {
@@ -1024,6 +2952,29 @@
       "dove": "art. 6",
       "testo": "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l'utilizzo di cicli, ciclomotori e motocicli",
       "nota": "Lettera I: personale viaggiante che utilizza cicli. Si parte dal parametro 110 e, trascorsi 6 mesi, si passa al parametro 116. Questa pagina riguarda i primi 6 mesi (parametro 110)."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l’utilizzo di cicli, ciclomotori e motocicli ai quali non spetta l’indennità di trasferta di cui all’art. 62 del CCNL."
+      ],
+      "lettera": "I",
+      "profili": [
+       {
+        "gruppo": "Lettera I",
+        "esempi": [
+         "Operai - Personale viaggiante che utilizza cicli - parametro 110 che trascorsi 6 mesi passerà al parametro 116"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "1 mese per tutti gli altri lavoratori"
+       ]
+      }
      }
     },
     {
@@ -1040,6 +2991,29 @@
       "dove": "art. 6",
       "testo": "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l'utilizzo di cicli, ciclomotori e motocicli",
       "nota": "Lettera I: personale viaggiante che utilizza cicli. Si parte dal parametro 110 e, trascorsi 6 mesi, si passa al parametro 116. Questa pagina riguarda il periodo dopo i primi 6 mesi (parametro 116)."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l’utilizzo di cicli, ciclomotori e motocicli ai quali non spetta l’indennità di trasferta di cui all’art. 62 del CCNL."
+      ],
+      "lettera": "I",
+      "profili": [
+       {
+        "gruppo": "Lettera I",
+        "esempi": [
+         "Operai - Personale viaggiante che utilizza cicli - parametro 110 che trascorsi 6 mesi passerà al parametro 116"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "1 mese per tutti gli altri lavoratori"
+       ]
+      }
      }
     },
     {
@@ -1056,6 +3030,29 @@
       "dove": "art. 6",
       "testo": "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l'utilizzo di cicli, ciclomotori e motocicli",
       "nota": "Lettera L: personale viaggiante che utilizza ciclomotori e motocicli. Si parte dal parametro 110; trascorsi 6 mesi si passa al parametro 116 e, dopo altri 9 mesi, al parametro 119."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l’utilizzo di cicli, ciclomotori e motocicli ai quali non spetta l’indennità di trasferta di cui all’art. 62 del CCNL."
+      ],
+      "lettera": "L",
+      "profili": [
+       {
+        "gruppo": "Lettera L",
+        "esempi": [
+         "Operai - Personale viaggiante che utilizza ciclomotori e motocicli - parametro 110 che trascorsi 6 mesi passerà al parametro 116 e trascorsi ulteriori 9 mesi passerà al parametro 119"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "1 mese per tutti gli altri lavoratori"
+       ]
+      }
      }
     },
     {
@@ -1072,6 +3069,29 @@
       "dove": "art. 6",
       "testo": "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l'utilizzo di cicli, ciclomotori e motocicli",
       "nota": "Lettera L: personale viaggiante che utilizza ciclomotori e motocicli. Si parte dal parametro 110; trascorsi 6 mesi si passa al parametro 116 e, dopo altri 9 mesi, al parametro 119. Questa pagina riguarda il periodo dal settimo al quindicesimo mese (parametro 116)."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l’utilizzo di cicli, ciclomotori e motocicli ai quali non spetta l’indennità di trasferta di cui all’art. 62 del CCNL."
+      ],
+      "lettera": "L",
+      "profili": [
+       {
+        "gruppo": "Lettera L",
+        "esempi": [
+         "Operai - Personale viaggiante che utilizza ciclomotori e motocicli - parametro 110 che trascorsi 6 mesi passerà al parametro 116 e trascorsi ulteriori 9 mesi passerà al parametro 119"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "1 mese per tutti gli altri lavoratori"
+       ]
+      }
      }
     },
     {
@@ -1088,6 +3108,29 @@
       "dove": "art. 6",
       "testo": "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l'utilizzo di cicli, ciclomotori e motocicli",
       "nota": "Lettera L: personale viaggiante che utilizza ciclomotori e motocicli. Si parte dal parametro 110; trascorsi 6 mesi si passa al parametro 116 e, dopo altri 9 mesi, al parametro 119. Questa pagina riguarda il periodo dopo i primi 15 mesi (parametro 119)."
+     },
+     "inquadramento": {
+      "fonte": "cnel_223634",
+      "dove": "art. 6",
+      "area": "Appartiene alla presente aerea il personale viaggiante, conducenti in possesso delle patenti corrispondenti, adibiti alla guida dei vari automezzi ed aventi specifica professionalità. Altresì appartengono a tale area i conducenti di veicoli, adibiti ad attività di logistica distributiva, che non richiedono necessariamente per la loro conduzione il possesso di patente di guida B o superiore.",
+      "declaratoria": [
+       "Lavoratori adibiti ad attività di logistica distributiva, comprese le operazioni accessorie ai trasporti, attraverso l’utilizzo di cicli, ciclomotori e motocicli ai quali non spetta l’indennità di trasferta di cui all’art. 62 del CCNL."
+      ],
+      "lettera": "L",
+      "profili": [
+       {
+        "gruppo": "Lettera L",
+        "esempi": [
+         "Operai - Personale viaggiante che utilizza ciclomotori e motocicli - parametro 110 che trascorsi 6 mesi passerà al parametro 116 e trascorsi ulteriori 9 mesi passerà al parametro 119"
+        ]
+       }
+      ],
+      "prova": {
+       "dove": "art. 5",
+       "righe": [
+        "1 mese per tutti gli altri lavoratori"
+       ]
+      }
      }
     }
    ],

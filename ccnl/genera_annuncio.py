@@ -237,11 +237,13 @@ def riquadro(G, cid=None, L=None):
     href = f"/{P_STRUMENTO}" + (f"?c={cid}" + (f"&amp;l={L['id']}" if L else "") if cid else "")
     if cid == "domestico":
         testo = ("Per il lavoro domestico l'obbligo del D.Lgs. 96/2026 non vale (art. 2, comma 2), ma dire subito la paga aiuta chi cerca una colf o una badante. "
-                 f'<a href="{href}">Crea la riga pronta</a>, gratis, con il contratto, la fonte e la data della tabella.')
+                 f'<a href="{href}">Crea la riga pronta</a>' + (", gratis, con il contratto, la fonte e la data della tabella." if not L else "."))
+    elif L:
+        # pagina livello: una riga sola (l'obbligo è spiegato nella pagina del contratto e nella guida, non ripetuto in ogni livello)
+        testo = f'<a href="{href}">Crea la riga pronta per il {G.h(L["nome"][0].lower() + L["nome"][1:])}</a> (D.Lgs. 96/2026, art. 5).'
     else:
-        cosa = f"Crea la riga pronta per il {G.h(L['nome'][0].lower() + L['nome'][1:])}" if L else "Crea la riga pronta"
         testo = ("Dal 7 giugno 2026 negli annunci di lavoro vanno date indicazioni sulla retribuzione iniziale o sulla fascia e sul contratto "
-                 f'collettivo applicato (D.Lgs. 96/2026, art. 5). <a href="{href}">{cosa}</a>: gratis, con il contratto, la fonte e la data della tabella.')
+                 f'collettivo applicato (D.Lgs. 96/2026, art. 5). <a href="{href}">Crea la riga pronta</a>: gratis, con il contratto, la fonte e la data della tabella.')
     return (f'<!--annuncio--><aside class="nota info" aria-label="Annuncio di lavoro">{G.ico("doc")}'
             f"<p><strong>Devi scrivere la paga nell'annuncio?</strong> {testo}</p></aside><!--/annuncio-->")
 

@@ -2054,6 +2054,113 @@ def controlla_contatti():
     print(f"Contatti: pagina in sitemap senza AdSense, modulo Netlify «contatti» con campo trappola, nessun dato personale, privacy con i tempi; link nel piè di {n} pagine")
 
 
+# ---------------------------------------------------------------- 17. inquadramento: testo del contratto citato nelle pagine livello (20/12/2026)
+def _sezione_chi(html):
+    m = re.search(r'<h2 id="chi">.*?(?=<h2 |</main>)', html, re.S)
+    return m.group(0) if m else ""
+
+
+def controlla_inquadramento():
+    """Ogni testo del campo «inquadramento» (declaratoria, profili, note, periodo di prova, riga del parametro):
+    1. è nel testo grezzo del documento ufficiale (raccolta/_grezzi). Normalizzazione di raccolta/declaratorie.py: spazi e a capo,
+       legature, apostrofi, trattini a fine riga e numeri di pagina, testate e note a piè di pagina del PDF. Le voci su due colonne
+       ({"pezzi": [...]}) valgono se ogni pezzo sta entro 400 caratteri dal primo;
+    2. sta nel pezzo giusto del documento: tra l'intestazione del suo livello e quella successiva (declaratorie.ambito()), o
+       nell'articolo giusto per periodo di prova, passaggi, note a verbale;
+    3. la pagina del livello lo mostra, e sempre dentro <blockquote> o <q>: così il cancello della pubblicità non lo conta come
+       testo nostro (genera._RE_FUORI_MISURA)."""
+    sys.path.insert(0, str(RADICE / "raccolta"))
+    import declaratorie as DQ  # noqa: E402
+    n, n_pag = 0, 0
+    for cid, m in C.items():
+        for L in m["livelli"]:
+            q = L.get("inquadramento")
+            if not q:
+                continue
+            fid = q["fonte"]
+            if not (GREZZI / f"{fid}.txt").exists():
+                avviso(f"{cid}/{L['id']}: manca {fid}.txt in raccolta/_grezzi, inquadramento non ricontrollato")
+                continue
+            testi = list(DQ.citazioni(q))
+            for campo, x in testi:
+                n += 1
+                corto = (x['testo'] if isinstance(x, dict) else x)[:80]
+                ok = DQ.trovato_vicino(fid, x["pezzi"]) if isinstance(x, dict) else DQ.trovato(fid, x)
+                if not ok:
+                    errore(f"{cid}/{L['id']}: testo dell'inquadramento non trovato in {fid}: «{corto}»")
+                elif not DQ.nel_suo_ambito(fid, x, *DQ.ambito(cid, L["id"], campo)):
+                    errore(f"{cid}/{L['id']}: «{corto}» ({campo}) è in {fid} ma non nel pezzo di questo livello")
+            f = SITO / m["slug"] / L["slug"] / "index.html"
+            if tolta(m, L) or not f.exists():
+                continue
+            n_pag += 1
+            html = leggi_html(f)
+            vis = visibile(html)
+            fuori = visibile(re.sub(r"<(blockquote|q)\b.*?</\1>", " ", _sezione_chi(html), flags=re.S))
+            for campo, x in testi:
+                t = x["testo"] if isinstance(x, dict) else x
+                if campo == "parametro" or campo == "area":
+                    continue  # riga della tabella dei parametri e area dei viaggianti: la pagina dice solo il valore e la qualifica
+                if norm(t) not in vis:
+                    errore(f"{f.relative_to(SITO)}: la pagina non mostra il testo del contratto «{t[:60]}»")
+                elif len(t.split()) >= 6 and norm(t) in fuori:
+                    errore(f"{f.relative_to(SITO)}: testo del contratto fuori da <blockquote>/<q> «{t[:60]}»")
+            if "Chi è inquadrato a questo livello" not in vis:
+                errore(f"{f.relative_to(SITO)}: manca la sezione «Chi è inquadrato a questo livello»")
+    print(f"Inquadramento: {n} testi citati dal contratto ritrovati nei documenti ufficiali, ognuno nel pezzo del suo livello; "
+          f"{n_pag} pagine livello li mostrano tutti, dentro <blockquote> o <q>")
+
+
+# ---------------------------------------------------------------- 18. pagine troppo simili (20/12/2026)
+# Misura: testo del <main> (tolti <script> e <style>, poi i tag), diviso in parole sugli spazi;
+# difflib.SequenceMatcher(None, a, b, autojunk=False).quick_ratio() per ogni coppia di pagine della sitemap.
+# Obiettivo: nessuna coppia sopra SOGLIA_SOMIGLIANZA (errore). Fanno eccezione solo le coppie scritte in dati/somiglianza_tetti.json,
+# ognuna con il suo tetto: la misura del 20/12/2026 arrotondata in su al centesimo. Sono coppie che oggi non scendono sotto 0,60
+# senza togliere cifre o tabelle obbligatorie (minimo, paga oraria, part time, aumenti, vicini; importi della tredicesima per livello)
+# o il testo del contratto, che per livelli vicini è scritto in parallelo. Il registro si scrive a mano e può solo scendere:
+# una coppia nuova sopra 0,60 è un errore, non si aggiunge al registro per farla passare.
+SOGLIA_SOMIGLIANZA = 0.60
+
+
+def _testo_main(html):
+    m = re.search(r"<main[^>]*>(.*?)</main>", html, re.S)
+    t = re.sub(r"<(script|style)\b.*?</\1>", " ", m.group(1) if m else "", flags=re.S | re.I)
+    return unescape(re.sub(r"<[^>]+>", " ", t)).split()
+
+
+def controlla_somiglianza():
+    import difflib
+    import itertools
+    reg = carica("somiglianza_tetti.json")
+    tetti = {frozenset((x["a"], x["b"])): x["tetto"] for x in reg["coppie"]}
+    sm = (SITO / "sitemap.xml").read_text(encoding="utf-8")
+    urls = re.findall(r"<loc>https://pagaccnl\.com/([^<]*)</loc>", sm)
+    testi = {u: _testo_main(leggi_html(SITO / u / "index.html" if u else SITO / "index.html")) for u in urls}
+    coppie, sotto = [], []
+    for a, b in itertools.combinations(urls, 2):
+        r = difflib.SequenceMatcher(None, testi[a], testi[b], autojunk=False).quick_ratio()
+        coppie.append((r, a, b))
+        t = tetti.get(frozenset((a, b)), SOGLIA_SOMIGLIANZA)
+        if r > t + 1e-9:
+            errore(f"pagine troppo simili: /{a} e /{b} {r:.4f} (massimo {t:.2f}{'' if t == SOGLIA_SOMIGLIANZA else ', tetto registrato'})")
+        elif t > SOGLIA_SOMIGLIANZA and r <= SOGLIA_SOMIGLIANZA:
+            sotto.append(f"/{a} – /{b}")
+    for k, t in tetti.items():
+        if not k <= set(urls):
+            errore(f"somiglianza_tetti.json: la coppia {sorted(k)} non è più in sitemap")
+        if t > 1 or t <= SOGLIA_SOMIGLIANZA:
+            errore(f"somiglianza_tetti.json: tetto {t} fuori misura per {sorted(k)}")
+    coppie.sort(reverse=True)
+    sopra = [x for x in coppie if x[0] > SOGLIA_SOMIGLIANZA]
+    peggiori = "; ".join(f"/{a} – /{b} {r:.3f}" for r, a, b in coppie[:10])
+    print(f"Somiglianza: {len(urls)} pagine, {len(coppie)} coppie, massimo {coppie[0][0]:.3f}; sopra {SOGLIA_SOMIGLIANZA:.2f}: {len(sopra)} "
+          f"(tutte nel registro dei tetti, {len(tetti)} coppie). Le 10 peggiori: {peggiori}")
+    if sotto:
+        avviso(f"somiglianza: {len(sotto)} coppie del registro ora sotto {SOGLIA_SOMIGLIANZA:.2f}, da togliere da dati/somiglianza_tetti.json: {'; '.join(sotto[:5])}")
+    if sopra:
+        avviso(f"somiglianza: {len(sopra)} coppie sopra {SOGLIA_SOMIGLIANZA:.2f}, ognuna entro il suo tetto in dati/somiglianza_tetti.json")
+
+
 def main():
     controlla_fonti()
     controlla_regole()
@@ -2069,6 +2176,8 @@ def main():
     controlla_inverno()
     controlla_rimozione()
     controlla_contatti()
+    controlla_inquadramento()
+    controlla_somiglianza()
     if "--rete" in sys.argv:
         controlla_rete()
     if "--browser" in sys.argv:

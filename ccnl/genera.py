@@ -374,7 +374,7 @@ def nota_cnel(fid):
     if not FONTI_DEF[fid].get("cnel"):
         return ""
     cod = next((m["codice_cnel"] for m in C.values() if f'"{fid}"' in json.dumps(m)), None)
-    return (' <span class="small">Il file si scarica dall\'archivio dei contratti del CNEL' + (f', alla voce del contratto con codice {cod}' if cod else "") + '.</span>')
+    return (' <span class="small">Si scarica dall\'archivio CNEL' + (f', codice {cod}' if cod else "") + '.</span>')
 
 
 class Rimandi:
@@ -787,6 +787,200 @@ def descr_livello(cid, L, v):
     raise SystemExit(f"descrizione fuori misura: {cands}")
 
 
+# ---------------------------------------------------------------- chi è inquadrato (testo del contratto, dati/contratti_meta.json → inquadramento)
+# Il testo viene da raccolta/declaratorie.py, copiato dal documento ufficiale; verifica.py controlla che ogni citazione sia nel testo grezzo.
+# Note nostre della vecchia citazione breve che dicono qualcosa in più del testo citato (parametro della pagina, indennità fuori dal minimo).
+NOTE_DA_TENERE = {("multiservizi", "2"), ("multiservizi", "q"), ("logistica", "q"), ("logistica", "i_p110"), ("logistica", "i_p116"),
+                  ("logistica", "l_p110"), ("logistica", "l_p116"), ("logistica", "l_p119")}
+
+
+def _gli(n):
+    """Articolo davanti a un numero scritto in cifre: «gli 8», «gli 11», «i 9»."""
+    return "gli" if str(n).startswith(("8", "11")) else "i"
+
+
+def _dove(t):
+    """Riferimento da mettere tra parentesi: le parentesi interne diventano virgole."""
+    return re.sub(r"\s*\(([^()]*)\)", r", \1", t)
+
+
+def _parametro(pr):
+    """Valore del parametro scritto come nel contratto: «201», «132,5»."""
+    v = pr["valore"]
+    return str(int(v)) if float(v).is_integer() else str(v).replace(".", ",")
+
+
+def _testo_q(x):
+    return x["testo"] if isinstance(x, dict) else x
+
+
+def _lista(voci, tag="ul"):
+    return f'<{tag}>' + "".join(f"<li>{h(_testo_q(x))}</li>" for x in voci) + f"</{tag}>"
+
+
+def _q(t):
+    """Testo del contratto citato dentro una frase: <q> lo tiene fuori dal conteggio delle parole nostre (cancello della pubblicità)."""
+    return f"<q>{h(_testo_q(t))}</q>"
+
+
+def citazione(paragrafi, dopo=""):
+    """Testo del contratto a blocchi: sempre dentro <blockquote>, così il cancello della pubblicità non lo conta come testo nostro."""
+    return '<blockquote class="legge">' + "".join(f"<p>{h(_testo_q(p))}</p>" for p in paragrafi) + dopo + "</blockquote>"
+
+
+PAROLE_PROFILI_APERTI = 250   # oltre questa lunghezza l'elenco dei profili si apre a richiesta, per non spingere giù il calcolatore
+
+
+def _profili_html(prof):
+    n = sum(len(g["esempi"]) for g in prof)
+    corpo = ""
+    for g in prof:
+        et = g.get("gruppo") or g.get("profilo")
+        if et:
+            corpo += f'<p><strong>{h(et)}</strong>' + (f' {h(_testo_q(g["nota_gruppo"]))}' if g.get("nota_gruppo") else "") + "</p>"
+        if g["esempi"]:
+            corpo += _lista(g["esempi"])
+    corpo = f'<blockquote class="legge">{corpo}</blockquote>'
+    titolo = f'<h3>{"Il profilo indicato" if n == 1 else "I profili indicati"} dal contratto</h3>'
+    if len(re.sub(r"<[^>]+>", " ", corpo).split()) > PAROLE_PROFILI_APERTI:
+        return titolo + f'<details class="profili"><summary>Mostra {_gli(n)} {n} profili elencati dal contratto</summary>{corpo}</details>'
+    return titolo + corpo
+
+
+def _prova_html(pr, r):
+    out = f'<h3>Periodo di prova</h3>'
+    if pr.get("tabella"):
+        t = pr["tabella"]
+        out += f'<p>Il contratto ({h(_dove(pr["dove"]))}) fissa queste durate per il gruppo di livelli di questa pagina:{r}</p>'
+        out += ('<blockquote class="legge"><table><thead><tr>' + "".join(f"<th>{h(x)}</th>" for x in t["intestazione"]) +
+                "</tr></thead><tbody><tr>" + "".join(f"<td>{h(x)}</td>" for x in t["celle"]) + "</tr></tbody></table>")
+        righe = pr["righe"]
+        out += f"<p>{h(righe[0])}</p>" + ('<ul class="semplice">' + "".join(f"<li>{h(x)}</li>" for x in righe[1:]) + "</ul>" if righe[1:] else "")
+        return out + "</blockquote>"
+    if len(pr["righe"]) == 1:
+        out += f'<p>{h(pr["dove"][0].upper() + pr["dove"][1:])}: {_q(pr["righe"][0])}{r}</p>'
+    else:
+        out += (f'<p>{h(pr["dove"][0].upper() + pr["dove"][1:])}, in due punti:{r}</p><ul>' +
+                "".join(f"<li>{_q(x)}</li>" for x in pr["righe"]) + "</ul>")
+    if pr.get("nota"):
+        out += f'<p>Nello stesso articolo: {_q(pr["nota"])}</p>'
+    return out
+
+
+def inquadramento_html(cid, L, rim):
+    """Sezione «Chi è inquadrato»: ogni parola del contratto sta in <blockquote> o <q>; il testo nostro è solo l'aggancio."""
+    q = L.get("inquadramento")
+    out = '<h2 id="chi">Chi è inquadrato a questo livello</h2>'
+    if not q:
+        return out + ('<p>Nel testo del contratto che abbiamo non c\'è una descrizione di questo livello: per questo non riportiamo mansioni '
+                      'né esempi.</p>')
+    r = rim.ref(q["fonte"])
+    nome = L["nome"][0].lower() + L["nome"][1:] if cid == "domestico" else L["nome"]
+    par = q.get("parametro")
+    dove = h(_dove(q["dove"]))
+    prof = [g for g in q.get("profili", []) if g.get("esempi") or g.get("gruppo") or g.get("profilo")]
+    if q.get("lettera") and q.get("qualifica"):
+        testa = f'Personale viaggiante, qualifica {q["qualifica"]}, lettera {q["lettera"]}' + (f' (parametro {h(_parametro(par))})' if par else "")
+        out += f'<p>{testa}. Il contratto ({dove}) descrive così questi conducenti:{r}</p>'
+    elif q.get("campo"):
+        out += f'<p>Il contratto ({dove}) mette il {h(nome)} nel {_q(q["campo"])} e lo descrive così:{r}</p>'
+    elif not q.get("declaratoria") and not q.get("premessa"):
+        n = sum(len(g["esempi"]) for g in prof)
+        out += (f'<p>Il contratto ({dove}) non ha una descrizione a parte per il {h(nome)}: indica soltanto '
+                f'{"il profilo che vi appartiene" if n == 1 else "i profili che vi appartengono"}.{r}</p>')
+    elif par:
+        out += f'<p>Parametro {h(_parametro(par))} nella scala del contratto. Il testo ({dove}) descrive così il {h(nome)}:{r}</p>'
+    else:
+        out += f'<p>Il testo del contratto ({dove}) descrive così il {h(nome)}:{r}</p>'
+    dopo = _lista(q["alternative"]) if q.get("alternative") else ""
+    if q.get("premessa") and q.get("disposizioni"):
+        out += citazione([q["premessa"]], _lista(q["disposizioni"], "ol"))
+        out += citazione(q.get("declaratoria", []), dopo) if q.get("declaratoria") else ""
+    elif q.get("premessa") and not q.get("declaratoria"):
+        out += citazione([q["premessa"]])
+    elif q.get("declaratoria"):
+        out += citazione(q["declaratoria"], dopo)
+    if prof:
+        out += _profili_html(prof)
+    for x in q.get("note", []):
+        out += f'<p><strong>{h(x["titolo"])}.</strong> {_q(x["testo"])}</p>'
+    for x in q.get("note_piede", []):
+        out += f'<p class="small">Nota del contratto al profilo {_q(x["profilo"])}: {_q(x["testo"])}</p>'
+    if q.get("nota_a_verbale"):
+        out += f'<p><strong>Nota a verbale.</strong> {_q(q["nota_a_verbale"])}</p>'
+    if q.get("norma_transitoria"):
+        out += '<h3>Norma transitoria</h3><blockquote class="legge">'
+        aperta = False
+        for x in q["norma_transitoria"]:
+            if x.rstrip().endswith(":"):
+                out += ("</ul>" if aperta else "") + f"<p>{h(x)}</p>"
+                aperta = False
+            else:
+                out += ("" if aperta else "<ul>") + f"<li>{h(x)}</li>"
+                aperta = True
+        out += ("</ul>" if aperta else "") + "</blockquote>"
+    if q.get("passaggi"):
+        out += f'<h3>Passaggi di livello</h3><p>Il contratto ({h(_dove(q["passaggi_dove"]))}) fissa i tempi per salire dal livello:{r}</p>'
+        out += '<blockquote class="legge">' + "".join(f'<p><strong>{h(g["gruppo"])}</strong></p>{_lista(g["righe"])}' for g in q["passaggi"]) + "</blockquote>"
+    if q.get("discontinui"):
+        out += f'<p>Addetti a mansioni discontinue o di attesa ({h(_dove(q["discontinui_dove"]))}): {_q(q["discontinui"])}</p>'
+    if q.get("note_a_verbale"):
+        out += '<h3>Note a verbale dell\'articolo</h3><blockquote class="legge">' + _lista(q["note_a_verbale"], "ol") + "</blockquote>"
+    for x in q.get("altri_articoli", []):
+        out += f'<p>Il contratto nomina questo livello anche all\'{h(x["dove"])}:</p>' + citazione([x["testo"]])
+    if q.get("prova"):
+        out += _prova_html(q["prova"], r)
+    dec = L.get("declaratoria") or {}
+    if dec.get("nota") and (cid, L["id"]) in NOTE_DA_TENERE:
+        nota = dec["nota"]
+        if L["id"].startswith(("i_", "l_")):   # la regola dei 6 mesi è già nel testo del contratto citato sopra
+            nota = nota[nota.index("Questa pagina riguarda"):]
+        out += f'<p class="small">{h(nota)}{rim.ref(dec["fonte"])}</p>'
+    return out
+
+
+def posto_e_vicini_dom(L, v):
+    """Lavoro domestico: posto del livello per paga oraria e differenze con i livelli vicini della tabella (dati del sito)."""
+    pub = livelli_pubblicati("domestico")
+    vals = {x["id"]: valori("domestico", x)["oraria"] for x in pub}
+    k = sorted(pub, key=lambda x: vals[x["id"]]).index(L) + 1
+    parti = []
+    for x in vicini("domestico", L):
+        if x:
+            d_ = vals[x["id"]] - v["oraria"]
+            parti.append(f'il {h(x["nome"][0].lower() + x["nome"][1:])} ha {euro(abs(d_))} l\'ora {"in più" if d_ > 0 else "in meno"}')
+    return (f'<p>Con {euro(v["oraria"])} l\'ora il {h(L["nome"][0].lower() + L["nome"][1:])} è il {k}° {"degli" if _gli(len(pub)) == "gli" else "dei"} {len(pub)} livelli per paga oraria, dal più basso.'
+            + (" Nella tabella, " + " e ".join(parti) + "." if parti else "") + "</p>")
+
+
+def posto_e_vicini(cid, L, v):
+    """Due frasi vere prese dai dati del sito: posto del livello per minimo mensile e differenze con i livelli vicini della tabella."""
+    pub = [x for x in livelli_pubblicati(cid) if x.get("gruppo_nome") == L.get("gruppo_nome")]
+    vals = {x["id"]: valori(cid, x)["mensile"] for x in pub}
+    ordine = sorted(pub, key=lambda x: vals[x["id"]])
+    k = ordine.index(L) + 1
+    g = f' del gruppo «{h(L["gruppo_nome"])}»' if L.get("gruppo_nome") else ""
+    if k == 1:
+        pos = f"il minimo più basso tra {_gli(len(pub))} {len(pub)} livelli{g} con le cifre verificate"
+    elif k == len(pub):
+        pos = f"il minimo più alto tra {_gli(len(pub))} {len(pub)} livelli{g} con le cifre verificate"
+    else:
+        pos = f"il {k}° minimo dal basso tra {_gli(len(pub))} {len(pub)} livelli{g} con le cifre verificate"
+    pre, dopo = vicini(cid, L)
+    parti = []
+    for x in (pre, dopo):
+        if not x:
+            continue
+        d_ = vals[x["id"]] - v["mensile"]
+        pr = (x.get("inquadramento") or {}).get("parametro")
+        pp = f' (parametro {h(_parametro(pr))})' if pr else ""
+        parti.append(f'il {h(x["nome"])}{pp} ha {euro(abs(d_))} al mese {"in più" if d_ > 0 else "in meno"}')
+    frase = f'<p>Con {euro(v["mensile"])} il {h(L["nome"])} ha {pos}.'
+    if parti:
+        frase += " Nella tabella, " + " e ".join(parti) + "."
+    return frase + "</p>"
+
+
 # ---------------------------------------------------------------- pagina livello (contratti con divisore)
 def vicini(cid, L):
     pub = livelli_pubblicati(cid)
@@ -825,15 +1019,15 @@ def pagina_livello(cid, L):
             corpo = cifre + dal_giorno(scatto, nota_sospesa(cid, v2))
         elif not v2["sospese"] and not v["sospese"]:
             fine = date.fromisoformat(scatto) - timedelta(days=1)
-            avviso_scatto = nota(f'<strong>Minimo aggiornato dal {data_lunga(scatto)}.</strong> Le cifre qui sopra sono quelle della tabella in vigore dal '
-                                 f'{data_lunga(scatto)}. Le voci, il part time, il calcolo e le risposte più sotto usano ancora la tabella precedente '
-                                 f'({euro(v["mensile"])} al mese, in vigore fino al {data_lunga(fine)}): li aggiorniamo alla prossima pubblicazione della pagina.', "", "alert")
+            avviso_scatto = nota(f'<strong>Minimo aggiornato dal {data_lunga(scatto)}.</strong> Il resto della pagina usa ancora la tabella '
+                                 f'precedente ({euro(v["mensile"])} al mese, fino al {data_lunga(fine)}) fino al prossimo aggiornamento.', "", "alert")
             corpo = fino_al(scatto, cifre) + dal_giorno(scatto, cifre_html(v2)) + dal_giorno(scatto, avviso_scatto)
+    corpo += posto_e_vicini(cid, L, v)
+    corpo += inquadramento_html(cid, L, rim)
     # voci
     righe = [(h(n), euro(x)) for n, x in cur["parti"]]
     corpo += f'<h2 id="voci">Le voci del minimo mensile</h2>'
-    corpo += (f'<p>Il minimo del {h(L["nome"])} {h(articolo_contratto(cid))} è la somma delle voci stampate nella tabella del contratto. '
-              f'{"Ultima tabella verificata, dal" if v["sospese"] else "In vigore dal"} {data_lunga(v["dal"])}.{rim.ref(fa)}</p>')
+    corpo += f'<p>{"Ultima tabella verificata, dal" if v["sospese"] else "Tabella in vigore dal"} {data_lunga(v["dal"])}.{rim.ref(fa)}</p>'
     t = tabella(["Voce", "Importo mensile"], righe + [("<strong>Totale</strong>", f"<strong>{euro(v['mensile'])}</strong>")])
     corpo += t + verifica_frase(cid, L, cur, rim)
     if cid == "terziario":
@@ -847,33 +1041,24 @@ def pagina_livello(cid, L):
         corpo += ('<p class="small">Nel minimo tabellare è già compresa l\'ex indennità di contingenza (art. 5). Non sono compresi gli scatti biennali, '
                   f'l\'elemento perequativo e i 250 euro l\'anno di strumenti di welfare previsti dal rinnovo.{rim.ref(["cnel_157071", "fm_accordo_2025"])}</p>')
     # paga oraria e giornaliera
+    # i divisori sono spiegati una volta nella pagina del contratto (#regole): qui solo i conti del livello
     corpo += '<h2 id="oraria">Paga oraria e giornaliera</h2>'
-    corpo += (f'<div class="formula">{euro(v["mensile"])} ÷ {div_o["valore"]} = <strong>{euro(v["oraria"])}</strong> l\'ora'
-              f'<small>Divisore orario {div_o["valore"]}: {h(div_o["dove"])}{rim.ref(div_o["fonte"])}'
-              + (f'. Per chi ha un orario normale diverso il contratto usa {h(div_o["altri"])}.' if div_o.get("altri") else ".") + "</small></div>")
+    corpo += f'<div class="formula">{euro(v["mensile"])} ÷ {div_o["valore"]} = <strong>{euro(v["oraria"])}</strong> l\'ora{rim.ref(div_o["fonte"])}</div>'
     if v.get("giornaliera"):
-        extra5 = (f' Con il divisore {div_g["valore_alt"]}: {euro(v["mensile"])} ÷ {div_g["valore_alt"]} = {euro(v["giornaliera_alt"])}.' if v.get("giornaliera_alt") else "")
-        corpo += (f'<div class="formula">{euro(v["mensile"])} ÷ {div_g["valore"]} = <strong>{euro(v["giornaliera"])}</strong> al giorno'
-                  f'<small>{h(div_g.get("nota") or "Divisore giornaliero " + str(div_g["valore"]))}: {h(div_g["dove"])}{rim.ref(div_g["fonte"])}.{extra5}</small></div>')
-    else:
-        corpo += f'<p>{h(m["nota_giornaliera"])}{rim.ref(div_o["fonte"])}</p>'
-    corpo += (f'<p>La paga oraria è quella del contratto, non quella effettiva: serve per calcolare ore di permesso, straordinari e trattenute. '
-              f'Il contratto prevede {h(m["ore"]["testo"])} ({h(m["ore"]["dove"])}).{rim.ref(m["ore"]["fonte"])}</p>')
+        extra5 = (f'<small>Con il divisore {div_g["valore_alt"]}: {euro(v["mensile"])} ÷ {div_g["valore_alt"]} = {euro(v["giornaliera_alt"])}.</small>' if v.get("giornaliera_alt") else "")
+        corpo += f'<div class="formula">{euro(v["mensile"])} ÷ {div_g["valore"]} = <strong>{euro(v["giornaliera"])}</strong> al giorno{rim.ref(div_g["fonte"])}{extra5}</div>'
+    corpo += f'<p>Quale divisore usare: <a href="/{pagina_url(cid)}#regole">regole del contratto</a>.</p>'
     # calcolatore
     corpo += calcolatore(v, "prorata", mens, "Part time: il minimo per le tue ore", "Ore settimanali", v["ore_norm"],
-                         f"Proporzione sull'orario del contratto ({v['ore_norm']} ore): minimo × ore ÷ {v['ore_norm']}. Lordo, senza scatti e altre voci. "
-                         "Il calcolo avviene nel tuo browser: non inviamo niente.")
+                         f"Minimo × ore ÷ {v['ore_norm']}. Il calcolo avviene nel tuo browser.")
     corpo += AD
     righe_p = [(f"{o} ore" + (" (tempo pieno)" if o == v["ore_norm"] else ""), euro(x), euro(x * mens)) for o, x in v["p"].items()]
     corpo += '<h2 id="part-time">Il minimo a 20, 24, 30 ore e a tempo pieno</h2>'
-    corpo += (f'<p>Nel part time la paga si riproporziona sulle ore: per il {h(L["nome"])} la paga oraria resta {euro(v["oraria"])}, '
-              f'il mensile cambia con l\'orario.</p>')
     corpo += tabella(["Ore settimanali", "Minimo al mese", f"In un anno ({mens} mensilità)"], righe_p)
     # annuo
     corpo += '<h2 id="annuo">Minimo lordo annuo</h2>'
     corpo += (f'<div class="formula">{euro(v["mensile"])} × {mens} = <strong>{euro(v["annuo"])}</strong>'
               f'<small>{mens} mensilità: {h(m["mensilita"]["dove"])}{rim.ref(m["mensilita"]["fonte"])}</small></div>')
-    corpo += (f'<p>È il minimo annuo a tempo pieno con la tabella {"qui sopra" if v["sospese"] else "in vigore oggi"}. Se nell\'anno arriva un aumento, il totale dell\'anno sarà più alto.</p>')
     corpo += AN.riquadro(sys.modules[__name__], cid, L) + INV.riquadro(sys.modules[__name__], cid, L)
     # aumenti futuri e storico
     corpo += aumenti_html(cid, L, v, rim)
@@ -891,25 +1076,10 @@ def pagina_livello(cid, L):
             cl.append("qui" if qui else "")
         corpo += '<h2 id="vicini">Confronto con i livelli vicini</h2>'
         corpo += tabella(["Livello", "Minimo al mese", "Paga oraria", "Differenza al mese"], rr, classi=cl)
-    # declaratoria
-    dec = L.get("declaratoria")
-    if dec:
-        corpo += f'<h2 id="chi">Chi è inquadrato a questo livello</h2>'
-        corpo += f'<p>Il contratto ({h(dec["dove"])}) descrive così il livello: «{h(pulisci_citazione(dec["testo"]))}…»{rim.ref(dec["fonte"])}</p>'
-        if dec.get("profili"):
-            corpo += f'<p>Profili indicati come esempio: {h("; ".join(dec["profili"]))}.</p>'
-        if dec.get("nota"):
-            corpo += f'<p>{h(dec["nota"])}{rim.ref(dec["fonte"])}</p>'
-        corpo += '<p class="small">Il livello si decide in base alle mansioni svolte davvero, non al titolo scritto nel contratto individuale.</p>'
-    # cosa non comprende
-    corpo += ('<h2 id="non-compreso">Cosa non c\'è in queste cifre</h2><div class="testo"><ul>'
-              '<li>scatti di anzianità, superminimi e aumenti di merito;</li><li>straordinari, maggiorazioni, indennità di turno o di trasferta;</li>'
-              '<li>premi e importi dei contratti aziendali o territoriali;</li><li>contributi e tasse: sono cifre lorde, il netto in busta paga è più basso.</li></ul></div>')
     # con una tranche sospesa le risposte pronte (testo e JSON-LD) direbbero una cifra superata: non si pubblicano
     faq_html, faq_ld = ("", None) if v["sospese"] else faq_blocco(f"{cid}/{L['id']}", rim)
     corpo += faq_html
     corpo += f'<h2 id="altri">Gli altri livelli del contratto</h2>' + lista_livelli(cid, L)
-    corpo += documento_ufficiale(cid, rim)
     corpo += rim.elenco()
     sc = scelta_livello(cid, L)
     titolo = sc["titolo"]
@@ -935,17 +1105,17 @@ def verifica_frase(cid, L, t, rim):
     fa, fb = C[cid]["fonte_a"], C[cid]["fonte_b"]
     b = t["fonte_b"]
     if cid == "terziario":
-        s = (f'Controllo: la somma delle voci è uguale al totale stampato ({euro(t["totale"])}) e la tabella di Filcams CGIL riporta la stessa paga base '
-             f'({euro(b["paga_base"])}) e la stessa contingenza ({euro(b["contingenza"])}). Il totale di Filcams è {euro(b["totale"])} perché comprende anche il terzo elemento nazionale.')
+        s = (f'Controllo: somma delle voci = totale stampato ({euro(t["totale"])}). Filcams CGIL: stessa paga base ({euro(b["paga_base"])}) e contingenza '
+             f'({euro(b["contingenza"])}); il suo totale, {euro(b["totale"])}, comprende anche il terzo elemento nazionale.')
     elif cid == "metalmeccanici":
-        s = (f'Controllo: il Ministero stampa la retribuzione tabellare annua ({euro(t["fonte_a"]["annuo"])}), che divisa per 12 dà {euro(t["fonte_a"]["mensile"])}; '
+        s = (f'Controllo: retribuzione tabellare annua del Ministero ({euro(t["fonte_a"]["annuo"])}) ÷ 12 = {euro(t["fonte_a"]["mensile"])}; '
              f'l\'accordo di rinnovo del 22 novembre 2025 stampa lo stesso minimo dal 1° giugno 2026.')
     elif cid == "multiservizi":
-        s = (f'Controllo: il Ministero stampa gli importi annui (tabellare {euro(t["fonte_a"]["annuo_tabellare"])}, contingenza {euro(t["fonte_a"]["annuo_contingenza"])}), '
-             f'che divisi per 12 danno le cifre qui sopra; l\'accordo del 6 agosto 2025 stampa le stesse voci e la stessa retribuzione base ({euro(b["base"])}).')
+        s = (f'Controllo: importi annui del Ministero (tabellare {euro(t["fonte_a"]["annuo_tabellare"])}, contingenza {euro(t["fonte_a"]["annuo_contingenza"])}) '
+             f'÷ 12 = voci qui sopra; l\'accordo del 6 agosto 2025 stampa la stessa retribuzione base ({euro(b["base"])}).')
     elif cid == "logistica":
-        s = (f'Controllo: minimo ed EPA sommano al totale stampato nel contratto ({euro(t["totale"])}); il Ministero stampa gli importi annui '
-             f'(retribuzione base {euro(b["annuo_base"])}, EPA {euro(b["annuo_epa"])}), che divisi per 12 danno le stesse cifre.')
+        s = (f'Controllo: minimo + EPA = totale stampato nel contratto ({euro(t["totale"])}); importi annui del Ministero '
+             f'(base {euro(b["annuo_base"])}, EPA {euro(b["annuo_epa"])}) ÷ 12 = stesse cifre.')
     return f'<p class="small">{ico("check")} {h(s)}{rim.ref([fa, fb])}</p>'
 
 
@@ -961,7 +1131,7 @@ def aumenti_html(cid, L, v, rim):
             tot = totale(t)
             righe.append((data_lunga(t["dal"]), euro(tot), "+" + euro(tot - prec), euro(div(tot, m["divisore_orario"]["valore"]))))
             prec = tot
-        out += f'<p>Il contratto fissa già i prossimi minimi del {h(L["nome"])}.{rim.ref([fa, fb])}</p>'
+        out += f'<p>Prossimi minimi già fissati.{rim.ref([fa, fb])}</p>'
         out += tabella(["Dal", "Minimo al mese", "Aumento", "Paga oraria"], righe)
     escl = [t for t in fut if not t["pubblicabile"]]
     for t in escl:
@@ -978,7 +1148,8 @@ def aumenti_html(cid, L, v, rim):
         out += f'<p>{h(m["aumenti_futuri"]["testo"])}{rim.ref(m["aumenti_futuri"]["fonte"])}</p>'
     if not pub and not m.get("aumenti_futuri"):
         out += f'<p>Nessun altro aumento è scritto nel contratto fino alla scadenza ({data_lunga(m["testo"]["scadenza"])}).</p>'
-    out += f'<p class="small">Il contratto scade il {data_lunga(m["testo"]["scadenza"])}; gli aumenti dopo quella data dipendono dal rinnovo.</p>'
+    else:
+        out += f'<p class="small">Scadenza del contratto: {data_lunga(m["testo"]["scadenza"])}.</p>'
     if v["storico"]:
         righe = [(data_lunga(t["dal"]), euro(totale(t)), euro(div(totale(t), m["divisore_orario"]["valore"]))) for t in v["storico"]] + \
                 [(data_lunga(v["dal"]) + (" (ultimo verificato)" if v["sospese"] else " (in vigore)"), euro(v["mensile"]), euro(v["oraria"]))]
@@ -1017,6 +1188,8 @@ def pagina_domestico(L):
              + f'<div class="cifra"><b>{euro(v["annuo_conv"])}</b><span>minimo annuo da convivente (13 mensilità)</span></div>'
              f'<p class="asof">{ico("check")} Tabella {"con decorrenza" if domestico_vecchio() else "in vigore dal"} {data_lunga(v["dal"])}, uguale nelle due copie ufficiali{rim.ref([fa, fb])}. Controllato il {data_lunga(CONTROLLO)}.</p></div>')
     corpo = cifre + nota_domestico()
+    corpo += posto_e_vicini_dom(L, v)
+    corpo += inquadramento_html(cid, L, rim)
     corpo += '<h2 id="tabelle">Le cifre del 2026 per questo livello</h2>'
     corpo += f'<p>Tutte le voci della tabella ufficiale per il {h(L["nome"][0].lower() + L["nome"][1:])}, decorrenza {data_lunga(v["dal"])} (aggiornamento ISTAT dell\'1,00% e prima rata di aumento del contratto).{rim.ref(fa)}</p>'
     righe = [("Convivente: minimo mensile (tabella A, art. 14 c. 1 lett. a)", euro(tab["A_mensile"]))]
@@ -1054,24 +1227,19 @@ def pagina_domestico(L):
     corpo += tabella(["Ore a settimana", "Minimo al mese", "In un anno (13 mensilità)"], righe_p)
     # convivente
     corpo += '<h2 id="convivente">Chi convive con la famiglia</h2>'
-    corpo += (f'<p>Il minimo mensile di {euro(v["conv"])}' + (f' più l\'indennità di funzione di {euro(ind)}' if ind else "") +
-              f' vale per un orario fino a 10 ore al giorno non consecutive e 54 ore a settimana ({h(m["ore"]["dove"])}).{rim.ref(m["ore"]["fonte"])} '
-              f'Vitto e alloggio sono dovuti in natura: se non vengono dati, si pagano {euro(tab["F_totale"] if tab.get("F_totale") else EST["domestico"]["A"]["BS"]["F_totale"])} al giorno '
-              f'(tabella F).{rim.ref(fa)}</p>')
+    corpo += (f'<p>{euro(v["conv"])} al mese' + (f' più {euro(ind)} di indennità di funzione' if ind else "") +
+              f' per un orario fino a 10 ore al giorno non consecutive e 54 ore a settimana ({h(m["ore"]["dove"])}).{rim.ref(m["ore"]["fonte"])} '
+              f'Vitto e alloggio non dati: {euro(tab["F_totale"] if tab.get("F_totale") else EST["domestico"]["A"]["BS"]["F_totale"])} al giorno '
+              f'(tabella F).{rim.ref(fa)} Le regole per chi convive sono nella <a href="/colf-badanti/">guida per le famiglie</a>.</p>')
     corpo += (f'<div class="formula">{euro(v["conv_tot"])} ÷ 26 = <strong>{euro(v["giornaliera_conv"])}</strong> al giorno'
-              f'<small>Quota giornaliera: 1/26 della retribuzione mensile (chiarimenti a verbale, punto 1).{rim.ref("cnel_245143")}</small></div>')
+              f'<small>Chiarimenti a verbale, punto 1.{rim.ref("cnel_245143")}</small></div>')
     corpo += (f'<div class="formula">{euro(v["conv_tot"])} × 13 = <strong>{euro(v["annuo_conv"])}</strong> l\'anno'
-              f'<small>Tredicesima: una mensilità in più a dicembre, che comprende anche il valore di vitto e alloggio (art. 39).{rim.ref("cnel_245143")}</small></div>')
+              f'<small>13 mensilità (art. 39).{rim.ref("cnel_245143")}</small></div>')
     corpo += AN.riquadro(sys.modules[__name__], cid, L) + INV.riquadro(sys.modules[__name__], cid, L)
     # aumenti
     corpo += '<h2 id="aumenti">Aumenti già firmati</h2>'
     corpo += f'<p>{h(m["aumenti_futuri"]["testo"])}{rim.ref(m["aumenti_futuri"]["fonte"])}</p>'
     corpo += f'<p class="small">Il contratto è in vigore dal {data_lunga(m["testo"]["decorrenza"])} al {data_lunga(m["testo"]["scadenza"])}. La tabella con le cifre del 2027 la pubblica il Ministero all\'inizio dell\'anno.</p>'
-    # declaratoria
-    dec = L["declaratoria"]
-    corpo += '<h2 id="chi">Chi è inquadrato a questo livello</h2>'
-    corpo += f'<p>Dal contratto ({h(dec["dove"])}): «{h(pulisci_citazione(dec["testo"]))}…»{rim.ref(dec["fonte"])}</p>'
-    corpo += f'<p>Profili indicati dal contratto: {h("; ".join(dec["profili"]))}.</p>'
     pre, dopo = vicini(cid, L)
     rr, cl = [], []
     for x, qui in [(pre, False), (L, True), (dopo, False)]:
@@ -1082,13 +1250,12 @@ def pagina_domestico(L):
         rr.append((nome, euro(vx["oraria"]), vx["conv_txt"]))
         cl.append("qui" if qui else "")
     corpo += '<h2 id="vicini">Confronto con i livelli vicini</h2>' + tabella(["Livello", "Paga oraria (non convivente)", "Mensile (convivente)"], rr, classi=cl)
-    corpo += ('<h2 id="non-compreso">Cosa non c\'è in queste cifre</h2><div class="testo"><ul><li>contributi INPS e Cassa Colf, che si pagano a parte ogni trimestre;</li>'
-              '<li>scatti di anzianità, superminimi, straordinari e festività lavorate;</li><li>ferie e TFR maturati; il netto per il lavoratore.</li></ul></div>')
-    corpo += '<p>Per chi assume: la <a href="/colf-badanti/">guida per le famiglie</a> riassume orari, vitto e alloggio, notturno e tredicesima con le cifre del 2026.</p>'
+    corpo += ('<p>Contributi INPS e Cassa Colf, ferie e TFR non sono in queste cifre e qui non li calcoliamo: la <a href="/colf-badanti/">guida per le famiglie</a> '
+              'li ricorda come costi che si aggiungono e spiega orari, vitto e alloggio e notturno.</p>')
     faq_html, faq_ld = faq_blocco(f"{cid}/{L['id']}", rim)
     corpo += faq_html
     corpo += '<h2 id="altri">Gli altri livelli</h2>' + lista_livelli(cid, L)
-    corpo += documento_ufficiale(cid, rim) + rim.elenco()
+    corpo += rim.elenco()
     sc = scelta_livello(cid, L)
     titolo = sc["titolo"]
     registra_titolo(pagina_url(cid, L), titolo, sc["h1"], sc["frase"], sc["volume"])
@@ -1165,7 +1332,9 @@ def pagina_contratto(cid):
     corpo += '<h2 id="regole">Le regole del contratto usate per i calcoli</h2><div class="testo"><ul>'
     if m.get("divisore_orario"):
         d_ = m["divisore_orario"]
-        corpo += f'<li><strong>Paga oraria</strong>: minimo mensile diviso {d_["valore"]} ({h(d_["dove"])}).{rim.ref(d_["fonte"])}</li>'
+        corpo += (f'<li><strong>Paga oraria</strong>: minimo mensile diviso {d_["valore"]} ({h(d_["dove"])}).{rim.ref(d_["fonte"])}'
+                  + (f' Per chi ha un orario normale diverso il contratto usa {h(d_["altri"])}.' if d_.get("altri") else "")
+                  + ' È la paga oraria del contratto, non quella effettiva: serve per calcolare ore di permesso, straordinari e trattenute.</li>')
     if m.get("divisore_giornaliero"):
         d_ = m["divisore_giornaliero"]
         corpo += f'<li><strong>Paga giornaliera</strong>: {h(d_.get("nota") or "minimo mensile diviso " + str(d_["valore"]))} ({h(d_["dove"])}).{rim.ref(d_["fonte"])}</li>'

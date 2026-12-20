@@ -201,8 +201,12 @@ def riquadro(G, cid, L=None):
     e14 = " e quattordicesima" if ha_14(G, cid) else ""
     chi = "per colf e badanti" if cid == "domestico" else f"nel {CCNL[cid]}"
     return (f'<!--inverno--><aside class="nota info" aria-label="Preavviso e tredicesima">{G.ico("calendar")}'
-            f'<p><strong>Dimissioni, licenziamento, tredicesima.</strong> Quanti giorni di preavviso servono {chi} e quanto vale la tredicesima{e14} di ogni livello: '
-            f'<a href="/{p_pre(G, cid)}">giorni di preavviso</a> · <a href="/{p_tre(G, cid)}">tredicesima{e14}</a>.</p></aside><!--/inverno-->')
+            f'<p><strong>Dimissioni, licenziamento, tredicesima.</strong> '
+            + (f'Per questo contratto trovi anche i <a href="/{p_pre(G, cid)}">giorni di preavviso</a> e la '
+               f'<a href="/{p_tre(G, cid)}">tredicesima{e14}</a> di ogni livello.' if L else
+               f'Quanti giorni di preavviso servono {chi} e quanto vale la tredicesima{e14} di ogni livello: '
+               f'<a href="/{p_pre(G, cid)}">giorni di preavviso</a> · <a href="/{p_tre(G, cid)}">tredicesima{e14}</a>.')
+            + '</p></aside><!--/inverno-->')
 
 
 def cita(G, cid, sez, k, rim):
@@ -518,9 +522,8 @@ def pagina_preavviso(G, cid):
     if r and cid == "logistica":
         corpo += ('<p>Il contratto dice anche che tredicesima e quattordicesima contano per l\'indennità di preavviso:</p>'
                   + cita(G, cid, "preavviso", "ratei13", rim) + cita(G, cid, "preavviso", "ratei14", rim))
-    corpo += (f'<p><strong>Sono importi minimi e lordi.</strong> Li calcoliamo sul minimo del livello, la cifra che questo sito verifica su due fonti{rim.ref([fa, fb])}. '
-              'La tua indennità è più alta se in busta paga hai scatti di anzianità, superminimi o altre voci fisse'
-              + '. Tasse e contributi non li calcoliamo.</p>'
+    corpo += (f'<p><strong>Sono importi minimi e lordi</strong>, sul minimo del livello verificato su due fonti{rim.ref([fa, fb])}: '
+              f'<a href="/{P_PRE}#indennita">come calcoliamo l\'indennità</a>.</p>'
               + ('<p>Nelle tabelle ogni termine ha due cifre: la prima è sul solo minimo; la seconda, «con i ratei», aggiunge i dodicesimi di tredicesima e quattordicesima '
                  f'che il contratto dice di contare nell\'indennità (× {r["mensilita"]} ÷ 12, come nel secondo conto qui sopra). '
                  'Le fasce sono quelle della tabella dei giorni: fino a 5 anni di servizio, oltre 5 e fino a 10, oltre 10.</p>' if r else "")
@@ -542,20 +545,17 @@ def pagina_preavviso(G, cid):
         corpo += ('<p>Nel lavoro domestico le ore contano due volte: decidono quale tabella vale (25 ore o più, oppure meno di 25) e decidono la retribuzione su cui si calcola l\'indennità. '
                   'Il minimo per le tue ore lo calcoli nella pagina del tuo livello.</p>')
     else:
-        corpo += ('<p>L\'articolo sul preavviso non ha una regola a parte per il part time: i termini sono quelli delle tabelle qui sopra. '
-                  'L\'indennità segue la tua retribuzione: parti dal minimo riproporzionato alle tue ore, che trovi nella pagina del tuo livello, e fai lo stesso conto.</p>')
+        corpo += (f'<p>L\'articolo sul preavviso non ha una regola a parte per il part time: valgono i termini delle tabelle qui sopra '
+                  f'(<a href="/{P_PRE}#part-time">come si calcola l\'indennità</a>).</p>')
     # altre regole
     corpo += '<h2 id="altro">Altre cose scritte nello stesso articolo</h2>'
     for frase, k in ALTRE[cid]:
         corpo += f"<p>{frase}</p>" + cita(G, cid, "preavviso", k, rim)
     corpo += '<h2 id="ferie">Ferie e malattia durante il preavviso</h2>' + ferie_malattia(G, cid, rim)
-    corpo += '<h2 id="limiti">Cosa non trovi in questa pagina</h2><div class="testo"><ul>'
-    corpo += ('<li>il periodo di prova, il contratto a termine, l\'apprendistato e i dirigenti: hanno regole proprie;</li>'
-              '<li>il licenziamento e le dimissioni per giusta causa;</li>'
-              f'<li>come si presentano le dimissioni: la procedura è <a href="/{P_PRE}#procedura">online</a> e non dipende dal contratto;</li>'
-              '<li>accordi aziendali o individuali, che possono cambiare i termini;</li>'
-              '<li>il netto: tutte le cifre sono lorde.</li></ul>'
-              f'<p>Questa pagina riporta il testo del contratto e fa conti dichiarati. Non è una consulenza: prima di firmare o di consegnare una lettera, {CONSULENTE} del lavoro, con il sindacato o con un patronato.</p></div>')
+    # cosa la pagina non tratta: una volta sola nella pagina indice (#limiti)
+    corpo += (f'<p class="small">Periodo di prova, giusta causa e accordi aziendali: <a href="/{P_PRE}#limiti">cosa non trovi in queste pagine</a>. '
+              + ("" if cid == "domestico" else f'Come si presentano le dimissioni: <a href="/{P_PRE}#procedura">la procedura online</a>. ') +
+              f'Prima di firmare o di consegnare una lettera, {CONSULENTE} del lavoro, con il sindacato o con un patronato.</p>')
     corpo += (f'<h2 id="vedi">Vedi anche</h2><p>Quanto vale la tredicesima{" e la quattordicesima" if ha_14(G, cid) else ""} con questo contratto: '
               f'<a href="/{p_tre(G, cid)}">tredicesima {G.h(BREVE[cid])}</a>. Le pagine dei livelli, con il minimo, la paga oraria e gli aumenti:</p>' + G.lista_livelli(cid))
     corpo += '<h3>Il preavviso negli altri contratti</h3>' + altri_contratti(G, cid, p_pre, "Preavviso")
@@ -644,9 +644,16 @@ def indice_preavviso(G):
               f'<p>Sono importi minimi e lordi. Non contano scatti, superminimi e premi, e non sono il netto. Prima di decidere, {CONSULENTE} del lavoro o con il sindacato.</p></div>')
     corpo += '<h2 id="contratti">Scegli il tuo contratto</h2><ul class="griglia">' + "".join(
         f'<li><a href="/{p_pre(G, c)}"><b>Preavviso {G.h(BREVE[c])}</b><span>{G.h(G.C[c]["nome"])}</span><span>{G.h(CI[c]["preavviso"]["dove"])}</span></a></li>' for c in G.ORDINE) + "</ul>"
-    corpo += ('<h2 id="limiti">Cosa non trovi qui</h2><div class="testo"><ul><li>gli altri contratti: pubblichiamo solo i cinque di cui abbiamo letto il testo;</li>'
-              '<li>periodo di prova, contratti a termine, apprendisti e dirigenti;</li>'
-              f'<li>il netto e le tasse.</li></ul><p>A dicembre serve anche sapere quanto vale la tredicesima: <a href="/{P_TRE}">tredicesima per contratto e livello, con il calcolo</a>.</p></div>')
+    corpo += ('<h2 id="part-time">Part time e indennità</h2><div class="testo"><p>Il commercio e il lavoro domestico hanno una frase sul part time nell\'articolo del preavviso '
+              '(la trovi nella loro pagina). Negli altri contratti l\'articolo non ha una regola a parte: i termini sono quelli delle tabelle. '
+              'L\'indennità segue la tua retribuzione: parti dal minimo riproporzionato alle tue ore, che trovi nella pagina del tuo livello, e fai lo stesso conto.</p></div>')
+    corpo += ('<h2 id="limiti">Cosa non trovi in queste pagine</h2><div class="testo"><ul><li>gli altri contratti: pubblichiamo solo i cinque di cui abbiamo letto il testo;</li>'
+              '<li>il periodo di prova, il contratto a termine, l\'apprendistato e i dirigenti: hanno regole proprie;</li>'
+              '<li>il licenziamento e le dimissioni per giusta causa;</li>'
+              '<li>accordi aziendali o individuali, che possono cambiare i termini;</li>'
+              '<li>il netto e le tasse: tutte le cifre sono lorde.</li></ul>'
+              f'<p>Queste pagine riportano il testo del contratto e fanno conti dichiarati. Non sono una consulenza: prima di firmare o di consegnare una lettera, {CONSULENTE} del lavoro, con il sindacato o con un patronato.</p>'
+              f'<p>A dicembre serve anche sapere quanto vale la tredicesima: <a href="/{P_TRE}">tredicesima per contratto e livello, con il calcolo</a>.</p></div>')
     corpo += fonti_box(G, rim, [CI[c]["preavviso"]["fonte"] for c in G.ORDINE])
     testata = G.banda("Dimissioni e licenziamento", "Preavviso di dimissioni e licenziamento",
                       "I giorni di preavviso di 5 contratti nazionali, come li scrive il testo: per livello, anzianità e qualifica. Con l'indennità sostitutiva in euro.", icona="calendar")
@@ -752,6 +759,9 @@ if(typeof document.addEventListener==='function'){if(document.readyState==='load
 
 def calcolatore(G, D, cid=None):
     pre_c = cid or "terziario"
+    piede = ("Formula: minimo mensile × mesi lavorati ÷ 12. Con il part time il minimo si riduce prima in proporzione all'orario. È un importo lordo sul minimo del contratto: "
+             "senza scatti, superminimi e altre voci, e prima di tasse e contributi. Il calcolo avviene nel tuo browser: non inviamo niente." if not cid else
+             f'Minimo mensile × mesi lavorati ÷ 12, lordo: <a href="/{P_TRE}#come">come si calcola</a>. Il calcolo avviene nel tuo browser.')
     pre_l = PREDEF[pre_c]
     opz_c = "".join(f'<option value="{c}"{" selected" if c == pre_c else ""}>{G.h(D["c"][c]["b"])}</option>' for c in D["ordine"])
     opz_l = "".join(f'<option value="{x["id"]}"{" selected" if x["id"] == pre_l else ""}>{G.h(x["n"])}</option>' for x in D["c"][pre_c]["l"])
@@ -776,7 +786,7 @@ def calcolatore(G, D, cid=None):
 <p class="small" data-out-base style="margin:0"></p>
 <p class="small" style="margin:0"><a data-pagina href="/{D["c"][pre_c]["u"]}">Regole e tabella del contratto</a></p>
 </div></div></div>
-<p class="calc-f">Formula: minimo mensile × mesi lavorati ÷ 12. Con il part time il minimo si riduce prima in proporzione all'orario. È un importo lordo sul minimo del contratto: senza scatti, superminimi e altre voci, e prima di tasse e contributi. Il calcolo avviene nel tuo browser: non inviamo niente.</p>
+<p class="calc-f">{piede}</p>
 <noscript><p class="calc-f">Il calcolo ha bisogno di JavaScript. Senza, trovi gli stessi importi nelle tabelle delle pagine dei contratti.</p></noscript>
 </section>
 <script type="application/json" id="tredicesima-dati">{json.dumps(D, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>
@@ -900,8 +910,8 @@ def pagina_tredicesima(G, cid, D):
         corpo += cita(G, cid, "tredicesima", "quanto", rim)
     if "retribuzione" in t["cit"]:
         corpo += cita(G, cid, "tredicesima", "retribuzione", rim)
-    corpo += (f'<p>Noi conosciamo solo il minimo del livello, cioè la cifra che abbiamo verificato su due fonti{rim.ref([fa, fb])}. La tabella parte da lì: '
-              '<strong>è la tredicesima minima di chi ha lavorato tutto il periodo senza assenze non retribuite</strong>; è più alta se hai scatti di anzianità, superminimi o altre voci fisse. Sono importi lordi' + ("" if cid == "domestico" else " a tempo pieno") + '.</p>')
+    corpo += (f'<p>La tabella parte dal minimo verificato su due fonti{rim.ref([fa, fb])}: <strong>è la tredicesima minima di chi ha lavorato tutto il periodo senza assenze non retribuite</strong>, lorda'
+              + ("" if cid == "domestico" else " e a tempo pieno") + f' (<a href="/{P_TRE}#come">perché è un minimo</a>).</p>')
     if cid == "domestico":
         corpo += ('<p>Per colf e badanti la tabella usa il minimo mensile di chi convive (tabella A, con l\'indennità di funzione per i livelli D e DS). '
                   'Chi lavora a ore trova gli importi più sotto.</p>')
@@ -932,8 +942,7 @@ def pagina_tredicesima(G, cid, D):
         corpo += f'<h2 id="part-time">Tredicesima{e14} con il part time</h2><p>{PARTTIME_TRE[cid]}</p>' + cita(G, cid, "tredicesima", "parttime", rim)
         if "parttime_anno" in t["cit"]:
             corpo += cita(G, cid, "tredicesima", "parttime_anno", rim)
-        corpo += (f'<p>La tabella dà la tredicesima intera sul minimo per tre orari. Il conto è quello delle pagine dei livelli: minimo × ore ÷ {m["ore"]["valore"]} '
-                  f'(l\'orario del tempo pieno in questo contratto è di {m["ore"]["valore"]} ore).</p>')
+        corpo += f'<p>Tredicesima intera per tre orari: minimo × ore ÷ {m["ore"]["valore"]} (ore del tempo pieno in questo contratto).</p>'
         corpo += a_date(G, cid, "orari", lambda: tab_parttime(G, cid))
     # quattordicesima
     corpo += '<h2 id="quattordicesima">Quattordicesima</h2>'
@@ -945,18 +954,11 @@ def pagina_tredicesima(G, cid, D):
         corpo += (f'<p>La tabella dà la quattordicesima intera sul minimo che le tabelle già firmate prevedono per il 30 giugno {giorno_14(G).year}{rim.ref([fa, fb])}. '
                   'Se prima di quel giorno un rinnovo o un adeguamento cambia i minimi, cambia anche la quattordicesima.</p>')
         corpo += a_date(G, cid, "quattordicesima", lambda: tab_quattordicesima(G, cid))
-        corpo += ('<p>Per chi non ha lavorato tutto il periodo valgono gli stessi dodicesimi: quattordicesima intera × mesi che contano ÷ 12. '
-                  'Nel calcolo in alto la riga della quattordicesima usa il minimo di oggi e lo stesso numero di mesi che scrivi per la tredicesima: '
-                  'per la cifra di luglio parti dalla tabella qui sopra, e se nei due periodi hai mesi diversi fai due conti.</p>')
+        corpo += f'<p>Dodicesimi e calcolo in alto: <a href="/{P_TRE}#quattordicesima">come si conta la quattordicesima</a>.</p>'
     else:
         corpo += (f'<p>Il {G.h(CCNL[cid])} prevede 13 mensilità ({G.h(m["mensilita"]["dove"])}){rim.ref(m["mensilita"]["fonte"])}: la quattordicesima nel contratto nazionale non c\'è. '
                   'Un accordo aziendale o individuale può prevedere altri premi: qui non li trattiamo.</p>')
-    corpo += '<h2 id="limiti">Cosa non c\'è in queste cifre</h2><div class="testo"><ul>'
-    corpo += ('<li>scatti di anzianità, superminimi, indennità fisse e premi: fanno salire la tua tredicesima, ma dipendono dalla tua busta paga;</li>'
-              '<li>i mesi di assenza non retribuita, che possono ridurre i dodicesimi;</li>'
-              '<li>tasse e contributi: sono importi lordi, e il netto qui non lo calcoliamo;</li>'
-              '<li>accordi aziendali che pagano la tredicesima a rate ogni mese.</li></ul>'
-              f'<p>Sono informazioni generali prese dal testo del contratto. Per la tua busta paga, {CONSULENTE} del lavoro, con il sindacato o con un patronato.</p></div>')
+    corpo += f'<p class="small">Scatti, assenze, tasse e tredicesima a rate: <a href="/{P_TRE}#limiti">cosa non c\'è in queste cifre</a>. Per la tua busta paga, {CONSULENTE} del lavoro.</p>'
     corpo += (f'<h2 id="vedi">Vedi anche</h2><p>Se stai per cambiare lavoro: <a href="/{p_pre(G, cid)}">giorni di preavviso {G.h(BREVE[cid])}</a>. '
               'Le pagine dei livelli, con il minimo, la paga oraria e gli aumenti:</p>' + G.lista_livelli(cid))
     corpo += '<h3>La tredicesima negli altri contratti</h3>' + altri_contratti(G, cid, p_tre, "Tredicesima")
@@ -1013,10 +1015,16 @@ def indice_tredicesima(G, D):
     corpo += '<h2 id="contratti">Importi per livello</h2><ul class="griglia">' + "".join(
         f'<li><a href="/{p_tre(G, c)}"><b>Tredicesima {G.h(BREVE[c])}</b><span>{G.h(G.C[c]["nome"])}</span>'
         f'<span>{len(G.livelli_pubblicati(c))} livelli · {G.C[c]["mensilita"]["valore"]} mensilità</span></a></li>' for c in G.ORDINE) + "</ul>"
-    corpo += '<h2 id="limiti">Cosa questo calcolo non fa</h2><div class="testo"><ul>'
+    corpo += '<h2 id="quattordicesima">Quattordicesima</h2><div class="testo">'
+    corpo += ('<p>Commercio, multiservizi e logistica prevedono anche la quattordicesima, pagata a luglio. Il periodo in cui matura non è l\'anno solare e il minimo che conta '
+              'è quello di fine giugno: le date esatte sono nella pagina di ogni contratto. Per chi non ha lavorato tutto il periodo valgono gli stessi dodicesimi: '
+              'quattordicesima intera × mesi che contano ÷ 12.</p><p>Nel calcolo in alto la riga della quattordicesima usa il minimo di oggi e lo stesso numero di mesi che scrivi per la tredicesima: '
+              'per la cifra di luglio parti dalla tabella della pagina del contratto, e se nei due periodi hai mesi diversi fai due conti.</p></div>')
+    corpo += '<h2 id="limiti">Cosa non c\'è in queste cifre</h2><div class="testo"><ul>'
     corpo += ('<li><strong>Non calcola il netto.</strong> Sulla tredicesima si pagano contributi e tasse: quanto, dipende dalla tua situazione. Non facciamo stime.</li>'
-              '<li><strong>Non conosce la tua busta paga.</strong> Parte dal minimo del contratto, senza scatti, superminimi e premi.</li>'
+              '<li><strong>Non conosce la tua busta paga.</strong> Parte dal minimo del contratto, senza scatti di anzianità, superminimi, indennità fisse e premi, che fanno salire la tua tredicesima.</li>'
               '<li><strong>Non conta le assenze.</strong> Alcune assenze non retribuite riducono i dodicesimi: dipende dal contratto e dal caso.</li>'
+              '<li><strong>Non segue gli accordi aziendali</strong> che pagano la tredicesima a rate ogni mese.</li>'
               '<li><strong>Copre cinque contratti.</strong> Se il tuo non c\'è, non lo stimiamo.</li></ul>'
               f'<p>Per la tua busta paga, {CONSULENTE} del lavoro, con il sindacato o con un patronato. Se stai pensando di cambiare lavoro, guarda anche i '
               f'<a href="/{P_PRE}">giorni di preavviso per contratto</a>.</p></div>')
