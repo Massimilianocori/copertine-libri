@@ -360,3 +360,9 @@ DOPO L'APPROVAZIONE ADSENSE (non prima: lo studio del 5/12 vieta sezioni nuove s
 | esameb1 | esperimento «citabile» chiuso: formato anche su /esempi/plida/, /esempi/b2/, /esempi/a2/ | scheda `schede/2026-11-27-esameb1-citabile.md`, sezione «Chiusura» |
 | esameb1 | piede: tolto il blocco «Altri strumenti utili» (IT, EN, RO, UK); pagina pubblicità: dichiarato il libro del proprietario | prima di pubblicare: rigenerare il giorno stesso, `verifica.py`, `monetizzazione.py verifica esameb1`, `salute.py`; revisione indipendente non ancora fatta |
 
+
+**20/12/2026, «ottimizza tutto» (Massimiliano):** pagine quasi doppie su tutta la rete (misura: parole del <main> in comune, 2·|A∩B|/(|A|+|B|)).
+- PagaCCNL: pagine dei livelli 0,84-0,93 tra loro; Search Console 18 indicizzate, 29 «Scansionata, ma non indicizzata». In lavorazione: declaratorie complete dal testo del contratto, tolto il testo ripetuto. Obiettivo ≤ 0,60. Pubblicazione mar 22/12 sera. Obiettivo: da 18 ad almeno 35 pagine indicizzate, controllo 10/1/2027.
+- Visa: 159 pagine con un doppione sopra 0,85 (refusal-rates 47, moved-to 43, cerimonie 26, nurses 11). In lavorazione: cerimonie, moved-to, nurses (refusal-rates non si tocca: porta le visite da ChatGPT). Pubblicazione mer 23/12 sera. Obiettivo: visite Google alle pagine dei comuni da 15 (1-19/12) ad almeno 40 in 19 giorni, controllo 12/1/2027.
+- Before You Fly: 12 sopra 0,85 (available-in 7, india-e-visa-fee 3, liquids 2) + 21 pagine guida all'estero pronte. Pubblicazione gio 24/12 sera.
+- Payroll: nessuna sopra 0,85. EsameB1: 2 sopra 0,85 (bologna/verona, esempi c1/c2), più l'indicizzazione delle 45 pagine (ESAMEB1-INDICIZZAZIONE.md).
