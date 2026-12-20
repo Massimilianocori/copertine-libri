@@ -234,6 +234,12 @@ Esce con codice 1 se qualcosa non va.
     pagina in sitemap sotto le 300 parole proprie (misura rifatta qui); una pagina noindex con AdSense; elenco diverso da
     dati/sottili.json; una pagina obbligatoria (home, About, contatti, privacy, How it works) fuori indice; una pagina sottile non
     linkata dal suo indice o linkata dalla home.
+49. (20/12/2026) Pagine quasi doppie. Per ogni pagina in sitemap di cerimonie, moved-to e nurses-abroad: somiglianza massima con ogni
+    altra pagina in sitemap, sulle parole dentro <main> (script, stili e tag tolti): 2·|parole in comune, con le ripetizioni| / (somma
+    delle parole). Errore oltre 0,70 (obiettivo 0,60), salvo le pagine con un tetto in dati/quasi_doppie.json (file scritto a mano il
+    20/12/2026, solo da accorciare): errore se superano il tetto, se sono scese sotto 0,70 (tetto da togliere) o se sono più di 0,04
+    sotto il tetto (tetto da abbassare) o se il tetto è di un indirizzo non più in sitemap. Stampa le 10 coppie peggiori e il massimo
+    per sezione. Le pagine di dati/adsense_in_attesa.json (scritto a mano) restano senza AdSense nei controlli 34 e 44.
 """
 import html
 import json
@@ -278,6 +284,8 @@ RIMOZIONE_V = json.loads((SITO.parent / "dati" / "rimozione.json").read_text(enc
 TOLTE_V = set(RIMOZIONE_V["rimosse"]) | set(RIMOZIONE_V["unite"])
 UNITE_V = set(RIMOZIONE_V["unite"])
 RIENTRATE_V = set(RIMOZIONE_V["rientrate"])
+# 20/12/2026: pagine tenute senza script AdSense finché non sono rilette (file scritto a mano; ogni pagina deve esistere ed essere in indice)
+ATTESA_ADS_V = set(json.loads((G.SITO.parent / "dati" / "adsense_in_attesa.json").read_text(encoding="utf-8"))["pagine"])
 
 
 def fuori_indice(p):
@@ -1709,7 +1717,7 @@ def controlla_trasferimenti():
         ue = eu[c]["EU27_2020"]
         if f"<strong>{num(ue[y1][0])}</strong> " not in re.search(r'<p class="lead">(.*?)</p>', t, re.S).group(1) or f"({num(ue[y0][0])})" not in t:
             errori.append(f"Trasferimenti: totale UE di {s} diverso dai dati")
-        tab = re.search(r'id="t-tr">.*?<tbody>(.*?)</tbody>', t, re.S).group(1)
+        tab = re.search(r'id="t-tr"[^>]*>.*?<tbody>(.*?)</tbody>', t, re.S).group(1)
         righe = re.findall(r'<tr><td>(?:<a href="([^"]+)">)?([^<]+)(?:</a>)?</td><td class="n" data-v="(\d+)">', tab)
         for href, nome, x in righe:
             g = next((k for k, n in nomi.items() if n == nome), None)
@@ -2187,7 +2195,7 @@ def controlla_ppsn():
         if "It is not a count of people who arrived" not in piano or D["fonti"]["servizio"]["frasi"][1] not in piano:
             errori.append(f"PPS: riquadro 'what this number is' incompleto in {percorso}")
         # tabella mese per mese
-        tab = re.search(r'id="t-pps-mesi">.*?<tbody>(.*?)</tbody>', main, re.S).group(1)
+        tab = re.search(r'id="t-pps-mesi"[^>]*>.*?<tbody>(.*?)</tbody>', main, re.S).group(1)
         anni_m = sorted({m[:4] for m in mesi})
         for i, riga in enumerate(re.findall(r'<tr><th scope="row">(\w+)</th>(.*?)</tr>', tab)):
             if riga[0] not in nomi_mesi:
@@ -2198,7 +2206,7 @@ def controlla_ppsn():
                 if (int(v) if v else None) != atteso_v:
                     errori.append(f"PPS: {percorso} {riga[0]} {a} = {v}, atteso {atteso_v}")
         # tabella anno per anno
-        tab = re.search(r'id="t-pps-anni">.*?<tbody>(.*?)</tbody>', main, re.S).group(1)
+        tab = re.search(r'id="t-pps-anni"[^>]*>.*?<tbody>(.*?)</tbody>', main, re.S).group(1)
         righe = re.findall(r'<tr><td>(\d{4})[^<]*</td><td class="n" data-v="(\d*)">', tab)
         if len(righe) != len(D["anni"]) or any(int(v) != x["anni"][a] for a, v in righe):
             errori.append(f"PPS: tabella anno per anno di {percorso} diversa dai dati")
@@ -2231,7 +2239,7 @@ def controlla_ppsn():
                 pag = SITO / "moved-to" / G.NAZ_TR[c][0] / "ireland" / "index.html"
                 ok_pag = True
                 if pag.exists():
-                    tab = re.search(r'id="t-pps-mesi">.*?<tbody>(.*?)</tbody>', pag.read_text(encoding="utf-8"), re.S).group(1)
+                    tab = re.search(r'id="t-pps-mesi"[^>]*>.*?<tbody>(.*?)</tbody>', pag.read_text(encoding="utf-8"), re.S).group(1)
                     riga = re.search(rf'<th scope="row">{nomi_mesi[int(k[5:]) - 1]}</th>(.*?)</tr>', tab).group(1)
                     ok_pag = re.findall(r'data-v="(\d*)"', riga)[sorted({m[:4] for m in mesi}).index(k[:4])] == str(v)
             else:
@@ -3987,6 +3995,10 @@ def _media(righe):
     return tot, [sum((r[2] or 0) * r[3 + i] for r in righe) / tot for i in range(3)] if tot else [0, 0, 0]
 
 
+def _ord26(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def controlla_cer():
     """26. Ricalcolo indipendente da dati/cerimonie.json e dalla risposta grezza di Home Affairs (raccolta/_grezzi/cerimonie/, o riscaricata
     con lo stesso POST se online): righe del JSON = risposta ufficiale; pagine attese = indice + council con 3+ suggerimenti e persone in attesa
@@ -4125,12 +4137,55 @@ def controlla_cer():
         rs = [_celle(x) for x in re.findall(r"<tr>.*?</tr>", sto.group(1), re.S)] if sto else []
         att = [[dl(d), "<5" if S["righe"][r[0]][0] is None else f"{S['righe'][r[0]][0]:,}"] + [f"{x}%" for x in S["righe"][r[0]][1:]]
                for d, S in sorted(D["storico"].items(), reverse=True) if r[0] in S["righe"]]
-        if rs != att:
+        if [x[:5] for x in rs] != att:
             errori.append(f"Cerimonie {s}: storico diverso dal JSON")
-        vic = re.search(r"<h2>Other councils in .*?<tbody>(.*?)</tbody>", main, re.S)
-        nv = [_celle(x)[0] for x in re.findall(r"<tr[^>]*>.*?</tr>", vic.group(1), re.S)] if vic else []
-        if nv != [x[0] for x in sorted([x for x in righe if x[1] == r[1] and x[0] != r[0]], key=lambda x: (-(x[2] if x[2] is not None else 1), x[0]))][:12]:
-            errori.append(f"Cerimonie {s}: council vicini diversi dal ricalcolo")
+        # 20/12/2026: lo storico ha anche variazione, posto nello Stato (non per l'ACT) e posto in Australia di ogni uscita, ricalcolati qui
+        nomi_st = {x[0] for x in righe if x[1] == r[1]}
+        extra, prima = [], None
+        for d, S in sorted(D["storico"].items()):
+            v = S["righe"].get(r[0])
+            if v is None:
+                continue
+            if v[0]:
+                cl = sorted([(k, x[0]) for k, x in S["righe"].items() if x[0]], key=lambda x: (-x[1], x[0]))
+                pn = [k for k, _ in cl].index(r[0]) + 1
+                ps = [k for k, _ in cl if k in nomi_st].index(r[0]) + 1
+            var = "–" if prima is None or v[0] is None else ("no change" if v[0] == prima else f"{'+' if v[0] > prima else '−'}{abs(v[0] - prima):,}")
+            extra.append([var] + ([] if r[1] == "ACT" else [_ord26(ps) if v[0] else "–"]) + [f"{_ord26(pn)} of {len(cl)}" if v[0] else "–"])
+            prima = v[0]
+        if [x[5:] for x in rs] != extra[::-1]:
+            errori.append(f"Cerimonie {s}: variazioni o posizioni dello storico diverse dal ricalcolo ({[x[5:] for x in rs]})")
+        # 20/12/2026 (revisione): persone per fascia di attesa = persone × quota, arrotondate una volta (per eccesso da ,5) a due cifre
+        # significative e alla decina; le quote fino al 2% restano quote. Ricalcolo con frazioni esatte.
+        us_ = [S["righe"][r[0]] for d, S in sorted(D["storico"].items()) if S["righe"].get(r[0])]
+        if len(us_) >= 2 and all(v[0] for v in us_) and min(v[0] for v in us_) >= 50:
+            from fractions import Fraction
+            import math as _m
+
+            def _pers(n, q):
+                if q <= 2:
+                    return f"{q}%"
+                x = Fraction(n * q, 100)
+                if x < 10:
+                    return "fewer than 10"
+                k = 10 ** max(1, len(str(_m.floor(x))) - 2)
+                return f"about {_m.floor(x / k + Fraction(1, 2)) * k:,}"
+            ser = [", then ".join(_pers(v[0], v[1 + i]) for v in us_) for i in range(3)]
+            att_p = f"under 3 months since approval {ser[0]}; 3 to 6 months {ser[1]}; over 6 months {ser[2]}."
+            piano = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", main)))
+            if att_p not in piano:
+                errori.append(f"Cerimonie {s}: persone per fascia di attesa diverse dal ricalcolo (atteso «{att_p}»)")
+        # i council dello Stato più vicini per numero (due sopra e due sotto) nella frase «Nearest in size within …»
+        st_n = sorted([x for x in righe if x[1] == r[1] and x[2]], key=lambda x: (-x[2], x[0]))
+        i_ = [x[0] for x in st_n].index(r[0])
+        sopra, sotto = st_n[max(0, i_ - 2):i_], st_n[i_ + 1:i_ + 3]
+        if r[1] != "ACT" and sopra and sotto:
+            vic = ", ".join(f"{x[0]} ({x[2]:,}, {x[4] + x[5]}% over 3 months)" for x in sopra + sotto)
+            vic_t = re.search(r"Nearest in size within [^:]+: (.*?)\.</p>", main)
+            nomi_v = [G.nome_cer(x, True) for x in sopra + sotto]
+            if not vic_t or [re.sub(r" \(.*", "", y) for y in re.split(r"\), ", vic_t.group(1) + ")")] != nomi_v or \
+                    [x for x in re.findall(r"\(([\d,]+), (\d+)% over 3 months\)", vic_t.group(1))] != [(f"{x[2]:,}", str(x[4] + x[5])) for x in sopra + sotto]:
+                errori.append(f"Cerimonie {s}: council vicini per numero diversi dal ricalcolo ({vic_t.group(1) if vic_t else None} invece di {vic})")
     # Stati (11/11/2026): prima frase, riquadro, tabella di tutti i council dello Stato, confronto con l'Australia, storico ricalcolati
     for st, sl in stati_slug.items():
         if sl not in pag:
@@ -4945,13 +5000,11 @@ def controlla_infermieri():
                 errori.append(f"29 {slug}: prima frase senza {x!r}")
         if lead.index("NMC") > 400:
             errori.append(f"29 {slug}: fonte troppo lontana dall'inizio della prima frase")
+        # 20/12/2026: una sola tabella con tutta la serie NMC (registro e nuovi iscritti nei 6 mesi), dalla data più recente
         reg = _righe29(main, "t-reg-inf")
-        att = [[G.data_lunga(date_[i]), _n29(v["registro"][i])] for i in sorted(set([i for i, d in enumerate(date_) if d.endswith("03-31")][-4:] + [len(date_) - 2]))]
+        att = [[G.data_lunga(date_[i]), _n29(v["registro"][i]), _n29(v["nuovi"][i])] for i in range(len(date_) - 1, -1, -1)]
         if reg != att:
             errori.append(f"29 {slug}: tabella del registro {reg} diversa dal ricalcolo {att}")
-        nu = _righe29(main, "t-nuovi-inf")
-        if nu != [[f"6 months to {G.data_lunga(date_[i])}", _n29(v["nuovi"][i])] for i in range(len(date_) - 4, len(date_))]:
-            errori.append(f"29 {slug}: tabella dei nuovi iscritti diversa dal ricalcolo")
         ir = _righe29(main, "t-ie-inf")
         if ir != [[f"End of {a}", _n29(ie["paesi"][iso]["v"][a]) if ie["paesi"][iso]["v"].get(a) is not None else "under 25",
                    _n29(ie["totale"][a] - ie["irlanda"][a] - ie["sconosciuto"][a])] for a in ie["anni"]]:
@@ -4972,8 +5025,11 @@ def controlla_infermieri():
             errori.append(f"29 {slug}: appartenenza alla lista OMS 2023 sbagliata")
         if not re.search(r"<title>Nurses trained in ", t):
             errori.append(f"29 {slug}: il titolo non dice 'Nurses trained in' (i dati sono per Paese di formazione)")
-        if I["letture"]["codice_residenza"]["frammento"] not in html.unescape(main):
-            errori.append(f"29 {slug}: manca la frase del codice sul Paese di residenza")
+        # 20/12/2026: la frase del codice sul Paese di residenza sta una volta sola nella pagina della lista rossa (controllata sotto);
+        # la pagina Paese ci rimanda dalla sezione sulla lista rossa
+        sez_rossa = main.split('id="red-list"', 1)[1] if 'id="red-list"' in main else ""
+        if 'href="../red-list/"' not in sez_rossa:
+            errori.append(f"29 {slug}: la sezione sulla lista rossa non rimanda a red-list/ (dove sta la frase del codice sul Paese di residenza)")
         if "Kenya" == p and oms:
             errori.append("29: il Kenya risulta nella lista OMS 2023")
     # 4. indice, Regno Unito, Irlanda
@@ -6641,7 +6697,7 @@ def cancello_indipendente():
             if not noindex:
                 sotto.add(p)
             continue
-        if uniche[p] < SOGLIA_PAROLE_UNICHE or p in simili or p in RIENTRATE_V:
+        if uniche[p] < SOGLIA_PAROLE_UNICHE or p in simili or p in RIENTRATE_V or p in ATTESA_ADS_V:
             if script:
                 errori.append(f"34 (cancello): {p or 'home'}: script AdSense con {uniche[p]} parole uniche (soglia {SOGLIA_PAROLE_UNICHE}), "
                               f"somiglianza {simili.get(p, 0):.2f} (soglia {SOGLIA_SOMIGLIANZA}) o pagina rientrata in indice il 5/12/2026")
@@ -6748,7 +6804,7 @@ def controlla_fuori_indice():
                 senza_ads.append(p)
                 if 'rel="sponsored' in t or 'class="card aff-r"' in t or "aff-tag" in main:   # criterio 5 dell'audit: stessa soglia per le affiliazioni
                     errori.append(f"34: {p} in indice senza AdSense ma con un link o un riquadro di affiliazione")
-                if not servizio and parole >= SOGLIA_PAROLE_UNICHE and p not in _CANCELLO["simili"] and p not in RIENTRATE_V:
+                if not servizio and parole >= SOGLIA_PAROLE_UNICHE and p not in _CANCELLO["simili"] and p not in RIENTRATE_V and p not in ATTESA_ADS_V:
                     errori.append(f"34: {p} in indice senza AdSense ma con {parole} parole proprie e senza un'altra pagina simile nella sezione")
             elif servizio:
                 errori.append(f"34: {p} è una pagina di servizio (SERVIZIO_SENZA_ADS) ma ha AdSense")
@@ -7686,8 +7742,10 @@ def controlla_rimozione():
     errori += [x.replace("34 (cancello)", "44 (cancello)") for x in e_c]
     simili = _CANCELLO["simili"]
     con_ads = [p for p, t in pagine.items() if JS_ADSENSE in t]
+    for p in sorted(ATTESA_ADS_V - {u[len(G.URL_SITO) + 1:] for u in in_indice}):
+        errori.append(f"44: {p}: in dati/adsense_in_attesa.json ma non è una pagina in indice")
     for p in con_ads:
-        if uniche.get(p, 0) < SOGLIA_PAROLE_UNICHE or p in simili or p in rientrate or p in noindex:
+        if uniche.get(p, 0) < SOGLIA_PAROLE_UNICHE or p in simili or p in rientrate or p in noindex or p in ATTESA_ADS_V:
             errori.append(f"44: {p or 'home'}: script AdSense con {uniche.get(p)} parole proprie, somiglianza {simili.get(p, 0):.2f}, o pagina rientrata")
     # f) rientrate e unite
     for p, v in rientrate.items():
@@ -7832,6 +7890,83 @@ def controlla_sottili():
         if h in SOTTILI_V:
             errori.append(f"48: la home linka una pagina sottile fuori indice: {h}")
     return errori, len(SOTTILI_V), minimo
+
+
+# ---------------------------------------------------------------- 49. pagine quasi doppie (20/12/2026)
+SOGLIA_QUASI_DOPPIE = 0.70   # obiettivo 0,60; oltre 0,70 è errore, salvo i tetti di dati/quasi_doppie.json
+SEZIONI_QUASI_DOPPIE = ("australian-citizenship-ceremony-wait-times/", "moved-to/", "nurses-abroad/")
+FILE_QUASI_DOPPIE = SITO.parent / "dati" / "quasi_doppie.json"
+
+
+def _parole_qd(t):
+    """Parole del testo dentro <main> (script, stili e tag tolti), divise sugli spazi."""
+    m = re.search(r"(?s)<main.*?</main>", t)
+    x = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", m.group(0) if m else t)
+    return html.unescape(re.sub(r"<[^>]+>", " ", x)).split()
+
+
+def somiglianze_qd():
+    """{pagina: (somiglianza massima, pagina gemella)} per le pagine in indice (= in sitemap) delle tre sezioni, contro ogni altra pagina in
+    indice del sito: 2·|parole in comune, con le ripetizioni| / (parole di A + parole di B), come difflib.SequenceMatcher.quick_ratio
+    sulle liste di parole. Le coppie che non possono superare il valore già trovato (2·min / somma delle lunghezze) si saltano."""
+    from collections import Counter
+    pref = G.URL_SITO + "/"
+    pag = {}
+    for u in re.findall(r"<loc>([^<]+)</loc>", sitemap_completa()):
+        rel = u[len(pref):] if u.startswith(pref) else None
+        if rel is None:
+            continue
+        f = SITO / (rel if rel.endswith(".html") else rel + "index.html")
+        if f.is_file():
+            w = _parole_qd(f.read_text(encoding="utf-8"))
+            pag[rel] = (Counter(w), len(w))
+    out = {}
+    for a, (ca, la) in pag.items():
+        if not a.startswith(SEZIONI_QUASI_DOPPIE) or not la:
+            continue
+        best, gem = 0.0, None
+        for b, (cb, lb) in pag.items():
+            if b == a or 2 * min(la, lb) / (la + lb) <= best:
+                continue
+            r = 2 * sum((ca & cb).values()) / (la + lb)
+            if r > best:
+                best, gem = r, b
+        out[a] = (best, gem)
+    return out
+
+
+def controlla_quasi_doppie():
+    """49. Nessuna pagina in indice di cerimonie, moved-to e nurses-abroad oltre 0,70 di somiglianza (parole dentro <main>) con un'altra pagina
+    in indice. Le pagine già oltre il 20/12/2026 dopo la riscrittura (dati/quasi_doppie.json, scritto a mano, non da genera.py) hanno un tetto:
+    errore se lo superano o se una pagina nuova va oltre 0,70; il file va solo accorciato (tetti abbassati, pagine tolte)."""
+    errori = []
+    T = json.loads(FILE_QUASI_DOPPIE.read_text(encoding="utf-8"))
+    tetti = T["tetti"]
+    if T["soglia"] != SOGLIA_QUASI_DOPPIE:
+        errori.append(f"49: soglia di {FILE_QUASI_DOPPIE.name} ({T['soglia']}) diversa da quella del controllo ({SOGLIA_QUASI_DOPPIE})")
+    som = somiglianze_qd()
+    oltre, con_tetto = [], 0
+    for a, (r, b) in som.items():
+        if r <= SOGLIA_QUASI_DOPPIE:
+            continue
+        if a in tetti and r <= tetti[a]:
+            con_tetto += 1
+            continue
+        oltre.append((r, a, b))
+        errori.append(f"49: {a} somiglia {r:.3f} a {b} (soglia {SOGLIA_QUASI_DOPPIE}" + (f", tetto {tetti[a]}" if a in tetti else "") + ")")
+    for a, t in tetti.items():
+        if a not in som:
+            errori.append(f"49: {a} ha un tetto in {FILE_QUASI_DOPPIE.name} ma non è più una pagina in sitemap delle tre sezioni: togliere il tetto")
+        elif som[a][0] <= SOGLIA_QUASI_DOPPIE:
+            errori.append(f"49: {a} è scesa a {som[a][0]:.3f}: togliere il suo tetto da {FILE_QUASI_DOPPIE.name}")
+        elif a in som and som[a][0] < t - 0.04:
+            errori.append(f"49: {a} è a {som[a][0]:.3f}: abbassare il suo tetto ({t}) in {FILE_QUASI_DOPPIE.name}")
+    per_sez = {}
+    for a, (r, b) in som.items():
+        sz = a.split("/")[0]
+        per_sez[sz] = max(per_sez.get(sz, (0, "", "")), (r, a, b))
+    peggiori = sorted(((r, a, b) for a, (r, b) in som.items()), reverse=True)[:10]
+    return errori, len(som), con_tetto, per_sez, peggiori
 
 
 def main():
@@ -8017,7 +8152,13 @@ def main():
     e48, n48, m48 = controlla_sottili()
     print(f"48. Pagine sottili (15/12/2026): {n48} pagine sotto {SOGLIA_INDICE_V} parole proprie online ma fuori indice (noindex, follow; senza canonical, "
           f"sitemap, AdSense, affiliazioni e hreflang; linkate da pagine in indice ma non dalla home, da griglie o da blocchi «Most used»; rientro da 330); la pagina in sitemap con meno parole proprie ne ha {m48}: {len(e48)} errori")
-    tutti = errori + e48 + e47 + e44 + e45 + e46 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
+    e49, n49, t49, s49, p49 = controlla_quasi_doppie()
+    print(f"49. Pagine quasi doppie (20/12/2026): {n49} pagine in indice di cerimonie, moved-to e nurses-abroad confrontate con ogni pagina in indice "
+          f"(parole dentro <main>, 2·comuni/somma); soglia {SOGLIA_QUASI_DOPPIE}, {t49} pagine ancora oltre ma entro il tetto di {FILE_QUASI_DOPPIE.name}; "
+          "massimo per sezione: " + "; ".join(f"{k} {r:.3f} ({a} ~ {b})" for k, (r, a, b) in sorted(s49.items())) + f": {len(e49)} errori")
+    for r, a, b in p49:
+        print(f"    · {r:.3f} {a} ~ {b}")
+    tutti = errori + e49 + e48 + e47 + e44 + e45 + e46 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
     if AVVISI:  # fonti che rispondono non-200 o con una pagina anti-robot (controllo 28): non sono errori
         per_punto = {}
         for k, _ in AVVISI:

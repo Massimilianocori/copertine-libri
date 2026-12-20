@@ -1805,3 +1805,38 @@ Il difetto della prima passata: gli indici mandavano ancora il lettore (e il rev
 - **Isteresi** (`MARGINE_RIENTRO = 30`): una pagina che era sottile alla generazione precedente rientra solo da 330 parole proprie. **hreflang**: una pagina sottile non ne ha, e la pagina in indice che la indicava come alternato lo perde (non provato su un caso vero: oggi non ci sono pagine sottili).
 - **Oggi**: 530 pagine in indice (= sitemap), 0 sottili; minimo 311 parole proprie (`uk-graduate-visa/phd/`, mai stata sottile); script AdSense su 430 pagine; riquadri di affiliazione su 55; `_redirects` 1338 righe (81 unite).
 - **Verifiche**: `genera.py --offline`, `verifica.py --offline`: TUTTO OK; `monetizzazione.py verifica visaincome`: 0 errori. Non pubblicato, nessun commit.
+
+## 20/12/2026 — Pagine quasi doppie: cerimonie (council), moved-to, nurses-abroad — NON PUBBLICATO (nessun commit)
+
+Misura (come lo studio del 20/12): parole dentro `<main>` (script, stili e tag tolti), 2·|comuni con ripetizioni| / (somma delle parole),
+contro ogni altra pagina in indice. Obiettivo 0,60, limite 0,70. Testo solo dai dati già in `dati/`, nessuna cifra cambiata,
+nessun URL, titolo, canonical, sitemap o riquadro di monetizzazione toccato.
+
+- **Council** (`pagina_cer_council`): via le spiegazioni ripetute (restano una riga e i link all'indice `#rules`/`#meaning`, ancore
+  nuove), avviso e fonte corti (`AVVISO_CER_BREVE`, `fonte_cer_breve`), una sola FAQ (date delle cerimonie, con la frase di Home Affairs).
+  Una tabella «History» (`storia_cer`) con cifre di Home Affairs + variazione, posto nello Stato e in Australia per uscita; frasi sui dati:
+  andamento contro il totale dello Stato, persone per fascia di attesa (ricavate dalle quote, «0%» resta quota), quota oltre 3 mesi
+  contro lo Stato, posto e quota della coda dello Stato. «Where X stands» (`confronto_cer`): i vicini per numero con la loro quota oltre
+  3 mesi. Tolta la tabella dei 12 council dello Stato. Funzioni non più usate tolte (`andamento_cer`, `storico_cer`).
+- **moved-to**: «What this number is» in una riga con link a `#read` dell'indice (definizioni dei motivi in `#reasons`, gruppi UK in
+  `#uk-groups`); fonti ripetute corte (`fonte_breve_tr`); FAQ senza le domande generiche; confronti nuovi: UE (posto, quota sul totale
+  UE nei due anni, mix dei motivi, durata 12+ mesi nel tempo, motivo che è cambiato di più; anche per i Paesi EFTA), UK (`contesto_uk`),
+  Canada (`contesto_ca`). Le caption delle tabelle restano (provato a toglierle: abbassa la misura senza cambiare il testo per chi legge, tornate come prima).
+- **nurses-abroad** (pagine Paese): una tabella con tutta la serie NMC (registro + nuovi iscritti), confronto con gli altri Paesi di
+  formazione (`confronto_inf`), fonte NMC corta nel riquadro (`fonte_nmc_breve`), FAQ sul costo solo su indice e pagina dei costi, la
+  regola del Paese di residenza solo sulla pagina red-list (le pagine Paese ci rimandano; controllo 29 aggiornato).
+
+Esito (pagine in indice, massimo della pagina contro tutte): council 0,95 → 0,79–0,89; Stati 0,73–0,78 (non toccati); moved-to
+0,89 → 0,69–0,84 (hub per nazionalità 0,83 → 0,80); infermieri 0,94 → 0,83–0,87. Con i soli dati di `dati/` (per un council 3 uscite
+× 4 numeri) le pagine modello non scendono sotto 0,70: 131 pagine restano oltre, con un tetto (misura arrotondata per eccesso al centesimo) in `dati/quasi_doppie.json` (controllo 49,
+solo da accorciare). Decisione aperta: unire o mettere fuori indice le coppie peggiori (vedi elenco nel file), o aggiungere dati veri
+per council (pagine dei council, non lette). Pagine sottili 0 (530 in indice come prima). AdSense: insieme delle pagine con lo script identico a HEAD;
+9 pagine che lo avrebbero ripreso con la regola automatica (8 solo grazie alle tabelle di numeri) restano senza script né affiliazioni con
+l'elenco scritto a mano `dati/adsense_in_attesa.json` (letto da genera.py e dai controlli 34 e 44); affiliazioni identiche.
+
+Dopo la revisione indipendente dello stesso giorno: frase del picco UK corretta («{Y1} was N% below it»); persone per fascia nei council
+arrotondate una volta sola dal prodotto esatto (per eccesso da ,5), quote fino al 2% scritte come quote, ricalcolo nel controllo 26;
+FAQ «How long…» e riquadro nazionale «5 months» tornati sulle pagine dei council, date delle cerimonie «check <council>'s website»,
+link «<Stato>: all councils, totals and history»; FAQ sulla lista rossa con la frase del grado; crescita NMC in «volte» per entrambi;
+picchi pari nominati tutti; frasi del cambio come frase intera. Controllo 49: un tetto per un indirizzo non più in sitemap è un errore.
+`VISA_CAMBI_OFFLINE=1` riscrive comunque `sito/cambi-bce.json` da `dati/cambi.json` (14/12): rimesso come HEAD con git dopo la generazione.

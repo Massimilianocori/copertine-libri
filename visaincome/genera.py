@@ -1277,6 +1277,8 @@ _RE_RIQUADRO_AFF = re.compile(r'\n?<section class="card aff-r".*?</section>', re
 SOTTO_CANCELLO = {}
 MAX_SOMIGLIANZA_ADSENSE = 0.6   # 5/12/2026: stessa soglia del criterio C2 dell'audit
 SIMILI_CANCELLO = {}             # pagina in indice -> (somiglianza, pagina più simile della sezione), solo da MAX_SOMIGLIANZA_ADSENSE in su
+# 20/12/2026: pagine tenute senza script (e senza affiliazioni) finché non sono rilette: dati/adsense_in_attesa.json (scritto a mano)
+ADSENSE_IN_ATTESA = set(json.loads((RADICE / "dati" / "adsense_in_attesa.json").read_text(encoding="utf-8"))["pagine"])
 
 
 # 5/12/2026 (studio AdSense, azione V5 e criterio 5 della sez. 8; revisione indipendente): le affiliazioni erano su 338 pagine in indice
@@ -1376,7 +1378,7 @@ def applica_soglia_adsense():
     SIMILI_CANCELLO.update({u: v for u, v in somiglianza_sezione(pagine, set(URLS)).items() if v[0] >= MAX_SOMIGLIANZA_ADSENSE})
     for p, n in parole_proprie(pagine).items():
         t = pagine[p]
-        if ADSENSE_HEAD in t and n >= MIN_PAROLE_PROPRIE_ADSENSE and p not in SIMILI_CANCELLO:
+        if ADSENSE_HEAD in t and n >= MIN_PAROLE_PROPRIE_ADSENSE and p not in SIMILI_CANCELLO and p not in ADSENSE_IN_ATTESA:
             con += 1
             nuovo = senza_affiliazioni_fuori_tema(t, p, n)   # 5/12/2026, V5: affiliazioni solo dove il prodotto serve la pagina
             if nuovo != t:
@@ -5264,6 +5266,15 @@ def variazione(a, b):
     return f"{'+' if x > 0 else '−'}{abs(x):.{dec}f}%"
 
 
+def frase_cambio_breve(a, b, anno0):
+    """Come frase_cambio, con meno parole fisse (20/12/2026, pagine quasi doppie); tiene «than in <anno> (<numero>)»."""
+    if b is None:
+        return f"There is no {anno0} figure to compare."
+    if a == b:
+        return f"That is the same number as in {anno0}."
+    return f"That is {intero(abs(a - b))} {'more' if a > b else 'fewer'} than in {anno0} ({intero(b)}), {variazione(a, b)}."
+
+
 def frase_cambio(a, b, anno0):
     if b is None:
         return f"There is no {anno0} figure to compare."
@@ -5324,6 +5335,20 @@ def fonte_ukv_p():
             f'Contains public sector information licensed under the <a href="{escape(F_UKV["licenza_url"])}" rel="license noopener">{escape(F_UKV["licenza"])}</a>.</p>')
 
 
+# 20/12/2026 (pagine quasi doppie): sotto ogni tabella la fonte resta (link ufficiale e data), ma dalla seconda in poi in una riga
+# breve; la fonte completa (licenza, file, date) è una volta sola nel riquadro in testa alla pagina.
+def fonte_breve_tr(chi, extra=""):
+    if chi == "es":
+        url, nome, quando = F_ES["pagina"], "Eurostat, migr_resfirst", f"data updated on {data_lunga(F_ES['aggiornato_il'])}"
+    elif chi == "pr":
+        url, nome, quando = F_PR["url"], "IRCC monthly CSV", f"updated on {data_rfc(F_PR['ultima_modifica'])}"
+    elif chi == "ukv":
+        url, nome, quando = F_UKV["url"], "Home Office entry clearance data", f"published {escape(F_UKV['pubblicato'])}"
+    else:
+        url, nome, quando = F_PPS["annuale"]["url"], "Department of Social Protection, PPS numbers", f"page updated on {data_lunga(F_PPS['pagina']['aggiornata'])}"
+    return f'<p class="fonte">Source: <a href="{escape(url)}" rel="noopener">{nome}</a>, {quando}.{(" " + extra) if extra else ""}</p>'
+
+
 def ytd_ca():
     a = F_PR["anno_in_corso"]
     return (a, f"January–{MESI[int(F_PR['ultimo_mese'][5:]) - 1]} {a}") if a else (None, "")
@@ -5337,16 +5362,9 @@ def ytd_uk():
     return a, f"January–{fine} {a}"
 
 
-def cosa_eu(c, nome_d, hub=False):
-    _, X, cit, _, _, _ = NAZ_TR[c]
-    dove = "an EU country" if hub else nome_d
-    return (f'<section class="card cosa" aria-labelledby="cosa-h"><h2 id="cosa-h">What this number is, and what it is not</h2><ul class="testo">'
-            f'<li><strong>It is</strong> the number of {cit} who received a residence permit in {dove} for the first time in {Y1}: a permit valid for at least 3 months, '
-            f'for family, education, work or other reasons. A permit also counts as "first" when the person had none for the same reason in the 6 months before.</li>'
-            f'<li><strong>It is not</strong> a count of moves: some people who receive a permit never move, or leave soon after'
-            + (', and someone who received permits in two countries is counted in both' if hub else '') + '.</li>'
-            f'<li><strong>It leaves out</strong> {X} who also hold an EU passport (the statistics cover non-EU citizens only), stays shorter than 3 months and renewed permits.</li>'
-            f'<li><strong>It is not</strong> the number of {X} living in {dove}, which is much larger.</li></ul></section>')
+def cosa_breve(testo, rel="../../"):
+    return (f'<section class="card cosa" aria-labelledby="cosa-h"><h2 id="cosa-h">What this number is, and what it is not</h2>'
+            f'<p class="testo">{testo} <a href="{rel}#read">How to read these figures</a>.</p></section>')
 
 
 def cosa_ca(c):
@@ -5497,39 +5515,75 @@ def nota_segni(c, g, anni):
 
 # ---------- pagina nazionalità × Paese (Eurostat)
 def contesto_eu(c, g, nf, cit, rank, r1, ue1):
-    """«How {country} compares»: vicini in classifica, motivi rispetto al totale UE, anno più alto e più basso. Solo conti sulle righe Eurostat."""
-    if g not in rank or len(rank) < 5 or not r1 or not r1[0]:
+    """«How {country} compares»: vicini in classifica, motivi rispetto al totale UE (divisi tra quelli sopra e sotto la media), durata,
+    andamento dal primo anno. Solo conti sulle righe Eurostat; le frasi cambiano con i dati."""
+    if not r1 or not r1[0]:
         return ""
     t1 = r1[0]
-    i = rank.index(g)
-    v = lambda x: riga_eu(c, x, Y1)[0]
-    n_ = lambda x: art(NOMI_GEO[x])
+    v = lambda x: riga_eu(c, x, Y1)[0]  # noqa: E731
+    n_ = lambda x: art(NOMI_GEO[x])  # noqa: E731
     frasi = []
-    sopra = [f"{n_(x)} ({intero(v(x))}, {intero(v(x) - t1)} more)" for x in rank[max(0, i - 2):i]]
-    sotto = [f"{n_(x)} ({intero(v(x))}, {intero(t1 - v(x))} fewer)" for x in rank[i + 1:i + 3]]
-    if sopra:
-        frasi.append(f"Just above {nf} in the {Y1} ranking for {cit}: {' and '.join(sopra)}.")
-    else:
-        frasi.append(f"No EU country issued more first permits to {cit} than {nf} in {Y1}.")
-    if sotto:
-        frasi.append(f"Just below: {' and '.join(sotto)}.")
+    if g in rank and len(rank) >= 5:
+        i = rank.index(g)
+        sopra = [f"{n_(x)} ({intero(v(x))})" for x in rank[max(0, i - 2):i]]
+        sotto = [f"{n_(x)} ({intero(v(x))})" for x in rank[i + 1:i + 3]]
+        if not sopra:
+            frasi.append(f"No EU country gave {cit} more first permits than {nf} in {Y1}; next came {' and '.join(sotto)}.")
+        else:
+            frasi.append(f"Ranked {ordinale(i + 1)} of {len(rank)}: {' and '.join(sopra)} above, {' and '.join(sotto) if sotto else 'none'} below.")
+        r0_, ue0_ = riga_eu(c, g, Y0), riga_eu(c, "EU27_2020", Y0)
+        if ue1 and ue1[0] and r0_ and r0_[0] and ue0_ and ue0_[0]:
+            frasi.append(f"Its share of all EU first permits to {cit}: {r0_[0] / ue0_[0] * 100:.1f}% in {Y0} ({intero(r0_[0])} of {intero(ue0_[0])}), "
+                         f"{t1 / ue1[0] * 100:.1f}% in {Y1} ({intero(t1)} of {intero(ue1[0])}).")
+    elif g not in GEO_UE and ue1 and ue1[0] and rank:
+        # 20/12/2026: Paesi EFTA (fuori dal totale UE): niente posto in classifica, confronto con il totale UE e con il primo Paese UE
+        frasi.append(f"{nf[0].upper() + nf[1:]} is outside the EU total: its {intero(t1)} permits compare with {intero(ue1[0])} from all 27 EU countries together "
+                     f"and {intero(v(rank[0]))} from {n_(rank[0])}, the EU country that gave {cit} the most.")
+    if not frasi and not ue1:
+        return ""
     if ue1 and ue1[0]:
-        conf = []
+        piu, meno = [], []
         for k, nome in MOTIVI_TR:
             if r1[k] is None or ue1[k] is None:
                 continue
             a, b = r1[k] / t1 * 100, ue1[k] / ue1[0] * 100
-            conf.append(f"{nome.lower()} {a:.1f}% in {nf} against {b:.1f}% across the EU ({'+' if a >= b else '−'}{abs(a - b):.1f} points)")
-        if conf:
-            frasi.append(f"Share of permits by reason, compared with all 27 EU countries together for {cit}: {'; '.join(conf)}.")
+            if abs(a - b) >= 1:
+                (piu if a > b else meno).append((abs(a - b), f"{nome_motivo(nome)} ({a:.1f}% against {b:.1f}%)"))
+        piu, meno = [x for _, x in sorted(piu, reverse=True)], [x for _, x in sorted(meno, reverse=True)]
+        if piu or meno:
+            frasi.append(f"Against the EU-wide mix for {cit}, {nf} gives "
+                         + (f"a larger share for {' and '.join(piu)}" if piu else "")
+                         + ("; " if piu and meno else "")
+                         + (f"a smaller one for {' and '.join(meno)}" if meno else "") + ".")
         if r1[7] is not None and ue1[7] is not None:
-            frasi.append(f"Permits valid for 12 months or more were {r1[7] / t1 * 100:.1f}% of the total in {nf} and {ue1[7] / ue1[0] * 100:.1f}% across the EU.")
+            frasi.append(f"Valid 12 months or more: {r1[7] / t1 * 100:.1f}% here, {ue1[7] / ue1[0] * 100:.1f}% EU-wide.")
     serie = [(riga_eu(c, g, a)[0], a) for a in anni_naz(c) if riga_eu(c, g, a) and riga_eu(c, g, a)[0] is not None]
     if len(serie) >= 3:
         mx, mn = max(serie), min(serie)
         if mx[0] != mn[0]:
-            frasi.append(f"In the years on this page ({serie[0][1]}–{serie[-1][1]}) the highest figure for {nf} was {intero(mx[0])} in {mx[1]} and the lowest {intero(mn[0])} in {mn[1]}.")
-    return f'<h2>How {escape(nf)} compares with the rest of the EU</h2>\n<p>{" ".join(frasi)}</p>\n{fonte_es_p("Shares and differences are our calculation on the Eurostat figures. ")}'
+            primo = serie[0]
+            pc_ = abs(t1 - primo[0]) / primo[0] * 100 if primo[0] else 0
+            frasi.append(f"Since {primo[1]} ({intero(primo[0])}) the yearly figure has "
+                         + ("stayed about the same" if round(pc_) == 0 else f"{'risen' if t1 > primo[0] else 'fallen'} by {pc_:.0f}%")
+                         + f"; peak {intero(mx[0])} in {mx[1]}, low {intero(mn[0])} in {mn[1]}.")
+    # 20/12/2026: durata e motivi nel tempo, dal primo anno con il dato completo all'ultimo (solo righe Eurostat)
+    anni_ok = [a for a in anni_naz(c) if a < Y1 and riga_eu(c, g, a) and riga_eu(c, g, a)[0]]
+    if anni_ok:
+        a0 = anni_ok[0]
+        x0 = riga_eu(c, g, a0)
+        if x0[7] is not None and r1[7] is not None:
+            frasi.append(f"Permits valid 12 months or more were {x0[7] / x0[0] * 100:.1f}% of the total in {a0} ({intero(x0[7])}) and "
+                         f"{r1[7] / t1 * 100:.1f}% in {Y1} ({intero(r1[7])}).")
+        cambi = [(abs(r1[k] - x0[k]), nome, x0[k], r1[k]) for k, nome in MOTIVI_TR if r1[k] is not None and x0[k] is not None]
+        if cambi:
+            _, nome, v0, v1 = max(cambi)
+            if v0 != v1:
+                frasi.append(f"By reason, {nome_motivo(nome)} moved the most since {a0}: {intero(v0)} then, {intero(v1)} in {Y1}"
+                             + (f" ({variazione(v1, v0)})." if v0 else "."))
+    if not frasi:
+        return ""
+    return (f'<h2>How {escape(nf)} compares with {"the rest of the EU" if g in GEO_UE else "the EU"}</h2>\n<p>{" ".join(frasi)}</p>\n'
+            f'{fonte_breve_tr("es", "Shares and differences: our calculation.")}')
 
 
 def pagina_tr_eu(c, d):
@@ -5549,7 +5603,7 @@ def pagina_tr_eu(c, d):
     rottura = s1.get("0") == "b"
     frase_rottura = (f' Eurostat marks a break in the time series for {nf} in {Y1}, so part of the change may come from a change in how the permits are counted.' if rottura else "")
     poco = ' Eurostat marks this figure as having low reliability.' if s1.get("0") == "u" else ""
-    risposta = (f'{nf[0].upper() + nf[1:]} issued <strong>{intero(t1)}</strong> first residence permits to {cit} in {Y1}, the main official indicator of how many moved there '
+    risposta = (f'{nf[0].upper() + nf[1:]} issued <strong>{intero(t1)}</strong> first residence permits to {cit} in {Y1} '
                 f'(Eurostat, data updated on {data_lunga(F_ES["aggiornato_il"])}).')
     righe_m = []
     for i, nome in MOTIVI_TR:
@@ -5578,42 +5632,39 @@ def pagina_tr_eu(c, d):
          f"{intero(t1)} {cit} received a first residence permit in {nf} in {Y1} (Eurostat). {frase_cambio(t1, t0, Y0)}"),
         (f"How many {parola} moved to {nf} in {Y0}?",
          (f"{intero(t0)} {cit} received a first residence permit in {nf} in {Y0}." if t0 is not None else f"Eurostat has no {Y0} figure for {cit} in {nf}.")),
-        (f"Why do {parola} move to {nf}?",
-         ((f"The largest group in {Y1} was other reasons ({intero(principale[0])} permits), Eurostat's category for permits not given for family, education or work. "
-           if principale[1] == "Other" else f"The most common reason in {Y1} was {principale[1].lower()} ({intero(principale[0])} permits). ") if principale[0] else "")
-         + motivi_frase(r1)),
     ]
+    if principale[0]:
+        domande.append((f"Why do {parola} move to {nf}?",
+                        f"Other reasons led in {Y1} ({intero(principale[0])} permits), Eurostat's category for permits not given for family, education or work."
+                        if principale[1] == "Other" else f"Mostly {principale[1].lower()}: {intero(principale[0])} permits in {Y1}, {principale[0] / t1 * 100:.0f}% of the total."))
     if in_ue and ue1:
         domande.append((f"How many {parola} moved to Europe in {Y1}?",
                         f'The 27 EU countries issued {intero(ue1[0])} first residence permits to {cit} in {Y1}; {nf} issued {quota:.1f}% of them. '
                         f'<a href="../">All countries</a>.'))
-    domande.append((f"Is this the number of {X} living in {nf}?",
-                    f"No. It counts only new permits issued in {Y1}. People who have lived there for years, renewed their permits or have an EU passport are not included."))
     kpi = [(intero(t0) if t0 is not None else "–", f"in {Y0}"), (variazione(t1, t0), f"change on {Y0}")]
     kpi.append((intero(lungo) if lungo is not None else "–", "valid for 12 months or more"))
     kpi.append((f"{pos} of {len(rank)}" if pos else "EFTA", f"rank among EU countries for {X}" if pos else "not in the EU total (Iceland, Liechtenstein, Norway, Switzerland)"))
     descr_lungo = (f" {intero(lungo)} of them ({lungo / t1 * 100:.1f}%) were valid for 12 months or more." if lungo is not None and t1 else "")
     corpo = f"""<section class="hero"><h1>{escape(h1_tr(X, nf, Y1))}</h1>
-<p class="lead">{risposta} {frase_cambio(t1, t0, Y0)}{frase_rottura}{poco} {motivi_frase(r1)}{descr_lungo}</p></section>
+<p class="lead">{risposta} {frase_cambio_breve(t1, t0, Y0)}{frase_rottura}{poco} {motivi_frase(r1)}{descr_lungo}</p></section>
 <section class="card summary" aria-label="Summary">
 <div class="s-top">{ico("globe")}<span>First residence permits</span><span>{escape(cit)} · {Y1}</span></div>
 <div class="s-body">
 <p class="cifra"><span class="c-lab">{escape(nt)} · {escape(cit)} · {Y1}</span><span class="sr">: </span><strong>{intero(t1)}</strong> first residence permits{segno_html(s1, 0)}</p>
 <div class="kpi">{"".join(f'<div><b>{v}</b><span>{escape(e)}</span></div>' for v, e in kpi)}</div>
 {f'<p class="lead" style="margin-top:6px">{nf[0].upper() + nf[1:]} issued {quota:.1f}% of all first permits given to {cit} in the EU in {Y1} ({intero(ue1[0])}). <a href="../">Every EU country</a>.</p>' if quota is not None else ''}
-{fonte_es_p()}
+<p class="fonte">Source: <a href="{escape(F_ES["pagina"])}" rel="noopener">Eurostat, {escape(F_ES["titolo"])}</a>, data updated on {data_lunga(F_ES["aggiornato_il"])} (<a href="{escape(F_ES["metadati"])}" rel="noopener">definitions</a>); <a href="{escape(F_ES["licenza_url"])}" rel="license noopener">re-use with acknowledgement</a>.</p>
 </div></section>
-{cosa_eu(c, nf)}
+{cosa_breve(f"First-time permits of 3 months or more that {nf} gave {escape(cit)} in {Y1}. Not a count of moves or of residents; {escape(X)} who also hold an EU passport are not in it.")}
 {AD}
 <h2>Why {escape(X)} moved to {escape(nf)} in {Y1}: permits by reason</h2>
 <div class="tab compatta motivi"><table><caption class="sr">First residence permits issued by {escape(nt)} to {escape(cit)}, by reason, {Y1} and {Y0}</caption><thead><tr><th scope="col">Reason</th><th class="n" scope="col">{Y1}</th><th class="n" scope="col">Share</th><th class="n" scope="col">{Y0}</th><th class="n" scope="col">Change</th></tr></thead><tbody>{"".join(righe_m)}</tbody></table></div>
-{fonte_es_p()}
-<p class="small"><strong>Family:</strong> joining or accompanying a family member. <strong>Education:</strong> study and other education. <strong>Work:</strong> paid employment (Eurostat's "employment reasons", also called remunerated activities), for example EU Blue Cards, other skilled work and seasonal work. <strong>Other:</strong> international protection and humanitarian status, permits for residence only, and other or unspecified reasons.</p>
+{fonte_breve_tr("es", '<a href="../../#reasons">What each reason covers</a>.')}
 <h2>{escape(X)} moving to {escape(nf)}, year by year ({anni[0]}–{Y1})</h2>
 <div class="tab compatta"><table><caption class="sr">First residence permits issued by {escape(nt)} to {escape(cit)}, {anni[0]}–{Y1}</caption><thead><tr><th scope="col">Year</th><th class="n" scope="col">All reasons</th><th class="n" scope="col">Family</th><th class="n" scope="col">Education</th><th class="n" scope="col">Work</th><th class="n" scope="col">Other</th><th class="n" scope="col">Valid 12+ months</th></tr></thead><tbody>{"".join(righe_s)}</tbody></table></div>
-{fonte_es_p("Eurostat revises past years when countries correct their data. ")}
+{fonte_breve_tr("es")}
 {f'<p class="small">{nota}{nota_uk}</p>' if nota or nota_uk else ''}{box_wise(percorso)}
-{contesto_eu(c, g, nf, cit, rank, r1, ue1) if in_ue else ''}
+{contesto_eu(c, g, nf, cit, rank, r1, ue1)}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
 <h2>Visas and statistics for {escape(nf)} on this site</h2>
@@ -5632,6 +5683,24 @@ def pagina_tr_eu(c, d):
            briciole=[("Who moved where", SEZ_TR), (X, f"{SEZ_TR}{slug}/"), (nt, percorso)])
 
 
+def contesto_ca(c):
+    """20/12/2026: quota della nazionalità su tutti i nuovi residenti permanenti di ogni anno (totale IRCC nel JSON), posto tra le nazionalità
+    di questa sezione, anno più alto. Solo conti sulle righe IRCC."""
+    _, X, cit = NAZ_TR[c][:3]
+    A = TRA["canada"]["cittadinanze"]
+    dati, tot = A[c]["anni"], TRA["canada"]["totale"]
+    pos, n = _rango_tr({k: v["anni"][Y1] for k, v in A.items() if k in NAZ_TR}, c)
+    q = {a: dati[a] / tot[a] * 100 for a in ANNI_TR if dati.get(a) and tot.get(a)}
+    mx = max(ANNI_TR, key=lambda a: dati[a])
+    a0 = ANNI_TR[0]
+    frasi = [f"{escape(cit[0].upper() + cit[1:])} were {_posto_tr(pos, n)} for new Canadian permanent residents in {Y1}."]
+    if q:
+        frasi.append(f"Their share of all new permanent residents was {q[a0]:.2f}% in {a0} and {q[Y1]:.2f}% in {Y1} "
+                     f"({intero(dati[Y1])} of {intero(tot[Y1])}).")
+    frasi.append(f"Best year since {a0}: {mx}, with {intero(dati[mx])}." if mx != Y1 else f"{Y1} was the best year since {a0}.")
+    return f'<h2>How {escape(X)} compare</h2>\n<p>{" ".join(frasi)}</p>\n<p class="small">Shares and ranks: our calculation on the IRCC figures.</p>'
+
+
 # ---------- pagina nazionalità × Canada (IRCC)
 def pagina_tr_ca(c, d="canada"):
     slug, X, cit, _, _, parola = NAZ_TR[c]
@@ -5646,30 +5715,26 @@ def pagina_tr_ca(c, d="canada"):
         righe.append(f'<tr class="poco"><td>{testo_ytd}</td>{cella_n(v_ytd)}<td class="n">–</td></tr>')
     nome_ircc = dati["nome"]
     domande = [
-        (f"How many {parola} moved to Canada in {Y1}?",
-         f"{intero(t1)} {cit} became permanent residents of Canada in {Y1}, according to IRCC. {frase_cambio(t1, t0, Y0)}"),
         (f"How many {parola} moved to Canada in {Y0}?", f"{intero(t0)} {cit} became permanent residents of Canada in {Y0} (IRCC)." if t0 is not None else "No figure."),
         (f"How many {parola} have moved to Canada in {a_ytd}?" if a_ytd else "Is there a figure for this year?",
-         (f"{intero(v_ytd)} {cit} became permanent residents of Canada from January to {MESI[int(F_PR['ultimo_mese'][5:]) - 1]} {a_ytd}, the latest month in IRCC's file. Monthly data are provisional and can change." if a_ytd else "Not yet.")),
-        (f"Does this count all {parola} who moved to Canada?",
-         "No. It counts new permanent residents only. People who arrived on a temporary work or study permit are not counted until they become permanent residents, "
-         "and many new permanent residents were already living in Canada."),
+         (f"{intero(v_ytd)} from January to {MESI[int(F_PR['ultimo_mese'][5:]) - 1]} {a_ytd}, {v_ytd / t1 * 100:.0f}% of the {Y1} total already; IRCC's monthly data are provisional." if a_ytd else "Not yet.")),
     ]
     corpo = f"""<section class="hero"><h1>{escape(h1_tr(X, "Canada", Y1))}</h1>
-<p class="lead"><strong>{intero(t1)}</strong> {escape(cit)} became permanent residents of Canada in {Y1}, according to IRCC's monthly figures (file updated on {data_rfc(F_PR["ultima_modifica"])}). {frase_cambio(t1, t0, Y0)}{f' From {testo_ytd.replace("–", " to ")}: {intero(v_ytd)}.' if a_ytd else ''}</p></section>
+<p class="lead"><strong>{intero(t1)}</strong> {escape(cit)} became permanent residents of Canada in {Y1} (IRCC, file updated on {data_rfc(F_PR["ultima_modifica"])}). {frase_cambio_breve(t1, t0, Y0)}{f' From {testo_ytd.replace("–", " to ")}: {intero(v_ytd)}.' if a_ytd else ''}</p></section>
 <section class="card summary" aria-label="Summary">
 <div class="s-top">{bandiera("Canada")}<span>New permanent residents</span><span>{escape(cit)} · {Y1}</span></div>
 <div class="s-body">
 <p class="cifra"><span class="c-lab">Canada · {escape(cit)} · {Y1}</span><span class="sr">: </span><strong>{intero(t1)}</strong> new permanent residents</p>
 <div class="kpi"><div><b>{intero(t0) if t0 is not None else '–'}</b><span>in {Y0}</span></div><div><b>{variazione(t1, t0)}</b><span>change on {Y0}</span></div><div><b>{intero(v_ytd) if v_ytd is not None else '–'}</b><span>{testo_ytd or 'this year'}</span></div><div><b>{intero(TRA["canada"]["totale"][Y1])}</b><span>new permanent residents of all citizenships in {Y1}</span></div></div>
-{fonte_pr_p()}
+<p class="fonte">Source: <a href="{escape(F_PR["pagina"])}" rel="noopener">IRCC, {escape(F_PR["titolo"])}</a> (<a href="{escape(F_PR["url"])}" rel="noopener">CSV</a> updated on {data_rfc(F_PR["ultima_modifica"])}, data to {mese_testo(F_PR["ultimo_mese"])}); monthly counts rounded to 5 by IRCC, years summed by us. <a href="{escape(F_PR["licenza_url"])}" rel="license noopener">{escape(F_PR["licenza"])}</a>.</p>
 </div></section>
-{cosa_ca(c)}
+{cosa_breve(f"{escape(cit)} who became permanent residents of Canada in {Y1}; many already lived there on a temporary permit. It is not the number who arrived in {Y1}, nor how many live in Canada; IRCC hides months with 0 to 5 people.")}
 {AD}
 <h2>{escape(X)} becoming permanent residents of Canada, year by year</h2>
 <div class="tab compatta"><table><caption class="sr">New permanent residents of Canada, citizens of {escape(NAZ_TR[c][3])}, by year</caption><thead><tr><th scope="col">Year</th><th class="n" scope="col">New permanent residents</th><th class="n" scope="col">Change</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>
-{fonte_pr_p()}
-<p class="small">IRCC category: "{escape(nome_ircc)}". {f'In {", ".join(dati["mesi_nascosti"])} some months had between 0 and 5 people and are not published ("--" in the file).' if dati["mesi_nascosti"] else ''} This IRCC file does not say why people became permanent residents (work, family, refugee), so there is no breakdown by reason here.</p>{box_wise(percorso)}
+{fonte_breve_tr("pr")}
+<p class="small">IRCC category: "{escape(nome_ircc)}". {f'In {", ".join(dati["mesi_nascosti"])} some months had between 0 and 5 people and are not published ("--" in the file).' if dati["mesi_nascosti"] else ''} The file has no breakdown by reason.</p>{box_wise(percorso)}
+{contesto_ca(c)}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
 <h2>Visas and statistics for Canada on this site</h2>
@@ -5683,6 +5748,43 @@ def pagina_tr_ca(c, d="canada"):
            descr_tr(c, [f"{base}, IRCC data to {mese_testo(F_PR['ultimo_mese'])}. Year by year since {ANNI_TR[0]}.", f"{base}. IRCC data, year by year since {ANNI_TR[0]}.",
                         f"{base} (IRCC)."]),
            corpo, jsonld_extra=[ld_faq(domande), ld], briciole=[("Who moved where", SEZ_TR), (X, f"{SEZ_TR}{slug}/"), ("Canada", percorso)])
+
+
+def _rango_tr(valori, c):
+    """Posto di c (1 = più alto) tra le nazionalità del sito con un valore."""
+    ok = sorted([(v, k) for k, v in valori.items() if v], reverse=True)
+    return next((i for i, (_, k) in enumerate(ok, 1) if k == c), None), len(ok)
+
+
+def _posto_tr(pos, n):
+    return f"the {'largest' if pos == 1 else ordinale(pos) + ' largest'} of the {n} nationalities we cover"
+
+
+def contesto_uk(c):
+    """20/12/2026: dati del Home Office della sola nazionalità e delle altre del sito: posto tra le nazionalità di questa sezione, anno più
+    alto, tipo di visto che è cambiato di più dal primo anno. Frasi diverse secondo i dati."""
+    _, X, cit = NAZ_TR[c][:3]
+    A = TRA["uk"]["cittadinanze"]
+    gruppi = F_UKV["gruppi"]
+    dati = A[c]["anni"]
+    pos, n = _rango_tr({k: sum(v["anni"][Y1]) for k, v in A.items() if k in NAZ_TR}, c)
+    tot = {a: sum(dati[a]) for a in ANNI_TR}
+    mx = max(ANNI_TR, key=lambda a: tot[a])
+    mn = min(ANNI_TR, key=lambda a: tot[a])
+    a0 = ANNI_TR[0]
+    quote0 = [x / tot[a0] * 100 for x in dati[a0]] if tot[a0] else None
+    quote1 = [x / tot[Y1] * 100 for x in dati[Y1]] if tot[Y1] else None
+    frasi = [f"{escape(cit[0].upper() + cit[1:])} were {_posto_tr(pos, n)} for UK work, study and family visas in {Y1}."]
+    if mx == Y1:
+        frasi.append(f"{Y1} was the highest year since {a0} ({intero(tot[Y1])}); the lowest was {mn} ({intero(tot[mn])}).")
+    else:
+        frasi.append(f"The peak was {mx} ({intero(tot[mx])}): {Y1} was {(tot[mx] - tot[Y1]) / tot[mx] * 100:.0f}% below it. "
+                     + (f"{Y1} was also the lowest year since {a0}." if mn == Y1 else f"The lowest year was {mn} ({intero(tot[mn])})."))
+    if quote0 and quote1:
+        k = max(range(len(gruppi)), key=lambda i: abs(quote1[i] - quote0[i]))
+        if abs(quote1[k] - quote0[k]) >= 2:
+            frasi.append(f"The biggest shift in the mix is {gruppi[k].lower()} visas: {quote0[k]:.0f}% of the total in {a0}, {quote1[k]:.0f}% in {Y1}.")
+    return f'<h2>How {escape(X)} compare</h2>\n<p>{" ".join(frasi)}</p>\n<p class="small">Ranks, peaks and shares: our calculation on the Home Office figures above.</p>'
 
 
 # ---------- pagina nazionalità × Regno Unito (Home Office)
@@ -5707,30 +5809,27 @@ def pagina_tr_uk(c, d="uk"):
     per_tipo = ", ".join(f"{g.lower()} {intero(v)}" for v, g in ordine)
     nk = NAZ_TR[c][4]
     domande = [
-        (f"How many {parola} moved to the UK in {Y1}?",
-         f"The UK granted {intero(t1)} work, study and family visas to {cit} in {Y1} ({per_tipo}), according to the Home Office. {frase_cambio(t1, t0, Y0)}"),
         (f"How many {parola} moved to the UK in {Y0}?", f"The UK granted {intero(t0)} work, study and family visas to {cit} in {Y0}." if t0 is not None else "No figure."),
-        (f"Why do {parola} move to the UK?", f"In {Y1} the most visas granted to {cit} were {ordine[0][1].lower()} visas ({intero(ordine[0][0])}), then {ordine[1][1].lower()} ({intero(ordine[1][0])}) and {ordine[2][1].lower()} ({intero(ordine[2][0])})."),
-        (f"Is this the number of {X} living in the UK?", "No. It counts visas granted in one year to people applying from outside the UK, not people already living there."),
+        (f"Why do {parola} move to the UK?", f"{ordine[0][1]} came first in {Y1} ({intero(ordine[0][0])} visas, {ordine[0][0] / t1 * 100:.0f}%), then {ordine[1][1].lower()} ({intero(ordine[1][0])}) and {ordine[2][1].lower()} ({intero(ordine[2][0])})."),
     ]
     corpo = f"""<section class="hero"><h1>{escape(h1_tr(X, "the UK", Y1))}</h1>
-<p class="lead">The UK granted <strong>{intero(t1)}</strong> work, study and family visas to {escape(cit)} in {Y1}, according to the Home Office (data published {escape(F_UKV["pubblicato"])}). {frase_cambio(t1, t0, Y0)} By type: {per_tipo}.{f' From {testo_ytd.replace("–", " to ")} (provisional): {intero(sum(vy))}.' if a_ytd else ''}</p></section>
+<p class="lead">The UK granted <strong>{intero(t1)}</strong> work, study and family visas to {escape(cit)} in {Y1} (Home Office, published {escape(F_UKV["pubblicato"])}). {frase_cambio_breve(t1, t0, Y0)} By type: {per_tipo}.{f' From {testo_ytd.replace("–", " to ")} (provisional): {intero(sum(vy))}.' if a_ytd else ''}</p></section>
 <section class="card summary" aria-label="Summary">
 <div class="s-top">{bandiera("United Kingdom")}<span>UK visas granted</span><span>{escape(cit)} · {Y1}</span></div>
 <div class="s-body">
 <p class="cifra"><span class="c-lab">United Kingdom · {escape(cit)} · {Y1}</span><span class="sr">: </span><strong>{intero(t1)}</strong> work, study and family visas granted</p>
 <div class="kpi"><div><b>{intero(t0) if t0 is not None else '–'}</b><span>in {Y0}</span></div><div><b>{variazione(t1, t0)}</b><span>change on {Y0}</span></div>{"".join(f'<div><b>{intero(v1[i])}</b><span>{g.lower()} visas</span></div>' for i, g in enumerate(gruppi) if g != "Family")}</div>
-{fonte_ukv_p()}
+<p class="fonte">Source: <a href="{escape(F_UKV["url"])}" rel="noopener">Home Office, {escape(F_UKV["titolo"])}</a> (published {escape(F_UKV["pubblicato"])}, downloaded on {data_lunga(F_UKV["scaricato_il"])}), <a href="{escape(F_UKV["licenza_url"])}" rel="license noopener">{escape(F_UKV["licenza"])}</a>.</p>
 </div></section>
-{cosa_uk(c)}
+{cosa_breve(f"Work, study and family visas granted in {Y1} to {escape(cit)} applying from outside the UK, dependants included. Not moves or residents; visitors and in-country switches are left out.")}
 {AD}
 <h2>UK visas granted to {escape(cit)} by type ({Y1})</h2>
 <div class="tab compatta motivi"><table><caption class="sr">UK work, study and family visas granted to {escape(cit)}, {Y1} and {Y0}</caption><thead><tr><th scope="col">Visa type</th><th class="n" scope="col">{Y1}</th><th class="n" scope="col">Share</th><th class="n" scope="col">{Y0}</th><th class="n" scope="col">Change</th></tr></thead><tbody>{righe_m}</tbody></table></div>
-{fonte_ukv_p()}
-<p class="small"><strong>Work:</strong> all work routes (Skilled Worker, Health and Care Worker, temporary and seasonal work, Global Business Mobility, talent and business visas) and their dependants. <strong>Study:</strong> sponsored study (Student, Child Student), dependants and short-term study. <strong>Family:</strong> joining a British citizen or a person settled in the UK, and refugee family reunion. Groups as defined by the Home Office.</p>
+{fonte_breve_tr("ukv", '<a href="../../#uk-groups">What each group covers</a>.')}
 <h2>UK visas granted to {escape(cit)}, year by year</h2>
 <div class="tab compatta"><table><caption class="sr">UK work, study and family visas granted to {escape(cit)} by year</caption><thead><tr><th scope="col">Year</th><th class="n" scope="col">Total</th>{"".join(f'<th class="n" scope="col">{g}</th>' for g in gruppi)}</tr></thead><tbody>{righe_s}</tbody></table></div>
-{fonte_ukv_p()}{box_wise(percorso)}
+{fonte_breve_tr("ukv", "Figures from " + str(a_ytd) + " are provisional.") if a_ytd else fonte_breve_tr("ukv")}{box_wise(percorso)}
+{contesto_uk(c)}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
 <h2>Visas and statistics for the UK on this site</h2>
@@ -5764,13 +5863,10 @@ def periodo_pps():
 def cosa_pps(c):
     _, X, cit, _, _, _ = NAZ_TR[c]
     S = F_PPS["servizio"]
-    return (f'<section class="card cosa" aria-labelledby="cosa-h"><h2 id="cosa-h">What this number is, and what it is not</h2><ul class="testo">'
-            f'<li><strong>It is</strong> the number of PPS numbers (Personal Public Service numbers) that Ireland\'s Department of Social Protection allocated to people with '
-            f'{escape(cit.replace(" citizens", ""))} nationality, by month and year. GOV.IE says a PPS number "{escape(S["frasi"][0])}".</li>'
-            f'<li><strong>It is not</strong> a count of people who arrived: the online service is open to "{escape(S["frasi"][1])}", some people get a number before or long after they arrive, '
-            f'and some never move or leave again (<a href="{escape(S["url"])}" rel="noopener">GOV.IE, {escape(S["titolo"])}</a>, read on {data_lunga(S["letta_il"])}).</li>'
-            f'<li><strong>It leaves out</strong> {escape(X)} who already had a PPS number (for example from an earlier stay), and it counts each person by the nationality recorded by the Department.</li>'
-            f'<li><strong>It is not</strong> the number of {escape(X)} living in Ireland, which is much larger. Nothing on this page counts residents.</li></ul></section>')
+    return (f'<section class="card cosa" aria-labelledby="cosa-h"><h2 id="cosa-h">What this number is, and what it is not</h2><p class="testo">'
+            f'PPS numbers allocated to people of {escape(cit.replace(" citizens", ""))} nationality. It is not a count of people who arrived: the online service is open to '
+            f'"{escape(S["frasi"][1])}" (<a href="{escape(S["url"])}" rel="noopener">GOV.IE</a>, read on {data_lunga(S["letta_il"])}), and {escape(X)} who already had a number '
+            f'are not in it. <a href="../../#read">How to read these figures</a>.</p></section>')
 
 
 def tabella_pps_mesi(c, cit):
@@ -5826,7 +5922,7 @@ def pagina_tr_ie(c):
     else:
         risposta = (f"Ireland's Department of Social Protection allocated <strong>{intero(n1)}</strong> PPS numbers to {escape(cit)} in {PPS_PIENO} (gov.ie, file updated on {agg}). ")
         confronto = ""
-    prudente = "These are the most recent official monthly figures by nationality, but PPS numbers allocated are not the same as people who moved to Ireland: see what the number is and is not, below."
+    prudente = "PPS numbers are not the same as people who moved to Ireland: see below."
     # Eurostat (primi permessi)
     if r1 and t1 is not None and t1 >= SOGLIA_POCO:
         righe_m = "".join(f'<tr><td>{nome}</td>{cella_n(r1[i], segno_html(s1, i))}<td class="n">{f"{r1[i] / t1 * 100:.1f}%" if r1[i] is not None and t1 else "–"}</td></tr>'
@@ -5835,13 +5931,13 @@ def pagina_tr_ie(c):
         righe_s = "".join(f'<tr><td>{a}</td>{cella_n(riga_eu(c, "IE", a)[0], segno_html(segni_eu(c, "IE", a), 0))}</tr>' for a in anni_naz(c) if riga_eu(c, "IE", a))
         sez_eu = (f'<h2 id="permits">First residence permits issued by Ireland to {escape(cit)} ({Y1})</h2>'
                   f'<p>Ireland issued <strong>{intero(t1)}</strong> first residence permits to {escape(cit)} in {Y1}, according to Eurostat (data updated on {data_lunga(F_ES["aggiornato_il"])}). '
-                  f'{frase_cambio(t1, (riga_eu(c, "IE", Y0) or [None])[0], Y0)} {motivi_frase(r1)} This is a different measure from PPS numbers: never add the two together.</p>'
+                  f'{frase_cambio(t1, (riga_eu(c, "IE", Y0) or [None])[0], Y0)} A different measure from PPS numbers: never add the two.</p>'
                   f'<div class="tab compatta motivi"><table><caption class="sr">First residence permits issued by Ireland to {escape(cit)}, by reason, {Y1}</caption>'
                   f'<thead><tr><th scope="col">Reason</th><th class="n" scope="col">{Y1}</th><th class="n" scope="col">Share</th></tr></thead><tbody>{righe_m}</tbody></table></div>'
-                  f'{fonte_es_p()}'
+                  f'{fonte_breve_tr("es")}'
                   f'<div class="tab compatta"><table><caption class="sr">First residence permits issued by Ireland to {escape(cit)} by year</caption>'
                   f'<thead><tr><th scope="col">Year</th><th class="n" scope="col">First residence permits</th></tr></thead><tbody>{righe_s}</tbody></table></div>'
-                  f'{fonte_es_p("Eurostat revises past years when countries correct their data. ")}'
+                  f'{fonte_breve_tr("es")}'
                   + (f'<p class="small">{nota_segni(c, "IE", anni_naz(c))}</p>' if nota_segni(c, "IE", anni_naz(c)) else ""))
     else:
         sez_eu = (f'<h2 id="permits">First residence permits</h2><p>Ireland issued {intero(t1) if t1 is not None else "no"} first residence permits to {escape(cit)} in {Y1} (Eurostat, '
@@ -5855,11 +5951,6 @@ def pagina_tr_ie(c):
         (f"How many {parola} moved to Ireland in {PPS_PIENO}?",
          f"Ireland allocated {intero(n1)} PPS numbers to {cit} in {PPS_PIENO} ({variazione(n1, n0)} on {int(PPS_PIENO) - 1}), {n1 / tutti1 * 100:.1f}% of all PPS numbers allocated that year."
          + (f" Separately, Ireland issued {intero(t1)} first residence permits to {cit} in {Y1} (Eurostat)." if t1 and t1 >= SOGLIA_POCO else "")),
-        (f"How many {parola} are in Ireland?",
-         "This page does not count residents. PPS numbers and residence permits are new allocations in a period; people who have lived in Ireland for years, "
-         "or who got their PPS number earlier, are not in these figures."),
-        ("Is a PPS number the same as a visa or a residence permit?",
-         "No. GOV.IE describes the PPS number as a number that helps you access social welfare benefits, public services and information in Ireland. Visas and residence permits are separate documents."),
     ]
     altri = [x for x in sorted(PPS_OK, key=lambda x: -(pps_anno(x, PPS_PIENO) or 0)) if x != c and "ireland" in COPPIE_TR[x]]
     griglia = "".join(f'<a href="../../{NAZ_TR[x][0]}/ireland/"><span class="ic">{ico("passport")}</span><span>{escape(NAZ_TR[x][1])}'
@@ -5880,10 +5971,10 @@ def pagina_tr_ie(c):
 <h2>PPS numbers allocated to {escape(cit)}, month by month</h2>
 <p class="small">Each cell is the number of PPS numbers allocated in that month. The Department publishes monthly figures by nationality from January {PPS_MESI[0][:4]}.</p>
 {tabella_pps_mesi(c, cit)}
-{fonte_pps_p()}
+{fonte_breve_tr("pps")}
 <h2>PPS numbers allocated to {escape(cit)}, year by year ({PPS["anni"][0]}–{PPS["anni"][-1]})</h2>
 {tabella_pps_anni(c, cit)}
-{fonte_pps_p("Yearly figures are from the yearly file; the share is of all PPS numbers allocated in the year, Irish citizens included. ")}
+{fonte_breve_tr("pps", "Share: of all PPS numbers in the year, Irish citizens included.")}
 {f'<p class="small">In 2020 the yearly file lists British citizens under two world regions (European Union and Europe excluding EU); the figure here is the sum of the two rows.</p>' if c == "UK" else ''}
 {sez_eu}{box_wise(percorso)}
 <h2>Questions people ask</h2>
@@ -5920,7 +6011,7 @@ def blocco_pps_hub(c):
     return (f'<section class="card" id="ireland-pps"><h2 style="margin-top:0">{ico("calendar")} Ireland: PPS numbers by month</h2><p>{testo}</p>'
             + (f'<p><a href="{link}">How many {escape(X)} moved to Ireland: PPS numbers month by month</a></p>' if link else
                f'<p class="small">Fewer than {intero(SOGLIA_TR)} in {PPS_PIENO}: no separate page.</p>')
-            + fonte_pps_p() + '</section>')
+            + fonte_breve_tr("pps", "Data to " + mese_testo(PPS_ULTIMO) + ".") + '</section>')
 
 
 # ---------- pagina della nazionalità (hub)
@@ -6016,20 +6107,20 @@ def pagina_tr_naz(c):
 <p class="lead" style="margin-top:6px">{motivi_frase(ue1)}</p>
 {fonte_es_p()}
 </div></section>
-{cosa_eu(c, "the EU", hub=True)}
+{cosa_breve(f"First-time permits of 3 months or more that EU countries gave {escape(cit)} in {Y1}: not a count of moves or of residents, and someone with permits in two countries counts twice.", "../")}
 {AD}
 {blocco_pps_hub(c)}
 <h2>How many {escape(X)} moved to each EU country in {Y1}</h2>
 <p class="small">First residence permits issued to {escape(cit)}, by EU country, from the most. Tap a column heading to sort. Countries with at least {intero(SOGLIA_TR)} permits in {Y1} have their own page.</p>
 <div class="tab compatta"><table class="ord larga" id="t-tr"><caption class="sr">First residence permits issued to {escape(cit)} by EU country, {Y1} and {Y0}, with reasons for {Y1}</caption><thead><tr>{th_ord("Country", False, "ascending")}{th_ord(Y1)}{th_ord(Y0)}{th_ord("Change")}{th_ord("Family")}{th_ord("Education")}{th_ord("Work")}{th_ord("Other")}</tr></thead><tbody>{righe_ue}</tbody></table></div>
-{fonte_es_p()}
+{fonte_breve_tr("es")}
 {f'<p class="small">{" ".join(note)}</p>' if note else ''}
 <h2>Iceland, Liechtenstein, Norway and Switzerland</h2>
 <div class="tab compatta"><table class="larga"><caption class="sr">First residence permits issued to {escape(cit)} by EFTA countries, {Y1} and {Y0}</caption><thead><tr><th scope="col">Country</th><th class="n" scope="col">{Y1}</th><th class="n" scope="col">{Y0}</th><th class="n" scope="col">Change</th><th class="n" scope="col">Family</th><th class="n" scope="col">Education</th><th class="n" scope="col">Work</th><th class="n" scope="col">Other</th></tr></thead><tbody>{righe_efta}</tbody></table></div>
-{fonte_es_p("These four countries are not in the EU total. ")}
+{fonte_breve_tr("es", "These four countries are not in the EU total.")}
 <h2>{escape(X)} moving to the EU, year by year ({anni[0]}–{Y1})</h2>
 <div class="tab compatta"><table><caption class="sr">First residence permits issued to {escape(cit)} in the 27 EU countries by year and reason</caption><thead><tr><th scope="col">Year</th><th class="n" scope="col">All reasons</th><th class="n" scope="col">Family</th><th class="n" scope="col">Education</th><th class="n" scope="col">Work</th><th class="n" scope="col">Other</th><th class="n" scope="col">Valid 12+ months</th></tr></thead><tbody>{righe_s}</tbody></table></div>
-{fonte_es_p("EU-27 = the 27 current EU countries in every year. Eurostat revises past years when countries correct their data. ")}
+{fonte_breve_tr("es", "EU-27 = the 27 current EU countries in every year; past years can be revised.")}
 {nota_uk}
 {f'<h2>{" and ".join(n for _, n, _, _ in fuori)}</h2><p class="lead">{" and ".join("Canada" if d == "canada" else "the UK" for d, _, _, _ in fuori)} {"publish" if len(fuori) > 1 else "publishes"} different figures, so {"they are" if len(fuori) > 1 else "it is"} not added to the European total: {"; ".join("Canada counts new permanent residents by citizenship" if d == "canada" else "the UK counts work, study and family visas granted" for d, _, _, _ in fuori)}.</p><div class="griglia">{schede_fuori}</div>' if fuori else ''}{box_wise(percorso)}
 <h2>Questions people ask</h2>
@@ -6093,11 +6184,13 @@ def pagina_tr_indice():
 <h2 id="ireland">Ireland: PPS numbers by nationality, month by month</h2>
 <p class="lead">Ireland's Department of Social Protection publishes every month how many PPS numbers it allocated to each nationality (data to {mese_testo(PPS_ULTIMO)}, page updated on {data_lunga(F_PPS["pagina"]["aggiornata"])}). These are the most recent official monthly figures by nationality, but PPS numbers allocated are not the same as people who moved to Ireland.</p>
 <div class="griglia">{"".join(f'<a href="{NAZ_TR[c][0]}/ireland/"><span class="ic">{ico("passport")}</span><span>{escape(NAZ_TR[c][1])} in Ireland<small>{intero(pps_periodo(c, PPS_YTD) if PPS_YTD else pps_anno(c, PPS_PIENO))} PPS numbers, {periodo_pps() + " " + PPS_YTD if PPS_YTD else PPS_PIENO}</small></span></a>' for c in sorted(PPS_OK, key=lambda x: -(pps_anno(x, PPS_PIENO) or 0)) if "ireland" in COPPIE_TR[c])}</div>
-<h2>How to read these figures</h2>
+<h2 id="read">How to read these figures</h2>
 <ul class="testo">
-<li><strong>EU and EFTA (Eurostat):</strong> residence permits valid for at least 3 months issued to non-EU citizens for the first time. They are not a count of moves or of residents, and they leave out people who also hold an EU passport.</li>
+<li><strong>EU and EFTA (Eurostat):</strong> residence permits valid for at least 3 months issued to non-EU citizens for the first time, for family, education, work or other reasons. A permit also counts as "first" when the person had none for the same reason in the 6 months before. They are not a count of moves (some people who receive a permit never move, or leave soon after) or of residents, and they leave out people who also hold an EU passport, stays shorter than 3 months and renewed permits.</li>
+<li id="reasons"><strong>Eurostat reasons:</strong> <em>Family</em>: joining or accompanying a family member. <em>Education</em>: study and other education. <em>Work</em>: paid employment (Eurostat's "employment reasons", also called remunerated activities), for example EU Blue Cards, other skilled work and seasonal work. <em>Other</em>: international protection and humanitarian status, permits for residence only, and other or unspecified reasons.</li>
 <li><strong>Canada (IRCC):</strong> new permanent residents by citizenship. Many already lived in Canada on a temporary permit; temporary workers and students are not counted.</li>
-<li><strong>United Kingdom (Home Office):</strong> work, study and family visas granted to people applying from outside the UK, including dependants. Visitors are not counted.</li>
+<li><strong>United Kingdom (Home Office):</strong> work, study and family visas granted to people applying from outside the UK, including dependants. Visitors, people who switched visa from inside the UK and people who are also British or Irish citizens are not counted; study visas include short courses.</li>
+<li id="uk-groups"><strong>Home Office groups:</strong> <em>Work</em>: all work routes (Skilled Worker, Health and Care Worker, temporary and seasonal work, Global Business Mobility, talent and business visas) and their dependants. <em>Study</em>: sponsored study (Student, Child Student), dependants and short-term study. <em>Family</em>: joining a British citizen or a person settled in the UK, and refugee family reunion.</li>
 <li><strong>Ireland (Department of Social Protection):</strong> PPS numbers allocated by nationality, by month from {PPS_MESI[0][:4]} and by year from {PPS["anni"][0]}. A PPS number gives access to public services; people living abroad can also get one, so it is not a count of moves.</li>
 <li><strong>Updates:</strong> Eurostat publishes each year once, in the autumn of the year after, and revises past years when countries correct their data. IRCC updates its file every month and the Home Office every quarter.</li>
 <li>We show a nationality and country page when there were at least {intero(SOGLIA_TR)} permits, new permanent residents or visas in {Y1}.</li></ul>
@@ -11528,19 +11621,6 @@ def tempi_tabella():
             f'<th class="n" scope="col">90% within</th></tr></thead><tbody>{corpo}</tbody></table></div>')
 
 
-def storico_cer(r):
-    righe = []
-    for al, S in sorted(CER["storico"].items(), reverse=True):
-        v = S["righe"].get(r[0])
-        if v is None:
-            continue
-        n = "&lt;5" if v[0] is None else intero(v[0])
-        righe.append(f'<tr><td>{data_lunga(al)}</td><td class="n">{n}</td>' + "".join(f'<td class="n">{x}%</td>' for x in v[1:]) + "</tr>")
-    return ('<div class="tab compatta cer"><table><thead><tr><th scope="col">Figures to</th><th class="n" scope="col">Approved, waiting</th>'
-            '<th class="n" scope="col">Under 3 months</th><th class="n" scope="col">3 to 6 months</th><th class="n" scope="col">Over 6 months</th></tr></thead>'
-            f'<tbody>{"".join(righe)}</tbody></table></div>')
-
-
 def ld_cer(nome, descr, percorso):
     d = ld_dataset(nome, descr, percorso, [F_CER["attese"]["url"]], f"{AL_CER[:7]}", LIC_CER["url"])
     d["creator"] = {"@type": "Organization", "name": LIC_CER["attribuzione"]}
@@ -11615,7 +11695,7 @@ def pagina_cer_indice():
 </div></section>
 {AVVISO_CER}
 {AD}
-<h2>What the numbers mean</h2>
+<h2 id="meaning">What the numbers mean</h2>
 <p>{COSA_CER}</p>
 <h2 id="councils">Wait times for all {len(RIGHE_CER)} councils</h2>
 <div class="filtri-cer"><label for="f-cer-q">Council<input type="search" id="f-cer-q" placeholder="e.g. Blacktown, Casey, Brisbane" autocomplete="off"></label>
@@ -11633,7 +11713,7 @@ def pagina_cer_indice():
 {lista_cer(lenti, "", 5, "waiting over 6 months")}
 <h3>Highest share waiting less than 3 months</h3>
 {lista_cer(veloci, "", 3, "waiting under 3 months")}
-<h2>How councils and Home Affairs organise ceremonies</h2>
+<h2 id="rules">How councils and Home Affairs organise ceremonies</h2>
 <p>From the Home Affairs ceremony wait times page:</p>
 {regole_cer()}
 <h2>How long the whole application takes</h2>
@@ -11701,109 +11781,191 @@ def _var_pc(a, b):
     return f"{'+' if v > 0 else '−'}{abs(v):.0f}%"
 
 
-def andamento_cer(r, percorso):
-    """Blocco «What changed» della pagina di un council: '' se la pagina non è tra quelle con visite o manca un confronto."""
-    date_st = sorted(CER["storico"])
-    if percorso not in PAG_CON_VISITE or len(date_st) < 2 or date_st[-1] != AL_CER:
-        return ""
-    prima_al, S0, S1 = date_st[-2], CER["storico"][date_st[-2]], CER["storico"][date_st[-1]]
-    v0, v1 = S0["righe"].get(r[0]), S1["righe"].get(r[0])
-    if not v0 or not v1 or v0[0] is None or v1[0] is None:
-        return ""
-    breve, pieno, stato = nome_cer(r, True), nome_cer(r), STATI_CER[r[1]]
-    a, b = v0[0], v1[0]
-    d0, d1 = data_lunga(prima_al), data_lunga(AL_CER)
-    nomi_st = {x[0] for x in stato_cer(r)}
-    st0 = sum(v[0] or 0 for k, v in S0["righe"].items() if k in nomi_st)
-    st1 = sum(v[0] or 0 for k, v in S1["righe"].items() if k in nomi_st)
-    au0, au1 = sum(v[0] or 0 for v in S0["righe"].values()), sum(v[0] or 0 for v in S1["righe"].values())
-    if b < a:
-        f1 = (f"The number of approved people waiting for a ceremony with {escape(pieno)} <strong>fell from {intero(a)} to {intero(b)}</strong> "
-              f"between {d0} and {d1}: {intero(a - b)} fewer ({_var_pc(a, b)}).")
-    elif b > a:
-        f1 = (f"The number of approved people waiting for a ceremony with {escape(pieno)} <strong>rose from {intero(a)} to {intero(b)}</strong> "
-              f"between {d0} and {d1}: {intero(b - a)} more ({_var_pc(a, b)}).")
-    else:
-        f1 = f"The number of approved people waiting for a ceremony with {escape(pieno)} <strong>stayed at {intero(a)}</strong> between {d0} and {d1}."
-    f2 = ""
-    if r[1] != "ACT":
-        vc, vs = (b - a) / a * 100, (st1 - st0) / st0 * 100
-        if abs(vc - vs) < 3:
-            giudizio = f"so {escape(breve)} moved roughly in line with its state"
-        elif vc > 0 and vs > 0:
-            giudizio = f"so the queue in {escape(breve)} grew {'faster' if vc > vs else 'more slowly'} than {escape(stato)} as a whole"
-        elif vc < 0 and vs < 0:
-            giudizio = f"so the queue in {escape(breve)} shrank {'faster' if vc < vs else 'more slowly'} than {escape(stato)} as a whole"
-        else:
-            giudizio = (f"so the queue in {escape(breve)} {'grew' if vc > 0 else 'shrank' if vc < 0 else 'did not move'} while the total for its state "
-                        f"{'grew' if vs > 0 else 'shrank' if vs < 0 else 'did not move'}")
-        f2 = (f" In the same month the total for {escape(stato)} went from {intero(st0)} to {intero(st1)} ({_var_pc(st0, st1)}) and the total for Australia "
-              f"from {intero(au0)} to {intero(au1)} ({_var_pc(au0, au1)}), {giudizio}.")
-        cl0 = sorted([(k, v[0]) for k, v in S0["righe"].items() if k in nomi_st and v[0]], key=lambda x: (-x[1], x[0]))
-        p0 = next((i for i, x in enumerate(cl0, 1) if x[0] == r[0]), None)
-        p1, n_st = posto_cer(r)
-        q0, q1 = a / st0 * 100, b / st1 * 100
-        if p0 == p1:
-            f2 += f" It is still {ordinale(p1)} of {n_st} councils in {escape(stato)} by number of people waiting"
-        elif p0:
-            f2 += f" By number of people waiting it went from {ordinale(p0)} to {ordinale(p1)} of {n_st} councils in {escape(stato)}"
-        f2 += (f", with {q1:.1f}% of everyone waiting in the state ({q0:.1f}% a month earlier)." if p0 else "")
-    l0, l1 = v0[2] + v0[3], v1[2] + v1[3]
-    n0, n1 = round(a * l0 / 100), round(b * l1 / 100)
-    if l0 == l1 == 0:
-        f3 = f"In both releases nobody had been waiting more than 3 months since approval in {escape(breve)}."
-    else:
-        verso = "up from" if l1 > l0 else "down from" if l1 < l0 else "the same share as"
-        f3 = f"People waiting more than 3 months since approval are now {l1}% of the queue in {escape(breve)}, {verso} {l0}% a month earlier"
-        if min(a, b) >= 50:   # sotto 50 persone in coda le percentuali intere non reggono un numero di persone: solo percentuali
-            def _circa(n):   # le percentuali di Home Affairs sono intere: due cifre significative, non di più
-                if n == 0:
-                    return "none"
-                if n < 10:
-                    return "fewer than 10"
-                k = 10 ** max(1, len(str(n)) - 2)   # sotto 100 alla decina: una percentuale intera non dà di più
-                return f"about {intero(round(n / k) * k)}"
-            f3 += f": {_circa(n1)}{' people' if n1 else ''}, against {_circa(n0)}"
-        f3 += f"; those waiting more than 6 months went from {v0[3]}% to {v1[3]}%." if v0[3] != v1[3] else f"; the share waiting more than 6 months did not change ({v1[3]}%)."
-    TESTO_AGGIUNTO.add(percorso)
-    return (f'<h2 id="changed">What changed in {escape(breve)} since the previous release</h2>\n<p>{f1}{f2}</p>\n<p>{f3} Home Affairs publishes the figures without '
-            f'saying why a number moved, and a shorter queue is not a date for your own ceremony.</p>\n'
-            f'<p class="small">Source: Department of Home Affairs, Ceremony wait times, figures to {d0} (published {data_lunga(S0["pubblicato"])}) and to {d1} '
-            f'(published {data_lunga(S1["pubblicato"])}). Differences, percentages of change, state totals and the approximate numbers of people are our calculation '
-            f'from those figures (councils shown as "&lt;5" count as zero in the totals).</p>')
-
-
 MIN_CONFRONTO_CER = 20   # la classifica delle quote conta solo i council con almeno 20 persone in attesa (sotto, una persona sposta molti punti)
 
 
+# 20/12/2026 (pagine quasi doppie): la pagina del council tiene solo ciò che è suo. Le spiegazioni uguali per tutti (cosa misurano i
+# numeri, regole sugli inviti, tempi nazionali, avviso lungo) stanno una volta nell'indice della sezione (#meaning, #rules) e qui sono
+# una riga con il link. Al loro posto: il percorso del council uscita per uscita (tutto lo storico salvato), i council dello Stato più
+# vicini per numero e per quota di attese lunghe, la tabella dei council di dimensione simile. Solo cifre di Home Affairs e conti nostri.
+AVVISO_CER_BREVE = ('<p class="avviso"><strong>Not legal or immigration advice.</strong> Home Affairs and your council decide when you are invited.</p>')
+
+
+def fonte_cer_breve():
+    return (f'<p class="fonte">Source: Australian Government Department of Home Affairs, <a href="{F_CER["attese"]["url"]}" rel="noopener">Ceremony wait times</a>, '
+            f'read {data_lunga(F_CER["lista"]["letto_il"])}; national 90% figure: <a href="{F_CER["tempi"]["url"]}" rel="noopener">Citizenship processing times</a>, '
+            f'updated {data_lunga(T_CER["aggiornata"])}; <a href="{LIC_CER["url"]}" rel="noopener">CC BY 3.0 AU</a>.</p>')
+
+
+def _uscite_cer(r):
+    """[(data, [n, <3, 3-6, >6]), …] dello storico per il council, dalla più vecchia."""
+    return [(al, S["righe"][r[0]]) for al, S in sorted(CER["storico"].items()) if S["righe"].get(r[0])]
+
+
+def _breve_data_cer(iso):
+    d = date.fromisoformat(iso)
+    return f"{d.day} {MESI[d.month - 1][:3]}"
+
+
+def posto_stato_cer(nome, stato, righe):
+    """Posto per persone in attesa tra i council dello Stato in un'uscita dello storico ({council: [n, …]}); None se senza numero."""
+    cl = sorted([(k, v[0]) for k, v in righe.items() if v[0] and any(x[0] == k and x[1] == stato for x in RIGHE_CER)], key=lambda x: (-x[1], x[0]))
+    return next((i for i, x in enumerate(cl, 1) if x[0] == nome), None)
+
+
+def posto_naz_cer(nome, righe):
+    """Posto per persone in attesa tra tutti i council d'Australia con un numero in un'uscita dello storico."""
+    cl = sorted([(k, v[0]) for k, v in righe.items() if v[0]], key=lambda x: (-x[1], x[0]))
+    return next((i for i, x in enumerate(cl, 1) if x[0] == nome), None), len(cl)
+
+
+QUOTA_MIN_PERSONE_CER = 2   # quote fino al 2%: scritte come quota, non come persone
+
+
+def persone_cer(x):
+    """Persone ricavate (numero non intero) con due cifre significative, alla decina sotto 100, arrotondate una volta per eccesso da ,5."""
+    if x < 10:
+        return "fewer than 10"
+    k = 10 ** max(1, len(str(int(x))) - 2)
+    return f"about {intero(int(x / k + 0.5) * k)}"
+
+
+def storia_cer(r):
+    """Storico del council in una sola tabella (20/12/2026): per ogni uscita salvata le cifre di Home Affairs (persone, tre quote) e i conti
+    nostri (variazione, posto nello Stato e in Australia); sotto, frasi costruite sui dati: andamento contro lo Stato, persone per fascia di
+    attesa (ricavate dalle quote), quota oltre 3 mesi contro quella ponderata dello Stato, posto e quota della coda dello Stato."""
+    us = _uscite_cer(r)
+    breve, stato = escape(nome_cer(r, True)), STATI_CER[r[1]]
+    nomi_st = {x[0] for x in stato_cer(r)}
+    act = r[1] == "ACT"
+    righe, prima, info = [], None, []
+    for al, v in us:
+        R = CER["storico"][al]["righe"]
+        pn, nn = posto_naz_cer(r[0], R) if v[0] else (None, 0)
+        ps = posto_stato_cer(r[0], r[1], R) if v[0] else None
+        st_rr = [[k, r[1], *x] for k, x in R.items() if k in nomi_st]
+        st_tot, st_med = media_cer(st_rr)
+        var = "–" if prima is None or v[0] is None else ("no change" if v[0] == prima else f"{'+' if v[0] > prima else '−'}{intero(abs(v[0] - prima))}")
+        n = "&lt;5" if v[0] is None else intero(v[0])
+        righe.append((al, f'<tr><td>{data_lunga(al)}</td><td class="n">{n}</td>' + "".join(f'<td class="n">{x}%</td>' for x in v[1:])
+                      + f'<td class="n">{var}</td>' + ("" if act else f'<td class="n">{ordinale(ps) if ps else "–"}</td>')
+                      + f'<td class="n">{f"{ordinale(pn)} of {nn}" if pn else "–"}</td></tr>'))
+        info.append(dict(al=al, v=v, pn=pn, nn=nn, ps=ps, st_tot=st_tot, st_oltre=st_med[1] + st_med[2]))
+        prima = v[0]
+    intest = ('<th scope="col">Figures to</th><th class="n" scope="col">Approved, waiting</th><th class="n" scope="col">Under 3 months</th>'
+              '<th class="n" scope="col">3 to 6 months</th><th class="n" scope="col">Over 6 months</th><th class="n" scope="col">Change</th>'
+              + ("" if act else f'<th class="n" scope="col">Rank in {r[1]}</th>') + '<th class="n" scope="col">Rank in Australia</th>')
+    out = (f'<h2>History</h2>\n<div class="tab compatta cer"><table><thead><tr>{intest}</tr></thead><tbody>'
+           + "".join(x for _, x in sorted(righe, reverse=True)) + '</tbody></table></div>\n'
+           '<p class="small">Change and ranks: our calculation from each Home Affairs release (councils with a published number).</p>\n')
+    if len(info) < 2 or any(x["v"][0] is None for x in info):
+        return out
+    a, b = info[0], info[-1]
+    d0, d1 = (f"{_breve_data_cer(x['al'])}" for x in (a, b))
+    nn_ = [x["v"][0] for x in info]
+    if all(y > x for x, y in zip(nn_, nn_[1:])):
+        f1 = f"{breve}{chr(39) if breve.endswith('s') else chr(39) + 's'} queue grew at every release we saved"
+    elif all(y < x for x, y in zip(nn_, nn_[1:])):
+        f1 = f"{breve}{chr(39) if breve.endswith('s') else chr(39) + 's'} queue shrank at every release we saved"
+    else:
+        f1 = f"{breve}{chr(39) if breve.endswith('s') else chr(39) + 's'} queue went " + " then ".join("up" if y > x else "down" if y < x else "nowhere" for x, y in zip(nn_, nn_[1:]))
+    f1 += (f": {intero(abs(nn_[-1] - nn_[0]))} {'more' if nn_[-1] > nn_[0] else 'fewer'} ({_var_pc(nn_[0], nn_[-1])}) since {d0}"
+           if nn_[-1] != nn_[0] else f", ending where it began ({intero(nn_[0])})")
+    if not act:
+        vc, vs = (nn_[-1] - nn_[0]) / nn_[0] * 100, (b["st_tot"] - a["st_tot"]) / a["st_tot"] * 100
+        cs = f"the {escape(stato)} total ({intero(a['st_tot'])} to {intero(b['st_tot'])}, {_var_pc(a['st_tot'], b['st_tot'])})"
+        if abs(vc - vs) < 3:
+            f1 += f", close to {cs}."
+        elif (vc > 0) == (vs > 0) and vc and vs:
+            f1 += f", {'faster' if abs(vc) > abs(vs) else 'slower'} than {cs}."
+        else:
+            f1 += (f", while the {escape(stato)} total {'grew' if vs > 0 else 'shrank' if vs < 0 else 'held'} from {intero(a['st_tot'])} to "
+                   f"{intero(b['st_tot'])} ({_var_pc(a['st_tot'], b['st_tot'])}).")
+    else:
+        f1 += "."
+    par = [f1 + " Home Affairs does not say why numbers move."]
+    if min(nn_) >= 50:
+        # 20/12/2026 (revisione): persone = prodotto esatto persone × quota, arrotondato una volta sola (per eccesso da ,5); una quota
+        # del 2% o meno resta scritta come quota: con percentuali intere il conto delle persone sarebbe troppo grossolano
+        gente = [[x["v"][0] * x["v"][1 + i] / 100 for i in range(3)] for x in info]
+        cambi = [gente[-1][i] - gente[0][i] for i in range(3)]
+        fasce = ("under 3 months", "3 to 6 months", "over 6 months")
+        def g(k, i):
+            q = info[k]["v"][1 + i]
+            return f"{q}%" if q <= QUOTA_MIN_PERSONE_CER else persone_cer(gente[k][i])
+        serie = lambda i: ", then ".join(g(k, i) for k in range(len(info)))  # noqa: E731
+        f2 = (f"The same releases in people (our rounding from the shares, {', '.join(_breve_data_cer(x['al']) for x in info)}): under 3 months since approval "
+              f"{serie(0)}; 3 to 6 months {serie(1)}; over 6 months {serie(2)}.")
+        if any(x["v"][1 + i] <= QUOTA_MIN_PERSONE_CER for x in info for i in range(3)):
+            f2 += f" Shares of {QUOTA_MIN_PERSONE_CER}% or less stay as shares: rounded to whole percentages, they are too coarse to count people."
+        i_max = max(range(3), key=lambda i: abs(cambi[i]))
+        if abs(cambi[i_max]) >= 20 and abs(cambi[i_max]) > sum(abs(c) for j, c in enumerate(cambi) if j != i_max):
+            f2 += f" Most of the movement was in the {fasce[i_max]} group."
+        par.append(f2)
+    oltre = [x["v"][2] + x["v"][3] for x in info]
+    if not act:
+        so = [round(x["st_oltre"]) for x in info]
+        f3 = (f"Waiting over 3 months: {', '.join(f'{o}%' for o in oltre)} at {breve} in the {len(info)} releases, against "
+              f"{', '.join(f'{o}%' for o in so)} across {escape(stato)}")
+        sopra = [o > s for o, s in zip(oltre, so)]
+        f3 += (" — above the state figure each time." if all(sopra) else " — below or level with the state figure each time." if not any(sopra)
+               else ".")
+        ps = [x["ps"] for x in info]
+        sh = [x["v"][0] * 100 / x["st_tot"] for x in info]
+        if len(set(ps)) == 1:
+            f3 += f" It held {ordinale(ps[0])} place in {escape(stato)} throughout"
+        else:
+            f3 += f" Its rank in {escape(stato)} went " + ", ".join(ordinale(p) for p in ps)
+        f3 += f", with {', '.join(f'{x:.1f}%' for x in sh[:-1])} and {sh[-1]:.1f}% of the state's queue."
+        par.append(f3)
+    pn = [x["pn"] for x in info]
+    if pn[0] != pn[-1]:
+        par.append(f"Among all councils in Australia with a published number it moved from {ordinale(pn[0])} of {info[0]['nn']} to "
+                   f"{ordinale(pn[-1])} of {info[-1]['nn']}.")
+    TESTO_AGGIUNTO.add(f"{SEZ_CER}{SLUG_CER[r[0]]}/")
+    return out + "".join(f"<p>{p}</p>\n" for p in par)
+
+
 def confronto_cer(r):
-    """15/12/2026 (pagine sottili): dove sta il council tra tutti i council d'Australia e tra quelli vicini per numero nel suo Stato, e come
-    si colloca la sua quota di persone in attesa da più di 3 mesi. Solo conti nostri sulle righe di Home Affairs (dati/cerimonie.json)."""
-    breve, stato = nome_cer(r, True), STATI_CER[r[1]]
+    """Dove sta il council: posto tra i council d'Australia con un numero, council dello Stato più vicini per numero e per quota di
+    attese oltre 3 mesi. Solo conti nostri sulle righe di Home Affairs (dati/cerimonie.json)."""
+    breve, stato = escape(nome_cer(r, True)), escape(STATI_CER[r[1]])
     con_n = sorted([x for x in RIGHE_CER if x[2]], key=lambda x: (-x[2], x[0]))
     k = next(i for i, x in enumerate(con_n, 1) if x[0] == r[0])
     tot = sum(x[2] for x in con_n)
     st = sorted([x for x in stato_cer(r) if x[2]], key=lambda x: (-x[2], x[0]))
     i = next(j for j, x in enumerate(st) if x[0] == r[0])
     sopra, sotto = st[max(0, i - 2):i], st[i + 1:i + 3]
-    piu = lambda x: f"{escape(nome_cer(x, True))} ({intero(x[2])}, {intero(abs(x[2] - r[2]))} {'more' if x[2] >= r[2] else 'fewer'})"  # noqa: E731
-    vicini = []
-    if sopra:
-        vicini.append(f"just above it {' and '.join(piu(x) for x in sopra)}")
-    if sotto:
-        vicini.append(f"just below it {' and '.join(piu(x) for x in sotto)}")
-    p1 = (f"By number of people waiting, {escape(nome_cer(r))} had the {ordinale(k)} largest queue of the {len(con_n)} councils with a published number in Australia on "
-          f"{data_lunga(AL_CER)}: {r[2] * 100 / tot:.1f}% of the {intero(tot)} people waiting nationally."
-          + (f" In {escape(stato)} the queues closest in size were {'; '.join(vicini)}." if vicini and r[1] != "ACT" else ""))
+    piu = lambda x: f"{escape(nome_cer(x, True))} ({intero(x[2])}, {x[4] + x[5]}% over 3 months)"  # noqa: E731
+    if k <= 10:
+        p1 = f"Only {k - 1} council{'s' if k != 2 else ''} in Australia had more people waiting than {breve}" if k > 1 else f"No council in Australia had more people waiting than {breve}"
+        p1 += f": its {intero(r[2])} are {r[2] * 100 / tot:.1f}% of the national {intero(tot)}."
+    else:
+        p1 = f"{breve} ranks {ordinale(k)} of {len(con_n)} councils with a published number, with {r[2] * 100 / tot:.1f}% of the {intero(tot)} people waiting nationally."
+    if r[1] != "ACT" and (sopra or sotto):
+        if not sopra:
+            p1 += f" It has the longest queue in {stato}; next come {' and '.join(piu(x) for x in sotto)}."
+        elif not sotto:
+            p1 += f" In {stato} only smaller queues follow it; just above are {' and '.join(piu(x) for x in sopra)}."
+        else:
+            p1 += f" Nearest in size within {stato}: {', '.join(piu(x) for x in sopra + sotto)}."
     oltre = r[4] + r[5]
     gruppo = [x for x in stato_cer(r) if (x[2] or 0) >= MIN_CONFRONTO_CER and x[0] != r[0]]
-    p2 = f"{oltre}% of the people waiting with {escape(breve)} had been approved more than 3 months earlier ({r[4]}% between 3 and 6 months, {r[5]}% over 6 months)."
+    p2 = ""
     if len(gruppo) >= 3 and r[2] >= MIN_CONFRONTO_CER:
         alti, bassi = sum(1 for x in gruppo if x[4] + x[5] > oltre), sum(1 for x in gruppo if x[4] + x[5] < oltre)
-        p2 += (f" Of the other {len(gruppo)} councils in {escape(stato)} with at least {MIN_CONFRONTO_CER} people waiting, {alti} had a higher share than {escape(breve)}, "
-               f"{bassi} a lower one and {len(gruppo) - alti - bassi} the same.")
-    return (f'<h2>Where {escape(breve)} stands</h2>\n<p>{p1}</p>\n<p>{p2}</p>\n'
-            '<p class="small">Ranks, differences and shares: our calculation from the Home Affairs council figures (councils shown as "&lt;5" have no number and are left out of the ranks).</p>')
+        vicini_q = sorted(gruppo, key=lambda x: (abs(x[4] + x[5] - oltre), -x[2], x[0]))[:3]
+        if alti == 0:
+            p2 = f"No other {stato} council with {MIN_CONFRONTO_CER}+ people waiting had a larger share waiting over 3 months than {breve} ({oltre}%)."
+        elif bassi == 0:
+            p2 = f"{breve}{chr(39) if breve.endswith('s') else chr(39) + 's'} {oltre}% waiting over 3 months is the lowest among the {len(gruppo) + 1} {stato} councils with {MIN_CONFRONTO_CER}+ people waiting."
+        else:
+            p2 = f"With {oltre}% waiting over 3 months, {breve} sits between {bassi} lower and {alti} higher {stato} councils (those with {MIN_CONFRONTO_CER}+ waiting)."
+        p2 += " Closest shares: " + ", ".join(f"{escape(nome_cer(x, True))} {x[4] + x[5]}%" for x in vicini_q) + "."
+        naz = [x for x in RIGHE_CER if (x[2] or 0) >= MIN_CONFRONTO_CER and x[0] != r[0]]
+        sotto_n = sum(1 for x in naz if x[4] + x[5] < oltre)
+        p2 += f" Nationally, {sotto_n} of {len(naz)} such councils had a lower share."
+    return f'<h2>Where {breve} stands</h2>\n<p>{p1}</p>\n' + (f"<p>{p2}</p>\n" if p2 else "")
 
 
 def pagina_cer_council(r):
@@ -11816,7 +11978,6 @@ def pagina_cer_council(r):
     _, med_au = media_cer(RIGHE_CER)
     posto, n_st = posto_cer(r)
     nov = T_CER["novanta"]
-    vicini = sorted([x for x in stato_cer(r) if x[0] != r[0]], key=lambda x: (-(x[2] if x[2] is not None else 1), x[0]))[:12]   # "<5" conta 1
     citta = next((c for c, D in CER["domanda"]["citta"].items() if D["council"] == r[0]), None)
     nota_citta = ""
     if citta and r[1] != "ACT":
@@ -11831,12 +11992,8 @@ def pagina_cer_council(r):
          f"{r[3]}% for less than 3 months since approval, {r[4]}% for 3 to 6 months and {r[5]}% for more than 6 months. Nationally, Home Affairs says 90% of approved "
          f"applicants have the opportunity to attend a ceremony within {nov['cerimonia_mesi']} months of approval."),
         (f"When are the {breve} citizenship ceremony dates?",
-         f"Home Affairs does not publish ceremony dates. Councils organise most ceremonies and many list their dates on their own website. Home Affairs says: "
+         f"Home Affairs does not publish ceremony dates for each council: check {pieno}'s website for its ceremony calendar. Home Affairs says: "
          f"\"{L_CER['frasi']['invito']}\""),
-        (f"Can I go to a ceremony outside {breve}?",
-         f"Home Affairs says: \"{L_CER['frasi']['indirizzo']} {L_CER['frasi']['scelta']}\""),
-        ("Why is my ceremony taking longer than other people's?",
-         f"Home Affairs says: \"{L_CER['frasi']['domanda_locale']} {L_CER['frasi']['famiglia']}\""),
     ]
     ld = [ld_faq(domande), ld_cer(f"{pieno}: citizenship ceremony wait times",
                                   f"Approved citizenship applicants waiting for a ceremony with {pieno} and the share by time waited since approval, to {data_lunga(AL_CER)}.", percorso)]
@@ -11846,33 +12003,21 @@ def pagina_cer_council(r):
 <div class="s-top">{bandiera("Australia")}<span>{escape(breve)} · {r[1]}</span><span>to {data_lunga(AL_CER)}</span></div>
 <div class="s-body">
 <p class="cifra"><span class="c-lab">Approved applicants waiting for a ceremony</span><span class="sr">: </span><strong>{intero(r[2])}</strong> ({ordinale(posto)} of {n_st} councils in {escape(stato)})</p>
-<div class="kpi"><div><b>{r[3]}%</b><span>waiting under 3 months since approval</span></div><div><b>{r[4]}%</b><span>waiting 3 to 6 months</span></div><div><b>{r[5]}%</b><span>waiting over 6 months</span></div><div><b>{nov["cerimonia_mesi"]} months</b><span>nationally, 90% offered a ceremony within this time of approval (Home Affairs)</span></div></div>
-{fonte_cer_p()}
+<div class="kpi"><div><b>{r[3]}%</b><span>under 3 months</span></div><div><b>{r[4]}%</b><span>3 to 6 months</span></div><div><b>{r[5]}%</b><span>over 6 months</span></div><div><b>{nov["cerimonia_mesi"]} months</b><span>nationally, 90% offered a ceremony within this time of approval (Home Affairs)</span></div></div>
+{fonte_cer_breve()}
 </div></section>
-{AVVISO_CER}
+{AVVISO_CER_BREVE}
 {AD}
 <h2>Compared with {escape(stato)} and Australia</h2>
 <div class="tab compatta cer"><table><thead><tr><th scope="col">Area</th><th class="n" scope="col">Under 3 months</th><th class="n" scope="col">3 to 6 months</th><th class="n" scope="col">Over 6 months</th></tr></thead><tbody>
 <tr><td>{escape(breve)}</td>{"".join(f'<td class="n">{r[3 + i]}%</td>' for i in range(3))}</tr>
 <tr><td>{escape(stato)}</td>{"".join(f'<td class="n">{pc_cer(med_st[i])}</td>' for i in range(3))}</tr>
 <tr><td>Australia</td>{"".join(f'<td class="n">{pc_cer(med_au[i])}</td>' for i in range(3))}</tr></tbody></table></div>
-<p class="small">State and national shares: our calculation from the council figures, weighted by the number of people waiting (councils shown as "&lt;5" left out).</p>
+<p class="small">State and Australia: weighted by people waiting (our calculation, "&lt;5" left out).</p>
 {nota_citta}
 {confronto_cer(r)}
-{andamento_cer(r, percorso)}
-<h2>What the numbers mean</h2>
-<p>{COSA_CER}</p>
-<h2>Ceremony dates and invitations</h2>
-<p>Home Affairs does not publish ceremony dates for each council: check {escape(pieno)}'s website for its ceremony calendar. From the Home Affairs ceremony wait times page:</p>
-{regole_cer()}
-<h2>How long the whole application takes</h2>
-<p>Nationally, 90% of applications for citizenship by conferral are processed within {nov["conferimento_mesi"]} months, 90% of approved applicants waited up to {T_CER["percentili"]["conferimento"]["approvazione_cerimonia"][3]} from approval to ceremony, and 90% up to {T_CER["percentili"]["conferimento"]["domanda_cerimonia"][3]} from application to ceremony (Home Affairs, updated {data_lunga(T_CER["aggiornata"])}). <a href="{rel}{SEZ_TEMPI_CER}">Australian citizenship processing time</a></p>
-<h2>History</h2>
-<p>Home Affairs shows only the latest figures. We save every update here.</p>
-{storico_cer(r)}
-<h2>Other councils in {escape(stato)}</h2>
-{tabella_cer(vicini, "../", stato=False)}
-<p class="small"><a href="../">All {len(RIGHE_CER)} councils</a>{f' · <a href="../{SLUG_STATI_CER[r[1]]}/">{escape(stato)}: all councils, totals and history</a>' if r[1] in SLUG_STATI_CER else ""}</p>
+{storia_cer(r)}
+<p class="small"><a href="../">All {len(RIGHE_CER)} councils</a>{f' · <a href="../{SLUG_STATI_CER[r[1]]}/">{escape(stato)}: all councils, totals and history</a>' if r[1] in SLUG_STATI_CER else ""} · <a href="../#rules">how invitations work</a> · <a href="../#meaning">what the shares measure</a> · <a href="{rel}{SEZ_TEMPI_CER}">processing times</a></p>
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html([(q, escape(a)) for q, a in domande])}</div>
 {link_cer_pagine("../", r[0], r[1])}"""
@@ -11894,6 +12039,8 @@ def pagina_cer_council(r):
         titolo = titolo_breve(var_t)
     pagina(percorso, titolo, descr, corpo, ordina=True, css_extra=CSS_CER, jsonld_extra=ld,
            briciole=[("Citizenship ceremony wait times", SEZ_CER), (breve, percorso)], cit=CIT_CER)
+
+
 
 
 # Pagine per Stato (11/11/2026): ricerche vere "citizenship ceremony wait times nsw", "citizenship ceremony dates 2026 victoria",
@@ -14822,6 +14969,13 @@ def fonte_nmc_p(extra=""):
             f'The register includes nurses, midwives and nursing associates. Data: NMC register data tables (© NMC), reproduced as factual information with a link to the original file; this is not an NMC publication.</p>')
 
 
+def fonte_nmc_breve():
+    """20/12/2026: fonte NMC corta per il riquadro delle pagine Paese (la nota completa resta nell'indice della sezione)."""
+    f = FI["nmc_xlsx"]
+    return (f'<p class="fonte">Source: <a href="{escape(f["url"])}" rel="noopener">NMC register data tables</a>, file dated {data_rfc(f["last_modified"])} '
+            f'(© NMC; factual information, not an NMC publication: <a href="../#cosa-h">notes</a>).</p>')
+
+
 def fonte_ie_p(extra=""):
     s, c = FI["jq06_scheda"], FI["jq06_csv"]
     return (f'<p class="fonte">Source: <a href="{escape(s["url"])}" rel="noopener">{escape(s["editore"])} (Ireland), {escape(s["titolo"])}</a> '
@@ -14858,6 +15012,7 @@ def fonte_costi_p():
 
 AVVISO_COSTI_INF = ('<p class="avviso"><strong>Not immigration or legal advice.</strong> These are the fees written on the NMC page on the date we read it. '
                     'The NMC and the test provider can change them: check the official page before you pay.</p>')
+AVVISO_INF_BREVE = ('<p class="avviso"><strong>Statistics, not advice.</strong> Counts for past dates; the NMC, the NMBI and the Home Office decide on your case.</p>')
 AVVISO_INF = ('<p class="avviso"><strong>Statistics, not advice.</strong> These are official counts for past dates. Registration is decided by the NMC (UK) and the NMBI (Ireland), '
               'visas by the Home Office, and the rules on international recruitment can change: check the official pages before you apply or pay.</p>')
 
@@ -14875,6 +15030,11 @@ def cosa_inf(X=None):
             '<li>The three counts measure different things and <strong>do not add up</strong>.</li></ul></section>')
 
 
+def cosa_inf_breve(X):
+    return (f'<p class="small">Register counts go by where people trained, visas by nationality and for every job on the route: the three do not add up '
+            f'(<a href="../#cosa-h">how to read them</a>).</p>')
+
+
 def faq_inf_costo():
     return (Q_COSTO_INF, "How much does NMC registration cost for nurses trained abroad?",
             f"£{LI['costo_totale']:,} in fees and tests from {data_lunga(LI['costo_aumento'])}: £{LI['costo_valutazione']} qualification evaluation, £{LI['costo_cbt']} CBT, "
@@ -14886,18 +15046,31 @@ def registra_faq(percorso, domande):
     return [(d, a) for _, d, a in domande]
 
 
-def tabella_reg_inf(p):
-    idx = [i for i, d in enumerate(NMC_D) if d.endswith("03-31")][-4:] + [len(NMC_D) - 2]
-    idx = sorted(set(idx))
-    righe = "".join(f'<tr><td>{data_lunga(NMC_D[i])}</td>{cella_n(reg_inf(p, i))}</tr>' for i in idx)
-    return (f'<div class="tab compatta"><table id="t-reg-inf"><caption class="sr">People on the NMC register trained in {escape(p)}</caption><thead><tr><th scope="col">Date</th>'
-            f'<th class="n" scope="col">On the register</th></tr></thead><tbody>{righe}</tbody></table></div>')
+def tabella_serie_inf(p):
+    """20/12/2026: tutta la serie NMC del Paese (ogni 6 mesi dal primo file): persone sul registro e nuovi iscritti nei 6 mesi."""
+    righe = "".join(f'<tr><td>{data_lunga(NMC_D[i])}</td>{cella_n(reg_inf(p, i))}{cella_n(nuovi_inf(p, i))}</tr>' for i in range(len(NMC_D) - 1, -1, -1))
+    return (f'<div class="tab compatta"><table id="t-reg-inf"><caption class="sr">People on the NMC register trained in {escape(p)}, and joiners in the 6 months to each date</caption><thead><tr><th scope="col">Date</th>'
+            f'<th class="n" scope="col">On the register</th><th class="n" scope="col">Joined in the 6 months before</th></tr></thead><tbody>{righe}</tbody></table></div>')
 
 
-def tabella_nuovi_inf(p):
-    righe = "".join(f'<tr><td>6 months to {data_lunga(NMC_D[i])}</td>{cella_n(nuovi_inf(p, i))}</tr>' for i in range(len(NMC_D) - 4, len(NMC_D)))
-    return (f'<div class="tab compatta"><table id="t-nuovi-inf"><caption class="sr">People joining the NMC register for the first time, trained in {escape(p)}</caption><thead><tr><th scope="col">Period</th>'
-            f'<th class="n" scope="col">Joined the register for the first time</th></tr></thead><tbody>{righe}</tbody></table></div>')
+def confronto_inf(p, X):
+    """Dove sta il Paese tra i Paesi di formazione fuori dal Regno Unito: posto, quota sul totale internazionale, crescita dalla prima data
+    contro quella di tutti i formati all'estero, quota dei nuovi iscritti dell'ultimo semestre. Solo conti sulle righe NMC."""
+    Xm = X[0].upper() + X[1:]
+    estero = sorted(((v["registro"][-1], k) for k, v in NMC_I["paesi"].items() if v["area"] != "UK" and k != "Unknown"), reverse=True)
+    pos = next(i for i, (_, k) in enumerate(estero, 1) if k == p)
+    intl = NMC_I["subtotali"]["International sub-total"]
+    intl_n = NMC_I["subtotali_nuovi"]["International sub-total"]
+    r, r_0 = reg_inf(p), reg_inf(p, 0)
+    g, g_i = r / r_0 if r_0 else None, intl[-1] / intl[0]
+    frasi = [f"{Xm} is the {ordinale(pos)} country of training outside the UK on the NMC register, with {r / intl[-1] * 100:.1f}% of the {intero(intl[-1])} people trained abroad on {data_lunga(NMC_D[-1])}."]
+    if g:
+        frasi.append(f"Today's count is {g:.2f} times the {mese_anno(NMC_D[0])} one ({intero(r_0)}), against {g_i:.2f} times for everyone trained abroad.")
+    v_picco = max(nuovi_inf(p, i) for i in range(len(NMC_D)))
+    picchi = [data_lunga(NMC_D[i]) for i in range(len(NMC_D)) if nuovi_inf(p, i) == v_picco]
+    frasi.append(f"Joiners peaked at {intero(v_picco)} in the 6 months to {' and in the 6 months to '.join(picchi)}; in the latest 6 months they were "
+                 f"{nuovi_inf(p) / intl_n[-1] * 100:.1f}% of all {intero(intl_n[-1])} joiners trained abroad.")
+    return f'<p>{" ".join(frasi)}</p>'
 
 
 def tabella_ie_inf(iso, X):
@@ -14960,21 +15133,19 @@ def pagina_inf_paese(p):
     for tipo, k, sug in QUERY_INF[p]:
         if tipo == "uk":
             domande.append(((k, sug), f"How many nurses who trained in {X} are in the UK?",
-                            f"{intero(r1)} people on the NMC register trained in {X} on {d_reg} (nurses, midwives and nursing associates), compared with {intero(r0)} a year earlier and "
-                            f"{intero(r3)} three years earlier. This counts training country, not nationality."))
+                            f"{intero(r1)} on {d_reg}, against {intero(r0)} a year before and {intero(r3)} three years before (training country, not nationality)."))
         elif tipo == "ie":
             domande.append(((k, sug), f"How many nurses who trained in {X} are in Ireland?",
                             (f"{intero(ie1)} nurses practising in Ireland at the end of {IE_A1} had their first nursing qualification from {X}"
                              + (f" ({intero(ie0)} a year earlier)" if ie0 is not None else "") + f", out of {intero(IE_I['estero'][IE_A1])} trained abroad (Department of Health, JQ06). This counts training, not nationality.")
                             if ie1 is not None else f"Ireland's Department of Health does not publish it: the number was under 25 at the end of {IE_A1}."))
         elif tipo == "red":
-            domande.append(((k, sug), f"Is {X} {'still ' if 'still' in sug else ''}on the red list?", re.sub(r"<[^>]+>", "", frase_grado(p, X)) + " " + nota_codice()))
+            domande.append(((k, sug), f"Is {X} {'still ' if 'still' in sug else ''}on the red list?",
+                            re.sub(r"<[^>]+>", "", frase_grado(p, X)) + f" (Code of practice for England, updated {data_lunga(FI['codice']['aggiornata'])}.)"))
         elif tipo == "work":
             domande.append(((k, sug), f"Can a nurse trained in {X} work in the UK?",
-                            f"To work as a registered nurse or midwife in the UK you must be on the NMC register: applicants trained outside the UK go through a qualification evaluation and "
-                            f"may need to take the Test of Competence (CBT and OSCE); fees and tests cost £{LI['costo_totale']:,} in total. You also need the right to work in the UK, for example a visa"
-                            + (f": in {HCW_A1} the Home Office issued {intero(h1[2])} Health and Care Worker visas to {cit} (any job on the route, by nationality)." if h1 else ".")))
-    domande.append(faq_inf_costo())
+                            f"Only once on the NMC register (evaluation, then CBT and OSCE tests) and with the right to work, for example a visa"
+                            + (f": {intero(h1[2])} Health and Care Worker visas went to {cit} in {HCW_A1}, any job on the route." if h1 else ".")))
     faq = registra_faq(percorso, domande)
     corpo = f"""<section class="hero"><h1>How many nurses trained in {escape(X)} are in the UK and Ireland?</h1>
 <p class="lead"><strong>{intero(r1)}</strong> people on the UK's nursing and midwifery register trained in {escape(X)} on {d_reg} (NMC register data, file dated {data_rfc(FI["nmc_xlsx"]["last_modified"])}), {frase_ie} (Department of Health, Ireland, JQ06, updated {data_lunga(FI["jq06_scheda"]["aggiornata"])}). {frase_nuovi}</p></section>
@@ -14983,34 +15154,28 @@ def pagina_inf_paese(p):
 <div class="s-body">
 <p class="cifra"><span class="c-lab">UK register · trained in {escape(X)} · {d_reg}</span><span class="sr">: </span><strong>{intero(r1)}</strong> people</p>
 <div class="kpi"><div><b>{intero(r0)}</b><span>a year earlier</span></div><div><b>{intero(n1)}</b><span>joined in the 6 months to {mese_anno(NMC_D[-1])}</span></div><div><b>{ie_testo(ie1)}</b><span>practising in Ireland, end of {IE_A1}</span></div><div><b>{intero(h1[2]) if h1 else "–"}</b><span>Health and Care Worker visas to {escape(cit)}, {HCW_A1}</span></div></div>
-{fonte_nmc_p()}
+{fonte_nmc_breve()}
 </div></section>
-{AVVISO_INF}
-{cosa_inf(escape(X))}
+{AVVISO_INF_BREVE}
+{cosa_inf_breve(escape(X))}
 {AD}
 <h2 id="uk">UK: people on the NMC register trained in {escape(X)}</h2>
-{tabella_reg_inf(p)}
-<p>{frase_nuovi}</p>
-{tabella_nuovi_inf(p)}
-{fonte_nmc_p()}
+{confronto_inf(p, X)}
+{tabella_serie_inf(p)}
+<p class="fonte">Source: <a href="{escape(FI["nmc_xlsx"]["url"])}" rel="noopener">NMC register data tables</a>, every file from {mese_anno(NMC_D[0])} to {mese_anno(NMC_D[-1])}; ranks, shares and growth are our calculation.</p>
 <h2 id="ireland">Ireland: nurses who first qualified in {escape(X)}</h2>
 {tabella_ie_inf(iso, X)}
-{fonte_ie_p()}
+<p class="fonte">Source: <a href="{escape(FI["jq06_scheda"]["url"])}" rel="noopener">Department of Health (Ireland), JQ06</a>, updated {data_lunga(FI["jq06_scheda"]["aggiornata"])}; values under 25 not published; <a href="{escape(FI["jq06_scheda"]["licenza_url"])}" rel="license noopener">CC BY 4.0</a>.</p>
 <h2 id="visas">Health and Care Worker visas issued to {escape(cit)}</h2>
-<p>{frase_hcw} The refusal rate is refused ÷ (issued + refused), as in the Home Office grant rate.</p>
+<p>{frase_hcw}</p>
 {tabella_hcw_inf(naz, cit)}
-{fonte_hcw_p()}
+<p class="fonte">Source: <a href="{escape(F_HO_I["url"])}" rel="noopener">Home Office entry clearance data</a>, published {escape(F_HO_I["pubblicato"])}; refusal rate = refused ÷ (issued + refused); {HCW_YTD or "latest"} provisional; Open Government Licence v3.0.</p>
 <h2 id="red-list">Is {escape(X)} on the red list?</h2>
-<p>{frase_grado(p, X)} {nota_codice()}</p>
-{fonte_codice_p()}
-<p><a href="../red-list/">Red list countries for nurses: the WHO 2023 list, the UK code and the 2026 update</a></p>
-<h2 id="cost">What NMC registration costs</h2>
-<p>Registering with the NMC as a nurse or midwife trained outside the UK costs <strong>£{LI["costo_totale"]:,}</strong> in fees and tests: £{LI["costo_valutazione"]} qualification evaluation, £{LI["costo_cbt"]} computer-based test (CBT), £{LI["costo_osce"]} OSCE and £{LI["costo_iscrizione"]} registration fee. <a href="../nmc-registration-cost/">Fees, resits and the amount in rupees, pesos and rand</a>.</p>
-{fonte_costi_p()}
+<p>{frase_grado(p, X)} What the code covers, and who it applies to: <a href="../red-list/">red list countries for nurses</a>.</p>
+<p class="fonte">Source: <a href="{escape(FI["codice"]["url"])}" rel="noopener">GOV.UK, code of practice for England</a>, updated {data_lunga(FI["codice"]["aggiornata"])}, read on {data_lunga(FI["codice"]["letto_il"])}.</p>
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(faq)}</div>
-<h2>Other countries of training</h2>
-{link_inf("../", f"{slug}/")}
+<p class="small">Other countries of training: {" · ".join(f'<a href="../{PAESI_INF[x][0]}/">{escape(PAESI_INF[x][1][0].upper() + PAESI_INF[x][1][1:])}</a>' for x in PAG_INF if x != p)} · <a href="../uk/">all countries (UK)</a> · <a href="../ireland/">Ireland</a> · <a href="../nmc-registration-cost/">NMC fees: £{LI["costo_totale"]:,}</a></p>
 <p><a href="../">Nurses trained abroad: all countries</a> · <a href="{rel}{SEZ}uk/">UK visa refusal rates by nationality</a> · <a href="{rel}uk-skilled-worker-visa/">UK Skilled Worker salary threshold</a></p>"""
     titolo = f"Nurses trained in {X} in the UK and Ireland: how many in {NMC_D[-1][:4]}"
     if len(titolo) > 70:
