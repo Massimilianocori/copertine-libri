@@ -1,0 +1,17 @@
+{
+ "_nota": "20/12/2026 (pagine quasi doppie). Pagine in indice che restano SENZA lo script AdSense anche se oggi passano i due cancelli (parole proprie e somiglianza): il taglio del testo ripetuto del 20/12 le ha portate sotto la soglia di somiglianza (0,6 dei gruppi di 5 parole) e non devono prendere la pubblicità per effetto del solo taglio. genera.py (cancello_qualita) toglie lo script; verifica.py, punto 33, lo controlla e dà un avviso quando «rivedere_il» è passato. Per togliere una pagina da qui: rileggere la pagina, decidere a mano, cancellare la voce. Chiave «riquadri» (20/12/2026): pagine in indice che restano SENZA riquadro di affiliazione anche se oggi passano la soglia dei riquadri (255 parole proprie), perché la misura è salita senza che il loro testo cambiasse; genera.py le tratta come la regola fissa dei riquadri (senza_aff_per_regola), verifica.py, punto 33, controlla le voci.",
+ "pagine": {
+  "available-in/stripe/": {
+   "dal": "2026-12-20",
+   "rivedere_il": "2027-01-03",
+   "motivo": "Fino al 20/12 senza script per il cancello di qualità (0,604 dei gruppi di 5 parole in comune con available-in/bolt/; 368 parole proprie). Dopo il taglio della tabella alle sole righe dei Paesi nominati dalla fonte (20/12) scende sotto 0,6: resta senza pubblicità fino alla revisione."
+  }
+ },
+ "riquadri": {
+  "winter-tyres-rental-car/austria/": {
+   "dal": "2026-12-20",
+   "rivedere_il": "2027-01-03",
+   "motivo": "Fino al 20/12 senza riquadro DiscoverCars: 251 parole proprie, sotto la soglia di 255. Il testo della pagina non è cambiato; la misura è salita a 259 solo perché la FAQ sulle date di Italia (senza una ricerca misurata) è uscita dalla pagina dell'Italia e alcune frasi in comune sono diventate «proprie» qui. Resta senza riquadro fino alla revisione."
+  }
+ }
+}

@@ -533,24 +533,36 @@ class Link(HTMLParser):
     def __init__(self):
         super().__init__()
         self.href = []
+        self.ids = set()  # 20/12/2026: id e name della pagina, per controllare le ancore (#...) dei link interni
 
     def handle_starttag(self, tag, attrs):
         for k, v in attrs:
             if k in ("href", "src") and v:
                 self.href.append(v)
+            if k == "id" and v or (k == "name" and v and tag == "a"):
+                self.ids.add(v)
 
 
 def controlla_link():
+    """Ogni link interno porta a un file che esiste e, dal 20/12/2026, ogni ancora (#...) di un link interno verso una pagina HTML
+    (stessa pagina o un'altra) porta a un elemento con quell'id: un'ancora senza destinazione è un link rotto (i badge «Not on the list»
+    dell'indice available-in puntavano a righe tolte). Escluse solo «#» e «#top» (inizio pagina, per i browser)."""
+    from urllib.parse import unquote
     errori = []
     pagine = list(SITO.rglob("*.html"))
+    lette, ancore = {}, []
     for f in pagine:
         p = Link()
         p.feed(f.read_text(encoding="utf-8"))
+        lette[f.resolve()] = p.ids
         for h in p.href:
-            if h.startswith(("http://", "https://", "webcal://", "mailto:", "data:", "#", "javascript:")):
+            if h.startswith(("http://", "https://", "webcal://", "mailto:", "data:", "javascript:")):
                 continue
+            frammento = unquote(h.split("#", 1)[1]) if "#" in h else ""
             h = h.split("#")[0].split("?")[0]
             if not h:
+                if frammento and frammento != "top":
+                    ancore.append((f, f.resolve(), frammento, "#" + frammento))
                 continue
             dest = (SITO / h.lstrip("/")) if h.startswith("/") else (f.parent / h)
             dest = dest.resolve()
@@ -558,7 +570,18 @@ def controlla_link():
                 dest = dest / "index.html"
             if not dest.exists():
                 errori.append(f"LINK ROTTO in {f.relative_to(SITO)}: {h}")
+            elif frammento and frammento != "top" and dest.suffix == ".html":
+                ancore.append((f, dest, frammento, f"{h}#{frammento}"))
+    rotte = [(f, h) for f, dest, fr, h in ancore if fr not in lette.get(dest, set())]
+    for f, h in rotte[:20]:
+        errori.append(f"ANCORA ROTTA in {f.relative_to(SITO)}: {h}")
+    if len(rotte) > 20:
+        errori.append(f"... e altre {len(rotte) - 20} ancore rotte")
+    CONTI_LINK["ancore"], CONTI_LINK["rotte"] = len(ancore), len(rotte)
     return errori, len(pagine)
+
+
+CONTI_LINK = {}
 
 
 def leggi(rel):
@@ -2448,12 +2471,28 @@ def controlla_servizi():
             for k in ("stripe_fuori", "stripe_atlas"):
                 if (k in D["frasi"]) != (escape(D["frasi"].get(k, {}).get("frase", "\x00")) in t):
                     errori.append(f"servizi stripe: frase facoltativa {k} nella pagina senza il dato (o dato senza la frase)")
-        if len(righe) != len(iso):
-            errori.append(f"servizi {sl}: {len(righe)} righe nella tabella invece di {len(iso)}")
+        # 20/12/2026 (pagine quasi doppie): la tabella del servizio ha una riga per ogni Paese che la fonte nomina (o, per Wise, nella lista
+        # «send to»); le righe «Not on the list» stanno solo nella tabella di tutti i servizi dell'indice. In più sono ammesse le righe d'arrivo
+        # (ancore dei 301 di dati/taglio.json verso questa pagina, Paesi con la pagina servizio × Paese). Scritto qui di nuovo, non da genera.
+        nominati = {c for c in iso if S["paesi"].get(c) is not None or (sl == "wise" and c in S.get("extra", {}).get("invio", []))}
+        arrivi = {x["ancora"].upper() for x in _TAGLIO_V["rimosse"].values() if x.get("a") == f"{G.SRV_BASE}/{sl}/" and x.get("ancora")}
+        arrivi |= {c for c in iso if c_e(f"{G.SRV_BASE}/{sl}/{G.slug_srv(c)}/")}
+        in_tab = {c.upper() for c in righe}
+        if not nominati <= in_tab or not in_tab <= nominati | arrivi:
+            errori.append(f"servizi {sl}: righe della tabella diverse dai Paesi nominati dalla fonte: mancano {sorted(nominati - in_tab)[:6]}, "
+                          f"in più {sorted(in_tab - nominati - arrivi)[:6]}")
+        fuori_t = len(iso) - len(in_tab)
+        if fuori_t and (f"{len(in_tab)} of our {len(iso)} countries and territories" not in unescape(t) or f"the other {fuori_t} are “Not on the list”" not in unescape(t)
+                        or f'href="../../{G.SRV_BASE}/"' not in t):
+            errori.append(f"servizi {sl}: manca la riga con il numero delle righe, dei Paesi «Not on the list» e il link alla tabella di tutti i servizi")
+        if bool(re.search(r"<p [^>]*\bdata-filtro-vuoto\b", t)) != bool(fuori_t):  # l'elemento, non il nome nello script del filtro
+            errori.append(f"servizi {sl}: messaggio «No row matches» assente con righe tolte (o presente senza)")
         for c in iso:
             atteso = _attesa_breve(sl, S["paesi"].get(c), c in S.get("extra", {}).get("invio", []))
-            if unescape(righe.get(c.lower(), "")) != atteso:
+            if c in in_tab and unescape(righe.get(c.lower(), "")) != atteso:
                 errori.append(f"servizi {sl}: riga {c} '{righe.get(c.lower())}' invece di '{atteso}'")
+            if c not in in_tab and atteso != "Not on the list":
+                errori.append(f"servizi {sl}: riga {c} assente ma l'etichetta sarebbe '{atteso}'")
             conti["righe"] += 1
         if f"<loc>{G.URL_SITO}/{G.SRV_BASE}/{sl}/</loc><lastmod>{S['letto_il']}</lastmod>" not in sm:
             errori.append(f"servizi {sl}: pagina del servizio non in sitemap o lastmod diverso dalla lettura")
@@ -2710,10 +2749,29 @@ def controlla_patenti():
             if x.get(chiave) and not FONTI_UFFICIALI_PAT.match(x[chiave]):
                 errori.append(f"patenti: fonte generale {k}.{chiave} non ufficiale")
     # c) pagine: esattamente le coppie con ricerche che nominano la patente e una risposta della fonte
+    # 20/12/2026: meno le coppie in attesa di dati/patenti_in_attesa.json (non generate, mai in sitemap né linkate); la voce vale solo con
+    # la data, la soglia di 300 parole proprie fuori dalle citazioni e coppie che esistono davvero tra le «pagine» della domanda
+    f_att = SITO.parent / "dati" / "patenti_in_attesa.json"
+    att = json.loads(f_att.read_text(encoding="utf-8")) if f_att.exists() else {"pagine": {}}
+    if att["pagine"] and (not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(att.get("dal"))) or att.get("soglia_parole_proprie_fuori_citazioni", 0) < 300):
+        errori.append("patenti_in_attesa.json: senza data «dal» o con soglia sotto 300 parole proprie fuori dalle citazioni")
+    sm_pat = leggi("sitemap.xml")
+    testi_pat = {q.relative_to(SITO).as_posix(): q.read_text(encoding="utf-8") for q in SITO.rglob("*.html")} if att["pagine"] else {}
     for pat in G.PATENTI:
         T = G.PATENTI[pat]
+        attesa_pat = set(att["pagine"].get(pat, []))
+        for c in sorted(attesa_pat):
+            u = f"{G.PAT_BASE}/{T['slug']}/{G.slug_srv(c)}/"
+            if c not in dom["pagine"].get(pat, []):
+                errori.append(f"patenti_in_attesa.json: {pat} {c} non è tra le coppie con domanda (voce inutile)")
+            if (SITO / u / "index.html").exists() or f"{G.URL_SITO}/{u}<" in sm_pat:
+                errori.append(f"{u}: coppia in attesa ma pagina generata o in sitemap")
+            for nome_q, tq in testi_pat.items():
+                if f'{u}"' in tq:
+                    errori.append(f"{nome_q}: link verso la pagina in attesa {u}")
+                    break
         attese = {c for c in dom["pagine"].get(pat, []) if c in iso and (per.get(c) or {}).get(pat) and per[c][pat]["esito"] != "non_detto"
-                  and c_e(f"{G.PAT_BASE}/{G.PATENTI[pat]['slug']}/{G.slug_srv(c)}/")}  # 5/12/2026: meno le pagine uscite con il taglio
+                  and c_e(f"{G.PAT_BASE}/{G.PATENTI[pat]['slug']}/{G.slug_srv(c)}/") and c not in attesa_pat}  # 5/12/2026: meno le pagine uscite con il taglio
         cartella = SITO / G.PAT_BASE / T["slug"]
         trovate = {q.parent.name for q in cartella.glob("*/index.html")}
         if trovate != {G.slug_srv(c) for c in attese}:
@@ -2760,12 +2818,13 @@ def controlla_patenti():
                 errori.append(f"{rel}: manca 'not legal advice'")
             if AFFILIATI_PAT.search(t):
                 errori.append(f"{rel}: link affiliato o di noleggio ({AFFILIATI_PAT.search(t).group(0)})")
-            debole = rel in senza_aff()  # 26/11/2026: sotto il cancello niente riquadro noleggio; l'avviso sul permesso resta
+            debole = rel in senza_aff() or rel in SOTTILI_V  # 26/11/2026: sotto il cancello niente riquadro noleggio; l'avviso sul permesso resta
+            # (20/12/2026: anche le pagine sottili fuori indice, che non hanno riquadri: genera.fuori_indice_sottili)
             if debole:
                 if G.MON.link_affiliati(t) or "data-noleggio" in t or 'id="hire-a-car"' in t:
                     errori.append(f"{rel}: riquadro noleggio in una pagina sotto il cancello della pubblicità")
             else:
-                errori += controlla_noleggio(t, rel, ['id="answer"', "<h2>What the official source says</h2>", "<h2>What to bring and where to get an IDP</h2>"])
+                errori += controlla_noleggio(t, rel, ['id="answer"', "<h2>What the official source says</h2>"])  # 20/12/2026: «What to bring» sta nella pagina della patente
             avv = re.findall(r'<p class="avviso avviso-idp" data-avviso-idp>(.*?)</p>', t)
             if G.NOLEGGIO_AUTO and v["esito"] in ("si", "locale"):
                 conti["avvisi_idp"] += 1
@@ -2804,7 +2863,7 @@ def controlla_patenti():
         if prof == 1:  # indice: dopo la tabella di tutti i Paesi
             errori += controlla_noleggio(t, nome, ['id="answer"', "<h2>Every country, every licence</h2>", "</table>"])
         elif prof == 2:  # pagina per patente: dopo la tabella e "dove si ottiene il permesso"
-            errori += controlla_noleggio(t, nome, ['id="answer"', "</table>", "<h2>Where to get an international driving permit</h2>"])
+            errori += controlla_noleggio(t, nome, ['id="answer"', "</table>", '<h2 id="where-to-get">Where to get an international driving permit</h2>'])
         elif prof != 3:
             errori.append(f"{nome}: pagina inattesa nella sezione")
         if G.NOLEGGIO_AUTO and G.MON.link_affiliati(t):
@@ -6560,6 +6619,10 @@ def sotto_cancello():
     indici = {u for u in online if u.endswith("/") and any(v != u and v.startswith(u) for v in online)}
     indici |= {x["a"] for x in _TAGLIO_V["rimosse"].values() if x.get("a")} & online  # 6/12/2026: pagina che tiene le righe di pagine unite
     _CANCELLO["aff_regola"] = {u for u in online if u == "" or u in indici or u.startswith(SENZA_AFF_PREFISSI_V)}
+    # 20/12/2026: più le pagine tenute senza riquadro in attesa di revisione (dati/pubblicita_in_attesa.json, chiave «riquadri»; controlli al punto 33)
+    f_att = SITO.parent / "dati" / "pubblicita_in_attesa.json"
+    _CANCELLO["aff_attesa"] = (json.loads(f_att.read_text(encoding="utf-8")).get("riquadri", {}) if f_att.exists() else {})
+    _CANCELLO["aff_regola"] |= set(_CANCELLO["aff_attesa"]) & online
     _CANCELLO["senza_aff"] = {u for u, x in C["parole_proprie"].items() if x < SOGLIA_AFF_V} | _CANCELLO["aff_regola"]
     return _CANCELLO["sotto"]
 
@@ -6669,6 +6732,39 @@ def controlla_noindex():
     c["con_ads"] = c["senza_aff"] = 0
     Q = qualita_v()
     c["citazioni"], c["simili"] = 0, len(Q["simili"])
+    # 20/12/2026: pagine tenute senza script in attesa di revisione (dati/pubblicita_in_attesa.json): solo pagine in indice che
+    # altrimenti avrebbero lo script, con data d'inizio, data di revisione e motivo; revisione scaduta = avviso
+    f_att = SITO.parent / "dati" / "pubblicita_in_attesa.json"
+    attesa = json.loads(f_att.read_text(encoding="utf-8"))["pagine"] if f_att.exists() else {}
+    c["in_attesa"] = 0
+    for u, x in attesa.items():
+        if not (isinstance(x, dict) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("dal"))) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("rivedere_il")))
+                and x.get("motivo") and x["dal"] <= date.today().isoformat() and x["dal"] < x["rivedere_il"]):
+            errori.append(f"pubblicita_in_attesa.json: {u}: voce senza «dal» (non futura), «rivedere_il» (dopo «dal») o «motivo»")
+        if u not in in_sitemap:
+            errori.append(f"pubblicita_in_attesa.json: {u} non è una pagina in indice (sitemap)")
+        elif u in sotto or u in N["senza_pubblicita"]:
+            errori.append(f"pubblicita_in_attesa.json: {u} è già senza script per un'altra regola: la voce non serve")
+        if isinstance(x, dict) and str(x.get("rivedere_il", "9999")) < date.today().isoformat():
+            AVVISI.append((33, f"pubblicita_in_attesa.json: {u}: revisione scaduta il {x['rivedere_il']} (decidere se ridare lo script e togliere la voce)"))
+    # stesso file, chiave «riquadri»: pagine tenute senza riquadro di affiliazione: in indice, sopra la soglia dei riquadri (altrimenti la voce
+    # non serve), fuori dalla regola fissa, con «dal», «rivedere_il» e motivo; revisione scaduta = avviso
+    regola_fissa = {u for u in _CANCELLO["aff_regola"] if u == "" or u.startswith(SENZA_AFF_PREFISSI_V)}
+    for u, x in _CANCELLO["aff_attesa"].items():
+        if not (isinstance(x, dict) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("dal"))) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(x.get("rivedere_il")))
+                and x.get("motivo") and x["dal"] <= date.today().isoformat() and x["dal"] < x["rivedere_il"]):
+            errori.append(f"pubblicita_in_attesa.json, riquadri: {u}: voce senza «dal» (non futura), «rivedere_il» (dopo «dal») o «motivo»")
+        if u not in in_sitemap:
+            errori.append(f"pubblicita_in_attesa.json, riquadri: {u} non è una pagina in indice (sitemap)")
+        elif max(pj.get(u, 0), qui.get(u, 0)) < SOGLIA_AFF_V or u in regola_fissa or u.endswith("/") and any(v != u and v.startswith(u) for v in in_sitemap):
+            errori.append(f"pubblicita_in_attesa.json, riquadri: {u} è già senza riquadri per un'altra regola: la voce non serve")
+        if G.MON.ha_link_sponsorizzati(leggi(u + "index.html" if u.endswith("/") else u)):
+            errori.append(f"{u}: in dati/pubblicita_in_attesa.json (riquadri) ma con un link di affiliazione")
+        if isinstance(x, dict) and str(x.get("rivedere_il", "9999")) < date.today().isoformat():
+            AVVISI.append((33, f"pubblicita_in_attesa.json, riquadri: {u}: revisione scaduta il {x['rivedere_il']} (decidere se ridare il riquadro e togliere la voce)"))
+    if sorted(C.get("senza_script_in_attesa", [])) != sorted(u for u in attesa if u in in_sitemap and u not in sotto and u not in N["senza_pubblicita"]
+                                                              and u not in C.get("senza_script_per_somiglianza", {})):
+        errori.append("cancello_pubblicita.json: «senza_script_in_attesa» diverso dalle voci di dati/pubblicita_in_attesa.json che servono")
     js = {u: (x["somiglianza"], x["con"]) for u, x in C.get("senza_script_per_somiglianza", {}).items()}
     if set(js) != set(Q["simili"]) or any(abs(js[u][0] - Q["simili"][u][0]) > 0.0011 for u in js):
         errori.append(f"cancello di qualità: pagine troppo simili diverse tra la misura rifatta qui e dati/cancello_pubblicita.json: {sorted(set(js) ^ set(Q['simili']))[:5]}")
@@ -6714,6 +6810,10 @@ def controlla_noindex():
         elif rel in Q["simili"]:
             if ads or segno not in testa:
                 errori.append(f"{rel}: troppo simile a un'altra pagina della sezione, ma con lo script AdSense")
+        elif rel in attesa:
+            c["in_attesa"] += 1
+            if ads or segno not in testa:
+                errori.append(f"{rel}: in dati/pubblicita_in_attesa.json ma con lo script AdSense")
         elif G.MON.adsense_attivo(G.SITO_ID) and (not ads or segno in testa):
             errori.append(f"{rel}: pagina in indice con {pj.get(rel)} parole proprie senza lo script AdSense")
         else:
@@ -6755,6 +6855,8 @@ def controlla_noindex():
     for h in re.findall(r'href="([^"]+)"', blocco.group(1) if blocco else ""):
         if h in sotto:
             errori.append(f"home, «Most used pages»: link a {h}, che ha {sotto[h]} parole proprie (sotto il cancello)")
+        if h in attesa or h in Q["simili"]:  # 20/12/2026: né pagine senza script per somiglianza o in attesa di revisione
+            errori.append(f"home, «Most used pages»: link a {h}, senza script AdSense (somiglianza o dati/pubblicita_in_attesa.json)")
     if in_sitemap != set(pagine) - {"404.html"} - SOTTILI_V:
         errori.append(f"sitemap: {len(in_sitemap)} URL invece delle {c['indice']} pagine in indice: {sorted(in_sitemap ^ (set(pagine) - {'404.html'} - SOTTILI_V))[:5]}")
     errori += controlla_sottili(pagine, in_sitemap, c)
@@ -7285,8 +7387,11 @@ def controlla_indici_9_12():
         conti = {}
         for _, b in righe:
             conti[unescape(b)] = conti.get(unescape(b), 0) + 1
-        if len(righe) != len(G.PAESI_ISO):
-            errori.append(f"{u}: righe della tabella lette {len(righe)}, attese {len(G.PAESI_ISO)}")
+        # 20/12/2026: le righe «Not on the list» stanno solo nella tabella di tutti i servizi (controlla_servizi): qui contano come tali
+        if len(righe) > len(G.PAESI_ISO) or any(unescape(b) == "Not on the list" for _, b in righe):
+            errori.append(f"{u}: righe della tabella lette {len(righe)} (al massimo {len(G.PAESI_ISO)}, nessuna «Not on the list»)")
+        if len(righe) < len(G.PAESI_ISO):
+            conti["Not on the list"] = len(G.PAESI_ISO) - len(righe)
         m = re.search(r"Labels on (\d{1,2} \w+ \d{4}): (.*?)\.(?: The list has not changed| A linked name|$)", guida)
         if not m or m.group(1) != d:
             errori.append(f"{u}: la riga «Labels on» manca o non ha la data di lettura dei dati ({d})")
@@ -7316,7 +7421,7 @@ def controlla_indici_9_12():
                 if not x or rim.get(f"{u}{G.slug_srv(x)}/", {}).get("a") != u:
                     errori.append(f"{u}: la domanda «{q}» non riguarda una pagina unita a questo indice")
                     continue
-                e = etichetta.get(x, "")
+                e = etichetta.get(x, "Not on the list" if S["paesi"].get(x) is None and x not in S.get("extra", {}).get("invio", []) else "")
                 attesa = {"Yes": "Yes.", "Coming soon": "Not yet.", "No service shown": "No.", "By region": "It depends on the region.",
                           "Not on the list": "No, not according to the official list.", "Not listed": "No.", "Not supported": "No.",
                           "Not for holding money": "Not for holding money:"}.get(e)
@@ -8289,13 +8394,112 @@ def G_nome_file_stiva(u):
     return re.sub(r"[^a-zA-Z0-9]+", "_", re.sub(r"^https?://", "", u))[:120] + ".txt"
 
 
+# 20/12/2026 (pagine quasi doppie): somiglianza del testo tra pagine in indice, misurata QUI con codice scritto a parte. Testo dentro <main>
+# (senza script e stili, senza tag), parole separate dagli spazi; quota = 2 × parole in comune (contate con le ripetizioni) / (parole di A +
+# parole di B); coppie confrontate solo se la pagina più corta ha almeno il 60 % delle parole della più lunga. Una pagina sopra SOGLIA_TESTO_V
+# è un errore, salvo un tetto in dati/somiglianza_tetti.json (quota arrotondata per eccesso al centesimo, con il motivo nei dati veri).
+SOGLIA_TESTO_V, RAPPORTO_LUNGHEZZE_V = 0.70, 0.6
+
+
+def _parole_main_v(t):
+    m = re.search(r"<main.*?</main>", t, re.S)
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", m.group(0) if m else t, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", t).split()
+
+
+def controlla_query_faq():
+    """20/12/2026: due FAQ della stessa pagina non hanno mai la stessa ricerca misurata (campo «query»): ogni domanda risponde a una ricerca
+    sua. Si leggono i file scritti a mano (dati/*_manuali.json) e i JSON costruiti accanto: ogni elenco di voci con «query» è l'elenco di
+    FAQ di una pagina; per le pagine India per nazionalità contano anche la ricerca del visto all'arrivo («voa»)."""
+    from collections import Counter
+    errori, c = [], {"elenchi": 0, "file": 0}
+
+    def giro(x, f, dove):
+        if isinstance(x, dict):
+            qq = [y["query"] for y in x.get("faq", []) if isinstance(y, dict) and isinstance(y.get("query"), str)] if isinstance(x.get("faq"), list) else []
+            if qq and isinstance(x.get("voa"), str) and x["voa"] in qq:
+                errori.append(f"{f}: {dove}: la ricerca del visto all'arrivo «{x['voa']}» è anche la ricerca di una FAQ")
+            for k, v in x.items():
+                giro(v, f, f"{dove}/{k}")
+        elif isinstance(x, list):
+            qq = [y["query"] for y in x if isinstance(y, dict) and isinstance(y.get("query"), str)]
+            if qq:
+                c["elenchi"] += 1
+                for q, n in Counter(qq).items():
+                    if n > 1:
+                        domande = [y.get("q") or y.get("categoria") for y in x if isinstance(y, dict) and y.get("query") == q]
+                        errori.append(f"{f}: {dove}: {n} FAQ con la stessa ricerca «{q}»: {domande}")
+            for i, v in enumerate(x):
+                giro(v, f, f"{dove}/{i}")
+    dati = SITO.parent / "dati"
+    for m in sorted(dati.glob("*_manuali.json")):
+        for f in (m, dati / m.name.replace("_manuali.json", ".json")):
+            if f.exists():
+                c["file"] += 1
+                giro(json.loads(f.read_text(encoding="utf-8")), f.name, "")
+    return errori, c
+
+
+def controlla_somiglianza():
+    """Punto 43: nessuna pagina in indice sopra SOGLIA_TESTO_V di parole in comune con un'altra pagina in indice, salvo i tetti scritti in
+    dati/somiglianza_tetti.json; un tetto per una pagina fuori dalla sitemap è un errore."""
+    import math
+    from collections import Counter
+    errori, c = [], {"pagine": 0, "sopra": 0, "tetti": 0, "massimo": 0.0}
+    sm = leggi("sitemap.xml")
+    in_sitemap = sorted(set(re.findall(r"<loc>" + re.escape(G.URL_SITO) + r"/(.*?)</loc>", sm)))
+    T = json.loads((SITO.parent / "dati" / "somiglianza_tetti.json").read_text(encoding="utf-8"))
+    tetti = T.get("tetti", {})
+    c["tetti"] = len(tetti)
+    pg = {}
+    for u in in_sitemap:
+        f = SITO / (u + "index.html" if u == "" or u.endswith("/") else u)
+        if f.exists():
+            w = _parole_main_v(f.read_text(encoding="utf-8"))
+            pg[u] = (Counter(w), len(w))
+    c["pagine"] = len(pg)
+    meglio = {}
+    uu = list(pg)
+    for i, a in enumerate(uu):
+        ca, la = pg[a]
+        for b in uu[i + 1:]:
+            cb, lb = pg[b]
+            if not la or not lb or min(la, lb) < RAPPORTO_LUNGHEZZE_V * max(la, lb):
+                continue
+            q = 2 * sum((ca & cb).values()) / (la + lb)
+            for x, y in ((a, b), (b, a)):
+                if q > meglio.get(x, (0.0, None))[0]:
+                    meglio[x] = (q, y)
+    for u, (q, con) in sorted(meglio.items()):
+        c["massimo"] = max(c["massimo"], q)
+        if q <= SOGLIA_TESTO_V:
+            if u in tetti:
+                AVVISI.append((43, f"somiglianza_tetti.json: {u} è a {q:.3f}, sotto {SOGLIA_TESTO_V}: il tetto si può togliere"))
+            continue
+        c["sopra"] += 1
+        serve = math.ceil(round(q * 100, 6)) / 100
+        x = tetti.get(u)
+        if not isinstance(x, dict) or not isinstance(x.get("tetto"), (int, float)) or not x.get("motivo"):
+            errori.append(f"{u}: {q:.3f} di parole in comune con {con} (sopra {SOGLIA_TESTO_V}) senza tetto con motivo in dati/somiglianza_tetti.json")
+        elif x["tetto"] + 1e-9 < serve:
+            errori.append(f"{u}: {q:.3f} di parole in comune con {con}, sopra il tetto {x['tetto']} (dati/somiglianza_tetti.json)")
+        elif x["tetto"] - q > 0.01 + 1e-9:
+            AVVISI.append((43, f"somiglianza_tetti.json: {u}: tetto {x['tetto']} oltre 0,01 sopra la misura di oggi ({q:.3f}): abbassarlo"))
+    for u, x in tetti.items():
+        if u not in in_sitemap:
+            errori.append(f"somiglianza_tetti.json: tetto per {u}, che non è nella sitemap")
+        elif isinstance(x, dict) and isinstance(x.get("tetto"), (int, float)) and round(x["tetto"], 2) != x["tetto"]:
+            errori.append(f"somiglianza_tetti.json: tetto di {u} non arrotondato al centesimo ({x['tetto']})")
+    return errori, c
+
+
 def main():
     e1 = controlla_casi()
     print(f"1. Casi del passaporto calcolati a mano: {len(CASI)}, {len(e1)} errori")
     e2 = controlla_js(casi_casuali())
     print(f"2. Motore JS contro Python: {len(e2)} differenze (3.000 casi casuali + {len(CASI)} casi a mano)")
     e3, n = controlla_link()
-    print(f"3. Link interni: {n} pagine, {len(e3)} link rotti")
+    print(f"3. Link interni: {n} pagine, {CONTI_LINK['ancore']} ancore (#) controllate, {CONTI_LINK['rotte']} ancore rotte, {len(e3)} errori")
     e4 = controlla_fonti()
     print(f"4. Fonti, date e citazioni nelle pagine: {len(G.PAESI)} paesi, {len(G.AER['aeroporti']) + len(G.AER['nazionali'])} pagine liquidi, EES/ETIAS: {len(e4)} errori")
     e5 = controlla_struttura()
@@ -8487,9 +8691,14 @@ def main():
           f"{c42['faq']} domande (JSON-LD = testo visibile, fonte e data), di cui {c42['unite']} su Paesi con la pagina unita all'indice; passaporti: "
           f"{c42['ancore']} righe con ancora nei 3 indici, {c42['salti']} salti in testa verso pagine unite, {c42.get('citate', 0)} righe ufficiali citate nella colonna «Visa», tutte su visti o ingresso "
           f"e tutte nei dati; biglietti: {c42['settimanali']} pagine con uscita settimanale con la regola in alto e una prossima data non passata: {len(e42)} errori")
+    e43, c43 = controlla_somiglianza()
+    print(f"43. Pagine quasi doppie (20/12): {c43['pagine']} pagine in indice confrontate (testo in <main>, parole in comune), {c43['sopra']} sopra "
+          f"{SOGLIA_TESTO_V} tutte con un tetto in dati/somiglianza_tetti.json ({c43['tetti']} tetti), massimo {c43['massimo']:.3f}: {len(e43)} errori")
+    e44, c44 = controlla_query_faq()
+    print(f"44. FAQ e ricerche (20/12): {c44['elenchi']} elenchi di FAQ in {c44['file']} file di dati, nessuna ricerca usata da due FAQ della stessa pagina: {len(e44)} errori")
     e19, i19 = G.MON.controlla_sito(G.SITO_ID, SITO)  # controllo comune di monetizzazione (monetizzazione.py)
     print("19. " + G.MON.riepilogo(G.SITO_ID, i19, e19))
-    tutti = e1 + e2 + e3 + e4 + e5 + e6 + (e7 if info else []) + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e40 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e42 + e41
+    tutti = e1 + e2 + e3 + e4 + e5 + e6 + (e7 if info else []) + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e40 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e42 + e41 + e43 + e44
     if AVVISI:  # ricalcoli dalle copie salvati saltati (copia mancante, pagina di blocco, raccolta che non ha aggiornato il JSON): non sono errori
         per_punto = {}
         for k, _ in AVVISI:

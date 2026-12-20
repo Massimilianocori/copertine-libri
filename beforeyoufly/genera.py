@@ -187,7 +187,7 @@ SENZA_AFF_REGOLA = []  # pagine a cui ha tolto i riquadri la regola qui sopra (s
 
 
 def senza_aff_per_regola(u, indici):
-    return u == "" or u in indici or u.startswith(SENZA_AFF_PREFISSI)
+    return u == "" or u in indici or u.startswith(SENZA_AFF_PREFISSI) or u in RIQUADRI_IN_ATTESA
 # 3/12/2026 — audit AdSense del 26/11, punti 2, 3 e 6 della lista (sezione 7): altre due regole tolgono lo script AdSense (SOLO lo script:
 # riquadri, titolo, URL, canonical, robots e sitemap restano) da pagine che passano la soglia delle parole proprie. Nessun elenco a mano:
 #  - CITAZIONI (punto 6, Google: «copied content from others without additional commentary»): più del MAX_QUOTA_CITAZIONI delle parole della
@@ -200,6 +200,15 @@ def senza_aff_per_regola(u, indici):
 # dati/cancello_pubblicita.json; verifica.py, punto 33, rifà le due misure con codice scritto a parte.
 MAX_SOMIGLIANZA = 0.6
 SENZA_SCRIPT_SOMIGLIANZA = {}  # percorso -> {"somiglianza": quota, "con": percorso della pagina più simile}
+# 20/12/2026 (pagine quasi doppie): pagine che il taglio del testo ripetuto ha portato sotto MAX_SOMIGLIANZA ma che restano senza script
+# AdSense finché non si rivedono (elenco datato in dati/pubblicita_in_attesa.json: «dal», «rivedere_il», motivo). verifica.py, punto 33.
+_f_attesa = RADICE / "dati" / "pubblicita_in_attesa.json"
+PUBBLICITA_IN_ATTESA = json.loads(_f_attesa.read_text(encoding="utf-8"))["pagine"] if _f_attesa.exists() else {}
+SENZA_SCRIPT_IN_ATTESA = {}  # percorso -> voce di dati/pubblicita_in_attesa.json, solo le pagine che altrimenti avrebbero lo script
+# 20/12/2026: stesso file, chiave «riquadri»: pagine che restano SENZA riquadro di affiliazione anche se oggi passano MIN_PROPRIE_AFFILIATI
+# perché la misura è salita senza che il loro testo cambiasse (i gruppi comuni si contano sulla sezione: se un'altra pagina perde una frase,
+# la stessa frase qui diventa «propria»). Il riquadro si toglie in cancello_pubblicita() come per la regola fissa (SENZA_AFF_REGOLA).
+RIQUADRI_IN_ATTESA = json.loads(_f_attesa.read_text(encoding="utf-8")).get("riquadri", {}) if _f_attesa.exists() else {}
 MAX_RIQUADRI_AFF = 1  # 3/12/2026, punto 5 dell'audit: un solo riquadro di affiliazione per pagina (resta il primo: noleggio, visite guidate)
 PAROLE_PROPRIE = {}  # percorso -> parole proprie (tutte le pagine; riempito da cancello_pubblicita())
 SOTTO_CANCELLO = {}  # percorso -> parole proprie, pagine in indice a cui il cancello ha tolto lo script
@@ -272,7 +281,10 @@ def cancello_qualita():
                 meglio = (comuni / (len(a) + len(gruppi[t]) - comuni), t)
         if meglio[0] >= MAX_SOMIGLIANZA:
             SENZA_SCRIPT_SOMIGLIANZA[u] = {"somiglianza": round(meglio[0], 3), "con": meglio[1]}
-    for u in SENZA_SCRIPT_SOMIGLIANZA:
+    for u, x in PUBBLICITA_IN_ATTESA.items():
+        if u in URLS and u not in SOTTO_CANCELLO and u not in SENZA_SCRIPT_SOMIGLIANZA and u not in NOINDEX["senza_pubblicita"]:
+            SENZA_SCRIPT_IN_ATTESA[u] = x
+    for u in list(SENZA_SCRIPT_SOMIGLIANZA) + list(SENZA_SCRIPT_IN_ATTESA):
         if ADSENSE_HEAD:
             h = pagine[u]
             assert h.count(ADSENSE_HEAD) == 1, u
@@ -283,19 +295,21 @@ def cancello_qualita():
             raise SystemExit(f"{u}: più di {MAX_RIQUADRI_AFF} riquadro di affiliazione nella pagina (audit AdSense, punto 5)")
     f = DATI / "cancello_pubblicita.json"
     C = json.loads(f.read_text(encoding="utf-8"))
-    senza = set(SOTTO_CANCELLO) | set(SENZA_SCRIPT_SOMIGLIANZA)
+    senza = set(SOTTO_CANCELLO) | set(SENZA_SCRIPT_SOMIGLIANZA) | set(SENZA_SCRIPT_IN_ATTESA)
     con_aff = sorted(u for u, h in pagine.items() if MON.ha_link_sponsorizzati(h))
     C.update({"pagine_in_indice": len(URLS),
               "con_script": sum(1 for u in URLS if u not in senza and u not in NOINDEX["senza_pubblicita"]),
               "soglia_somiglianza": MAX_SOMIGLIANZA,
               "senza_script_per_somiglianza": dict(sorted(SENZA_SCRIPT_SOMIGLIANZA.items())),
+              "senza_script_in_attesa": sorted(SENZA_SCRIPT_IN_ATTESA),
               "con_affiliazioni": len(con_aff), "quota_con_affiliazioni": round(len(con_aff) / max(len(URLS), 1), 3)})
     pagine_c = C.pop("pagine")
     C["pagine"] = pagine_c  # l'elenco lungo resta in fondo
     f.write_text(json.dumps(C, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
     fam = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(Counter(u.split("/")[0] for u in d).items()))  # noqa: E731
     print(f"Cancello di qualità: script AdSense tolto anche da {len(SENZA_SCRIPT_SOMIGLIANZA)} pagine simili per almeno il "
-          f"{int(MAX_SOMIGLIANZA * 100)} % a un'altra della sezione ({fam(SENZA_SCRIPT_SOMIGLIANZA)}); restano con lo script {C['con_script']} pagine su "
+          f"{int(MAX_SOMIGLIANZA * 100)} % a un'altra della sezione ({fam(SENZA_SCRIPT_SOMIGLIANZA)}) e da {len(SENZA_SCRIPT_IN_ATTESA)} in attesa "
+          f"(dati/pubblicita_in_attesa.json: {', '.join(SENZA_SCRIPT_IN_ATTESA) or 'nessuna'}); restano con lo script {C['con_script']} pagine su "
           f"{len(URLS)} in indice; link di affiliazione su {len(con_aff)} pagine ({len(con_aff) * 100 // max(len(URLS), 1)} %)")
 
 
@@ -2731,8 +2745,9 @@ def cit_html(frasi):
     return '<blockquote class="cit">' + "".join(f"<p>{escape(f)}</p>" for f in frasi) + "</blockquote>"
 
 
-def fonte_liq(A):
-    lett = "" if A["lettura"] == "diretta" else " (the site blocks simple automated requests or needs JavaScript, so we read it in a browser)"
+def fonte_liq(A, breve=False):
+    """breve (20/12/2026): senza la nota sulla lettura nel browser, che la pagina dice già nel riquadro della risposta."""
+    lett = "" if A["lettura"] == "diretta" or breve else " (the site blocks simple automated requests or needs JavaScript, so we read it in a browser)"
     return (f'<p class="fonte">Official source: <a href="{escape(A["url"])}" rel="noopener">{escape(A["titolo_fonte"])}</a> · checked on '
             f'{data_lunga(A["controllato_il"])}{lett}</p>')
 
@@ -2997,8 +3012,9 @@ def faq_liquidi(A, nazionale=False):
         elif chiave == "2026":
             testo = (f"As of {data_lunga(A['controllato_il'])}, the official page says: {frase_risposta(A)} Rules can change at short notice and the "
                      f"airport's page is our only source, so check it again before you fly.")
+            # 20/12/2026 (pagine quasi doppie): la regola UE di Your Europe, uguale in ogni pagina UE, sta nell'indice (#every-airport e contesto)
             blocchi = [(prefisso_contesto(C), [x for x in C["citazioni"] if "depend on the airport" in x or "up to 2 litres" in x])] if C and ctx == "uk" else \
-                      ([(prefisso_contesto(C), list(C["citazioni"]))] if C else [])
+                      ([(prefisso_contesto(C), list(C["citazioni"]))] if C and ctx != "eu" else [])
             voci[chiave] = (q, testo, blocchi)
         else:
             def tema(gg, fuori=None):
@@ -3050,8 +3066,8 @@ def html_faq(A, faq):
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": testo_faq(intro, blocchi)}} for q, intro, blocchi in faq]}
     return (f'<section class="faq"><h2>Questions about liquids at {escape(A["nome"])}: 100ml rule, bags, scanners, baby food, duty-free</h2>'
-            f'<p class="small">Quotations are word for word from the official pages named; the plain-text answers are ours and come only from the rule '
-            f'and summary shown at the top of this page. Where the passages we quote do not say, we say so.</p>{h}{fonte_liq(A)}</section>'), [ld]
+            f'<p class="small">Quotes are word for word; our plain answers come only from them (<a href="../../how-we-check/">how we check</a>).</p>'
+            f'{h}{fonte_liq(A, breve=True)}</section>'), [ld]
 
 
 # Riquadri di guadagno sulle pagine liquidi degli aeroporti di vacanza (5/11/2026), sempre DOPO la regola ufficiale e le eccezioni:
@@ -3136,10 +3152,10 @@ def pagina_aeroporto(A, nazionale=False):
 {fonte_liq(A)}
 </div>
 </section>
-{AVVISO_LIQ}
+<p class="avviso"><strong>Rules can differ by terminal, checkpoint or lane and can change at short notice:</strong> <a href="{rel}liquids/#every-airport">check before you pack, including the airport you fly home from</a>.</p>
 <h2>100ml rule at {escape(A['nome'])}: what the official page says</h2>
 {cit_html(A['citazioni'])}
-{fonte_liq(A)}
+{fonte_liq(A, breve=True)}
 {fonte2}
 {nota}
 {eccezioni}
@@ -3148,12 +3164,7 @@ def pagina_aeroporto(A, nazionale=False):
 {AD}
 {faq_html}
 {link_simili}
-<h2>Flying back?</h2>
-<p>The UK government's advice is to check the rules “at the airport you’re flying from” and “at any other airports you’ll be travelling through, including your return journey” (<a href="https://www.gov.uk/hand-luggage-restrictions/liquids" rel="noopener">GOV.UK, hand luggage restrictions</a>). See the <a href="{rel}liquids/">liquids rules at {len(AER['aeroporti'])} airports</a>{'' if nazionale else f', the <a href="{rel}liquids/us-airports-tsa/">US (TSA) rule</a> and the {_link_catsa(rel)}'}.</p>
-<h2>Cabin bag size for your airline</h2>
-<p>How big can your hand luggage be? See the <a href="{rel}cabin-bags/">cabin bag size by airline</a> ({len(COMPAGNIE)} airlines, from their official pages) or <a href="{rel}cabin-bags/does-my-bag-fit/">check if your bag fits</a>.</p>
-<h2>Medicines, baby food and duty-free</h2>
-<p>Exemptions are set out on the official page linked above. For UK airports, GOV.UK lists them on its <a href="https://www.gov.uk/hand-luggage-restrictions/liquids" rel="noopener">hand luggage restrictions page</a>; for EU airports, see <a href="https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_en.htm" rel="noopener">Your Europe</a>.</p>
+<p>Flying back, medicines and baby food: <a href="{rel}liquids/#every-airport">what applies at every airport</a>{'' if nazionale else ', with the US (TSA) and Canada (CATSA) rules'}. Cabin bags: <a href="{rel}cabin-bags/">size by airline</a> ({len(COMPAGNIE)} airlines) or <a href="{rel}cabin-bags/does-my-bag-fit/">check if your bag fits</a>.</p>
 <p class="small">Spotted a change? <a href="{rel}contact/?ref=liq-{A['slug']}">Tell us</a>.</p>
 <p><a href="{rel}liquids/">All airports</a> · <a href="{rel}passport-validity/">Passport validity and visa rules</a> · <a href="{rel}ees-etias/">EES and ETIAS status</a></p>"""
     pagina(f"liquids/{A['slug']}/", scegli(titoli_liquidi(A, nazionale), LIMITE_TITOLO), scegli(descrizioni_liquidi(A, nazionale), LIMITE_DESCRIZIONE), corpo,
@@ -3175,6 +3186,18 @@ def periodo_liq():
         f += (f" {len(vecchi)} {'row is' if len(vecchi) == 1 else 'rows are'} older than {GIORNI_DATO_FRESCO} days because we could not re-read "
               f"the official page ({', '.join(A['nome'] for A in vecchi)}): they show the rule as it was on that date and say so.")
     return M_INIZIO + escape(f) + M_FINE
+
+
+def per_ogni_aeroporto_liq(rel):
+    """20/12/2026 (pagine quasi doppie): i paragrafi uguali in ogni pagina aeroporto («Flying back?», medicine e cibo per bambini) stanno
+    una volta qui, nell'indice; le pagine aeroporto hanno una riga con il link a #every-airport."""
+    return (f'<h2 id="every-airport">For every airport: flying back, medicines and baby food</h2>'
+            f'<p>The UK government\'s advice is to check the rules “at the airport you’re flying from” and “at any other airports you’ll be travelling through, '
+            f'including your return journey” (<a href="https://www.gov.uk/hand-luggage-restrictions/liquids" rel="noopener">GOV.UK, hand luggage restrictions</a>). '
+            f'Outside Europe: the <a href="{rel}liquids/us-airports-tsa/">US (TSA) rule</a> and the {_link_catsa(rel)}.</p>'
+            f'<p>Medicines, baby food and duty-free: exemptions are set out on each airport\'s official page, linked from its row above. For UK airports, GOV.UK '
+            f'lists them on its <a href="https://www.gov.uk/hand-luggage-restrictions/liquids" rel="noopener">hand luggage restrictions page</a>; for EU airports, see '
+            f'<a href="https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_en.htm" rel="noopener">Your Europe</a>.</p>')
 
 
 def indice_liquidi():
@@ -3210,6 +3233,7 @@ def indice_liquidi():
 <h2>Airports not included (yet)</h2>
 <p>We only publish an airport when we can read its official page and the rule on it is clear. Not included (each line gives the date we last tried):</p>
 <ul>{esclusi}</ul>
+{per_ogni_aeroporto_liq(rel)}
 <p class="small">{periodo_liq()} Spotted a change? <a href="{rel}contact/?ref=liquids">Tell us</a>.</p>
 <p>Packing hand luggage? See the <a href="{rel}cabin-bags/">cabin bag size by airline</a>.</p>"""
     pagina("liquids/", f"Airport Liquid Rules {ANNO}: 100 ml or 2 Litres? ({len(AER['aeroporti'])} Airports)",
@@ -4258,7 +4282,8 @@ def indice_bagagli():
 APP_JS_FILTRO = r"""
 (function(){var inp=document.querySelector('[data-filtro-multi]');if(!inp)return;
   inp.addEventListener('input',function(){var v=inp.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-    document.querySelectorAll('tr[data-voce]').forEach(function(a){var t=a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');a.hidden=!!v&&t.indexOf(v)<0;});});})();
+    var n=0;document.querySelectorAll('tr[data-voce]').forEach(function(a){var t=a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');a.hidden=!!v&&t.indexOf(v)<0;if(!a.hidden)n++;});
+    var e=document.querySelector('[data-filtro-vuoto]');if(e)e.hidden=!(v&&!n);});})();
 """
 
 
@@ -4599,11 +4624,19 @@ def url_srv(S, c=None):
     return f"{SRV_BASE}/{S['slug']}/" + (f"{slug_srv(c)}/" if c else "")
 
 
-def link_srv(S, c, rel):
-    """Link alla pagina servizio × Paese se esiste, altrimenti alla riga della tabella del servizio."""
+SRV_ANCORA_TUTTI = "every-country"  # 20/12/2026: ancora della tabella di tutti i Paesi e servizi nell'indice available-in/ (righe: id = codice ISO)
+TUTTI_SRV = f'<a href="../#{SRV_ANCORA_TUTTI}">table of every country and service</a>'  # dalle pagine di servizio (available-in/<servizio>/)
+
+
+def link_srv(S, c, rel, nell_indice=False):
+    """Link alla pagina servizio × Paese se esiste, altrimenti alla riga della tabella del servizio se la riga c'è (tabella_srv);
+    altrimenti (20/12/2026: le righe «Not on the list» non stanno più nella tabella del servizio) alla riga del Paese nella tabella di
+    tutti i servizi dell'indice, o None se il link partirebbe proprio da quella riga (nell_indice)."""
     if c in pagine_srv(S):
         return f"{rel}{url_srv(S, c)}"
-    return f"{rel}{url_srv(S)}#{c.lower()}"
+    if c in tabella_srv(S):
+        return f"{rel}{url_srv(S)}#{c.lower()}"
+    return None if nell_indice else f"{rel}{SRV_BASE}/#{c.lower()}"
 
 
 def fonte_srv(S):
@@ -5010,9 +5043,9 @@ def riassunto_srv(S):
         h = ""
         if fuori:
             h += ('<h2 id="not-on-the-list">Countries and territories that are not on Spotify\'s list</h2>'
-                  f'<p>Spotify\'s page names {len(con)} of the {len(tutti)} countries and territories in our table. The other {len(fuori)} are not named on it: '
+                  f'<p>Spotify\'s page names {len(con)} of the {len(tutti)} countries and territories in our {TUTTI_SRV}. The other {len(fuori)} are not named on it: '
                   f'{escape(_elenco_e([nome_srv(c) for c in fuori]))}. The page gives no reason for any of them, '
-                  f'so we give none ({escape(T["fonte"])}, checked on {d}).</p>')
+                  f'so we give none ({escape(T["fonte"])}, checked on {d}); {fuori_srv(S, fuori)}.</p>')
         regioni = (S.get("extra") or {}).get("regioni") or []
         if regioni:
             h += ('<h2 id="regions">Places on Spotify\'s list that are not countries</h2>'
@@ -5038,7 +5071,7 @@ def riassunto_srv(S):
                 return f"{nome_srv(c)}: Apple lists no Apple TV app there"
             return f"{nome_srv(c)}: Apple lists the Apple TV app" + (f" with “{v['nota']}”" if v.get("nota") else "") + ", without the subscription"
         h = ('<h2 id="listed-without">Countries on Apple\'s page without the Apple TV subscription</h2>'
-             f'<p>Apple\'s page has an entry for {len(con) + len(senza)} of the {len(tutti)} countries and territories in our table. In each entry Apple '
+             f'<p>Apple\'s page has an entry for {len(con) + len(senza)} of the {len(tutti)} countries and territories in our {TUTTI_SRV}. In each entry Apple '
              f'lists the services available there; we answer “Yes” only when the entry shows “Apple TV subscription” under “Apple TV app”. That is so '
              f'in {len(con)} entries. In the other {len(senza)} it is not ({escape(T["fonte"])}, checked on {d}):</p>'
              '<ul>' + "".join(f"<li>{escape(voce_tv(c))}</li>" for c in senza) + '</ul>')
@@ -5051,7 +5084,7 @@ def riassunto_srv(S):
                       f'{escape(_elenco_e([nome_srv(c) for c in solo_musica]))}.'
                       + (f' In {escape(_elenco_e([nome_srv(c) for c in senza_due]))} it lists neither Apple Music nor the Apple TV subscription.' if senza_due else "")
                       + '</p>')
-        h += (f'<p>The remaining {len(fuori)} countries and territories in our table have no entry on Apple\'s page: they show as “Not listed” in the table below.</p>')
+        h += (f'<p>The remaining {len(fuori)} countries and territories have no entry on Apple\'s page, so they are “Not on the list”; {fuori_srv(S, fuori)}.</p>')
         if "apple_media_varia" in SRV["frasi"]:
             h += ('<h2 id="what-the-page-covers">What Apple\'s page covers</h2>'
                   '<p>The page is about what you can buy, download or subscribe to in each country or region. In Apple\'s words:</p>'
@@ -5062,11 +5095,11 @@ def riassunto_srv(S):
         con = [c for c in tutti if stato_srv(S, c)[0] == "si"]
         note = [(c, S["paesi"][c]) for c in tutti if c in S["paesi"] and S["paesi"][c].get("nota")]
         h = ('<h2 id="notes">Entries with a note, and countries that are not on the list</h2>'
-             f'<p>YouTube\'s list has an entry for {len(S["paesi"])} of the {len(tutti)} countries and territories in our table.'
+             f'<p>YouTube\'s list has an entry for {len(S["paesi"])} of the {len(tutti)} countries and territories in our {TUTTI_SRV}.'
              + (" " + " ".join(f'{escape(frase_srv(c, True))} is on it with the words “{escape(v["nota"])}”'
                                + (", so we do not count it as available." if v["stato"] != "si" else ", and we count it as available.") for c, v in note) if note else "")
              + f' That leaves {len(con)} places where the list shows Premium memberships as available, and {len(fuori)} that the page does not name '
-             f'({escape(T["fonte"])}, checked on {d}).</p>')
+             f'({escape(T["fonte"])}, checked on {d}); {fuori_srv(S, fuori)}.</p>')
         ultima = max(x["letto_il"] for x in SERVIZI_SRV)
         if S["letto_il"] < ultima:
             h += (f'<p>We last read YouTube\'s page on {d}. Our later tries did not get the page (YouTube answered our program with a check for automated traffic), so the list and the sentences quoted here are '
@@ -5077,8 +5110,8 @@ def riassunto_srv(S):
                   f'{cit_srv(viaggio)}'
                   '<p>Read together: the membership belongs to the country where you signed up; in a country that is not on the list the benefits stop; '
                   'videos downloaded before the trip stay available offline for 30 days; and after more than 30 days abroad, or after a move, YouTube '
-                  'says it may act on the subscription, for example by cancelling it. So for a short trip to a country in the table below with “Not on the list”, '
-                  'download before you leave.</p>')
+                  'says it may act on the subscription, for example by cancelling it. So for a short trip to a country that is “Not on the list” '
+                  f'(see the {TUTTI_SRV}), download before you leave.</p>')
         return h
     if S["slug"] == "bolt":
         posti = {c: len(S["paesi"][c].get("citta") or []) for c in tutti if stato_srv(S, c)[0] == "si"}
@@ -5118,6 +5151,16 @@ def unite_srv(S):
     return [c for _, _, c in sorted(trovati)[:N_FAQ_UNITE_SRV]]
 
 
+def fuori_srv(S, fuori):
+    """20/12/2026: dove stanno le righe «Not on the list» (Paesi che la fonte non nomina): solo nella tabella di tutti i servizi
+    dell'indice, salvo le righe d'arrivo che restano anche nella tabella del servizio (tabella_srv). Frase vera per la pagina del servizio."""
+    qui = [c for c in fuori if c in tabella_srv(S)]
+    tutti = f'<a href="../#{SRV_ANCORA_TUTTI}">table of every country and service</a>'
+    if not qui:
+        return f"their rows are only in the {tutti}"
+    return (f"{len(qui)} of them ({escape(_elenco_e([nome_srv(c) for c in qui]))}) also have a row in the table below; all {len(fuori)} are in the {tutti}")
+
+
 def etichette_srv(S):
     """Quante righe della tabella hanno ogni etichetta breve, dalla più frequente: «“Yes” 102, “Not on the list” 148»."""
     from collections import Counter
@@ -5140,21 +5183,21 @@ def guida_srv(S):
     if sl == "apple-pay":
         titolo = "Before you travel: what Apple's list answers"
         punti.append(f"It answers one question: in which countries do banks and card issuers let you add a card to Apple Pay? On {d} Apple's page named "
-                     f"{len(con)} of the {tot} countries and territories in our table.")
+                     f"{len(con)} of the {tot} countries and territories in our {TUTTI_SRV}.")
         if "apple_pay_accettato" in F and "apple_pay_cash" in F:
             punti.append('It is not a list of places where you can pay. If your card is already in Apple Wallet, what counts on a trip is your own bank, not the '
                          'row of the country you visit: ask the bank before you leave. Apple\'s sentence on where Apple Pay is accepted is '
                          '<a href="#what-the-list-covers">quoted further down</a>, with its sentence on sending money to other people, which is narrower.')
-        punti.append(f"“Not on the list” ({len(fuori)} rows) means Apple's page does not name the country. The page gives no reason, and we do not read it as a ban.")
+        punti.append(f"“Not on the list” ({len(fuori)} countries and territories) means Apple's page does not name the country. The page gives no reason, and we do not read it as a ban; {fuori_srv(S, fuori)}.")
     elif sl == "apple-music":
         titolo = "Before you travel: what Apple's page answers about Apple Music"
         punti.append(f"It answers one question: for which countries and regions does Apple's page show Apple Music among the services offered there? "
-                     f"On {d} that was true for {len(con)} of the {tot} countries and territories in our table.")
+                     f"On {d} that was true for {len(con)} of the {tot} countries and territories in our {TUTTI_SRV}.")
         if no:
             punti.append(f"“{escape(breve_srv(S, no[0]))}” ({len(no)} rows) is not the same as “Not on the list”: Apple's page does name {nomi(no)}, "
                          "but shows no Apple Music under that name.")
-        punti.append(f"“Not on the list” ({len(fuori)} rows) means Apple's page does not name the country or region at all. The page gives no reason, "
-                     "and we do not read it as a ban.")
+        punti.append(f"“Not on the list” ({len(fuori)} countries and territories) means Apple's page does not name the country or region at all. The page gives no reason, "
+                     f"and we do not read it as a ban; {fuori_srv(S, fuori)}.")
         if "apple_media_varia" in F:
             punti.append(f"About what you can do in each place, the same page adds a caution: “{escape(F['apple_media_varia']['frase'])}” It does not say "
                          "what happens to a subscription you already have when you travel somewhere that is not on it, so we cannot answer that from "
@@ -5172,11 +5215,11 @@ def guida_srv(S):
     elif sl == "uber":
         titolo = "Before you travel: what Uber's cities page answers"
         punti.append(f"Uber's page is a list of cities, not of countries. On {d} it named cities in {len(con)} of the {tot} countries and territories "
-                     "in our table: a “Yes” here means that at least one city of that country is on the page, not that Uber covers the whole country.")
+                     f"in our {TUTTI_SRV}: a “Yes” here means that at least one city of that country is on the page, not that Uber covers the whole country.")
         punti.append("We keep the country, not the city names. To know whether the town or the airport you are going to is covered, open Uber's page "
                      "and look for that city.")
-        punti.append(f"“Not on the list” ({len(fuori)} rows) means that no city of that country is on Uber's page. The page gives no reason, and we do "
-                     "not read it as a ban.")
+        punti.append(f"“Not on the list” ({len(fuori)} countries and territories) means that no city of that country is on Uber's page. The page gives no reason, and we do "
+                     f"not read it as a ban; {fuori_srv(S, fuori)}.")
         if "uber_lista" in F:
             punti.append(f"The only total we quote is Uber's own: “{escape(F['uber_lista']['frase'])}” The page gives no number "
                          "for each country, and we do not count the cities ourselves.")
@@ -5191,13 +5234,13 @@ def guida_srv(S):
                          + f'. The <a href="../bolt/">Bolt table</a> has them all.')
     elif sl == "spotify":
         titolo = "Before you travel: what Spotify's list answers"
-        punti.append(f"The list is about signing up. On {d} Spotify's page named {len(con)} of the {tot} countries and territories in our table as places "
+        punti.append(f"The list is about signing up. On {d} Spotify's page named {len(con)} of the {tot} countries and territories in our {TUTTI_SRV} as places "
                      "where you can open an account.")
         if "spotify_paese" in F and "spotify_trasloco" in F:
             punti.append('It does not say where an account you already have will play on a trip. Spotify writes about that on another page: the two sentences '
                          'we quote <a href="#sign-up-or-travel">further down</a> tie an account to the country where it was opened, and give no number of days abroad.')
         if fuori:
-            punti.append(f'{len(fuori)} rows say “Not on the list”; their names are <a href="#not-on-the-list">listed below</a>. Spotify gives no reason for '
+            punti.append(f'{len(fuori)} countries and territories are “Not on the list”; their names are <a href="#not-on-the-list">listed below</a>. Spotify gives no reason for '
                          'any of them, so a missing name is not proof of a ban.')
     elif sl == "apple-tv":
         titolo = "What “Yes” means here, and what the page says about trips"
@@ -5205,7 +5248,7 @@ def guida_srv(S):
                      f"in {len(con)} entries.")
         if no:
             punti.append(f'“Not listed” ({len(no)} rows): Apple\'s page has an entry for the country, but no Apple TV subscription in it; the '
-                         f'<a href="#listed-without">{len(no)} names are below</a>. “Not on the list” ({len(fuori)} rows): Apple\'s page has no entry for the country at all.')
+                         f'<a href="#listed-without">{len(no)} names are below</a>. “Not on the list” ({len(fuori)} countries and territories): Apple\'s page has no entry for the country at all; {fuori_srv(S, fuori)}.')
         punti.append("Looking for Apple TV+? Apple now calls its streaming service the Apple TV subscription, so this is the list to read.")
         if "apple_media_varia" in F:
             punti.append('For a trip: the page is about what you can buy, download or subscribe to in each country. It does not mention travelling, so it does '
@@ -5238,12 +5281,12 @@ def guida_srv(S):
             punti.append(f'On {d} the list had {len(con)} countries and regions: {len(con) - sum(v for _, v in con_nota)} have no label, {_elenco_e(voci)} '
                          f'(<a href="#labels">names below</a>). {escape(STRIPE_ETICHETTE)}.')
         if "stripe_fuori" in F and "stripe_fuori_titolo" in F:
-            punti.append(f'“Not on the list” ({len(fuori)} rows) means Stripe\'s page does not name the country. What the same page tells businesses '
+            punti.append(f'“Not on the list” ({len(fuori)} countries and territories) means Stripe\'s page does not name the country ({fuori_srv(S, fuori)}). What the same page tells businesses '
                          'there is <a href="#not-on-the-list">quoted below</a>; read its last words about payments.')
     else:  # wise
         titolo = "Before you travel: what Wise's list answers"
         punti.append(f"The list is about where you live, not where you travel: it names the places whose residents can hold money in a Wise account. "
-                     f"On {d}, {len(con)} of the {tot} rows in our table said “Yes”.")
+                     f"On {d}, {len(con)} of the {tot} countries and territories in our {TUTTI_SRV} were “Yes”.")
         cond = [c for c in con if S["paesi"][c].get("nota")]
         if cond:
             punti.append(f"{len(cond)} of the “Yes” rows carry a condition from Wise, shown in the last column: {nomi(cond)}. Read it before you count on the account.")
@@ -5258,8 +5301,15 @@ def guida_srv(S):
             punti.append(f"“Not for holding money” ({len(solo)} rows): the country is not on this list, but it is on Wise's list of countries you can send money to.")
     cambio = (f" The list has not changed since our first check, on {data_lunga(S['cambiato_il'])}." if S["cambiato_il"] != S["letto_il"] else "")
     pagine = pagine_srv(S)
-    punti.append(f"Reading the table: one row for each of {tot} countries and territories, with our short label and, in the last column, the official "
-                 f"wording where the source adds something. Labels on {d}: {escape(etichette_srv(S))}.{cambio}"
+    tab = tabella_srv(S)
+    nominati = [c for c in tab if c in S["paesi"] or solo_invio_wise(S, c)]
+    extra = [c for c in tab if c not in nominati]
+    punti.append((f"Reading the table below: one row for each of {tot} countries and territories" if len(tab) == tot else
+                  f"Reading the table below: {len(tab)} rows, one for each of the {len(nominati)} countries and territories the official list names"
+                  + (f", plus {len(extra)} marked “Not on the list” ({escape(_elenco_e([nome_srv(c) for c in extra]))})" if extra else ""))
+                 + f". Each row has our short label and, in the last column, the official wording where the source adds something."
+                 + ("" if len(tab) == tot else f" The {tot - len(nominati) - len(extra)} other countries and territories, all “Not on the list”, have their row only in the {TUTTI_SRV}.")
+                 + ("" if len(tab) == tot else f" The counts below cover all {tot}.") + f" Labels on {d}: {escape(etichette_srv(S))}.{cambio}"
                  + (" A linked name has its own page; for every other country the row is the whole answer." if pagine else ""))
     return f'<h2 id="in-short">{escape(titolo)}</h2><ul class="punti">' + "".join(f"<li>{x}</li>" for x in punti) + "</ul>"
 
@@ -5335,6 +5385,22 @@ def titoli_srv_servizio(S):
             f"{S['nome']} Countries ({ANNO})"]
 
 
+_TABELLA_SRV = {}
+
+
+def tabella_srv(S):
+    """Paesi con una riga nella tabella della pagina del servizio (20/12/2026): quelli che la fonte nomina (o Wise «send to»), più gli arrivi
+    (ancore dei 301 di dati/taglio.json, griglia dei più cercati, pagine Paese). Ordine della tabella."""
+    if S["slug"] in _TABELLA_SRV:
+        return _TABELLA_SRV[S["slug"]]
+    arrivi = {x["ancora"].upper() for u, x in RIMOSSE.items() if x.get("a") == url_srv(S) and x.get("ancora")}
+    arrivi |= set(pagine_srv(S))
+    if S["slug"] in SRV_DOMANDA_PER_PAESE:
+        arrivi |= set(cercate_srv(S))
+    _TABELLA_SRV[S["slug"]] = [c for c in sorted(PAESI_ISO, key=ordine_srv) if c in S["paesi"] or solo_invio_wise(S, c) or c in arrivi]
+    return _TABELLA_SRV[S["slug"]]
+
+
 def pagina_srv_servizio(S):
     rel = "../../"
     n = S["nome"]
@@ -5371,10 +5437,15 @@ def pagina_srv_servizio(S):
         if S["slug"] == "google-wallet":
             x.append("tap to pay " + ("available" if v.get("tocco") else "not available") + "; website " + ("available" if v.get("sito") else "not available"))
         return escape("; ".join(x)) or "–"
+    # 20/12/2026 (pagine quasi doppie): le righe «Not on the list» (Paese che la pagina ufficiale non nomina: stessa riga vuota in ogni
+    # servizio) non si ripetono più in ogni pagina di servizio: stanno una volta nella tabella di tutti i servizi dell'indice available-in/.
+    # Restano le righe dei Paesi che la fonte nomina e quelle che servono da arrivo (ancore dei 301 del taglio, griglia, pagine Paese).
+    righe_srv = tabella_srv(S)
     righe = "".join(f'<tr data-voce id="{c.lower()}"><td data-l="Country or region">' +
                     (f'<a href="{rel}{url_srv(S, c)}">{escape(nome_srv(c))}</a>' if c in pagine else escape(nome_srv(c))) + alias_srv(c) +
                     f'</td><td data-l="{escape(n)}">{badge_srv(S, c)}</td><td data-l="Official wording">{nota(c)}</td></tr>'
-                    for c in sorted(PAESI_ISO, key=ordine_srv))
+                    for c in righe_srv)
+    fuori_tab = [c for c in PAESI_ISO if c not in righe_srv]
     c_lista, _ = CIT_SRV[S["slug"]]
     if S["slug"] == "starlink":
         spiega = (f'<p>On the official map, “Available” means, in Starlink\'s words: “{STARLINK_LEGENDA["si"]}” “Coming soon” means: '
@@ -5412,7 +5483,8 @@ def pagina_srv_servizio(S):
 {spiega}
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a country, e.g. India" data-filtro-multi aria-label="Search countries"></div>
 <div class="tab tab-b tab-srv"><table><caption class="sr">{escape(n)}: availability by country, from the official list checked on {d}</caption><thead><tr><th>Country or region</th><th>{escape(n)}</th><th>Official wording</th></tr></thead><tbody>{righe}</tbody></table></div>{box_wise_srv(S)}
-<p class="small">{len(PAESI_ISO)} countries and territories (ISO 3166-1 codes, plus Kosovo). Spotted a change? <a href="{rel}contact/?ref=available-in">Tell us</a>.</p>{faq_h}
+{f'<p class="small" data-filtro-vuoto hidden>No row matches. If the name is spelled right, {escape(n)}' + "'s page does not name it: the " + f'<a href="{rel}{SRV_BASE}/#{SRV_ANCORA_TUTTI}">table of every country and service</a> has a row for it.</p>' if fuori_tab else ""}
+<p class="small">{len(righe_srv)} of our {len(PAESI_ISO)} countries and territories (ISO 3166-1 codes, plus Kosovo) have a row here{f"; the other {len(fuori_tab)} are “Not on the list”, each with its row in the <a href='{rel}{SRV_BASE}/#{SRV_ANCORA_TUTTI}'>table of every country and service</a>" if fuori_tab else ""}. Spotted a change? <a href="{rel}contact/?ref=available-in">Tell us</a>.</p>{faq_h}
 <p><a href="{rel}{SRV_BASE}/">All services by country</a></p>"""
     desc = [f"Where is {n} available? {prima}", f"Where is {n} available? {len(con)} countries on the official list, checked on {d}. Every country, yes or no."]
     pagina(url_srv(S), scegli(titoli_srv_servizio(S), LIMITE_TITOLO), scegli(desc, LIMITE_DESCRIZIONE), corpo,
@@ -5432,8 +5504,11 @@ def indice_srv():
                     f'<td data-l="Countries on the list">{sum(1 for c in PAESI_ISO if stato_srv(S, c)[0] == "si")}</td>'
                     f'<td data-l="Official source"><a href="{escape(S["pagina"])}" rel="noopener">{escape(S["titolo_fonte"])}</a></td>'
                     f'<td data-l="Checked">{data_controllo_srv(S)}</td></tr>' for S in SERVIZI_SRV)
-    righe = "".join(f'<tr data-voce><td data-l="Country or region"><strong>{escape(nome_srv(c))}</strong>{alias_srv(c)}</td>' +
-                    "".join(f'<td data-l="{escape(S["nome"])}"><a class="a-badge" href="{link_srv(S, c, rel)}">{badge_srv(S, c, False)}</a></td>' for S in SERVIZI_SRV) + "</tr>"
+    def cella(S, c):
+        h = link_srv(S, c, rel, nell_indice=True)
+        return f'<a class="a-badge" href="{h}">{badge_srv(S, c, False)}</a>' if h else badge_srv(S, c, False)
+    righe = "".join(f'<tr data-voce id="{c.lower()}"><td data-l="Country or region"><strong>{escape(nome_srv(c))}</strong>{alias_srv(c)}</td>' +
+                    "".join(f'<td data-l="{escape(S["nome"])}">{cella(S, c)}</td>' for S in SERVIZI_SRV) + "</tr>"
                     for c in sorted(PAESI_ISO, key=ordine_srv))
     popolari = []
     for c in ("PK", "IN", "NG", "PH", "CN", "AE", "MX", "ZA", "CA", "GB"):
@@ -5448,8 +5523,8 @@ def indice_srv():
 <h2>Most searched</h2>
 <div class="griglia">{"".join(popolari)}</div>
 {AD}
-<h2>Every country, every service</h2>
-<p>“Yes” means the country is on the provider's list; for Starlink, “Coming soon”, “No service shown” and “By region” describe the provider's map. For Google Wallet, “Yes, no tap to pay” means the app is listed but tap to pay is not; for Wise, “Not supported” means Wise lists the country among the places where it does not offer its services, and “Not for holding money” means you can send money there but the country is not on Wise's list for holding money. Uber's and Bolt's pages list cities, not whole countries; Stripe's list is for businesses opening an account; Google Fi's list is of the destinations its Flexible and Unlimited Premium plans cover abroad. Click an answer for the details and the source.</p>
+<h2 id="{SRV_ANCORA_TUTTI}">Every country, every service</h2>
+<p>“Yes” means the country is on the provider's list; for Starlink, “Coming soon”, “No service shown” and “By region” describe the provider's map. For Google Wallet, “Yes, no tap to pay” means the app is listed but tap to pay is not; for Wise, “Not supported” means Wise lists the country among the places where it does not offer its services, and “Not for holding money” means you can send money there but the country is not on Wise's list for holding money. Uber's and Bolt's pages list cities, not whole countries; Stripe's list is for businesses opening an account; Google Fi's list is of the destinations its Flexible and Unlimited Premium plans cover abroad. Click an answer for the details and the source (a “Not on the list” without a link has no row on the service's page).</p>
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a country, e.g. Nigeria" data-filtro-multi aria-label="Search countries"></div>
 <div class="tab tab-b tab-srv"><table><caption class="sr">Official availability of {len(SERVIZI_SRV)} services in {len(PAESI_ISO)} countries and territories, {quando}</caption><thead><tr><th>Country or region</th>{"".join(f"<th>{escape(S['nome'])}</th>" for S in SERVIZI_SRV)}</tr></thead><tbody>{righe}</tbody></table></div>
 <h2>How we check</h2>
@@ -5541,7 +5616,11 @@ def pagine_pat(k):
     return sorted(out, key=ordine_srv)
 
 
-PAGINE_PAT_TUTTE = {k: (pagine_pat(k) if PAT else []) for k in PATENTI}  # anche quelle uscite con il taglio: solo per la misura del testo a modello
+# 20/12/2026: coppie in attesa (dati/patenti_in_attesa.json): non si generano né si misurano finché ognuna non ha 300 parole proprie fuori
+# dalle citazioni; per il resto del sito non esistono (gli indici linkano la riga con l'ancora, come per le coppie senza pagina)
+_f_pat_att = DATI / "patenti_in_attesa.json"
+PAGINE_PAT_IN_ATTESA = json.loads(_f_pat_att.read_text(encoding="utf-8"))["pagine"] if _f_pat_att.exists() else {}
+PAGINE_PAT_TUTTE = {k: ([c for c in pagine_pat(k) if c not in PAGINE_PAT_IN_ATTESA.get(k, [])] if PAT else []) for k in PATENTI}  # anche quelle uscite con il taglio: solo per la misura del testo a modello
 PAGINE_PAT = {k: [c for c in v if resta(f"{PAT_BASE}/{PATENTI[k]['slug']}/{slug_srv(c)}/")] for k, v in PAGINE_PAT_TUTTE.items()}  # 5/12/2026
 
 
@@ -5721,7 +5800,7 @@ def testo_fonte_pat(k, v, c):
                        + (f', “{escape(rr["nota"])}”' if rr["nota"] else ", no further information") + ".</p>")
         g = PAT["fonti"]["uk"]
         out.append(f'<p class="fonte">Source: <a href="{escape(g["pagina_idp"])}" rel="noopener">GOV.UK, Driving abroad: check if you need an international driving permit (IDP)</a>, '
-                   f'page updated {data_lunga(g["guida_aggiornata"])}, checked on {data_lunga(g["letto_il"])}. GOV.UK says: “{escape(PAT_G["uk_tabella"])}”</p>')
+                   f'page updated {data_lunga(g["guida_aggiornata"])}, checked on {data_lunga(g["letto_il"])}.</p>')  # 20/12/2026: tolta la frase «Check the table…», uguale in ogni pagina
     if v["testo"]:
         if k == "uk":
             tit = f"FCDO travel advice for {escape(P)}" + (f": “{escape(v['titolo_sezione'])}”" if v.get("titolo_sezione") else "")
@@ -5764,9 +5843,10 @@ def faq_pat(k, c):
     v, T, P = voce_pat(k, c), PATENTI[k], frase_srv(c)
     r = risposta_pat(k, c)
     out = [(f"Do I need an international driving permit for {P} with {T['chi']}?", r)]
-    if v["esito"] in ("si", "no", "dipende", "consigliato"):
-        out.append((f"Can I drive in {P} with my {T['lic']}?", f"{T['Ente']} says: {cita_pat(v['frasi'])}"))
-    if v["esito"] in ("si", "dipende", "consigliato"):
+    # 20/12/2026 (pagine quasi doppie): tolta «Can I drive in … with my … licence?», la stessa citazione della prima risposta
+    # 20/12/2026: «Which international driving permit…?» solo se la pagina non lo dice già (riga «Type of international driving permit»
+    # nella risposta, o il confronto delle fonti che nomina le convenzioni)
+    if v["esito"] in ("si", "dipende", "consigliato") and not conv_pat(k, v) and (k == "uk" or not confronto_pat(k, c)):
         if k == "uk":
             if v.get("tabella"):
                 a = f"GOV.UK's international driving permit table lists the {v['tabella']['tipo']} IDP for {P}."
@@ -5783,8 +5863,7 @@ def faq_pat(k, c):
              "ca": f"The Government of Canada says: “{PAT_G['ca_caa']}” “{PAT_G['ca_anno']}”",
              "au": f"Smartraveller says: “{PAT_G['au_aaa']}”"}[k]
     out.append((f"Where do I get an international driving permit in {T['paese']}?", luogo))
-    out.append((f"Where does this answer come from?", f"From the official travel advice of {T['ente']}, read on {data_lunga(data_pat(k, v))} and quoted word for word on this page. "
-                "It is information, not legal advice."))
+    # 20/12/2026 (pagine quasi doppie): tolta «Where does this answer come from?», uguale in ogni pagina (doppione della riga «Source:»)
     return out
 
 
@@ -5864,6 +5943,67 @@ def home_noleggio():
             f'<a href="{escape(NOLEGGIO_AUTO)}" rel="sponsored noopener" target="_blank">compare car hire on DiscoverCars</a>. {MON.RIGA_EN}</span></p>')
 
 
+def avviso_breve_pat(k, rel):
+    """20/12/2026 (pagine quasi doppie): l'avviso lungo (AVVISO_PAT) sta una volta nella pagina della patente; qui la prima frase e il link."""
+    return (f'<p class="avviso"><strong>Rules change:</strong> this is information, not legal advice (<a href="{rel}{url_pat(k)}">who to ask</a>).</p>')
+
+
+def dove_idp_breve(k, rel):
+    """20/12/2026: dove si ottiene il permesso, quanto costa e quanto dura sono frasi uguali per ogni Paese: stanno nella pagina della patente
+    (#where-to-get). Qui una riga; la frase ufficiale su dove si ottiene resta nella risposta alla domanda «Where do I get…»."""
+    T = PATENTI[k]
+    return f'Where to get a permit, for every country: <a href="{rel}{url_pat(k)}#where-to-get">the {escape(T["lic"])} page</a>.'
+
+
+def conv_voce_pat(k2, v):
+    """Convenzione che la fonte nomina per il Paese (tabella GOV.UK per la patente britannica), o None."""
+    if k2 == "uk" and v.get("tabella") and v["tabella"].get("tipo"):
+        return v["tabella"]["tipo"]
+    return v.get("convenzione")
+
+
+def confronto_pat(k, c):
+    """20/12/2026 (pagine quasi doppie): che cosa dicono, per lo stesso Paese, le tre fonti ufficiali che leggiamo (GOV.UK, Government of
+    Canada, Smartraveller). Solo dati di dati/patenti.json: esito, condizione citata, convenzione nominata, date di aggiornamento e di lettura.
+    Nessun consiglio nuovo. '' se c'è una sola fonte."""
+    P = frase_srv(c)
+    voci = [(k2, voce_pat(k2, c)) for k2 in [k] + [x for x in PATENTI if x != k] if voce_pat(k2, c)]
+    if len(voci) < 2:
+        return ""
+    nome = {k2: PATENTI[k2]["ente"] for k2, _ in voci}
+    def esito(k2, v):
+        e = v["esito"]
+        if e == "dipende":
+            da = dipende_da_pat(k2, c, v)
+            return "it depends" + (f" {da}" if da else "")
+        return {"si": "an international driving permit is needed", "no": "no permit is needed", "consigliato": "a permit is recommended",
+                "locale": "an IDP alone is not enough (a local licence or permit is needed)",
+                "non_detto": "nothing is said about a permit"}.get(e, "the text does not fit a simple answer")
+    frasi = []
+    esiti = {v["esito"] for _, v in voci}
+    if len(esiti) == 1 and voci[0][1]["esito"] != "dipende":
+        frasi.append(f"For {P}, all {len(voci)} official sources we read give the same answer: {esito(*voci[0])} "
+                     f"({_elenco_e([nome[k2] for k2, _ in voci])}).")
+    else:
+        frasi.append(f"For {P}, the {len(voci)} official sources we read do not use the same words. "
+                     + "; ".join(f"{nome[k2][0].upper() + nome[k2][1:]}: {esito(k2, v)}" for k2, v in voci) + ".")
+    conv = {k2: conv_voce_pat(k2, v) for k2, v in voci}
+    con = [k2 for k2 in conv if conv[k2]]
+    if not con:
+        frasi.append(f"None of them names the convention (1926, 1949 or 1968) for {P}.")
+    elif len(set(conv[k2] for k2 in con)) == 1 and len(con) == len(voci):
+        frasi.append(f"All of them name the {conv[con[0]]} permit.")
+    else:
+        frasi.append(_elenco_e([f"{nome[k2]} names the {conv[k2]} permit" for k2 in con])
+                     + (f"; {_elenco_e([nome[k2] for k2 in conv if not conv[k2]])} {'names' if len(conv) - len(con) == 1 else 'name'} none" if len(con) < len(voci) else "")
+                     + ".")
+    agg = [(k2, v["aggiornata"]) for k2, v in voci if v.get("aggiornata")]
+    if agg:  # le date delle nostre letture sono nella colonna «Checked» della tabella sotto
+        frasi.append("Pages last updated: " + "; ".join(f"{nome[k2]}, {data_lunga(x)}" for k2, x in agg) + ".")
+    return (f'<h2 id="compare">{escape(P[0].upper() + P[1:])}: {"two" if len(voci) == 2 else "three"} governments compared</h2>'
+            f'<p>{escape(" ".join(frasi))}</p>')
+
+
 def pagina_pat(k, c):
     rel = "../../../"
     v, T, P = voce_pat(k, c), PATENTI[k], frase_srv(c)
@@ -5884,19 +6024,18 @@ def pagina_pat(k, c):
 <p class="lead" id="answer">{escape(risposta_pat(k, c))}</p>
 {(f'<p class="lead">If you need a permit anyway (for example because your car hire company asks for one), the type is: <strong>{escape(conv)}</strong>.</p>' if e == "no" else f'<p class="lead">Type of international driving permit: <strong>{escape(conv)}</strong>.</p>') if conv else ""}
 </div></section>
-{AVVISO_PAT}
+{avviso_breve_pat(k, rel)}
 <h2>What the official source says</h2>
 {testo_fonte_pat(k, v, c)}
+{confronto_pat(k, c)}
 {AD}
-<h2>What to bring and where to get an IDP</h2>
-{dove_idp(k)}
 {box_noleggio(k, c)}
 {link_ped(rel, c)}
 {link_gom(rel, c)}{link_fl(rel, c)}{link_tr_paese(rel, c)}{link_sc_pat(rel, c)}{link_pet(rel, c) if k == "uk" else ""}{link_bb(rel, c) if k == "uk" else ""}
 {f'<h2>Other licences in {escape(P)}</h2><div class="tab tab-b"><table><caption class="sr">International driving permit in {escape(P)} for other licences, from official advice</caption><thead><tr><th>Licence</th><th>In {escape(nome_srv(c))}</th><th>Checked</th></tr></thead><tbody>{"".join(altri)}</tbody></table></div>' if altri else ""}
 {f'<h2>Before you travel to {escape(P)}</h2><ul>' + "".join(f"<li>{x}</li>" for x in ingresso) + "</ul>" if ingresso else ""}
 {faq_h}
-<p class="small">Spotted a change? <a href="{rel}contact/?ref=driving-abroad">Tell us</a>. <a href="{rel}{url_pat(k)}">Every country for {T['art']} {escape(T['lic'])}</a> · <a href="{rel}{PAT_BASE}/">Driving abroad: all licences</a>.</p>"""
+<p class="small">Spotted a change? <a href="{rel}contact/?ref=driving-abroad">Tell us</a>. {dove_idp_breve(k, rel)}</p>"""
     pagina(url_pat(k, c), scegli(titoli_pat(k, c), LIMITE_TITOLO_PAT), scegli(descrizioni_pat(k, c), LIMITE_DESCRIZIONE), corpo,
            briciole=[("Driving abroad", f"{PAT_BASE}/"), (T["Lic"], url_pat(k)), (nome_srv(c), url_pat(k, c))],
            ld_extra=faq_ld, js=APP_JS_FILTRO)
@@ -5937,7 +6076,9 @@ def pagina_patente(k):
         righe.append(f'<tr data-voce id="{c.lower()}"><td data-l="Country or territory">{nome}</td><td data-l="IDP?">{badge_pat(k, c)}</td>'
                      f'<td data-l="Type">{escape(tipo_breve_pat(k, v))}</td><td data-l="Official wording">{escape(parola)}</td>'
                      f'<td data-l="Checked">{data_lunga(data_pat(k, v))}</td></tr>')
-    griglia = "".join(f'<a href="{rel}{url_pat(k, c)}">{escape(nome_srv(c))}<small>{escape(ESITI_PAT[voce_pat(k, c)["esito"]][0])}</small></a>' for c in PAGINE_PAT[k])
+    # 20/12/2026: le griglie non portano a pagine sottili fuori indice (elenco della generazione precedente, come la home)
+    griglia = "".join(f'<a href="{rel}{url_pat(k, c)}">{escape(nome_srv(c))}<small>{escape(ESITI_PAT[voce_pat(k, c)["esito"]][0])}</small></a>'
+                      for c in PAGINE_PAT[k] if url_pat(k, c) not in SOTTILI_PRIMA)
     tipo = ("“Type” is the type of IDP that GOV.UK's table lists for the country (1926, 1949 or 1968), even where you do not need one with a photocard licence."
             if k == "uk" else f"“Type” is shown only where the {T['ente']} page names the convention (1926, 1949 or 1968).")
     corpo = f"""<section class="hero">{h1_diviso(f"Do I need an international driving permit with {T['art']} {T['lic']}? Every country ({ANNO})")}
@@ -5951,10 +6092,10 @@ def pagina_patente(k):
 <p>Each answer quotes the official sentence that decides it. “It depends” means the official text sets a condition (length of stay, hiring a car, a translation, the region); “Not stated” means the official advice for that country says nothing about permits. {escape(tipo)} Click a country for the full official text.</p>
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a country, e.g. Japan" data-filtro-multi aria-label="Search countries"></div>
 <div class="tab tab-b tab-pat"><table><caption class="sr">International driving permit with {T['art']} {escape(T['lic'])}, by country, from official advice</caption><thead><tr><th>Country or territory</th><th>IDP?</th><th>Type</th><th>Official wording</th><th>Checked</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>
-<h2>Where to get an international driving permit</h2>
+<h2 id="where-to-get">Where to get an international driving permit</h2>
 {dove_idp(k)}
 {box_noleggio(k)}
-<h2>How we read the official advice</h2>
+<h2 id="how-we-read">How we read the official advice</h2>
 <p>{metodo_pat(k)} More on the <a href="{rel}about/#driving-abroad">About page</a>. Spotted a change? <a href="{rel}contact/?ref=driving-abroad">Tell us</a>.</p>
 <p><a href="{rel}{PAT_BASE}/">Driving abroad: UK, Canadian and Australian licences</a></p>"""
     desc = [f"Do you need an international driving permit with {T['art']} {T['lic']}? Every country, from official {T['fonte']} advice: {n['si']} yes, {n['no']} no, {n['dipende']} it depends.",
@@ -5991,7 +6132,7 @@ def pagina_hub_pat():
     popolari = []
     for k, c in (("uk", "JP"), ("uk", "US"), ("uk", "IT"), ("ca", "IT"), ("ca", "JP"), ("au", "JP"), ("au", "IT"), ("uk", "ES"), ("ca", "GB"), ("au", "GB"),
                  ("uk", "AU"), ("au", "US"), ("ca", "US"), ("uk", "TH"), ("au", "ID"), ("uk", "GR")):
-        if c in PAGINE_PAT[k] and len(popolari) < 15:
+        if c in PAGINE_PAT[k] and url_pat(k, c) not in SOTTILI_PRIMA and len(popolari) < 15:
             popolari.append(f'<a href="{rel}{url_pat(k, c)}">{escape(nome_srv(c))}, {escape(nomi[k])}<small>{escape(ESITI_PAT[voce_pat(k, c)["esito"]][0])}</small></a>')
     d = data_lunga(PAT["controllato_il"])
     corpo = f"""<section class="hero">{h1_diviso(f"International driving permit: which countries need one? UK, Canadian and Australian licences ({ANNO})")}
@@ -6981,9 +7122,7 @@ def faq_big(a):
             parti.append(frase_gratis_big(a))
         parti += [f["post"]] if f["post"] else []
         out.append((f["q"], " ".join(parti)))
-    out.append(("Where does this answer come from?", f"From {a['chi']}, read on {data_lunga(data_big(a))} and quoted word "
-                                                     "for word on this page. The dates are calculated by us from the official rule, from today to six months "
-                                                     "ahead; museums can change their rules, so check the official page before you book."))
+    # 20/12/2026 (pagine quasi doppie): tolta «Where does this answer come from?», uguale in ogni pagina (doppione delle righe «Source:»)
     return out
 
 
@@ -7361,7 +7500,7 @@ def pagina_big(a):
 {nota_sett}<p class="small">Official tickets: <a href="{escape(a["biglietteria"]["url"])}" rel="noopener">{escape(a["biglietteria"]["nome"])}</a>.{" Dates calculated on " + data_lunga(OGGI.isoformat()) + "." if tutte or ant else ""}</p>
 </div></section>
 {avviso_date_big(tutte[0]["data"]) if tutte else ""}
-{AVVISO_BIG}
+<p class="avviso"><strong>Rules can change at short notice:</strong> check the official page before you book (<a href="{rel}{BIG_BASE}/">how we read them</a>). This site is not affiliated with any museum or ticket seller.</p>
 <h2 id="dates">Next six months: ticket releases, free days and closures</h2>
 {tabella_eventi_big(a) if tutte else ""}
 {cal_pagina_big(a, rel) if tutte else SENZA_CAL_BIG if ant else SENZA_DATE_BIG}
@@ -7375,9 +7514,8 @@ def pagina_big(a):
 {box_alloggio_big(a)}
 {link_tr_big(rel, a["slug"])}
 {faq_h}
-<h2>Other attractions</h2>
-<div class="griglia">{altri}</div>
-<p class="small">Spotted a change? <a href="{rel}contact/?ref=ticket-release-dates">Tell us</a>. <a href="{rel}{BIG_BASE}/">Ticket release dates: all attractions</a>.</p>"""
+<p>Other attractions: <a href="{rel}{BIG_BASE}/">ticket release dates for all of them, in one table</a>.</p>
+<p class="small">Spotted a change? <a href="{rel}contact/?ref=ticket-release-dates">Tell us</a>.</p>"""
     pagina(url_big(a["slug"]), scegli([titolo_big(a)], LIMITE_TITOLO_BIG), descrizione_big(a), corpo,
            briciole=[("Ticket release dates", url_big()), (a["nome"], url_big(a["slug"]))], js=BIG_JS, ld_extra=faq_ld)
     LASTMOD[url_big(a["slug"])] = data_big(a)  # 25/11/2026: le date calcolate cambiano ogni giorno, la regola solo quando si rilegge la fonte
@@ -9466,14 +9604,16 @@ def fonti_pagina_bb(p):
 
 def ids_pagina_bb(p):
     G, c = BB["generali"], p["iso2"]
-    ids = list(G["govuk"]) + (G["disco"] if p["info"] else []) + list(G["fcdo"].get(c, []))
+    ids = (G["disco"] if p["info"] else []) + list(G["fcdo"].get(c, []))   # 20/12/2026: le frasi generali GOV.UK stanno nell'indice
     if c == "ES":
         ids += G["spagna"]
     if c == "IT":
         ids += G["italia"]
     if c == "FR":
         ids += G["francia"]
-    ids += list(G["ye"].get(c, {}).values()) + (G["ue_paese"] if p["ye"] else G["non_ue"])
+    # 20/12/2026: le frasi generali per i Paesi UE (GOV.UK 2014 «same parking concessions», Your Europe sull'uso della carta in un altro
+    # Paese UE) sono uguali in ogni pagina e stanno nell'indice (#official); qui resta il rimando
+    ids += list(G["ye"].get(c, {}).values()) + ([] if p["ye"] else G["non_ue"])
     return list(dict.fromkeys(ids))
 
 
@@ -9591,12 +9731,13 @@ def sguardo_bb(p):
 
 
 def govuk_bb(p):
-    """Frasi generali della guida GOV.UK con i titoli della guida («Check before you travel», «Local rules», «Supporting documents»);
-    la frase sul disco orario solo nei Paesi con l'obbligo nella tabella (Danimarca, Svizzera)."""
+    """20/12/2026 (pagine quasi doppie): le frasi generali della guida GOV.UK («Check before you travel», «Local rules», «Supporting
+    documents») sono uguali per ogni Paese e stanno una volta nell'indice (#official); qui una riga con il link. Resta sulla pagina la frase
+    sul disco orario, solo nei Paesi con l'obbligo nella tabella (Danimarca, Svizzera)."""
     G = BB["generali"]
-    locali = ["g_local", "g_research"] + (G["disco"] if p["info"] else []) + ["g_always"]
-    return (f'<h3>Check before you travel</h3>{blocco_cit_bb(["g_check"])}<h3>Local rules</h3>{blocco_cit_bb(locali)}'
-            f'<h3>Supporting documents</h3>{blocco_cit_bb(["g_docs"])}')
+    disco = blocco_cit_bb(G["disco"]) if p["info"] else ""
+    return (f'<p>GOV.UK\'s general advice for every country (check before you travel, local rules, supporting documents) is quoted word for word '
+            f'on <a href="../#official">the main Blue Badge page</a>.</p>{disco}')
 
 
 def pagina_paese_bb(p):
@@ -9626,12 +9767,10 @@ def pagina_paese_bb(p):
                      f'(below) says that you must pay where street parking is paid, except in Paris and some other cities.</p>')
     ye = G["ye"].get(c, {})
     if ye:
-        intro = ("GOV.UK says what a recognised Blue Badge gives you (GOV.UK page from 2014):" if p["esito"] == "si" else
-                 "If the Blue Badge is recognised where you park, GOV.UK says (GOV.UK page from 2014):")
-        locali = (f'<p>{intro}</p>{blocco_cit_bb(["p_same"])}'
-                  f'<p>Your Europe, the European Commission’s guide, gives these local rules for holders of the EU parking card in {escape(n)}:</p>'
-                  + "".join(f'<h3>{t}</h3>{blocco_cit_bb([ye[k]])}' for k, t in TEMI_YE_BB if k in ye)
-                  + f'<p>On using a parking card in another EU country, Your Europe says:</p>{blocco_cit_bb(["ye_warn", "ye_display"])}')
+        locali = (f'<p>What a recognised Blue Badge gives you (GOV.UK) and how to use a parking card in another EU country (Your Europe) are the same '
+                  f'for every country: <a href="../#official">quoted on the main Blue Badge page</a>. '
+                  f'Your Europe, the European Commission’s guide, gives these local rules for holders of the EU parking card in {escape(n)}:</p>'
+                  + "".join(f'<h3>{t}</h3>{blocco_cit_bb([ye[k]])}' for k, t in TEMI_YE_BB if k in ye))
     else:
         locali = (f'<p>Your Europe, the European Commission’s guide to local parking rules, covers EU countries only, and {escape(n)} is not in the EU. '
                   f'GOV.UK says:</p>{blocco_cit_bb(["p_differ"])}')
@@ -9712,7 +9851,7 @@ def pagina_indice_bb():
 <div class="cerca-box">{ico("search")}<input class="cerca" type="search" placeholder="Type a country, e.g. Spain" data-filtro-multi aria-label="Search countries"></div>
 <div class="tab tab-b tab-srv"><table><caption class="sr">Where the UK Blue Badge is recognised in Europe, from GOV.UK, checked on {d}</caption><thead><tr><th>Country</th><th>UK Blue Badge recognised (GOV.UK)</th><th>More information (GOV.UK)</th><th>FCDO travel advice</th></tr></thead><tbody>{righe}</tbody></table></div>
 <h2 id="official">What GOV.UK says</h2>
-{blocco_cit_bb(BB["generali"]["indice"])}
+{blocco_cit_bb(list(dict.fromkeys(BB["generali"]["indice"] + BB["generali"]["govuk"] + BB["generali"]["ue_paese"])))}
 <h2 id="eu-cards">The European Disability Card and European Parking Card</h2>
 {blocco_cit_bb(["ec_when"])}
 <p>The European Commission’s page does not mention the UK Blue Badge. <a href="{rel}{BB_CARTE}">Who can get the two cards and the dates, from the European Commission</a>.</p>
@@ -9938,6 +10077,15 @@ def fonte_tabelle_in(cosa="Figures copied from the official tables", con_3=True)
             + ('; the “with 3% bank charge” figures are our calculation.</p>' if con_3 else '.</p>'))
 
 
+def fonte_breve_in(rel):
+    """20/12/2026 (pagine quasi doppie): fonte delle pagine per nazionalità in una riga (stessi link e date); la nota sulle due colonne dei
+    30 giorni, l'e-Conference Visa e le date dei file stanno una volta nell'indice (fonte_tabelle_in)."""
+    return (f'<p class="fonte">Source: {link_pdf_in("fee_tv")}, dated {data_lunga(data_tab_in("fee_tv"))}, and {link_pdf_in("fee_altri")}, dated '
+            f'{data_lunga(data_tab_in("fee_altri"))} (Bureau of Immigration), checked on {data_lunga(data_in())}. The “with 3% bank charge” figures are our '
+            f'calculation from the official note on the bank charge; that note, what the two 30-day columns mean and the dates of the files are in the '
+            f'<a href="{rel}{IN_BASE}/#about-the-tables">notes under the main fee table</a>.</p>')
+
+
 def blocco_cit_in(ids, lingua="en"):
     """Citazioni raggruppate per fonte: virgolette, fonte, ente e data (in tedesco e francese con la traduzione nostra)."""
     out, gruppi = [], []
@@ -10129,7 +10277,7 @@ def paragone_in(p, chi):
     return (f'<h2 id="compare">How the fees for {escape(chi)} compare</h2>'
             + (f'<p>{escape(" ".join(frasi))}</p>' if frasi else "")
             + ("<ul>" + "".join(f"<li>{escape(x)}</li>" for x in posti) + "</ul>" if posti else "")
-            + f'<p>{escape(stessa)} We counted these on the two official tables quoted above; the 3% bank charge is not included.</p>')
+            + f'<p>{escape(stessa)} (Our count, without the 3% bank charge.)</p>')
 
 
 def righe_tipi_in(p):
@@ -10286,7 +10434,7 @@ NOTA_STAGIONI_IN = ("The official e-Tourist table has two columns for the 30-day
 
 
 def sezione_validita_in():
-    return f'<h2>Which e-Tourist Visa: 30 days, one year or five years</h2>{blocco_cit_in(["ev_val30", "ev_val1_5", "ev_180", "ev_valb", "ev_passaporto"])}'
+    return f'<h2 id="which-visa">Which e-Tourist Visa: 30 days, one year or five years</h2>{blocco_cit_in(["ev_val30", "ev_val1_5", "ev_180", "ev_valb", "ev_passaporto"])}'
 
 
 def sezione_pagare_in():
@@ -10294,6 +10442,13 @@ def sezione_pagare_in():
             f'the official e-Visa page answers:</p>{blocco_cit_in(["ev_ufficiale", "ev_intermediari"])}<p>When to apply and pay:</p>'
             f'{blocco_cit_in(["ev_4giorni", "ev_quando", "ev_3"])}<p>If your e-Visa is refused:</p>{blocco_cit_in(["ev_rimborso"])}'
             f'<p>Asked whether you have to pay anything else at the airport, the official e-Visa page answers:</p>{blocco_cit_in(["ev_aeroporto"])}')
+
+
+def rinvio_regole_in(rel):
+    """20/12/2026 (pagine quasi doppie): le citazioni ufficiali su durata dei visti e pagamento sono uguali per ogni nazionalità; stanno una
+    volta nell'indice della sezione. Qui una riga con i link."""
+    return (f'Same for every nationality: <a href="{rel}{IN_BASE}/#which-visa">how long each e-Tourist Visa lasts</a> and '
+            f'<a href="{rel}{IN_BASE}/#how-to-pay">how to pay</a>.')
 
 
 def pagina_in(g):
@@ -10315,12 +10470,10 @@ def pagina_in(g):
 {avviso_in()}
 <h2>e-Visa fees for {escape(c)}</h2>
 <div class="tab tab-g tab-in1"><table><caption class="cap">{escape(p["nome"])} (“{escape(p["nome_pdf"])}” in the official tables): fee in US dollars</caption><thead><tr><th>e-Visa</th><th>Official fee</th><th>With 3% bank charge</th></tr></thead><tbody>{righe_tipi_in(p)}</tbody></table></div>
-{fonte_tabelle_in()}
-{blocco_cit_in(["pdf_3"])}
-<p class="small">{escape(NOTA_STAGIONI_IN)} The second table’s title also names the e-Conference Visa, but the table has no separate column for it.</p>{paragone_in(p, c)}
+{fonte_breve_in(rel)}
+{paragone_in(p, c)}
 {AD}
-{sezione_validita_in()}
-{sezione_pagare_in()}
+<p>{rinvio_regole_in(rel)}</p>
 {voa}
 <p class="altri-pass">{ico("takeoff")}<span>Entering India with an e-Visa: <a href="{rel}{IN_BASE}/#ports">airports and seaports on the official lists</a> (not land borders)</span></p>
 {link_voa_arr_in(rel)}
@@ -10331,6 +10484,11 @@ def pagina_in(g):
 <p><a href="{rel}{IN_BASE}/">India e-Visa fees for all {len(IN_PAESI)} countries in the official tables</a></p>
 {faq_h}
 <p class="small">This page is information, not legal advice. Immigration officers at the border decide. Spotted a change? <a href="{rel}contact/?ref={IN_BASE}">Tell us</a>.</p>"""
+    # 20/12/2026: le citazioni della pagina e-Visa nelle FAQ (visto all'arrivo) hanno la loro fonte anche senza la sezione «Visa on arrival»
+    F = IN["fonti"]["evisa"]
+    if f'href="{escape(F["url"])}"' not in corpo and any(escape(c["x"], quote=False) in faq_h or escape(c["x"]) in faq_h for c in IN["citazioni"] if c["f"] == "evisa"):
+        corpo = corpo.replace(faq_h, faq_h + f'<p class="fonte">The answer on the visa on arrival quotes <a href="{escape(F["url"])}" rel="noopener">{escape(F["titolo"])}</a> '
+                                             f'(Bureau of Immigration, Government of India), checked on {data_lunga(F["letto_il"])}.</p>', 1)
     pagina(url_in(g), scegli(titoli_in(g), LIMITE_TITOLO), descrizione_in(g), corpo,
            briciole=[("India e-Visa fee", f"{IN_BASE}/"), (p["nome"], url_in(g))], ld_extra=faq_ld)
     LASTMOD[url_in(g)] = data_in()
@@ -10468,7 +10626,7 @@ def pagina_indice_in():
 <label>Type of e-Visa<select data-in-tipo aria-label="Type of e-Visa">{opzioni}</select></label></div>
 <p class="small" aria-live="polite">Showing <span data-in-n>{len(IN_PAESI)}</span> of {len(IN_PAESI)} countries and territories. Fees in US dollars, without the 3% bank charge.</p>
 <div class="tab tab-b tab-srv tab-in" data-in-tab data-vista="tutti"><table><caption class="cap">India e-Visa fee by nationality in US dollars, from the official tables (checked on {d})</caption><thead><tr><th>Country (as in the tables)</th>{"".join(f'<th data-c="{k}">{escape(n)}</th>' for k, n in COL_IN)}</tr></thead><tbody>{righe}</tbody></table></div>
-<ul>
+<ul id="about-the-tables">
 <li>e-Tourist table: {n_tv} countries and territories, dated {data_lunga(data_tab_in("fee_tv"))}. Table for the e-Business, e-Medical and e-Medical Attendant Visas: {len(IN_PAESI)}, dated {data_lunga(data_tab_in("fee_altri"))}. {frase_file_in()}.</li>
 <li>{escape(NOTA_STAGIONI_IN)} “-” means the table gives no fee; “not in table” means the country is not in the e-Tourist table.</li>
 <li>The second table’s title also names the e-Conference Visa, but the table has no separate column for it. Other e-Visas (e-Student, e-Transit and others) are not in these two tables.</li>
@@ -11664,7 +11822,8 @@ def recupero():
     # 1) home: le pagine indicizzabili con più visite
     #    (26/11/2026: solo pagine che passano il cancello della pubblicità; una pagina debole rientra da sola quando viene arricchita)
     #    (6/12/2026: mai una pagina servizio × Paese «available-in/<servizio>/<paese>/»; con la soglia a 200 restano le pagine piene)
-    top = [u for u in ordine if u not in SOTTO_CANCELLO and u not in SENZA_SCRIPT_SOMIGLIANZA
+    #    (20/12/2026: né le pagine tenute senza script in attesa di revisione, dati/pubblicita_in_attesa.json: la home resta com'era)
+    top = [u for u in ordine if u not in SOTTO_CANCELLO and u not in SENZA_SCRIPT_SOMIGLIANZA and u not in SENZA_SCRIPT_IN_ATTESA
            and not (u.startswith(f"{SRV_BASE}/") and u.count("/") == 3)][:N_USATE_HOME]
     if top:
         h = pagine[""]

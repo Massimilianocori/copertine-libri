@@ -1350,15 +1350,6 @@
     "post": "The calculator on this page counts the days for you."
    },
    {
-    "query": "how long after rabies booster can dogs travel",
-    "q": "How long after a rabies booster can my dog travel?",
-    "cit": [
-     "e_richiamo"
-    ],
-    "pre": "GOV.UK says:",
-    "post": "If the booster was late, ask your vet: the wait may start again."
-   },
-   {
     "query": "tapeworm treatment for dogs before travel",
     "q": "When must my dog have the tapeworm treatment before travel?",
     "cit": [
@@ -1391,7 +1382,7 @@
     "post": ""
    },
    {
-    "query": "pet passport uk cost",
+    "query": "pet passport cost uk",
     "q": "How much does a pet passport cost in the UK?",
     "cit": [
      "e_ahc_ov",

@@ -9295,9 +9295,10 @@
    "cittadini": "UK citizens",
    "frase": "the UK",
    "ricerche": [
-    "how much is an indian visa for a uk citizen",
+    "how much is an indian visa for uk citizens",
     "how much is an indian visa from uk",
     "how much is india e visa from uk",
+    "how much is indian e visa from uk",
     "india business visa cost uk",
     "india e tourist visa fees uk",
     "india e visa cost for uk",
@@ -9308,43 +9309,41 @@
     "india e visa fee from uk",
     "india e visa fee uk",
     "india e visa fees for uk citizens",
-    "india e visa fees from uk",
     "india e visa fees uk",
-    "india tourist visa cost from uk",
+    "india tourist visa fee uk",
     "india tourist visa fees for uk citizens",
     "india tourist visa fees from uk",
     "india visa cost for british",
     "india visa cost for uk",
     "india visa cost for uk citizens",
     "india visa cost from uk",
-    "india visa costs uk",
-    "india visa fee for british citizens",
     "india visa fee for british passport",
     "india visa fee for uk",
     "india visa fee for uk citizens",
-    "india visa fee uk",
     "india visa fees from uk",
-    "india visa price from uk",
+    "india visa price for uk citizens",
     "india visa price uk",
     "indian 5 year visa cost uk",
     "indian e visa 5 years fees uk",
     "indian e visa cost for british citizens",
     "indian e visa cost for uk citizens",
-    "indian e visa cost from uk",
     "indian e visa cost uk",
+    "indian e visa fee for uk citizens",
     "indian e visa fees for british citizens",
     "indian e visa fees for uk citizen",
-    "indian e visa fees from uk",
+    "indian e visa fees uk",
     "indian visa cost for uk",
     "indian visa cost for uk citizens",
     "indian visa cost from uk",
     "indian visa cost uk 30 days",
     "indian visa fee for british passport",
+    "indian visa fee for uk",
+    "indian visa fee from uk",
     "indian visa fee in uk",
     "indian visa fees for british citizens",
     "indian visa fees for uk citizens",
     "indian visa fees for uk passport holders",
-    "indian visa price for uk"
+    "indian visa fees in uk"
    ],
    "faq": [
     {
@@ -9361,7 +9360,7 @@
     },
     {
      "categoria": "generale",
-     "query": "how much is an indian visa for a uk citizen"
+     "query": "how much is an indian visa for uk citizens"
     }
    ],
    "voa": "india visa on arrival for uk citizens"
@@ -9387,14 +9386,13 @@
     "india visa fee for us citizens",
     "india visa fee for usa",
     "india visa fee from usa",
-    "india visa fee usa",
     "india visa price for us citizens",
     "indian e visa cost for us citizens",
     "indian e visa fees for us citizens",
     "indian visa cost for us",
     "indian visa cost for us citizens",
     "indian visa fee for us citizens",
-    "indian visa fees for us"
+    "indian visa fees for american citizens"
    ],
    "faq": [
     {
@@ -9414,15 +9412,14 @@
    "cittadini": "Canadian citizens",
    "frase": "Canada",
    "ricerche": [
-    "e visa fees to india from canada",
     "how much is an indian visa for canadians",
     "india e visa cost for canadians",
-    "india e visa cost from canada",
     "india e visa fee canada",
     "india e visa fee for canadian citizens",
+    "india e visa fee from canada",
+    "india e visa fees for canadians",
     "india e visa fees from canada",
     "india tourist visa fees from canada",
-    "india visa cost canada",
     "india visa cost for canadians",
     "india visa cost from canada",
     "india visa fee canada",
@@ -9430,19 +9427,20 @@
     "india visa fee for canadians",
     "india visa fees from canada",
     "india visitor visa fees from canada",
-    "indian e visa cost canada",
+    "indian e visa cost from canada",
     "indian e visa fee for canadian citizen",
-    "indian e visa fees canada",
     "indian e visa fees for canadian citizens",
     "indian e visa fees from canada",
     "indian e visa fees from canada for 1 year",
+    "indian e visa fees from canada for 30 days",
     "indian e visa fees from canada for 5 years",
+    "indian e visa fees from canada for 6 months",
     "indian visa cost for canadian",
-    "indian visa cost for canadians",
+    "indian visa cost for canadian citizens",
     "indian visa cost from canada",
+    "indian visa fee canada",
     "indian visa fee for canadian",
     "indian visa fee for canadian citizens",
-    "indian visa fees for canadian citizens",
     "indian visa fees from canada",
     "indian visa fees in canada"
    ],
@@ -9456,8 +9454,12 @@
      "query": "indian e visa fees from canada for 1 year"
     },
     {
+     "categoria": "30giorni",
+     "query": "indian e visa fees from canada for 30 days"
+    },
+    {
      "categoria": "generale",
-     "query": "e visa fees to india from canada"
+     "query": "how much is an indian visa for canadians"
     }
    ],
    "voa": "india visa on arrival for canadian citizens"
@@ -9470,7 +9472,6 @@
    "ricerche": [
     "e visa fees for india from australia",
     "how much is an indian visa for australian citizens",
-    "how much is an indian visa for australians",
     "india e visa cost australia",
     "india tourist visa fees from australia",
     "india visa cost australia",
@@ -9478,21 +9479,18 @@
     "india visa cost from australia",
     "india visa cost in australia",
     "india visa fee for australian",
-    "india visa fee for australian citizens",
-    "india visa fee from australia",
     "india visa fees from australia",
-    "india visitor visa fees australia",
-    "indian e visa cost australia",
-    "indian e visa fee from australia",
+    "indian e visa cost from australia",
     "indian e visa fees for australian citizens",
+    "indian e visa fees from australia",
     "indian visa cost for australian",
     "indian visa cost for australian citizens",
-    "indian visa cost for australians",
     "indian visa cost from australia",
     "indian visa fee australia",
     "indian visa fee for australian citizens",
     "indian visa fees australia",
-    "indian visa fees for australian citizens"
+    "indian visa fees for australian citizens",
+    "indian visa fees from australia"
    ],
    "faq": [
     {
@@ -9508,17 +9506,15 @@
    "cittadini": "New Zealand citizens",
    "frase": "New Zealand",
    "ricerche": [
-    "e visa fees for india from new zealand",
     "india e visa fees nz",
     "india visa cost nz",
-    "india visa fee for nz citizens",
     "india visa fees for nz citizens",
     "indian visa fees nz"
    ],
    "faq": [
     {
      "categoria": "generale",
-     "query": "e visa fees for india from new zealand"
+     "query": "india e visa fees nz"
     }
    ],
    "voa": null
@@ -9551,6 +9547,7 @@
     "india visa cost for german citizens",
     "india visa fee germany",
     "india visa fees from germany",
+    "indian e visa fee for german citizens",
     "indian tourist visa fees for german passport holders",
     "indian visa fees for german citizens"
    ],
@@ -9572,11 +9569,11 @@
     "india business visa fee for malaysian",
     "india e visa fee for malaysian",
     "india e visa price for malaysian",
-    "india tourist visa price for malaysian",
     "india visa cost for malaysian",
     "india visa fee for malaysian",
-    "india visa price for malaysian 2025",
+    "india visa price for malaysian",
     "indian e visa fees for malaysia",
+    "indian visa cost for malaysian",
     "indian visa fees for malaysia"
    ],
    "faq": [
@@ -9589,7 +9586,7 @@
      "query": "how much is india e visa for malaysian"
     }
    ],
-   "voa": "india visa on arrival for malaysian"
+   "voa": "indian visa on arrival malaysia"
   },
   {
    "iso2": "SG",
@@ -9597,13 +9594,13 @@
    "cittadini": "Singapore citizens",
    "frase": "Singapore",
    "ricerche": [
-    "how much is india e visa for singaporean",
     "india business visa fee for singaporean",
     "india e business visa fee for singaporean",
     "india e visa fee for singaporean",
     "india visa cost for singapore",
     "india visa cost for singaporean",
     "india visa fee for singaporean",
+    "indian visa cost for singaporean",
     "indian visa fee for singapore",
     "indian visa fees in singapore"
    ],
@@ -9614,10 +9611,10 @@
     },
     {
      "categoria": "generale",
-     "query": "how much is india e visa for singaporean"
+     "query": "india e visa fee for singaporean"
     }
    ],
-   "voa": null
+   "voa": "india visa on arrival for singaporeans"
   },
   {
    "iso2": "ZA",
@@ -9644,9 +9641,8 @@
    "frase": "the Philippines",
    "ricerche": [
     "india visa cost for philippines",
-    "india visa fee for filipino",
-    "india visa fee philippines",
     "indian e visa cost for filipino",
+    "indian visa cost for philippines",
     "indian visa fees for philippines",
     "indian visa fees for philippines nationals"
    ],
@@ -9667,9 +9663,10 @@
     "india business visa price in sri lanka",
     "india visa cost for sri lanka",
     "india visa cost for sri lankans",
+    "india visa fee for sri lanka",
     "india visa fee for sri lankan",
     "india visa fees for sri lanka",
-    "india visa price for sri lankan",
+    "india visa price for sri lanka",
     "india visa price from sri lanka",
     "india visa price in sri lanka",
     "indian e visa fee for sri lanka",
@@ -9677,7 +9674,6 @@
     "indian e visa fee for sri lankans",
     "indian e visa price in sri lanka",
     "indian tourist visa fee for sri lankans",
-    "indian visa cost for sri lanka",
     "indian visa cost for sri lankans",
     "indian visa fee for sri lanka",
     "indian visa fee for sri lankan passport",
@@ -9696,7 +9692,7 @@
      "query": "india visa cost for sri lanka"
     }
    ],
-   "voa": "india visa on arrival for sri lankans"
+   "voa": null
   },
   {
    "iso2": "BD",
@@ -9704,6 +9700,7 @@
    "cittadini": "Bangladeshi citizens",
    "frase": "Bangladesh",
    "ricerche": [
+    "india double entry visa fee for bangladesh",
     "india medical visa fee for bangladeshi",
     "india medical visa fee from bangladesh",
     "india tourist visa fee for bangladeshi",
@@ -9712,17 +9709,15 @@
     "india tourist visa price in bangladesh",
     "india visa cost for bangladeshi",
     "india visa cost from bangladesh",
-    "india visa fee bangladesh",
-    "india visa fee for bangladesh",
     "india visa fee for bangladeshi",
+    "india visa fee for bangladeshi 2026",
     "india visa fee from bangladesh",
+    "india visa price for bangladesh",
+    "india visa price for bangladeshi",
     "india visa price in bangladesh",
     "indian e visa fee for bangladeshi",
-    "indian medical visa fee for bangladeshi",
     "indian medical visa fee for bangladeshi 2025",
     "indian medical visa fee for bangladeshi 2026",
-    "indian tourist visa cost for bangladeshi",
-    "indian tourist visa fee for bangladeshi",
     "indian transit visa fee for bangladeshi",
     "indian visa application fee for bangladeshi",
     "indian visa cost for bangladesh",
@@ -9749,7 +9744,7 @@
     },
     {
      "categoria": "generale",
-     "query": "india tourist visa fee for bangladeshi"
+     "query": "india double entry visa fee for bangladesh"
     }
    ],
    "voa": null
@@ -9766,7 +9761,7 @@
     "indian e visa fees for thai citizens",
     "indian visa cost for thailand",
     "indian visa fee for thai nationals",
-    "indian visa fees for thailand"
+    "indian visa fees for thai citizens"
    ],
    "faq": [
     {
@@ -9774,7 +9769,7 @@
      "query": "india visa fee for thai citizens"
     }
    ],
-   "voa": "india visa on arrival for thai citizens"
+   "voa": "india visa on arrival thailand"
   },
   {
    "iso2": "RU",
@@ -9819,8 +9814,8 @@
    "frase": "Japan",
    "ricerche": [
     "india visa fee for japanese",
-    "indian visa fee for japan",
-    "indian visa for japan cost"
+    "indian visa cost for japan",
+    "indian visa fee for japan"
    ],
    "faq": [
     {
@@ -9836,6 +9831,7 @@
    "cittadini": "Myanmar citizens",
    "frase": "Myanmar",
    "ricerche": [
+    "india e visa fee for myanmar",
     "india e visa fees for myanmar citizen",
     "india visa fee for myanmar",
     "india visa fee for myanmar citizen",
@@ -9844,7 +9840,7 @@
    "faq": [
     {
      "categoria": "generale",
-     "query": "india e visa fees for myanmar citizen"
+     "query": "india e visa fee for myanmar"
     }
    ],
    "voa": null
@@ -9875,7 +9871,6 @@
    "ricerche": [
     "india visa fee from kenya",
     "india visa fees for kenyans",
-    "india visa price in kenya",
     "indian medical visa fees for kenyan citizens",
     "indian visa fees for kenyan citizens"
    ],
@@ -9907,7 +9902,7 @@
      "query": "indian visa cost for uae"
     }
    ],
-   "voa": "india visa on arrival for uae"
+   "voa": "india visa on arrival uae"
   },
   {
    "iso2": "VN",
@@ -9916,8 +9911,7 @@
    "frase": "Vietnam",
    "ricerche": [
     "india visa fee for vietnamese",
-    "indian visa fee for vietnam",
-    "indian visa for vietnam cost"
+    "indian visa fee for vietnam"
    ],
    "faq": [
     {
@@ -9925,7 +9919,7 @@
      "query": "india visa fee for vietnamese"
     }
    ],
-   "voa": "indian visa on arrival for vietnam"
+   "voa": null
   },
   {
    "iso2": "ID",
@@ -9933,16 +9927,16 @@
    "cittadini": "Indonesian citizens",
    "frase": "Indonesia",
    "ricerche": [
-    "indian visa fee for indonesia",
-    "indian visa price for indonesia"
+    "india visa fee for indonesia",
+    "indian visa fee for indonesia"
    ],
    "faq": [
     {
      "categoria": "generale",
-     "query": "indian visa fee for indonesia"
+     "query": "india visa fee for indonesia"
     }
    ],
-   "voa": "indian visa on arrival indonesia"
+   "voa": "visa on arrival india for indonesian"
   }
  ],
  "fuori_tabella": [
@@ -9950,7 +9944,8 @@
    "nome": "China",
    "ricerche": [
     "india visa fee for chinese citizens",
-    "indian visa fee for china"
+    "indian visa fee for china",
+    "indian visa fees for chinese"
    ]
   },
   {
@@ -9961,7 +9956,7 @@
     "india visa fee for pakistani",
     "india visa price for pakistan",
     "india visa price in pakistan",
-    "india visa price in pakistan 2025"
+    "indian visa price for pakistani"
    ]
   },
   {
@@ -9971,7 +9966,6 @@
     "india visa fee for nigeria",
     "india visa fee for nigerians",
     "indian medical visa fee for nigerians",
-    "indian medical visa fee in nigeria",
     "indian visa cost for nigerians",
     "indian visa fees in nigeria"
    ]
@@ -9979,6 +9973,7 @@
   {
    "nome": "Egypt",
    "ricerche": [
+    "india visa fees for egyptian",
     "indian visa cost for egyptian",
     "indian visa price for egyptian living in dubai"
    ]
@@ -9994,7 +9989,6 @@
    "ricerche": [
     "india visa fee for afghanistan",
     "india visa price for afghanistan",
-    "india visa price in afghanistan",
     "indian e visa fee for afghan nationals",
     "indian visa fee for afghan nationals",
     "indian visa price for afghanistan"
@@ -10314,14 +10308,9 @@
     "query": "india medical visa fee"
    },
    {
-    "id": "ue",
-    "q": "How much is the India e-Visa for EU citizens?",
-    "query": "india visa fee for eu citizens"
-   },
-   {
     "id": "pagare",
     "q": "How do I pay the Indian e-Visa fee?",
-    "query": "how to pay indian e visa fee",
+    "query": "how to pay indian visa fee",
     "pre": "Online, on the official website only. Asked whether any other website can take applications, the official e-Visa page answers:",
     "cit": [
      "ev_ufficiale",
@@ -10376,16 +10365,8 @@
     ]
    },
    {
-    "q": "How much is the visa on arrival in India?",
-    "query": "indian visa on arrival cost",
-    "pre": "India’s official visa website says:",
-    "cit": [
-     "voa_costo"
-    ]
-   },
-   {
     "q": "Can UAE nationals get a visa on arrival in India?",
-    "query": "india visa on arrival for uae nationals",
+    "query": "india visa on arrival uae",
     "pre": "Only if they have had an Indian e-Visa or paper visa before. The official visa website says:",
     "cit": [
      "voa_uae"
@@ -10395,7 +10376,7 @@
   "arrivo": [
    {
     "q": "Who needs to fill in the India e-Arrival card?",
-    "query": "e arrival card india who needs to fill",
+    "query": "india e arrival card who needs to fill",
     "pre": "Foreigners and OCI cardholders. India’s official visa website says:",
     "cit": [
      "home_arrivo_obbligo"
@@ -10403,7 +10384,7 @@
    },
    {
     "q": "When should I fill in the India e-Arrival card?",
-    "query": "india e arrival card when to fill",
+    "query": "e arrival card india when to fill",
     "pre": "In the 72 hours before you arrive. The Bureau of Immigration says:",
     "cit": [
      "gg_arrivo"
@@ -10445,7 +10426,7 @@
    },
    {
     "q": "Do I also need the Air Suvidha form?",
-    "query": "e arrival card india and air suvidha",
+    "query": "india e arrival card air suvidha",
     "pre": "India’s official visa website says:",
     "cit": [
      "home_suvidha"
@@ -10529,11 +10510,6 @@
     "id": "suisse",
     "q": "Quel est le prix du visa pour l’Inde pour les Suisses ?",
     "query": "visa inde suisse prix"
-   },
-   {
-    "id": "maroc",
-    "q": "Quel est le prix du visa pour l’Inde pour les Marocains ?",
-    "query": "prix visa inde pour marocain"
    },
    {
     "id": "officiel",

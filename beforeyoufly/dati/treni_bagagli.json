@@ -442,15 +442,6 @@
      "post": "For routes between Belgium, France, the Netherlands and Germany the Help Centre gives a size too: “Up to two additional items (dimensions: 75x53x30cm max)”."
     },
     {
-     "q": "Is there a weight limit for Eurostar luggage?",
-     "query": "eurostar luggage allowance weight",
-     "pre": "",
-     "cit": [
-      "e4"
-     ],
-     "post": ""
-    },
-    {
      "q": "Do you have to pay for luggage on Eurostar?",
      "query": "do you have to pay for luggage on eurostar",
      "pre": "Not for the bags included in your ticket. Extra items cost extra:",
@@ -826,7 +817,7 @@
    "faq": [
     {
      "q": "What is the Renfe luggage allowance?",
-     "query": "renfe luggage allowance",
+     "query": "renfe train luggage allowance",
      "pre": "",
      "cit": [
       "r1",
@@ -1056,7 +1047,7 @@
     },
     {
      "q": "What is the luggage allowance in Italo Prima Business?",
-     "query": "italo prima business luggage allowance",
+     "query": "italo prima business luggage size",
      "pre": "",
      "cit": [
       "i2"
@@ -1756,15 +1747,6 @@
     "cit": [
      "x1",
      "x3"
-    ],
-    "post": ""
-   },
-   {
-    "q": "Where are the Eurostar EES kiosks?",
-    "query": "eurostar ees kiosks",
-    "pre": "",
-    "cit": [
-     "x5"
     ],
     "post": ""
    }

@@ -337,7 +337,8 @@ blockquote.cit p.trad{font-size:.9rem;color:var(--ink-2);border-top:1px dashed v
 <script>
 (function(){var inp=document.querySelector('[data-filtro-multi]');if(!inp)return;
   inp.addEventListener('input',function(){var v=inp.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-    document.querySelectorAll('tr[data-voce]').forEach(function(a){var t=a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');a.hidden=!!v&&t.indexOf(v)<0;});});})();
+    var n=0;document.querySelectorAll('tr[data-voce]').forEach(function(a){var t=a.textContent.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');a.hidden=!!v&&t.indexOf(v)<0;if(!a.hidden)n++;});
+    var e=document.querySelector('[data-filtro-vuoto]');if(e)e.hidden=!(v&&!n);});})();
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://rete-siti.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

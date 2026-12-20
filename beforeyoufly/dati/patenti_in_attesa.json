@@ -1,0 +1,120 @@
+{
+ "_nota": "20/12/2026: le 21 pagine Paese × patente nate dalle ricerche lette il 18/12 (dati/patenti_domanda.json, «pagine») NON si generano: niente pagina, niente sitemap, nessun link dagli indici (le righe della tabella della patente restano, con l'ancora nell'indice come prima). Motivo: sito in revisione per la qualità; 17 erano sottili (meno di 300 parole proprie in <main>) e le 4 in indice avevano 30–73 parole proprie fuori dalle citazioni. Restano in attesa finché OGNUNA ha almeno «soglia_parole_proprie_fuori_citazioni» parole proprie fuori dalle citazioni (misura del cancello della pubblicità, genera.py parole_proprie); per farne uscire una: arricchirla solo con dati veri, misurarla, togliere qui il suo codice. Letto da genera.py (PAGINE_PAT_IN_ATTESA) e da verifica.py, punto 18.",
+ "dal": "2026-12-20",
+ "soglia_parole_proprie_fuori_citazioni": 300,
+ "pagine": {
+  "uk": [
+   "BE",
+   "DK",
+   "EG",
+   "JM",
+   "KR",
+   "NG",
+   "NP",
+   "PH",
+   "QA",
+   "RU"
+  ],
+  "ca": [
+   "BD",
+   "EG",
+   "LB",
+   "NP",
+   "OM",
+   "SA",
+   "TH",
+   "ZA"
+  ],
+  "au": [
+   "BE",
+   "CO",
+   "KH"
+  ]
+ },
+ "misura_20_12": {
+  "driving-abroad/uk-licence/belgium/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 261
+  },
+  "driving-abroad/uk-licence/denmark/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 285
+  },
+  "driving-abroad/uk-licence/egypt/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 254
+  },
+  "driving-abroad/uk-licence/jamaica/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 238
+  },
+  "driving-abroad/uk-licence/nepal/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 251
+  },
+  "driving-abroad/uk-licence/nigeria/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 285
+  },
+  "driving-abroad/uk-licence/philippines/": {
+   "parole_proprie_fuori_citazioni": 30,
+   "parole_proprie_in_main_con_citazioni": ">= 300"
+  },
+  "driving-abroad/uk-licence/qatar/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 239
+  },
+  "driving-abroad/uk-licence/russia/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 211
+  },
+  "driving-abroad/uk-licence/south-korea/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 251
+  },
+  "driving-abroad/canadian-licence/bangladesh/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 147
+  },
+  "driving-abroad/canadian-licence/egypt/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 149
+  },
+  "driving-abroad/canadian-licence/lebanon/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 158
+  },
+  "driving-abroad/canadian-licence/nepal/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 146
+  },
+  "driving-abroad/canadian-licence/oman/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 184
+  },
+  "driving-abroad/canadian-licence/saudi-arabia/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 161
+  },
+  "driving-abroad/canadian-licence/south-africa/": {
+   "parole_proprie_fuori_citazioni": 73,
+   "parole_proprie_in_main_con_citazioni": ">= 300"
+  },
+  "driving-abroad/canadian-licence/thailand/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 246
+  },
+  "driving-abroad/australian-licence/belgium/": {
+   "parole_proprie_fuori_citazioni": 32,
+   "parole_proprie_in_main_con_citazioni": ">= 300"
+  },
+  "driving-abroad/australian-licence/cambodia/": {
+   "parole_proprie_fuori_citazioni": 67,
+   "parole_proprie_in_main_con_citazioni": ">= 300"
+  },
+  "driving-abroad/australian-licence/colombia/": {
+   "parole_proprie_fuori_citazioni": null,
+   "parole_proprie_in_main_con_citazioni": 240
+  }
+ }
+}

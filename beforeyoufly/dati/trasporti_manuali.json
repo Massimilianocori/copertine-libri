@@ -97,7 +97,7 @@
     },
     {
      "q": "How do you pay for the tram in Amsterdam?",
-     "query": "how to pay for tram in amsterdam",
+     "query": "how to pay for tram and metro in amsterdam",
      "pre": "GVB says:",
      "cit": [
       "ams2"
@@ -433,7 +433,7 @@
     },
     {
      "q": "Can you pay contactless on the Brussels metro?",
-     "query": "brussels metro contactless payment",
+     "query": "brussels metro contactless",
      "pre": "Yes. STIB-MIVB says:",
      "cit": [
       "bru3"
@@ -761,15 +761,6 @@
       "gva2"
      ],
      "post": ""
-    },
-    {
-     "q": "What if I forgot my travel pass in Geneva?",
-     "query": "geneva public transport fine",
-     "pre": "tpg says:",
-     "cit": [
-      "gva3"
-     ],
-     "post": ""
     }
    ]
   },
@@ -957,7 +948,7 @@
     },
     {
      "q": "Does the Lisbon metro take contactless?",
-     "query": "does lisbon metro take contactless",
+     "query": "lisbon metro contactless",
      "pre": "Yes. Metro Lisboa says:",
      "cit": [
       "lis4",
@@ -1045,7 +1036,7 @@
     },
     {
      "q": "Does the Madrid metro take contactless?",
-     "query": "does madrid metro take contactless",
+     "query": "madrid metro contactless",
      "pre": "Yes, at some gates. Metro de Madrid says:",
      "cit": [
       "mad2",

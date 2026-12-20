@@ -122,16 +122,6 @@
      "post": "Winter tyres are one choice: snow chains on board are the other."
     },
     {
-     "query": "winter tyres italy dates",
-     "q": "What are the dates for winter tyres in Italy?",
-     "cit": [
-      "dir_periodo",
-      "dir_montagna"
-     ],
-     "pre": "The Ministry of Infrastructure and Transport says (our translation from Italian):",
-     "post": "Check the signs on the road you will use: some roads have other dates."
-    },
-    {
      "query": "snow chains italy car rental",
      "q": "Do I need snow chains in Italy with a rental car?",
      "cit": [

@@ -407,15 +407,6 @@
    ],
    "faq": [
     {
-     "q": "Can I drive in Ontario with a UK licence?",
-     "query": "can i drive in ontario with a uk licence",
-     "pre": "As a visitor, yes, with a valid licence. The Ontario Driver’s Handbook lists what visitors need:",
-     "cit": [
-      "on1"
-     ],
-     "post": "If you move to Ontario, Great Britain and Northern Ireland are on Ontario’s licence exchange list."
-    },
-    {
      "q": "Can I drive in Ontario with a foreign licence after I move there?",
      "query": "can i drive in ontario with a foreign license",
      "pre": "",
@@ -844,16 +835,6 @@
       "ns6"
      ],
      "post": "Plan on 90 days unless the Registry of Motor Vehicles confirms the longer period. If you move there, a licence from a US state can usually be exchanged with no testing."
-    },
-    {
-     "q": "Can I drive in Nova Scotia with an Indian licence?",
-     "query": "can i drive in nova scotia with indian license",
-     "pre": "The visitor rule does not name countries, but two Government of Nova Scotia pages give different limits:",
-     "cit": [
-      "ns1",
-      "ns6"
-     ],
-     "post": "Plan on 90 days unless the Registry of Motor Vehicles confirms the longer period."
     }
    ]
   },

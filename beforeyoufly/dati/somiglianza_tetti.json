@@ -1,0 +1,91 @@
+{
+ "_nota": "20/12/2026 (pagine quasi doppie). Tetti per verifica.py, punto 43: pagine in indice con più del 70 % di parole in comune (testo in <main>, 2 × parole in comune / somma delle parole) con un'altra pagina in indice. Ammesse solo dove i dati veri sono quasi uguali o la pagina è fatta di pochi numeri nello stesso modello; ogni voce dice perché. Il tetto è la misura arrotondata per eccesso al centesimo. Un tetto per una pagina fuori dalla sitemap è un errore; un tetto oltre 0,02 sopra la misura o per una pagina tornata sotto 0,70 dà un avviso.",
+ "misurato_il": "2026-12-20",
+ "soglia": 0.7,
+ "tetti": {
+  "india-e-visa-fee/philippines/": {
+   "tetto": 0.93,
+   "con": "india-e-visa-fee/singapore/",
+   "misura": 0.9272,
+   "motivo": "Pagine fatte di 7 tariffe nello stesso modello. Filippine e Singapore hanno 5 tariffe su 7 uguali (e-Tourist 30 giorni $0 e $0, 5 anni $200, e-Medical $80, e-Medical Attendant $80); diverse solo 1 anno ($40 contro $25) ed e-Business ($220 contro $120). Candidate all'unione nell'indice (ancore per nazionalità, come Australia/Canada/Nuova Zelanda il 15/12), decisione da prendere a mano. Dal 20/12 anche Singapore ha la domanda sul visto all'arrivo (ricerca misurata «india visa on arrival for singaporeans»; elenco delle nazionalità ricalcolato come fa raccolta/india_evisa.py): stessa risposta «No» con le stesse due citazioni ufficiali delle Filippine, quindi 0,93 come al 18/12."
+  },
+  "india-e-visa-fee/singapore/": {
+   "tetto": 0.93,
+   "con": "india-e-visa-fee/philippines/",
+   "misura": 0.9272,
+   "motivo": "Pagine fatte di 7 tariffe nello stesso modello. Filippine e Singapore hanno 5 tariffe su 7 uguali (e-Tourist 30 giorni $0 e $0, 5 anni $200, e-Medical $80, e-Medical Attendant $80); diverse solo 1 anno ($40 contro $25) ed e-Business ($220 contro $120). Candidate all'unione nell'indice (ancore per nazionalità, come Australia/Canada/Nuova Zelanda il 15/12), decisione da prendere a mano. Dal 20/12 anche Singapore ha la domanda sul visto all'arrivo (ricerca misurata «india visa on arrival for singaporeans»; elenco delle nazionalità ricalcolato come fa raccolta/india_evisa.py): stessa risposta «No» con le stesse due citazioni ufficiali delle Filippine, quindi 0,93 come al 18/12."
+  },
+  "india-e-visa-fee/japan/": {
+   "tetto": 0.83,
+   "con": "india-e-visa-fee/philippines/",
+   "misura": 0.8255,
+   "motivo": "Dati diversi ma pochi: il Giappone ha $10/$25 per i 30 giorni e $25 per tutti gli altri 5 visti; le Filippine $0/$0, $40, $200, $220, $80, $80. La somiglianza viene dal modello (tabella di 7 righe, fonte, confronto, FAQ) su una pagina di circa 770 parole. Candidata all'unione nell'indice come Filippine e Singapore; decisione da prendere a mano."
+  },
+  "available-in/apple-music/": {
+   "tetto": 0.87,
+   "con": "available-in/apple-tv/",
+   "misura": 0.8601,
+   "motivo": "Stessa fonte (pagina Apple dei Paesi per servizio): Apple Music e Apple TV sono disponibili in 172 e 168 Paesi della tabella, insiemi del «Yes» uguali al 97,7 % (Jaccard). La tabella dei Paesi è il contenuto della pagina."
+  },
+  "available-in/apple-tv/": {
+   "tetto": 0.87,
+   "con": "available-in/apple-music/",
+   "misura": 0.8601,
+   "motivo": "Stessa fonte (pagina Apple dei Paesi per servizio): Apple Music e Apple TV sono disponibili in 172 e 168 Paesi della tabella, insiemi del «Yes» uguali al 97,7 % (Jaccard). La tabella dei Paesi è il contenuto della pagina."
+  },
+  "available-in/google-fi/": {
+   "tetto": 0.78,
+   "con": "available-in/apple-music/",
+   "misura": 0.7791,
+   "motivo": "Tabelle dei Paesi quasi uguali: «Yes» in 202 Paesi per Google Fi e 172 per Apple Music, insiemi uguali al 74,8 % (Jaccard); con Spotify (227) all'81,8 %. Righe e nomi dei Paesi sono il contenuto della pagina."
+  },
+  "available-in/spotify/": {
+   "tetto": 0.77,
+   "con": "available-in/apple-music/",
+   "misura": 0.768,
+   "motivo": "Tabelle dei Paesi quasi uguali: «Yes» in 227 Paesi per Spotify, 172 per Apple Music (Jaccard 72 %), 202 per Google Fi (81,8 %)."
+  },
+  "available-in/starlink/": {
+   "tetto": 0.73,
+   "con": "available-in/spotify/",
+   "misura": 0.7239,
+   "motivo": "Tabelle dei Paesi quasi uguali: «Yes» in 173 Paesi per Starlink e 227 per Spotify, insiemi uguali al 70,2 % (Jaccard), su 250 righe."
+  },
+  "liquids/barcelona/": {
+   "tetto": 0.86,
+   "con": "liquids/madrid/",
+   "misura": 0.8512,
+   "motivo": "Stessa fonte: tutte e due le pagine citano la pagina generale di Aena sul bagaglio a mano (Aena gestisce gli aeroporti pubblici spagnoli; nessuna pagina sui liquidi per il singolo aeroporto), letta il 5/11/2026; stessa regola (100 ml, busta da 1 litro) e stesse frasi."
+  },
+  "liquids/madrid/": {
+   "tetto": 0.86,
+   "con": "liquids/barcelona/",
+   "misura": 0.8512,
+   "motivo": "Stessa fonte: pagina generale di Aena sul bagaglio a mano, la stessa di Barcellona; stessa regola e stesse frasi."
+  },
+  "liquids/milan-linate/": {
+   "tetto": 0.75,
+   "con": "liquids/milan-malpensa/",
+   "misura": 0.7473,
+   "motivo": "Le pagine ufficiali dei due aeroporti di Milano (lette il 10/12/2026) danno la stessa frase: «At Milan Linate and Milan Malpensa Terminal 1, it is once again permitted to carry liquids … 2 litres …». Malpensa ha in più la frase sul Terminal 2 (100 ml)."
+  },
+  "liquids/milan-malpensa/": {
+   "tetto": 0.75,
+   "con": "liquids/milan-linate/",
+   "misura": 0.7473,
+   "motivo": "Stessa frase ufficiale di Linate (Linate e Malpensa Terminal 1: 2 litri), più la frase sul Terminal 2 (100 ml)."
+  },
+  "ticket-release-dates/ghibli-museum/": {
+   "tetto": 0.71,
+   "con": "ticket-release-dates/ghibli-park/",
+   "misura": 0.7061,
+   "motivo": "Stessa regola ufficiale di vendita: il 10 di ogni mese, ora del Giappone (10:00 il Museo, 14:00 il Parco), biglietti su Lawson Ticket; quindi le stesse 6 date calcolate (10 gennaio – 10 giugno 2027)."
+  },
+  "ticket-release-dates/ghibli-park/": {
+   "tetto": 0.71,
+   "con": "ticket-release-dates/ghibli-museum/",
+   "misura": 0.7061,
+   "motivo": "Stessa regola ufficiale di vendita: il 10 di ogni mese, ora del Giappone (10:00 il Museo, 14:00 il Parco), biglietti su Lawson Ticket; quindi le stesse 6 date calcolate (10 gennaio – 10 giugno 2027)."
+  }
+ }
+}

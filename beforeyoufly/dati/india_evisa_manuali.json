@@ -60,8 +60,7 @@
    {"id": "5anni", "q": "How much is the 5-year India e-Visa?", "query": "india 5 year e visa cost"},
    {"id": "business", "q": "How much is the India e-Business Visa?", "query": "india e business visa fee"},
    {"id": "medico", "q": "How much is the India e-Medical Visa?", "query": "india medical visa fee"},
-   {"id": "ue", "q": "How much is the India e-Visa for EU citizens?", "query": "india visa fee for eu citizens"},
-   {"id": "pagare", "q": "How do I pay the Indian e-Visa fee?", "query": "how to pay indian e visa fee", "pre": "Online, on the official website only. Asked whether any other website can take applications, the official e-Visa page answers:", "cit": ["ev_ufficiale", "ev_4giorni", "ev_3"]},
+   {"id": "pagare", "q": "How do I pay the Indian e-Visa fee?", "query": "how to pay indian visa fee", "pre": "Online, on the official website only. Asked whether any other website can take applications, the official e-Visa page answers:", "cit": ["ev_ufficiale", "ev_4giorni", "ev_3"]},
    {"id": "rimborso", "q": "Is the Indian e-Visa fee refunded if my visa is refused?", "query": "indian visa fee refund", "pre": "No. The official e-Visa page says:", "cit": ["ev_rimborso"]},
    {"id": "transito", "q": "How much is the India e-Transit Visa?", "query": "how much is india e transit visa", "pre": "The two official fee tables do not give a fee for the e-Transit Visa: they cover only the e-Tourist, e-Business, e-Medical and e-Medical Attendant visas. The e-Visa page says the fee is set by country:", "cit": ["ev_paese"], "post": "Check the fee shown on the official website before you pay."}
   ],
@@ -69,17 +68,16 @@
    {"q": "Which countries get a visa on arrival in India?", "query": "india visa on arrival countries", "pre": "Only three, according to the official e-Visa page:", "cit": ["ev_voa"]},
    {"q": "Can US citizens get a visa on arrival in India?", "query": "india visa on arrival for us citizens", "pre": "No. The official e-Visa page says:", "cit": ["ev_voa", "ev_voa_altri"]},
    {"q": "Can UK citizens get a visa on arrival in India?", "query": "india visa on arrival for uk citizens", "pre": "No. The visa on arrival is only for nationals of Japan, South Korea and the UAE; the official e-Visa page says:", "cit": ["ev_voa_altri"]},
-   {"q": "How much is the visa on arrival in India?", "query": "indian visa on arrival cost", "pre": "India’s official visa website says:", "cit": ["voa_costo"]},
-   {"q": "Can UAE nationals get a visa on arrival in India?", "query": "india visa on arrival for uae nationals", "pre": "Only if they have had an Indian e-Visa or paper visa before. The official visa website says:", "cit": ["voa_uae"]}
+   {"q": "Can UAE nationals get a visa on arrival in India?", "query": "india visa on arrival uae", "pre": "Only if they have had an Indian e-Visa or paper visa before. The official visa website says:", "cit": ["voa_uae"]}
   ],
   "arrivo": [
-   {"q": "Who needs to fill in the India e-Arrival card?", "query": "e arrival card india who needs to fill", "pre": "Foreigners and OCI cardholders. India’s official visa website says:", "cit": ["home_arrivo_obbligo"]},
-   {"q": "When should I fill in the India e-Arrival card?", "query": "india e arrival card when to fill", "pre": "In the 72 hours before you arrive. The Bureau of Immigration says:", "cit": ["gg_arrivo"]},
+   {"q": "Who needs to fill in the India e-Arrival card?", "query": "india e arrival card who needs to fill", "pre": "Foreigners and OCI cardholders. India’s official visa website says:", "cit": ["home_arrivo_obbligo"]},
+   {"q": "When should I fill in the India e-Arrival card?", "query": "e arrival card india when to fill", "pre": "In the 72 hours before you arrive. The Bureau of Immigration says:", "cit": ["gg_arrivo"]},
    {"q": "Do OCI cardholders need the e-Arrival card?", "query": "india e arrival card for oci holders", "pre": "Yes. India’s official visa website says:", "cit": ["home_arrivo_obbligo"]},
    {"q": "Do Indian citizens need the e-Arrival card?", "query": "india e arrival card for indian citizens", "pre": "The official pages we read speak only of foreigners and OCI cardholders and do not mention Indian passport holders:", "cit": ["home_arrivo"], "post": "If you travel on an Indian passport, check with your airline or the Bureau of Immigration."},
    {"q": "Is the e-Arrival card the same as the e-Visa?", "query": "india e visa e arrival card", "pre": "No. India’s official visa website says of the e-Arrival card:", "cit": ["home_arrivo_cosa"], "post": "You still need your e-Visa (or another visa or OCI card) to enter India."},
    {"q": "What is the official e-Arrival card website, and is there an app?", "query": "india e arrival card official website", "pre": "The form is at indianvisaonline.gov.in/earrival. India’s official visa website says:", "cit": ["home_arrivo"]},
-   {"q": "Do I also need the Air Suvidha form?", "query": "e arrival card india and air suvidha", "pre": "India’s official visa website says:", "cit": ["home_suvidha"]}
+   {"q": "Do I also need the Air Suvidha form?", "query": "india e arrival card air suvidha", "pre": "India’s official visa website says:", "cit": ["home_suvidha"]}
   ],
   "de": [
    {"id": "kosten", "q": "Was kostet das e-Visum für Indien?", "query": "indien e visum kosten"},
@@ -99,7 +97,6 @@
    {"id": "business", "q": "Quel est le prix du e-Visa business pour l’Inde ?", "query": "prix e visa business inde"},
    {"id": "belgique", "q": "Quel est le prix du visa pour l’Inde pour les Belges ?", "query": "visa inde belgique prix"},
    {"id": "suisse", "q": "Quel est le prix du visa pour l’Inde pour les Suisses ?", "query": "visa inde suisse prix"},
-   {"id": "maroc", "q": "Quel est le prix du visa pour l’Inde pour les Marocains ?", "query": "prix visa inde pour marocain"},
    {"id": "officiel", "q": "Quel est le site officiel du e-Visa pour l’Inde ?", "query": "e visa inde site officiel"}
   ]
  },
