@@ -366,3 +366,7 @@ DOPO L'APPROVAZIONE ADSENSE (non prima: lo studio del 5/12 vieta sezioni nuove s
 - Visa: 159 pagine con un doppione sopra 0,85 (refusal-rates 47, moved-to 43, cerimonie 26, nurses 11). In lavorazione: cerimonie, moved-to, nurses (refusal-rates non si tocca: porta le visite da ChatGPT). Pubblicazione mer 23/12 sera. Obiettivo: visite Google alle pagine dei comuni da 15 (1-19/12) ad almeno 40 in 19 giorni, controllo 12/1/2027.
 - Before You Fly: 12 sopra 0,85 (available-in 7, india-e-visa-fee 3, liquids 2) + 21 pagine guida all'estero pronte. Pubblicazione gio 24/12 sera.
 - Payroll: nessuna sopra 0,85. EsameB1: 2 sopra 0,85 (bologna/verona, esempi c1/c2), più l'indicizzazione delle 45 pagine (ESAMEB1-INDICIZZAZIONE.md).
+
+**Domenica 20/12/2026, PagaCCNL pubblicato (b52843a8c).** Pagine dei livelli con declaratoria, profili, periodo di prova e parametro dal testo del contratto; testo ripetuto tolto. Revisione 7/10 → corretto → 9/10. Coppie sopra 0,60: 331 → 120, massimo 0,928 → 0,878. AdSense 37 → 35 pagine (perse logistica C3, G1, multiservizi 4, 5, terziario Q; guadagnate metalmeccanici C2, D1, terziario 5).
+Obiettivo: pagine indicizzate da 18 (Search Console 14/12) ad almeno 35; visite Google da 11 (22/11-19/12) ad almeno 30 in 4 settimane. Controllo 10/1/2027. Se non si muove: unire le pagine dei livelli logistica viaggianti con lo stesso testo (C3/A3, H1/G1).
+Visa anticipata a lunedì 21/12 sera se la revisione passa; Before You Fly martedì 22/12.
