@@ -1,8 +1,8 @@
 {
 "_nota": "Generato da raccolta/opt.py: non modificare a mano (i valori letti a mano stanno in LETTURE dentro lo script). Fonti: USCIS, ICE/SEVP, Federal Register, eCFR, lette il giorno indicato.",
-"generato_il": "2026-12-17",
-"letto_il": "2026-12-17",
-"impronta": "43ef52f7db8bf6af7719",
+"generato_il": "2026-12-21",
+"letto_il": "2026-12-21",
+"impronta": "fb3957bbb1f946b2196c",
 "domanda": {
 "data": "2026-10-30",
 "metodo": "https://suggestqueries.google.com/complete/search?client=firefox&gl=<us|in>&hl=en&q=…",
@@ -513,7 +513,7 @@
 "titolo": "I-765, Application for Employment Authorization",
 "editore": "U.S. Citizenship and Immigration Services (USCIS)",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "12/01/2026",
 "sha256": "13d9fcb7975fdf0cdd88da62312bfe659ffef0ac397eafa56ad60296bb5a2082"
 },
@@ -522,7 +522,7 @@
 "titolo": "G-1055, Fee Schedule",
 "editore": "USCIS",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "11/30/2026",
 "sha256": "4716eb02231c175b6eaba4e274f38c174696e3d55dce194127f3618c627de5b6"
 },
@@ -531,7 +531,7 @@
 "titolo": "G-1055, Fee Schedule: Form I-765",
 "editore": "USCIS",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "11/30/2026",
 "sha256": "e0e14ed91dc183e371e3268520b9a33c931de37c26c056e1ba522d4a87ef46c4"
 },
@@ -540,7 +540,7 @@
 "titolo": "G-1055, Fee Schedule: Form I-907, Request for Premium Processing Service",
 "editore": "USCIS",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "11/30/2026",
 "sha256": "fae13ab5b70a998661f09206b952bc9947c10089fbe507bccf89b42013806f70"
 },
@@ -549,7 +549,7 @@
 "titolo": "Optional Practical Training (OPT) for F-1 Students",
 "editore": "USCIS",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "11/25/2024",
 "sha256": "bed18ff7a015acb527a805808b519713ba26ab1a404a0fef38533a23ba15c020"
 },
@@ -558,7 +558,7 @@
 "titolo": "Optional Practical Training Extension for STEM Students (STEM OPT)",
 "editore": "USCIS",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "01/30/2026",
 "sha256": "42432271f566676e8268168ae6494df0ab1c4ac17d5fdb0677ab8be66370f017"
 },
@@ -567,7 +567,7 @@
 "titolo": "How Do I Request Premium Processing?",
 "editore": "USCIS",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "11/10/2026",
 "sha256": "57f179415da302c6f48ab7a380a0d8980c8e5d016b64ee422daaac628da7e836"
 },
@@ -576,7 +576,7 @@
 "titolo": "Forms Available to File Online",
 "editore": "USCIS",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "12/07/2026",
 "sha256": "6c24a320711bdbde08bd41398869b8aa463d6d08acf51594ef1eba9df507542b"
 },
@@ -585,7 +585,7 @@
 "titolo": "Practical Training",
 "editore": "U.S. Immigration and Customs Enforcement (ICE), SEVP",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "12/10/2024",
 "sha256": "97dd97f3c5edf77cb72112d61ca1ad13539719d659c7eae318951d5e91334143"
 },
@@ -594,7 +594,7 @@
 "titolo": "SEVIS Help Hub: Unemployment Counter",
 "editore": "Study in the States (DHS, SEVP)",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "July 27, 2026",
 "sha256": "fe84f03e04b024f44af5143336caaaec6b2d01787e44d09ea3efe9e9e7b596ea"
 },
@@ -603,7 +603,7 @@
 "titolo": "SEVIS Help Hub: F-1 Optional Practical Training (OPT)",
 "editore": "Study in the States (DHS, SEVP)",
 "http": 200,
-"letto_il": "2026-12-17",
+"letto_il": "2026-12-21",
 "aggiornata": "May 19, 2025",
 "sha256": "9cd7f97fddec11cc1211f693837ba467d03ca32ba991d24fb22a11ca815c4e99"
 }
@@ -621,7 +621,7 @@
 "abstract": "This rule proposes new fees for Optional Practical Training (OPT) to combat fraud, strengthen the integrity of the immigration system, and protect U.S. workers. The following fees would apply for each F-1 nonimmigrant student to engage in OPT through a Student and Exchange Visitor Program-certified institution: $70,000 for initial OPT; and $30,000 for any subsequent OPT.",
 "document_number": "2026-20660",
 "sha256_pdf": "9d2d908b51089dce29c15f54f0052439d8b47c322583c93496c88eeeac130b8a",
-"letto_il": "2026-12-17"
+"letto_il": "2026-12-21"
 },
 "durata_fissa": {
 "title": "Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media",
@@ -635,7 +635,7 @@
 "abstract": "The Department of Homeland Security (DHS) is amending its regulations to change the admission period in the F, J, and I classifications from duration of status to an admission for a fixed time period, and additional changes to admission and extension requirements. This final rule will provide additional protections and oversight of these nonimmigrant categories and will allow DHS to better evaluate whether these nonimmigrants are maintaining status while temporarily in the United States. This final rule provides amendments to the proposed rule covering this topic that was published in the Federal Register on August 28, 2025.",
 "document_number": "2026-14439",
 "sha256_pdf": "bfe2b88c4aef74ce2dc0bd5e435e14c43bd72ed3472b51e260a5fa85c2c3fcb4",
-"letto_il": "2026-12-17"
+"letto_il": "2026-12-21"
 },
 "premium": {
 "title": "Adjustment to Premium Processing Fees",
@@ -649,7 +649,7 @@
 "abstract": "The Department of Homeland Security (DHS) is increasing premium processing fees charged by U.S. Citizenship and Immigration Services (USCIS) to reflect the amount of inflation from June 2023 through June 2025 according to the Consumer Price Index for All Urban Consumers.",
 "document_number": "2026-00321",
 "sha256_pdf": "c1b6eef68d58dc44f553e4018d8dc47bb240661eecf617d545acb541e502aac6",
-"letto_il": "2026-12-17"
+"letto_il": "2026-12-21"
 },
 "hr1_2027": {
 "title": "Fiscal Year 2027 Inflation Adjustment to H.R. 1 Immigration Fees",
@@ -663,7 +663,7 @@
 "abstract": "U.S. Citizenship and Immigration Services (USCIS), a component of the Department of Homeland Security (DHS), is announcing inflationary adjustments to immigration-related fees administered by USCIS under the One Big Beautiful Bill Act (H.R. 1) for Fiscal Year (FY) 2027. H.R. 1 mandates that USCIS adjust the H.R. 1 fees annually. This notice outlines the adjusted fees and their effective date.",
 "document_number": "2026-20187",
 "sha256_pdf": "2e8e59b2e08d2fa19f236acda5ca7b686a570d6badcbee8e9bbd912e8bfb5044",
-"letto_il": "2026-12-17"
+"letto_il": "2026-12-21"
 }
 },
 "ecfr": {

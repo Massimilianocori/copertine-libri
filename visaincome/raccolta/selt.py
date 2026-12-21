@@ -49,7 +49,7 @@ UA = {"User-Agent": "Python-urllib/3 (client semplice, nessun browser)"}
 PAGINA = "https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt"
 API = "https://www.gov.uk/api/content/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt"
 ALLEGATI = {  # chiave -> parola che deve stare nel nome del file ODS linkato dalla pagina
-    "centri_uk": "test_centres_in_the_UK",
+    "centri_uk": "te[as]t_centres_in_the_UK",  # 21/12/2026: il file dell'11/12 su GOV.UK si chiama «teat_centres» (refuso loro)
     "centri_estero": "test_centres_outside_the_UK",
     "test_uk": "Tests_taken_in_the_UK",
     "test_estero": "Tests_taken_outside_the_UK",
@@ -274,7 +274,7 @@ def main():
     allegati = {}
     for href in sorted(set(re.findall(r'href="(https://assets\.publishing\.service\.gov\.uk/[^"]+\.ods)"', corpo))):
         for k, parola in ALLEGATI.items():
-            if parola in href:
+            if re.search(parola, href):
                 allegati[k] = href
     if set(allegati) != set(ALLEGATI):
         errori.append(f"pagina SELT: allegati ODS trovati solo per {sorted(allegati)}")
