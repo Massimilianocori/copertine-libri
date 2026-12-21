@@ -1,6 +1,6 @@
 {
  "_nota": "Raccolto da raccolta/prefetture.py: solo campi d'ufficio (nessun nome di persona) delle pagine «Cittadinanza» delle Prefetture.",
- "letto_il": "2026-12-18",
+ "letto_il": "2026-12-21",
  "fonte_elenco": "https://prefettura.interno.gov.it/it/prefetture",
  "prefetture": [
   {
@@ -9,7 +9,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/agrigento/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Agrigento",
    "rubrica": {},
    "email_testo": [],
@@ -30,7 +30,7 @@
    "regione": "Piemonte",
    "url": "https://prefettura.interno.gov.it/it/prefetture/alessandria/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Alessandria",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -74,7 +74,7 @@
    "regione": "Marche",
    "url": "https://prefettura.interno.gov.it/it/prefetture/ancona/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Ancona",
    "rubrica": {},
    "email_testo": [
@@ -133,7 +133,7 @@
    "regione": "Valle d'Aosta",
    "url": "https://prefettura.interno.gov.it/it/prefetture/aosta/cittadinanza",
    "stato": 500,
-   "letto_il": "2026-12-18"
+   "letto_il": "2026-12-21"
   },
   {
    "slug": "arezzo",
@@ -141,7 +141,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/arezzo/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Arezzo",
    "rubrica": {},
    "email_testo": [
@@ -181,7 +181,7 @@
    "regione": "Marche",
    "url": "https://prefettura.interno.gov.it/it/prefetture/ascoli-piceno/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Ascoli Piceno",
    "rubrica": {
     "Nome ufficio": "Cittadinanza, Legalizzazione documenti, Persone giuridiche, Orfani di guerra ed equiparati",
@@ -233,7 +233,7 @@
    "regione": "Piemonte",
    "url": "https://prefettura.interno.gov.it/it/prefetture/asti/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Asti",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -269,7 +269,7 @@
    "regione": "Campania",
    "url": "https://prefettura.interno.gov.it/it/prefetture/avellino/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Avellino",
    "rubrica": {},
    "email_testo": [],
@@ -311,7 +311,7 @@
    "regione": "Puglia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/bari/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Bari",
    "rubrica": {},
    "email_testo": [
@@ -343,7 +343,7 @@
    "regione": "Puglia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/barletta-andria-trani/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Barletta Andria Trani",
    "rubrica": {},
    "email_testo": [
@@ -372,7 +372,7 @@
    "regione": "Veneto",
    "url": "https://prefettura.interno.gov.it/it/prefetture/belluno/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Belluno",
    "rubrica": {},
    "email_testo": [],
@@ -404,7 +404,7 @@
    "regione": "Campania",
    "url": "https://prefettura.interno.gov.it/it/prefetture/benevento/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Benevento",
    "rubrica": {},
    "email_testo": [
@@ -429,7 +429,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/bergamo/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Bergamo",
    "rubrica": {},
    "email_testo": [
@@ -484,7 +484,7 @@
    "regione": "Piemonte",
    "url": "https://prefettura.interno.gov.it/it/prefetture/biella/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Biella",
    "rubrica": {},
    "email_testo": [
@@ -507,7 +507,7 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/bologna/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Bologna",
    "rubrica": {},
    "email_testo": [
@@ -536,7 +536,7 @@
    "regione": "Trentino-Alto Adige",
    "url": "https://prefettura.interno.gov.it/it/prefetture/bolzano/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Commissariato del Governo per la Provincia di Bolzano",
    "rubrica": {},
    "email_testo": [
@@ -573,7 +573,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/brescia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Brescia",
    "rubrica": {},
    "email_testo": [
@@ -603,7 +603,7 @@
    "regione": "Puglia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/brindisi/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Brindisi",
    "rubrica": {},
    "email_testo": [],
@@ -645,7 +645,7 @@
    "regione": "Sardegna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/cagliari/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Cagliari",
    "rubrica": {},
    "email_testo": [
@@ -669,7 +669,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/caltanissetta/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Caltanissetta",
    "rubrica": {},
    "email_testo": [
@@ -692,7 +692,7 @@
    "regione": "Molise",
    "url": "https://prefettura.interno.gov.it/it/prefetture/campobasso/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Campobasso",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -732,7 +732,7 @@
    "regione": "Campania",
    "url": "https://prefettura.interno.gov.it/it/prefetture/caserta/cittadinanza",
    "stato": 500,
-   "letto_il": "2026-12-18"
+   "letto_il": "2026-12-21"
   },
   {
    "slug": "catania",
@@ -740,7 +740,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/catania/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Catania",
    "rubrica": {},
    "email_testo": [],
@@ -774,7 +774,7 @@
    "regione": "Calabria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/catanzaro/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Catanzaro",
    "rubrica": {
     "Nome ufficio": "Cittadinanza",
@@ -830,7 +830,7 @@
     {
      "titolo": "consenso_al_trattamento_dei_dati_personali.docx",
      "url": "https://prefettura.interno.gov.it/sites/default/files/16/2024-05/consenso_al_trattamento_dei_dati_personali.docx",
-     "stato": 500
+     "stato": 200
     },
     {
      "titolo": "decreto_legge_4_ottobre_2018_n.113.docx",
@@ -850,7 +850,7 @@
     {
      "titolo": "avviso_per_l-utenza.pdf",
      "url": "https://prefettura.interno.gov.it/sites/default/files/16/2024-05/avviso_per_l-utenza.pdf",
-     "stato": 500
+     "stato": 200
     }
    ],
    "ultimo_aggiornamento": "Venerdì 30 Ottobre 2026, ore 12:59",
@@ -869,7 +869,7 @@
    "regione": "Abruzzo",
    "url": "https://prefettura.interno.gov.it/it/prefetture/chieti/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Chieti",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -929,7 +929,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/como/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Como",
    "rubrica": {
     "Nome ufficio": "CITTADINANZA"
@@ -942,7 +942,7 @@
     {
      "titolo": "cittadinanza_italiana_revisione_del_procedimento.pdf",
      "url": "https://prefettura.interno.gov.it/sites/default/files/27/2024-04/cittadinanza_italiana_revisione_del_procedimento.pdf",
-     "stato": 200
+     "stato": 500
     },
     {
      "titolo": "riconoscimento_della_cittadinanza_italiana_iure_sanguinis.pdf",
@@ -1001,7 +1001,7 @@
    "regione": "Calabria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/cosenza/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Cosenza",
    "rubrica": {},
    "email_testo": [
@@ -1040,7 +1040,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/cremona/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Cremona",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -1109,7 +1109,7 @@
    "regione": "Calabria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/crotone/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Crotone",
    "rubrica": {},
    "email_testo": [
@@ -1134,7 +1134,7 @@
    "regione": "Piemonte",
    "url": "https://prefettura.interno.gov.it/it/prefetture/cuneo/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Cuneo",
    "rubrica": {},
    "email_testo": [
@@ -1190,7 +1190,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/enna/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Enna",
    "rubrica": {},
    "email_testo": [
@@ -1225,7 +1225,7 @@
    "regione": "Marche",
    "url": "https://prefettura.interno.gov.it/it/prefetture/fermo/cittadinanza",
    "stato": 500,
-   "letto_il": "2026-12-18"
+   "letto_il": "2026-12-21"
   },
   {
    "slug": "ferrara",
@@ -1233,7 +1233,7 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/ferrara/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Ferrara",
    "rubrica": {},
    "email_testo": [
@@ -1270,7 +1270,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/firenze/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Firenze",
    "rubrica": {},
    "email_testo": [
@@ -1335,7 +1335,7 @@
    "regione": "Puglia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/foggia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Foggia",
    "rubrica": {},
    "email_testo": [
@@ -1358,7 +1358,7 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/forli-cesena/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Forlì-Cesena",
    "rubrica": {},
    "email_testo": [
@@ -1402,7 +1402,7 @@
    "regione": "Lazio",
    "url": "https://prefettura.interno.gov.it/it/prefetture/frosinone/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Frosinone",
    "rubrica": {},
    "email_testo": [
@@ -1431,7 +1431,7 @@
    "regione": "Liguria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/genova/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Genova",
    "rubrica": {},
    "email_testo": [
@@ -1480,7 +1480,7 @@
    "regione": "Friuli-Venezia Giulia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/gorizia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Gorizia",
    "rubrica": {},
    "email_testo": [
@@ -1505,7 +1505,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/grosseto/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Grosseto",
    "rubrica": {},
    "email_testo": [],
@@ -1537,7 +1537,7 @@
    "regione": "Liguria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/imperia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Imperia",
    "rubrica": {},
    "email_testo": [
@@ -1569,7 +1569,7 @@
    "regione": "Molise",
    "url": "https://prefettura.interno.gov.it/it/prefetture/isernia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Isernia",
    "rubrica": {},
    "email_testo": [],
@@ -1601,7 +1601,7 @@
    "regione": "Abruzzo",
    "url": "https://prefettura.interno.gov.it/it/prefetture/laquila/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo dell'Aquila",
    "rubrica": {},
    "email_testo": [
@@ -1625,7 +1625,7 @@
    "regione": "Lazio",
    "url": "https://prefettura.interno.gov.it/it/prefetture/latina/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Latina",
    "rubrica": {},
    "email_testo": [
@@ -1655,7 +1655,7 @@
    "regione": "Puglia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/lecce/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Lecce",
    "rubrica": {},
    "email_testo": [],
@@ -1676,7 +1676,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/lecco/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Lecco",
    "rubrica": {},
    "email_testo": [
@@ -1717,7 +1717,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/livorno/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Livorno",
    "rubrica": {},
    "email_testo": [
@@ -1740,7 +1740,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/lodi/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Lodi",
    "rubrica": {},
    "email_testo": [
@@ -1766,7 +1766,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/lucca/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Lucca",
    "rubrica": {
     "Nome ufficio": "CITTADINANZA",
@@ -1795,7 +1795,7 @@
    "regione": "Marche",
    "url": "https://prefettura.interno.gov.it/it/prefetture/macerata/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Macerata",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -1832,7 +1832,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/mantova/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Mantova",
    "rubrica": {},
    "email_testo": [
@@ -1916,7 +1916,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/massa-carrara/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Massa-Carrara",
    "rubrica": {},
    "email_testo": [
@@ -1957,7 +1957,7 @@
    "regione": "Basilicata",
    "url": "https://prefettura.interno.gov.it/it/prefetture/matera/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Matera",
    "rubrica": {},
    "email_testo": [
@@ -1980,7 +1980,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/messina/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Messina",
    "rubrica": {},
    "email_testo": [],
@@ -2035,7 +2035,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/milano/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Milano",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -2074,7 +2074,7 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/modena/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Modena",
    "rubrica": {},
    "email_testo": [],
@@ -2095,7 +2095,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/monza-e-brianza/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Monza e della Brianza",
    "rubrica": {},
    "email_testo": [
@@ -2132,7 +2132,7 @@
    "regione": "Campania",
    "url": "https://prefettura.interno.gov.it/it/prefetture/napoli/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Napoli",
    "rubrica": {},
    "email_testo": [
@@ -2160,13 +2160,13 @@
    "regione": "Piemonte",
    "url": "https://prefettura.interno.gov.it/it/prefetture/novara/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Novara",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
     "Nome ufficio": "Ufficio Cittadinanza",
     "Telefoni": "0321665461 · 0321665462",
-    "Email ufficio": "comunicazione.cittadinanza.prefno@pec.interno.it · protocollo.prefno@pec.interno.it",
+    "Email ufficio": "protocollo.prefno@pec.interno.it · comunicazione.cittadinanza.prefno@pec.interno.it",
     "Ubicazione": "Piano terra"
    },
    "email_testo": [
@@ -2195,7 +2195,7 @@
    "regione": "Sardegna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/nuoro/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Nuoro",
    "rubrica": {
     "Nome ufficio": "Cittadinanza, Immigrazione, Culti e Diritti Civili",
@@ -2219,7 +2219,7 @@
    "regione": "Sardegna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/oristano/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Oristano",
    "rubrica": {},
    "email_testo": [],
@@ -2246,7 +2246,7 @@
    "regione": "Veneto",
    "url": "https://prefettura.interno.gov.it/it/prefetture/padova/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Padova",
    "rubrica": {},
    "email_testo": [
@@ -2278,7 +2278,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/palermo/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Palermo",
    "rubrica": {},
    "email_testo": [
@@ -2326,7 +2326,7 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/parma/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Parma",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -2353,7 +2353,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/pavia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Pavia",
    "rubrica": {},
    "email_testo": [
@@ -2383,7 +2383,7 @@
    "regione": "Umbria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/perugia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Perugia",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -2429,7 +2429,7 @@
    "regione": "Marche",
    "url": "https://prefettura.interno.gov.it/it/prefetture/pesaro-urbino/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Pesaro-Urbino",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -2459,7 +2459,7 @@
    "regione": "Abruzzo",
    "url": "https://prefettura.interno.gov.it/it/prefetture/pescara/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Pescara",
    "rubrica": {},
    "email_testo": [
@@ -2491,7 +2491,7 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/piacenza/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Piacenza",
    "rubrica": {},
    "email_testo": [
@@ -2545,7 +2545,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/pisa/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Pisa",
    "rubrica": {
     "Nome ufficio": "Cittadinanza",
@@ -2581,7 +2581,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/pistoia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Pistoia",
    "rubrica": {},
    "email_testo": [
@@ -2722,7 +2722,7 @@
    "regione": "Friuli-Venezia Giulia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/pordenone/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Pordenone",
    "rubrica": {},
    "email_testo": [
@@ -2763,7 +2763,7 @@
    "regione": "Basilicata",
    "url": "https://prefettura.interno.gov.it/it/prefetture/potenza/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Potenza",
    "rubrica": {},
    "email_testo": [
@@ -2810,7 +2810,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/prato/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Prato",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -2859,7 +2859,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/ragusa/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Ragusa",
    "rubrica": {},
    "email_testo": [
@@ -2884,13 +2884,13 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/ravenna/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Ravenna",
    "rubrica": {
     "Nome ufficio": "Cittadinanza",
     "Telefoni": "0544/294434",
     "Ricevimento": "Per appuntamento",
-    "Email ufficio": "protocollo.prefra@pec.interno.it · comunicazione.cittadinanza.prefra@pec.interno.it",
+    "Email ufficio": "comunicazione.cittadinanza.prefra@pec.interno.it · protocollo.prefra@pec.interno.it",
     "Ubicazione": "primo piano, stanza n. 45"
    },
    "email_testo": [
@@ -2913,7 +2913,7 @@
    "regione": "Calabria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/reggio-calabria/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Reggio Calabria",
    "rubrica": {},
    "email_testo": [],
@@ -2970,7 +2970,7 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/reggio-emilia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Reggio nell'Emilia",
    "rubrica": {},
    "email_testo": [
@@ -3004,7 +3004,7 @@
    "regione": "Lazio",
    "url": "https://prefettura.interno.gov.it/it/prefetture/rieti/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Rieti",
    "rubrica": {},
    "email_testo": [
@@ -3038,7 +3038,7 @@
    "regione": "Emilia-Romagna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/rimini/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Rimini",
    "rubrica": {},
    "email_testo": [
@@ -3068,7 +3068,7 @@
    "regione": "Lazio",
    "url": "https://prefettura.interno.gov.it/it/prefetture/roma/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Roma",
    "rubrica": {},
    "email_testo": [
@@ -3173,12 +3173,12 @@
    "regione": "Veneto",
    "url": "https://prefettura.interno.gov.it/it/prefetture/rovigo/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Rovigo",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
     "Nome ufficio": "CITTADINANZA",
-    "Email ufficio": "cittadinanza.pref_rovigo@interno.it · protocollo.prefro@pec.interno.it",
+    "Email ufficio": "protocollo.prefro@pec.interno.it · cittadinanza.pref_rovigo@interno.it",
     "Ubicazione": "Piano terra"
    },
    "email_testo": [
@@ -3207,7 +3207,7 @@
    "regione": "Campania",
    "url": "https://prefettura.interno.gov.it/it/prefetture/salerno/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Salerno",
    "rubrica": {},
    "email_testo": [],
@@ -3239,7 +3239,7 @@
    "regione": "Sardegna",
    "url": "https://prefettura.interno.gov.it/it/prefetture/sassari/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Sassari",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
@@ -3254,7 +3254,7 @@
     {
      "titolo": "Modello richiesta rimborso contributo cittadinanza",
      "url": "https://prefettura.interno.gov.it/sites/default/files/93/2024-03/modello_richiesta_rimborso_contributo_cittadinanza.docx",
-     "stato": 500
+     "stato": 200
     }
    ],
    "ultimo_aggiornamento": "Venerdì 17 Luglio 2026, ore 10:05",
@@ -3278,7 +3278,7 @@
    "regione": "Liguria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/savona/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Savona",
    "rubrica": {},
    "email_testo": [
@@ -3339,7 +3339,7 @@
    "regione": "Toscana",
    "url": "https://prefettura.interno.gov.it/it/prefetture/siena/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Siena",
    "rubrica": {},
    "email_testo": [
@@ -3352,7 +3352,7 @@
     {
      "titolo": "circolarecittadinanza.doc",
      "url": "https://prefettura.interno.gov.it/sites/default/files/94/2024-01/circolarecittadinanza.doc",
-     "stato": 500
+     "stato": 200
     }
    ],
    "ultimo_aggiornamento": "Venerdì 23 Agosto 2024, ore 11:18",
@@ -3376,7 +3376,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/siracusa/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Siracusa",
    "rubrica": {},
    "email_testo": [
@@ -3421,7 +3421,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/sondrio/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Sondrio",
    "rubrica": {
     "Nome ufficio": "Cittadinanza",
@@ -3465,7 +3465,7 @@
    "regione": "Liguria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/spezia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo della Spezia",
    "rubrica": {},
    "email_testo": [
@@ -3530,7 +3530,7 @@
    "regione": "Puglia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/taranto/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Taranto",
    "rubrica": {
     "Telefoni": "099 4545111",
@@ -3563,7 +3563,7 @@
    "regione": "Abruzzo",
    "url": "https://prefettura.interno.gov.it/it/prefetture/teramo/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Teramo",
    "rubrica": {},
    "email_testo": [
@@ -3583,7 +3583,7 @@
     {
      "titolo": "fac_simile_modello_per_comunicazione_variazione_recapiti_e_aggiornamento_reddituale.doc",
      "url": "https://prefettura.interno.gov.it/sites/default/files/83/2024-02/fac_simile_modello_per_comunicazione_variazione_recapiti_e_aggiornamento_reddituale.doc",
-     "stato": 500
+     "stato": 200
     },
     {
      "titolo": "fac_simile_modello_dichiarazione_sostitutiva_dellatto_di_notorieta.doc",
@@ -3607,7 +3607,7 @@
    "regione": "Umbria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/terni/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Terni",
    "rubrica": {},
    "email_testo": [
@@ -3624,7 +3624,7 @@
     {
      "titolo": "circolare_ministeriale_n._666_del_25_gennaio_2019.pdf",
      "url": "https://prefettura.interno.gov.it/sites/default/files/88/2024-06/circolare_ministeriale_n._666_del_25_gennaio_2019.pdf",
-     "stato": 500
+     "stato": 200
     },
     {
      "titolo": "avviso_per_le_cittadine_straniere_originarie_dei_paesi_dell-est_europa.pdf",
@@ -3658,7 +3658,7 @@
    "regione": "Piemonte",
    "url": "https://prefettura.interno.gov.it/it/prefetture/torino/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Torino",
    "rubrica": {
     "Nome ufficio": "Cittadinanza",
@@ -3705,7 +3705,7 @@
    "regione": "Sicilia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/trapani/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Trapani",
    "rubrica": {},
    "email_testo": [
@@ -3729,7 +3729,7 @@
    "regione": "Trentino-Alto Adige",
    "url": "https://prefettura.interno.gov.it/it/prefetture/trento/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Commissariato del Governo per la Provincia di Trento",
    "rubrica": {},
    "email_testo": [
@@ -3742,7 +3742,7 @@
     {
      "titolo": "MODULO RICHIESTA RIMBORSO PER ERRATO VERSAMENTO CITTADINANZA",
      "url": "https://prefettura.interno.gov.it/sites/default/files/86/2026-07/mod-richi-rimborso-250-00-euro.pdf",
-     "stato": 500
+     "stato": 200
     }
    ],
    "ultimo_aggiornamento": "Mercoledì 1 Luglio 2026, ore 16:15",
@@ -3761,7 +3761,7 @@
    "regione": "Veneto",
    "url": "https://prefettura.interno.gov.it/it/prefetture/treviso/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Treviso",
    "rubrica": {
     "Nome ufficio": "Cittadinanza Ex. Art. 5 (Matrimonio)",
@@ -3802,7 +3802,7 @@
    "regione": "Friuli-Venezia Giulia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/trieste/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Trieste",
    "rubrica": {},
    "email_testo": [
@@ -3846,7 +3846,7 @@
    "regione": "Friuli-Venezia Giulia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/udine/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Udine",
    "rubrica": {},
    "email_testo": [
@@ -3882,7 +3882,7 @@
    "regione": "Lombardia",
    "url": "https://prefettura.interno.gov.it/it/prefetture/varese/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Varese",
    "rubrica": {},
    "email_testo": [
@@ -3905,7 +3905,7 @@
    "regione": "Veneto",
    "url": "https://prefettura.interno.gov.it/it/prefetture/venezia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Venezia",
    "rubrica": {},
    "email_testo": [],
@@ -3913,7 +3913,7 @@
     {
      "titolo": "Autocertificazione penale",
      "url": "https://prefettura.interno.gov.it/sites/default/files/101/2023-11/autocertificazione_penale.pdf",
-     "stato": 500
+     "stato": 200
     },
     {
      "titolo": "Conseguimento certificazione conoscenza lingua italiana",
@@ -3960,7 +3960,7 @@
    "regione": "Piemonte",
    "url": "https://prefettura.interno.gov.it/it/prefetture/verbano-cusio-ossola/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo del Verbano Cusio Ossola",
    "rubrica": {},
    "email_testo": [
@@ -3983,7 +3983,7 @@
    "regione": "Piemonte",
    "url": "https://prefettura.interno.gov.it/it/prefetture/vercelli/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Vercelli",
    "rubrica": {},
    "email_testo": [
@@ -4014,7 +4014,7 @@
    "regione": "Veneto",
    "url": "https://prefettura.interno.gov.it/it/prefetture/verona/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Verona",
    "rubrica": {},
    "email_testo": [
@@ -4040,7 +4040,7 @@
     {
      "titolo": "circolare_666-2019.pdf",
      "url": "https://prefettura.interno.gov.it/sites/default/files/89/2024-03/circolare_666-2019.pdf",
-     "stato": 500
+     "stato": 200
     },
     {
      "titolo": "guida_alla_cittadinanza_italiana.pdf",
@@ -4074,7 +4074,7 @@
    "regione": "Calabria",
    "url": "https://prefettura.interno.gov.it/it/prefetture/vibo-valentia/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Vibo Valentia",
    "rubrica": {},
    "email_testo": [],
@@ -4116,14 +4116,14 @@
    "regione": "Veneto",
    "url": "https://prefettura.interno.gov.it/it/prefetture/vicenza/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Vicenza",
    "rubrica": {
     "Sezione": "Area IV: Tutela dei Diritti Civili, Cittadinanza e Immigrazione",
     "Nome ufficio": "AREA IV - CITTADINANZA",
     "Telefoni": "0444338411 · 0444338453",
     "Ricevimento": "Per appuntamento",
-    "Email ufficio": "protocollo.prefvi@pec.interno.it · cittadinanza.pref_vicenza@interno.it",
+    "Email ufficio": "cittadinanza.pref_vicenza@interno.it · protocollo.prefvi@pec.interno.it",
     "Ubicazione": "1 ° piano"
    },
    "email_testo": [],
@@ -4144,7 +4144,7 @@
    "regione": "Lazio",
    "url": "https://prefettura.interno.gov.it/it/prefetture/viterbo/cittadinanza",
    "stato": 200,
-   "letto_il": "2026-12-18",
+   "letto_il": "2026-12-21",
    "titolo_pagina": "Cittadinanza | Prefettura - Ufficio Territoriale del Governo di Viterbo",
    "rubrica": {},
    "email_testo": [
@@ -4155,7 +4155,7 @@
     {
      "titolo": "Richiesta Rimborso Contributo Volontario 250€",
      "url": "https://prefettura.interno.gov.it/sites/default/files/87/2026-05/richiesta_rimborso_contributo_cittadinanza_0.pdf",
-     "stato": 500
+     "stato": 200
     },
     {
      "titolo": "tabella per apostille, legalizzazione ed esenzioni",
