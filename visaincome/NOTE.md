@@ -1840,3 +1840,4 @@ FAQ «How long…» e riquadro nazionale «5 months» tornati sulle pagine dei c
 link «<Stato>: all councils, totals and history»; FAQ sulla lista rossa con la frase del grado; crescita NMC in «volte» per entrambi;
 picchi pari nominati tutti; frasi del cambio come frase intera. Controllo 49: un tetto per un indirizzo non più in sitemap è un errore.
 `VISA_CAMBI_OFFLINE=1` riscrive comunque `sito/cambi-bce.json` da `dati/cambi.json` (14/12): rimesso come HEAD con git dopo la generazione.
+21/12/2026: pubblicato il lavoro sulle pagine quasi doppie (commit 239a57655), con i dati del lunedì 21/12 (SELT, OPT, Graduate, cambi BCE).
