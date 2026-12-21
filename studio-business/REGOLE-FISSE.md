@@ -214,6 +214,7 @@ Crediti Netlify (17/11): Massimiliano ogni tanto ne compra (pacchetti da circa 5
 Ogni push sul ramo mette in coda una build per OGNI progetto Netlify collegato (~27). Il piano gratuito ne fa 1 alla volta: le build che non cambiano `sito/` vengono annullate dalla regola `ignore` ("Canceled"), ma prima aspettano in fila ("Awaiting Capacity") e rallentano le pubblicazioni vere.
 - Se un push NON cambia nessuna cartella `sito/` (note, dati, sorgenti, cruscotto), il messaggio dell'ULTIMO commit del push deve contenere `[skip netlify]`: Netlify non mette in coda niente. Il confronto della regola `ignore` parte dall'ultimo commit pubblicato, quindi saltare non perde nulla.
 - Raggruppare: pochi push al giorno, non uno per ogni nota.
+- **(21/12/2026)** Un commit con `[skip netlify]` che cambia una cartella `sito/` NON è al sicuro: resta in attesa e va online con il primo push senza `[skip netlify]`, di qualunque sito (ogni progetto confronta con il SUO ultimo commit pubblicato). Quindi: in `sito/` si committa solo lavoro già revisionato e pronto ad andare online; il lavoro non revisionato resta fuori dal commit; prima di ogni pubblicazione controllare con `git diff --stat <ultimo commit pubblicato del sito> HEAD -- <sito>/sito` quali siti partono insieme e trattarli come un unico lotto (stessi controlli per tutti).
 - Se dopo il merge l'ultimo commit è un "Merge…", aggiungere un commit vuoto di note solo se serve davvero; altrimenti va bene così.
 
 ## Netlify Personal dal 19/11/2026
