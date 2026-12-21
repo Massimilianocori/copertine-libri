@@ -49,6 +49,11 @@ def Q(k, inizio):
     return "«" + escape(trovate[0].replace('"', "")) + "»"
 
 
+def testo_q(k, inizio):
+    """Come Q, in testo semplice (per le domande frequenti: le scappa faq_html_e_jsonld)."""
+    return unescape(Q(k, inizio))
+
+
 def A(k, testo=None):
     f = D["fonti"][k]
     return f'<a href="{escape(f["url"])}" rel="noopener">{escape(testo or f["nome"])}</a>'
@@ -115,15 +120,18 @@ def scheda(G, s, titolo, corpo, fonte_k, bottone=None, ancora=None):
             f'<p><a class="btn btn-2" href="{escape(D["fonti"][fonte_k]["url"])}" rel="noopener">{G.ic("freccia")}{escape(bottone or "Pagina ufficiale " + s)}</a></p></div>')
 
 
-def scheda_celi(G, corpo, *chiavi, bottone="Pagina ufficiale CELI (CVCL)"):
-    """CELI: quello che la pagina del CVCL elenca, con il link alla pagina. I file non li abbiamo aperti: nessun link diretto."""
+def scheda_celi(G, corpo, *chiavi, bottone="Pagina ufficiale CELI (CVCL)", nota_corta=False):
+    """CELI: quello che la pagina del CVCL elenca, con il link alla pagina. I file non li abbiamo aperti: nessun link diretto.
+    nota_corta=True (/esempi/c1/ e /esempi/c2/, 21/12/2026): perché non ci sono link diretti lo dice già la nota sotto la tabella dei file."""
     v_b1 = G.data_breve(G.v_esempi(G.ES["CELI"]))
-    return scheda(G, "CELI", corpo[0],
-                  f"<p>{corpo[1]}</p>"
-                  '<p class="ris-nota">I file stanno sul sito www.unistrapg.it, che dal nostro server non si è aperto (errore di certificato): '
-                  "non li abbiamo aperti, quindi qui c'è solo il link alla pagina ufficiale del CVCL, dove li scarichi. "
-                  f'L\'esempio CELI di livello B1, controllato il {v_b1}, è nella pagina <a href="../celi/">CELI 2 i cittadinanza</a>.</p>'
-                  f"{fonte(G, *chiavi)}", chiavi[0], bottone)
+    if nota_corta:
+        nota = (f'<p class="ris-nota">File non aperti da noi (vedi la nota sotto la tabella). L\'esempio CELI di livello B1, controllato il {v_b1}, '
+                'è nella pagina <a href="../celi/">CELI 2 i cittadinanza</a>.</p>')
+    else:
+        nota = ('<p class="ris-nota">I file stanno sul sito www.unistrapg.it, che dal nostro server non si è aperto (errore di certificato): '
+                "non li abbiamo aperti, quindi qui c'è solo il link alla pagina ufficiale del CVCL, dove li scarichi. "
+                f'L\'esempio CELI di livello B1, controllato il {v_b1}, è nella pagina <a href="../celi/">CELI 2 i cittadinanza</a>.</p>')
+    return scheda(G, "CELI", corpo[0], f"<p>{corpo[1]}</p>{nota}{fonte(G, *chiavi)}", chiavi[0], bottone)
 
 
 def come_usare(G, extra=""):
@@ -138,6 +146,14 @@ def come_usare(G, extra=""):
 </section>"""
 
 
+# 21/12/2026 (somiglianza /esempi/c1/ - /esempi/c2/): nel C2 i tre consigli «Cosa farne», uguali in 13 pagine di esempi, diventano una
+# frase con il link alla pagina C1, che li ha (con i tempi del C1 e un piano di prova).
+COME_USARE_LINK = """<section>
+<h2 id="come-usare">Cosa farne</h2>
+<p>Come usare questi file (se è il tuo livello, la prova intera con i tempi, scrittura e orale da far correggere): <a href="../c1/#come-usare">i consigli nella pagina C1</a>.</p>
+</section>"""
+
+
 def libro_basso(G):
     """A1, C1, C2: il libro è sul B1. In basso, dopo una frase che lo dice."""
     return f"""<section>
@@ -149,8 +165,46 @@ Il nostro libro è sul B1:</p>
 
 
 def scrivi(G, slug, briciola, occhiello, h1, lead, bottoni, blocchi, domande, altri, titolo, desc, prossime,
-           nota_date="Le date degli altri livelli sono nei calendari ufficiali degli enti."):
+           nota_date="Le date degli altri livelli sono nei calendari ufficiali degli enti.", compatta=False, con_date=True):
+    """compatta=True (/esempi/c1/ e /esempi/c2/, 21/12/2026, somiglianza tra le due pagine): al posto dell'elenco delle date B1 (uguale
+    in tutte le pagine) una frase con il link al calendario completo della home; modulo «Avvisami» e link agli altri esempi e alle guide
+    dopo il <main>, come nelle pagine città. Testo e link restano gli stessi.
+    con_date=False (solo C2): niente sezione date, il link alle date B1 sta già nel paragrafo «A cosa serve il livello C2»."""
     jsonld, faq_html = G.faq_html_e_jsonld(domande)
+    if compatta:
+        date_html = "" if not con_date else (f'<section>\n<h2 id="date">{G.ic("cal")}Le prossime date dell\'esame B1</h2>\n'
+                     f'<p>Le date B1 di CILS, CELI, PLIDA e CERT.IT, con le scadenze: <a href="../../#date">tutte le date B1</a>. {nota_date}</p>\n</section>')
+        fine = f"""<section>
+<h2 id="domande">{G.ic("info")}Domande frequenti</h2>
+{faq_html}
+</section>
+<section>
+<p class="small">{NOTA}</p>
+</section>"""
+        dopo_main = f"""<div class="due">
+<nav aria-label="Altri esempi e guide">
+<section>
+<h2>{G.ic("libro")}Altri esempi</h2>
+<div class="altre">{altri}</div>
+<h2>{G.ic("info")}Altre guide</h2>
+{G.link_guide("../../", salta="esempi/")}
+</section>
+</nav>
+<aside>{G.modulo()}</aside>
+</div>"""
+        corpo = f"""<section class="hero">
+{G.briciole(("EsameB1", "../../"), ("Prove d'esempio", "../"), (briciola, None))}
+<span class="occhiello">{G.ic("libro")}{occhiello} · controllato il {V(G)}</span>
+<h1>{escape(h1)}</h1>
+<p class="lead">{lead}</p>
+<div class="azioni">{bottoni}</div>
+</section>
+{blocchi}
+{date_html}
+{fine}"""
+        G.pagina(f"esempi/{slug}/index.html", G.titolo_pagina(*titolo), G.descrizione_pagina(*desc), corpo, jsonld, dopo_main=dopo_main)
+        PAGINE.append(f"esempi/{slug}/")
+        return
     corpo = f"""<section class="hero">
 {G.briciole(("EsameB1", "../../"), ("Prove d'esempio", "../"), (briciola, None))}
 <span class="occhiello">{G.ic("libro")}{occhiello} · controllato il {V(G)}</span>
@@ -347,7 +401,7 @@ def pagina_livello(G, liv, prossime):
             scheda_celi(G, ("CELI 4 (C1)",
                             f"Nella pagina «Esami CELI generici» il CVCL elenca: {Q('celi_generici', 'CELI 4 (')}, con {Q('celi_generici', 'prova d')}, più competenze richieste, "
                             f"struttura e descrizione della prova, facsimile del foglio delle risposte, valutazione e punteggi in PDF. Scrive anche che per l'università "
-                            f"{Q('celi_generici', 'il CELI 4 e il CELI 5')}."), "celi_generici"),
+                            f"{Q('celi_generici', 'il CELI 4 e il CELI 5')}."), "celi_generici", nota_corta=True),
         ]
         # 15/12/2026: durata, punti e quote del CERT.IT C1 (dati/esempi_livelli.json, «strutture»), un piano di prova e le tre regole dei punti
         st = D["strutture"]["certit_c1"]
@@ -420,24 +474,26 @@ Con CILS e PLIDA, quindi, una sola abilità debole basta a non avere il certific
                    f"Quota a Roma Tre: {Q('certit_iscrizione', 'C2: 200')}.</p>"
                    f'<p class="ris-nota">{certit_nota}</p>{fonte(G, "certit_c2", "certit_iscrizione")}', "certit_c2"),
             scheda_celi(G, ("CELI 5 (C2)",
-                            f"Nella pagina «Esami CELI generici» il CVCL elenca: {Q('celi_generici', 'CELI 5 (')}, con {Q('celi_generici', 'prova d')}, più competenze richieste, "
-                            f"struttura e descrizione della prova, facsimile del foglio delle risposte, valutazione e punteggi in PDF. Scrive anche che per l'università "
-                            f"{Q('celi_generici', 'il CELI 4 e il CELI 5')}."), "celi_generici"),
+                            f"Il CVCL elenca il {Q('celi_generici', 'CELI 5 (')} con {Q('celi_generici', 'prova d')} e i PDF della prova "
+                            f'(<a href="../c1/#celi">elenco completo nella pagina C1</a>). Per l\'università {Q("celi_generici", "il CELI 4 e il CELI 5")}.'),
+                        "celi_generici", nota_corta=True),
         ]
         usi = ('<p>Il C2 è il livello più alto. Per la cittadinanza basta il B1: <a href="../">le prove d\'esempio B1</a> · '
-               '<a href="../c1/">prove d\'esempio C1</a> · <a href="../../esonero-test-italiano/">quali titoli esonerano dal B1</a>.</p>')
+               '<a href="../c1/">prove d\'esempio C1</a> · <a href="../../esonero-test-italiano/">quali titoli esonerano dal B1</a> · '
+               '<a href="../../#date">le prossime date B1, con le scadenze</a>. Le date del C2 sono nei calendari ufficiali degli enti.</p>')
         domande = [
-            ("Dove trovo le prove d'esame CILS C2 in PDF?",
-             "Sulla pagina ufficiale «Prove Liv. C2» del Centro CILS (Università per Stranieri di Siena): quaderno del candidato, trascrizioni, prove di produzione orale, "
-             "soluzioni, criteri di valutazione e fogli delle risposte in PDF, più l'audio dell'ascolto in MP3. Sono della sessione di giugno 2017."),
-            ("Quanti punti servono per superare il CILS C2?",
-             "Secondo le Linee guida CILS ogni abilità vale al massimo 20 punti e si supera con almeno 11; il totale massimo è 100 e il minimo 55."),
+            # 21/12/2026 (somiglianza con /esempi/c1/): domande con i dati propri del C2, presi dalle schede qui sopra (quaderno CILS
+            # QUATTRO-C2, pagina CERT.IT C2 e iscrizioni Roma Tre); le due domande CILS uguali a quelle del C1 restano solo nel C1.
+            ("Quanto durano le prove scritte del CILS QUATTRO-C2?",
+             "Nel quaderno CILS QUATTRO-C2 (sessione di giugno 2017) i tempi scritti sono: lettura 1 ora e 20 minuti, analisi delle strutture "
+             "di comunicazione 1 ora e 30 minuti, scrittura 1 ora e 30 minuti."),
+            ("Come si supera il CERT.IT C2 e quanto costa a Roma Tre?",
+             f"La pagina del livello C2 scrive: {testo_q('certit_c2', 'L’esame è superato')} Le sezioni superate si possono capitalizzare entro due anni "
+             f"dal superamento della prima. Quota a Roma Tre: {testo_q('certit_iscrizione', 'C2: 200')}."),
             ("C'è una prova d'esempio del PLIDA C2?",
              "Sì. Nella pagina «Preparati all'esame» della Società Dante Alighieri, livello C2, c'è uno zip con le prove di ascolto e lettura con le soluzioni, "
              "la prova di scrittura, la prova orale e l'audio, più i criteri di valutazione delle prove Scrivere e Parlare."),
-            ("L'esame di italiano C2 serve per la cittadinanza?",
-             "No: per la cittadinanza è richiesto il livello B1."),
-        ]
+        ]  # 21/12/2026: «Il C2 serve per la cittadinanza?» lo dicono già «A cosa serve il livello C2» e «Ti serve il B1 per la cittadinanza?»
         titolo = ("Esame italiano C2: prove d'esempio ufficiali, PDF e audio",)
         desc = ("Esame di italiano C2: le prove d'esempio ufficiali di CILS QUATTRO-C2 (10 file PDF e MP3), PLIDA C2, CELI 5 e CERT.IT C2, con audio e soluzioni.",)
         h1 = "Esame di italiano C2: le prove d'esempio ufficiali, con PDF e audio"
@@ -455,11 +511,11 @@ Con CILS e PLIDA, quindi, una sola abilità debole basta a non avere il certific
 <h2 id="a-cosa-serve">{G.ic("info")}A cosa serve il livello {nome}</h2>
 {usi}
 </section>
-{come_usare(G)}
+{come_usare(G) if liv != "c2" else COME_USARE_LINK}
 {libro_basso(G)}"""
     scrivi(G, liv, f"Livello {nome}", "Fonti ufficiali degli enti", h1, lead,
            f'<a class="btn" href="#file">{G.ic("archivio")}{bott}</a><a class="btn btn-2" href="../">{G.ic("libro")}Prove d\'esempio B1</a>',
-           blocchi, domande, altri(f"../{liv}/"), titolo, desc, prossime)
+           blocchi, domande, altri(f"../{liv}/"), titolo, desc, prossime, compatta=liv in ("c1", "c2"), con_date=liv != "c2")
 
 
 # ---------------------------------------------------------------- /esempi/ascolto/ e /esempi/prova-orale/ (26/11/2026)

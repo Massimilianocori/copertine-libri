@@ -996,8 +996,9 @@ def prossima_di(prossime, sigle=None):
     return next((s for s in prossime if sigle is None or s["ente"] in sigle), None)
 
 
-def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indicizza=True):
+def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indicizza=True, dopo_main=""):
     """Scrive sito/<percorso> con la struttura comune. base: prefisso dei link ("/" per la 404).
+    dopo_main (pagine città, 21/12/2026): navigazione e modulo «Avvisami», dopo il <main> e prima del piè di pagina, nella stessa colonna.
     indicizza=False: <meta name="robots" content="noindex, follow">, niente AdSense; la pagina resta online e linkata
     (main() la toglie dalla sitemap)."""
     if len(titolo) > MAX_TITOLO or len(descrizione) > MAX_DESC:
@@ -1035,7 +1036,7 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
         corpo = _RE_LIBRO_PROPRIO.sub("", corpo)
     elif chiave_cit in LIBRO_IN_ALTO:
         corpo = libro_in_alto(corpo, rel)  # 25/11/2026: riquadro del libro subito sotto il titolo nelle pagine più viste che lo hanno
-    avvisami = "#avvisami" if 'id="avvisami"' in corpo else f"{rel or '/'}#avvisami"
+    avvisami = "#avvisami" if 'id="avvisami"' in corpo + dopo_main else f"{rel or '/'}#avvisami"
     canonico = URL_SITO + "/" + (percorso[:-10] if percorso.endswith("index.html") else percorso)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     home_href = rel or "./"
@@ -1087,7 +1088,7 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
 <main class="wrap" id="contenuto">
 {corpo}{riquadro_trasparenza(corpo)}
 </main>
-<footer class="piede"><div class="wrap">
+{f'<div class="wrap fuori-main">{dopo_main}</div>' if dopo_main else ""}<footer class="piede"><div class="wrap">
 <div class="piede-griglia">
 <div>
 <a class="logo" href="{home_href}">{MARCHIO}<span class="logo-testo">Esame<b>B1</b></span></a>
@@ -1205,6 +1206,8 @@ def risposta(prossime, rel="", quante=12, link_date=None):
 
 
 def modulo(citta_scelta=""):
+    """Modulo «Avvisami», uguale in tutte le pagine: tutte le città e tutti gli enti. citta_scelta (pagine città): la città già scelta.
+    Dal 21/12/2026 nelle pagine città sta dopo il <main>, come i link alle città vicine e alle guide."""
     opzioni = "".join(
         f'<option value="{escape(c["nome"])}"{" selected" if c["nome"] == citta_scelta else ""}>{escape(c["nome"])}</option>'
         for c in sorted(citta, key=lambda c: c["nome"]))
@@ -1492,7 +1495,7 @@ def avviso_sede(s):
     return "".join(f'<div class="avviso">{ic("attenzione")}<div>{testo_avviso(a)}</div></div>' for a in avvisi_di([s]))
 
 
-def scheda_sede(s, con_citta=False):
+def scheda_sede(s, con_citta=False, fonte=True, sigla=True):
     """Scheda di una sede d'esame. Dal 14/12/2026 senza il pulsante «Sei questa sede?» (era ripetuto su ogni scheda):
     le pagine città e /sedi/ hanno una riga sola, RIGA_SEI_UNA_SEDE."""
     righe = [escape(s["indirizzo"])] if s["indirizzo"] else []
@@ -1510,15 +1513,29 @@ def scheda_sede(s, con_citta=False):
     if s["indirizzo"]:  # 12/11/2026: ricerca dell'indirizzo ufficiale su una mappa (nessun dato nuovo: solo l'indirizzo scritto dall'ente)
         dove = quote_plus(", ".join(x for x in [s["indirizzo"], " ".join(y for y in [s.get("cap", ""), s["citta"]] if y)] if x))
         contatti.append(f'<a href="https://www.google.com/maps/search/?api=1&amp;query={dove}" rel="noopener nofollow">{ic("pin")}mappa</a>')
-    return f"""<li class="s-{s['ente'].replace('.', '')}"><div class="nome">{eb(s['ente'])}<span>{escape(s['nome'])}</span></div>
+    return f"""<li class="s-{s['ente'].replace('.', '')}"><div class="nome">{eb(s['ente']) if sigla else ""}<span>{escape(s['nome'])}</span></div>
 {f'<div class="det">{ic("pin")}<span>{"<br>".join(righe)}</span></div>' if righe else ""}
 {f'<div class="contatti">{"".join(contatti)}</div>' if contatti else ""}
-<div class="fonte">{ic("doc")}<span>Fonte: <a href="{escape(s.get('fonte_pagina') or s['fonte'])}" rel="noopener">elenco ufficiale {escape(s['ente'])}</a></span></div>{avviso_sede(s)}</li>"""
+{f"""<div class="fonte">{ic("doc")}<span>Fonte: <a href="{escape(s.get('fonte_pagina') or s['fonte'])}" rel="noopener">elenco ufficiale {escape(s['ente'])}</a></span></div>""" if fonte else ""}{avviso_sede(s)}</li>"""
 
 
-def riga_sei_una_sede(rel):
+def sedi_con_fonte(lista, dopo=""):
+    """Pagine città (21/12/2026, somiglianza): la riga «Fonte: elenco ufficiale X» una volta sotto l'elenco di un ente, non su ogni
+    scheda. Le sedi con una fonte diversa da quella più usata (fonte_pagina) tengono la riga sulla loro scheda. dopo: link in coda."""
+    url = lambda s: s.get("fonte_pagina") or s["fonte"]  # noqa: E731
+    urls = [url(s) for s in lista]
+    comune = max(dict.fromkeys(urls), key=urls.count)  # la più usata; a parità, la prima nell'elenco
+    righe = "".join(scheda_sede(s, fonte=url(s) != comune, sigla=False) for s in lista)  # l'ente è già nel titolo dell'elenco
+    return (f'<ul class="sedi">{righe}</ul><p class="small">{ic("doc")} Fonte: <a href="{escape(comune)}" rel="noopener">elenco ufficiale '
+            f'{escape(lista[0]["ente"])}</a>{" · " + dopo if dopo else ""}</p>')
+
+
+def riga_sei_una_sede(rel, breve=False):
     """Una riga sola per pagina (14/12/2026), al posto del pulsante su ogni scheda: chi lavora in una sede può far correggere i dati,
     gratis, dalla pagina dei contatti. Nessuna offerta e nessun prezzo."""
+    if breve:  # pagine città (21/12/2026): la stessa riga, più corta
+        return (f'<p class="small">{ic("edificio")} Lavori in una di queste sedi? Un dato è cambiato? '
+                f'<a href="{rel}contatti/#sedi">Scrivici</a>: lo correggiamo, gratis.</p>')
     return (f'<p class="small">{ic("edificio")} Lavori in una di queste sedi? Se un indirizzo o un contatto è cambiato, '
             f'<a href="{rel}contatti/#sedi">scrivici dalla pagina dei contatti</a>: lo controlliamo sulla fonte ufficiale e lo correggiamo, gratis.</p>')
 
@@ -1744,8 +1761,9 @@ def schede_per_ente(chiave, breve=False, bottone=None):
         scheda_fatto(e, chiave, titolo=f'{eb(e["sigla"])}<span>{escape(e["ente"])}</span>', breve=breve, bottone=bottone) for e in enti) + "</div>"
 
 
-def link_guide(rel, salta=None, dopo_b1=True):
-    """Griglia delle guide. dopo_b1=False: senza le 2 voci del 31/10/2026 (domanda e reddito), per le pagine esempi ed esonero già revisionate."""
+def link_guide(rel, salta=None, dopo_b1=True, brevi=False):
+    """Griglia delle guide. dopo_b1=False: senza le 2 voci del 31/10/2026 (domanda e reddito), per le pagine esempi ed esonero già revisionate.
+    brevi=True (pagine città, 21/12/2026): solo i titoli, senza la riga di descrizione uguale in ogni città."""
     voci = [("costo/", "euro", "Quanto costa", "i prezzi di ogni ente"),
             ("come-funziona/", "lista", "Come si svolge", "durata, cosa portare, esempi"),
             ("risultati/", "ok", "Risultati", "quando arrivano e dove vederli"),
@@ -1759,7 +1777,7 @@ def link_guide(rel, salta=None, dopo_b1=True):
             ("carta-di-soggiorno/", "doc", "Carta di soggiorno", "requisiti, documenti, test A2"),
             ("ricongiungimento-familiare/", "ok", "Ricongiungimento familiare", "requisiti, nulla osta, documenti")]
     return '<div class="griglia link3">' + "".join(
-        f'<a href="{rel}{h}">{ic(i)}<span>{t}<small>{sm}</small></span></a>' for h, i, t, sm in voci
+        f'<a href="{rel}{h}">{ic(i)}<span>{t}{"" if brevi else f"<small>{sm}</small>"}</span></a>' for h, i, t, sm in voci
         if h != salta and (dopo_b1 or h not in ("cittadinanza/", "reddito-minimo-cittadinanza/", "cittadinanza-per-matrimonio/", "carta-di-soggiorno/", "ricongiungimento-familiare/"))) + "</div>"
 
 
@@ -2589,7 +2607,9 @@ def riga_avviso_ente(e, lista, avvisi):
 
 def per_ente(c, qui, in_citta, prossime, avvisi=()):
     """Una scheda per ente con sedi in provincia: prossimo esame e prima scadenza nazionale ancora aperta.
-    Il JS (data-slot / data-fino) nasconde le voci passate anche tra un aggiornamento e l'altro."""
+    Il JS (data-slot / data-fino) nasconde le voci passate anche tra un aggiornamento e l'altro.
+    21/12/2026 (somiglianza tra pagine città): una voce per scheda (prima 3 nascoste): le date sono nazionali e uguali in ogni città;
+    passata la voce, il JS mostra la frase di riserva con il calendario completo. Il sito si rigenera ogni pochi giorni."""
     schede = []
     for e in enti_per_data(list(ENTE), prossime):
         n_c = sum(1 for s in in_citta if s["ente"] == e)
@@ -2607,18 +2627,21 @@ Controlliamo il calendario ogni settimana: <a href="#avvisami">avvisami quando e
             continue
         esami = "".join(
             f'<div data-fino="{s["data"]}"{"" if i == 0 else " hidden"}><div class="pe-data">{data_breve(s["data"])}'
-            f'<span class="conta {classe_conta(s["data"], "esame")}" data-conta="{s["data"]}" data-modo="esame">{testo_conta(s["data"], "esame")}</span></div>'
-            f'<p class="pe-cosa">{escape(", ".join(s["esami"]))}</p></div>' for i, s in enumerate(lista[:3]))
-        con_scad = [s for s in lista if s.get("scadenza") and d(s["scadenza"]) >= OGGI][:3]
+            f'<span class="conta {classe_conta(s["data"], "esame")}" data-conta="{s["data"]}" data-modo="esame">{testo_conta(s["data"], "esame") if i == 0 else ""}</span></div>'
+            f'<p class="pe-cosa">{escape(", ".join(s["esami"]))}</p></div>' for i, s in enumerate(lista[:1]))
+        esami += f'<p class="pe-cosa" data-riserva hidden>Altre date: <a href="../../#date">calendario completo</a>.</p>'
+        con_scad = [s for s in lista if s.get("scadenza") and d(s["scadenza"]) >= OGGI][:1]
         if any(s.get("scadenza") for s in lista):
             righe, primo = [], True
             for s in con_scad:
                 vis = primo and d(s["scadenza"]) >= OGGI
                 primo = primo and not vis
                 righe.append(f'<div data-fino="{s["scadenza"]}"{"" if vis else " hidden"}><div class="pe-data">entro {il(s["scadenza"])}{data_breve(s["scadenza"])}'
-                             f'<span class="conta {classe_conta(s["scadenza"], "scad")}" data-conta="{s["scadenza"]}" data-modo="scad">{testo_conta(s["scadenza"], "scad")}</span></div>'
+                             f'<span class="conta {classe_conta(s["scadenza"], "scad")}" data-conta="{s["scadenza"]}" data-modo="scad">{testo_conta(s["scadenza"], "scad") if vis else ""}</span></div>'
                              f'<p class="pe-cosa">per l\'esame {del_(s["data"])}{data_breve(s["data"])}</p></div>')
-            iscr = "".join(righe) + (f'<p class="pe-cosa" data-riserva{"" if primo else " hidden"}>Nessun termine nazionale aperto: chiedi alla sede.</p>')
+            riserva = ("Nessun termine nazionale aperto: chiedi alla sede." if primo else
+                       'Termine successivo: <a href="../../iscrizione/">scadenze a confronto</a>.')
+            iscr = "".join(righe) + (f'<p class="pe-cosa" data-riserva{"" if primo else " hidden"}>{riserva}</p>')
         else:
             # nota della prossima sessione dal calendario (CERT.IT: da quando si aprono le iscrizioni; dal 12/11/2026, prima era
             # nell'elenco delle date tolto dalle pagine città)
@@ -2629,6 +2652,68 @@ Controlliamo il calendario ogni settimana: <a href="#avvisami">avvisami quando e
 <div data-slot><div class="pe-et">{ic("orologio")}Iscrizioni (termine nazionale)</div>{iscr}</div>{riga_avviso_ente(e, lista, avvisi)}
 </article>""")
     return f'<div class="perente">{"".join(schede)}</div>'
+
+
+MESI_IT = ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
+RX_DATA_IT = re.compile(r"(\d{1,2})°? (" + "|".join(MESI_IT) + r")(?: (\d{4}))?")
+RX_FUTURO = re.compile(r"\bprossim|\bentro il\b|\bnon oltre\b|\bscadenz|\btermine\b", re.I)
+
+
+def date_scritte(t):
+    """Le date «2 novembre, 16 novembre e 14 dicembre 2026» di un testo: l'anno vale anche per i giorni scritti prima senza anno."""
+    out, attesa = [], []
+    for m in RX_DATA_IT.finditer(t):
+        attesa.append((int(m.group(1)), MESI_IT.index(m.group(2)) + 1))
+        if m.group(3):
+            out += [date(int(m.group(3)), me, g) for g, me in attesa]
+            attesa = []
+    return out
+
+
+def punto_scaduto(p):
+    """21/12/2026: un punto di dati/prefetture_locali.json non esce più se il suo «fino_al» è passato, oppure se parla di date future
+    («le prossime», «entro il», «non oltre», scadenza, termine) e tutte le date che scrive (testo e citazioni) sono già passate."""
+    if p.get("fino_al"):
+        return date.fromisoformat(p["fino_al"]) < OGGI
+    t = p["testo"] + " " + " ".join(p.get("citazioni", []))
+    dd = date_scritte(t)
+    return bool(dd and RX_FUTURO.search(t) and max(dd) < OGGI)
+
+
+def punti_validi(sl):
+    """I punti di una Prefettura ancora validi (vedi punto_scaduto), per /cittadinanza/ e per le pagine città."""
+    return [p for p in PREF_LOC["prefetture"].get(sl, {}).get("punti", []) if not punto_scaduto(p)]
+
+
+def punti_pref_citta(c, sl, sl_prov, gia_pagina=""):
+    """21/12/2026 (somiglianza tra pagine città): i punti che la Prefettura scrive sulla sua pagina (dati/prefetture_locali.json, ogni
+    punto con la frase citata, controllata da raccolta/prefetture.py --controlla), anche nella pagina città e non solo in /cittadinanza/.
+    Solo per la Prefettura della provincia della città (non quando la pratica la tratta un'altra Prefettura: Monza → Milano) e senza i
+    punti che la sezione locale «in pratica» (dati/locale_citta.json) racconta già: un punto è già lì se una sua citazione c'è.
+    Senza i punti scaduti (punto_scaduto) e, dopo la revisione del 21/12/2026, senza quelli che ripetono la stessa sezione (gia_pagina:
+    «in breve», contatti e moduli): un indirizzo email, un sito o un telefono già scritto nei contatti, un modulo «…» già nell'elenco dei
+    moduli, il cambio di residenza quando la nota dei contatti ne parla già."""
+    if sl != sl_prov or not ha_pagina_pref(sl):
+        return ""
+    gia = json.dumps(LOCALE_CITTA.get(c["slug"], {}), ensure_ascii=False)
+    gia_p = unescape(re.sub(r"<[^>]+>", " ", gia_pagina))
+    nome = PREF[sl]["nome"]
+    righe = []
+    for p in punti_validi(sl):
+        if any(x[:40] in gia for x in p["citazioni"]):
+            continue
+        t = unescape(re.sub(r"<[^>]+>", " ", p["testo"]))
+        segni = (re.findall(r"[\w.\-]+@[\w.\-]+\w", t) + re.findall(r"\b(?:[\w\-]+\.)+(?:it|eu|gov)\b", t)
+                 + re.findall(r"\b0\d{1,3} ?\d{5,8}\b", t) + re.findall(r"«([^»]{8,})»", t))
+        if any(x in gia_p for x in segni) or ("residenza" in p["titolo"].lower() and "cambio di residenza" in gia_p.lower()):
+            continue
+        altra = (f' (<a href="{escape(p["url"])}" rel="noopener">{escape(p.get("fonte") or "pagina della Prefettura")}</a>)'
+                 if p.get("url") and p["url"] != PREF[sl]["url"] else "")
+        via = f' data-via="{p["fino_al"]}"' if p.get("fino_al") else ""  # il giorno dopo il JS lo toglie anche senza rigenerare
+        righe.append(f'<li{via}>{ic(p.get("icona", "info"))}<span><strong>{escape(p["titolo"])}.</strong> {p["testo"]}{altra}</span></li>')
+    if not righe:
+        return ""
+    return f'<h3 id="dalla-prefettura">Cosa scrive la Prefettura {di_(nome)}, punto per punto</h3><ul class="uff">{"".join(righe)}</ul>'
 
 
 def sezione_dopo_b1(c, breve=False):
@@ -2648,8 +2733,11 @@ def sezione_dopo_b1(c, breve=False):
         pref = f'<a href="../../cittadinanza/#{pref_url(sl)}">{ic("edificio")}<span>Prefettura {di_(nome)}<small>nell\'elenco delle 106 Prefetture</small></span></a>'
     link = (f'<div class="griglia link3">{pref}<a href="../../reddito-minimo-cittadinanza/">{ic("euro")}<span>Reddito minimo per la cittadinanza<small>soglie ufficiali e calcolatore</small></span></a>'
             f'<a href="../../cittadinanza/#come">{ic("lista")}<span>Come si presenta la domanda<small>online, {CITT["contributo_eur"]} €, documenti</small></span></a></div>')
+    link = re.sub(r"<small>.*?</small>", "", link)  # 21/12/2026: pagine città, solo i titoli (le descrizioni erano uguali ovunque)
     intro = (f'<p>Con il certificato B1 la domanda di cittadinanza si manda online; poi la segue la <strong>Prefettura {di_(nome)}</strong>. '
              'Prima controlla il reddito minimo.</p>' + nota_istruttoria(sl_prov))
+    if not breve and r["stato"] == 200:  # 21/12/2026: la versione lunga ha già titolo, «in breve» e contatti; resta solo la nota sull'istruttoria
+        intro = nota_istruttoria(sl_prov)
     if breve or r["stato"] != 200:
         return f"""<section>
 <h2 id="domanda-cittadinanza">{ic("edificio")}Dopo il B1: la domanda di cittadinanza</h2>
@@ -2667,15 +2755,17 @@ def sezione_dopo_b1(c, breve=False):
     else:
         blocco_c = (f'<p>La pagina «Cittadinanza» della Prefettura {di_(nome)} non scrive contatti propri dell\'ufficio cittadinanza: '
                     f'usa la <a href="{escape(r["url"])}" rel="noopener">pagina ufficiale</a>.</p>')
-    # con una pagina nostra della Prefettura i moduli stanno lì (niente elenco doppio); senza, i primi 5 stanno qui
-    file_ok = [] if ha_pagina_pref(sl) else [a for a in r.get("allegati", []) if a["titolo"].strip() and a.get("stato") == 200]
-    allegati = "".join(f'<li>{ic("doc")}<a href="{escape(a["url"])}" rel="noopener">{escape(nome_file(a["titolo"]))}</a></li>' for a in file_ok[:5])
+    # 21/12/2026: i primi 10 moduli anche quando la Prefettura ha il suo blocco in /cittadinanza/ (dati propri della provincia, prima
+    # solo là; prima qui i primi 5 e solo per le Prefetture senza blocco)
+    file_ok = [a for a in r.get("allegati", []) if a["titolo"].strip() and a.get("stato") == 200]
+    allegati = "".join(f'<li>{ic("doc")}<a href="{escape(a["url"])}" rel="noopener">{escape(nome_file(a["titolo"]))}</a></li>' for a in file_ok[:10])
     if allegati:
-        altri = len(file_ok) - 5
+        altri = len(file_ok) - 10
         blocco_c += (f'<h3>Moduli e documenti pubblicati dalla Prefettura {di_(nome)}</h3><ul class="uff">{allegati}</ul>'
                      + (f'<p class="small">Sulla pagina ufficiale ce ne sono altri {altri}.</p>' if altri > 1 else ""))
     fonte = (f'<div class="fonte">{ic("doc")}<span>Fonte: <a href="{escape(r["url"])}" rel="noopener">Prefettura {di_(nome)}, pagina «Cittadinanza»</a>'
              f'{f" (aggiornata il {agg})" if agg else ""} · letta il {letto}</span></div>')
+    blocco_c += punti_pref_citta(c, sl, sl_prov, in_breve + blocco_c)
     return f"""<section>
 <h2 id="domanda-cittadinanza">{ic("edificio")}Dopo il B1: la domanda di cittadinanza e la Prefettura {di_(nome)}</h2>
 {intro}
@@ -2747,6 +2837,12 @@ def frase_costi(enti_qui):
     return f"Dipende dall'ente. {t[0].upper() + t[1:]}."
 
 
+def vicine_ente(c, e):
+    """Le prime 4 città vicine (citta_vicine) con sedi dell'ente e, con il numero di sedi: per «altri enti» e per la domanda frequente."""
+    con = [(x, sum(1 for s in sedi_pagina(x) if s["ente"] == e)) for x in citta_vicine(c, n=99)]
+    return [(x, n) for x, n in con if n][:4]
+
+
 def altri_enti_vicino(c, mancano, regione):
     """Pagine città (5/12/2026, studio AdSense del 5/12: più contenuto proprio della pagina, solo da dati/sedi.json): per ogni ente
     senza sedi qui, le altre città del sito che hanno sedi di quell'ente, con il numero. Per le città di VICINE sono le città
@@ -2755,11 +2851,9 @@ def altri_enti_vicino(c, mancano, regione):
     if not mancano:
         return ""
     a_mano = c["slug"] in VICINE
-    candidate = citta_vicine(c, n=99)
     righe = []
     for e in mancano:
-        con = [(x, sum(1 for s in sedi_pagina(x) if s["ente"] == e)) for x in candidate]
-        con = [(x, n) for x, n in con if n][:4]
+        con = vicine_ente(c, e)
         elenco_ente = f'<a href="../../ente/{SLUG_ENTE[e]}/#{ancora_regione(e, regione)}">elenco {e} per regione</a>'
         if con:
             dove = ", ".join(f'<a href="../{x["slug"]}/#sedi-{SLUG_ENTE[e]}">{escape(x["nome"])}</a> ({n_sedi(n)})' for x, n in con)
@@ -2769,71 +2863,73 @@ def altri_enti_vicino(c, mancano, regione):
                          f'{"vicine" if a_mano else "della regione"} che hanno una pagina qui. Guarda l\'{elenco_ente}.</span></li>')
     titolo = (f"{elenco_e(mancano)}: le sedi nelle città vicine" if a_mano else f"{elenco_e(mancano)}: le sedi nelle altre città, {escape(regione)}")
     return (f'<h3 id="altri-enti">{ic("pin")}{titolo}</h3><ul class="uff altri-enti">{"".join(righe)}</ul>'
-            + ('<p class="small">Il numero tra parentesi conta le sedi di tutta la provincia quando la città è un capoluogo.</p>' if any("sedi-" in r for r in righe) else ""))
+            + ('<p class="small">Per un capoluogo il numero conta tutta la provincia.</p>' if any("sedi-" in r for r in righe) else ""))
 
 
 def passi_citta(c, enti_qui, mie, cap, n_altre):
-    """«Come fare l'esame a X, passo per passo»: solo dati della pagina (sedi, enti, date) e fatti con fonte di enti.json e risultati.json.
-    enti_qui e mie: gli enti e le sedi che la pagina conta come sue (provincia per un capoluogo, il solo comune per le altre città)."""
-    nome_pref = PREF[pref_pratica(pref_di(c["provincia"]))]["nome"] if pref_di(c["provincia"]) else None
-    enti_link = elenco_e(f'<a href="#sedi-{SLUG_ENTE[e]}">{e}</a>' for e in enti_qui)
+    """Coda dell'introduzione della pagina città (21/12/2026, somiglianza tra pagine città; prima era la sezione «Come fare l'esame
+    B1 a X, passo per passo», con testo uguale in tutte le città): dove sono le sedi (solo dati di sedi.json) e una riga con i link
+    alle pagine che spiegano il resto una volta sola: /come-funziona/ (cosa portare, durata), /risultati/, /iscrizione/ (account PLIDA)."""
     capoluogo = c.get("capoluogo", True) or cap is None  # senza pagina del capoluogo la pagina conta le sedi della provincia
-    dove = f"In provincia {di_(nome_provincia(c))}" if capoluogo else "A" + a_(c)[1:]
-    if len(enti_qui) == 1:
-        scegli = f"{dove} c'è solo il {enti_link} ({n_sedi(len(mie))}): rilascia un certificato B1 valido per la cittadinanza. "
-    else:
-        scegli = f"{dove} trovi sedi {enti_link}: tutti rilasciano un certificato B1 valido per la cittadinanza. "
-    if capoluogo:
-        scegli += comuni_delle_sedi(mie)
-    elif cap and n_altre:
-        scegli += ((f"L'altra sede della provincia è" if n_altre == 1 else f"Le altre {n_altre} sedi della provincia, anche di altri enti, sono")
-                   + f' nella pagina di {link_citta(cap)}.')
-    cosa_portare = "Porta un documento d'identità valido: l'esame si fa solo in presenza, nella sede."
-    if "CILS" in enti_qui:
-        cosa_portare += " Al CILS serve una penna nera."
-    if "PLIDA" in enti_qui:
-        cosa_portare += " Per il PLIDA, prima di iscriverti, apri un account sul sito PLIDA: il centro ti dice come iscriverti e cosa portare."
-    tempi = []
-    for e in enti_qui:
-        t = RISULTATI["enti"][e]["tabella"]
-        tempi.append(f'{e}: {t["tempi"]}' if t["tempi"] else (f'{e}: online, nel tuo account (l\'ente non indica i tempi)' if t["login"] else f'{e}: chiedi alla sede'))
-    domanda_txt = (f' Con il certificato mandi la domanda di cittadinanza online; la segue la '
-                   f'<a href="#domanda-cittadinanza">Prefettura {di_(nome_pref)}</a>.' if nome_pref else
-                   ' Con il certificato mandi la domanda di cittadinanza online.')
-    # 12/11/2026: 4 passi invece di 6 (data e iscrizione insieme; risultato e domanda insieme): meno testo uguale in tutte le città,
-    # i dettagli stanno nelle sezioni sotto (date ente per ente, Prefettura) e nelle guide.
-    voci = [
-        ("Scegli l'ente e la sede", scegli),
-        ("Guarda la scadenza e iscriviti alla sede",
-         'Le date d\'esame sono uguali in tutta Italia: le trovi <a href="#date">in alto, ente per ente</a>. La sede può chiudere le iscrizioni '
-         f'prima del termine nazionale: chiedi prezzo, documenti e ultimo giorno (<a href="#domande">quanto costa {a_(c)}</a>).'),
-        ("Il giorno dell'esame", cosa_portare + ' <a href="../../come-funziona/#durata">Quanto dura ogni prova</a>.'),
-        ("Dopo l'esame", f'Il risultato: {"; ".join(tempi)}. <a href="../../risultati/">Dove vederlo</a>.{domanda_txt}'),
-    ]
-    righe = "".join(f"<li><span><strong>{t}.</strong> {x}</span></li>" for t, x in voci)
-    return f"""<section>
-<h2 id="passi">{ic("lista")}Come fare l'esame B1 {a_(c)}, passo per passo</h2>
-<ol class="passi">{righe}</ol>
-</section>"""
+    dove_sedi = comuni_delle_sedi(mie) + " " if capoluogo and mie else ""
+    plida = ' (per il PLIDA serve prima un account sul sito PLIDA: <a href="../../iscrizione/">iscrizione</a>)' if "PLIDA" in enti_qui else ""
+    return (f'{dove_sedi}Ti iscrivi alla sede{plida}. <a href="../../come-funziona/#documenti">Cosa portare</a>, '
+            f'<a href="../../come-funziona/#durata">quanto dura</a> e <a href="../../risultati/">quando arriva il risultato</a>.')
 
 
-def faq_citta(c, enti_qui, mancano, regione, cap):
+def costi_citta(enti_qui, locale, dove=""):
+    """Frase sul costo con il numero di sedi di ogni ente della pagina (21/12/2026): «Le 6 sedi CILS fanno pagare la stessa tassa:
+    il CILS B1 Cittadinanza costa 100 €. Nelle 5 sedi CELI e nella sede PLIDA il prezzo lo decide la sede.» Solo enti.json e sedi.json.
+    dove (revisione del 21/12/2026): «in provincia di X» quando i numeri contano tutta la provincia, «a X» quando contano il comune."""
+    n = {e: sum(1 for s in locale if s["ente"] == e) for e in enti_qui}
+    sp = f" {dove}" if dove else ""
+    def le(e):
+        return f"nella sede {e}" if n[e] == 1 else f"nelle {n[e]} sedi {e}"
+    frasi = []
+    if "CILS" in n:
+        x = ENTE["CILS"]
+        frasi.append(f'{f"La sede CILS{sp} fa" if n["CILS"] == 1 else f"Le {n['CILS']} sedi CILS{sp} fanno"} pagare la stessa tassa nazionale: '
+                     f'il {x["prezzo_esame"]} costa {x["prezzo_eur"]} €.')
+    if "CERT.IT" in n:
+        frasi.append(f'Il CERT.IT B1 costa {ENTE["CERT.IT"]["fatti"]["costo"]["breve"]}; nelle altre sedi CERT.IT il prezzo lo decide la sede.')
+    centro = [e for e in enti_qui if e not in ("CILS", "CERT.IT")]
+    if centro:
+        t = elenco_e(le(e) for e in centro)
+        frasi.append(f"{t[0].upper() + t[1:]}{sp if 'CILS' not in n else ''} il prezzo lo decide la sede.")
+    return " ".join(frasi)
+
+
+def faq_citta(c, enti_qui, mancano, regione, cap, locale):
     """Domande frequenti della pagina città: (domanda, risposta, nel JSON-LD). Dal 12/11/2026 non c'è più la domanda «Le date
-    d'esame a X sono diverse dal resto d'Italia?»: era uguale in tutte le città e la risposta è già nell'introduzione e nei passi."""
+    d'esame a X sono diverse dal resto d'Italia?»: era uguale in tutte le città e la risposta è già nell'introduzione e nei passi.
+    21/12/2026 (somiglianza tra pagine città): le risposte partono dai dati della città (sedi per ente, città vicine con l'ente che
+    manca, contatti della Prefettura); il testo uguale ovunque (portale, SPID, contributo) sta in /cittadinanza/#come, qui con un link."""
     capoluogo = c.get("capoluogo", True) or cap is None
     dove = f"in provincia {di_(nome_provincia(c))}" if capoluogo else a_(c)
+    dove_n = "in provincia" if capoluogo else a_(c)  # revisione 21/12/2026: con i numeri, dove si contano le sedi
     faq = [(f"Quanto costa l'esame B1 {a_(c)}?",
-            f'{frase_costi(enti_qui)} Prima di pagare chiedi alla sede il prezzo finale, '
-            f'con eventuali spese. <a href="../../costo/">Tutti i costi, con le fonti</a>.', True)]
+            f'{costi_citta(enti_qui, locale, dove_n)} Prima di pagare chiedi alla sede il prezzo finale. '
+            f'<a href="../../costo/">Tutti i costi, con le fonti</a>.', True)]
     if mancano:
+        # 21/12/2026 (revisione): per ogni ente che manca, le città vicine con sedi di quell'ente (le stesse della sezione «altri enti»)
+        # se ce ne sono; altrimenti, come prima, l'elenco dell'ente per regione. I numeri delle sedi di qui con «in provincia» o «a X».
         if capoluogo:
-            altrove = "Le sedi delle altre province, divise per regione, sono nelle pagine " + elenco_e(
-                f'<a href="../../ente/{SLUG_ENTE[e]}/#{ancora_regione(e, regione)}">{e}</a>' for e in mancano) + ". "
+            con_vicine = [e for e in mancano if regione and vicine_ente(c, e)]
+            senza = [e for e in mancano if e not in con_vicine]
+            frasi_e = []
+            if con_vicine:
+                frasi_e.append(f'Le più vicine, città per città, sono <a href="#altri-enti">qui sopra</a>.' if not senza else
+                               f'Le sedi {elenco_e(con_vicine)} più vicine, città per città, sono <a href="#altri-enti">qui sopra</a>.')
+            if senza:
+                frasi_e.append(f'Le sedi {elenco_e(senza)} delle altre province, divise per regione, sono nelle pagine ' + elenco_e(
+                    f'<a href="../../ente/{SLUG_ENTE[e]}/#{ancora_regione(e, regione)}">{e}</a>' for e in senza) + ".")
+            altrove = " ".join(frasi_e) + " "
         else:
             altrove = f'Le sedi del resto della provincia sono nella pagina di {link_citta(cap)}. '
+        qui_n = elenco_e(f'{e} ({n_sedi(sum(1 for s in locale if s["ente"] == e))})' for e in enti_qui)
         faq.append((f"Ci sono sedi {elenco_e(mancano)} {dove}?",
-                    f"No: le fonti ufficiali non riportano sedi {elenco_e(mancano)} {dove}. {altrove}"
-                    "Per la cittadinanza vale il certificato B1 di uno qualsiasi degli enti riconosciuti, quindi puoi scegliere anche un ente con sedi qui.", True))
+                    f"No, negli elenchi ufficiali non ce ne sono. {altrove}"
+                    f"Per la cittadinanza vale anche il B1 degli enti con sedi {dove_n}: {qui_n}.", True))
     sl_prov = pref_di(c["provincia"])
     if sl_prov:
         sl = pref_pratica(sl_prov)  # 14/12/2026: la Prefettura che tratta la pratica (Monza e della Brianza → Milano)
@@ -2844,7 +2940,7 @@ def faq_citta(c, enti_qui, mancano, regione, cap):
         cc = [f"{voci_c[tp]} {escape(v)}" for tp, v, _ in contatti_di(sl) if tp in voci_c][:3] if PREF[sl]["stato"] == 200 else []
         suoi = f" Sulla sua pagina l'ufficio cittadinanza scrive: {'; '.join(cc)}." if cc else ""
         faq.append((f"Dopo l'esame, dove presento la domanda di cittadinanza {a_(c)}?",
-                    f"La domanda si manda online sul portale del Ministero dell'Interno, con SPID o CIE, e si paga un contributo di {CITT['contributo_eur']} €. "
+                    f'La domanda si manda online (<a href="../../cittadinanza/#come">come si presenta</a>). '
                     f'La pratica la segue la Prefettura {di_(nome)}.{suoi}{nota_istruttoria(sl_prov, corta=True)} <a href="{link}">{"Cosa scrive la Prefettura" if ha_pagina_pref(sl) else "Tutte le Prefetture"}</a>.', True))
     return faq
 
@@ -2904,6 +3000,7 @@ def nota_sede(c):
 # Bergamo 5; letto il 9/12/2026) torna subito sotto il titolo il riquadro «Prossimo esame e iscrizioni», tolto il 12/11/2026.
 # Solo queste 12: non è una modifica di massa. Il riquadro parla solo degli enti con sedi lì e si aggiorna come le altre schede
 # (data-slot / data-fino: il JS nasconde le voci passate anche tra una rigenerazione e l'altra).
+RIQUADRO_VOCI = 1  # 21/12/2026: voci per scheda del riquadro «Prossimo esame / Iscrizioni» (riquadro_prossimo)
 CITTA_RIQUADRO = ("milano", "bologna", "torino", "brescia", "parma", "bari", "como", "verona", "monza", "lecco", "roma", "bergamo")
 COME_ISCRIVERSI_LETTE = "2026-11-26"  # giorno in cui abbiamo letto le pagine ufficiali «come ci si iscrive» (COME_ISCRIVERSI, più sotto)
 
@@ -2914,39 +3011,59 @@ def riquadro_prossimo(c, locali, mie):
     scritto da Roma Tre per il CERT.IT), con la pagina ufficiale «come iscriversi». locali: sessioni future degli enti con sedi qui."""
     chiaro = ' style="color:var(--hero-ink-2)"'
     dove_sedi = f"{a_(c)} e provincia" if c.get("capoluogo", True) else a_(c)
+    # 21/12/2026 (somiglianza tra pagine città): al massimo RIQUADRO_VOCI voci per scheda. Le date sono nazionali, uguali in tutte
+    # le città: la lista completa (fino a 15 voci nascoste) ripeteva lo stesso testo in 12 pagine. Le date successive restano nelle
+    # schede «ente per ente» qui sotto e nel calendario della home; il sito si rigenera prima che passino tutte.
+    tutte_locali = locali
+    tagliate = len(locali) > RIQUADRO_VOCI
+    locali = locali[:RIQUADRO_VOCI]
     esami = []
-    for i, s in enumerate(locali):  # tutte: le voci dopo la prima restano nascoste finché non tocca a loro (data-slot)
+    for i, s in enumerate(locali):  # le voci dopo la prima restano nascoste finché non tocca a loro (data-slot)
         x, e = d(s["data"]), s["ente"]
         n = sum(1 for z in mie if z["ente"] == e)
         esami.append(f"""<div data-fino="{s['data']}"{"" if i == 0 else " hidden"}>
 <div class="r-data"><time datetime="{s['data']}">{x.day} {MESI[x.month - 1]} <small>{x.year}</small></time></div>
 <div class="r-cosa">{eb(e)}<span>{escape(", ".join(s['esami']))}</span></div>
-<p style="margin:12px 0 0"><span class="conta {classe_conta(s['data'], 'esame')}" data-conta="{s['data']}" data-modo="esame">{testo_conta(s['data'], 'esame')}</span></p>
-<p class="r-nota"{chiaro}><a href="#sedi-{SLUG_ENTE[e]}"{chiaro}>{n_sedi(n)} {e} {dove_sedi}</a> · data del <a href="{escape(s['fonte'])}" rel="noopener"{chiaro}>calendario ufficiale {escape(e)}</a>, controllato il {data_breve(s['verificato_il'])}</p>
+<p style="margin:12px 0 0"><span class="conta {classe_conta(s['data'], 'esame')}" data-conta="{s['data']}" data-modo="esame">{testo_conta(s['data'], 'esame') if i == 0 else ""}</span></p>
+<p class="r-nota"{chiaro}><a href="#sedi-{SLUG_ENTE[e]}"{chiaro}>{n_sedi(n)} {e} {dove_sedi}</a></p>
 </div>""")
-    con = sorted((s for s in locali if termine_iscrizione(s) and d(termine_iscrizione(s)) >= OGGI), key=lambda s: (termine_iscrizione(s), s["data"]))
+    # 21/12/2026: la fonte delle date una volta per scheda, non sotto ogni voce (era lo stesso testo ripetuto)
+    cal = {s["ente"]: s for s in locali}
+    fonte_date = (f'<p class="r-nota"{chiaro}>Date dal calendario ufficiale di ogni ente ('
+                  + ", ".join(f'<a href="{escape(s["fonte"])}" rel="noopener"{chiaro}>{escape(e)}</a>' for e, s in cal.items())
+                  + f'), controllato il {data_breve(max(s["verificato_il"] for s in locali))}.</p>') if locali else ""
+    con = sorted((s for s in tutte_locali if termine_iscrizione(s) and d(termine_iscrizione(s)) >= OGGI), key=lambda s: (termine_iscrizione(s), s["data"]))
+    scad_tagliate = len(con) > RIQUADRO_VOCI
+    con = con[:RIQUADRO_VOCI]
     scad = []
     for i, s in enumerate(con):
         t, e = termine_iscrizione(s), s["ente"]
         if s.get("scadenza"):
-            nota = f"Termine nazionale scritto dall'{escape(ENTE[e]['ente'])}: la sede può chiudere prima, chiedi conferma."
+            nota = ""  # 21/12/2026: la nota sul termine nazionale è una sola, sotto le voci (nota_termini)
         else:
-            nota = (f"Ultimo giorno scritto da Roma Tre (iscrizioni aperte {dal_(s['iscrizioni_dal'])}{giorno_mese(s['iscrizioni_dal'])}): "
-                    "nei centri convenzionati chiedi al centro se ha un termine diverso.")
+            nota = (f'<p class="r-nota">Ultimo giorno scritto da Roma Tre (iscrizioni aperte {dal_(s["iscrizioni_dal"])}{giorno_mese(s["iscrizioni_dal"])}): '
+                    f'nei centri convenzionati chiedi al centro se ha un termine diverso. <a href="{COME_ISCRIVERSI[e][0]}" rel="noopener">Come ci si iscrive: pagina ufficiale {escape(e)}</a>.</p>')
         scad.append(f"""<div data-fino="{t}"{"" if i == 0 else " hidden"}>
 <div class="r-data"><small>entro {il(t).strip()}</small>{" " if il(t).endswith(" ") else ""}{data_breve(t)}</div>
 <div class="r-cosa">per l'esame {eb(e)} {del_(s['data'])}<strong>{giorno_mese(s['data'])}</strong></div>
-<p style="margin:12px 0 0"><span class="conta {classe_conta(t, 'scad')}" data-conta="{t}" data-modo="scad">{testo_conta(t, 'scad')}</span></p>
-<p class="r-nota">{nota} <a href="{COME_ISCRIVERSI[e][0]}" rel="noopener">Come ci si iscrive: pagina ufficiale {escape(e)}</a>.</p>
+<p style="margin:12px 0 0"><span class="conta {classe_conta(t, 'scad')}" data-conta="{t}" data-modo="scad">{testo_conta(t, 'scad') if i == 0 else ""}</span></p>
+{nota}
 </div>""")
-    senza = [e for e in ENTE if any(z["ente"] == e for z in mie) and not any(termine_iscrizione(s) for s in locali if s["ente"] == e)]
-    riserva = (f'<p data-riserva class="r-nota"{" hidden" if scad else ""}>In questo momento nessun ente con sedi {a_(c)} ha un termine aperto '
-               'nel calendario: chiedi alla sede fino a quando accetta le iscrizioni.</p>')
+    naz = list(dict.fromkeys(s["ente"] for s in con if s.get("scadenza")))
+    nota_termini = (f'<p class="r-nota">Termini nazionali scritti dagli enti: la sede può chiudere prima, chiedi conferma. Come ci si iscrive: '
+                    + ", ".join(f'<a href="{COME_ISCRIVERSI[e][0]}" rel="noopener">{escape(e)}</a>' for e in naz) + '.</p>') if naz else ""
+    senza = [e for e in ENTE if any(z["ente"] == e for z in mie) and not any(termine_iscrizione(s) for s in tutte_locali if s["ente"] == e)]
+    if scad_tagliate:
+        riserva = (f'<p data-riserva class="r-nota"{" hidden" if scad else ""}>Scadenze successive: '
+                   '<a href="#per-ente">ente per ente</a>.</p>')
+    else:
+        riserva = (f'<p data-riserva class="r-nota"{" hidden" if scad else ""}>In questo momento nessun ente con sedi {a_(c)} ha un termine aperto '
+                   'nel calendario: chiedi alla sede fino a quando accetta le iscrizioni.</p>')
     centro = (f'<p class="r-nota">{elenco_e(senza)}: nessun termine nazionale, la scadenza la decide ogni centro.</p>' if senza else "")
     return f"""<div class="risposta" id="prossimo-esame" style="margin-bottom:22px">
 <div class="slot" data-slot><div class="r-et">{ic("cal")}Prossimo esame {a_(c)}</div>{"".join(esami)}
-<p data-riserva class="r-nota"{chiaro}{" hidden" if esami else ""}>Nessuna nuova data pubblicata per ora dagli enti con sedi {a_(c)}.</p></div>
-<div class="slot" data-slot><div class="r-et">{ic("orologio")}Iscrizioni: prossima scadenza</div>{"".join(scad)}{riserva}{centro}</div>
+<p data-riserva class="r-nota"{chiaro}{" hidden" if esami else ""}>{f'Date successive: <a href="#per-ente"{chiaro}>ente per ente</a>.' if tagliate else f"Nessuna nuova data pubblicata per ora dagli enti con sedi {a_(c)}."}</p>{fonte_date}</div>
+<div class="slot" data-slot><div class="r-et">{ic("orologio")}Iscrizioni: prossima scadenza</div>{"".join(scad)}{riserva}{nota_termini}{centro}</div>
 <div class="r-piede"><a href="#sedi">Vedi {'la sede' if len(mie) == 1 else f'le {len(mie)} sedi'} {ic("freccia")}</a><span>{ic("info")}Ti iscrivi presso la sede, non su questo sito.</span></div>
 </div>"""
 
@@ -3326,13 +3443,12 @@ def pagina_citta(c, prossime):
     blocchi = []
     for e in enti_per_data(list(ENTE), prossime):
         lista = [s for s in in_citta if s["ente"] == e]
-        tutte = (f'<p class="small"><a href="../../ente/{SLUG_ENTE[e]}/#{slug(regione)}">Tutte le sedi {e} in {escape(regione)}</a></p>'
-                 if regione else "")
+        tutte = (f'<a href="../../ente/{SLUG_ENTE[e]}/#{slug(regione)}">Tutte le sedi {e} in {escape(regione)}</a>' if regione else "")
         if lista:
-            blocchi.append(f'<h3 id="sedi-{SLUG_ENTE[e]}">{eb(e)} {e} {a_(c)} ({len(lista)})</h3><ul class="sedi">{"".join(scheda_sede(s) for s in lista)}</ul>{tutte}')
+            blocchi.append(f'<h3 id="sedi-{SLUG_ENTE[e]}">{eb(e)} {e} {a_(c)} ({len(lista)})</h3>{sedi_con_fonte(lista, tutte)}')
         elif not solo_comune and any(s["ente"] == e for s in in_prov):
             blocchi.append(f'<h3 id="sedi-{SLUG_ENTE[e]}">{eb(e)} {e} in provincia {di_prov}</h3>'
-                           f'<ul class="sedi">{"".join(scheda_sede(s) for s in in_prov if s["ente"] == e)}</ul>{tutte}')
+                           f'{sedi_con_fonte([s for s in in_prov if s["ente"] == e], tutte)}')
     mancano = [e for e in ENTE if not any(s["ente"] == e for s in locale)]
     if solo_comune:
         if in_prov:
@@ -3342,9 +3458,11 @@ def pagina_citta(c, prossime):
         altre_prov = [s for s in in_prov if any(x["ente"] == s["ente"] for x in in_citta)]
         if altre_prov:
             blocchi.append(f'<details><summary>Altre sedi in provincia {di_prov} ({len(altre_prov)}){ic("giu")}</summary>'
-                           f'<ul class="sedi">{"".join(scheda_sede(s) for s in altre_prov)}</ul></details>')
+                           + "".join(f'<p><strong>{eb(e)} {e}</strong></p>{sedi_con_fonte([s for s in altre_prov if s["ente"] == e])}'
+                                     for e in ENTE if any(s["ente"] == e for s in altre_prov))  # 21/12/2026: una riga «Fonte» per ente
+                           + '</details>')
     nota_mancano = ""
-    if mancano:
+    if mancano and not regione:  # 21/12/2026: con la regione lo dicono già «altri enti vicino» e la domanda frequente
         dove_m = a_(c) if solo_comune else f"in provincia {di_prov}"
         nota_mancano = (f'<p class="small">{dove_m[0].upper() + dove_m[1:]} non risultano sedi {elenco_e(mancano)}: '
                         f'guarda le sedi vicine nelle pagine {elenco_e(f"<a href=\"../../ente/{SLUG_ENTE[e]}/#{ancora_regione(e, regione)}\">{e}</a>" for e in mancano)}.</p>')
@@ -3385,12 +3503,12 @@ def pagina_citta(c, prossime):
                  f'{", controllati il " + data_breve(controllo) if controllo else ""}. ' if fonti_date else '')
                  + f'<a href="../../#date">Calendario completo: tutte le {tutte_le_sessioni} sessioni di CILS, CELI, PLIDA e CERT.IT</a>.'
                  + (f' <a href="../../iscrizione/">{RIGA_ISCRIZIONE}</a>.' if c["slug"] in CITTA_ISCRIZIONE else "") + '</p>')
-    faq = faq_citta(c, enti_prov, mancano, regione, cap)
+    faq = faq_citta(c, enti_prov, mancano, regione, cap, locale)
     corpo = f"""<section class="hero">
 {briciole(("EsameB1", "../../"), ("Città", "../../#citta"), (c["nome"], None))}
 <h1>Esame B1 per la cittadinanza {a_(c)}: date e sedi {anni(prossime)}</h1>
 {riquadro_prossimo(c, locali, mie) if c["slug"] in CITTA_RIQUADRO else ""}<p class="lead">{dove} dove puoi fare l'esame di italiano B1 per la cittadinanza ({conteggio}).{in_piu}
-Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può cambiare da sede a sede.</p>
+{passi_citta(c, enti_prov, locale, cap, len(in_prov))}</p>
 {adesso_citta(c, locali, mie, in_citta)}<div id="date">
 <h2 id="per-ente">{ic("cal")}Prossime date {a_(c)}, ente per ente</h2>
 {per_ente(c, locale, in_citta, prossime, [a for a in avvisi_qui if (a['ente'], a['sessione']) not in saltate])}
@@ -3402,26 +3520,30 @@ Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può 
 <h2 id="sedi">{ic("edificio")}Sedi d'esame {a_(c)}</h2>
 {"".join(blocchi) or "<p>Nessuna sede trovata nelle fonti ufficiali.</p>"}
 {nota_mancano}{altri_enti_vicino(c, mancano, regione) if regione else ""}{nota_sede(c)}
-{riga_sei_una_sede("../../")}
+{riga_sei_una_sede("../../", breve=True)}
 </section>
-{guida_citta(c, mie)}{locale_citta(c)}<div class="due">
-{passi_citta(c, enti_prov, locale, cap, len(in_prov))}
-<aside>
-{modulo(c['nome'])}
-</aside>
-</div>
-{sezione_dopo_b1(c, breve=solo_comune)}
-{f'<section><h2 id="vicine">{ic("pin")}{vicine_titolo}</h2><div class="griglia">{vicine_griglia}</div></section>' if vicine_griglia else ""}
+{guida_citta(c, mie)}{locale_citta(c)}{sezione_dopo_b1(c, breve=solo_comune)}
 {riquadro_preparati("../../", solo_libro=True)}
 <section>
 <h2 id="domande">{ic("info")}Domande frequenti su {escape(c["nome"])}</h2>
 {"".join(domanda(q, a) for q, a, _ in faq)}
-</section>
+</section>"""
+    # 21/12/2026 (somiglianza tra pagine città): modulo «Avvisami» e navigazione (città vicine, guide, altre città) sono uguali o quasi in
+    # tutte le pagine città e non sono il contenuto della pagina: stanno dopo il <main>, nella stessa colonna, come <aside> e <nav>.
+    # Link e modulo restano identici a prima.
+    dopo_main = f"""<div class="due">
+<nav aria-label="Città vicine e guide">
+{f'<section><h2 id="vicine">{ic("pin")}{vicine_titolo}</h2><div class="griglia">{vicine_griglia}</div></section>' if vicine_griglia else ""}
 <section>
 <h2 id="guide">{ic("info")}Prima e dopo l'esame: le guide</h2>
 {link_guide("../../", dopo_b1=False)}
 </section>
-<section><h2>{ic("pin")}Altre città</h2>{vicine_html}<div class="altre">{altre}</div></section>"""
+<section><h2>{ic("pin")}Altre città</h2>{vicine_html}<div class="altre">{altre}</div></section>
+</nav>
+<aside>
+{modulo(c['nome'])}
+</aside>
+</div>"""
     # Titolo con la prossima data degli enti che hanno sedi qui: si aggiorna da solo a ogni rigenerazione (dati/sessioni.json).
     a_c = f"{'ad' if c['nome'][0] == 'A' else 'a'} {c['nome']}"  # come a_(), senza escape: titolo e description li passa escape() in pagina()
     p = prossima_di(prossime, enti_qui)
@@ -3444,7 +3566,7 @@ Le date d'esame sono le stesse in tutta Italia; la scadenza per iscriversi può 
         f"Esame B1 cittadinanza {dove_d}: {quali}, {prossimo_d}, scadenze e contatti delle sedi.",
         f"Esame B1 cittadinanza {dove_d}: {n_sedi(len(mie))}, {prossimo_d}, scadenze e contatti delle sedi.")
     jsonld = {"@context": "https://schema.org", "@graph": [faq_jsonld([(q, a) for q, a, nel_ld in faq if nel_ld])]}
-    pagina(f"citta/{c['slug']}/index.html", titolo, descr, corpo, jsonld)
+    pagina(f"citta/{c['slug']}/index.html", titolo, descr, corpo, jsonld, dopo_main=dopo_main)
 
 
 # Come la gente cerca ogni esame (Google, suggerimenti di ricerca del 12/10/2026).
@@ -6539,7 +6661,7 @@ def controlla_istruttoria_altrove():
 
 
 def ha_pagina_pref(sl):
-    return sl in PREF_LOC["prefetture"] and len(PREF_LOC["prefetture"][sl].get("punti", [])) >= 2
+    return sl in PREF_LOC["prefetture"] and len(punti_validi(sl)) >= 2  # 21/12/2026: senza i punti scaduti
 
 
 def caselle_proprie(sl):
@@ -6646,10 +6768,14 @@ def blocco_prefettura(sl):
                   f'{f" (aggiornata il {agg})" if agg else ""} · letta il {letto}</span></div>')
     punti = []
     for pnt in loc["punti"]:
+        if punto_scaduto(pnt):  # 21/12/2026: date o termini già passati (vedi punto_scaduto)
+            print(f"AVVISO: Prefettura {di}, punto «{pnt['titolo'][:50]}»: date già passate, non esce. Rileggi la pagina e aggiorna dati/prefetture_locali.json.")
+            continue
         u = pnt.get("url") or url
         nome_fonte = pnt.get("fonte") or "pagina «Cittadinanza»"
         cit = "".join(f'<p class="citaz">«{escape(c)}»</p>' for c in pnt["citazioni"][:1])
-        punti.append(f'<div class="fatto"><div class="f-et">{ic(pnt.get("icona", "info"))}<span>{escape(pnt["titolo"])}</span></div><p>{pnt["testo"]}</p>{cit}'
+        via = f' data-via="{pnt["fino_al"]}"' if pnt.get("fino_al") else ""
+        punti.append(f'<div class="fatto"{via}><div class="f-et">{ic(pnt.get("icona", "info"))}<span>{escape(pnt["titolo"])}</span></div><p>{pnt["testo"]}</p>{cit}'
                      f'<div class="fonte">{ic("doc")}<span>Fonte: <a href="{escape(u)}" rel="noopener">Prefettura {escape(di)}, {escape(nome_fonte)}</a> · letta il {letto}</span></div></div>')
     allegati = "".join(f'<li>{ic("doc")}<a href="{escape(a["url"])}" rel="noopener">{escape(nome_file(a["titolo"]))}</a></li>'
                        for a in r.get("allegati", []) if a["titolo"].strip() and a.get("stato") == 200)  # solo i file che rispondono 200

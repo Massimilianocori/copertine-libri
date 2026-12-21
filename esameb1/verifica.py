@@ -39,6 +39,8 @@ Controlla, su tutte le pagine HTML:
   nessun link sponsorizzato o al libro dentro i blocchi; description senza date passate (salvo la sessione fatta di /risultati/cils/).
 - libro dopo l'esercizio (16/12/2026): riquadro del libro sotto i file ufficiali o dopo la parte «come esercitarsi» solo in 8 pagine di /esempi/, un evento dei clic
   per pagina (esameb1.eu/clic/libro-dopo-…), un solo pulsante, link diretto senza codice, nessun prezzo, promessa o scadenza.
+- somiglianza (21/12/2026, controlli_somiglianza, dati/somiglianza_tetti.json): nessuna pagina in sitemap sopra 0,70 di parole in comune
+  (testo del <main>) con un'altra pagina in sitemap, salvo un tetto scritto con il motivo; il tetto può solo scendere.
 Nato dallo script di controllo usato nelle revisioni del 31/10-12/11/2026 (scratchpad), scritto qui il 13/11/2026.
 """
 import collections
@@ -917,6 +919,165 @@ def controlli_libro_cils(err, registro, sotto_soglia):
     return len(PAGINE_LIBRO_CILS)
 
 
+# 21/12/2026 (pagine quasi doppie, «Rilevata, ma attualmente non indicizzata» in Search Console): somiglianza del testo tra pagine in
+# sitemap, misurata qui con codice scritto a parte (come beforeyoufly e ccnl). Testo dentro <main> senza script e stili, tag tolti, parole
+# separate dagli spazi; quota = 2 × parole in comune (contate con le ripetizioni) / (parole di A + parole di B); coppie confrontate solo se
+# la pagina più corta ha almeno il 60 % delle parole della più lunga. Una pagina sopra SOGLIA_TESTO è un errore, salvo un tetto in
+# dati/somiglianza_tetti.json (misura arrotondata per eccesso al centesimo, con il motivo). Il tetto può solo scendere.
+SOGLIA_TESTO, RAPPORTO_LUNGHEZZE = 0.70, 0.6
+
+
+def _parole_main(t):
+    m = re.search(r"<main.*?</main>", t, re.S)
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", m.group(0) if m else t, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", t).split()
+
+
+def _parole_pagina(t):
+    """Misura solo informativa (revisione del 21/12/2026): tutto il testo del <body> tranne testata e piè di pagina del sito, script,
+    stili e icone svg. Conta anche i blocchi spostati dopo il <main> (città vicine, guide, modulo), che la misura con i tetti non vede."""
+    m = re.search(r"<body.*?</body>", t, re.S)
+    t = re.sub(r"<header\b.*?</header>|<footer\b.*?</footer>|<script.*?</script>|<style.*?</style>|<svg.*?</svg>", " ",
+               m.group(0) if m else t, flags=re.S)
+    return re.sub(r"<[^>]+>", " ", t).split()
+
+
+def _piu_simili(pg):
+    """{pagina: (quota più alta, pagina più simile)} sulle coppie con lunghezze entro RAPPORTO_LUNGHEZZE."""
+    meglio, uu = {}, list(pg)
+    for i, a in enumerate(uu):
+        ca, la = pg[a]
+        for b in uu[i + 1:]:
+            cb, lb = pg[b]
+            if not la or not lb or min(la, lb) < RAPPORTO_LUNGHEZZE * max(la, lb):
+                continue
+            q = 2 * sum((ca & cb).values()) / (la + lb)
+            for x, y in ((a, b), (b, a)):
+                if q > meglio.get(x, (0.0, None))[0]:
+                    meglio[x] = (q, y)
+    return meglio
+
+
+def _tetti_committati():
+    """I tetti dell'ultima versione salvata in git (HEAD), se il file c'è già: un tetto non può salire sopra quello."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "show", "HEAD:esameb1/dati/somiglianza_tetti.json"], cwd=SITO.parent, capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0:
+        return None
+    return {u: x.get("tetto") for u, x in json.loads(r.stdout).get("tetti", {}).items() if isinstance(x, dict)}
+
+
+def controlli_somiglianza(err, sitemap):
+    """Nessuna pagina in sitemap sopra SOGLIA_TESTO di parole in comune con un'altra pagina in sitemap, salvo i tetti di
+    dati/somiglianza_tetti.json; errore anche per un tetto di una pagina fuori dalla sitemap o non arrotondato al centesimo, per un tetto
+    più alto di quello salvato in git (HEAD: il tetto può solo scendere) e per un tetto oltre 0,01 sopra la misura arrotondata per
+    eccesso; avviso per un tetto più di 0,01 sopra la misura di oggi o per una pagina tornata sotto la soglia. Accanto, solo da leggere,
+    la stessa misura sul testo di tutta la pagina (_parole_pagina) per le pagine città. Restituisce (pagine misurate, pagine sopra la
+    soglia, tetti, quota più alta con le due pagine, avvisi, (quota più alta tra le pagine città a pagina intera, con le due pagine,
+    pagine città sopra la soglia a pagina intera))."""
+    import math
+    T = json.loads((SITO.parent / "dati" / "somiglianza_tetti.json").read_text(encoding="utf-8"))
+    if T.get("soglia") != SOGLIA_TESTO:
+        err.append(f"somiglianza_tetti.json: «soglia» {T.get('soglia')} diversa da quella scritta in verifica.py ({SOGLIA_TESTO})")
+    tetti, avvisi = T.get("tetti", {}), []
+    pg, pg_intera = {}, {}
+    for u in sorted(sitemap):
+        rel = u[len(URL):]
+        f = SITO / (rel + "index.html" if rel == "" or rel.endswith("/") else rel)
+        if f.exists():
+            h = f.read_text(encoding="utf-8")
+            w = _parole_main(h)
+            pg[rel] = (collections.Counter(w), len(w))
+            w = _parole_pagina(h)
+            pg_intera[rel] = (collections.Counter(w), len(w))
+    meglio = _piu_simili(pg)
+    intera = {u: v for u, v in _piu_simili(pg_intera).items() if u.startswith("citta/")}
+    top_i = max(((q, u, con) for u, (q, con) in intera.items()), default=(0.0, "", ""))
+    info_intera = (top_i, sum(1 for q, _ in intera.values() if q > SOGLIA_TESTO))
+    vecchi = _tetti_committati()
+    sopra, top = 0, (0.0, "", "")
+    for u, (q, con) in sorted(meglio.items()):
+        top = max(top, (q, u, con))
+        if q <= SOGLIA_TESTO:
+            if u in tetti:
+                avvisi.append(f"somiglianza_tetti.json: {u or 'home'} è a {q:.3f}, sotto {SOGLIA_TESTO}: il tetto si può togliere")
+            continue
+        sopra += 1
+        serve = math.ceil(round(q * 100, 6)) / 100
+        x = tetti.get(u)
+        if not isinstance(x, dict) or not isinstance(x.get("tetto"), (int, float)) or not x.get("motivo"):
+            err.append(f"{u or 'home'}: {q:.3f} di parole in comune con {con} (sopra {SOGLIA_TESTO}) senza tetto con motivo in dati/somiglianza_tetti.json")
+        elif x["tetto"] + 1e-9 < serve:
+            err.append(f"{u or 'home'}: {q:.3f} di parole in comune con {con}, sopra il tetto {x['tetto']} (dati/somiglianza_tetti.json)")
+        elif x["tetto"] - serve > 0.01 + 1e-9:
+            err.append(f"{u or 'home'}: tetto {x['tetto']} oltre 0,01 sopra la misura arrotondata per eccesso ({serve:.2f}): abbassarlo (dati/somiglianza_tetti.json)")
+        elif x["tetto"] - q > 0.01 + 1e-9:
+            avvisi.append(f"somiglianza_tetti.json: {u or 'home'}: tetto {x['tetto']} oltre 0,01 sopra la misura di oggi ({q:.3f}): abbassarlo")
+    for u, x in tetti.items():
+        if u not in pg:
+            err.append(f"somiglianza_tetti.json: tetto per {u}, che non è nella sitemap")
+        elif not isinstance(x, dict) or not isinstance(x.get("tetto"), (int, float)) or round(x["tetto"], 2) != x["tetto"]:
+            err.append(f"somiglianza_tetti.json: tetto di {u} mancante o non arrotondato al centesimo")
+        elif vecchi is not None and isinstance(vecchi.get(u), (int, float)) and x["tetto"] > vecchi[u] + 1e-9:
+            err.append(f"somiglianza_tetti.json: tetto di {u} salito da {vecchi[u]} (HEAD) a {x['tetto']}: un tetto può solo scendere")
+        elif vecchi is not None and u not in vecchi and vecchi:
+            # Tetto nuovo (21/12, seconda revisione): ammesso solo come tolleranza breve per una pagina spinta appena sopra la soglia da
+            # dati nuovi (nuove sedi, sessioni): tetto ≤ 0,72, «motivo» scritto e «scade_il» entro 30 giorni; scaduto = errore, la pagina si riscrive.
+            from datetime import date as _d
+            try:
+                scade = _d.fromisoformat(str(x.get("scade_il", "")))
+            except ValueError:
+                scade = None
+            oggi = _d.today()
+            if x["tetto"] > 0.72 + 1e-9 or not str(x.get("motivo", "")).strip() or scade is None or (scade - oggi).days > 30:
+                err.append(f"somiglianza_tetti.json: tetto nuovo per {u}, che in HEAD non c'era: ammesso solo fino a 0.72, con «motivo» e «scade_il» entro 30 giorni; altrimenti la pagina si riscrive")
+            elif scade < oggi:
+                err.append(f"somiglianza_tetti.json: tetto provvisorio di {u} scaduto il {scade.isoformat()}: la pagina si riscrive")
+            else:
+                avvisi.append(f"somiglianza_tetti.json: tetto provvisorio di {u} ({x['tetto']}) fino al {scade.isoformat()}: riscrivere la pagina prima")
+    return len(pg), sopra, len(tetti), top, avvisi, info_intera
+
+
+# 21/12/2026 (revisione): un punto di dati/prefetture_locali.json che parla di date future («le prossime», «entro il», «non oltre»,
+# scadenza, termine) con tutte le date già passate, o con «fino_al» passato, non deve stare in nessuna pagina (né /cittadinanza/ né le
+# pagine città). Scritto qui a parte, non preso da genera.py.
+MESI_V = ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
+
+
+def controlli_punti_prefetture(err, pagine):
+    oggi = date.fromisoformat(os.environ["ESAMEB1_OGGI"]) if os.environ.get("ESAMEB1_OGGI") else date.today()
+    rx = re.compile(r"(\d{1,2})°? (" + "|".join(MESI_V) + r")(?: (\d{4}))?")
+    L = json.loads((SITO.parent / "dati" / "prefetture_locali.json").read_text(encoding="utf-8"))
+    testi = {f: f.read_text(encoding="utf-8") for f in pagine}
+    n = scaduti = 0
+    for sl, p in L["prefetture"].items():
+        for x in p.get("punti", []):
+            n += 1
+            t = x["testo"] + " " + " ".join(x.get("citazioni", []))
+            dd, attesa = [], []
+            for m in rx.finditer(t):
+                attesa.append((int(m.group(1)), MESI_V.index(m.group(2)) + 1))
+                if m.group(3):
+                    dd += [date(int(m.group(3)), me, g) for g, me in attesa]
+                    attesa = []
+            futuro = re.search(r"\bprossim|\bentro il\b|\bnon oltre\b|\bscadenz|\btermine\b", t, re.I)
+            if x.get("fino_al"):
+                passato = date.fromisoformat(x["fino_al"]) < oggi
+            else:
+                passato = bool(dd and futuro and max(dd) < oggi)
+            if not passato:
+                continue
+            scaduti += 1
+            pezzo = x["testo"][:60]
+            for f, h in testi.items():
+                if pezzo in h:
+                    err.append(f"{f.relative_to(SITO)}: punto della Prefettura ({sl}) «{x['titolo'][:50]}» con date già passate presentate come future")
+    return n, scaduti
+
+
 def main():
     err = []
     pagine = sorted(SITO.rglob("*.html"))
@@ -1036,6 +1197,8 @@ def main():
     n_riq, parole_guida, n_evid = controlli_indagine(err)
     n_adesso = controlli_adesso(err)
     n_dopo = controlli_libro_dopo(err)
+    n_sim, sopra_sim, n_tetti, top_sim, avvisi_sim, (top_int, sopra_int) = controlli_somiglianza(err, sitemap)
+    n_punti, n_scaduti = controlli_punti_prefetture(err, pagine)
     print(f"cancello della pubblicità (misura rifatta qui, soglia {SOGLIA_PAROLE_PROPRIE} parole proprie): script AdSense su {con_script} pagine, "
           f"{sotto} pagine in indice sotto la soglia senza script e senza link di affiliazione, {len(simili)} pagine con somiglianza da {SOGLIA_SOMIGLIANZA} "
           f"o dell'audit del 6/12 senza script ({', '.join(f'{k} {v}' for k, v in sorted(simili.items()))}), privacy senza script, home con lo script")
@@ -1053,6 +1216,13 @@ def main():
     print(f"blocchi «adesso» del 14/12: {n_adesso} blocchi al posto giusto, date uguali a sessioni.json, nessuna data passata presentata come futura, frasi citate in adesso.json")
     print(f"libro dopo l'esercizio del 16/12: riquadro su {n_dopo} pagine di /esempi/, un evento per pagina ({', '.join(v[0] for v in LIBRO_DOPO.values())}), "
           "un solo pulsante, link diretto senza codice, nessun prezzo e nessuna promessa, fuori dall'impronta del lastmod e dalla misura delle parole")
+    print(f"somiglianza del 21/12: {n_sim} pagine in sitemap misurate (parole del <main>), {sopra_sim} sopra {SOGLIA_TESTO} "
+          f"({n_tetti} tetti in dati/somiglianza_tetti.json, il tetto può solo scendere), la più alta {top_sim[1] or 'home'} {top_sim[0]:.3f} con {top_sim[2]}; "
+          f"solo informativa, pagine città a pagina intera (senza testata, piè di pagina, script, stili, svg): la più alta {top_int[1]} {top_int[0]:.3f} "
+          f"con {top_int[2]}, {sopra_int} sopra {SOGLIA_TESTO}")
+    print(f"punti delle Prefetture: {n_punti} punti in dati/prefetture_locali.json, {n_scaduti} con date o termini già passati e in nessuna pagina")
+    for a in avvisi_sim:
+        print("AVVISO:", a)
     print(f"pagine {len(pagine)}, in sitemap {len(sitemap)}, link interni {n_link}, domande FAQ {n_faq}, errori {len(err)}")
     for e in err[:60]:
         print("ERRORE:", e)

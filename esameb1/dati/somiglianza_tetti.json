@@ -1,0 +1,91 @@
+{
+ "_nota": "Scritto a mano il 21/12/2026 (verifica.py, controlli_somiglianza). Pagine in sitemap che oggi superano 0,70 di parole in comune con un'altra pagina in sitemap (testo del <main> senza script e stili, 2 × parole in comune / somma delle parole, solo coppie con lunghezze entro il 60 %). Il tetto è la misura arrotondata per eccesso al centesimo: può solo scendere. Ogni altra pagina sopra 0,70 è un errore; un tetto oltre 0,01 sopra la misura o per una pagina tornata sotto 0,70 dà un avviso. Non aggiungere tetti per far passare la verifica: si riscrive la pagina.",
+ "misurato_il": "2026-12-21",
+ "soglia": 0.7,
+ "tetti": {
+  "esempi/cils-a2/": {
+   "tetto": 0.79,
+   "con": "esempi/cils-b2/",
+   "misura": 0.7807,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/cils-b2/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/cils-b2/": {
+   "tetto": 0.79,
+   "con": "esempi/cils-a2/",
+   "misura": 0.7807,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/cils-a2/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/celi-3/": {
+   "tetto": 0.78,
+   "con": "esempi/celi-1/",
+   "misura": 0.7762,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/celi-1/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/celi-1/": {
+   "tetto": 0.78,
+   "con": "esempi/celi-3/",
+   "misura": 0.7762,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/celi-3/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/b2/": {
+   "tetto": 0.78,
+   "con": "esempi/a2/",
+   "misura": 0.7762,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/a2/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/a2/": {
+   "tetto": 0.78,
+   "con": "esempi/b2/",
+   "misura": 0.7762,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/b2/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/plida-a2/": {
+   "tetto": 0.76,
+   "con": "esempi/plida-b2/",
+   "misura": 0.7593,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/plida-b2/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/plida-b2/": {
+   "tetto": 0.76,
+   "con": "esempi/plida-a2/",
+   "misura": 0.7593,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/plida-a2/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/c1/": {
+   "tetto": 0.75,
+   "con": "esempi/c2/",
+   "misura": 0.7449,
+   "motivo": "Stesso modello di C2 (file e schede degli stessi 4 enti). Il 21/12/2026 da 0,844 a 0,745: in C2 date, consigli e CELI con rimando a C1, FAQ proprie del C2."
+  },
+  "esempi/c2/": {
+   "tetto": 0.75,
+   "con": "esempi/c1/",
+   "misura": 0.7449,
+   "motivo": "Stesso modello di C1 (file e schede degli stessi 4 enti). Il 21/12/2026 da 0,844 a 0,745: date, consigli e CELI con rimando a C1, FAQ proprie del C2."
+  },
+  "esempi/cils-b1-standard/": {
+   "tetto": 0.74,
+   "con": "esempi/cils-b2/",
+   "misura": 0.7337,
+   "motivo": "Pagina d'esempio dello stesso modello di /esempi/cils-b2/ (stesse sezioni, cambia l'esame o il livello); non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "esempi/a1/": {
+   "tetto": 0.71,
+   "con": "esempi/a2/",
+   "misura": 0.7048,
+   "motivo": "Stesso modello di A2 (prove d'esempio per livello); era a 0,806 con C2, scesa il 21/12/2026 con l'accorciamento di C1/C2."
+  },
+  "dopo-esame/": {
+   "tetto": 0.71,
+   "con": "risultati/",
+   "misura": 0.7046,
+   "motivo": "Guida sullo stesso tema di /risultati/ (dopo l'esame, risultati), con parti in comune; non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  },
+  "risultati/": {
+   "tetto": 0.71,
+   "con": "dopo-esame/",
+   "misura": 0.7046,
+   "motivo": "Guida sullo stesso tema di /dopo-esame/ (dopo l'esame, risultati), con parti in comune; non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
+  }
+ }
+}

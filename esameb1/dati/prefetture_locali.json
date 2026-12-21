@@ -641,7 +641,8 @@
    "punti": [
     {
      "titolo": "Sportello sospeso: tutto online",
-     "testo": "Non serve più la convocazione allo sportello per l'identificazione e il controllo dei documenti: gli appuntamenti fissati dal 31 maggio 2021 sono stati annullati. Per non rallentare la pratica, associala al tuo SPID.",
+     "testo": "Non serve più la convocazione allo sportello per l'identificazione e il controllo dei documenti: gli appuntamenti fissati dal 31 maggio 2021 sono stati annullati.",
+     "_nota": "21/12/2026: tolta la frase «Per non rallentare la pratica, associala al tuo SPID»: sulla pagina della Prefettura l'invito ha un termine già passato («non oltre il termine massimo del 30 settembre 2021»).",
      "citazioni": [
       "non sarà più necessaria la convocazione allo sportello per l'identificazione e il controllo della documentazione",
       "Gli appuntamenti fissati per lo sportello cittadinanza dal 31 maggio 2021 sono, pertanto, annullati"
@@ -1095,7 +1096,9 @@
       "16 novembre 2026",
       "14 dicembre 2026"
      ],
-     "icona": "cal"
+     "icona": "cal",
+     "fino_al": "2026-12-14",
+     "_nota": "fino_al (21/12/2026): il giorno dell'ultima data scritta. Dopo, il punto non esce più (né in /cittadinanza/ né nella pagina città) finché non si rilegge la pagina e si scrivono le date nuove."
     },
     {
      "titolo": "Sportello telefonico",
