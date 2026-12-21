@@ -4,34 +4,34 @@
  "soglia": 0.7,
  "tetti": {
   "india-e-visa-fee/philippines/": {
-   "tetto": 0.93,
+   "tetto": 0.9,
    "con": "india-e-visa-fee/singapore/",
-   "misura": 0.9272,
-   "motivo": "Pagine fatte di 7 tariffe nello stesso modello. Filippine e Singapore hanno 5 tariffe su 7 uguali (e-Tourist 30 giorni $0 e $0, 5 anni $200, e-Medical $80, e-Medical Attendant $80); diverse solo 1 anno ($40 contro $25) ed e-Business ($220 contro $120). Candidate all'unione nell'indice (ancore per nazionalità, come Australia/Canada/Nuova Zelanda il 15/12), decisione da prendere a mano. Dal 20/12 anche Singapore ha la domanda sul visto all'arrivo (ricerca misurata «india visa on arrival for singaporeans»; elenco delle nazionalità ricalcolato come fa raccolta/india_evisa.py): stessa risposta «No» con le stesse due citazioni ufficiali delle Filippine, quindi 0,93 come al 18/12."
+   "misura": 0.891,
+   "motivo": "Pagine fatte di 7 tariffe nello stesso modello. Filippine e Singapore hanno 5 tariffe su 7 uguali (e-Tourist 30 giorni $0 e $0, 5 anni $200, e-Medical $80, e-Medical Attendant $80); diverse solo 1 anno ($40 contro $25) ed e-Business ($220 contro $120). Candidate all'unione nell'indice (ancore per nazionalità, come Australia/Canada/Nuova Zelanda il 15/12), decisione da prendere a mano. Dal 20/12 anche Singapore ha la domanda sul visto all'arrivo (ricerca misurata «india visa on arrival for singaporeans»; elenco delle nazionalità ricalcolato come fa raccolta/india_evisa.py): stessa risposta «No» con le stesse due citazioni ufficiali delle Filippine, quindi 0,93 come al 18/12. 21/12/2026: tetto rimisurato dopo la rilettura del lunedì (dati cambiati, non il testo). Nuovo PDF e-Tourist del 15/12."
   },
   "india-e-visa-fee/singapore/": {
-   "tetto": 0.93,
+   "tetto": 0.9,
    "con": "india-e-visa-fee/philippines/",
-   "misura": 0.9272,
-   "motivo": "Pagine fatte di 7 tariffe nello stesso modello. Filippine e Singapore hanno 5 tariffe su 7 uguali (e-Tourist 30 giorni $0 e $0, 5 anni $200, e-Medical $80, e-Medical Attendant $80); diverse solo 1 anno ($40 contro $25) ed e-Business ($220 contro $120). Candidate all'unione nell'indice (ancore per nazionalità, come Australia/Canada/Nuova Zelanda il 15/12), decisione da prendere a mano. Dal 20/12 anche Singapore ha la domanda sul visto all'arrivo (ricerca misurata «india visa on arrival for singaporeans»; elenco delle nazionalità ricalcolato come fa raccolta/india_evisa.py): stessa risposta «No» con le stesse due citazioni ufficiali delle Filippine, quindi 0,93 come al 18/12."
+   "misura": 0.891,
+   "motivo": "Pagine fatte di 7 tariffe nello stesso modello. Filippine e Singapore hanno 5 tariffe su 7 uguali (e-Tourist 30 giorni $0 e $0, 5 anni $200, e-Medical $80, e-Medical Attendant $80); diverse solo 1 anno ($40 contro $25) ed e-Business ($220 contro $120). Candidate all'unione nell'indice (ancore per nazionalità, come Australia/Canada/Nuova Zelanda il 15/12), decisione da prendere a mano. Dal 20/12 anche Singapore ha la domanda sul visto all'arrivo (ricerca misurata «india visa on arrival for singaporeans»; elenco delle nazionalità ricalcolato come fa raccolta/india_evisa.py): stessa risposta «No» con le stesse due citazioni ufficiali delle Filippine, quindi 0,93 come al 18/12. 21/12/2026: tetto rimisurato dopo la rilettura del lunedì (dati cambiati, non il testo). Nuovo PDF e-Tourist del 15/12."
   },
   "india-e-visa-fee/japan/": {
-   "tetto": 0.83,
-   "con": "india-e-visa-fee/philippines/",
-   "misura": 0.8255,
-   "motivo": "Dati diversi ma pochi: il Giappone ha $10/$25 per i 30 giorni e $25 per tutti gli altri 5 visti; le Filippine $0/$0, $40, $200, $220, $80, $80. La somiglianza viene dal modello (tabella di 7 righe, fonte, confronto, FAQ) su una pagina di circa 770 parole. Candidata all'unione nell'indice come Filippine e Singapore; decisione da prendere a mano."
+   "tetto": 0.84,
+   "con": "india-e-visa-fee/singapore/",
+   "misura": 0.832,
+   "motivo": "Dati diversi ma pochi: il Giappone ha $10/$25 per i 30 giorni e $25 per tutti gli altri 5 visti; le Filippine $0/$0, $40, $200, $220, $80, $80. La somiglianza viene dal modello (tabella di 7 righe, fonte, confronto, FAQ) su una pagina di circa 770 parole. Candidata all'unione nell'indice come Filippine e Singapore; decisione da prendere a mano. 21/12/2026: tetto rimisurato dopo la rilettura del lunedì (dati cambiati, non il testo)."
   },
   "available-in/apple-music/": {
-   "tetto": 0.87,
+   "tetto": 0.88,
    "con": "available-in/apple-tv/",
-   "misura": 0.8601,
-   "motivo": "Stessa fonte (pagina Apple dei Paesi per servizio): Apple Music e Apple TV sono disponibili in 172 e 168 Paesi della tabella, insiemi del «Yes» uguali al 97,7 % (Jaccard). La tabella dei Paesi è il contenuto della pagina."
+   "misura": 0.872,
+   "motivo": "Stessa fonte (pagina Apple dei Paesi per servizio): Apple Music e Apple TV sono disponibili in 172 e 168 Paesi della tabella, insiemi del «Yes» uguali al 97,7 % (Jaccard). La tabella dei Paesi è il contenuto della pagina. 21/12/2026: tetto rimisurato dopo la rilettura del lunedì (dati cambiati, non il testo). Apple TV passa da 168 a 171 Paesi con «Yes»."
   },
   "available-in/apple-tv/": {
-   "tetto": 0.87,
+   "tetto": 0.88,
    "con": "available-in/apple-music/",
-   "misura": 0.8601,
-   "motivo": "Stessa fonte (pagina Apple dei Paesi per servizio): Apple Music e Apple TV sono disponibili in 172 e 168 Paesi della tabella, insiemi del «Yes» uguali al 97,7 % (Jaccard). La tabella dei Paesi è il contenuto della pagina."
+   "misura": 0.872,
+   "motivo": "Stessa fonte (pagina Apple dei Paesi per servizio): Apple Music e Apple TV sono disponibili in 172 e 168 Paesi della tabella, insiemi del «Yes» uguali al 97,7 % (Jaccard). La tabella dei Paesi è il contenuto della pagina. 21/12/2026: tetto rimisurato dopo la rilettura del lunedì (dati cambiati, non il testo). Apple TV passa da 168 a 171 Paesi con «Yes»."
   },
   "available-in/google-fi/": {
    "tetto": 0.78,

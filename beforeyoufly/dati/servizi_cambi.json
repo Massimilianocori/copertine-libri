@@ -1,6 +1,46 @@
 {
  "cambi": [
   {
+   "data": "2026-12-21",
+   "servizio": "apple-pay",
+   "differenze": [
+    {
+     "iso2": "PK",
+     "prima": null,
+     "dopo": "si",
+     "nota_prima": null,
+     "nota_dopo": null
+    }
+   ]
+  },
+  {
+   "data": "2026-12-21",
+   "servizio": "apple-tv",
+   "differenze": [
+    {
+     "iso2": "BN",
+     "prima": "no",
+     "dopo": "si",
+     "nota_prima": "Movie purchases",
+     "nota_dopo": null
+    },
+    {
+     "iso2": "MM",
+     "prima": "no",
+     "dopo": "si",
+     "nota_prima": "Synced videos only",
+     "nota_dopo": null
+    },
+    {
+     "iso2": "UY",
+     "prima": "no",
+     "dopo": "si",
+     "nota_prima": "Synced videos only",
+     "nota_dopo": null
+    }
+   ]
+  },
+  {
    "data": "2026-12-02",
    "servizio": "bolt",
    "differenze": [

@@ -1,23 +1,23 @@
 {
  "_nota": "e-Visa per l'India: tabelle ufficiali dei costi estratte dai PDF (pdftotext -layout) e fonti rilette da raccolta/india_evisa.py (HTTP, Last-Modified, data di lettura, impronta); citazioni e FAQ da dati/india_evisa_manuali.json; pagine per nazionalità solo con ricerche vere (dati/india_evisa_domanda.json). Non modificare a mano: rilanciare lo script.",
- "controllato_il": "2026-12-14",
+ "controllato_il": "2026-12-21",
  "fonti": {
   "fee_tv": {
    "url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
    "url_finale": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
    "http": 200,
-   "byte": 561007,
+   "byte": 561734,
    "ente": "Bureau of Immigration, Ministry of Home Affairs (Government of India)",
    "titolo": "Country/Territory Wise e-Tourist Visa Fee (in US $)",
    "tipo": "pdf",
-   "last_modified": "Fri, 04 Dec 2026 10:08:53 GMT",
-   "file_del": "2026-12-04",
-   "letto_il": "2026-12-14",
-   "sha256": "6cac3821bcb3a42fae47a17ec37e17a857069515c46b85c85c81cc24cb2075a3",
+   "last_modified": "Tue, 15 Dec 2026 05:50:16 GMT",
+   "file_del": "2026-12-15",
+   "letto_il": "2026-12-21",
+   "sha256": "9d421607c20f6a810113a982625170f720bc20bc08b2c8c793a6303e66cbe9f5",
    "righe": 175,
-   "data_tabella": "2026-12-04",
-   "impronta": "6cac3821bcb3a42f",
-   "cambiato_il": "2026-12-14",
+   "data_tabella": "2026-09-08",
+   "impronta": "9d421607c20f6a81",
+   "cambiato_il": "2026-12-21",
    "frasi": 1
   },
   "fee_altri": {
@@ -28,9 +28,9 @@
    "ente": "Bureau of Immigration, Ministry of Home Affairs (Government of India)",
    "titolo": "Country/Territory Wise e-Visa Fee (e-Business, e-Medical, e-Medical Attendant and e-Conference Visa)",
    "tipo": "pdf",
-   "last_modified": "Wed, 02 Dec 2026 12:33:48 GMT",
-   "file_del": "2026-12-02",
-   "letto_il": "2026-12-14",
+   "last_modified": "Tue, 15 Dec 2026 05:50:16 GMT",
+   "file_del": "2026-12-15",
+   "letto_il": "2026-12-21",
    "sha256": "bba19619ec91a5a0accb14a94edadb29a664791f22ebf5e2c521a6bc240e8260",
    "righe": 176,
    "data_tabella": "2026-04-15",
@@ -42,13 +42,13 @@
    "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
    "url_finale": "https://indianvisaonline.gov.in/evisa/tvoa.html",
    "http": 200,
-   "byte": 193126,
+   "byte": 193171,
    "ente": "Bureau of Immigration, Ministry of Home Affairs (Government of India)",
    "titolo": "Indian Visa Online: e-Visa",
    "tipo": "html",
-   "last_modified": "Wed, 02 Dec 2026 12:33:50 GMT",
-   "file_del": "2026-12-02",
-   "letto_il": "2026-12-14",
+   "last_modified": "Tue, 15 Dec 2026 05:50:22 GMT",
+   "file_del": "2026-12-15",
+   "letto_il": "2026-12-21",
    "impronta": "d8d498bfd2398e80",
    "cambiato_il": "2026-12-14",
    "frasi": 26
@@ -63,7 +63,7 @@
    "tipo": "html",
    "last_modified": "Wed, 02 Sep 2026 09:35:20 GMT",
    "file_del": "2026-09-02",
-   "letto_il": "2026-12-14",
+   "letto_il": "2026-12-21",
    "impronta": "63faf647e0a3ad51",
    "cambiato_il": "2026-10-31",
    "frasi": 5
@@ -78,7 +78,7 @@
    "tipo": "html",
    "last_modified": "Wed, 14 Oct 2026 10:30:18 GMT",
    "file_del": "2026-10-14",
-   "letto_il": "2026-12-14",
+   "letto_il": "2026-12-21",
    "impronta": "c44ff8b47895fc38",
    "cambiato_il": "2026-10-31",
    "frasi": 10
@@ -93,7 +93,7 @@
    "tipo": "html",
    "last_modified": null,
    "file_del": null,
-   "letto_il": "2026-12-14",
+   "letto_il": "2026-12-21",
    "impronta": "ec570255dc69f46c",
    "cambiato_il": "2026-10-31",
    "frasi": 3
@@ -108,7 +108,7 @@
    "tipo": "html",
    "last_modified": null,
    "file_del": null,
-   "letto_il": "2026-12-14",
+   "letto_il": "2026-12-21",
    "impronta": "81b7d79e60b60893",
    "cambiato_il": "2026-10-31",
    "frasi": 2
@@ -135,7 +135,7 @@
      "05 years e-TV"
     ]
    ],
-   "data": "2026-12-04",
+   "data": "2026-09-08",
    "righe": [
     {
      "n": 1,
@@ -516,14 +516,14 @@
      "nome_pdf": "Brunei",
      "iso2": "BN",
      "valori": {
-      "tv30_apr_giu": 0,
-      "tv30_lug_mar": 0,
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
       "tv1": 40,
       "tv5": 200
      },
      "grezzi": [
-      "00",
-      "00",
+      "10",
+      "25",
       "40",
       "200"
      ]
@@ -567,14 +567,14 @@
      "nome_pdf": "Cambodia",
      "iso2": "KH",
      "valori": {
-      "tv30_apr_giu": 0,
-      "tv30_lug_mar": 0,
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
       "tv1": 40,
       "tv5": 200
      },
      "grezzi": [
-      "00",
-      "00",
+      "10",
+      "25",
       "40",
       "200"
      ]
@@ -890,14 +890,14 @@
      "nome_pdf": "East Timor",
      "iso2": "TL",
      "valori": {
-      "tv30_apr_giu": 0,
-      "tv30_lug_mar": 0,
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
       "tv1": 40,
       "tv5": 200
      },
      "grezzi": [
-      "00",
-      "00",
+      "10",
+      "25",
       "40",
       "200"
      ]
@@ -1553,14 +1553,14 @@
      "nome_pdf": "Laos",
      "iso2": "LA",
      "valori": {
-      "tv30_apr_giu": 0,
-      "tv30_lug_mar": 0,
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
       "tv1": 40,
       "tv5": 200
      },
      "grezzi": [
-      "00",
-      "00",
+      "10",
+      "25",
       "40",
       "200"
      ]
@@ -2556,14 +2556,14 @@
      "nome_pdf": "Singapore",
      "iso2": "SG",
      "valori": {
-      "tv30_apr_giu": 0,
-      "tv30_lug_mar": 0,
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
       "tv1": 25,
       "tv5": 200
      },
      "grezzi": [
-      "00",
-      "00",
+      "10",
+      "25",
       "25",
       "200"
      ]
@@ -3066,14 +3066,14 @@
      "nome_pdf": "Vietnam",
      "iso2": "VN",
      "valori": {
-      "tv30_apr_giu": 0,
-      "tv30_lug_mar": 0,
+      "tv30_apr_giu": 10,
+      "tv30_lug_mar": 25,
       "tv1": 40,
       "tv5": 200
      },
      "grezzi": [
-      "00",
-      "00",
+      "10",
+      "25",
       "40",
       "200"
      ]
@@ -6235,8 +6235,8 @@
     "Brunei Darussalam"
    ],
    "tv": {
-    "tv30_apr_giu": 0,
-    "tv30_lug_mar": 0,
+    "tv30_apr_giu": 10,
+    "tv30_lug_mar": 25,
     "tv1": 40,
     "tv5": 200
    },
@@ -6295,8 +6295,8 @@
     "Kingdom of Cambodia"
    ],
    "tv": {
-    "tv30_apr_giu": 0,
-    "tv30_lug_mar": 0,
+    "tv30_apr_giu": 10,
+    "tv30_lug_mar": 25,
     "tv1": 40,
     "tv5": 200
    },
@@ -6672,8 +6672,8 @@
     "East Timor"
    ],
    "tv": {
-    "tv30_apr_giu": 0,
-    "tv30_lug_mar": 0,
+    "tv30_apr_giu": 10,
+    "tv30_lug_mar": 25,
     "tv1": 40,
     "tv5": 200
    },
@@ -7436,8 +7436,8 @@
     "Lao People's Democratic Republic"
    ],
    "tv": {
-    "tv30_apr_giu": 0,
-    "tv30_lug_mar": 0,
+    "tv30_apr_giu": 10,
+    "tv30_lug_mar": 25,
     "tv1": 40,
     "tv5": 200
    },
@@ -8620,8 +8620,8 @@
     "Republic of Singapore"
    ],
    "tv": {
-    "tv30_apr_giu": 0,
-    "tv30_lug_mar": 0,
+    "tv30_apr_giu": 10,
+    "tv30_lug_mar": 25,
     "tv1": 25,
     "tv5": 200
    },
@@ -9236,8 +9236,8 @@
     "Viet Nam"
    ],
    "tv": {
-    "tv30_apr_giu": 0,
-    "tv30_lug_mar": 0,
+    "tv30_apr_giu": 10,
+    "tv30_lug_mar": 25,
     "tv1": 40,
     "tv5": 200
    },
