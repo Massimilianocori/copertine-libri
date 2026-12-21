@@ -18,3 +18,4 @@ Da fare, dopo le 10 di EsameB1 del giorno (EsameB1 ha la precedenza): multiservi
 
 21/12: EsameB1 giorno 2 fatto tutto (10 pagine). PagaCCNL fatte multiservizi-pulizie/1-livello/ e 2-livello/; quota superata su logistica-trasporto-merci/5-livello/ (non fatta).
 PagaCCNL ancora da fare (6): logistica-trasporto-merci/5-livello/, multiservizi-pulizie/4-livello/, logistica-trasporto-merci/livello-a3/, multiservizi-pulizie/5-livello/, logistica-trasporto-merci/livello-i/, metalmeccanici-industria/livello-d1/.
+REGOLA (Massimiliano, 21/12): «precedenza a B1, che dobbiamo vendere il libro». Ogni giorno prima le pagine EsameB1 (prima /esempi/, che hanno il riquadro del libro), PagaCCNL solo con la quota che avanza.
