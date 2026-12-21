@@ -15,3 +15,6 @@ Controllo efficacia: 1/1/2027 (pagine indicizzate e visite da Google, insieme al
 ## PagaCCNL (dopo la pubblicazione del 20/12)
 20/12 fatte: multiservizi-pulizie/, logistica-trasporto-merci/livello-g1/ (poi «quota superata»).
 Da fare, dopo le 10 di EsameB1 del giorno (EsameB1 ha la precedenza): multiservizi-pulizie/1-livello/, multiservizi-pulizie/2-livello/, logistica-trasporto-merci/5-livello/, multiservizi-pulizie/4-livello/, logistica-trasporto-merci/livello-a3/, multiservizi-pulizie/5-livello/, logistica-trasporto-merci/livello-i/, metalmeccanici-industria/livello-d1/
+
+21/12: EsameB1 giorno 2 fatto tutto (10 pagine). PagaCCNL fatte multiservizi-pulizie/1-livello/ e 2-livello/; quota superata su logistica-trasporto-merci/5-livello/ (non fatta).
+PagaCCNL ancora da fare (6): logistica-trasporto-merci/5-livello/, multiservizi-pulizie/4-livello/, logistica-trasporto-merci/livello-a3/, multiservizi-pulizie/5-livello/, logistica-trasporto-merci/livello-i/, metalmeccanici-industria/livello-d1/.
