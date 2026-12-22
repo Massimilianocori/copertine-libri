@@ -22,3 +22,4 @@ REGOLA (Massimiliano, 21/12): «precedenza a B1, che dobbiamo vendere il libro»
 
 22/12 (giorno 3, mandato): esempi/cils-a2, cils-b2, plida-a2, plida-b2, celi-1, celi-3, citta/roma, citta/milano, citta/torino, citta/bologna (città rifatte il 21/12). Slittano al giorno 4 (in testa): test-italiano-a2, risultati/celi, dopo-esame/cert-it, dopo-esame/plida; il giorno 4 diventa di 14 pagine → le ultime 4 del giorno 4 vanno al giorno 5.
 22/12 aggiornamento: fatte le 6 esempi; citta/roma, milano, torino, bologna risultano già indicizzate (Massimiliano) → al loro posto mandate le 4 slittate (test-italiano-a2, risultati/celi, dopo-esame/cert-it, dopo-esame/plida). Il giorno 4 riparte dalla sua lista normale (10 pagine).
+22/12: fatte anche le 4 EsameB1 aggiunte; PagaCCNL quota superata subito, restano le stesse 6.
