@@ -381,4 +381,4 @@ Obiettivi e controlli:
 - Visa: visite Google alle pagine dei comuni (australian-citizenship-ceremony-wait-times/*) da 15 (1-19/12) ad almeno 40 tra 22/12 e 9/1. Controllo 12/1/2027.
 - Before You Fly: pagine sopra 0,70 da 30 a 14 (fatto); visite Google 22/12-11/1 contro 1-21/12. Controllo 12/1/2027.
 - EsameB1: pagine /citta/ indicizzate in Search Console (screenshot di Massimiliano) e visite Google alle /citta/ 22/12-10/1 contro 1-21/12. Controllo 11/1/2027.
-
+- 22/12 sera, controllo BYF dal vivo: 5 pagine 200, available-in con id="every-country". /ticket-release-dates/: il testo statico dice ancora «next releases are on Tuesday 22 December» (Anne Frank, 10:00 di oggi, passato); per chi visita il JS (data-prox) lo toglie, per Google resta. Rigenerare BYF nel prossimo lotto (non pubblicare solo per questo).
