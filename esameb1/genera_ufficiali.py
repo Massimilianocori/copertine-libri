@@ -81,11 +81,14 @@ def righe_file(G, gruppo):
         else:
             dettagli = "non aperto"
             link = f'{escape(f["nome"])}: {A(g["fonte"], "sulla pagina ufficiale " + g["ente"])}'
+        # 23/12/2026: per i file CELI non aperti la descrizione era «Documento elencato dal CVCL.» su ogni riga; lo dice già la nota sotto la tabella
+        generica = not g.get("link_diretti", True) and f["contenuto"] == "documento elencato dal CVCL"
+        cosa = "" if generica else f'<span class="cosa">{escape(f["contenuto"][0].upper() + f["contenuto"][1:])}.</span>'
         righe.append(
             f'<tr><td>{G.eb(g["ente"])}</td><td data-l="Esame">{escape(g["esame"])}</td>'
             f'<td data-l="Parte">{escape(f["parte"])}</td>'
             f'<td data-l="Formato"><strong>{f["formato"]}</strong>{" · " + escape(dettagli) if dettagli else ""}</td>'
-            f'<td data-l="File">{link}<span class="cosa">{escape(f["contenuto"][0].upper() + f["contenuto"][1:])}.</span></td></tr>')
+            f'<td data-l="File">{link}{cosa}</td></tr>')
     return "".join(righe)
 
 
@@ -108,30 +111,18 @@ def tabella_file(G, *gruppi):
             f'{escape(" e ".join(siti))} (stato 200), con il formato e la dimensione indicati.</span></div>')
 
 
-def come_usare(G, scritto_e_orale=True, passi=None):
-    if passi:  # 5/12/2026: PLIDA B2 e PLIDA A2 hanno passi scritti sul loro Quaderno delle specifiche
-        voci = "".join(f"<li><div><strong>{escape(t)}</strong><p>{x}</p></div></li>" for t, x in passi)
-        return f"""<section>
+# 23/12/2026 (somiglianza tra le pagine di /esempi/): al posto dei tre consigli uguali in tutte le pagine d'esempio, una frase con il link
+# a /esempi/#esercitarti (i cinque consigli degli enti per il B1: tempi e ordine delle prove, ascolto, foglio delle risposte, parole, orale;
+# la frase dice che sono regole scritte per il B1) e i passi propri di ogni esame, scritti sui file e sulle frasi ufficiali della pagina.
+def come_usare(G, nome, passi):
+    voci = "".join(f"<li><div><strong>{escape(t)}</strong><p>{x}</p></div></li>" for t, x in passi)
+    return f"""<section>
 <h2 id="come-usare">{G.ic("matita")}Cosa farne</h2>
+<p>Come fare una prova d'esempio dall'inizio alla fine (tempi veri e ordine delle prove, ascolto, foglio delle risposte, parole da contare, orale), con le regole che gli enti scrivono per il B1:
+<a href="../#esercitarti">come esercitarti</a>. Qui quello che cambia con il {escape(nome)}.</p>
 <ol class="passi">
 {voci}
 </ol>
-<p class="ris-nota">Un esempio non è l'esame: le prove cambiano a ogni sessione. Serve a capire il tipo di domande, i tempi e i punti.</p>
-</section>"""
-    terzo = ("<li><div><strong>Scrittura e orale: non c'è una risposta giusta</strong><p>I criteri di valutazione dicono come si danno i punti, "
-             "ma il tuo testo non lo corregge nessun file: fallo leggere a un insegnante.</p></div></li>" if scritto_e_orale else "")
-    secondo = ("<li><div><strong>Fai la prova intera con i tempi scritti</strong><p>Stampa il fascicolo, fai partire l'audio e non fermarlo. "
-               "Poi correggi con le soluzioni, dove ci sono.</p></div></li>" if scritto_e_orale else
-               "<li><div><strong>Fai un esempio intero, senza pause</strong><p>Scarica uno dei due esempi d'esame dalla pagina del CVCL e fai tutte le prove "
-               "di seguito, come all'esame.</p></div></li>")
-    return f"""<section>
-<h2 id="come-usare">{G.ic("matita")}Cosa farne</h2>
-<ol class="passi">
-<li><div><strong>Capisci se è il tuo livello</strong><p>Il Centro CILS scrive delle sue prove d'esempio: {Q('cils_esempi', 'Puoi utilizzare queste prove')} Vale per ogni esempio d'esame.</p></div></li>
-{secondo}
-{terzo}
-</ol>
-<p class="ris-nota">Un esempio non è l'esame: le prove cambiano a ogni sessione. Serve a capire il tipo di domande, i tempi e i punti.</p>
 </section>"""
 
 
@@ -186,7 +177,25 @@ def contenuti(G):
                   + "<p class=\"ris-nota\">Numero delle prove e tempi sono quelli scritti nel quaderno del candidato e nel file dell'orale dell'esempio. "
                   f"Sul file dell'orale, sulle soluzioni e sui criteri è scritto che sono della sessione di giugno 2017 ({Q('cils_b2_orale', 'Sessione')}).</p>"
                   + fonte(G, "cils_prove_b2", "cils_linee", "cils_b2_quaderno", "cils_b2_ps1", "cils_b2_orale")),
+        # 23/12/2026: dove sta il B2 tra il B1 standard e il C1 del Centro CILS (tempi e parole dei quaderni, già nelle pagine B1 standard e C1);
+        # sezione dopo «Cosa farne», sotto il riquadro del libro, che così resta dove era nella pagina
+        "scala": ("Tra il B1 e il C1: che cosa cambia nel CILS",
+                  "<p>Con il CILS UNO-B1 standard il DUE-B2 ha in comune la scala dei punti e i tempi scritti nei quaderni: 50 minuti per la lettura, 1 ora per le strutture, "
+                  "1 ora e 10 minuti per la scrittura. Cresce il testo da scrivere: nel B1 i due fogli chiedono da 100 a 120 e da 50 a 80 parole, nel B2 il primo ne chiede da 120 a 140. "
+                  'Al TRE-C1 si allungano i tempi: lettura 1 ora e 10 minuti, strutture 1 ora e 15, scrittura 1 ora e 30. '
+                  '<a href="../cils-b1-standard/">CILS B1 standard</a> · <a href="../c1/#cils">CILS TRE-C1</a></p>'),
         "uso": uso_b2,
+        "passi": [
+            ("Lettura e strutture: 1 ora e 50 minuti di fila",
+             "Nel quaderno del candidato (19 pagine) la comprensione della lettura ha 3 prove in 50 minuti e l'analisi delle strutture di comunicazione 4 prove in 1 ora: "
+             "è il blocco più lungo dello scritto, fallo senza fermarti."),
+            ("Due testi in 1 ora e 10 minuti",
+             "Il foglio della prima prova di scrittura chiede da 120 a 140 parole, il secondo foglio ha un'altra traccia. Decidi prima quanti minuti dare a ognuno."),
+            ("All'orale guarda l'orologio",
+             "Conversazione di 2-3 minuti ed esposizione di circa un minuto e mezzo, da solo davanti all'esaminatore. Registrati e riascoltati con i criteri di attribuzione dei punteggi (3 pagine)."),
+            ("Conta i punti abilità per abilità",
+             "Le soluzioni (2 pagine) coprono ascolto, lettura e strutture. Servono almeno 11 punti su 20 in ognuna delle cinque abilità: una sola sotto 11 e il certificato non c'è, anche con un buon totale."),
+        ],
         "faq": [
             ("Dove trovo le prove d'esame CILS B2 in PDF?",
              "Sulla pagina ufficiale «Prove Liv. B2» del Centro CILS (Università per Stranieri di Siena). Ci sono 8 PDF (quaderno del candidato, trascrizione, "
@@ -230,7 +239,24 @@ def contenuti(G):
                   f"ascolto 2 prove, lettura 3 prove, analisi delle strutture di comunicazione 3 prove, produzione scritta 2 prove. Nel foglio della prima prova di scrittura: "
                   f"{Q('cils_a2_ps1', 'Devi scrivere')}</p>"
                   + fonte(G, "cils_prove_a2", "cils_linee", "cils_a2_quaderno", "cils_a2_ps1")),
+        # 23/12/2026: dove sta l'A2 tra l'A1 e il B1 del Centro CILS (soglie e parole già nelle pagine A1 e B1 standard), dopo «Cosa farne»
+        "scala": ("Tra l'A1 e il B1: che cosa cambia nel CILS",
+                  "<p>Dall'A1 all'A2 le soglie non si muovono, né nello standard (7 punti su 12 per abilità) né nei moduli per l'integrazione (10 in ascolto e orale, 7 in lettura e scrittura). "
+                  "Il salto è al B1 standard: ogni abilità vale 20 punti e se ne devono prendere 11, e la prima prova di scrittura chiede da 100 a 120 parole, contro le 40-60 dell'A2. "
+                  '<a href="../a1/">Prove d\'esempio A1</a> · <a href="../cils-b1-standard/">CILS B1 standard</a></p>'),
         "uso": uso_a2,
+        "passi": [
+            ("Prima scegli l'esame",
+             "Integrazione in Italia: quattro abilità, senza la prova di grammatica e senza capitalizzazione. Standard: cinque abilità da 12 punti, con l'analisi delle strutture "
+             "in una prova a parte. Allenati sull'esempio dell'esame a cui ti iscrivi."),
+            ("Integrazione in Italia: un'ora e mezza di scritto",
+             "Sommando i tempi del quaderno (9 pagine): ascolto 20 minuti, lettura 30, scrittura 40. Nella scrittura descrivi un'immagine con 40-60 parole e rispondi a 3 messaggi "
+             "con 15-30 parole ciascuno."),
+            ("Integrazione: niente soluzioni, usa le trascrizioni",
+             "Dopo l'ascolto rileggi le trascrizioni (2 pagine) e segna quello che non avevi capito. Qui ascolto e orale valgono 18 punti, lettura e scrittura 12: ascolto e orale pesano di più."),
+            ("Standard: correggi con le chiavi",
+             "Solo l'A2 standard ha il PDF delle soluzioni (2 pagine). Il quaderno (16 pagine) è della sessione di giugno 2017; il primo foglio di scrittura chiede da 40 a 60 parole."),
+        ],
         "faq": [
             ("Dove trovo le prove d'esame CILS A2 in PDF?",
              "Sul sito del Centro CILS (Università per Stranieri di Siena), nelle pagine «Prove Liv. A2 integrazione in Italia» e «Prove Liv. A2 standard»: "
@@ -325,9 +351,10 @@ def contenuti(G):
             ("Com'è la prova orale del PLIDA B2?",
              "Dura circa 15 minuti. Dopo una breve presentazione, che non viene valutata, ci sono un'interazione, in cui due candidati devono trovare un accordo, e un monologo "
              "su materiali da leggere: ognuno dura da 3 a 4 minuti, con 3 minuti di preparazione."),
-            ("Quanti punti servono per superare il PLIDA B2?",
-             "Secondo il Quaderno delle specifiche PLIDA B2 serve un punteggio di almeno 18 su 30 in ogni abilità: Ascoltare, Leggere, Scrivere e Parlare. "
-             "Chi non supera una o più abilità, fino a tre, può recuperarle nei 18 mesi successivi."),
+            # 23/12/2026 (somiglianza PLIDA A2 - PLIDA B2): al posto di «Quanti punti servono» (stessa regola, stesse parole nelle due pagine) una domanda propria del B2
+            ("Nel PLIDA B2 tutte le domande valgono uguale?",
+             "No. Il Quaderno delle specifiche PLIDA B2 scrive che in Ascoltare e in Leggere chi risponde correttamente alle domande più difficili ottiene più punti. "
+             "In ognuna delle due prove i punti sono 30 e ne servono 18, come nelle altre abilità."),
             ("Il PLIDA B2 serve per l'università o per la cittadinanza?",
              "Nelle FAQ ufficiali del PLIDA, tra gli usi dei certificati, ci sono il visto di studio (PLIDA B2) e l'iscrizione all'università (PLIDA B2 o C1): "
              "chiedi all'università quale livello vuole. Per la cittadinanza è richiesto il livello B1."),
@@ -400,9 +427,10 @@ def contenuti(G):
             ("Che cosa si fa all'orale del PLIDA A2?",
              "Ci si presenta in circa un minuto, con l'aiuto dell'intervistatore; poi c'è un'interazione, con un altro candidato o con l'intervistatore, e un'intervista su un tema "
              "scelto dal candidato. La presentazione non viene valutata. In tutto circa 15 minuti."),
-            ("Quanti punti servono per superare il PLIDA A2?",
-             "Almeno 18 su 30 in ognuna delle quattro abilità (Ascoltare, Leggere, Scrivere, Parlare), secondo il Quaderno delle specifiche PLIDA A2. "
-             "Le abilità non superate, fino a tre, si possono recuperare nei 18 mesi successivi."),
+            # 23/12/2026 (somiglianza PLIDA A2 - PLIDA B2): al posto di «Quanti punti servono» (stessa regola, stesse parole nelle due pagine) una domanda propria dell'A2
+            ("Nel PLIDA A2 una risposta sbagliata toglie punti?",
+             "No: secondo il Quaderno delle specifiche PLIDA A2 una risposta errata, omessa o doppia vale 0 punti, e quanto vale ogni risposta esatta è scritto all'inizio di ogni parte. "
+             "Per superare l'esame servono almeno 18 punti su 30 in ogni abilità."),
             ("Il PLIDA A2 vale per il permesso di soggiorno o per la cittadinanza?",
              "Per il permesso di soggiorno UE per soggiornanti di lungo periodo le FAQ ufficiali del PLIDA indicano l'esame PLIDA A2 inItalia. "
              "Per la cittadinanza è richiesto il livello B1."),
@@ -427,6 +455,17 @@ def contenuti(G):
         "uso": (f"<p>Il CVCL scrive che il Ministero {Q('celi_generici', 'riconosce il CELI 3')}. Per la cittadinanza basta il B1: "
                 '<a href="../celi/">CELI 2 i cittadinanza, gli esempi ufficiali</a> · <a href="../celi-2/">CELI 2 (B1), file per file</a> · '
                 '<a href="../b2/">le prove d\'esempio B2 di tutti gli enti</a>.</p>'),
+        "passi": [
+            ("Apri prima la struttura della prova",
+             "Tra i 9 file che il CVCL elenca per il CELI 3 ci sono struttura e descrizione della prova, valutazione e punteggi e la tabella di conversione dei punteggi. Non li abbiamo aperti: scaricali dalla pagina del CVCL insieme agli esempi."),
+            ("Due esempi: uno per capire, uno per misurarti",
+             "Il CVCL elenca due esempi d'esame in zip. Fai il primo per vedere le prove; tieni il secondo per dopo, per vedere se sei migliorato."),
+            ("Allenati anche sulla competenza linguistica",
+             "Rispetto al CELI 2, dal CELI 3 la parte scritta ha anche la competenza linguistica, oltre a lettura, scrittura e ascolto. "
+             "Per la valutazione il CVCL elenca due documenti separati, competenze e punteggi dello scritto e dell'orale."),
+            ("Leggi il risultato in lettere",
+             "A, B e C vogliono dire esame superato, D ed E non superato. Se superi solo lo scritto o solo l'orale, tieni il risultato per un anno e rifai la parte che manca."),
+        ],
         "faq": [
             ("Dove trovo le prove d'esame CELI 3 in PDF?",
              "Sulla pagina ufficiale «Esami CELI generici» del CVCL (Università per Stranieri di Perugia), nella parte sul CELI 3, sotto «Documenti correlati»: "
@@ -470,6 +509,18 @@ def contenuti(G):
                   "non li abbiamo aperti, quindi qui non li riportiamo.</p>"
                   + fonte(G, "celi_generici", "celi_regolamento")),
         "uso": uso_a2,
+        "passi": [
+            ("CELI 1 i o CELI 1 generico",
+             "Il CELI 1 i è per chi vive in Italia e, soprattutto all'orale, parla di vita sociale e civile; il CELI 1 è per adulti scolarizzati. "
+             "Gli esempi stanno su due pagine diverse del CVCL: scarica quelli del tuo esame."),
+            ("CELI 1 i: due fascicoli in 2 ore e 10 minuti",
+             "Nel primo fascicolo la lettura (prove A) e l'interazione scritta (prove B), nel secondo l'ascolto (prove C). Falli di seguito, come all'esame, poi passa all'orale."),
+            ("Per l'orale ci sono quattro documenti",
+             "Per il CELI 1 i la pagina del CVCL elenca, oltre agli esempi, input orale celi A2, vademecum celi orale, vademecum celi A2 e criteri di valutazione orale. "
+             "Non li abbiamo aperti: scaricali insieme agli esempi e leggili prima di provare la parte orale."),
+            ("Il risultato non ha lettere",
+             "Per A1 e A2 il Regolamento scrive solo positivo o negativo. Se superi solo lo scritto o solo l'orale, la parte superata vale per un anno."),
+        ],
         "faq": [
             ("Dove trovo le prove d'esame CELI 1 in PDF?",
              "Sul sito del CVCL (Università per Stranieri di Perugia): gli esempi del CELI 1 i sono nella pagina «Esami CELI immigrati», quelli del CELI 1 generico nella pagina "
@@ -519,27 +570,33 @@ def pagina(G, slug, c, prossime):
 <p>Stai preparando l'esame B1 per la cittadinanza? Parti da qui: <a href="{b1[0]}">{escape(b1[1])}</a>.</p>
 {G.libro_mini("../../", CLIC_LIBRO)}
 </section>
-{come_usare(G, scritto_e_orale=ente != "CELI", passi=c.get("passi"))}
-<div class="due">
+{come_usare(G, nome, c["passi"])}
+{f'<section class="ris-sez"><h2 id="scala">{G.ic("lista")}{escape(c["scala"][0])}</h2>{c["scala"][1]}</section>' if c.get("scala") else ""}
 <section>
-<h2 id="date">{G.ic("cal")}Le prossime date dell'esame B1</h2>
-{G.lista_sessioni(prossime[:4], con_filtri=False)}
-<p><a href="../../#date">Tutte le date B1</a>. Le date degli esami {c["livello"]} sono nei calendari ufficiali degli enti.</p>
+<h2 id="date">{G.ic("cal")}Le date dell'esame {escape(nome)}</h2>
+<p>{c.get("date", f"Le date degli esami {c['livello']} sono nei calendari ufficiali degli enti.")} Date, costi e sedi {escape(ente)}: <a href="../../ente/{ente.lower()}/">la pagina {escape(ente)}</a>. Le date B1 di CILS, CELI, PLIDA e CERT.IT, con le scadenze, sono in un posto solo: <a href="../../#date">tutte le date B1</a>.</p>
 </section>
-<aside>{G.modulo()}</aside>
-</div>
 <section>
 <h2 id="domande">{G.ic("info")}Domande frequenti</h2>
 {faq_html}
 </section>
 <section>
 <p class="small">{NOTA}</p>
+</section>"""
+    # 23/12/2026 (somiglianza tra le pagine di /esempi/, come C1 e C2 il 21/12): l'elenco delle date B1, uguale in tutte le pagine, diventa
+    # una frase con il link al calendario della home; modulo «Avvisami», altri esempi e guide stanno dopo il <main>. Link e modulo invariati.
+    dopo_main = f"""<div class="due">
+<nav aria-label="Altri esempi e guide">
+<section>
 <h2>{G.ic("libro")}Altri esempi ufficiali</h2>
 {altri_link(slug)}
 <h2>{G.ic("info")}Altre guide</h2>
 {G.link_guide("../../", salta="esempi/")}
-</section>"""
-    G.pagina(f"esempi/{slug}/index.html", G.titolo_pagina(c["titolo"]), G.descrizione_pagina(c["desc"]), corpo, jsonld)
+</section>
+</nav>
+<aside>{G.modulo()}</aside>
+</div>"""
+    G.pagina(f"esempi/{slug}/index.html", G.titolo_pagina(c["titolo"]), G.descrizione_pagina(c["desc"]), corpo, jsonld, dopo_main=dopo_main)
     PAGINE.append(f"esempi/{slug}/")
 
 

@@ -672,6 +672,17 @@ def pagina_livello(G, livello, prossime):
                         f"Quota a Roma Tre: {Q('certit_iscrizione', 'A2: 40')}.</p><p class=\"ris-nota\">{certit_nota}</p>{fonte(G, 'certit_a2', 'certit_iscrizione')}",
                         "certit_a2"),
         ]
+        # 23/12/2026 (somiglianza A2-B2): passi propri del livello A2, dalle frasi e dai file delle schede qui sopra; in pagina dopo il riquadro
+        # del libro, che così resta dove era (sotto «Come usare un esempio d'esame», ora una frase con il link a /esempi/#esercitarti)
+        passi = [
+            ("Scegli l'esempio dell'esame che farai",
+             "Tre enti hanno un A2 pensato per chi vive in Italia: CILS A2 integrazione in Italia, CELI 1 i e PLIDA A2 inItalia, che si fa solo in Italia. "
+             "Non prepararti su un esame con l'esempio di un altro: allenati sull'esempio dell'esame a cui ti iscrivi."),
+            ("Tieni conto di quanto dura",
+             f"CELI 1 i: {Q('celi_immigrati', 'Durata totale')}. CERT.IT A2: {Q('certit_a2', 'Le sezioni Ascolto')} {Q('certit_a2', 'La sezione Produzione orale')}"),
+            ("Nel CILS A2 integrazione ascolto e orale pesano di più",
+             "Servono almeno 10 punti in ascolto e in produzione orale e 7 in lettura e scrittura. L'esempio non ha le soluzioni: dopo l'ascolto controlla con le trascrizioni."),
+        ]
         usi = ('<p>Il livello A2 serve per il permesso di soggiorno UE per soggiornanti di lungo periodo (carta di soggiorno). '
                '<a href="../../test-italiano-a2/">Il test di italiano A2 in Prefettura: come funziona</a> · <a href="../../carta-di-soggiorno/">Carta di soggiorno: requisiti e documenti</a> · '
                '<a href="../../esonero-test-italiano/">chi è esonerato dal test</a>. Per la cittadinanza serve invece il B1: <a href="../">le prove d\'esempio B1</a>.</p>')
@@ -719,6 +730,18 @@ def pagina_livello(G, livello, prossime):
                         f"Quote a Roma Tre: {Q('certit_iscrizione', 'B2: 140')}.</p><p class=\"ris-nota\">{certit_nota}</p>{fonte(G, 'certit_b2', 'certit_iscrizione')}",
                         "certit_b2"),
         ]
+        # 23/12/2026 (somiglianza A2-B2): passi propri del livello B2, dalle frasi e dai file delle schede qui sopra
+        passi = [
+            ("Quanto dura lo scritto",
+             f"CERT.IT B2: {Q('certit_b2', 'Le sezioni Ascolto, Lettura e Produzione scritta durano complessivamente')} {Q('certit_b2', 'La sezione Produzione orale')} "
+             "Nel CILS DUE-B2 lettura, analisi delle strutture e scrittura fanno 3 ore (50 minuti, 1 ora e 1 ora e 10 minuti, i tempi del quaderno); "
+             "l'ascolto è a parte e il suo tempo non è scritto nel quaderno: lo dà l'audio."),
+            ("Una sola abilità debole basta a fermarti",
+             "Nel CILS DUE-B2 servono almeno 11 punti su 20 in ognuna delle cinque abilità. Nel CERT.IT B2 conta il 60% del totale, ma "
+             f"{Q('certit_b2', 'Il certificato verrà rilasciato')}"),
+            ("Se ti serve per l'università, chiedi prima",
+             "Ogni università decide quale certificato accetta: prima di scegliere l'esempio su cui allenarti, chiedi alla segreteria quale esame e quale livello vuole."),
+        ]
         # 5/12/2026 (revisione): niente «il B2 è il livello chiesto di solito per l'università» senza fonte; restano le frasi degli enti citate nelle schede
         usi = ('<p>Per la cittadinanza basta il B1. Sull\'università vale quello che scrivono gli enti nelle schede qui sopra (il CVCL per il CELI 3, le FAQ del PLIDA per il PLIDA B2 o C1): '
                'chiedi all\'università a cui ti iscrivi quale certificato accetta. '
@@ -759,35 +782,41 @@ def pagina_livello(G, livello, prossime):
 </section>
 <section>
 <h2 id="come-usare">{G.ic("matita")}Come usare un esempio d'esame</h2>
-<ol class="passi">
-<li><div><strong>Fai la prova con i tempi veri</strong><p>Stampa o apri il quaderno, fai partire l'audio una volta sola e non fermarlo: all'esame non puoi.</p></div></li>
-<li><div><strong>Correggi con le soluzioni, dove ci sono</strong><p>Guarda quali prove sbagli di più: ascolto, lettura o grammatica.</p></div></li>
-<li><div><strong>Scrivi e parla davvero</strong><p>Fai le tracce di scrittura contando le parole e registra la tua risposta alle tracce dell'orale.</p></div></li>
-</ol>
+<p>Come fare una prova d'esempio dall'inizio alla fine (tempi veri e ordine delle prove, ascolto, foglio delle risposte, parole da contare, orale), con le regole che gli enti scrivono per il B1:
+<a href="../#esercitarti">come esercitarti</a>. Quello che cambia al livello {nome} è più sotto, in tre punti.</p>
 </section>
 {G.libro_dopo(f"esempi/{livello}/", "Ti serve il B1 per la cittadinanza? Il nostro libro è sul B1",
               f"«{G.LIBRO_TITOLO}» non è un libro di livello {nome}: è sugli esami B1 per la cittadinanza. Dentro c'è una simulazione con le soluzioni per ogni ente "
               f"({', '.join(G.SIMULAZIONI_LIBRO)}), con i modelli per l'email e per l'orale.")}
-<div class="due">
 <section>
-<h2 id="date">{G.ic("cal")}Le prossime date dell'esame B1</h2>
-{G.lista_sessioni(prossime[:4], con_filtri=False)}
-<p><a href="../../#date">Tutte le date B1</a>. Le date di {nome} sono nei calendari ufficiali degli enti.</p>
+<h2 id="livello">{G.ic("lista")}L'esempio {nome}: tre cose da sapere</h2>
+<ol class="passi">{"".join(f"<li><div><strong>{escape(t)}</strong><p>{x}</p></div></li>" for t, x in passi)}</ol>
 </section>
-<aside>{G.modulo()}</aside>
-</div>
+<section>
+<h2 id="date">{G.ic("cal")}Le date dell'esame {nome}</h2>
+<p>Le date di {nome} sono nei calendari ufficiali degli enti. Le date di ogni ente: <a href="../../ente/cils/">CILS</a> · <a href="../../ente/celi/">CELI</a> · <a href="../../ente/plida/">PLIDA</a> · <a href="../../ente/certit/">CERT.IT</a>. Le date B1 di CILS, CELI, PLIDA e CERT.IT, con le scadenze, sono in un posto solo: <a href="../../#date">tutte le date B1</a>.</p>
+</section>
 <section>
 <h2 id="domande">{G.ic("info")}Domande frequenti</h2>
 {faq_html}
 </section>
 <section>
 <p class="small">{NOTA}</p>
+</section>"""
+    # 23/12/2026 (somiglianza tra le pagine di /esempi/, come C1 e C2 il 21/12): l'elenco delle date B1, uguale in tutte le pagine, diventa
+    # una frase con il link al calendario della home; modulo «Avvisami», altri esempi e guide stanno dopo il <main>. Link e modulo invariati.
+    dopo_main = f"""<div class="due">
+<nav aria-label="Altri esempi e guide">
+<section>
 <h2>{G.ic("libro")}Altri esempi</h2>
 <div class="altre">{per_ente}<a href="../">Prove d'esempio B1</a><a href="../ascolto/">Ascolto B1: gli audio ufficiali</a><a href="../prova-orale/">Prova orale B1: i file ufficiali</a><a href="../{altro}/">Prove d'esempio {altro.upper()}</a><a href="../a1/">Prove d'esempio A1</a><a href="../c1/">Prove d'esempio C1</a><a href="../c2/">Prove d'esempio C2</a><a href="../cils-b1-standard/">CILS B1 standard</a><a href="../confronto/">I 4 esami B1 a confronto</a><a href="../simulazione/">Simulazione</a></div>
 <h2>{G.ic("info")}Altre guide</h2>
 {G.link_guide("../../", salta="esempi/")}
-</section>"""
-    G.pagina(f"esempi/{livello}/index.html", G.titolo_pagina(titolo), G.descrizione_pagina(desc), corpo, jsonld)
+</section>
+</nav>
+<aside>{G.modulo()}</aside>
+</div>"""
+    G.pagina(f"esempi/{livello}/index.html", G.titolo_pagina(titolo), G.descrizione_pagina(desc), corpo, jsonld, dopo_main=dopo_main)
 
 
 # ---------------------------------------------------------------- ingresso

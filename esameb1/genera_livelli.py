@@ -134,23 +134,23 @@ def scheda_celi(G, corpo, *chiavi, bottone="Pagina ufficiale CELI (CVCL)", nota_
     return scheda(G, "CELI", corpo[0], f"<p>{corpo[1]}</p>{nota}{fonte(G, *chiavi)}", chiavi[0], bottone)
 
 
-def come_usare(G, extra=""):
+# 23/12/2026 (somiglianza tra le pagine di /esempi/): al posto dei tre consigli uguali in tutte le pagine d'esempio, una frase con il link
+# a /esempi/#esercitarti (i cinque consigli degli enti per il B1; la frase dice che sono regole scritte per il B1) e, dove ci sono, i passi
+# propri della pagina, scritti sui file e sulle frasi ufficiali che la pagina riporta.
+def come_usare(G, nome, passi=(), extra=""):
+    voci = "".join(f"<li><div><strong>{escape(t)}</strong><p>{x}</p></div></li>" for t, x in passi)
     return f"""<section>
 <h2 id="come-usare">{G.ic("matita")}Cosa farne</h2>
-<ol class="passi">
-<li><div><strong>Capisci se è il tuo livello</strong><p>Il Centro CILS scrive delle sue prove: {Q('cils_esempi', 'Puoi utilizzare queste prove')}</p></div></li>
-<li><div><strong>Fai la prova intera con i tempi scritti nei file</strong><p>Stampa il quaderno, fai partire l'audio e non fermarlo. Poi correggi con le soluzioni, dove ci sono.</p></div></li>
-<li><div><strong>Scrittura e orale: non c'è una risposta giusta</strong><p>I criteri di valutazione dicono come si danno i punti, ma il tuo testo non lo corregge nessun file: fallo leggere a un insegnante.</p></div></li>
-</ol>
-<p class="ris-nota">Un esempio non è l'esame: le prove cambiano a ogni sessione. Serve a capire il tipo di domande, i tempi e i punti.{extra}</p>
+<p>Come fare una prova d'esempio dall'inizio alla fine (tempi veri e ordine delle prove, ascolto, foglio delle risposte, parole da contare, orale), con le regole che gli enti scrivono per il B1:
+<a href="../#esercitarti">come esercitarti</a>. Qui quello che cambia con il {escape(nome)}.{extra}</p>
+{f'<ol class="passi">{voci}</ol>' if voci else ""}
 </section>"""
 
 
-# 21/12/2026 (somiglianza /esempi/c1/ - /esempi/c2/): nel C2 i tre consigli «Cosa farne», uguali in 13 pagine di esempi, diventano una
-# frase con il link alla pagina C1, che li ha (con i tempi del C1 e un piano di prova).
 COME_USARE_LINK = """<section>
 <h2 id="come-usare">Cosa farne</h2>
-<p>Come usare questi file (se è il tuo livello, la prova intera con i tempi, scrittura e orale da far correggere): <a href="../c1/#come-usare">i consigli nella pagina C1</a>.</p>
+<p>Come fare una prova d'esempio dall'inizio alla fine (tempi veri e ordine delle prove, ascolto, foglio delle risposte, parole da contare, orale), con le regole che gli enti scrivono per il B1:
+<a href="../#esercitarti">come esercitarti</a>. Un piano di prova in due giorni con i file CILS è nella <a href="../c1/#piano">pagina C1</a>.</p>
 </section>"""
 
 
@@ -165,15 +165,15 @@ Il nostro libro è sul B1:</p>
 
 
 def scrivi(G, slug, briciola, occhiello, h1, lead, bottoni, blocchi, domande, altri, titolo, desc, prossime,
-           nota_date="Le date degli altri livelli sono nei calendari ufficiali degli enti.", compatta=False, con_date=True):
+           nota_date="Le date degli altri livelli sono nei calendari ufficiali degli enti.", compatta=False, con_date=True, titolo_date="Le prossime date dell'esame B1"):
     """compatta=True (/esempi/c1/ e /esempi/c2/, 21/12/2026, somiglianza tra le due pagine): al posto dell'elenco delle date B1 (uguale
     in tutte le pagine) una frase con il link al calendario completo della home; modulo «Avvisami» e link agli altri esempi e alle guide
     dopo il <main>, come nelle pagine città. Testo e link restano gli stessi.
     con_date=False (solo C2): niente sezione date, il link alle date B1 sta già nel paragrafo «A cosa serve il livello C2»."""
     jsonld, faq_html = G.faq_html_e_jsonld(domande)
     if compatta:
-        date_html = "" if not con_date else (f'<section>\n<h2 id="date">{G.ic("cal")}Le prossime date dell\'esame B1</h2>\n'
-                     f'<p>Le date B1 di CILS, CELI, PLIDA e CERT.IT, con le scadenze: <a href="../../#date">tutte le date B1</a>. {nota_date}</p>\n</section>')
+        date_html = "" if not con_date else (f'<section>\n<h2 id="date">{G.ic("cal")}{escape(titolo_date)}</h2>\n'
+                     f'<p>{nota_date} Le date B1 di CILS, CELI, PLIDA e CERT.IT, con le scadenze, sono in un posto solo: <a href="../../#date">tutte le date B1</a>.</p>\n</section>')
         fine = f"""<section>
 <h2 id="domande">{G.ic("info")}Domande frequenti</h2>
 {faq_html}
@@ -294,7 +294,16 @@ Nelle sue FAQ scrive del B1: {Q('cils_faq', 'richiesto anche')}. Se ti serve il 
 <a href="../../ente/cils/">date, costo e sedi CILS</a> · <a href="../../esonero-test-italiano/">chi è esonerato dal B1</a>.</p>
 {fonte(G, 'cils_faq')}
 </section>
-{come_usare(G, " Se poi farai il B1 Cittadinanza, allenati con il suo esempio: le prove sono diverse.")}
+{come_usare(G, "CILS B1 standard", [
+        ("Due testi, due lunghezze",
+         f"Sui due fogli della produzione scritta: {Q('cils_b1_ps1', 'Devi scrivere')} e {Q('cils_b1_ps2', 'Devi scrivere')} In tutto 1 ora e 10 minuti: "
+         "dividi il tempo prima di cominciare."),
+        ("Un'ora solo per la grammatica",
+         "L'analisi delle strutture di comunicazione è una prova a parte di 1 ora; la lettura dura 50 minuti. Il quaderno (20 pagine) tiene insieme ascolto, lettura "
+         "e strutture: fai le tre parti di seguito."),
+        ("Correggi con soluzioni e criteri",
+         f"Le soluzioni sono in 3 pagine, i criteri di valutazione in altre 3. Conta i punti di ogni abilità a parte: {Q('cils_linee', 'Per superare una abilità')}"),
+    ], " Se poi farai il B1 Cittadinanza, allenati con il suo esempio: le prove sono diverse.")}
 {G.libro_dopo("esempi/cils-b1-standard/", "Ti serve il B1 per la cittadinanza? Nel libro ci sono 4 simulazioni",
               f"«{G.LIBRO_TITOLO}» è sugli esami B1 per la cittadinanza: una simulazione con le soluzioni per ogni ente ({', '.join(G.SIMULAZIONI_LIBRO)}), "
               "i modelli per l'email e per l'orale.")}"""
@@ -320,14 +329,17 @@ Nelle sue FAQ scrive del B1: {Q('cils_faq', 'richiesto anche')}. Se ti serve il 
            ("CILS B1 standard: prove d'esame PDF e audio ufficiali", "CILS B1 standard: prove d'esame PDF e audio"),
            (f"CILS B1 standard (UNO-B1): l'esempio d'esame ufficiale gratis, {conta('cils_b1')}, sessione giugno 2017. E cosa cambia dal CILS B1 Cittadinanza.",
             "CILS B1 standard (UNO-B1): l'esempio d'esame ufficiale gratis in PDF e MP3 e cosa cambia dal CILS B1 Cittadinanza."),
-           prossime)
+           prossime, compatta=True,
+           nota_date='Quale dei due esami CILS B1 organizza la tua sede, e quando, lo chiedi alla sede: <a href="../../ente/cils/">date, costo e sedi CILS</a>.')
 
 
 # ---------------------------------------------------------------- /esempi/a1/, /esempi/c1/, /esempi/c2/
 def pagina_livello(G, liv, prossime):
     nome = liv.upper()
     in_piu = ""  # sezione propria di un livello (15/12/2026: solo C1)
-    certit_nota = "Per le note legali di Roma Tre non mettiamo link diretti ai file: li scarichi dalla pagina ufficiale."
+    dopo_libro = ""  # 23/12/2026: sezione propria dell'A1, dopo il riquadro del libro (così il riquadro resta dove era nella pagina)
+    # 23/12/2026: nelle schede CERT.IT di A1, C1 e C2 niente più la frase «per le note legali di Roma Tre non mettiamo link diretti»: la nota
+    # sotto la tabella dei file la dice già, con la frase delle note legali citata parola per parola (nota_certit_prove).
     if liv == "a1":
         gruppi = ("cils_a1", "cils_a1i", "celi_a1", "celi_a1i", "plida_a1", "certit_a1")
         lead = (f"Secondo le pagine ufficiali di CILS, CELI, PLIDA e CERT.IT, controllate il {V(G)}, le prove d'esempio ufficiali di italiano A1 di CILS, PLIDA e CERT.IT sono gratis: "
@@ -350,7 +362,7 @@ def pagina_livello(G, liv, prossime):
             scheda(G, "CERT.IT", "CERT.IT A1 (Roma Tre)",
                    f"<p>{Q('certit_a1', 'In fondo alla pagina')} {Q('certit_a1', 'Le sezioni Ascolto')} {Q('certit_a1', 'La sezione Produzione orale')} "
                    f"Per superare: {Q('certit_a1', 'L’esame è superato')}. Quota a Roma Tre: {Q('certit_iscrizione', 'A1: 35')}.</p>"
-                   f'<p class="ris-nota">{certit_nota}</p>{fonte(G, "certit_a1", "certit_iscrizione")}', "certit_a1"),
+                   f'{fonte(G, "certit_a1", "certit_iscrizione")}', "certit_a1"),
             scheda_celi(G, ("CELI Impatto (A1) e CELI Impatto i (A1, immigrati)",
                             f"Il CVCL ha due esami A1. Nella pagina «Esami CELI generici»: {Q('celi_generici', 'CELI Impatto')}, con {Q('celi_generici', 'prova d')}. "
                             f"Nella pagina «Esami CELI immigrati» c'è il CELI Impatto i, pensato anche per {Q('celi_immigrati', 'migranti che')}, "
@@ -374,6 +386,34 @@ def pagina_livello(G, liv, prossime):
             ("L'esame A1 serve per la cittadinanza o per la carta di soggiorno?",
              "No. Per la cittadinanza serve il livello B1; per il permesso di soggiorno UE per soggiornanti di lungo periodo serve il livello A2."),
         ]
+        passi, extra = [
+            ("Capisci se è il tuo livello",
+             f"Il Centro CILS scrive delle sue prove: {Q('cils_esempi', 'Puoi utilizzare queste prove')} All'A1 è il primo controllo da fare: se l'esempio ti sembra facile, guarda l'A2."),
+            ("A1 standard o A1 integrazione in Italia",
+             "Lo standard ha cinque abilità da 12 punti e il PDF delle soluzioni (2 pagine). L'integrazione in Italia ne ha quattro, senza la grammatica e senza soluzioni: "
+             "dopo l'ascolto controlla con le trascrizioni (2 pagine)."),
+            ("PLIDA: l'esempio è del PLIDA Juniores",
+             "Lo zip del PLIDA A1 è la prova per ragazzi: serve a vedere il tipo di esercizi. Un esempio del PLIDA A1 per adulti sulla pagina dell'ente non c'è."),
+        ], ""
+        # 23/12/2026 (somiglianza /esempi/a1/ - /esempi/c1/ e /esempi/a2/): che cosa resta uguale e che cosa cambia salendo all'A2, ente per ente.
+        # Solo frasi che le pagine A2 riportano già dai dati (dati/dopo_esame.json e dati/esempi_ufficiali.json): se cambiano, la generazione si ferma.
+        altre_frasi = {c["testo"] for k in ("dopo_esame", "esempi_ufficiali") for c in json.loads((G.DATI / f"{k}.json").read_text(encoding="utf-8"))["citazioni"]}
+        serve = ("A2: 40 €", "Le sezioni Ascolto, Lettura e Produzione scritta durano complessivamente 2 ore.", "La sezione Produzione orale dura 5 minuti.",
+                 "Per superare un’abilità occorre ottenere il punteggio minimo di 7 punti.")
+        if not all(x in altre_frasi for x in serve):
+            raise SystemExit("genera_livelli: frasi A2 cambiate nei dati, rileggere «Dall'A1 all'A2» in /esempi/a1/")
+        dopo_libro = f"""
+<section class="ris-sez">
+<h2 id="verso-a2">{G.ic("lista")}Dall'A1 all'A2: che cosa resta uguale e che cosa cambia</h2>
+<p>Dopo l'A1 viene l'A2, il livello della carta di soggiorno. Con gli stessi enti molte regole non cambiano, e conviene saperlo prima di scegliere.</p>
+<ul>
+<li><span><strong>CILS</strong>: le soglie scritte qui sopra per l'A1, standard e integrazione in Italia, sono le stesse anche all'A2. Cambiano i testi, non i conti.</span></li>
+<li><span><strong>CERT.IT</strong>: nelle pagine di Roma Tre A1 e A2 hanno la stessa durata, 2 ore di ascolto, lettura e scrittura e 5 minuti di orale. Cambia la quota: 35 € per l'A1, 40 € per l'A2.</span></li>
+<li><span><strong>PLIDA</strong>: per l'A1 c'è solo la prova del PLIDA Juniores; per l'A2 la Società Dante Alighieri pubblica, oltre a quella Juniores, la prova d'esempio del PLIDA A2 e un Quaderno delle specifiche di 77 pagine.</span></li>
+<li><span><strong>CELI</strong>: dal CELI Impatto si passa al CELI 1 (o al CELI 1 i, per chi vive in Italia). Per tutti e due il risultato è solo positivo o negativo, senza lettere.</span></li>
+</ul>
+<p><a href="../a2/">Le prove d'esempio A2 di tutti gli enti</a> · <a href="../cils-a2/">CILS A2, file per file</a> · <a href="../plida-a2/">PLIDA A2</a> · <a href="../celi-1/">CELI 1 (A2)</a></p>
+</section>"""
         titolo = ("Esame italiano A1: prove d'esempio ufficiali, PDF e audio",)
         desc = ("Esame di italiano A1: le prove d'esempio ufficiali di CILS (16 file PDF e MP3), PLIDA Juniores, CELI Impatto e CERT.IT, con audio e soluzioni.",)
         h1 = "Esame di italiano A1: le prove d'esempio ufficiali, con PDF e audio"
@@ -397,7 +437,7 @@ def pagina_livello(G, liv, prossime):
                    f"<p>{Q('certit_c1', 'In fondo alla pagina')} Lì trovi l'esempio di esame e 3 file audio della prova di ascolto. "
                    f"Per superare: {Q('certit_c1', 'L’esame è superato')}. {Q('certit_c1', 'Laddove non venissero')} "
                    f"Quota a Roma Tre: {Q('certit_iscrizione', 'C1: 200')}.</p>"
-                   f'<p class="ris-nota">{certit_nota}</p>{fonte(G, "certit_c1", "certit_iscrizione")}', "certit_c1"),
+                   f'{fonte(G, "certit_c1", "certit_iscrizione")}', "certit_c1"),
             scheda_celi(G, ("CELI 4 (C1)",
                             f"Nella pagina «Esami CELI generici» il CVCL elenca: {Q('celi_generici', 'CELI 4 (')}, con {Q('celi_generici', 'prova d')}, più competenze richieste, "
                             f"struttura e descrizione della prova, facsimile del foglio delle risposte, valutazione e punteggi in PDF. Scrive anche che per l'università "
@@ -425,7 +465,7 @@ Nella Produzione scritta i testi sono due, ognuno tra {st["parole_testo_scritto"
 un testo di opinione a partire da un estratto e poi, a scelta, una petizione o una lettera di reclamo. L'orale ha due parti: una presentazione seguita da una simulazione
 di ruolo, e un monologo su un testo dato dall'esaminatore. La quota intera è {st["quota_intera_eur"]} €, cioè la somma delle cinque sezioni.</p>
 <div class="fonte">{G.ic("doc")}<span>Fonti: {" · ".join(A(k) for k in st["fonti"])} · rilette il {G.data_breve(st["letta_il"])}</span></div>
-<h3>Un piano in due mezze giornate, con i file CILS</h3>
+<h3 id="piano">Un piano in due giorni, con i file CILS</h3>
 <p>Un esempio con i file CILS TRE-C1 di questa pagina. Primo giorno: l'ascolto, con l'MP3 fatto partire una volta sola, poi la lettura (1 ora e 10 minuti) e
 l'analisi delle strutture di comunicazione (1 ora e 15 minuti). Secondo giorno: la scrittura (1 ora e 30 minuti) sui due fogli della produzione scritta e l'orale,
 registrandoti con il telefono mentre rispondi alle tracce del file delle prove di produzione orale. Alla fine correggi ascolto, lettura e grammatica con il file
@@ -449,6 +489,21 @@ Con CILS e PLIDA, quindi, una sola abilità debole basta a non avere il certific
             ("L'esame di italiano C1 serve per la cittadinanza?",
              "No: per la cittadinanza è richiesto il livello B1."),
         ]
+        # 23/12/2026: passi propri del C1, dai file della tabella (CILS TRE-C1, PLIDA C1) e dalle schede qui sopra
+        fogli = {f["nome"]: f for f in D["gruppi"]["cils_c1"]["file"]}
+        fogli_p = {f["nome"]: f for f in D["gruppi"]["plida_c1"]["file"]}
+        passi = [
+            ("Stampa anche il foglio della metalinguistica",
+             f"Tra gli esempi C1 di questa pagina, solo il CILS TRE-C1 ha un {fogli['Foglio per la prova di metalinguistica']['nome'][0].lower()}{fogli['Foglio per la prova di metalinguistica']['nome'][1:]}: "
+             f"è {fogli['Foglio per la prova di metalinguistica']['contenuto']}. Ti serve insieme al quaderno ({fogli['Quaderno del candidato']['pagine']} pagine) "
+             f"e al foglio delle risposte ({fogli['Foglio delle risposte']['pagine']} pagine)."),
+            ("PLIDA C1: confronta la tua scrittura",
+             f"Tra i file PLIDA C1 c'è la {fogli_p['Prova Scrivere commentata']['nome'][0].lower()}{fogli_p['Prova Scrivere commentata']['nome'][1:]} "
+             f"({fogli_p['Prova Scrivere commentata']['pagine']} pagine): {fogli_p['Prova Scrivere commentata']['contenuto']}. Scrivi prima i tuoi testi, poi confrontali."),
+            ("CELI 4: guarda i documenti del CVCL",
+             "Per il CELI 4 il CVCL elenca competenze richieste, struttura della prova e punteggi in PDF, accanto ai due esempi in zip: leggili prima di fare la prova."),
+        ]
+        extra = ' Per il C1 c\'è anche <a href="#piano">un piano di prova in due giorni</a>, con i tempi del quaderno CILS TRE-C1.'
         titolo = ("Esame italiano C1: prove d'esempio ufficiali, PDF e audio",)
         desc = ("Esame di italiano C1: le prove d'esempio ufficiali di CILS TRE-C1 (10 file PDF e MP3), PLIDA C1 (5 file), CELI 4 e CERT.IT C1, con audio e soluzioni.",)
         h1 = "Esame di italiano C1: le prove d'esempio ufficiali, con PDF e audio"
@@ -472,7 +527,7 @@ Con CILS e PLIDA, quindi, una sola abilità debole basta a non avere il certific
                    f"<p>In fondo alla pagina del livello C2, sotto {Q('certit_c2', 'Esempio di esame')}, trovi l'esempio di esame e 3 file audio della prova di ascolto. "
                    f"Per superare: {Q('certit_c2', 'L’esame è superato')} {Q('certit_c2', 'Laddove non venissero')} "
                    f"Quota a Roma Tre: {Q('certit_iscrizione', 'C2: 200')}.</p>"
-                   f'<p class="ris-nota">{certit_nota}</p>{fonte(G, "certit_c2", "certit_iscrizione")}', "certit_c2"),
+                   f'{fonte(G, "certit_c2", "certit_iscrizione")}', "certit_c2"),
             scheda_celi(G, ("CELI 5 (C2)",
                             f"Il CVCL elenca il {Q('celi_generici', 'CELI 5 (')} con {Q('celi_generici', 'prova d')} e i PDF della prova "
                             f'(<a href="../c1/#celi">elenco completo nella pagina C1</a>). Per l\'università {Q("celi_generici", "il CELI 4 e il CELI 5")}.'),
@@ -494,6 +549,7 @@ Con CILS e PLIDA, quindi, una sola abilità debole basta a non avere il certific
              "Sì. Nella pagina «Preparati all'esame» della Società Dante Alighieri, livello C2, c'è uno zip con le prove di ascolto e lettura con le soluzioni, "
              "la prova di scrittura, la prova orale e l'audio, più i criteri di valutazione delle prove Scrivere e Parlare."),
         ]  # 21/12/2026: «Il C2 serve per la cittadinanza?» lo dicono già «A cosa serve il livello C2» e «Ti serve il B1 per la cittadinanza?»
+        passi, extra = [], ""
         titolo = ("Esame italiano C2: prove d'esempio ufficiali, PDF e audio",)
         desc = ("Esame di italiano C2: le prove d'esempio ufficiali di CILS QUATTRO-C2 (10 file PDF e MP3), PLIDA C2, CELI 5 e CERT.IT C2, con audio e soluzioni.",)
         h1 = "Esame di italiano C2: le prove d'esempio ufficiali, con PDF e audio"
@@ -511,11 +567,14 @@ Con CILS e PLIDA, quindi, una sola abilità debole basta a non avere il certific
 <h2 id="a-cosa-serve">{G.ic("info")}A cosa serve il livello {nome}</h2>
 {usi}
 </section>
-{come_usare(G) if liv != "c2" else COME_USARE_LINK}
-{libro_basso(G)}"""
+{come_usare(G, f"livello {nome}", passi, extra) if liv != "c2" else COME_USARE_LINK}
+{libro_basso(G)}{dopo_libro}"""
     scrivi(G, liv, f"Livello {nome}", "Fonti ufficiali degli enti", h1, lead,
            f'<a class="btn" href="#file">{G.ic("archivio")}{bott}</a><a class="btn btn-2" href="../">{G.ic("libro")}Prove d\'esempio B1</a>',
-           blocchi, domande, altri(f"../{liv}/"), titolo, desc, prossime, compatta=liv in ("c1", "c2"), con_date=liv != "c2")
+           blocchi, domande, altri(f"../{liv}/"), titolo, desc, prossime, compatta=True, con_date=liv != "c2",
+           nota_date=(f"Le date {nome} sono nei calendari ufficiali degli enti. Le date di ogni ente: "
+                      '<a href="../../ente/cils/">CILS</a> · <a href="../../ente/celi/">CELI</a> · <a href="../../ente/plida/">PLIDA</a> · <a href="../../ente/certit/">CERT.IT</a>.'),
+           titolo_date=f"Le date dell'esame {nome}")
 
 
 # ---------------------------------------------------------------- /esempi/ascolto/ e /esempi/prova-orale/ (26/11/2026)
