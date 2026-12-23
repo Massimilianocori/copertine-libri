@@ -24,3 +24,4 @@ REGOLA (Massimiliano, 21/12): «precedenza a B1, che dobbiamo vendere il libro»
 22/12 aggiornamento: fatte le 6 esempi; citta/roma, milano, torino, bologna risultano già indicizzate (Massimiliano) → al loro posto mandate le 4 slittate (test-italiano-a2, risultati/celi, dopo-esame/cert-it, dopo-esame/plida). Il giorno 4 riparte dalla sua lista normale (10 pagine).
 22/12: fatte anche le 4 EsameB1 aggiunte; PagaCCNL quota superata subito, restano le stesse 6.
 23/12 (giorno 4, mandato): le 10 del Giorno 4 (tutte 200). In coda le 6 PagaCCNL rimaste.
+23/12 pomeriggio (su richiesta di Massimiliano): mandato il giorno 5 = en/income-requirement-italian-citizenship/, en/family-reunification-income/, en/carta-di-soggiorno-requirements/ (contatti/ ed en/privacy/ tolte: nessun valore). Con questo la lista delle 45 è finita.
