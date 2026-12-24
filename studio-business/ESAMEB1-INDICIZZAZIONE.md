@@ -25,3 +25,4 @@ REGOLA (Massimiliano, 21/12): «precedenza a B1, che dobbiamo vendere il libro»
 22/12: fatte anche le 4 EsameB1 aggiunte; PagaCCNL quota superata subito, restano le stesse 6.
 23/12 (giorno 4, mandato): le 10 del Giorno 4 (tutte 200). In coda le 6 PagaCCNL rimaste.
 23/12 pomeriggio (su richiesta di Massimiliano): mandato il giorno 5 = en/income-requirement-italian-citizenship/, en/family-reunification-income/, en/carta-di-soggiorno-requirements/ (contatti/ ed en/privacy/ tolte: nessun valore). Con questo la lista delle 45 è finita.
+24/12: PagaCCNL fatte le 6 rimaste (logistica 5-livello, multiservizi 4 e 5, logistica A3 e I, metalmeccanici D1). Mandate altre 4 (le prossime per visite Google da novembre): logistica-trasporto-merci/, multiservizi-pulizie/3-livello/, logistica-trasporto-merci/6-livello/, multiservizi-pulizie/6-livello/.
