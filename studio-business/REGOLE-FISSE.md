@@ -333,6 +333,7 @@ Spente le routine di questa sessione che sarebbero partite prima (mattino, sera,
 
 ## ULTIMA PROVA DELLA RICERCA (Massimiliano, 23/12/2026)
 «Se domani sera non trovi di nuovo niente forse è meglio non cercare più.» La ricerca di giovedì 24/12/2026 sera è l'ultima prova: se non trova almeno un'opportunità ≥ 3.000 €/anno centrale con dati misurati, la ricerca di business nuovi (Parte B del turno serale, lunedì e giovedì) si SOSPENDE. Il messaggio del 24/12 lo dice chiaro in una riga, con il conto onesto delle ricerche fatte e di quante hanno trovato qualcosa sopra soglia; la Parte B non parte più finché Massimiliano non la riapre. La ricerca del 24/12 chiude anche la prova di 48 ore rimasta aperta dal 21/12 (concorsi di video IA: iscritti e vincitori al primo tentativo, regole Chroma Awards S2).
+**ESITO 24/12/2026: NIENTE SOPRA SOGLIA** (ricerca-2026-12-24-sera-ultima.md: migliore la vendita di filmati inediti per addestrare IA video, circa 900 €/anno centrale; concorsi di video IA chiusi, 150-220 €/anno). **La ricerca di business nuovi è SOSPESA dal 24/12/2026**: la Parte B del turno serale non parte più finché Massimiliano non la riapre.
 
 ## RICERCA 2 VOLTE A SETTIMANA (Massimiliano, 4/12/2026)
 
