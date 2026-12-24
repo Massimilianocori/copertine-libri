@@ -392,3 +392,4 @@ Pubblicare DOPO il 30/12 (misura del riquadro del libro sulle /esempi/ del 16/12
 - flat7.py: si ferma con KeyError '068033' (Popoli, PE): il codice non è più nell'elenco ISTAT dei Comuni (probabile fusione). Da sistemare nel codice: leggere il codice nuovo dall'elenco ISTAT dei soppressi e decidere come mostrare il Comune fuso (la legge elenca i Comuni del sisma 2009 per nome). Non pubblicare finché non è chiaro.
 - schengen_residenti.py: uk.diplo.de e uae.diplo.de HTTP 400, consolato portoghese a Londra 403 → da leggere a mano.
 - visados.py: vistos.mne.gov.pt 403 su 4 pagine → da leggere a mano.
+- 24/12: patenti.py (Before You Fly, routine del lunedì saltata il 21/12) rilanciato: fermo per tempo scaduto dopo 15 minuti, nessuna uscita, dati NON aggiornati. Da rilanciare lunedì 28/12 con più tempo; se si ferma ancora, cercare la fonte lenta.
