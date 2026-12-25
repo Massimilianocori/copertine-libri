@@ -17,7 +17,7 @@ Fonti (lette A MANO il 31/10/2026; ogni regola ha il FRAMMENTO del testo ufficia
   10 anni in tutto, accordi di cooperazione amministrativa). La circolare è del 2020 e cita ancora i limiti di allora
   (20.000 e 3.000 per i Comuni del sisma): la usiamo solo per l'anno della popolazione e la durata.
 - Regione Abruzzo, BURA 2017, Allegato B1 "Elenco dei comuni nell'area cratere" (sisma del 6/4/2009: 57 Comuni, tutti in Abruzzo).
-- ISTAT: popolazione residente al 1° gennaio 2025 e 2026 (stima) per Comune (demo.istat.it, POSAS, riga "999" = totale),
+- ISTAT: popolazione residente al 1° gennaio 2025 e 2026 per Comune (demo.istat.it, POSAS, riga "999" = totale),
   elenco dei Comuni (codici, regione, sigla) ed elenco dei Comuni soppressi (fusioni del 2017 dei Comuni degli allegati).
 
 Regole
@@ -82,7 +82,7 @@ FONTI = {
     "istat2025": {"url": "https://demo.istat.it/data/posas/POSAS_2025_it_Comuni.zip", "editore": "ISTAT",
                   "titolo": "Resident population by municipality on 1 January 2025", "grezzo": "POSAS_2025_it_Comuni.zip"},
     "istat2026": {"url": "https://demo.istat.it/data/posas/POSAS_2026_it_Comuni.zip", "editore": "ISTAT",
-                  "titolo": "Resident population by municipality on 1 January 2026 (estimate)", "grezzo": "POSAS_2026_it_Comuni.zip"},
+                  "titolo": "Resident population by municipality on 1 January 2026", "grezzo": "POSAS_2026_it_Comuni.zip"},
     "elenco": {"url": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.csv", "editore": "ISTAT",
                "titolo": "List of Italian municipalities (codes, regions, provinces)", "grezzo": "Elenco-comuni-italiani.csv"},
     "soppressi": {"url": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-soppressi.zip", "editore": "ISTAT",
@@ -130,7 +130,7 @@ LETTURE = {
     "circ_accordi": {"valore": True, "fonte": "circ21e", "frammento": "accordo di cooperazione amministrativa (cioè uno strumento che consente lo scambio di informazioni in materia fiscale"},
     "bura_titolo": {"valore": True, "fonte": "bura2009", "frammento": "ELENCO DEI COMUNI NELL'AREA CRATERE Comuni di cui al Decreto del Commissario Delegato n. 3 del 16 Aprile 2009"},
     "istat2025": {"valore": "2025-01-01", "fonte": "istat2025", "frammento": "Popolazione residente per età, sesso e stato civile al 1° gennaio 2025"},
-    "istat2026": {"valore": "2026-01-01", "fonte": "istat2026", "frammento": "Popolazione residente per età e sesso al 1° gennaio 2026 (stima)"},
+    "istat2026": {"valore": "2026-01-01", "fonte": "istat2026", "frammento": "Popolazione residente per età, sesso e stato civile al 1° gennaio 2026"},
 }
 
 # nomi degli allegati scritti diversamente dall'elenco ISTAT (nome nell'allegato, sigla) -> codice ISTAT
@@ -361,11 +361,11 @@ def main():
     letture = {k: {"valore": v["valore"], "fonte": v["fonte"], "frammento": v["frammento"]} for k, v in LETTURE.items()}
     contenuto = {"letture": letture, "fonti": fonti, "sisma2016": sisma, "sisma2009": s2009, "comuni": comuni,
                  "anni_popolazione": {"2025": {"riferimento": "2025-01-01", "trasferimento": "2026", "stima": False},
-                                      "2026": {"riferimento": "2026-01-01", "trasferimento": "2027", "stima": True}},
+                                      "2026": {"riferimento": "2026-01-01", "trasferimento": "2027", "stima": False}},
                  "pagina_istat": PAGINA_ISTAT}
     uscita = {"_nota": "Generato da raccolta/flat7.py: non modificare a mano (le regole lette a mano stanno in LETTURE dentro lo script). "
                        "Fonti: Normattiva, Agenzia delle Entrate, Regione Abruzzo, ISTAT. Righe di 'comuni': codice, nome, altro nome, sigla, regione, "
-                       "popolazione al 1/1/2025, popolazione al 1/1/2026 (stima).",
+                       "popolazione al 1/1/2025, popolazione al 1/1/2026.",
               "generato_il": oggi, "letto_il": oggi,
               "impronta": hashlib.sha256(json.dumps(contenuto, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20],
               "domanda": dom, **contenuto}
