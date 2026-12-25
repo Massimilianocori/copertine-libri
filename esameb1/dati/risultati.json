@@ -170,6 +170,11 @@
         "criteri": {
           "nome": "Criteri di valutazione CELI 2 i (PDF)",
           "url": "https://www.unistrapg.it/sites/default/files/docs/certificazioni/celi-i-b1-criteri-valutazione.pdf"
+        },
+        "descrizione": {
+          "nome": "Descrizione dell'esame CELI 2 i (PDF)",
+          "url": "https://www.unistrapg.it/sites/default/files/docs/certificazioni/celi-i-b1-descrizione-esame.pdf",
+          "letta_il": "2026-10-31"
         }
       },
       "voci": {
@@ -207,9 +212,25 @@
         },
         "punteggio": {
           "testo": "CELI 2 i cittadinanza: lo scritto (lettura, scrittura e ascolto) è superato con almeno 72 punti su 120; l'orale con almeno 11 punti (la scala dell'orale va da 4 a 20 e poi conta doppio); l'esame intero con almeno 92 punti su 160. Devi superare sia lo scritto sia l'orale.",
+          "testo_risultati": "Nei criteri di valutazione del CELI 2 i le soglie sono scritte così: per la prova scritta (lettura, scrittura e ascolto) «superata con punteggio ≥ 72», per la prova orale «superata con punteggio ≥ 11», per l'esame «superato con punteggio ≥ 92». Devi superare sia lo scritto sia l'orale.",
           "fonti": [
             "criteri",
             "regolamento"
+          ]
+        },
+        "parti": {
+          "testo": "Il CELI 2 i cittadinanza ha quattro parti e ognuna vale il 25% del voto. Ecco che cosa c'è in ogni parte, così sai di che cosa parli quando chiedi al centro i punteggi.",
+          "lista": [
+            "Lettura (prove A): 4 prove.",
+            "Scrittura (prove B): 3 prove, cioè 4 risposte brevi a un blog (da 8 a 15 parole ciascuna), un'email formale (la descrizione dell'esame scrive «minimo 40, massimo 50» parole) e un messaggio informale («minimo 80, massimo 90»).",
+            "Ascolto (prove C): 4 prove in 20 minuti.",
+            "Orale: 10-12 minuti e 5 compiti: presentarti, descrivere immagini, fare un confronto tra culture, dare brevi spiegazioni su temi di educazione civica, un role play (una scena a due)."
+          ],
+          "dopo": [
+            "Lettura e scrittura stanno nel primo fascicolo e hanno 2 ore in tutto; l'ascolto è nel secondo fascicolo."
+          ],
+          "fonti": [
+            "descrizione"
           ]
         },
         "non_superato": {
@@ -218,10 +239,17 @@
             "regolamento"
           ]
         },
-        "chiarimenti": {
-          "testo": "Per chiarimenti sul risultato scrivi a certificazione@unistrapg.it.",
+        "chiedere": {
+          "testo": "Il Regolamento scrive che i risultati sono disponibili anche presso il centro dove hai fatto la prova, compresi i punteggi delle singole componenti. Quando chiedi al centro, o quando scrivi al CVCL per un chiarimento sul risultato (certificazione@unistrapg.it), metti:",
+          "lista": [
+            "il numero di matricola: è lo stesso per tutti i tuoi esami CELI;",
+            "nome, cognome e data di nascita;",
+            "il centro e il giorno della sessione;",
+            "l'esame che hai fatto: CELI 2 i cittadinanza oppure CELI 2, che sono due esami diversi, con date diverse nel calendario CELI."
+          ],
           "fonti": [
-            "regolamento"
+            "regolamento",
+            "pagina"
           ]
         }
       },
@@ -229,10 +257,6 @@
         [
           "Dove vedo i risultati CELI?",
           "Online, nell'area riservata ai candidati CELI del CVCL dell'Università per Stranieri di Perugia (cvcl.unistrapg.it/accesso-candidati-celi), con il numero di matricola e la data di nascita. Il risultato è anche al centro dove hai fatto l'esame."
-        ],
-        [
-          "Quando escono i risultati CELI?",
-          "Circa 90 giorni lavorativi dal giorno in cui le prove arrivano al CVCL di Perugia, secondo il Regolamento degli esami CELI. Se servono controlli per gravi irregolarità, ci vuole di più."
         ],
         [
           "Non ho il numero di matricola CELI: cosa faccio?",
@@ -243,16 +267,8 @@
           "A (ottimo), B (buono) e C (sufficiente) vogliono dire esame superato. D (insufficiente) ed E (gravemente insufficiente) vogliono dire esame non superato."
         ],
         [
-          "Qual è il punteggio minimo del CELI 2 i cittadinanza?",
-          "Scritto almeno 72 punti su 120, orale almeno 11 punti (scala da 4 a 20, che poi conta doppio), esame intero almeno 92 punti su 160. Devi superare sia lo scritto sia l'orale."
-        ],
-        [
           "Mi serve subito un documento che dice che ho superato il CELI: come faccio?",
           "Il certificato digitale arriva al centro d'esame, che te lo consegna. Se ti serve prima, dall'area riservata scarichi un documento provvisorio che dice che hai superato l'esame. Il Regolamento CELI non dice se il documento provvisorio basta per la domanda di cittadinanza."
-        ],
-        [
-          "Se non supero lo scritto o l'orale del CELI, devo rifare tutto?",
-          "No. Se superi una delle due parti, entro un anno rifai solo l'altra, allo stesso livello e tipo d'esame, pagando il 70% della tassa intera."
         ]
       ]
     },

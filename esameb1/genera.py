@@ -1171,6 +1171,29 @@ def lista_sessioni(lista, con_filtri=True, avvisi=()):
             + '</div><button class="btn btn-2 mostra" type="button" hidden>Mostra tutte le date</button></div>')
 
 
+def date_brevi(lista):
+    """25/12/2026 (dopo il <main> di /dopo-esame/<ente>/ e /risultati/<ente>/): le prossime sessioni di un ente, una riga ciascuna, con il
+    termine d'iscrizione scritto come in voci_iscrizioni_mese(). Ogni riga porta il suo data-via (termine ancora aperto o giorno dell'esame),
+    come le righe del blocco «in evidenza». Una sola riga di fonte, con il giorno del controllo del calendario."""
+    righe = []
+    for s in lista:
+        (via, h), = voci_iscrizioni_mese([s])
+        x = d(s["data"])
+        come = h.split("</strong>: ", 1)[1]
+        if nota_comune(s) and not s.get("scadenza"):  # nessun termine nazionale: lo dice la nota comune sotto l'elenco
+            come = ""
+        righe.append(f'<li data-via="{via}"><span>{eb(s["ente"])} <strong>{GIORNI[x.weekday()]} {data_breve(s["data"])}</strong>, '
+                     f'{escape(", ".join(s["esami"]))}.{(" " + come[0].upper() + come[1:]) if come else ""}</span></li>')
+    f = lista[0]
+    note = list(dict.fromkeys(x["nota_scadenza"] for x in lista if nota_comune(x)))
+    proprie = [re.split(r"(?<=\.) ", x["nota_scadenza"]) for x in lista if x.get("nota_scadenza") and not nota_comune(x)]
+    if proprie:  # note proprie di ogni sessione (CERT.IT): le date sono già nella riga, le frasi uguali in tutte si dicono una volta
+        note.append(" ".join(f for f in proprie[0] if all(f in p_ for p_ in proprie)))
+    note = "".join(f"<p>{escape(n)}</p>" for n in note if n)
+    return (f'<ul class="uff">{"".join(righe)}</ul>{note}<p class="small">{ic("doc")} Fonte: <a href="{escape(f["fonte"])}" rel="noopener">calendario ufficiale '
+            f'{escape(f["ente"])}</a>, controllato il {data_breve(min(x["verificato_il"] for x in lista))}.</p>')
+
+
 def risposta(prossime, rel="", quante=12, link_date=None):
     """Scheda in cima: prossimo esame e prossima scadenza nazionale ancora aperta. Il JS la tiene aggiornata tra un rilascio e l'altro.
     quante: quante sessioni e scadenze mettere nell'HTML (12 in home; 4 nelle pagine città, che passano solo gli enti con sedi lì)."""
@@ -1205,17 +1228,18 @@ def risposta(prossime, rel="", quante=12, link_date=None):
 </div>"""
 
 
-def modulo(citta_scelta=""):
+def modulo(citta_scelta="", breve=False):
     """Modulo «Avvisami», uguale in tutte le pagine: tutte le città e tutti gli enti. citta_scelta (pagine città): la città già scelta.
-    Dal 21/12/2026 nelle pagine città sta dopo il <main>, come i link alle città vicine e alle guide."""
+    Dal 21/12/2026 nelle pagine città sta dopo il <main>, come i link alle città vicine e alle guide.
+    breve=True (pagine /dopo-esame/<ente>/ e /risultati/<ente>/, 25/12/2026): senza la riga di presentazione sotto il titolo."""
     opzioni = "".join(
         f'<option value="{escape(c["nome"])}"{" selected" if c["nome"] == citta_scelta else ""}>{escape(c["nome"])}</option>'
         for c in sorted(citta, key=lambda c: c["nome"]))
     enti_opt = "".join(f'<option value="{e}">{e}</option>' for e in ENTE)
     return f"""<section class="card" id="avvisami">
 <div class="modulo-testa"><span class="bolla">{ic("campana")}</span><div>
-<h2>Avvisami quando ci sono nuove date</h2>
-<p class="small" style="margin:4px 0 0">Gratis. Ti scriviamo quando esce una nuova sessione o quando una scadenza sta per chiudere nella tua città.</p></div></div>
+<h2>Avvisami quando ci sono nuove date</h2>{"" if breve else """
+<p class="small" style="margin:4px 0 0">Gratis. Ti scriviamo quando esce una nuova sessione o quando una scadenza sta per chiudere nella tua città.</p>"""}</div></div>
 <form class="form avvisami" name="avvisami" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="avvisami">
 <input type="hidden" name="fonte" value="date">
@@ -1761,9 +1785,10 @@ def schede_per_ente(chiave, breve=False, bottone=None):
         scheda_fatto(e, chiave, titolo=f'{eb(e["sigla"])}<span>{escape(e["ente"])}</span>', breve=breve, bottone=bottone) for e in enti) + "</div>"
 
 
-def link_guide(rel, salta=None, dopo_b1=True, brevi=False):
+def link_guide(rel, salta=None, dopo_b1=True, brevi=False, solo=None):
     """Griglia delle guide. dopo_b1=False: senza le 2 voci del 31/10/2026 (domanda e reddito), per le pagine esempi ed esonero già revisionate.
-    brevi=True (pagine città, 21/12/2026): solo i titoli, senza la riga di descrizione uguale in ogni città."""
+    brevi=True (pagine città, 21/12/2026): solo i titoli, senza la riga di descrizione uguale in ogni città.
+    solo (pagine /dopo-esame/<ente>/ e /risultati/<ente>/, 25/12/2026): solo queste guide, nell'ordine della griglia."""
     voci = [("costo/", "euro", "Quanto costa", "i prezzi di ogni ente"),
             ("come-funziona/", "lista", "Come si svolge", "durata, cosa portare, esempi"),
             ("risultati/", "ok", "Risultati", "quando arrivano e dove vederli"),
@@ -1778,7 +1803,7 @@ def link_guide(rel, salta=None, dopo_b1=True, brevi=False):
             ("ricongiungimento-familiare/", "ok", "Ricongiungimento familiare", "requisiti, nulla osta, documenti")]
     return '<div class="griglia link3">' + "".join(
         f'<a href="{rel}{h}">{ic(i)}<span>{t}{"" if brevi else f"<small>{sm}</small>"}</span></a>' for h, i, t, sm in voci
-        if h != salta and (dopo_b1 or h not in ("cittadinanza/", "reddito-minimo-cittadinanza/", "cittadinanza-per-matrimonio/", "carta-di-soggiorno/", "ricongiungimento-familiare/"))) + "</div>"
+        if h != salta and (solo is None or h in solo) and (dopo_b1 or h not in ("cittadinanza/", "reddito-minimo-cittadinanza/", "cittadinanza-per-matrimonio/", "carta-di-soggiorno/", "ricongiungimento-familiare/"))) + "</div>"
 
 
 # Città più cercate (blocco in home): Search Console e GoatCounter fino al 27/10/2026 (Milano 22 visite in una settimana, Verona 12,
@@ -2162,6 +2187,37 @@ def in_evidenza(prossime, rel_ris, rel_iscr, rel_dopo, sigle=None, giorni_noti=1
                      f'<p class="small">{ic("doc")} Fonti: calendari ufficiali {cal}, controllati il {controllo}. '
                      f'<a href="{rel_iscr}">{RIGA_ISCRIZIONE}</a>.</p></div>')
     return f'<section class="card" id="adesso" data-via="{max(vie)}">{"".join(pezzi)}</section>' if pezzi else ""
+
+
+def in_evidenza_breve(prossime, sigla, rel_iscr):
+    """25/12/2026 (/risultati/celi/, seconda revisione: troppo simile a /dopo-esame/celi/): il blocco «in evidenza» ridotto alle righe delle
+    sessioni CELI. La regola dei 90 giorni lavorativi è nella risposta in alto e qui è detta una volta sola, non in ogni riga. Stessi data-via
+    di in_evidenza(): ogni riga sparisce quando non è più vera, e con l'ultima tutto il blocco. Solo CELI (la frase «o più tardi» è sua)."""
+    assert sigla == "CELI"
+    R = RISULTATI["enti"][sigla]
+    attese = attese_risultati([sigla])
+    mese = [s for s in sessioni_del_mese(prossime) if s["ente"] == sigla]
+    if not mese and prossima_di(prossime, [sigla]):
+        mese = [prossima_di(prossime, [sigla])]
+    righe = [(a, f'{eb(sigla)} Esame {del_(s["data"])}{data_breve(s["data"])} – {escape(", ".join(s["esami"]))}: risultato atteso '
+                 f'<strong>intorno {al_(a)}{data_breve(a)} o più tardi</strong>.') for s, a in attese]
+    righe += voci_iscrizioni_mese(mese)
+    if not righe:
+        return ""
+    pezzi = []
+    if attese:
+        via = max(a for _, a in attese)
+        f = R["fonti"][R["fonte_risposta"]]
+        pezzi.append(f'<p data-via="{via}">Le date dei risultati sono un nostro conto di 90 giorni lavorativi dal giorno dell\'esame: il '
+                     f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>, letto il {data_breve(RISULTATI["verificato_il"])}, li conta da quando le prove arrivano a Perugia: '
+                     'il risultato può arrivare dopo la data scritta qui.</p>')
+    pezzi.append(f'<ul class="uff">{"".join(f"""<li data-via="{v}"><span>{h}</span></li>""" for v, h in righe)}</ul>')
+    if mese:
+        pezzi.append(f'<p class="small" data-via="{max(v for v, _ in voci_iscrizioni_mese(mese))}">{ic("doc")} Fonti: calendari ufficiali '
+                     f'<a href="{escape(mese[0]["fonte"])}" rel="noopener">{escape(sigla)}</a>, controllati il {data_breve(min(s["verificato_il"] for s in mese))}. '
+                     f'<a href="{rel_iscr}">{RIGA_ISCRIZIONE}</a>.</p>')
+    return (f'<section class="card" id="adesso" data-via="{max(v for v, _ in righe)}"><h2 id="quando">{ic("orologio")}Le ultime sessioni {escape(sigla)}: '
+            f'risultato atteso e prossimo esame</h2>{"".join(pezzi)}</section>')
 
 
 # ---------------------------------------------------------------- Blocchi «adesso» (14/12/2026)
@@ -4275,7 +4331,8 @@ def pagina_risultati_ente(e, prossime):
         x = voci.get(chiave)
         if not x:
             return ""
-        testo = f'<p>{con_mail(escape(x["testo"]))}</p>' if x.get("testo") else f"<p>{vuoto}</p>"
+        # 25/12/2026: "testo_risultati" (CELI, punteggio con le soglie citate dai criteri) solo in questa pagina; le altre pagine usano "testo"
+        testo = f'<p>{con_mail(escape(x.get("testo_risultati") or x["testo"]))}</p>' if x.get("testo") else f"<p>{vuoto}</p>"
         extra = tabella_date_risultati(s) if chiave == "tempi" else ""  # date dei risultati scritte nel calendario (PLIDA 2027)
         # 15/12/2026: voci con i punti di ogni sezione ("righe": sezione, numero di prove, punti), un elenco ("lista") e paragrafi finali ("dopo")
         if x.get("righe"):
@@ -4286,17 +4343,23 @@ def pagina_risultati_ente(e, prossime):
         if x.get("lista"):
             extra += '<ul class="passi-lista">' + "".join(f"<li>{con_mail(escape(v_))}</li>" for v_ in x["lista"]) + "</ul>"
         extra += "".join(f"<p>{con_mail(escape(v_))}</p>" for v_ in x.get("dopo", []))
+        if chiave == "non_superato":  # 25/12/2026, seconda revisione: 2 frasi e il link alla pagina che tiene tutte le regole dei 4 enti
+            testo = f'<p>{con_mail(escape(" ".join(re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý])", x["testo"])[:2])))}</p>'
+            extra = (f'<p><a href="../../dopo-esame/non-superato/#{r["slug"]}">Esame {escape(s)} non superato: cosa rifai, entro quando e quanto costa</a></p>')
         return f'<section class="ris-sez"><h2 id="{id_}">{ic(icona)}{titolo}</h2>{testo}{extra}{fonte_ris(r, x["fonti"], "Fonti lette" if not x.get("testo") else "Fonte")}</section>'
 
     tempi_vuoto = (f"Nelle pagine ufficiali che abbiamo letto, {escape(s)} ({nome_ente}) non scrive dopo quanto tempo escono i risultati. "
                    "Non diamo tempi che l'ente non ha scritto: chiedi al centro dove hai fatto l'esame.")
     cert_vuoto = f"Il sito ufficiale {escape(s)} non spiega quando e come ricevi il certificato: chiedilo alla sede dove hai fatto l'esame."
+    # 25/12/2026, seconda revisione (/risultati/celi/): «quando escono» sta nella risposta in alto, le sessioni nel blocco breve sotto
+    tempi_in_risposta = s == "CELI"
     sezioni = "".join([
-        sezione("tempi", "quando", "orologio", f"Quando escono i risultati {escape(s)}", tempi_vuoto),
+        "" if tempi_in_risposta else sezione("tempi", "quando", "orologio", f"Quando escono i risultati {escape(s)}", tempi_vuoto),
         sezione("lettere", "lettere", "lista", "Come si legge il risultato", ""),
         sezione("certificato", "certificato", "doc", f"Il certificato {escape(s)}", cert_vuoto),
         sezione("punteggio", "punteggio", "ok", "Quale punteggio serve per superare", ""),
         sezione("punti", "punti", "lista", f"I punti del {escape(r['esame'])}, sezione per sezione", ""),
+        sezione("parti", "parti", "lista", f"Com'è fatto il {escape(r['esame'])}, parte per parte", ""),  # 25/12/2026: CELI 2 i (dati/risultati.json)
         sezione("non_superato", "non-superato", "attenzione", "Se non hai superato l'esame", ""),
         sezione("chiedere", "chiedere", "mail", "Cosa scrivere quando chiedi il risultato", ""),
         sezione("usare", "usare", "scudo", "Prima di usare il certificato per la cittadinanza", ""),
@@ -4304,7 +4367,7 @@ def pagina_risultati_ente(e, prossime):
         sezione("chiarimenti", "chiarimenti", "mail", "Domande sul risultato", ""),
     ])
     date_ente = [x for x in prossime if x["ente"] == s]
-    date_html = (lista_sessioni(date_ente[:6], con_filtri=False) if date_ente
+    date_html = (date_brevi(date_ente[:2]) if date_ente
                  else "<p>Nessuna data futura pubblicata dall'ente per ora. Controlliamo il calendario ufficiale ogni settimana.</p>")
     ultima_html, faq_ultima = dopo_sessione_cils(prossime) if s == "CILS" else ("", [])  # 14/12/2026: l'ultima sessione fatta
     jsonld, faq_html = faq_ris(faq_ultima + r["faq"])
@@ -4316,10 +4379,10 @@ def pagina_risultati_ente(e, prossime):
 {briciole(("EsameB1", "../../"), ("Risultati", "../"), (s, None))}
 <span class="occhiello">{ic("scudo")}{nome_ente} · fonti lette il {v_occhiello}</span>
 <h1>Risultati {escape(r["esame"])}: {escape(r["titolo"])}</h1>
-<p class="lead">{con_mail(escape(r["risposta"]))} Fonte: <a href="{escape(f0["url"])}" rel="noopener">{escape(f0["nome"])}</a>, letta il {v}.{fonte_calendario}</p>
+<p class="lead">{con_mail(escape(r["risposta"]))}{(" " + escape(voci["tempi"]["testo"].split(". ", 1)[1])) if tempi_in_risposta else ""} Fonte: <a href="{escape(f0["url"])}" rel="noopener">{escape(f0["nome"])}</a>, letta il {v}.{fonte_calendario}</p>
 <div class="azioni"><a class="btn" href="{escape(bott["url"])}" rel="noopener">{ic("freccia")}{escape(bott["testo"])}</a><a class="btn btn-2" href="#date">{ic("cal")}Prossime date {escape(s)}</a></div>
 </section>
-{in_evidenza(prossime, "../", "../../iscrizione/", "../../dopo-esame/", sigle=[s])}
+{in_evidenza_breve(prossime, s, "../../iscrizione/") if tempi_in_risposta else in_evidenza(prossime, "../", "../../iscrizione/", "../../dopo-esame/", sigle=[s])}
 {ultima_html}<section class="ris-sez" aria-label="In breve">{breve}</section>
 <section class="ris-sez">
 <h2 id="dove">{ic("web")}Dove e come vedi il risultato</h2>
@@ -4330,24 +4393,32 @@ def pagina_risultati_ente(e, prossime):
 <section class="ris-sez">
 <p><a href="../../dopo-esame/{r["slug"]}/">{ic("doc")} Dopo l'esame {escape(s)}: il certificato, la validità, i tempi sessione per sessione e le regole del recupero, con le frasi dell'ente</a></p>
 </section>
-<div class="due">
+<section>
+<h2 id="domande">{ic("info")}Domande frequenti sui risultati {escape(s)}</h2>
+{faq_html}
+</section>"""
+    # 25/12/2026 (Search Console: /risultati/celi/ «Scansionata, ma attualmente non indicizzata»; somiglianza con /risultati/ e
+    # /dopo-esame/<ente>/): elenco delle prossime date, modulo «Avvisami» e navigazione (altri enti, guide) dopo il <main>, come nelle
+    # pagine città e di /esempi/ e in /dopo-esame/<ente>/. Seconda revisione (25/12/2026): le prossime 2 date (le altre in /ente/<x>/),
+    # 4 guide e il modulo senza la riga di presentazione.
+    dopo_main = f"""<div class="due">
+<div>
 <section>
 <h2 id="date">{ic("cal")}Prossime date {escape(s)} (livello B1)</h2>
 {date_html}
 <p><a href="../../ente/{SLUG_ENTE[s]}/">{escape(NOME_RICERCA[s])}: tutte le date, il costo e le sedi</a></p>
 </section>
-<aside>{modulo()}</aside>
-</div>
-<section>
-<h2 id="domande">{ic("info")}Domande frequenti sui risultati {escape(s)}</h2>
-{faq_html}
-</section>
+<nav aria-label="Altri enti e guide">
 <section>
 <h2>{ic("ok")}Risultati degli altri enti</h2>
 <div class="altre"><a href="../">Tutti gli enti a confronto</a>{altri}</div>
 <h2>{ic("info")}Altre domande</h2>
-{link_guide("../../")}
-</section>"""
+{link_guide("../../", solo=("costo/", "come-funziona/", "esempi/"))}
+</section>
+</nav>
+</div>
+<aside>{modulo(breve=True)}</aside>
+</div>"""
     dove_desc = {True: "con email e password", False: "con matricola e data di nascita", None: "chiedendo alla sede"}[t.get("login")]
     tempi_desc = f"Escono {t['tempi']}" if t.get("tempi") else "L'ente non scrive i tempi"
     base_desc = f"Dove vedere i risultati {r['esame']} ({dove_desc}). {tempi_desc}."
@@ -4364,7 +4435,7 @@ def pagina_risultati_ente(e, prossime):
            descrizione_pagina(*desc_ultima, f"{base_desc} Certificato, punteggio minimo e cosa fare se non superi, con le fonti ufficiali.",
                               f"{base_desc} Certificato, punteggio minimo e cosa fare se non superi.",
                               f"{base_desc} Punteggio minimo e cosa fare se non superi.",
-                              f"{base_desc} Punteggio e cosa fare se non superi.", base_desc), corpo, jsonld)
+                              f"{base_desc} Punteggio e cosa fare se non superi.", base_desc), corpo, jsonld, dopo_main=dopo_main)
 
 
 def tabella_prove():

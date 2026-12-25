@@ -96,14 +96,16 @@ def _a(G, k, testo=None):
 
 def _fonte(G, *chiavi, extra=""):
     v = G.data_breve(GUIDE["verificato_il"])
-    link = " · ".join(_a(G, k) for k in chiavi) + extra
-    return f'<div class="fonte">{G.ic("doc")}<span>{"Fonte" if len(chiavi) == 1 and not extra else "Fonti"}: {link} · {"letta" if len(chiavi) == 1 and not extra else "lette"} il {v}</span></div>'
+    link = " · ".join(_a(G, k) for k in chiavi)
+    if extra:  # 25/12/2026: il decreto 7/12/2021 (dati/esoneri.json) ha la sua data di lettura, scritta accanto al link (_dm2021)
+        return f'<div class="fonte">{G.ic("doc")}<span>Fonti: {link}, {"letta" if len(chiavi) == 1 else "lette"} il {v}{extra}</span></div>'
+    return f'<div class="fonte">{G.ic("doc")}<span>{"Fonte" if len(chiavi) == 1 else "Fonti"}: {link} · {"letta" if len(chiavi) == 1 else "lette"} il {v}</span></div>'
 
 
 def _dm2021(G):
     """Link al decreto 7 dicembre 2021 (fonte e frasi in dati/esoneri.json, controllate da raccolta/esempi.py)."""
     f = G.esoneri["fonti"]["dm2021"]
-    return f' · <a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>'
+    return f' · <a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>, letto il {G.data_breve(G.esoneri["verificato_il"])}'
 
 
 def _faq(G, faq):
@@ -120,6 +122,75 @@ def _corpo_finale(G, rel, salta):
     return f"""<section>
 <h2>{G.ic("info")}Altre guide</h2>
 {G.link_guide(rel, salta=salta)}
+</section>"""
+
+
+# 25/12/2026 (Search Console: /test-italiano-a2/ «Scansionata, ma attualmente non indicizzata»): due sezioni proprie della pagina, solo
+# con frasi già nei dati del sito e la loro fonte: cosa scrivono del test i CPIA letti il 20/11/2026 (dati/cpia.json, tema «test_a2»)
+# e il test a confronto con un certificato A2 di un ente (decreto 7/12/2021 art. 4, FAQ e Quaderno PLIDA A2, pagine CERT.IT, CILS e CVCL
+# di dati/esempi_ufficiali.json e dati/dopo_esame.json). Ogni frase tra «» è copiata da quei file (_qf), mai riscritta a mano.
+def _qf(G, file, k, inizio):
+    """Frase citata parola per parola da dati/<file>.json (citazioni della fonte k che cominciano con «inizio»), tra virgolette."""
+    trovate = [c["testo"] for c in G._DATI_FILE_CIT[file]["citazioni"] if c["fonte"] == k and c["testo"].lower().startswith(inizio.lower())]
+    if len(trovate) != 1:
+        raise SystemExit(f"genera_guide: citazione di «{k}» ({file}.json) che comincia con «{inizio}»: trovate {len(trovate)}")
+    return "«" + escape(trovate[0]) + "»"
+
+
+def _cpia_test_a2(G):
+    C = json.loads((G.DATI / "cpia.json").read_text(encoding="utf-8"))
+    voci = []
+    for c in C["cpia"]:
+        cit = c["citazioni"].get("test_a2") or []
+        # fuori il link al sito della rete dei CPIA del Veneto e la frase che rimanda all'elenco delle sedi sulla pagina del CPIA (qui non c'è)
+        cit = [x for x in cit if "http" not in x["testo"] and "presso queste sedi" not in x["testo"]]
+        # la frase di Padova sul calendario finisce con un rimando alle «sedi sopra elencate» (sulla pagina del CPIA): si cita solo la prima frase
+        cit = [dict(x, testo=x["testo"].split(". Di volta in volta")[0] + ".") if "sopra elencate" in x["testo"] else x for x in cit]
+        if not cit:
+            continue
+        chiavi = list(dict.fromkeys(x["fonte"] for x in cit))
+        link = " · ".join(f'<a href="{escape(c["fonti"][k]["url"])}" rel="noopener">{escape(c["fonti"][k]["nome"])}</a>' for k in chiavi)
+        frasi = " ".join("«" + escape(x["testo"].rstrip(".")) + "»." for x in cit)
+        voci.append(f'<li><strong>{escape(c["nome"])}</strong> (provincia di {escape(c["provincia"])}): {frasi} '
+                    f'<span class="small">Dal sito del CPIA: {link}. <a href="../cpia/#{escape(c["slug"])}-test-a2">La scheda di questo CPIA</a>.</span></li>')
+    return len(voci), "".join(voci), G.data_breve(C["letto_il"]), len(C["cpia"])
+
+
+def _due_strade(G):
+    U = G._DATI_FILE_CIT["esempi_ufficiali"]
+    D = G._DATI_FILE_CIT["dopo_esame"]
+    dm = next(c["testo"] for c in G.esoneri["citazioni"] if c["fonte"] == "dm2021" and c["testo"].startswith("rilasciato dagli enti"))
+    righe = [
+        ("Dove si fa", "Nella sede scritta nella convocazione: a Lecco, per esempio, nei CPIA della provincia.",
+         f"In un centro d'esame dell'ente. Del PLIDA A2 inItalia la Società Dante Alighieri scrive: {_qf(G, 'dopo_esame', 'plida_a2', 'Puoi fare')}."),
+        ("Per superarlo", "Almeno l'80% del punteggio complessivo.",
+         f"Le regole dell'ente. Quaderno delle specifiche PLIDA A2: {_qf(G, 'esempi_ufficiali', 'plida_a2_quaderno', 'è necessario')} "
+         f"CERT.IT A2: {_qf(G, 'dopo_esame', 'certit_a2', 'L’esame è superato')}"),
+        ("Cosa ti resta", "Secondo la Prefettura di Lecco nessun attestato: l'esito lo vede la Questura nel sistema.",
+         f"Un certificato dell'ente. Le FAQ PLIDA: {_qf(G, 'esempi_ufficiali', 'plida_faq', 'Il certificato PLIDA A2')} {_qf(G, 'esempi_ufficiali', 'plida_faq', 'Iscriviti all')}"),
+        ("Se non va", "Nuova domanda, dopo 90 giorni secondo il Ministero e la Prefettura di Lecco.",
+         "Dipende dall'esame. Quaderno delle specifiche PLIDA A2: chi non supera una o più abilità le può recuperare nei 18 mesi successivi. "
+         f"CILS A2 integrazione in Italia: {_qf(G, 'esempi_ufficiali', 'cils_prove_a2i', 'Per questo livello')}."),
+    ]
+    tab = ('<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col"></th><th scope="col">Test della Prefettura</th>'
+           '<th scope="col">Certificato A2 di un ente</th></tr></thead><tbody>'
+           + "".join(f'<tr><td><strong>{escape(a)}</strong></td><td data-l="Test della Prefettura">{escape(b)}</td><td data-l="Certificato A2">{c}</td></tr>' for a, b, c in righe)
+           + "</tbody></table></div>")
+    fu, fd = U["fonti"], D["fonti"]
+    link = lambda f: f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>'  # noqa: E731
+    fonti = (f'<div class="fonte">{G.ic("doc")}<span>Fonti: {_a(G, "minint_test")} · {_a(G, "lecco")}, lette il {G.data_breve(GUIDE["verificato_il"])}{_dm2021(G)} · '
+             f'{link(fu["plida_a2_quaderno"])} · {link(fu["plida_faq"])} · {link(fu["cils_prove_a2i"])} · {link(fu["celi_immigrati"])}, lette il {G.data_breve(U["verificato_il"])} · '
+             f'{link(fd["plida_a2"])} · {link(fd["certit_a2"])}, lette il {G.data_breve(D["verificato_il"])}</span></div>')
+    return f"""<section>
+<h2 id="due-strade">{G.ic("lista")}Test della Prefettura o certificato A2 di un ente</h2>
+<p>Il decreto del 7 dicembre 2021 (art. 4) non chiede il test a chi ha un certificato di italiano almeno A2 «{escape(dm)}» del decreto.
+Sono due strade diverse, con regole diverse: qui sotto quello che scrivono le fonti, una accanto all'altra.</p>
+{tab}
+<p>Gli esami A2 degli enti pensati per chi vive in Italia sono il CILS A2 integrazione in Italia, il CELI 1 i e il PLIDA A2 inItalia. Degli esami CELI per immigrati il CVCL scrive che,
+{_qf(G, "esempi_ufficiali", "celi_immigrati", "in particolare nella parte orale")}. Le prove d'esempio ufficiali, con PDF e audio:
+<a href="../esempi/cils-a2/">CILS A2</a> · <a href="../esempi/celi-1/">CELI 1</a> · <a href="../esempi/plida-a2/">PLIDA A2</a> · <a href="../esempi/a2/">tutti gli esempi A2</a>.
+Quale strada ti conviene dipende dal tuo caso: se hai dubbi, chiedi alla Prefettura o a un patronato.</p>
+{fonti}
 </section>"""
 
 
@@ -145,6 +216,7 @@ def pagina_test_a2(G):
          "Il decreto del Ministro dell'Interno del 7 dicembre 2021 (art. 3) prevede il test con modalità informatiche e, a richiesta dell'interessato, su carta.", "test italiano a2 online gratis"),
     ]
     jsonld, faq_html = _faq(G, faq)
+    n_cpia, cpia_voci, cpia_letto, n_cpia_letti = _cpia_test_a2(G)
     prove = [("Comprensione orale", "ascolto di due testi brevi, poi domande a scelta multipla o vero/falso", 25),
              ("Comprensione scritta", "lettura di due testi brevi, poi domande a scelta multipla o vero/falso", 25),
              ("Interazione scritta", "un breve testo su un argomento indicato (per esempio: dove sei, cosa stai facendo)", 10)]
@@ -165,7 +237,6 @@ deve superare un test di italiano: la domanda si invia online alla Prefettura, c
 </div>
 </section>
 {G.avviso("Questa pagina riassume le fonti ufficiali. <strong>Decidono la Prefettura</strong> (test) <strong>e la Questura</strong> (permesso): per il tuo caso chiedi a loro o a un patronato. Questo sito non è del Ministero.")}
-<div class="due">
 <section>
 <h2 id="chi">{G.ic("lista")}Chi deve fare il test</h2>
 <p>Lo chiede l'art. 9 del Testo unico immigrazione per il <a href="../carta-di-soggiorno/">permesso UE per soggiornanti di lungo periodo</a> (la «carta di soggiorno»).
@@ -176,8 +247,6 @@ Il Testo unico non lo chiede a chi ha la protezione internazionale.</p>
 un diploma di scuola media o superiore italiana, un titolo A2 di un corso al CPIA, o gravi limitazioni certificate da una struttura sanitaria pubblica.
 Sono esclusi anche i figli sotto i 14 anni. <a href="../esonero-test-italiano/#carta-di-soggiorno">Tutti i casi di esonero, con le fonti</a>.</p>
 </section>
-<aside>{G.modulo().replace("Avvisami quando ci sono nuove date", "Ti serve anche il B1? Avvisami per le date").replace("Gratis. Ti scriviamo", "Questo avviso riguarda l'esame B1 per la cittadinanza, non il test A2: la data del test A2 te la comunica la Prefettura. Gratis. Ti scriviamo")}</aside>
-</div>
 <section>
 <h2 id="domanda">{G.ic("web")}Come si prenota, passo per passo</h2>
 <ol class="passi">
@@ -211,6 +280,14 @@ Gli enti pubblicano anche esempi dei loro esami di livello A2, che sono un esame
 {_fonte(G, "minint_test", "lecco")}
 </section>
 <section>
+<h2 id="cpia">{G.ic("pin")}Il test nei CPIA: cosa scrivono i loro siti</h2>
+<p>La Prefettura di Lecco scrive che il test si svolge nei Centri per l'istruzione degli adulti (CPIA), e altri CPIA scrivono di farlo per conto della Prefettura.
+Il {cpia_letto} abbiamo letto i siti di {n_cpia_letti} CPIA: {n_cpia} scrivono qualcosa sul test. Le loro frasi valgono per la loro provincia, non per tutte, e mostrano che cosa può cambiare da un posto all'altro.</p>
+<ul>{cpia_voci}</ul>
+<p>L'ora di test scritta a Rovigo corrisponde ai tempi delle tre prove descritte dalla Prefettura di Lecco: 25 + 25 + 10 minuti. A Milano, Novara e Modena il CPIA pubblica gli esiti sul suo sito, come scrive la Prefettura di Lecco
+per i CPIA della sua provincia; a Milano per vedere le prove serve una domanda di accesso agli atti. <a href="../cpia/">I CPIA che abbiamo letto: sedi, corsi di italiano e test A2</a>.</p>
+</section>
+<section>
 <h2 id="non-superato">{G.ic("attenzione")}Se non lo superi o non ti presenti</h2>
 <p>Puoi chiedere di ripetere il test con la stessa procedura, ma <strong>solo dopo 90 giorni</strong> dalla data del test precedente. La Prefettura di Lecco applica gli stessi 90 giorni a chi
 non si presenta senza giustificazione: l'unica giustificazione sono i motivi di salute, con il certificato del medico, da consegnare il giorno del test.
@@ -219,15 +296,23 @@ Se avevi già chiesto la carta di soggiorno, la domanda viene rifiutata, ma tien
 dice solo che in caso di esito negativo si può ripetere la prova con una nuova richiesta, senza indicare un numero di giorni: chiedi alla tua Prefettura quando puoi ripresentare la domanda.</p>
 {_fonte(G, "minint_test", "lecco", extra=_dm2021(G))}
 </section>
+{_due_strade(G)}
 <section>
 <h2 id="domande">{G.ic("info")}Domande frequenti</h2>
 {faq_html}
-</section>
-{_corpo_finale(G, "../", None)}"""
+</section>"""
+    # 25/12/2026 (Search Console: «Scansionata, ma attualmente non indicizzata»): il modulo «Avvisami», che riguarda le date dell'esame B1
+    # e non il test A2, e le altre guide, uguali in tutte le guide, stanno dopo il <main>, come nelle pagine città e di /esempi/. Testo e link invariati.
+    dopo_main = f"""<div class="due">
+<nav aria-label="Altre guide">
+{_corpo_finale(G, "../", None)}
+</nav>
+<aside>{G.modulo().replace("Avvisami quando ci sono nuove date", "Ti serve anche il B1? Avvisami per le date").replace("Gratis. Ti scriviamo", "Questo avviso riguarda l'esame B1 per la cittadinanza, non il test A2: la data del test A2 te la comunica la Prefettura. Gratis. Ti scriviamo")}</aside>
+</div>"""
     G.pagina("test-italiano-a2/index.html",
              G.titolo_pagina("Test di italiano A2 per la carta di soggiorno: domanda ed esito"),
              G.descrizione_pagina("Test di italiano A2 per la carta di soggiorno: come si prenota in Prefettura, com'è fatto, 80% per superarlo, "
-                                  "dove verificare il risultato."), corpo, jsonld)
+                                  "dove verificare il risultato."), corpo, jsonld, dopo_main=dopo_main)
 
 
 # ---------------------------------------------------------------- /carta-di-soggiorno/

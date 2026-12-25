@@ -103,12 +103,19 @@ def sessioni_vicine(G, sigla=None):
 
 
 def tabella_sessioni(G, sigla=None):
-    righe = []
+    """sigla (pagine /dopo-esame/<ente>/, 25/12/2026): «chiedi al centro d'esame» detto una volta sotto la tabella, non in ogni riga."""
+    righe, note = [], set()
     for s in sessioni_vicine(G, sigla):
         testo, passato = attesa(G, s)
         fatto = G.d(s["data"]) < G.OGGI
-        if testo is None:
+        if testo is None and sigla:
+            quando = '<span class="small">data dei risultati non scritta dall\'ente</span>'
+            note.add("non scritta")
+        elif testo is None:
             quando = '<span class="small">data dei risultati non scritta dall\'ente per questa sessione: chiedi al centro d\'esame</span>'
+        elif passato and sigla:
+            quando = f"{testo}: data già passata"
+            note.add("passata")
         elif passato:
             quando = f"{testo}: il tempo scritto dall'ente è passato. Se non vedi il risultato, chiedi al centro d'esame"
         else:
@@ -118,7 +125,12 @@ def tabella_sessioni(G, sigla=None):
                      f'<td data-l="Esami">{escape(", ".join(s.get("esami") or []))}</td><td data-l="Quando aspettarsi il risultato">{quando}</td></tr>')
     testa = ('<th scope="col">Ente</th>' if sigla is None else "") + ('<th scope="col">Sessione</th><th scope="col">Esami</th>'
                                                                        '<th scope="col">Quando aspettarsi il risultato</th>')
-    return f'<div class="tab-wrap ris-tab"><table class="conf"><thead><tr>{testa}</tr></thead><tbody>{"".join(righe)}</tbody></table></div>'
+    nota = ""
+    if note:
+        nota = ("<p>" + {frozenset({"passata"}): "Se la data è già passata e non vedi il risultato, chiedi al centro d'esame.",
+                         frozenset({"non scritta"}): "Dove la data non è scritta dall'ente, chiedila al centro d'esame.",
+                         frozenset({"passata", "non scritta"}): "Se la data è già passata, o non è scritta dall'ente, e non vedi il risultato, chiedi al centro d'esame."}[frozenset(note)] + "</p>")
+    return f'<div class="tab-wrap ris-tab"><table class="conf"><thead><tr>{testa}</tr></thead><tbody>{"".join(righe)}</tbody></table></div>{nota}'
 
 
 def nota_calcolo(G, sigla=None):
@@ -189,6 +201,9 @@ def contenuti(G):
                      f"Per i reclami le Linee guida scrivono: {Q('cils_linee', 'I reclami relativi ai risultati')} "
                      "Per il ricorso le FAQ del Centro CILS indicano lo stesso indirizzo email.", "cils_risultati", "cils_linee", "cils_faq"),
             ],
+            "non_superato_breve": ("Con il CILS B1 Cittadinanza la capitalizzazione non è consentita: se non superi anche una sola abilità, rifai tutto l'esame "
+                                   "nella sessione successiva. Con il CILS B1 standard rifai solo le abilità non superate, entro 18 mesi secondo la pagina web "
+                                   "sulla valutazione ed entro un anno secondo le Linee guida.", ("cils_b1c", "cils_valutazione", "cils_linee")),
             "non_scritto": ["quanti giorni passano tra il risultato online e l'arrivo del certificato nella sede",
                             "se un'altra persona può ritirare il certificato con una delega",
                             "come avere un duplicato se perdi il certificato",
@@ -230,8 +245,6 @@ def contenuti(G):
                      "celi_digitali"),
                 voce(G, "Se ti serve prima: il documento provvisorio", f"{Q('celi_regolamento', 'I candidati che prima')} "
                      "Il Regolamento non dice se questo documento basta per la domanda di cittadinanza: chiedilo alla Prefettura.", "celi_regolamento"),
-                voce(G, "Come si legge il risultato", f"Con una lettera. {Q('celi_regolamento', 'Tre sono i gradi')} {Q('celi_regolamento', 'I gradi D')} "
-                     f"I punti di ogni parte li ha il centro: {Q('celi_regolamento', 'I risultati sono comunque')}", "celi_regolamento"),
                 voce(G, "Se sul certificato c'è un errore nei tuoi dati", "I dati vengono dal foglio che controlli il giorno dell'esame. Per correggerli: "
                      f"{Q('celi_regolamento', 'Richieste di correzione')}", "celi_regolamento"),
             ],
@@ -248,29 +261,18 @@ def contenuti(G):
                      f"{Q('celi_iscrizione', 'Sarà cura del Centro')}", "celi_regolamento", "celi_iscrizione"),
                 voce(G, "Domande sul risultato", f"{Q('celi_regolamento', 'Il candidato può chiedere')} Indirizzo: {mail_celi}.", "celi_regolamento"),
             ],
+            "non_superato_breve": ("Se superi solo lo scritto o solo l'orale, hai un anno per rifare solo l'altra parte, allo stesso livello e con lo stesso tipo d'esame. "
+                                   "Paghi il 70% della tassa intera, che ti comunica il centro d'esame.", ("celi_regolamento", "celi_iscrizione")),
             "non_scritto": ["quanti giorni passano tra il risultato e l'arrivo del certificato al centro d'esame",
                             "se il documento provvisorio basta per la domanda di cittadinanza",
                             "come riavere il certificato digitale se lo perdi",
                             "cosa succede se non superi né lo scritto né l'orale (il Regolamento parla solo di chi ne supera uno dei due)"],
             "faq": [
-                ("Quando escono i risultati CELI B1 cittadinanza?",
-                 "Circa 90 giorni lavorativi dopo che le prove arrivano al CVCL di Perugia, secondo il Regolamento degli esami CELI. "
-                 "Il CVCL non pubblica una data per ogni sessione: nella tabella di questa pagina trovi il conto dei 90 giorni lavorativi dal giorno dell'esame.",
-                 "celi b1 cittadinanza risultati"),
-                ("Dove vedo i risultati CELI sul sito del CVCL?",
-                 "Nell'area riservata ai candidati del sito del CVCL, con il numero di matricola e la data di nascita. "
-                 "I punti di ogni parte dell'esame li trovi anche al centro dove hai fatto la prova.", "www cvcl it risultati"),
                 ("Il certificato CELI è di carta?",
                  "No. Da settembre 2022 il CVCL rilascia i certificati solo in formato digitale (PDF) con un QR code per verificarli: "
                  "il CVCL dichiara che hanno lo stesso valore dei certificati di carta di prima.", None),
-                ("Come si leggono i risultati CELI: cosa vogliono dire le lettere?",
-                 "A (ottimo), B (buono) e C (sufficiente) vogliono dire esame superato e certificato; D (insufficiente) ed E (gravemente insufficiente) esame non superato. "
-                 "Per i livelli A1 e A2 il risultato è solo positivo o negativo.", "risultati celi"),
                 ("Il certificato CELI scade?",
                  "No: la pagina «Esami CELI» del CVCL scrive che i certificati CELI non hanno scadenza.", None),
-                ("Ho superato lo scritto ma non l'orale del CELI: cosa rifaccio?",
-                 "Solo l'orale, entro un anno, pagando il 70% della tassa intera. Vale anche al contrario (orale superato, scritto no). "
-                 "Deve essere lo stesso livello e lo stesso tipo d'esame.", None),
             ],
         },
         "PLIDA": {
@@ -303,6 +305,8 @@ def contenuti(G):
                      f"{Q('plida_quaderno', 'i candidati possono tentare')}.", "plida_quaderno"),
                 voce(G, "Anche in un altro centro", f"{Q('plida_quaderno', 'Le prove di recupero')}: {Q('plida_quaderno', 'sarà sufficiente')}.", "plida_quaderno"),
             ],
+            "non_superato_breve": ("Se non superi da una a tre abilità, nei 18 mesi successivi rifai solo quelle, nello stesso centro o in un altro centro PLIDA. "
+                                   '<a href="#abilita">Come funziona il recupero abilità per abilità, con un esempio, è spiegato più sotto</a>.', ("plida_quaderno",)),
             "non_scritto": ["quando escono i risultati delle sessioni del 2026 (il calendario 2026 non scrive le date; quello del 2027 sì)",
                             "che differenza c'è tra risultati urgenti e risultati ordinari (il calendario 2027 ha le due colonne ma non lo spiega)",
                             "se il certificato ha una scadenza",
@@ -315,18 +319,12 @@ def contenuti(G):
                 ("Il PLIDA B1 vale per la cittadinanza italiana?",
                  "La Società Dante Alighieri scrive nelle sue FAQ che il certificato PLIDA B1 è valido per richiedere la cittadinanza.",
                  "certificato b1 italiano per cittadinanza"),
-                ("Non ho superato una parte del PLIDA B1: devo rifare tutto?",
-                 "No, se le abilità non superate sono da una a tre: le recuperi nei 18 mesi successivi, in tutte le sessioni del calendario PLIDA, anche più volte "
-                 "e anche in un altro centro, con il tuo Codice personale.", None),
-                ("Quando escono i risultati PLIDA?",
-                 "Per le sessioni del 2027 la data è scritta nel calendario PLIDA, sessione per sessione: la trovi nella tabella di questa pagina. "
-                 "Per le sessioni del 2026 il calendario non scrive le date dei risultati: chiedi al centro dove hai fatto l'esame.", None),
             ],
         },
         "CERT.IT": {
             "titolo": "Certificato CERT.IT B1 Roma Tre: cosa dice il sito",
             "h1": "Dopo l'esame CERT.IT B1 (Roma Tre): certificato, sezioni da ripetere e cosa non è scritto",
-            "risposta": ("Il sito CERT.IT dell'Università Roma Tre non spiega come e quando ricevi il certificato B1: chiedilo alla sede d'esame o alla segreteria. "
+            "risposta": ("Il sito CERT.IT dell'Università Roma Tre non spiega come e quando ricevi il certificato B1: chiedilo alla sede d'esame o scrivi a certificazioneitaliano@uniroma3.it. "
                          "Scrive però le regole per superare l'esame e, per il B2, quando viene rilasciato il certificato."),
             "fonte_risposta": ("certit_b1", "certit_iscrizione"),
             "desc": "Certificato CERT.IT (Roma Tre): il sito non spiega tempi e consegna. Cosa scrive su punteggio, sezioni da ripetere e quote, e cosa chiedere alla sede.",
@@ -335,7 +333,7 @@ def contenuti(G):
                        ("attenzione", "Se non superi", "Per il B1 il sito indica solo la quota dell'esame intero: chiedi alla sede.")],
             "certificato": [
                 voce(G, "Cosa scrive il sito", "Nelle pagine lette (home, livelli A2, B1 e B2, iscrizione, presentazione, contatti) non c'è una pagina sui risultati "
-                     "o sulla consegna del certificato B1. Per le sedi convenzionate chiedi alla sede; per l'esame fatto a Roma Tre scrivi alla segreteria: "
+                     "o sulla consegna del certificato B1. Per le sedi convenzionate chiedi alla sede; per l'esame fatto a Roma Tre scrivi a "
                      f"{mail_certit}.", "certit_b1", "certit_contatti"),
                 voce(G, "Quando il certificato viene rilasciato (scritto per il B2)", f"Nella pagina del livello B2: {Q('certit_b2', 'Il certificato verrà')} "
                      "Nella pagina del B1 questa frase non c'è.", "certit_b2"),
@@ -353,18 +351,13 @@ def contenuti(G):
                      "certit_b2"),
                 voce(G, "A chi scrivere", f"{Q('certit_iscrizione', 'Chi deve iscriversi')} {mail_certit}.", "certit_iscrizione", "certit_contatti"),
             ],
+            "non_superato_breve": ("Per iscriverti di nuovo al B1 il sito CERT.IT indica solo la quota dell'esame intero e non scrive se puoi rifare una sola sezione: "
+                                   'chiedilo alla sede. <a href="#livelli">Le regole di A2, B1 e B2 a confronto sono più sotto</a>.', ("certit_iscrizione",)),
             "non_scritto": ["dove e quando si vedono i risultati",
                             "come e quando si riceve il certificato B1",
                             "se il certificato ha una scadenza",
                             "se nel B1 si può ripetere solo lo scritto o solo l'orale"],
             "faq": [
-                ("Dove vedo i risultati dell'esame CERT.IT di Roma Tre?",
-                 "Il sito CERT.IT non ha una pagina dei risultati. Chiedi alla sede dove hai fatto l'esame; se l'hai fatto a Roma Tre scrivi a certificazioneitaliano@uniroma3.it.", None),
-                ("Con quale punteggio si supera il CERT.IT B1?",
-                 "Con il 60% dei punti nelle sezioni Ascolto, Lettura e Produzione scritta (contate insieme) e il 60% dei punti nella Produzione orale.", None),
-                ("Nel CERT.IT B1 posso ripetere una sola sezione?",
-                 "Il sito non lo scrive. La pagina delle iscrizioni indica le quote per singole sezioni solo per B2, C1 e C2; per il B1 c'è solo la quota intera di 80 €. "
-                 "Chiedi alla sede o alla segreteria.", None),
                 ("Il certificato CERT.IT B1 vale per la cittadinanza?",
                  "La pagina del livello B1 di Roma Tre ricorda che chi chiede la cittadinanza consegna una certificazione di lingua italiana rilasciata dall'ente certificatore; "
                  "Roma Tre si presenta come ente certificatore riconosciuto dai Ministeri degli Affari Esteri e dell'Istruzione, Università e Ricerca.",
@@ -382,6 +375,81 @@ def altri_enti(G, s, rel=""):
     return "".join(f'<a href="{rel}{slug(G, x)}/">Dopo l\'esame {escape(x)}</a>' for x in ORDINE if x != s)
 
 
+# 25/12/2026 (Search Console: /dopo-esame/cert-it/ e /dopo-esame/plida/ «Scansionata, ma attualmente non indicizzata», troppo simili a
+# /risultati/cert-it/ e /risultati/plida/): una sezione propria di ognuna delle due pagine, scritta solo con frasi di dati/dopo_esame.json
+# (Q) e con i dati di dati/enti.json già in pagina /ente/ (durate PLIDA dal Quaderno, iscrizione e quote CERT.IT), con le loro fonti.
+def _fonte_enti(G, sigla, *chiavi):
+    e = next(x for x in G.enti if x["sigla"] == sigla)
+    fonti = list({f["url"]: f for k in chiavi for f in e["fatti"][k]["fonti"]}.values())
+    v = G.data_breve(max(e["fatti"][k]["verificato_il"] for k in chiavi))
+    link = " · ".join(f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>' for f in fonti)
+    return f'<div class="fonte">{G.ic("doc")}<span>{"Fonte" if len(fonti) == 1 else "Fonti"}: {link} · {"letta" if len(fonti) == 1 else "lette"} il {v}</span></div>'
+
+
+def propri_certit(G):
+    righe = [
+        ("A2", Q("certit_a2", "L’esame è superato"), Q("certit_iscrizione", "A2: 40"), "Non scritto."),
+        ("B1", Q("certit_b1", "L’esame è superato"), Q("certit_iscrizione", "B1: 80"), "Non scritto: c'è solo la quota dell'esame intero."),
+        ("B2", Q("certit_b2", "L’esame è superato"), Q("certit_iscrizione", "B2: 140"),
+         "Sì: le sezioni superate si possono capitalizzare entro due anni dal superamento della prima; il certificato arriva quando le hai superate tutte."),
+    ]
+    tab = ('<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Livello</th><th scope="col">Quando l\'esame è superato</th>'
+           '<th scope="col">Quota a Roma Tre</th><th scope="col">Rifare solo alcune sezioni</th></tr></thead><tbody>'
+           + "".join(f'<tr><td><strong>CERT.IT {l}</strong></td><td data-l="Superato">{a}</td><td data-l="Quota">{b}</td><td data-l="Sezioni">{escape(c)}</td></tr>'
+                     for l, a, b, c in righe) + "</tbody></table></div>")
+    return f"""<section class="ris-sez">
+<h2 id="livelli">{G.ic("lista")}A2, B1 e B2: quello che Roma Tre scrive per ogni livello</h2>
+<p>Nel calendario CERT.IT l'A2 e il B1 sono nella stessa sessione (sessioni A2/B1), ma le pagine dei livelli non dicono le stesse cose. Per capire che cosa chiedere dopo un esame B1
+andato male conviene confrontare le regole scritte per i tre livelli.</p>
+{tab}
+<p>Nel B1, come nell'A2, le soglie sono due e si contano separatamente: il 60% dello scritto (Ascolto, Lettura e Produzione scritta insieme) e il 60% dell'orale. Nel B2 conta invece il 60% del totale delle tre sezioni.
+Tenere le sezioni superate e rifare solo le altre è una regola scritta per il B2, con le quote per sezione; per il B1 la pagina delle iscrizioni ha solo la quota intera.
+Quindi, se nel B1 una delle due parti è sotto il 60%, non dare per scontato di poter rifare solo quella: chiedi alla sede prima di iscriverti di nuovo.</p>
+{fonte(G, "certit_a2", "certit_b1", "certit_b2", "certit_iscrizione")}
+<h3>Roma Tre o centro convenzionato: a chi chiedere</h3>
+<p>Chi ti risponde dipende da dove hai fatto l'esame. Ci si iscrive in un centro convenzionato, dove ti iscrivi e paghi presso il centro, che ti dice il prezzo,
+oppure alla sede di Roma Tre (via Ostiense 123-129): solo qui l'iscrizione si fa tramite il portale.
+Dopo un esame a Roma Tre, per risultato, certificato e sezioni scrivi a <a href="mailto:certificazioneitaliano@uniroma3.it">certificazioneitaliano@uniroma3.it</a>;
+dopo un esame in un centro convenzionato, chiedi al centro.</p>
+{_fonte_enti(G, "CERT.IT", "costo")}
+</section>"""
+
+
+def propri_plida(G):
+    e = next(x for x in G.enti if x["sigla"] == "PLIDA")
+    dm = G.esoneri["fonti"]["dm2021"]  # decreto 7/12/2021, art. 4 (dati/esoneri.json); l'elenco dell'allegato A è quello di /esonero-test-italiano/
+    # durate scritte nel Quaderno (dati/enti.json, «durata»): «ascolto circa 40 minuti, lettura 40 minuti, scrittura 60 minuti, orale circa 15 minuti»
+    durate = dict(re.findall(r"(ascolto|lettura|scrittura|orale) ((?:circa )?\d+ minuti)", e["fatti"]["durata"]["testo"]))
+    abilita = [("Ascoltare", durate["ascolto"]), ("Leggere", durate["lettura"]), ("Scrivere", durate["scrittura"]), ("Parlare", durate["orale"])]
+    tab = ('<div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Abilità</th><th scope="col">Durata della prova</th>'
+           '<th scope="col">Per superarla</th></tr></thead><tbody>'
+           + "".join(f'<tr><td><strong>{a}</strong></td><td data-l="Durata">{escape(d)}</td><td data-l="Per superarla">almeno 18 punti su 30</td></tr>' for a, d in abilita)
+           + "</tbody></table></div>")
+    return f"""<section class="ris-sez">
+<h2 id="abilita">{G.ic("lista")}Il recupero PLIDA, abilità per abilità</h2>
+<p>Il PLIDA B1 ha quattro abilità e ognuna si supera da sola. Per questo il recupero non riguarda l'esame intero ma le singole abilità: rifai solo quelle sotto i 18 punti, fino a tre.</p>
+{tab}
+{_fonte_enti(G, "PLIDA", "durata")}
+<p><strong>Un esempio.</strong> Superi Leggere e Parlare, non superi Ascoltare e Scrivere. Nei 18 mesi successivi ti iscrivi al recupero di Ascoltare e Scrivere, in una delle sessioni del calendario PLIDA,
+nello stesso centro o in un altro. Se al primo tentativo ne superi solo una, puoi riprovare l'altra: il Quaderno scrive che {Q('plida_quaderno', 'i candidati possono tentare')}.</p>
+<h3>Prima di iscriverti al recupero</h3>
+<ul>
+<li><strong>Il Codice personale.</strong> Lo ricevi alla prima iscrizione: per il recupero in un altro Centro PLIDA basta presentarti con quello.</li>
+<li><strong>La stessa email.</strong> Le FAQ chiedono di dare al centro la tua email quando ti iscrivi: con quella entri nel tuo account e vedi i punteggi e il certificato.</li>
+<li><strong>Il costo.</strong> {escape(e["fatti"]["costo"]["testo"])} Quanto costa il recupero non è scritto: chiedilo al centro.</li>
+<li><strong>In presenza.</strong> {escape(e["fatti"]["nota"]["testo"].split(". ")[0])}.</li>
+</ul>
+{fonte(G, "plida_quaderno", "plida_faq")}
+<h3>Dopo il B1: carta di soggiorno e altri certificati PLIDA</h3>
+<p>Per la carta di soggiorno il tuo certificato B1 vale già: il decreto del 7 dicembre 2021 (art. 4) non chiede il test di italiano a chi ha un certificato di livello almeno A2
+rilasciato da uno degli enti certificatori riconosciuti elencati nell'allegato A, e tra questi c'è la Società Dante Alighieri (PLIDA). <a href="../../esonero-test-italiano/#a2-esonero">Chi non fa il test A2, con le fonti</a>.
+Il PLIDA A2 inItalia serve a chi ha bisogno solo dell'A2, per esempio un tuo familiare: {Q("plida_faq", "Il certificato PLIDA A2")} {Q("plida_a2", "Puoi fare questo esame")}.
+Tra gli altri usi dei certificati, le FAQ PLIDA elencano {Q("plida_faq", "richiedere il visto")} e {Q("plida_faq", "iscriversi all")}.
+Le prove d'esempio ufficiali: <a href="../../esempi/plida-a2/">PLIDA A2</a> · <a href="../../esempi/plida-b2/">PLIDA B2</a>.</p>
+<div class="fonte">{G.ic("doc")}<span>Fonti: <a href="{escape(dm["url"])}" rel="noopener">{escape(dm["nome"])}</a>, letto il {G.data_breve(G.esoneri["verificato_il"])} · {A("plida_faq")} · {A("plida_a2")}, lette il {G.data_breve(D["verificato_il"])}</span></div>
+</section>"""
+
+
 # ---------------------------------------------------------------- /dopo-esame/<ente>/
 def pagina_ente(G, s, c, prossime):
     v = G.data_breve(D["verificato_il"])
@@ -389,7 +457,7 @@ def pagina_ente(G, s, c, prossime):
     nome = escape(G.ENTE[s]["ente"])
     jsonld, faq_html = faq(G, f"dopo-esame/{sl}/", c["faq"])
     date_e = [x for x in prossime if x["ente"] == s]
-    date_html = (G.lista_sessioni(date_e[:4], con_filtri=False) if date_e
+    date_html = (G.date_brevi(date_e[:2]) if date_e
                  else "<p>Nessuna data futura pubblicata dall'ente per ora. Controlliamo il calendario ufficiale ogni settimana.</p>")
     val_html, val_fonti = c["validita"]
     corpo = f"""<section class="hero">
@@ -404,8 +472,7 @@ def pagina_ente(G, s, c, prossime):
 <h2 id="sessioni">{G.ic("cal")}Sessione per sessione: quando aspettarsi il risultato {escape(s)}</h2>
 {tabella_sessioni(G, s)}
 {nota_calcolo(G, s)}
-{('<h3>Tutte le date dei risultati scritte nel calendario ' + escape(s) + '</h3>' + G.tabella_date_risultati(s)) if G.sessioni_con_risultati(s) else ""}
-<p><a href="../../risultati/{sl}/">Risultati {escape(s)}: dove vederli, passo per passo</a></p>
+<p><a href="../../risultati/{sl}/">Risultati {escape(s)}: dove vederli, passo per passo</a>{(' · <a href="../../risultati/' + sl + '/#quando">tutte le date dei risultati scritte nel calendario ' + escape(s) + '</a>') if G.sessioni_con_risultati(s) else ""}</p>
 </section>
 <section>
 <h2 id="certificato">{G.ic("doc")}Il certificato {escape(s)}: come lo ricevi</h2>
@@ -415,40 +482,49 @@ def pagina_ente(G, s, c, prossime):
 <h2 id="validita">{G.ic("scudo")}Vale per la cittadinanza? Scade?</h2>
 {val_html}
 {fonte(G, *val_fonti)}
-<p>Nella domanda di cittadinanza il certificato si allega insieme agli altri documenti: <a href="../../cittadinanza/">come si fa la domanda, prefettura per prefettura</a> ·
-<a href="../../esonero-test-italiano/">quali titoli valgono e chi è esonerato</a>.</p>
 </section>
 <section>
 <h2 id="non-superato">{G.ic("attenzione")}Se non hai superato l'esame {escape(s)}</h2>
-<ol class="passi">{"".join(c["non_superato"])}</ol>
-<p><a href="../non-superato/">Esame B1 non superato: le regole dei 4 enti a confronto</a> · <a href="../../esempi/{G.SLUG_ENTE[s]}/">Prova d'esempio {escape(s)} per esercitarti</a></p>
+<p>{c["non_superato_breve"][0]}</p>
+{fonte(G, *c["non_superato_breve"][1])}
+<p><a href="../non-superato/#{sl}">Esame {escape(s)} non superato: tutte le regole, con le frasi dell'ente</a> · <a href="../../esempi/{G.SLUG_ENTE[s]}/">Prova d'esempio {escape(s)} per esercitarti</a></p>
 </section>
 <section class="ris-sez">
 <h2 id="non-scritto">{G.ic("info")}Cosa non è scritto nelle fonti {escape(s)}</h2>
-<p>Abbiamo cercato queste informazioni nelle pagine e nei documenti ufficiali elencati in questa pagina e non le abbiamo trovate. Non le inventiamo: chiedile al centro d'esame.</p>
+<p>Queste informazioni non sono nelle fonti di questa pagina: chiedile al centro d'esame.</p>
 <ul>{"".join(f"<li>{escape(x[0].upper() + x[1:])}.</li>" for x in c["non_scritto"])}</ul>
 </section>
+{({"CERT.IT": propri_certit, "PLIDA": propri_plida}[s](G)) if s in ("CERT.IT", "PLIDA") else ""}
+{G.riquadro_preparati("../../")}
+<section>
+<h2 id="domande">{G.ic("info")}Domande frequenti</h2>
+{faq_html}
+</section>"""
+    # 25/12/2026 (Search Console: /dopo-esame/cert-it/ e /dopo-esame/plida/ «Scansionata, ma attualmente non indicizzata»; somiglianza con
+    # /risultati/<ente>/): come nelle pagine città e di /esempi/, l'elenco delle prossime date, il modulo «Avvisami» e la navigazione
+    # (altri enti, guide), uguali o quasi nelle pagine /dopo-esame/<ente>/ e /risultati/<ente>/, stanno dopo il <main>.
+    # 25/12/2026, seconda revisione: dopo il <main> solo le prossime 2 date (le altre in /ente/<x>/), 4 guide legate al dopo esame e il modulo senza
+    # la riga di presentazione; nel <main> la sezione «Se non hai superato» ha 2 frasi e il link alla pagina /dopo-esame/non-superato/, che tiene tutte le regole.
+    dopo_main = f"""<p class="small">{NOTA}</p>
 <div class="due">
+<div>
 <section>
 <h2 id="date">{G.ic("cal")}Devi rifare l'esame? Prossime date {escape(s)}</h2>
 {date_html}
 <p><a href="../../ente/{G.SLUG_ENTE[s]}/">{escape(G.NOME_RICERCA[s])}: tutte le date, il costo e le sedi</a></p>
 </section>
-<aside>{G.modulo()}</aside>
-</div>
-{G.riquadro_preparati("../../")}
+<nav aria-label="Altri enti e guide">
 <section>
-<h2 id="domande">{G.ic("info")}Domande frequenti</h2>
-{faq_html}
-</section>
-<section>
-<p class="small">{NOTA}</p>
 <h2>{G.ic("doc")}Dopo l'esame con gli altri enti</h2>
 <div class="altre"><a href="../">Tutti gli enti</a>{altri_enti(G, s, "../")}<a href="../non-superato/">Esame non superato</a></div>
 <h2>{G.ic("info")}Altre guide</h2>
-{G.link_guide("../../")}
-</section>"""
-    G.pagina(f"dopo-esame/{sl}/index.html", G.titolo_pagina(c["titolo"]), G.descrizione_pagina(c["desc"]), corpo, jsonld)
+{G.link_guide("../../", solo=("cittadinanza/", "reddito-minimo-cittadinanza/", "esonero-test-italiano/"))}
+</section>
+</nav>
+</div>
+<aside>{G.modulo(breve=True)}</aside>
+</div>"""
+    G.pagina(f"dopo-esame/{sl}/index.html", G.titolo_pagina(c["titolo"]), G.descrizione_pagina(c["desc"]), corpo, jsonld, dopo_main=dopo_main)
 
 
 # ---------------------------------------------------------------- /dopo-esame/
