@@ -3990,5 +3990,933 @@
 "rinvio": "visa-refusal-rates/",
 "motivo": "vecchio indirizzo"
 }
+},
+"sfoltimento_2026_12_26": {
+"_nota": "Secondo sfoltimento, 26/12/2026 (AdSense: «Low value content»). Scritto UNA volta da raccolta/rimozione.py --2026-12-26 (regole lì): non modificare a mano. Le chiavi del primo giro (5/12) non cambiano. 'tolte' = pagine in indice al commit con 0 visite da Google e da assistenti di chat nel periodo: genera.py non le genera, toglie i link verso di loro e scrive i 301 ('rinvio' = pagina più vicina sopra di lei che resta, con l'ancora della riga, '' = home). 'tenute_senza_visite' = pagine con 0 visite che restano, con il motivo. Un 301 del primo giro che porta a una pagina tolta qui segue la catena fino all'arrivo finale.",
+"fatto_il": "2026-12-26",
+"commit_pubblicato": "68fac89b4",
+"periodo_visite": "2026-11-01 / 2026-12-25",
+"fonte_visite": "studio-business/strumenti/visa_visite_nov_dic.json",
+"sorgenti_visite": "Google e assistenti di chat (referral)",
+"in_indice_prima": 530,
+"con_visite": 270,
+"tenute_senza_visite": {
+"about/": "primo livello",
+"australia-visas/": "primo livello",
+"australian-citizenship-processing-time/": "primo livello",
+"austria-eu-blue-card/": "primo livello",
+"contact/": "primo livello",
+"croatia-digital-nomad-visa/": "primo livello",
+"denmark-pay-limit-scheme/": "primo livello",
+"es/carta-de-invitacion-espana/": "menu o piè di pagina",
+"es/cuanto-dinero-para-entrar-a-suiza/": "menu o piè di pagina",
+"es/etias/": "menu o piè di pagina",
+"es/seguro-de-viaje-obligatorio-europa/": "menu o piè di pagina",
+"france-eu-blue-card/": "primo livello",
+"germany-eu-blue-card/": "primo livello",
+"germany-health-insurance/": "primo livello",
+"how-it-works/": "primo livello",
+"ireland-critical-skills-employment-permit/": "primo livello",
+"italy-7-percent-flat-tax/": "primo livello",
+"italy-digital-nomad-visa/": "primo livello",
+"moved-to/british/": "sopra una pagina che resta",
+"moved-to/canadians/": "sopra una pagina che resta",
+"moved-to/egyptians/": "sopra una pagina che resta",
+"netherlands-eu-blue-card/": "primo livello",
+"netherlands-highly-skilled-migrant/": "primo livello",
+"portugal-d7-visa/": "primo livello",
+"portugal-d8-digital-nomad-visa/": "primo livello",
+"privacy.html": "primo livello",
+"pt/carta-convite-espanha/": "menu o piè di pagina",
+"pt/etias/": "menu o piè di pagina",
+"pt/quanto-dinheiro-para-entrar-em-portugal/": "menu o piè di pagina",
+"pt/quanto-dinheiro-para-entrar-na-espanha/": "menu o piè di pagina",
+"pt/quanto-dinheiro-para-entrar-na-italia/": "menu o piè di pagina",
+"pt/quanto-dinheiro-para-entrar-na-suica/": "menu o piè di pagina",
+"pt/requisitos-para-entrar-na-europa/": "menu o piè di pagina",
+"pt/seguro-viagem-obrigatorio-europa/": "menu o piè di pagina",
+"pt/vistos/": "menu o piè di pagina",
+"schengen-visa-insurance/": "primo livello",
+"sweden-eu-blue-card/": "primo livello",
+"uk-graduate-visa/": "primo livello",
+"uk-skilled-worker-visa/": "primo livello",
+"uk-spouse-visa/": "primo livello",
+"us-opt/": "primo livello",
+"work-visa-salary-thresholds/": "primo livello"
+},
+"tolte": {
+"australia-visas/189-visa/": {
+"visite": 0,
+"rinvio": "australia-visas/#r-189-visa"
+},
+"australia-visas/190-visa/": {
+"visite": 0,
+"rinvio": "australia-visas/#r-190-visa"
+},
+"australia-visas/482-visa/": {
+"visite": 0,
+"rinvio": "australia-visas/#r-482-visa"
+},
+"australia-visas/491-visa/": {
+"visite": 0,
+"rinvio": "australia-visas/#r-491-visa"
+},
+"australia-visas/partner-visa/": {
+"visite": 0,
+"rinvio": "australia-visas/#r-partner-visa"
+},
+"australia-visas/pr-points-calculator/": {
+"visite": 0,
+"rinvio": "australia-visas/"
+},
+"australia-visas/student-visa-500/": {
+"visite": 0,
+"rinvio": "australia-visas/#r-student-visa-500"
+},
+"australia-visas/visa-fees/": {
+"visite": 0,
+"rinvio": "australia-visas/"
+},
+"australia-visas/visitor-visa-600/": {
+"visite": 0,
+"rinvio": "australia-visas/#r-visitor-visa-600"
+},
+"australia-visas/working-holiday-visa/": {
+"visite": 0,
+"rinvio": "australia-visas/#r-working-holiday-visa"
+},
+"country/portugal/": {
+"visite": 0,
+"rinvio": ""
+},
+"es/visados/visa-d7-portugal-para-argentinos/": {
+"visite": 0,
+"rinvio": "es/visados/#r-visa-d7-portugal-para-argentinos"
+},
+"es/visados/visa-d8-nomada-digital-portugal/": {
+"visite": 0,
+"rinvio": "es/visados/#r-visa-d8-nomada-digital-portugal"
+},
+"es/visados/visa-no-lucrativa-espana-para-argentinos/": {
+"visite": 0,
+"rinvio": "es/visados/#r-visa-no-lucrativa-espana-para-argentinos"
+},
+"es/visados/visa-nomada-digital-espana-para-argentinos/": {
+"visite": 0,
+"rinvio": "es/visados/#r-visa-nomada-digital-espana-para-argentinos"
+},
+"germany-health-insurance/family-reunion/": {
+"visite": 0,
+"rinvio": "germany-health-insurance/#r-family-reunion"
+},
+"germany-health-insurance/freelance-visa/": {
+"visite": 0,
+"rinvio": "germany-health-insurance/#r-freelance-visa"
+},
+"germany-health-insurance/opportunity-card/": {
+"visite": 0,
+"rinvio": "germany-health-insurance/#r-opportunity-card"
+},
+"germany-health-insurance/students/": {
+"visite": 0,
+"rinvio": "germany-health-insurance/#r-students"
+},
+"germany-health-insurance/travel-insurance/": {
+"visite": 0,
+"rinvio": "germany-health-insurance/#r-travel-insurance"
+},
+"germany-health-insurance/work-visa-eu-blue-card/": {
+"visite": 0,
+"rinvio": "germany-health-insurance/#r-work-visa-eu-blue-card"
+},
+"h1b-wage-level/aerospace-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-aerospace-engineers"
+},
+"h1b-wage-level/chemical-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-chemical-engineers"
+},
+"h1b-wage-level/computer-hardware-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-computer-hardware-engineers"
+},
+"h1b-wage-level/computer-network-architects/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-computer-network-architects"
+},
+"h1b-wage-level/computer-programmers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-computer-programmers"
+},
+"h1b-wage-level/computer-research-scientists/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-computer-research-scientists"
+},
+"h1b-wage-level/computer-systems-analysts/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-computer-systems-analysts"
+},
+"h1b-wage-level/database-administrators/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-database-administrators"
+},
+"h1b-wage-level/electronics-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-electronics-engineers"
+},
+"h1b-wage-level/engineers-all-other/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-engineers-all-other"
+},
+"h1b-wage-level/environmental-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-environmental-engineers"
+},
+"h1b-wage-level/health-and-safety-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-health-and-safety-engineers"
+},
+"h1b-wage-level/industrial-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-industrial-engineers"
+},
+"h1b-wage-level/lottery-odds/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/"
+},
+"h1b-wage-level/mining-and-geological-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-mining-and-geological-engineers"
+},
+"h1b-wage-level/network-and-systems-administrators/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-network-and-systems-administrators"
+},
+"h1b-wage-level/nuclear-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-nuclear-engineers"
+},
+"h1b-wage-level/operations-research-analysts/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-operations-research-analysts"
+},
+"h1b-wage-level/other-computer-occupations/san-jose-ca/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/other-computer-occupations/#r-san-jose-ca"
+},
+"h1b-wage-level/petroleum-engineers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-petroleum-engineers"
+},
+"h1b-wage-level/software-qa-analysts-and-testers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-software-qa-analysts-and-testers"
+},
+"h1b-wage-level/web-and-interface-designers/": {
+"visite": 0,
+"rinvio": "h1b-wage-level/#r-web-and-interface-designers"
+},
+"italy-7-percent-flat-tax/regions/": {
+"visite": 0,
+"rinvio": "italy-7-percent-flat-tax/#regions"
+},
+"mexico-residency/fees/": {
+"visite": 0,
+"rinvio": "mexico-residency/#fees"
+},
+"mexico-residency/income-requirements/": {
+"visite": 0,
+"rinvio": "mexico-residency/"
+},
+"mexico-residency/london/": {
+"visite": 0,
+"rinvio": "mexico-residency/#r-london"
+},
+"mexico-residency/montreal/": {
+"visite": 0,
+"rinvio": "mexico-residency/#r-montreal"
+},
+"mexico-residency/san-diego/": {
+"visite": 0,
+"rinvio": "mexico-residency/#r-san-diego"
+},
+"mexico-residency/washington-dc/": {
+"visite": 0,
+"rinvio": "mexico-residency/#r-washington-dc"
+},
+"moved-to/americans/france/": {
+"visite": 0,
+"rinvio": "moved-to/americans/#r-france"
+},
+"moved-to/americans/uk/": {
+"visite": 0,
+"rinvio": "moved-to/americans/"
+},
+"moved-to/australians/france/": {
+"visite": 0,
+"rinvio": "moved-to/australians/#r-france"
+},
+"moved-to/australians/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/australians/#r-netherlands"
+},
+"moved-to/australians/switzerland/": {
+"visite": 0,
+"rinvio": "moved-to/australians/#r-switzerland"
+},
+"moved-to/australians/uk/": {
+"visite": 0,
+"rinvio": "moved-to/australians/"
+},
+"moved-to/bangladeshis/italy/": {
+"visite": 0,
+"rinvio": "moved-to/bangladeshis/#r-italy"
+},
+"moved-to/bangladeshis/uk/": {
+"visite": 0,
+"rinvio": "moved-to/bangladeshis/"
+},
+"moved-to/brazilians/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/#r-ireland"
+},
+"moved-to/brazilians/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/#r-portugal"
+},
+"moved-to/brazilians/spain/": {
+"visite": 0,
+"rinvio": "moved-to/brazilians/#r-spain"
+},
+"moved-to/british/france/": {
+"visite": 0,
+"rinvio": "moved-to/british/#r-france"
+},
+"moved-to/british/germany/": {
+"visite": 0,
+"rinvio": "moved-to/british/#r-germany"
+},
+"moved-to/british/spain/": {
+"visite": 0,
+"rinvio": "moved-to/british/#r-spain"
+},
+"moved-to/canadians/germany/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/#r-germany"
+},
+"moved-to/canadians/uk/": {
+"visite": 0,
+"rinvio": "moved-to/canadians/"
+},
+"moved-to/chinese/spain/": {
+"visite": 0,
+"rinvio": "moved-to/chinese/#r-spain"
+},
+"moved-to/colombians/": {
+"visite": 0,
+"rinvio": "moved-to/#r-colombians"
+},
+"moved-to/colombians/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/colombians/spain/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/egyptians/italy/": {
+"visite": 0,
+"rinvio": "moved-to/egyptians/#r-italy"
+},
+"moved-to/egyptians/uk/": {
+"visite": 0,
+"rinvio": "moved-to/egyptians/"
+},
+"moved-to/filipinos/hungary/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/#r-hungary"
+},
+"moved-to/filipinos/uk/": {
+"visite": 0,
+"rinvio": "moved-to/filipinos/"
+},
+"moved-to/ghanaians/": {
+"visite": 0,
+"rinvio": "moved-to/#r-ghanaians"
+},
+"moved-to/ghanaians/germany/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/ghanaians/italy/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/ghanaians/uk/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/indians/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/indians/#r-ireland"
+},
+"moved-to/indians/uk/": {
+"visite": 0,
+"rinvio": "moved-to/indians/"
+},
+"moved-to/kenyans/germany/": {
+"visite": 0,
+"rinvio": "moved-to/kenyans/#r-germany"
+},
+"moved-to/kenyans/uk/": {
+"visite": 0,
+"rinvio": "moved-to/kenyans/"
+},
+"moved-to/moroccans/france/": {
+"visite": 0,
+"rinvio": "moved-to/moroccans/#r-france"
+},
+"moved-to/moroccans/italy/": {
+"visite": 0,
+"rinvio": "moved-to/moroccans/#r-italy"
+},
+"moved-to/moroccans/spain/": {
+"visite": 0,
+"rinvio": "moved-to/moroccans/#r-spain"
+},
+"moved-to/nepalis/": {
+"visite": 0,
+"rinvio": "moved-to/#r-nepalis"
+},
+"moved-to/nepalis/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/nepalis/romania/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/nepalis/uk/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/new-zealanders/": {
+"visite": 0,
+"rinvio": "moved-to/#r-new-zealanders"
+},
+"moved-to/new-zealanders/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/new-zealanders/uk/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/nigerians/germany/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/#r-germany"
+},
+"moved-to/nigerians/portugal/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/#r-portugal"
+},
+"moved-to/nigerians/uk/": {
+"visite": 0,
+"rinvio": "moved-to/nigerians/"
+},
+"moved-to/pakistanis/italy/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/#r-italy"
+},
+"moved-to/pakistanis/sweden/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/#r-sweden"
+},
+"moved-to/pakistanis/uk/": {
+"visite": 0,
+"rinvio": "moved-to/pakistanis/"
+},
+"moved-to/south-africans/": {
+"visite": 0,
+"rinvio": "moved-to/#r-south-africans"
+},
+"moved-to/south-africans/ireland/": {
+"visite": 0,
+"rinvio": "moved-to/#ireland"
+},
+"moved-to/south-africans/netherlands/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/south-africans/uk/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/sri-lankans/italy/": {
+"visite": 0,
+"rinvio": "moved-to/sri-lankans/#r-italy"
+},
+"moved-to/sri-lankans/romania/": {
+"visite": 0,
+"rinvio": "moved-to/sri-lankans/#r-romania"
+},
+"moved-to/turkish/": {
+"visite": 0,
+"rinvio": "moved-to/#r-turkish"
+},
+"moved-to/turkish/france/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/turkish/germany/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/turkish/uk/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/vietnamese/": {
+"visite": 0,
+"rinvio": "moved-to/#r-vietnamese"
+},
+"moved-to/vietnamese/germany/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"moved-to/vietnamese/hungary/": {
+"visite": 0,
+"rinvio": "moved-to/"
+},
+"nurses-abroad/ireland/": {
+"visite": 0,
+"rinvio": "nurses-abroad/"
+},
+"nurses-abroad/jamaica/": {
+"visite": 0,
+"rinvio": "nurses-abroad/#r-jamaica"
+},
+"nurses-abroad/nepal/": {
+"visite": 0,
+"rinvio": "nurses-abroad/#r-nepal"
+},
+"nurses-abroad/nmc-registration-cost/": {
+"visite": 0,
+"rinvio": "nurses-abroad/"
+},
+"nurses-abroad/philippines/": {
+"visite": 0,
+"rinvio": "nurses-abroad/#r-philippines"
+},
+"nurses-abroad/south-africa/": {
+"visite": 0,
+"rinvio": "nurses-abroad/#r-south-africa"
+},
+"nurses-abroad/sri-lanka/": {
+"visite": 0,
+"rinvio": "nurses-abroad/#r-sri-lanka"
+},
+"nurses-abroad/zambia/": {
+"visite": 0,
+"rinvio": "nurses-abroad/#r-zambia"
+},
+"nurses-abroad/zimbabwe/": {
+"visite": 0,
+"rinvio": "nurses-abroad/#r-zimbabwe"
+},
+"pt/vistos/visto-cplp-portugal/": {
+"visite": 0,
+"rinvio": "pt/vistos/#r-visto-cplp-portugal"
+},
+"pt/vistos/visto-d7-portugal-para-brasileiros/": {
+"visite": 0,
+"rinvio": "pt/vistos/#r-visto-d7-portugal-para-brasileiros"
+},
+"pt/vistos/visto-d8-nomade-digital-portugal-para-brasileiros/": {
+"visite": 0,
+"rinvio": "pt/vistos/#r-visto-d8-nomade-digital-portugal-para-brasileiros"
+},
+"pt/vistos/visto-de-estudante-espanha-para-brasileiros/": {
+"visite": 0,
+"rinvio": "pt/vistos/#r-visto-de-estudante-espanha-para-brasileiros"
+},
+"pt/vistos/visto-de-estudante-portugal-para-brasileiros/": {
+"visite": 0,
+"rinvio": "pt/vistos/#r-visto-de-estudante-portugal-para-brasileiros"
+},
+"pt/vistos/visto-nao-lucrativo-espanha-para-brasileiros/": {
+"visite": 0,
+"rinvio": "pt/vistos/#r-visto-nao-lucrativo-espanha-para-brasileiros"
+},
+"pt/vistos/visto-nomade-digital-espanha-para-brasileiros/": {
+"visite": 0,
+"rinvio": "pt/vistos/#r-visto-nomade-digital-espanha-para-brasileiros"
+},
+"schengen-visa-from-dubai/switzerland/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-dubai/#r-switzerland"
+},
+"schengen-visa-from-uk/germany/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/#r-germany"
+},
+"schengen-visa-from-uk/portugal/": {
+"visite": 0,
+"rinvio": "schengen-visa-from-uk/#r-portugal"
+},
+"study-in-italy/ersu-catania/": {
+"visite": 0,
+"rinvio": "study-in-italy/#r-ersu-catania"
+},
+"study-in-italy/politecnico-di-milano/": {
+"visite": 0,
+"rinvio": "study-in-italy/#r-politecnico-di-milano"
+},
+"teach-english-abroad/china/": {
+"visite": 0,
+"rinvio": "teach-english-abroad/#r-china"
+},
+"teach-english-abroad/japan/": {
+"visite": 0,
+"rinvio": "teach-english-abroad/#r-japan"
+},
+"teach-english-abroad/spain/": {
+"visite": 0,
+"rinvio": "teach-english-abroad/#r-spain"
+},
+"teach-english-abroad/taiwan/": {
+"visite": 0,
+"rinvio": "teach-english-abroad/#r-taiwan"
+},
+"teach-english-abroad/thailand/": {
+"visite": 0,
+"rinvio": "teach-english-abroad/#r-thailand"
+},
+"thailand-dtv-visa/dtv-vs-ltr-elite-retirement/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/"
+},
+"thailand-dtv-visa/duration-and-extension/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/"
+},
+"thailand-dtv-visa/fee/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/"
+},
+"thailand-dtv-visa/ho-chi-minh-city/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-ho-chi-minh-city"
+},
+"thailand-dtv-visa/hong-kong/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-hong-kong"
+},
+"thailand-dtv-visa/kuala-lumpur/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-kuala-lumpur"
+},
+"thailand-dtv-visa/london/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-london"
+},
+"thailand-dtv-visa/madrid/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-madrid"
+},
+"thailand-dtv-visa/new-delhi/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-new-delhi"
+},
+"thailand-dtv-visa/rome/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-rome"
+},
+"thailand-dtv-visa/soft-power-activities/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/"
+},
+"thailand-dtv-visa/vientiane/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-vientiane"
+},
+"thailand-dtv-visa/warsaw/": {
+"visite": 0,
+"rinvio": "thailand-dtv-visa/#r-warsaw"
+},
+"uk-english-test/brazil/": {
+"visite": 0,
+"rinvio": "uk-english-test/#r-brazil"
+},
+"uk-english-test/china/": {
+"visite": 0,
+"rinvio": "uk-english-test/#r-china"
+},
+"uk-english-test/kuwait/": {
+"visite": 0,
+"rinvio": "uk-english-test/#r-kuwait"
+},
+"uk-english-test/philippines/": {
+"visite": 0,
+"rinvio": "uk-english-test/#r-philippines"
+},
+"uk-english-test/sri-lanka/": {
+"visite": 0,
+"rinvio": "uk-english-test/#r-sri-lanka"
+},
+"uk-graduate-visa/18-months/": {
+"visite": 0,
+"rinvio": "uk-graduate-visa/"
+},
+"uk-graduate-visa/phd/": {
+"visite": 0,
+"rinvio": "uk-graduate-visa/"
+},
+"us-opt/opt-application-deadline-calculator/": {
+"visite": 0,
+"rinvio": "us-opt/"
+},
+"us-opt/opt-fee-proposal/": {
+"visite": 0,
+"rinvio": "us-opt/#r-opt-fee-proposal"
+},
+"us-opt/opt-grace-period/": {
+"visite": 0,
+"rinvio": "us-opt/#r-opt-grace-period"
+},
+"us-opt/opt-unemployment-days/": {
+"visite": 0,
+"rinvio": "us-opt/"
+},
+"us-opt/stem-opt-extension-fee/": {
+"visite": 0,
+"rinvio": "us-opt/"
+},
+"visa-health-insurance/spain-digital-nomad-visa/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/#spain-digital-nomad-visa-r"
+},
+"visa-health-insurance/spain-non-lucrative-visa/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/#spain-non-lucrative-visa-r"
+},
+"visa-health-insurance/spain-student-visa/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/#spain-student-visa-r"
+},
+"visa-health-insurance/thailand-ltr-visa/": {
+"visite": 0,
+"rinvio": "visa-health-insurance/#thailand-ltr-visa-r"
+},
+"visa-refusal-rates/angola/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/angola/"
+},
+"visa-refusal-rates/armenia/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/armenia/"
+},
+"visa-refusal-rates/azerbaijan/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/azerbaijan/"
+},
+"visa-refusal-rates/bahrain/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-bahrain"
+},
+"visa-refusal-rates/bangladesh/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/bangladesh/"
+},
+"visa-refusal-rates/belarus/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-belarus"
+},
+"visa-refusal-rates/belarus/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/"
+},
+"visa-refusal-rates/benin/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-benin"
+},
+"visa-refusal-rates/canada/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/canada/"
+},
+"visa-refusal-rates/cape-verde/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-cape-verde"
+},
+"visa-refusal-rates/cuba/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/cuba/"
+},
+"visa-refusal-rates/cyprus/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-cyprus"
+},
+"visa-refusal-rates/cyprus/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/"
+},
+"visa-refusal-rates/equatorial-guinea/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-equatorial-guinea"
+},
+"visa-refusal-rates/ethiopia/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/ethiopia/"
+},
+"visa-refusal-rates/gabon/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-gabon"
+},
+"visa-refusal-rates/hong-kong/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-hong-kong"
+},
+"visa-refusal-rates/hong-kong/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/"
+},
+"visa-refusal-rates/indonesia/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/indonesia/"
+},
+"visa-refusal-rates/iran/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/iran/"
+},
+"visa-refusal-rates/iraq/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/iraq/"
+},
+"visa-refusal-rates/ireland/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/ireland/"
+},
+"visa-refusal-rates/israel/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/israel/"
+},
+"visa-refusal-rates/madagascar/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-madagascar"
+},
+"visa-refusal-rates/mali/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-mali"
+},
+"visa-refusal-rates/mauritania/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-mauritania"
+},
+"visa-refusal-rates/oman/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-oman"
+},
+"visa-refusal-rates/qatar/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/qatar/"
+},
+"visa-refusal-rates/republic-of-the-congo/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-republic-of-the-congo"
+},
+"visa-refusal-rates/russia/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/russia/"
+},
+"visa-refusal-rates/schengen/belgium/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-belgium"
+},
+"visa-refusal-rates/schengen/croatia/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-croatia"
+},
+"visa-refusal-rates/schengen/czech-republic/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-czech-republic"
+},
+"visa-refusal-rates/schengen/estonia/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-estonia"
+},
+"visa-refusal-rates/schengen/finland/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-finland"
+},
+"visa-refusal-rates/schengen/france/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-france"
+},
+"visa-refusal-rates/schengen/latvia/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-latvia"
+},
+"visa-refusal-rates/schengen/lithuania/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-lithuania"
+},
+"visa-refusal-rates/schengen/norway/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-norway"
+},
+"visa-refusal-rates/schengen/portugal/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-portugal"
+},
+"visa-refusal-rates/schengen/slovakia/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-slovakia"
+},
+"visa-refusal-rates/schengen/sweden/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-schengen-sweden"
+},
+"visa-refusal-rates/singapore/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/singapore/"
+},
+"visa-refusal-rates/south-africa/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/south-africa/"
+},
+"visa-refusal-rates/suriname/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-suriname"
+},
+"visa-refusal-rates/tanzania/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/tanzania/"
+},
+"visa-refusal-rates/thailand/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/thailand/"
+},
+"visa-refusal-rates/togo/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/#r-togo"
+},
+"visa-refusal-rates/united-arab-emirates/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/united-arab-emirates/"
+},
+"visa-refusal-rates/united-kingdom/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/united-kingdom/"
+},
+"visa-refusal-rates/united-states/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/united-states/"
+},
+"visa-refusal-rates/uzbekistan/easiest-schengen-visa/": {
+"visite": 0,
+"rinvio": "visa-refusal-rates/uzbekistan/"
+}
+}
 }
 }

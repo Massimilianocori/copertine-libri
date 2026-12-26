@@ -1582,11 +1582,50 @@ def controllo_sottili_finale():
 # Nessuna pagina noindex resta online, tranne la 404. Una pagina nuova che le vecchie regole (fuori_indice, elenco dello sfoltimento)
 # terrebbero fuori indice ferma la generazione: o è abbastanza buona da stare in indice, o non si pubblica.
 # verifica.py, controllo 44, ricontrolla tutto in modo indipendente.
+# SECONDO SFOLTIMENTO, 26/12/2026 (AdSense: «Low value content»; studio-business/DA-PUBBLICARE.md, voce del 26/12/2026). Stesso elenco
+# congelato, chiave nuova "sfoltimento_2026_12_26" di dati/rimozione.json (scritta una volta da raccolta/rimozione.py --2026-12-26, regole
+# lì); le chiavi del primo giro non cambiano. "tolte": pagina -> {"rinvio": pagina più vicina sopra di lei che resta (indice della sezione per
+# il secondo livello), con l'ancora della riga se l'arrivo ne ha una, "" = home}: pagine in indice con 0 visite da Google e da assistenti di chat dal 1/11 al 25/12, tranne home, primo livello, menu e piè di pagina,
+# pagine sopra una pagina che resta. Per genera.py sono pagine tolte come le altre (TOLTE: non generate, link tolti, 301), più due regole:
+#   - ANCORE_2: la riga dell'indice di sezione che linkava la pagina prende l'id dell'ancora del 301 ("r-<percorso>"), aggiunto in
+#     senza_link_tolti() prima di togliere il link (la riga resta con il testo; non è un cambio di contenuto, come i link tolti);
+#   - un 301 del primo giro che porta a una pagina tolta nel secondo segue la catena fino all'arrivo finale (_arrivo_finale): un salto solo.
+# Una pagina «rientrata» del primo giro tolta nel secondo non è più tra le RIENTRATE attive. verifica.py, controllo 44 (parte «26/12»).
 RIMOZIONE = json.loads((DATI / "rimozione.json").read_text(encoding="utf-8"))
-RINVII = {p: v["rinvio"] for k in ("rimosse", "unite") for p, v in RIMOZIONE[k].items()}   # pagina tolta -> arrivo del 301 (None = 404)
+GIRO_2 = RIMOZIONE.get("sfoltimento_2026_12_26", {"tolte": {}})
+TOLTE_2 = set(GIRO_2["tolte"])
+_RINVII_DATI = {p: v["rinvio"] for k in ("rimosse", "unite") for p, v in RIMOZIONE[k].items()}
+_RINVII_DATI.update({p: v["rinvio"] for p, v in GIRO_2["tolte"].items()})
+
+
+def _arrivo_finale(arrivo):
+    """Arrivo di un 301 dopo aver seguito i 301 delle pagine tolte (un 301 del 5/12 verso una pagina tolta il 26/12)."""
+    visti = set()
+    while arrivo is not None and arrivo.split("#")[0] in _RINVII_DATI:
+        assert arrivo not in visti, arrivo
+        visti.add(arrivo)
+        arrivo = _RINVII_DATI[arrivo.split("#")[0]]
+    return arrivo
+
+
+RINVII = {p: _arrivo_finale(a) for p, a in _RINVII_DATI.items()}   # pagina tolta -> arrivo del 301 (None = 404)
 TOLTE = set(RINVII)
 UNITE = set(RIMOZIONE["unite"])
-RIENTRATE = set(RIMOZIONE["rientrate"])
+RIENTRATE = set(RIMOZIONE["rientrate"]) - TOLTE_2
+# indice di sezione -> {pagina tolta il 26/12: id della riga che la linkava}
+ANCORE_2 = {}
+for _p, _v in GIRO_2["tolte"].items():
+    if "#" in _v["rinvio"]:
+        ANCORE_2.setdefault(_v["rinvio"].split("#")[0], {})[_p] = _v["rinvio"].split("#")[1]
+
+
+def viva(percorso):
+    """26/12/2026: la pagina non è nell'elenco congelato (dati/rimozione.json). Per le frasi che annunciano una pagina («See the …»,
+    «… : how the odds work», «The pages on the fee, …»): se la pagina è tolta la frase esce o perde la voce, invece di restare come testo
+    senza link (senza_link_tolti toglie i link ma non sa riscrivere la frase). Conteggi e griglie degli indici contano solo le pagine vive."""
+    return percorso not in TOLTE
+
+
 NON_GENERATE = set()   # pagine dell'elenco che il generatore ha provato a scrivere (controllo: tutte quelle dell'elenco, a fine generazione)
 IMPRONTE_ALT = {}      # percorso -> impronte della stessa pagina prima di modifiche che non sono contenuto (link tolti, formato)
 FILE_RINVII = "_redirects"
@@ -1613,6 +1652,11 @@ def _arrivo_link(percorso, href):
 
 
 _SENZA_MX = sorted(p.split("/")[1] for p in TOLTE if p.startswith("mexico-residency/"))
+# 26/12/2026: solo i consolati (le pagine tolte di mexico-residency/ comprendono anche pagine per tema, come fees/), e lo stesso elenco per
+# gli enti del calcolatore ISEE di Study in Italy (il JS scrive il nome senza link per gli enti senza più la loro pagina)
+_SENZA_MX = [x for x in _SENZA_MX if x in {c["id"] for c in json.loads((DATI / "mexico.json").read_text(encoding="utf-8"))["consolati"]}]
+_SENZA_IT = sorted(p.split("/")[1] for p in TOLTE if p.startswith("study-in-italy/")
+                   and p.split("/")[1] in {e["id"] for e in json.loads((DATI / "studio_italia.json").read_text(encoding="utf-8"))["enti"]})
 
 
 def senza_link_tolti(testo, percorso):
@@ -1621,6 +1665,8 @@ def senza_link_tolti(testo, percorso):
     separati da « · »: esce con il suo separatore; <li> o <p> fatto solo del link: esce; link «di rimando» dopo una frase finita
     (… . <a>Year by year</a>.): esce; negli altri casi (tabelle, frasi, elenchi con testo) resta il testo senza link."""
     tolto = lambda m: _arrivo_link(percorso, m.group(1)) in TOLTE   # noqa: E731
+    if percorso in ANCORE_2:
+        testo = _con_ancore_righe(testo, percorso)
     # dati dei calcolatori (H-1B: "pagine": {area: percorso della pagina statica}): le voci verso pagine tolte escono dalla mappa
     testo = _RE_VOCE_JSON.sub(lambda m: "" if m.group(1) in TOLTE else m.group(0), testo)
     testo = _RE_VOCE_JSON_ULTIMA.sub(lambda m: m.group(2) if m.group(1) in TOLTE else m.group(0), testo) if '":"' in testo else testo
@@ -1628,6 +1674,8 @@ def senza_link_tolti(testo, percorso):
     # (il JS ne scrive solo il nome). Aggiunto qui e non in K_MX perché non è un cambio di contenuto (IMPRONTE_ALT, date_lastmod).
     if " data-mx " in testo and _SENZA_MX:
         testo = testo.replace(" data-k='{\"cons\":[", " data-k='{\"senza\":" + json.dumps(_SENZA_MX, separators=(",", ":")) + ",\"cons\":[", 1)
+    if " data-isee " in testo and _SENZA_IT:   # 26/12/2026: stesso meccanismo per gli enti di Study in Italy
+        testo = testo.replace(" data-k='{\"enti\":[", " data-k='{\"senza\":" + json.dumps(_SENZA_IT, separators=(",", ":")) + ",\"enti\":[", 1)
     if not any(tolto(m) for m in _RE_A.finditer(testo)):
         return _senza_briciole_ld(testo)
     A = r'<a\b[^>]*?\bhref="([^"]*)"[^>]*>((?:(?!</a>).)*)</a>'
@@ -1645,6 +1693,7 @@ def senza_link_tolti(testo, percorso):
     t = sub(r"<li>" + A + r"</li>", lambda m: "", t)
     t = sub(r"<p(?: class=\"[^\"]*\")?>" + A + r"</p>\n?", lambda m: "", t)
     t = sub(r"(?<=[.?!\"”)]) " + A + r"\.(?=\s*</)", lambda m: "", t)                       # «… (IRCC). <a>Year by year</a>.</p>»
+    t = sub(r"(?<=[.?!\"”)]) " + A + r"(?=\s*</)", lambda m: "", t)                          # 26/12: «… Not in force. <a>Details</a></td>»
     t = sub(r"(?<=</q>) " + A + r"(?=</td>)", lambda m: "", t)
     t = sub(A, lambda m: m.group(2), t)                                                      # tutto il resto: testo senza link
     t = re.sub(r"<(ul|ol)(?: class=\"[^\"]*\")?></\1>\n?", "", t)
@@ -1653,6 +1702,29 @@ def senza_link_tolti(testo, percorso):
     t = re.sub(r'<div class="griglia"[^>]*></div>\n?', "", t)                                # griglia rimasta senza schede
     t = re.sub(r"<h([23])[^>]*>(?:(?!</h\1>).)*</h\1>\s*(?=<h2\b|(?:</div>\s*)*</main>)", "", t, flags=re.S)   # titolo rimasto senza niente sotto
     return _senza_briciole_ld(t)
+
+
+def _con_ancore_righe(testo, percorso):
+    """26/12/2026 (ANCORE_2): nell'indice di sezione la prima riga di tabella che linka una pagina tolta il 26/12 prende l'id dell'ancora
+    del suo 301 (se la riga ha già un id deve essere quello). Se nessuna riga la linka, l'id deve esserci già nella pagina (es. #fees)."""
+    righe = list(re.finditer(r"<tr\b[^>]*>.*?</tr>", testo, flags=re.S))
+    nuovi = {}
+    for p, ancora in sorted(ANCORE_2[percorso].items()):
+        r = next((m for m in righe if p in {_arrivo_link(percorso, h) for h in re.findall(r'href="([^"]*)"', m.group(0))}), None)
+        if r is None:
+            if f'id="{ancora}"' not in testo:
+                raise SystemExit(f"rimozione 26/12: {percorso} non ha né una riga che linka {p} né l'id {ancora}")
+            continue
+        g = re.match(r'<tr id="([^"]+)"', r.group(0))
+        if g and g.group(1) != ancora or nuovi.get(r.start(), ancora) != ancora:
+            raise SystemExit(f"rimozione 26/12: {percorso}: la riga che linka {p} ha l'id {g.group(1) if g else nuovi[r.start()]}, non {ancora}")
+        if not g:
+            if f'id="{ancora}"' in testo:
+                raise SystemExit(f"rimozione 26/12: {percorso}: id {ancora} già usato")
+            nuovi[r.start()] = ancora
+    for i in sorted(nuovi, reverse=True):
+        testo = testo[:i] + f'<tr id="{nuovi[i]}"' + testo[i + 3:]
+    return testo
 
 
 def _senza_briciole_ld(testo):
@@ -1970,6 +2042,8 @@ def scrivi_stessa_naz():
     """Riempie i segnaposto delle pagine Paese dei rifiuti. Ritorna il numero di righe con almeno un link."""
     n = 0
     for percorso, p in sorted(PAGINE_NAZ.items()):
+        if percorso in TOLTE:   # 26/12/2026: pagina Paese tolta (secondo sfoltimento)
+            continue
         f = SITO / percorso / "index.html"
         t = f.read_text(encoding="utf-8")
         if t.count(SEGNA_NAZ) != 1:
@@ -2556,7 +2630,7 @@ def pagina_confronto_nomadi():
 <h2>Not covered yet</h2>
 <p>We publish a visa only when we can read the complete rule on an official page or in the official gazette. Not covered on the date we checked, because the official source was not readable or was incomplete: Greece (digital nomad visa, financially independent person), Cyprus, Malta (Nomad Residence Permit), Estonia, Czechia, Romania, Latvia, Iceland, Costa Rica, Brazil, Panama, Colombia and the United Arab Emirates. See <a href="{rel}how-it-works/">How it works</a>.</p>
 <p>{ico("passport")} <strong>Mexico:</strong> the temporary resident visa asks for a net income above {intero(GIORNI_MX["tr"][0])} days of UMA ({mxn(pesos_uma(GIORNI_MX["tr"][0]))} a month in {ANNO}), and each consulate publishes it in its own currency. See <a href="{rel}{SEZ_MX}">Mexico residency: fees and income requirements by consulate</a>.</p>
-<p>{ico("passport")} <strong>Thailand (DTV):</strong> the Destination Thailand Visa asks for savings (usually 500,000 baht in the bank, see <a href="{rel}{SEZ_DTV}proof-of-funds/">DTV proof of funds</a>), not a monthly income, and each Thai embassy sets its own fee and residence rule. See <a href="{rel}{SEZ_DTV}">Thailand DTV visa by embassy: fees and who can apply where</a>, <a href="{rel}{SEZ_DTV}requirements/">DTV requirements</a> and <a href="{rel}{SEZ_DTV}dtv-vs-ltr-elite-retirement/">DTV compared with the LTR and other long-stay visas</a>.</p>{box_wise("digital-nomad-visa-income-requirements/")}"""
+<p>{ico("passport")} <strong>Thailand (DTV):</strong> the Destination Thailand Visa asks for savings (usually 500,000 baht in the bank, see <a href="{rel}{SEZ_DTV}proof-of-funds/">DTV proof of funds</a>), not a monthly income, and each Thai embassy sets its own fee and residence rule. See {elenco_e(x for p, x in ((SEZ_DTV, f'<a href="{rel}{SEZ_DTV}">Thailand DTV visa by embassy: fees and who can apply where</a>'), (f"{SEZ_DTV}requirements/", f'<a href="{rel}{SEZ_DTV}requirements/">DTV requirements</a>'), (f"{SEZ_DTV}dtv-vs-ltr-elite-retirement/", f'<a href="{rel}{SEZ_DTV}dtv-vs-ltr-elite-retirement/">DTV compared with the LTR and other long-stay visas</a>')) if viva(p))}.</p>{box_wise("digital-nomad-visa-income-requirements/")}"""
     # 13/11/2026 (giro dei titoli): "digital nomad visa countries" 1.900 us; "...income requirements" non misurabile
     pagina("digital-nomad-visa-income-requirements/", f"Digital Nomad Visa Countries {anno_nomadi()}: Income Required by Country",
            f"Digital nomad visa countries {anno_nomadi()}: the income Spain, Portugal, Croatia, Hungary and Italy require for singles, couples and families of 4, with official sources.",
@@ -2659,7 +2733,7 @@ def pagina_come_funziona():
 <h2>Not covered yet</h2>
 <p>Greece (digital nomad visa and financially independent person visa), Cyprus, Malta, Estonia, Czechia, Romania, Latvia, Iceland, Costa Rica, Brazil, Panama, Colombia and the United Arab Emirates: the official page could not be read by our checks or gave conflicting figures. Colombia's rule is in Colombian pesos, a currency the ECB does not publish. Thailand's DTV has no income threshold (it asks for savings) and its fee and residence rule change from embassy to embassy: see <a href="{rel}{SEZ_DTV}">Thailand DTV visa by embassy</a>. Mexico's amount depends on the consulate: see <a href="{rel}{SEZ_MX}">Mexico residency by consulate</a>.</p>
 <h2>9. Thailand DTV visa and Ireland's PPS numbers</h2>
-<p>The <a href="{rel}{SEZ_DTV}">Thailand DTV visa</a> pages quote the official DTV pages of the Thai embassies and consulates. A script reads each page again and checks that every fee and rule we show is still written there; if a page changes, nothing is updated until we read it again. The pages on the <a href="{rel}{SEZ_DTV}fee/">fee</a>, <a href="{rel}{SEZ_DTV}requirements/">requirements</a>, <a href="{rel}{SEZ_DTV}duration-and-extension/">duration</a>, <a href="{rel}{SEZ_DTV}soft-power-activities/">soft power activities</a>, <a href="{rel}{SEZ_DTV}proof-of-funds/">proof of funds</a> and the <a href="{rel}{SEZ_DTV}dtv-vs-ltr-elite-retirement/">comparison with other visas</a> work the same way, with the pages of the Thailand Board of Investment (LTR) and of Thailand Privilege; their questions come from searches people actually type (Google suggestions in eight countries). The Ireland pages in <a href="{rel}{SEZ_TR}">Who moved where</a> use the monthly PPS number files of Ireland's Department of Social Protection (CC BY 4.0); a script checks that the months add up to the yearly totals.</p>
+<p>The <a href="{rel}{SEZ_DTV}">Thailand DTV visa</a> pages quote the official DTV pages of the Thai embassies and consulates. A script reads each page again and checks that every fee and rule we show is still written there; if a page changes, nothing is updated until we read it again. The pages on the {elenco_e(f'{pre}<a href="{rel}{SEZ_DTV}{q}">{x}</a>' for q, pre, x in (("fee/", "", "fee"), ("requirements/", "", "requirements"), ("duration-and-extension/", "", "duration"), ("soft-power-activities/", "", "soft power activities"), ("proof-of-funds/", "", "proof of funds"), ("dtv-vs-ltr-elite-retirement/", "the ", "comparison with other visas")) if viva(SEZ_DTV + q))} work the same way{", with the pages of the Thailand Board of Investment (LTR) and of Thailand Privilege" if viva(f"{SEZ_DTV}dtv-vs-ltr-elite-retirement/") else ""}; their questions come from searches people actually type (Google suggestions in eight countries). The Ireland {"pages" if any(viva(f"{SEZ_TR}{NAZ_TR[c][0]}/ireland/") for c in NAZ_TR if "ireland" in COPPIE_TR[c]) else "figures"} in <a href="{rel}{SEZ_TR}">Who moved where</a> use the monthly PPS number files of Ireland's Department of Social Protection (CC BY 4.0); a script checks that the months add up to the yearly totals.</p>
 <h2>10. US OPT and the UK Graduate visa</h2>
 <p>The <a href="{rel}{SEZ_OPT}">US OPT and STEM OPT</a> pages use the USCIS fee schedule (Form G-1055), the USCIS pages on Form I-765, OPT and STEM OPT, the SEVP help pages and the Federal Register; the <a href="{rel}{SEZ_GRAD}">UK Graduate visa</a> pages use GOV.UK, the Immigration Rules (Appendix Graduate), the Statement of Changes HC 1333 and the Home Office fees table. A script reads every page again and checks that each figure we show is still written there; if a page changes, nothing is updated until we read it again. Proposals and rules stopped by a court are labelled as such. The date calculators run in your browser.</p>
 <h2>11. Mexico residency</h2>
@@ -2901,7 +2975,7 @@ def confronto_punti(t1, t0):
 
 
 def scrivi_date_esperimento(date_):
-    for perc in sorted({f"{SEZ}{slug}/" for slug in TRATTATE} | set(PAGINE_FMT)):
+    for perc in sorted(({f"{SEZ}{slug}/" for slug in TRATTATE} | set(PAGINE_FMT)) - TOLTE_2):   # 26/12/2026: le pagine tolte non ci sono
         f = SITO / perc / "index.html"
         if perc not in date_ or not f.exists():
             raise SystemExit(f"esperimento: pagina trattata {perc} non generata")
@@ -3457,7 +3531,7 @@ def pagina_rif_paese(p):
     dest = [x for x, r in (("Australia", au_r), ("New Zealand", nz_r), ("Canada", ca_r)) if r]
     rank_paesi = sorted(PAESI_RIF, key=lambda x: tasso(PER_PAESE[A1][x]))
     pos = rank_paesi.index(p) + 1
-    facile = p in PAESI_FACILE
+    facile = p in PAESI_FACILE and viva(f"{SEZ}{slug}/easiest-schengen-visa/")   # 26/12: senza la pagina, niente frasi che la annunciano
     link_facile = 'easiest-schengen-visa/' if facile else ""
     if basso:
         sb, vb = basso[0]
@@ -3580,7 +3654,8 @@ def pagina_rif_paese(p):
                  if slug in EX_CONTROLLO else None)
         pagina(f"{SEZ}{slug}/", titolo, descr, corpo, ordina=True, briciole=[("Visa refusal rates", SEZ), (nome, f"{SEZ}{slug}/")],
                jsonld_extra=ld_e, css_extra=CSS_ESP, pezzi_fmt=pezzi)
-        scrivi_csv(p, slug)
+        if f"{SEZ}{slug}/" not in TOLTE:   # 26/12/2026: pagina tolta (secondo sfoltimento), niente data.csv
+            scrivi_csv(p, slug)
     else:
         # formato esteso (V2) solo sui Paesi esclusi dall'esperimento; le 36 pagine di controllo restano senza (cit=None)
         cit = (dict(gruppo="escluso", dati=f"European Commission, {A1}", righe=righe_cifre(p, nome), fonte=fonte_cifre(t0 is not None, csv=False))
@@ -3593,6 +3668,7 @@ def pagina_rif_paese(p):
 # almeno SOGLIA_CLASSIFICA domande nell'anno più recente, così "5 più bassi" e "3 più alti" non si sovrappongono e la classifica ha senso.
 SOGLIA_FACILE = 8
 PAESI_FACILE = [p for p in PAESI_RIF if classifica(raggruppa(A1, 0, lambda r, p=p: r[1] == p))[1] >= SOGLIA_FACILE]
+FACILE_VIVI = [p for p in PAESI_FACILE if viva(f"{SEZ}{SLUG_RIF[p]}/easiest-schengen-visa/")]   # 26/12/2026: quelle ancora online
 
 
 def pagina_rif_facile(p):
@@ -4009,7 +4085,8 @@ def pagina_rif_panoramica():
         v0 = PER_PAESE[A0].get(p)
         righe_p.append(f'<tr><td><a href="{SLUG_RIF[p]}/">{escape(nome_paese(p))}</a></td>{cella_tasso(tasso(v))}{cella_tasso(tasso(v0) if v0 else None)}'
                        f'<td class="n" data-v="{v[0]}">{intero(v[0])}</td><td class="n" data-v="{v[3]}">{intero(v[3])}</td></tr>')
-    opzioni = "".join(f'<option value="{SLUG_RIF[p]}/">{escape(nome_paese(p))}</option>' for p in sorted(PAESI_RIF, key=nome_paese))
+    vivi_rif = [p for p in PAESI_RIF if viva(f"{SEZ}{SLUG_RIF[p]}/")]   # 26/12/2026: il menu porta solo alle pagine online
+    opzioni = "".join(f'<option value="{SLUG_RIF[p]}/">{escape(nome_paese(p))}</option>' for p in sorted(vivi_rif, key=nome_paese))
     uk_top = []
     for n in sorted(UKN, key=lambda n: -sum(uk_somma(n, ["Visitor"], T1)[:2]))[:12]:
         v = uk_somma(n, ["Visitor"], T1)
@@ -4023,7 +4100,7 @@ def pagina_rif_panoramica():
 <p class="trust"><span>{ico("shield")}Official files · downloaded {data_lunga(F_UE[A1]["scaricato_il"])}</span><span>{ico("calendar")}Schengen {A1} · UK to {trimestre_testo(TRIM[-1])}</span></p></section>
 <section class="card cerca"><form class="vai" action="#" onsubmit="return false"><label for="vai-paese"><span class="lt">{ico("globe")}Where do you apply from?</span></label>
 <div class="vai-r"><select id="vai-paese" data-vai><option value="">Choose a country…</option>{opzioni}</select></div></form>
-<p class="small" style="margin:8px 0 0">{len(PAESI_RIF)} countries with at least {intero(SOGLIA_PAGINA)} Schengen visa applications in {A1}. Each page shows the rate for every Schengen country and consulate, the easiest and hardest countries, and the UK refusal rate (visitor, study and work visas) where available.</p></section>
+<p class="small" style="margin:8px 0 0">{f"{len(vivi_rif)} of the " if len(vivi_rif) < len(PAESI_RIF) else ""}{len(PAESI_RIF)} countries with at least {intero(SOGLIA_PAGINA)} Schengen visa applications in {A1}{" have a page" if len(vivi_rif) < len(PAESI_RIF) else ""}. Each page shows the rate for every Schengen country and consulate, the easiest and hardest countries, and the UK refusal rate (visitor, study and work visas) where available.</p></section>
 </div></div>"""
     corpo = f"""<section class="card summary" aria-label="Summary" style="margin-top:22px">
 <div class="s-top">{ico("passport")}<span>Schengen short-stay visas</span><span>{A1}</span></div>
@@ -4045,11 +4122,11 @@ def pagina_rif_panoramica():
 <div class="tab compatta"><table class="ord" id="t-paesi"><thead><tr>{th_ord("Applied in", False, "ascending")}{th_ord(f"Rate {A1}", primo="ascending")}{th_ord(f"{A0}", primo="ascending")}{th_ord("Applications")}{th_ord("Not issued")}</tr></thead><tbody>{"".join(righe_p)}</tbody></table></div>
 {fonte_ue_p(A1, A0)}
 <h2>Easiest Schengen visa, by country where you apply ({A1})</h2>
-<p class="lead">"Which Schengen country has the lowest rejection rate for applicants from my country?" For the {len(PAESI_FACILE)} countries where at least {SOGLIA_FACILE} Schengen countries decided {intero(SOGLIA_CLASSIFICA)}+ applications, a page ranks every country and consulate from the lowest not-issued rate. Rates describe past decisions, not your chances.</p>
-<div class="griglia">{''.join(f'<a href="{SLUG_RIF[x]}/easiest-schengen-visa/"><span class="ic">{ico("passport")}</span><span>Easiest Schengen visa from {escape(art(nome_paese(x)))}<small>lowest rate: {escape(classifica(raggruppa(A1, 0, lambda r, x=x: r[1] == x))[0][0][0])}</small></span></a>' for x in PAESI_FACILE[:12])}</div>
-<p class="small">The other {len(PAESI_FACILE) - 12} rankings are linked from each country page.</p>
+<p class="lead">"Which Schengen country has the lowest rejection rate for applicants from my country?" For {f"{len(FACILE_VIVI)} of the {len(PAESI_FACILE)}" if len(FACILE_VIVI) < len(PAESI_FACILE) else f"the {len(PAESI_FACILE)}"} countries where at least {SOGLIA_FACILE} Schengen countries decided {intero(SOGLIA_CLASSIFICA)}+ applications, a page ranks every country and consulate from the lowest not-issued rate. Rates describe past decisions, not your chances.</p>
+<div class="griglia">{''.join(f'<a href="{SLUG_RIF[x]}/easiest-schengen-visa/"><span class="ic">{ico("passport")}</span><span>Easiest Schengen visa from {escape(art(nome_paese(x)))}<small>lowest rate: {escape(classifica(raggruppa(A1, 0, lambda r, x=x: r[1] == x))[0][0][0])}</small></span></a>' for x in FACILE_VIVI[:12])}</div>
+{f'<p class="small">The other {len(FACILE_VIVI) - 12} rankings are linked from each country page.</p>' if len(FACILE_VIVI) > 12 else ""}
 <h2 id="multiple-entry">Multiple-entry Schengen visas ({A1})</h2>
-<p class="lead">In {A1}, {pct(quota_mev(MEV_TOT[A1]))} of the {intero(MEV_TOT[A1][0])} uniform visas issued were multiple-entry visas ({pct(quota_mev(MEV_TOT[A0]))} in {A0}). Which Schengen countries issue them most often, and the share in each country where people apply: <a href="multiple-entry-schengen-visa/">multiple-entry Schengen visas by country ({A1})</a>. The file does not say how long the visas were valid for.</p>
+<p>In {A1}, {pct(quota_mev(MEV_TOT[A1]))} of the {intero(MEV_TOT[A1][0])} uniform visas issued were multiple-entry visas ({pct(quota_mev(MEV_TOT[A0]))} in {A0}). Which Schengen countries issue them most often, and the share in each country where people apply: <a href="multiple-entry-schengen-visa/">multiple-entry Schengen visas by country ({A1})</a>. The file does not say how long the visas were valid for.</p>
 <h2 id="residents">Living in the UK or the UAE?</h2>
 <p class="lead">Rates at the Schengen consulates where you live, with the fee in pounds or dirhams, the insurance and the money to show for each country: <a href="{rel}{RES["UNITED KINGDOM"]["sez"]}">Schengen visa from the UK</a> ({pct(tasso(tot_sr("UNITED KINGDOM")))} not issued in {A1}) · <a href="{rel}{RES["UNITED ARAB EMIRATES"]["sez"]}">Schengen visa from Dubai and the UAE</a> ({pct(tasso(tot_sr("UNITED ARAB EMIRATES")))}).</p>
 {fonte_ue_p(A1, A0)}
@@ -4911,7 +4988,8 @@ def pagina_rif_au():
                         f'<tbody>{"".join(righe_t)}</tbody></table></div>{fonte_au_tur_p()}')
     mesi = au_mesi(None)
     opzioni = "".join(f'<option value="{rel}{SEZ}{SLUG_RIF[chiave_altri(n)]}/#australia">{escape(nome_altri(n))}</option>'
-                      for n in sorted(AU_OK, key=nome_altri) if chiave_altri(n) in SLUG_RIF and chiave_altri(n) not in ("AUSTRALIA",))
+                      for n in sorted(AU_OK, key=nome_altri) if chiave_altri(n) in SLUG_RIF and chiave_altri(n) not in ("AUSTRALIA",)
+                      and viva(f"{SEZ}{SLUG_RIF[chiave_altri(n)]}/"))   # 26/12/2026: il menu porta solo alle pagine online
     alto = sorted(AU_OK, key=lambda n: -rapporto(au_v(n, AU_A1, PO)))[:3]
     basso = sorted(AU_OK, key=lambda n: rapporto(au_v(n, AU_A1, PO)))[:3]
     corpo = f"""<section class="hero">{h1_diviso(f"Australia visa refusal rate by nationality: student visas {AU_A1}, and visitor visas")}
@@ -4994,7 +5072,8 @@ def pagina_rif_nz():
         righe_a.append(f'<tr><td>{escape(et)}</td>{celle}</tr>')
     testa = "".join(f'{th_ord(f"{et} declined", primo="ascending")}{th_ord("Decisions")}' for _, et, _ in NZ_TIPI)
     opzioni = "".join(f'<option value="{rel}{SEZ}{SLUG_RIF[chiave_altri(n)]}/#new-zealand">{escape(nome_altri(n))}</option>'
-                      for n in sorted(NZ_OK, key=nome_altri) if chiave_altri(n) in SLUG_RIF)
+                      for n in sorted(NZ_OK, key=nome_altri) if chiave_altri(n) in SLUG_RIF
+                      and viva(f"{SEZ}{SLUG_RIF[chiave_altri(n)]}/"))   # 26/12/2026: il menu porta solo alle pagine online
     vis = [n for n in NZ_OK if sum(nz_v(n, "visitor", NZ_A1)) >= SOGLIA_ALTRI]
     alto = sorted(vis, key=lambda n: -rapporto(nz_v(n, "visitor", NZ_A1)))[:3]
     corpo = f"""<section class="hero">{h1_diviso(f"New Zealand visa decline rate by nationality {NZ_A1}: visitor, student and work visas")}
@@ -5062,7 +5141,8 @@ def pagina_rif_ca():
     apy, esy, qy = ca_quota("Total", CA_YTD) if CA_YTD else (0, 0, None)
     sp_t, trv_t = ca_somma("sp_processed", "Total", CA_A1)[0], ca_somma("trv_approved", "Total", CA_A1)[0]
     opzioni = "".join(f'<option value="{rel}{SEZ}{SLUG_RIF[chiave_altri(n)]}/#canada">{escape(nome_altri(n))}</option>'
-                      for n in sorted(CA_OK, key=nome_altri) if chiave_altri(n) in SLUG_RIF and chiave_altri(n) != "CANADA")
+                      for n in sorted(CA_OK, key=nome_altri) if chiave_altri(n) in SLUG_RIF and chiave_altri(n) != "CANADA"
+                      and viva(f"{SEZ}{SLUG_RIF[chiave_altri(n)]}/"))   # 26/12/2026: il menu porta solo alle pagine online
     basso = sorted(CA_OK, key=lambda n: ca_quota(n, CA_A1)[2])[:3]
     corpo = f"""<section class="hero">{h1_diviso(f"Canada visa approval rate by country {CA_A1}: temporary resident applications (IRCC data)")}
 <p class="lead">How many temporary resident applications from each country Canada approved, from IRCC's official monthly files: visitor visas, study permits and work permits together, with the number of study permit applications processed and visitor visas approved. Why there is no study permit or visitor visa refusal rate is explained below.</p></section>
@@ -6057,8 +6137,8 @@ def pagina_tr_naz(c):
     if uk:
         fuori.append(("uk", "United Kingdom", f"{intero(sum(uk['anni'][Y1]))} work, study and family visas granted in {Y1}", f"{variazione(sum(uk['anni'][Y1]), sum(uk['anni'][Y0]))} on {Y0} · Home Office"))
     schede_fuori = "".join(
-        (f'<a href="{d}/">' if d in COPPIE_TR[c] else '<div class="no-link">') + f'<span class="ic f">{bandiera(n)}</span><span>{escape(n)}<small>{escape(m)}<br>{escape(v)}</small></span>'
-        + ('</a>' if d in COPPIE_TR[c] else '</div>') for d, n, m, v in fuori)
+        (f'<a href="{d}/">' if d in COPPIE_TR[c] and viva(f"{SEZ_TR}{NAZ_TR[c][0]}/{d}/") else '<div class="no-link">') + f'<span class="ic f">{bandiera(n)}</span><span>{escape(n)}<small>{escape(m)}<br>{escape(v)}</small></span>'
+        + ('</a>' if d in COPPIE_TR[c] and viva(f"{SEZ_TR}{NAZ_TR[c][0]}/{d}/") else '</div>') for d, n, m, v in fuori)   # 26/12: pagina tolta -> scheda senza link
     frase_fuori = []
     if ca:
         frase_fuori.append(f"{intero(ca['anni'][Y1])} {cit} became permanent residents of Canada (IRCC)")
@@ -6079,20 +6159,20 @@ def pagina_tr_naz(c):
     for g in top[:2]:
         domande.append((f"How many {parola} moved to {art(NOMI_GEO[g])} in {Y1}?",
                         f'{intero(riga_eu(c, g, Y1)[0])} {cit} received a first residence permit in {art(NOMI_GEO[g])} in {Y1}. '
-                        + (f'<a href="{slug_g[g]}/">Details by reason and year</a>.' if slug_g[g] in COPPIE_TR[c] else "")))
+                        + (f'<a href="{slug_g[g]}/">Details by reason and year</a>.' if slug_g[g] in COPPIE_TR[c] and viva(f"{percorso}{slug_g[g]}/") else "")))
     if ca:
         domande.append((f"How many {parola} moved to Canada in {Y1}?",
                         f"{intero(ca['anni'][Y1])} {cit} became permanent residents of Canada in {Y1} (IRCC). "
-                        + ('<a href="canada/">Year by year</a>.' if "canada" in COPPIE_TR[c] else "")))
+                        + ('<a href="canada/">Year by year</a>.' if "canada" in COPPIE_TR[c] and viva(f"{percorso}canada/") else "")))
     if uk:
         domande.append((f"How many {parola} moved to the UK in {Y1}?",
                         f"The UK granted {intero(sum(uk['anni'][Y1]))} work, study and family visas to {cit} in {Y1} (Home Office). "
-                        + ('<a href="uk/">By type and year</a>.' if "uk" in COPPIE_TR[c] else "")))
+                        + ('<a href="uk/">By type and year</a>.' if "uk" in COPPIE_TR[c] and viva(f"{percorso}uk/") else "")))
     if c in PPS_NAZ and PPS_YTD:
         domande.append((f"How many {parola} moved to Ireland in {PPS_YTD}?",
                         f"Ireland allocated {intero(pps_periodo(c, PPS_YTD))} PPS numbers to {cit} from {periodo_pps().replace('–', ' to ')} {PPS_YTD} "
                         f"(Department of Social Protection); PPS numbers allocated are not the same as people who moved. "
-                        + ('<a href="ireland/">Month by month</a>.' if "ireland" in COPPIE_TR[c] else "")))
+                        + ('<a href="ireland/">Month by month</a>.' if "ireland" in COPPIE_TR[c] and viva(f"{percorso}ireland/") else "")))
     domande.append((f"Is this the number of {X} living in Europe?",
                     f"No. These are new permits issued in {Y1}. {X} who have lived in Europe for years, renewed their permits or hold an EU passport are not counted."))
     nota_uk = (f'<p class="small">British citizens were EU citizens until the end of 2020 and did not need residence permits, so the series starts in {PRIMO_ANNO_UK}; '
@@ -6111,7 +6191,7 @@ def pagina_tr_naz(c):
 {AD}
 {blocco_pps_hub(c)}
 <h2>How many {escape(X)} moved to each EU country in {Y1}</h2>
-<p class="small">First residence permits issued to {escape(cit)}, by EU country, from the most. Tap a column heading to sort. Countries with at least {intero(SOGLIA_TR)} permits in {Y1} have their own page.</p>
+<p class="small">First residence permits issued to {escape(cit)}, by EU country, from the most. Tap a column heading to sort. {f"Countries with at least {intero(SOGLIA_TR)} permits in {Y1} have their own page." if all(viva(f"{percorso}{d}/") for d in COPPIE_TR[c]) else "Countries with a link have their own page." if any(viva(f"{percorso}{d}/") for d in COPPIE_TR[c] if d not in ("canada", "uk")) else ""}</p>
 <div class="tab compatta"><table class="ord larga" id="t-tr"><caption class="sr">First residence permits issued to {escape(cit)} by EU country, {Y1} and {Y0}, with reasons for {Y1}</caption><thead><tr>{th_ord("Country", False, "ascending")}{th_ord(Y1)}{th_ord(Y0)}{th_ord("Change")}{th_ord("Family")}{th_ord("Education")}{th_ord("Work")}{th_ord("Other")}</tr></thead><tbody>{righe_ue}</tbody></table></div>
 {fonte_breve_tr("es")}
 {f'<p class="small">{" ".join(note)}</p>' if note else ''}
@@ -6159,7 +6239,9 @@ def pagina_tr_indice():
                      f'{cella_n(ca["anni"][Y1] if ca else None)}{cella_n(sum(uk["anni"][Y1]) if uk else None)}{cella_n(pps_anno(c, PPS_PIENO))}</tr>')
     us = riga_eu("US", "EU27_2020", Y1)[0], riga_eu("US", "EU27_2020", Y0)[0]
     uk_ = riga_eu("UK", "EU27_2020", Y1)[0]
-    n_coppie = sum(len(v) for v in COPPIE_TR.values())
+    n_coppie = sum(1 for c, v in COPPIE_TR.items() for d in v if viva(f"{SEZ_TR}{NAZ_TR[c][0]}/{d}/"))   # 26/12/2026: solo le pagine online
+    schede_irl = "".join(f'<a href="{NAZ_TR[c][0]}/ireland/"><span class="ic">{ico("passport")}</span><span>{escape(NAZ_TR[c][1])} in Ireland<small>{intero(pps_periodo(c, PPS_YTD) if PPS_YTD else pps_anno(c, PPS_PIENO))} PPS numbers, {periodo_pps() + " " + PPS_YTD if PPS_YTD else PPS_PIENO}</small></span></a>' for c in sorted(PPS_OK, key=lambda x: -(pps_anno(x, PPS_PIENO) or 0)) if "ireland" in COPPIE_TR[c] and viva(f"{SEZ_TR}{NAZ_TR[c][0]}/ireland/"))   # 26/12/2026: solo le pagine online; nessuna -> niente sezione
+    SEZ_IRL_TR = ('<h2 id="ireland">Ireland: PPS numbers by nationality, month by month</h2>\n' + f'''<p class="lead">Ireland's Department of Social Protection publishes every month how many PPS numbers it allocated to each nationality (data to {mese_testo(PPS_ULTIMO)}, page updated on {data_lunga(F_PPS["pagina"]["aggiornata"])}). These are the most recent official monthly figures by nationality, but PPS numbers allocated are not the same as people who moved to Ireland.</p>''' + f'\n<div class="griglia">{schede_irl}</div>')
     schede = "".join(f'<a href="{NAZ_TR[c][0]}/"><span class="ic">{ico("passport")}</span><span>How many {escape(NAZ_TR[c][1])} moved to Europe<small>{intero(riga_eu(c, "EU27_2020", Y1)[0])} first permits in {Y1}</small></span></a>' for c in NAZ_TR)
     corpo = f"""<section class="hero"><h1>Migration to Europe, Canada and the UK in {Y1}: who moved where, by nationality</h1>
 <p class="lead"><strong>{intero(us[0])}</strong> US citizens received a first residence permit in an EU country in {Y1} ({variazione(*us)} on {Y0}), and {intero(uk_)} British citizens did, according to Eurostat (data updated on {data_lunga(F_ES["aggiornato_il"])}). Here are the official figures for {len(NAZ_TR)} nationalities: first residence permits in the EU and EFTA countries (Eurostat), new permanent residents of Canada (IRCC) and UK work, study and family visas (Home Office).</p></section>
@@ -6167,7 +6249,7 @@ def pagina_tr_indice():
 <div class="s-top">{ico("globe")}<span>Who moved where</span><span>{Y1}</span></div>
 <div class="s-body">
 <p class="cifra"><span class="c-lab">US citizens · 27 EU countries · {Y1}</span><span class="sr">: </span><strong>{intero(us[0])}</strong> first residence permits ({variazione(*us)} on {Y0})</p>
-<div class="kpi"><div><b>{len(NAZ_TR)}</b><span>nationalities</span></div><div><b>{len(GEO_UE) + len(GEO_EFTA)}</b><span>European countries, plus Canada and the UK</span></div><div><b>{n_coppie}</b><span>pages with {intero(SOGLIA_TR)}+ in {Y1}</span></div><div><b>{ANNI_TR[0]}–{Y1}</b><span>years covered</span></div></div>
+<div class="kpi"><div><b>{len(NAZ_TR)}</b><span>nationalities</span></div><div><b>{len(GEO_UE) + len(GEO_EFTA)}</b><span>European countries, plus Canada and the UK</span></div><div><b>{n_coppie}</b><span>{"pages with " + intero(SOGLIA_TR) + "+ in " + Y1 if n_coppie == sum(len(v) for v in COPPIE_TR.values()) else "pages for one nationality in one country (" + intero(SOGLIA_TR) + "+ in " + Y1 + ")"}</span></div><div><b>{ANNI_TR[0]}–{Y1}</b><span>years covered</span></div></div>
 {fonte_es_p()}
 </div></section>
 {AD}
@@ -6181,9 +6263,7 @@ def pagina_tr_indice():
 {f'<p class="small">b = in {Y1} Eurostat marks a break in the time series for a country that issued at least 10% of these permits: ' + "; ".join(rotture_idx) + f'. Part of the change from {Y0} may come from that.</p>' if rotture_idx else ''}
 <h2>Nationalities</h2>
 <div class="griglia">{schede}</div>
-<h2 id="ireland">Ireland: PPS numbers by nationality, month by month</h2>
-<p class="lead">Ireland's Department of Social Protection publishes every month how many PPS numbers it allocated to each nationality (data to {mese_testo(PPS_ULTIMO)}, page updated on {data_lunga(F_PPS["pagina"]["aggiornata"])}). These are the most recent official monthly figures by nationality, but PPS numbers allocated are not the same as people who moved to Ireland.</p>
-<div class="griglia">{"".join(f'<a href="{NAZ_TR[c][0]}/ireland/"><span class="ic">{ico("passport")}</span><span>{escape(NAZ_TR[c][1])} in Ireland<small>{intero(pps_periodo(c, PPS_YTD) if PPS_YTD else pps_anno(c, PPS_PIENO))} PPS numbers, {periodo_pps() + " " + PPS_YTD if PPS_YTD else PPS_PIENO}</small></span></a>' for c in sorted(PPS_OK, key=lambda x: -(pps_anno(x, PPS_PIENO) or 0)) if "ireland" in COPPIE_TR[c])}</div>
+{SEZ_IRL_TR if schede_irl else ""}
 <h2 id="read">How to read these figures</h2>
 <ul class="testo">
 <li><strong>EU and EFTA (Eurostat):</strong> residence permits valid for at least 3 months issued to non-EU citizens for the first time, for family, education, work or other reasons. A permit also counts as "first" when the person had none for the same reason in the 6 months before. They are not a count of moves (some people who receive a permit never move, or leave soon after) or of residents, and they leave out people who also hold an EU passport, stays shorter than 3 months and renewed permits.</li>
@@ -6191,7 +6271,7 @@ def pagina_tr_indice():
 <li><strong>Canada (IRCC):</strong> new permanent residents by citizenship. Many already lived in Canada on a temporary permit; temporary workers and students are not counted.</li>
 <li><strong>United Kingdom (Home Office):</strong> work, study and family visas granted to people applying from outside the UK, including dependants. Visitors, people who switched visa from inside the UK and people who are also British or Irish citizens are not counted; study visas include short courses.</li>
 <li id="uk-groups"><strong>Home Office groups:</strong> <em>Work</em>: all work routes (Skilled Worker, Health and Care Worker, temporary and seasonal work, Global Business Mobility, talent and business visas) and their dependants. <em>Study</em>: sponsored study (Student, Child Student), dependants and short-term study. <em>Family</em>: joining a British citizen or a person settled in the UK, and refugee family reunion.</li>
-<li><strong>Ireland (Department of Social Protection):</strong> PPS numbers allocated by nationality, by month from {PPS_MESI[0][:4]} and by year from {PPS["anni"][0]}. A PPS number gives access to public services; people living abroad can also get one, so it is not a count of moves.</li>
+<li{"" if schede_irl else ' id="ireland"'}><strong>Ireland (Department of Social Protection):</strong> PPS numbers allocated by nationality, by month from {PPS_MESI[0][:4]} and by year from {PPS["anni"][0]}. A PPS number gives access to public services; people living abroad can also get one, so it is not a count of moves.</li>
 <li><strong>Updates:</strong> Eurostat publishes each year once, in the autumn of the year after, and revises past years when countries correct their data. IRCC updates its file every month and the Home Office every quarter.</li>
 <li>We show a nationality and country page when there were at least {intero(SOGLIA_TR)} permits, new permanent residents or visas in {Y1}.</li></ul>
 <h2>Official sources</h2>
@@ -6290,15 +6370,20 @@ def link_tr_naz(p, rel):
     # nazionalità aggiunte l'11/11/2026: niente riga nuova sulle pagine dell'esperimento A/B (trattate e di controllo restano come prima)
     if c not in ("US", "UK", "CA", "AU", "IN", "PK", "NG", "PH", "CN", "BR", "ZA", "NZ") and SLUG_RIF.get(p) in set(ESP.get("trattate", [])) | set(ESP.get("controllo", [])):
         return ""
+    if not viva(f"{SEZ_TR}{NAZ_TR[c][0]}/"):   # 26/12/2026
+        return ""
     return (f'<p class="small">{ico("globe")} How many {escape(NAZ_TR[c][1])} moved abroad? <a href="{rel}{SEZ_TR}{NAZ_TR[c][0]}/">'
             f'How many {escape(NAZ_TR[c][1])} moved to Europe in {Y1}</a> (first residence permits by country and reason, Eurostat).</p>')
 
 
 def link_rifiuti(paese, rel):
     """Riga di collegamento alla sezione dei visti rifiutati dalle pagine dei programmi e dei Paesi."""
-    if paese in SLUG_STATO:
+    if paese in SLUG_STATO and viva(f"{SEZ}schengen/{SLUG_STATO[paese]}/"):   # 26/12/2026: pagina dello Stato tolta -> riga generale
         return (f'<p class="small">{ico("passport")} Visiting {escape(paese)} first? See the <a href="{rel}{SEZ}schengen/{SLUG_STATO[paese]}/">'
                 f'{escape(paese)} Schengen visa rejection rate by country ({A1})</a> and <a href="{rel}{SEZ}">all visa refusal rates</a>.</p>')
+    if paese in SLUG_STATO:   # 26/12/2026: pagina dello Stato tolta -> la sua riga nella tabella dell'indice (arrivo del 301, con l'ancora)
+        return (f'<p class="small">{ico("passport")} Visiting {escape(paese)} first? See the <a href="{rel}{RINVII[f"{SEZ}schengen/{SLUG_STATO[paese]}/"]}">'
+                f'{escape(paese)} Schengen visa rejection rate ({A1})</a> in the table of all Schengen countries.</p>')
     if paese == "United Kingdom":
         return (f'<p class="small">{ico("passport")} See the <a href="{rel}{SEZ}uk/">UK visa refusal rate by nationality</a> '
                 f'(Home Office, to {trimestre_testo(TRIM[-1])}).</p>')
@@ -7164,6 +7249,8 @@ def link_tr_selt(p, rel):
     if not c:
         return ""
     v = val_tr(c, "uk", Y1)
+    if not viva(f"{SEZ_TR}{NAZ_TR[c][0]}/uk/"):   # 26/12/2026: pagina tolta -> la cifra in una frase intera, senza il titolo della pagina
+        return f'<p>{ico("globe")} The UK granted {intero(v)} work, study and family visas to {escape(NAZ_TR[c][2])} in {Y1} (Home Office).</p>'
     return (f'<p>{ico("globe")} <a href="{rel}{SEZ_TR}{NAZ_TR[c][0]}/uk/">How many {escape(NAZ_TR[c][1])} moved to the UK in {Y1}</a>: '
             f'{intero(v)} work, study and family visas granted (Home Office).</p>')
 
@@ -7214,6 +7301,7 @@ def controlli_selt():
 # Pagine: /thailand-dtv-visa/ (indice con la tabella delle sedi) e /thailand-dtv-visa/<sede>/ solo per le sedi con domanda e dati.
 DTV = json.loads((DATI / "dtv.json").read_text(encoding="utf-8"))
 SEZ_DTV = "thailand-dtv-visa/"
+VEDI_FONTI_DTV = '; <a href="../fee/">every fee with its source</a>' if viva(f"{SEZ_DTV}fee/") else ""   # 26/12/2026: pagina delle tasse tolta
 LET_DTV = DTV["letture"]
 SEDI_DTV = DTV["sedi"]
 GEN_DTV = DTV["generale"]
@@ -7482,7 +7570,7 @@ def confronto_costo_dtv(L):
     frasi.append(f"The cheapest of all is {voci[0][1]} (about {eu(voci[0][0])}) and the most expensive {voci[-1][1]} (about {eu(voci[-1][0])}). "
                  "The difference is of little practical use since 31 August 2026: you apply where you live permanently, not where the fee is lowest.")
     return (f'<h2>How the fee in {escape(L["sede"])} compares</h2>\n<p>{escape(" ".join(frasi))}</p>\n'
-            f'<p class="fonte">Source: the fee on each mission\'s official page, read on {data_lunga(LETTO_DTV)}; <a href="../fee/">every fee with its source</a>. Conversion and ranking are our calculation.</p>')
+            f'<p class="fonte">Source: the fee on each mission\'s official page, read on {data_lunga(LETTO_DTV)}{VEDI_FONTI_DTV}. Conversion and ranking are our calculation.</p>')
 
 
 def pagina_dtv_sede(L):
@@ -9081,6 +9169,7 @@ CSS += CSS_STUDIO  # stili dei calcolatori e delle etichette di stato (tutte le 
 # Il calcolatore (MX_JS) gira nel browser; verifica.py (controllo 21) lo confronta con un calcolo Python indipendente.
 MX = json.loads((DATI / "mexico.json").read_text(encoding="utf-8"))
 SEZ_MX = "mexico-residency/"
+VEDI_FONTI_MX = '; <a href="../income-requirements/">every figure with its source</a>' if viva(f"{SEZ_MX}income-requirements/") else ""   # 26/12/2026
 LMX = {k: v["valore"] for k, v in MX["letture"].items()}
 FMX = MX["fonti"]
 CONS_MX = MX["consolati"]
@@ -9569,7 +9658,7 @@ def confronto_cons_mx(C):
             f"and {importo_mx(X['tr']['saldo']['importo'], v)} in savings" for X in sorted(stessa, key=lambda X: X["sede"])) + ".")
     frasi.append("Each consulate applies the figure written on its own page, so read that page again before you book an appointment.")
     return (f'<h2>How {escape(C["sede"])} compares with the other consulates</h2>\n<p>{escape(" ".join(frasi))}</p>\n'
-            f'<p class="fonte">Source: the official page of each consulate, read on {data_lunga(LETTO_MX)}; <a href="../income-requirements/">every figure with its source</a>. Conversion and ranking are our calculation.</p>')
+            f'<p class="fonte">Source: the official page of each consulate, read on {data_lunga(LETTO_MX)}{VEDI_FONTI_MX}. Conversion and ranking are our calculation.</p>')
 
 
 def pagina_mx_cons(C):
@@ -9866,7 +9955,7 @@ document.querySelectorAll('[data-isee]').forEach(function(box){var k=JSON.parse(
   h+='<p class="r-lab">Estimated ISEE (prudent)</p><p class="tot">'+fmt(r.isee)+'</p><p class="r-anno">ISPE (assets) '+fmt(r.ispe)+' · scale '+r.scala.toFixed(2)+' for '+f.n.value+' '+(+f.n.value===1?'person':'people')+'</p><ul class="r-righe">';
   var rr=r.righe.slice();if(primo)rr.sort(function(a,b){return (b.id===primo)-(a.id===primo);});
   rr.forEach(function(x){var e=nome(k,x.id);var lab=x.ok?'✓ Within both limits':(!x.ok_isee&&!x.ok_ispe?'✗ Above both limits':(!x.ok_isee?'✗ Above the ISEE limit':'✗ Above the ISPE limit'));
-   h+='<li class="'+(x.ok?'it-ok':'it-no')+'"><span class="r-lab">'+lab+' · <a href="'+rel+e.id+'/">'+e.nome+'</a></span><b>ISEE up to '+fmt(e.isee)+' · ISPE up to '+fmt(e.ispe)+'</b>'+
+   h+='<li class="'+(x.ok?'it-ok':'it-no')+'"><span class="r-lab">'+lab+' · '+(k.senza&&k.senza.indexOf(x.id)>=0?e.nome:'<a href="'+rel+e.id+'/">'+e.nome+'</a>')+'</span><b>ISEE up to '+fmt(e.isee)+' · ISPE up to '+fmt(e.ispe)+'</b>'+
     '<span class="small">'+(x.top?'Your estimate is in the band for the '+fmt(e.fs)+' off-campus amount (ISEE up to '+fmt(e.fs_isee)+').':(x.ok?'Within the limits, above the '+fmt(e.fs)+' band (ISEE up to '+fmt(e.fs_isee)+'): a smaller amount.':''))+
     (x.id==='university-of-milan'&&r.unimi_auto?' At this university, students from countries outside Annex 1 of the call are placed in the first band without the calculation.':'')+'</span></li>';});
   h+='</ul><p class="small" style="margin-top:10px">Income '+fmt(r.isr)+' + 20% of assets ('+fmt(r.mob)+' savings + '+fmt(r.imm)+' buildings) = '+fmt(r.ise)+', divided by '+r.scala.toFixed(2)+'. '+
@@ -11232,6 +11321,9 @@ def pagina_sr_hub(P):
     forn = [F for F in FORN_SR if F["paese"] == P]
     forn_li = "".join(f'<li><strong>{escape(F["stato"])}</strong> ({escape(F["fornitore"])}): {escape(F["testo"].rstrip("."))} '
                       f'(<a href="{escape(F_SR[F["fonte"]]["url"])}" rel="noopener">official page</a>, read on {data_lunga(F_SR[F["fonte"]]["letto_il"])}).</li>' for F in forn)
+    vive_sr = [s for s in ok if viva(f'{R["sez"]}{SLUG_STATO[s]}/')]   # 26/12/2026: le pagine dei Paesi ancora online
+    frase_pagine_sr = (f"Countries marked * had fewer than {intero(SOGLIA_SR)} applications and have no page of their own." if len(vive_sr) == len(ok) else
+                       f"Countries marked * had fewer than {intero(SOGLIA_SR)} applications." + (f" {elenco_e(vive_sr)} {'has a page' if len(vive_sr) == 1 else 'have a page'} of {'its' if len(vive_sr) == 1 else 'their'} own (linked in the table)." if vive_sr else ""))
     griglia = "".join(f'<a href="{SLUG_STATO[s]}/"><span class="ic">{ico("passport")}</span><span>{escape(s)} visa {R["da"]}<small>{pct(tasso(stati[s]))} not issued · '
                       f'{intero(stati[s][0])} applications</small></span></a>' for s in ok)
     corpo = f"""<section class="hero">{h1_diviso(titolo_h1)}
@@ -11247,7 +11339,7 @@ def pagina_sr_hub(P):
 {AVVISO_SR}
 {AD}
 <h2 id="by-country">Which Schengen country refuses least {R["da"]}?</h2>
-<p class="lead">Every Schengen country that decided applications made {R["in"]} in {A1}, from the lowest not-issued rate. Tap a column heading to sort. "Not issued" means refused or examination discontinued. Countries marked * had fewer than {intero(SOGLIA_SR)} applications and have no page of their own.</p>
+<p class="lead">Every Schengen country that decided applications made {R["in"]} in {A1}, from the lowest not-issued rate. Tap a column heading to sort. "Not issued" means refused or examination discontinued. {frase_pagine_sr}</p>
 {tab}
 {fonte_ue_p(A1, A0)}
 <p class="small">The multiple-entry share is multiple-entry visas ÷ uniform visas issued, as in the Commission's file (* fewer than {intero(SOGLIA_MEV)} visas issued). The file does not say how long the visas were valid for. More on <a href="{rel}{SEZ}multiple-entry-schengen-visa/">multiple-entry Schengen visas by country</a>.</p>
@@ -11398,7 +11490,7 @@ def link_sr_rif(p, rel):
 
 def link_sr_stato(s, rel):
     """Riga nelle pagine /visa-refusal-rates/schengen/<stato>/ verso le pagine dei residenti di quello Stato."""
-    qui = [P for P in RES if s in SR_PAG[P]]
+    qui = [P for P in RES if s in SR_PAG[P] and viva(f'{RES[P]["sez"]}{SLUG_STATO[s]}/')]   # 26/12/2026
     if not qui:
         return ""
     dove = " or ".join(f"in {RES[P]['il']}" for P in qui)
@@ -14836,7 +14928,7 @@ HCW_YTD = HCW_TRIM[-1][:4] if not HCW_TRIM[-1].endswith("Q4") else None         
 F_HO_I = INF["hcw"]["fonte"]
 LETTO_INF = INF["letto_il"]
 SOGLIA_INF = 1000          # persone sul registro NMC (ultima data) per una pagina del Paese di formazione (fuori da Regno Unito e UE/SEE)
-ESCLUSI_INF = {"Unknown": "not a country", "Australia": "it also passes the threshold but is not in this first set of pages"}
+ESCLUSI_INF = {"Unknown": "not a country", "Australia": "it also passes the threshold but is left out of this table"}
 # Paese del registro NMC -> (slug, nome nel testo, aggettivo, codice ISO del JQ06, nazionalità nel file del Home Office)
 PAESI_INF = {
     "India": ("india", "India", "Indian", "IND", "India"),
@@ -16722,6 +16814,9 @@ def coppie_h1(s):
 
 COPPIE_H1 = {s: coppie_h1(s) for s in OCC_H1}
 SLUG_OCC_H1 = {s: slug_testo(nome_occ_h1(s, True)) for s in OCC_H1}
+# 26/12/2026: occupazioni con la pagina ancora online; le righe delle altre restano nella tabella dell'indice (arrivo del loro 301)
+N_OCC_VIVE_H1 = sum(1 for s in OCC_H1 if viva(f"{SEZ_H1}{SLUG_OCC_H1[s]}/"))
+TIT_OCC_H1 = "Occupations with a page" if N_OCC_VIVE_H1 == len(OCC_H1) else "Occupations"
 _slug_a = {}
 for _a in sorted({a for v in COPPIE_H1.values() for a in v}):
     _slug_a[_a] = slug_testo(breve_area_h1(_a))
@@ -16792,7 +16887,8 @@ def tabella_livelli_h1(s, a):
                 f'<thead><tr><th scope="col">Wage level</th><th scope="col" class="n">Yearly salary from</th><th scope="col" class="n">to</th><th scope="col" class="n">Hourly from</th>'
                 f'<th scope="col" class="n">Lottery entries</th><th scope="col" class="n">DHS estimated chance*</th></tr></thead><tbody>{righe}</tbody></table></div>'
                 f'<p class="small">Yearly salary = hourly wage × {ORE_H1:,} hours, rounded to the dollar (OFLC). *DHS estimate in the final rule for a combined pool with '
-                f'its FY 2020–2024 assumptions, not the chance for the next lottery: <a href="{"../" * (perc_coppia_h1(s, a).count("/"))}{PERC_ODDS_H1}">how the odds work</a>.</p>')
+                f'its FY 2020–2024 assumptions, not the chance for the next lottery'
+                + (f': <a href="{"../" * (perc_coppia_h1(s, a).count("/"))}{PERC_ODDS_H1}">how the odds work</a>' if viva(PERC_ODDS_H1) else "") + '.</p>')
 
 
 def tabella_aree_h1(s, aree, rel_sez, id_tab, evidenzia=None):
@@ -16978,15 +17074,32 @@ def regole_h1_html():
             f'<li>More than one registration for the same person: {cita_h1("piu_registrazioni")}.</li></ul>')
 
 
+def aree_vive_h1(s):
+    """26/12/2026: le aree dell'occupazione s con la pagina ancora online."""
+    return [x for x in COPPIE_H1[s] if viva(perc_coppia_h1(s, x))]
+
+
+def frase_aree_h1():
+    """Come nascono le pagine di area; dopo il 26/12, quali sono online (con il link)."""
+    if all(len(aree_vive_h1(s)) == len(COPPIE_H1[s]) for s in OCC_H1):
+        return (f"; an area page exists where the occupation has at least {intero(SOGLIA_POSTI_H1)} jobs (OEWS May 2025) and OFLC computes the wage "
+                f"from the area itself (Geo level 1), up to {MAX_COPPIE_H1} per occupation")
+    voci = [f"{escape(nome_occ_h1(s))} (" + elenco_e(f'<a href="{perc_coppia_h1(s, a)[len(SEZ_H1):]}">{escape(breve_area_h1(a))}</a>' for a in aree_vive_h1(s)) + ")"
+            for s in sorted(OCC_H1, key=lambda s: nome_occ_h1(s).lower()) if aree_vive_h1(s)]
+    return ". Pages for one occupation in one area are online for " + elenco_e(voci) if voci else ""
+
+
 def lista_occ_h1(rel_sez):
     righe = ""
+    # colonna «Area pages» solo se almeno metà delle occupazioni ha pagine di area (26/12/2026: dopo lo sfoltimento quasi tutte a 0)
+    con_aree = sum(1 for s in OCC_H1 if aree_vive_h1(s)) * 2 >= len(OCC_H1)
     for s in sorted(OCC_H1, key=lambda s: nome_occ_h1(s).lower()):
         mean, med, emp = media_us_h1(s)
-        n_aree = sum(1 for x in COPPIE_H1[s] if perc_coppia_h1(s, x) not in TOLTE)   # 5/12/2026: solo le pagine che esistono
+        n_aree = len(aree_vive_h1(s))   # 5/12/2026: solo le pagine che esistono
         righe += (f'<tr><td><a href="{rel_sez}{SLUG_OCC_H1[s]}/">{escape(nome_occ_h1(s))}</a></td><td>{s}</td><td class="n" data-v="{emp or 0}">{intero(emp) if emp else "–"}</td>'
-                  f'<td class="n" data-v="{mean or 0}">{usd(mean) if mean else "–"}</td><td class="n" data-v="{n_aree}">{n_aree}</td></tr>')
-    return (f'<div class="tab compatta"><table class="ord" id="t-occ"><caption class="sr">Occupations with a page</caption><thead><tr>{th_ord("Occupation", False, "ascending")}'
-            f'{th_ord("SOC", False, "ascending")}{th_ord("US jobs (May 2025)")}{th_ord("US mean wage")}{th_ord("Area pages")}</tr></thead><tbody>{righe}</tbody></table></div>')
+                  f'<td class="n" data-v="{mean or 0}">{usd(mean) if mean else "–"}</td>' + (f'<td class="n" data-v="{n_aree}">{n_aree}</td>' if con_aree else "") + '</tr>')
+    return (f'<div class="tab compatta"><table class="ord" id="t-occ"><caption class="sr">{TIT_OCC_H1}</caption><thead><tr>{th_ord("Occupation", False, "ascending")}'
+            f'{th_ord("SOC", False, "ascending")}{th_ord("US jobs (May 2025)")}{th_ord("US mean wage")}{th_ord("Area pages") if con_aree else ""}</tr></thead><tbody>{righe}</tbody></table></div>')
 
 
 def pagine_calc_h1():
@@ -17058,8 +17171,8 @@ def pagina_h1_indice():
 {fonte_h1_p(bls=True)}
 <h2 id="changes">In force or proposed</h2>
 {tabella_stato_h1()}
-<h2 id="occupations">Occupations with a page</h2>
-<p>{len(OCC_H1)} occupations of the two SOC groups with the most H-1B cap petitions: DHS counted {cita_h1("gruppo_15")} and {cita_h1("gruppo_17")} We include the computer and mathematical occupations and the architects and engineers (17-1011 and 17-2000) that are on OFLC's Appendix A list (bachelor's degree or higher) and for which BLS publishes jobs in at least {SOGLIA_AREE_H1} areas. Each occupation page lists the {N_AREE_OCC_H1} areas with the most jobs; an area page exists where the occupation has at least {intero(SOGLIA_POSTI_H1)} jobs (OEWS May 2025) and OFLC computes the wage from the area itself (Geo level 1), up to {MAX_COPPIE_H1} per occupation. Every other occupation and area is in the calculator.</p>
+<h2 id="occupations">{TIT_OCC_H1}</h2>
+<p>{len(OCC_H1)} occupations of the two SOC groups with the most H-1B cap petitions: DHS counted {cita_h1("gruppo_15")} and {cita_h1("gruppo_17")} We include the computer and mathematical occupations and the architects and engineers (17-1011 and 17-2000) that are on OFLC's Appendix A list (bachelor's degree or higher) and for which BLS publishes jobs in at least {SOGLIA_AREE_H1} areas. {f"{N_OCC_VIVE_H1} of them have their own page (the names with a link). " if N_OCC_VIVE_H1 < len(OCC_H1) else ""}Each occupation page lists the {N_AREE_OCC_H1} areas with the most jobs{frase_aree_h1()}. Every other occupation and area is in the calculator.</p>
 {lista_occ_h1("")}
 {fonte_h1_p(bls=True, fr=("regola",))}
 <h2>Questions people ask</h2>
@@ -17190,7 +17303,7 @@ def pagina_h1_occ(s):
 {fonte_h1_p(bls=True)}
 {"<h2>Area pages</h2>" + lista_link([(f"{SLUG_AREA_H1[a]}/", f"{Xb} in {breve_area_h1(a)}: Level II from {usd(soglie_h1(s, a)[1])}") for a in cop]) if cop else ""}
 <h2>Lottery entries</h2>
-<p>Level I = 1 entry, Level II = 2, Level III = 3, Level IV = 4 ({link_fr_h1("regola", True)}). DHS estimated a {pct_h1(LH["stima_dhs"]["I"])} chance at Level I and {pct_h1(LH["stima_dhs"]["IV"])} at Level IV for its assumed pool: <a href="../lottery-odds/">how the odds work</a>.</p>
+<p>Level I = 1 entry, Level II = 2, Level III = 3, Level IV = 4 ({link_fr_h1("regola", True)}). DHS estimated a {pct_h1(LH["stima_dhs"]["I"])} chance at Level I and {pct_h1(LH["stima_dhs"]["IV"])} at Level IV for its assumed pool{': <a href="../lottery-odds/">how the odds work</a>' if viva(PERC_ODDS_H1) else ""}.</p>
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(faq)}</div>
 <p><a href="../">H-1B wage level calculator: all occupations</a> · <a href="../lottery-odds/">H-1B lottery odds</a> · <a href="{rel}{SEZ_OPT}">US OPT and STEM OPT</a></p>"""
@@ -17243,7 +17356,7 @@ def pagina_h1_coppia(s, a):
 {fonte_h1_p(fr=("regola",))}
 <h2 id="us">Compared with the US and the other main areas</h2>
 {confronto_us_h1(s, a)}
-<p>{intero(posti)} people work as {escape(Xl)} in this area (OEWS May 2025). Of the {len(COPPIE_H1[s])} areas with an area page for this occupation, {escape(Ab)} has the {"highest" if pos == 1 else ("lowest" if pos == len(ord_l2) else f"number {pos}")} Level II threshold.</p>
+<p>{intero(posti)} people work as {escape(Xl)} in this area (OEWS May 2025). Of the {len(COPPIE_H1[s])} areas {"with an area page for this occupation" if len(aree_vive_h1(s)) == len(COPPIE_H1[s]) else "in the table below"}, {escape(Ab)} has the {"highest" if pos == 1 else ("lowest" if pos == len(ord_l2) else f"number {pos}")} Level II threshold.</p>
 {tabella_aree_h1(s, [a] + altre, "../../", "t-altre", evidenzia=a)}
 {fonte_h1_p(bls=True)}
 {calc_h1(rel, soc=s, area=a, coppie={s: {x: perc_coppia_h1(s, x) for x in COPPIE_H1[s]}})}
@@ -17855,7 +17968,7 @@ def pagina_ass_visto(v):
 {AD}
 <h2>Other long-stay visas</h2>
 {tabella_ass(rel, [v] + [x for x in VISTI_ASS if x["paese"] == v["paese"] and x is not v])}
-<p><a href="{rel}{SEZ_ASS}">Health insurance for every visa in one table</a> · <a href="{rel}{PERC_SCH_ASS}">Schengen visa insurance: the official rule</a>{f' · <a href="{rel}{SEZ_ASS_DE}work-visa-eu-blue-card/">Public or private? Health insurance for a German work visa or EU Blue Card</a> · <a href="{rel}{SEZ_ASS_DE}">all German visas and permits</a>' if v["paese"] == "Germany" else ""}</p>
+<p><a href="{rel}{SEZ_ASS}">Health insurance for every visa in one table</a> · <a href="{rel}{PERC_SCH_ASS}">Schengen visa insurance: the official rule</a>{(f' · <a href="{rel}{SEZ_ASS_DE}work-visa-eu-blue-card/">Public or private? Health insurance for a German work visa or EU Blue Card</a> · <a href="{rel}{SEZ_ASS_DE}">all German visas and permits</a>' if viva(f"{SEZ_ASS_DE}work-visa-eu-blue-card/") else f' · <a href="{rel}{SEZ_ASS_DE}">Health insurance for German visas and permits</a>') if v["paese"] == "Germany" else ""}</p>
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(faq)}</div>
 {box_pagina_ass(v, rel) if v["id"] in BOX_IN_FONDO_ASS else ""}
@@ -18097,9 +18210,9 @@ def voce_de(k):
     return f"<li>{f'<strong>{escape(e)}:</strong> ' if e else ''}{q_de(k)}</li>"
 
 
-def blocco_de(titolo, intro, chiavi, coda=""):
+def blocco_de(titolo, intro, chiavi, coda="", livello=3):
     """Un gruppo di citazioni con il suo titolo: le parole della fonte in elenco, la fonte e la data sotto."""
-    return (f"<h3>{escape(titolo)}</h3>" + (f"<p>{intro}</p>" if intro else "") +
+    return (f"<h{livello}>{escape(titolo)}</h{livello}>" + (f"<p>{intro}</p>" if intro else "") +
             '<ul class="testo">' + "".join(voce_de(k) for k in chiavi) + "</ul>" + (f"<p>{coda}</p>" if coda else "") + fonte_de_p(chiavi))
 
 
@@ -18378,6 +18491,9 @@ def link_de(paese, rel):
     """Riga di collegamento alla sezione dalle pagine tedesche del sito (programma Blue Card, pagina Paese)."""
     if paese != "Germany":
         return ""
+    if not viva(perc_de(V_DE["work-visa-eu-blue-card"])):   # 26/12/2026: pagina del lavoro tolta, resta l'indice
+        return (f'\n<p class="small">{ico("shield")} <strong>Public or private?</strong> <a href="{rel}{SEZ_ASS_DE}">Health insurance for German visas and '
+                f'residence permits, by purpose of stay</a>: the official rules for work, the EU Blue Card, study and family reunion.</p>')
     return (f'\n<p class="small">{ico("shield")} <strong>Public or private?</strong> <a href="{rel}{perc_de(V_DE["work-visa-eu-blue-card"])}">Health insurance for a German work visa '
             f'or EU Blue Card</a> · <a href="{rel}{SEZ_ASS_DE}">all German visas and residence permits</a>.</p>')
 
@@ -18412,24 +18528,40 @@ def pagina_de_visto(v):
 def pagina_de_indice():
     percorso = SEZ_ASS_DE
     rel = "../"
-    righe = "".join(f'<tr><td><a href="{v["id"]}/">{escape(v["nome"])}</a></td><td>{escape(v["tab"][0])}</td><td>{escape(v["tab"][1])}</td><td>{escape(v["tab"][2])}</td></tr>'
+    # 26/12/2026: le pagine tolte con il secondo sfoltimento portano le loro parole ufficiali qui (sezione «per scopo del soggiorno»);
+    # la loro riga ha l'id del 301 (r-<id>) e il link alla sezione nella pagina
+    tolte_de = [v for v in PAG_DE if not viva(perc_de(v))]
+    righe = "".join((f'<tr><td><a href="{v["id"]}/">{escape(v["nome"])}</a></td>' if viva(perc_de(v)) else
+                     f'<tr id="r-{v["id"]}"><td><a href="#{v["id"]}">{escape(v["nome"])}</a></td>')
+                    + f'<td>{escape(v["tab"][0])}</td><td>{escape(v["tab"][1])}</td><td>{escape(v["tab"][2])}</td></tr>'
                     for v in PAG_DE if v["tab"])
     righe += "".join(f'<tr><td>{escape(n)}</td><td>{escape(a)}</td><td>{escape(b)}</td><td>{escape(c)}</td></tr>' for n, a, b, c, _ in ALTRE_DE)
     altre = "".join(f"<h3>{escape(n)}</h3><ul class=\"testo\">{''.join(f'<li>{q_de(k)}</li>' for k in kk)}</ul>" for n, _, _, _, kk in ALTRE_DE)
+    gen = ["aa_obbligo", "aa_prova", "aa_90", "aa_gkv", "aa_pkv", "aa_non_esaustivo"]
+    gia = set(gen) | {"ag_2_3", "ag_2_3_gkv", "aa_accordi", "aa_accordi_cert"} | {k for x in ALTRE_DE for k in x[4]}
+    per_scopo = ""
+    for v in tolte_de:
+        blocchi = ""
+        for titolo, intro, chiavi, coda in v["blocchi"]:
+            nuove = [k for k in chiavi if k not in gia]   # una citazione già scritta più su non si ripete
+            if nuove:
+                blocchi += blocco_de(titolo, intro, nuove, coda, livello=4)
+                gia |= set(nuove)
+        per_scopo += (f'<h3 id="{v["id"]}">{escape(v["nome"])}</h3><p>{escape(v["lead"])}</p>{blocchi}'
+                      f'<p class="small">{escape(v["non_dice"])}</p>')
     faq_v = FAQ_IDX_DE
     faq = [(d, escape(a)) for _, d, a in faq_v]
-    gen = ["aa_obbligo", "aa_prova", "aa_90", "aa_gkv", "aa_pkv", "aa_non_esaustivo"]
     corpo = f"""<section class="hero">{h1_diviso("Health insurance in Germany for visas and residence permits: the official rules")}
 <p class="lead">In Germany health insurance is generally compulsory, and proof of sufficient cover is as a rule part of a visa application. Statutory (public) insurance always counts, private insurance must give in principle the same protection, and for stays of more than 90 days travel insurance for the Schengen area as a rule does not suffice. One row per purpose of stay, from the Federal Foreign Office (article dated {data_lunga(DATA_AA_DE)}), the Residence Act and the Berlin immigration office, read on {data_lunga(LETTO_DE)}.</p></section>
 {AVVISO_DE}
 <div class="tab compatta"><table id="t-de"><caption class="sr">Health insurance asked for each German visa or residence permit</caption><thead><tr><th scope="col">Purpose of stay</th><th scope="col">Public (statutory) insurance</th><th scope="col">Private insurance</th><th scope="col">Travel insurance</th></tr></thead><tbody>{righe}</tbody></table></div>
-<p class="small">Each cell shortens the entry of the Federal Foreign Office list for that purpose of stay; rows with a link have their own page with the official words. The list says of itself: {q_de("aa_non_esaustivo")}</p>
-<div class="griglia">{"".join(f'<a href="{v["id"]}/"><span class="ic">{ico(v["ico"])}</span><span>{escape(v["nome"])}</span></a>' for v in PAG_DE)}</div>
+<p class="small">Each cell shortens the entry of the Federal Foreign Office list for that purpose of stay; {"rows with a link have their own page with the official words" if not tolte_de else "the official words for each purpose are quoted below, under «The official words, purpose by purpose»"}. The list says of itself: {q_de("aa_non_esaustivo")}</p>
+<div class="griglia">{"".join(f'<a href="{v["id"]}/"><span class="ic">{ico(v["ico"])}</span><span>{escape(v["nome"])}</span></a>' for v in PAG_DE if viva(perc_de(v)))}</div>
 {AD}
 <h2>The general rule, in the official words</h2>
 <div class="testo"><ul class="testo">{"".join(f"<li>{q_de(k)}</li>" for k in gen)}</ul>{fonte_de_p(gen)}
 <p>The legal basis is section 2 (3) of the Residence Act: {q_de("ag_2_3")} {q_de("ag_2_3_gkv")}</p>{fonte_de_p(["ag_2_3"])}</div>
-<h2>Purposes of stay without a page of their own</h2>
+{f'<h2 id="by-purpose">The official words, purpose by purpose</h2>{chr(10)}<div class="testo">{per_scopo}</div>{chr(10)}' if per_scopo else ""}<h2>{"Other purposes of stay" if per_scopo else "Purposes of stay without a page of their own"}</h2>
 <div class="testo">{altre}{fonte_de_p([k for x in ALTRE_DE for k in x[4]])}</div>
 <h2>Insured in your home country: social security agreements</h2>
 <div class="testo"><ul class="testo"><li>{q_de("aa_accordi")}</li><li>{q_de("aa_accordi_cert")}</li></ul>{fonte_de_p(["aa_accordi"])}</div>
@@ -19192,7 +19324,7 @@ def pagina_av_indice():
         righe += (f'<tr><td><a href="{v["id"]}/">{escape(v["nome"])}</a></td><td class="n">{aud(base_av(x))}</td>'
                   f'<td>{("Yes: at least " + str(SOGLIA_PUNTI_AV) + " points") if v["punti"] else "No"}</td><td>{escape(dict(v["righe"]()).get("Stay", "Temporary, then permanent"))}</td></tr>')
     corpo = f"""<section class="hero">{h1_diviso("Australia visas: points test, official fees and requirements")}
-<p class="lead">The main Australian visas with the figures that people look for, each one from an official source: the points of the skilled visas (subclass 189, 190 and 491), the visa application charges set from {data_lunga(DAL_AV)} and what the Department of Home Affairs asks for each visa. Sources read on {data_lunga(LETTO_AV)}.</p></section>
+<p class="lead">The main Australian visas with the figures that people look for, each one from an official source: {"the points of the skilled visas (subclass 189, 190 and 491), the visa application charges set from " + data_lunga(DAL_AV) + " and what the Department of Home Affairs asks for each visa" if viva(SEZ_AV_CALC) else "the visa application charges set from " + data_lunga(DAL_AV) + ", which visas use the points test (subclass 189, 190 and 491) and its main rules, and how long each visa lets you stay"}. Sources read on {data_lunga(LETTO_AV)}.</p></section>
 {griglia_av(rel)}
 {AVVISO_AV}
 <h2>The main visas at a glance</h2>
@@ -19201,7 +19333,7 @@ def pagina_av_indice():
 {fonte_av_fonti(["reg1", "amd", "v189", "v491", "v482core", "v500", "v417first", "v600tour"])}
 {AD}
 <h2>The points test in short</h2>
-<div class="testo"><p>Three of these visas are points-tested and share one points table. The <a href="{SEZ_AV_CALC[len(SEZ_AV):]}">PR points calculator</a> adds up the rows for you.</p>
+<div class="testo"><p>Three of these visas are points-tested and share one points table.{f' The <a href="{SEZ_AV_CALC[len(SEZ_AV):]}">PR points calculator</a> adds up the rows for you.' if viva(SEZ_AV_CALC) else ""}</p>
 <ul class="testo">{voci_av("v189_65")}{voci_av("v189_eta")}{voci_av("v189_inglese")}{voci_av("pt_tetto")}</ul>{fonte_av_p(["v189_65", "pt_tetto"])}</div>
 <h2>Where the figures come from</h2>
 <div class="testo"><p>Points: the three points tables of the Department of Home Affairs, checked row by row against Schedule 6D of the Migration Regulations 1994. Charges: Schedule 1 of the same Regulations, in the compilation in force on {data_lunga(COMP_AV)}, with the amounts set from {data_lunga(DAL_AV)}. Requirements: the Department's page for each visa, quoted word for word.</p>
@@ -19215,12 +19347,17 @@ def pagina_av_indice():
 {link_sito_av(rel)}"""
     titolo = entro([f"Australia Visa: Points Test, Fees and Requirements ({ANNO_FIN_AV})", f"Australia Visa: Points, Fees and Requirements ({ANNO})"], LIM_TIT_NUOVE)
     descr = entro([f"Australia visa guide from official sources: PR points calculator (189, 190, 491), visa fees from 1 July {DAL_AV[:4]} and requirements for 9 visas.",
-                   "Australia visa guide from official sources: PR points calculator, visa fees and requirements."], LIM_DESCR_NUOVE)
+                   "Australia visa guide from official sources: PR points calculator, visa fees and requirements."] if viva(SEZ_AV_CALC) else
+                  [f"Australian visa fees from 1 July {DAL_AV[:4]} for {len(PAG_AV)} visas, the 189, 190 and 491 points test and how long each visa lasts, from official sources.",
+                   "Australian visa fees, the points test and how long each visa lasts, from official sources."], LIM_DESCR_NUOVE)   # 26/12/2026
     pagina(percorso, titolo, descr, corpo, jsonld_extra=[ld_faq(faq)], css_extra=CSS_AV, briciole=[("Australia visas", percorso)])
 
 
 def link_av(rel):
     """Riga di collegamento alla sezione dalle pagine australiane del sito (visti rifiutati, tempi della cittadinanza)."""
+    if not viva(SEZ_AV_CALC) and not viva(SEZ_AV_TAR):   # 26/12/2026: calcolatore e tariffe tolti, resta l'indice
+        return (f'\n<p class="small">{ico("passport")} <strong>Applying for an Australian visa?</strong> <a href="{rel}{SEZ_AV}">Australian visa fees from '
+                f'{data_lunga(DAL_AV)} and the points test for the 189, 190 and 491 visas</a>, from official sources.</p>')
     return (f'\n<p class="small">{ico("passport")} <strong>Applying for an Australian visa?</strong> <a href="{rel}{SEZ_AV_CALC}">PR points calculator (189, 190, 491)</a> · '
             f'<a href="{rel}{SEZ_AV_TAR}">official visa fees from {data_lunga(DAL_AV)}</a> · <a href="{rel}{SEZ_AV}">requirements for the main visas</a>.</p>')
 
@@ -19578,15 +19715,15 @@ RIGHE_IDX_TF = {
 }
 # Paesi e programmi cercati ma non coperti: (nome, motivo). Niente cifre né regole senza una fonte ufficiale letta.
 OMESSI_TF = [
-    ("South Korea: EPIK pay scale and eligibility", "epik.go.kr closed the connection or answered HTTP 403; Korean embassy and immigration sites did the same. The South Korea page has only the visa definitions of the Korea Visa Portal."),
-    ("Japan: Instructor and Specialist in Humanities statuses", "The visa pages of the Ministry of Foreign Affairs and of the embassies answered HTTP 403; the JET Programme's international site was in maintenance. The Japan page covers JET through its United States office."),
+    ("South Korea: EPIK pay scale and eligibility", "epik.go.kr closed the connection or answered HTTP 403; Korean embassy and immigration sites did the same. For South Korea we read only the visa definitions of the Korea Visa Portal."),
+    ("Japan: Instructor and Specialist in Humanities statuses", "The visa pages of the Ministry of Foreign Affairs and of the embassies answered HTTP 403; the JET Programme's international site was in maintenance. For Japan we read the JET Programme through its United States office."),
     ("China: conditions of the work permit for teachers", "Not on the embassy page; no official English page with the rule for foreign language teachers was readable from our server."),
     ("Vietnam: work permit for teachers", "The government portals closed the connection; the embassy page we could read has no rule for teachers or work permits."),
     ("United Arab Emirates: teacher licence and work visa", "The official pages we tried answered HTTP 404 (page not found); we read no rule for teachers."),
-    ("Taiwan: Foreign English Teacher Program (public schools)", "The programme's website closed the connection. The Taiwan page covers cram schools only."),
+    ("Taiwan: Foreign English Teacher Program (public schools)", "The programme's website closed the connection. For Taiwan we read the rules for cram schools only."),
     ("France: TAPIF language assistants", "The operator's website answered with an automated security check, which we do not go around."),
     ("Czech Republic, Colombia, Mexico", "We found no official page with rules specific to English teachers; the general work permit rules are not teacher rules, so we left them out."),
-    ("Hong Kong: NET Scheme", "The Education Bureau's pages are readable; we have not built the page yet."),
+    ("Hong Kong: NET Scheme", "The Education Bureau's pages are readable; we have not covered them yet."),
 ]
 FAQ_IDX_TF = [
     ("teach english abroad", "What do you need to teach English abroad?",
@@ -19685,12 +19822,12 @@ def pagina_tf_indice():
 {AVVISO_TF}
 <h2>The rules at a glance</h2>
 <div class="tab compatta"><table class="t-tf" id="t-tf"><caption class="sr">Teaching English abroad: degree, criminal record, TEFL certificate and official pay by country</caption><thead><tr><th scope="col">Country and route</th><th scope="col">Degree</th><th scope="col">Criminal record</th><th scope="col">TEFL certificate</th><th scope="col">Official pay</th></tr></thead><tbody>{righe}</tbody></table></div>
-<p class="small">Each cell sums up the official words quoted on the country page, for the route named under the country and for the applicants that page is written for (for Japan and Spain: applicants in the United States). <em>{NON_SCRITTO_TF}</em> means that the official page is silent, not that there is no rule.</p>
+<p class="small">{"Each cell sums up the official words quoted on the country page, for the route named under the country and for the applicants that page is written for" if any(viva(f"{SEZ_TF}{v['id']}/") for v in PAG_TF) else "Each cell sums up the official page listed in the sources under the table, for the route named under the country and for the applicants that page is written for"} (for Japan and Spain: applicants in the United States). <em>{NON_SCRITTO_TF}</em> means that the official page is silent, not that there is no rule.</p>
 {fonte_tf_fonti(["jp_elig", "jp_contr", "es_nalcap", "kr_e21", "kr_e22", "th_teach", "tw_cram", "cn_req"])}
 {AD}
 <h2>Is a TEFL certificate officially required?</h2>
 <div class="testo"><p>Only two of the official sources we read speak about teaching qualifications, and they say different things.</p>
-<ul class="testo"><li>Japan, JET Program: {q_tf("jp_tefl")}</li><li>Taiwan, cram schools: {q_tf("tw_cert")} This comes on top of graduation from college or above: the Chinese text of the article requires all the listed qualifications, and the certificate in addition for a teacher without a bachelor's degree (see the <a href="taiwan/">Taiwan page</a>).</li></ul>
+<ul class="testo"><li>Japan, JET Program: {q_tf("jp_tefl")}</li><li>Taiwan, cram schools: {q_tf("tw_cert")} This comes on top of graduation from college or above: the Chinese text of the article requires all the listed qualifications, and the certificate in addition for a teacher without a bachelor's degree{' (see the <a href="taiwan/">Taiwan page</a>)' if viva(f"{SEZ_TF}taiwan/") else ""}.</li></ul>
 <p>The pages we read for Spain's language assistants, for the Thai teacher visa, for Korea's E-2 visa and for China's Z visa do not mention a TEFL certificate. None of the official pages names a course, a provider or a number of hours. Employers can ask for more than the law does: that is their choice, and it is not on these pages. We do not rank TEFL courses.</p>{fonte_tf_p(["jp_tefl", "tw_cert"])}</div>{box_tefl("indice")}
 <h2>Official pay figures we could read</h2>
 <div class="testo"><ul class="testo"><li>Japan, JET Program: {q_tf("jp_stipendio")}</li><li>Spain, language assistants (NALCAP): {q_tf("es_stipendio")} {q_tf("es_ore")}</li></ul>
@@ -20014,6 +20151,9 @@ def main():
     contatti()
     privacy()
     extra()
+    print(f"Secondo sfoltimento del 26/12: {len(TOLTE_2)} pagine senza visite (1/11-25/12) non più generate, 301 verso la pagina più vicina sopra di loro "
+          f"({sum(1 for p in TOLTE_2 if '#' in RINVII[p])} con l'ancora della riga); "
+          f"{sum(1 for p in _RINVII_DATI if p not in TOLTE_2 and _RINVII_DATI[p] != RINVII[p])} 301 del 5/12 portati all'arrivo finale.")
     print(f"Rimozione del 5/12: {len(RIMOZIONE['rimosse'])} pagine fuori indice non più generate ({sum(1 for v in RIMOZIONE['rimosse'].values() if v['rinvio'] is not None)} con 301, "
           f"{sum(1 for v in RIMOZIONE['rimosse'].values() if v['rinvio'] is None)} con 404), {len(UNITE)} unite all'indice della sezione (301 verso l'ancora), "
           f"{len(RIENTRATE)} rientrate in indice senza pubblicità; {len(righe_rinvii())} righe in {FILE_RINVII}.")

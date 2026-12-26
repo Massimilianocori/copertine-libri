@@ -1,15 +1,9 @@
 {
- "_nota": "Scritto a mano il 20/12/2026 (non da genera.py). Pagine in indice che dopo la riscrittura del 20/12/2026 (pagine quasi doppie) avrebbero ripreso lo script AdSense con la regola automatica (200 parole proprie, somiglianza di sezione sotto 0,6), ma 8 su 9 la passano solo con le tabelle di numeri. Restano senza script e senza riquadri di affiliazione, come a HEAD, finché qualcuno non le rilegge e toglie la riga. genera.py (applica_soglia_adsense) e verifica.py (controlli 34 e 44) leggono questo file.",
+ "_nota": "Scritto a mano il 20/12/2026 (non da genera.py). Pagine in indice che dopo la riscrittura del 20/12/2026 (pagine quasi doppie) avrebbero ripreso lo script AdSense con la regola automatica (200 parole proprie, somiglianza di sezione sotto 0,6), ma 8 su 9 la passano solo con le tabelle di numeri. Restano senza script e senza riquadri di affiliazione, come a HEAD, finché qualcuno non le rilegge e toglie la riga. genera.py (applica_soglia_adsense) e verifica.py (controlli 34 e 44) leggono questo file. 26/12/2026: tolte le righe delle pagine uscite dal sito con il secondo sfoltimento (dati/rimozione.json, sfoltimento_2026_12_26): moved-to/australians/switzerland/, nurses-abroad/jamaica/, nurses-abroad/nepal/, nurses-abroad/philippines/, nurses-abroad/south-africa/, nurses-abroad/sri-lanka/.",
  "dal": "2026-12-20",
  "pagine": [
   "australian-citizenship-ceremony-wait-times/tasmania/",
-  "moved-to/australians/switzerland/",
   "nurses-abroad/india/",
-  "nurses-abroad/jamaica/",
-  "nurses-abroad/nepal/",
-  "nurses-abroad/nigeria/",
-  "nurses-abroad/philippines/",
-  "nurses-abroad/south-africa/",
-  "nurses-abroad/sri-lanka/"
+  "nurses-abroad/nigeria/"
  ]
 }

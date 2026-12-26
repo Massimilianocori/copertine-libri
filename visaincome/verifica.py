@@ -240,6 +240,12 @@ Esce con codice 1 se qualcosa non va.
     20/12/2026, solo da accorciare): errore se superano il tetto, se sono scese sotto 0,70 (tetto da togliere) o se sono più di 0,04
     sotto il tetto (tetto da abbassare) o se il tetto è di un indirizzo non più in sitemap. Stampa le 10 coppie peggiori e il massimo
     per sezione. Le pagine di dati/adsense_in_attesa.json (scritto a mano) restano senza AdSense nei controlli 34 e 44.
+50. (26/12/2026) Frasi e sezioni rimaste monche dopo i link tolti (revisione del secondo sfoltimento). Codice proprio, sul sito scritto,
+    dentro <main> di ogni pagina tranne la 404: a) nessuna sezione h2/h3 con solo il titolo o titolo + paragrafo «lead» (niente
+    tabella, elenco, schede o altro testo); b) nessun pezzo di frase: testo che comincia con la minuscola subito dopo un tag in linea
+    e dopo un «?» o un punto di fine frase nello stesso blocco (citazioni <q> e indirizzi esclusi), nessun blocco che finisce con
+    «Details», «See», «Read», «More» da soli; c) negli indici, nessuna frase «own page», «page of its/their own», «the <Nome> page»
+    se nessuna riga di tabella linka una pagina del sito.
 """
 import html
 import json
@@ -280,10 +286,14 @@ SFOLTITE_V = SOTTILI_V   # nome di prima (sfoltimento del 4/12, pagine poi tolte
 # deboli sono unite all'indice della loro sezione. L'elenco congelato è dati/rimozione.json, letto qui senza passare da genera.py.
 # I controlli delle sezioni tolgono queste pagine dalle pagine attese (TOLTE_V) e non chiedono i link verso di loro; il controllo 44
 # chiede che non esistano, che nessun link interno le raggiunga e che il loro vecchio indirizzo abbia il 301 scritto nell'elenco.
+# 26/12/2026, secondo sfoltimento (controllo 44, parte «26/12»): chiave nuova "sfoltimento_2026_12_26" dello stesso file, pagine in indice
+# senza visite da Google e da assistenti di chat dal 1/11 al 25/12 (TOLTE_2_V). Per i controlli delle sezioni sono pagine tolte come le altre (tolta()).
+# Una pagina rientrata il 5/12 e tolta il 26/12 non è più tra le rientrate da controllare (RIENTRATE_V).
 RIMOZIONE_V = json.loads((SITO.parent / "dati" / "rimozione.json").read_text(encoding="utf-8"))
-TOLTE_V = set(RIMOZIONE_V["rimosse"]) | set(RIMOZIONE_V["unite"])
+TOLTE_2_V = set(RIMOZIONE_V.get("sfoltimento_2026_12_26", {}).get("tolte", {}))
+TOLTE_V = set(RIMOZIONE_V["rimosse"]) | set(RIMOZIONE_V["unite"]) | TOLTE_2_V
 UNITE_V = set(RIMOZIONE_V["unite"])
-RIENTRATE_V = set(RIMOZIONE_V["rientrate"])
+RIENTRATE_V = set(RIMOZIONE_V["rientrate"]) - TOLTE_2_V
 # 20/12/2026: pagine tenute senza script AdSense finché non sono rilette (file scritto a mano; ogni pagina deve esistere ed essere in indice)
 ATTESA_ADS_V = set(json.loads((G.SITO.parent / "dati" / "adsense_in_attesa.json").read_text(encoding="utf-8"))["pagine"])
 
@@ -292,6 +302,10 @@ def fuori_indice(p):
     """Dal 5/12/2026 le pagine che la regola delle pagine in scala terrebbe fuori sono state tolte (TOLTE_V). Dal 15/12/2026 sono fuori
     indice solo le pagine sottili (SOTTILI_V, controllo 48)."""
     return p in SOTTILI_V
+
+
+# 26/12/2026: la riga di una tabella d'indice che linkava una pagina tolta il 26/12 ha l'id dell'ancora del 301 («r-…», controllo 44)
+RE_TR_V = r'<tr(?: id="r-[a-z0-9-]+")?>(.*?)</tr>'
 
 
 def tolta(p):
@@ -507,12 +521,12 @@ def controlla_tf(online=True):
     # dal 5/12/2026 (studio AdSense, V7) la home ha 4 blocchi: collega l'indice della sezione, che elenca i Paesi; mai una pagina fuori indice
     if f'href="{G.SEZ_TF}"' not in casa or any(f'href="{p}"' in casa for p in G.FUORI_INDICE_FISSE):
         errori.append("41: la home non collega l'indice della sezione, o collega una pagina fuori indice")
-    if acceso and con_box != {(G.SEZ_TF if x == "indice" else f"{G.SEZ_TF}{x}/") for x in G.PAGINE_TFA}:
+    if acceso and con_box != {(G.SEZ_TF if x == "indice" else f"{G.SEZ_TF}{x}/") for x in G.PAGINE_TFA} - tolte_tf:
         errori.append("41: riquadro acceso ma non in tutte le pagine previste")
     if G.FUORI_INDICE_FISSE != {f"{G.SEZ_TF}south-korea/"}:
         errori.append("41: le pagine fisse fuori indice non sono più solo la Corea")
-    tw = leggi(G.SEZ_TF + "taiwan/index.html")
-    for x in ("且應具備下列資格", "The English translation is misleading here", "all the listed qualifications", L["tw_zh_cert"]["frammento"]):
+    tw = "" if tolta(G.SEZ_TF + "taiwan/") else leggi(G.SEZ_TF + "taiwan/index.html")   # 26/12/2026: pagina tolta (controllo 44)
+    for x in ("且應具備下列資格", "The English translation is misleading here", "all the listed qualifications", L["tw_zh_cert"]["frammento"]) if tw else ():
         if x not in html.unescape(tw):
             errori.append(f"41: Taiwan: manca la nota sul testo cinese dell'art. 5-1 ({x[:30]})")
     if "one of the listed qualifications" in tw or "or a certificate" in leggi(G.SEZ_TF + "index.html"):
@@ -1312,6 +1326,8 @@ def controlla_rifiuti(online=True):
         if f"<strong>{tx * 100:.1f}%</strong> not issued ({v[3]:,} of {v[1] + v[2] + v[3]:,} decisions)" not in p:
             errori.append(f"Rifiuti: cifra principale di {slug} diversa dal ricalcolo")
     for stato in ("France", "Germany", "Spain", "Italy", "Netherlands"):
+        if tolta(f"visa-refusal-rates/schengen/{stato.lower()}/"):   # 26/12/2026: pagina tolta (secondo sfoltimento, controllo 44)
+            continue
         v, tx = tot(lambda r: r[0] == stato)
         p = (SITO / "visa-refusal-rates" / "schengen" / stato.lower() / "index.html").read_text(encoding="utf-8")
         if f"<strong>{tx * 100:.1f}%</strong> of decisions were visas not issued" not in p:
@@ -1354,7 +1370,8 @@ def controlla_facile():
     anni = sorted(R["schengen"], key=int)
     a1 = anni[-1]
     pagine = sorted((SITO / "visa-refusal-rates").glob("*/easiest-schengen-visa/index.html"))
-    if len(pagine) < 30:
+    n_tolte_f = sum(1 for p in TOLTE_2_V if re.fullmatch(r"visa-refusal-rates/[^/]+/easiest-schengen-visa/", p))   # 26/12/2026 (controllo 44)
+    if len(pagine) + n_tolte_f < 30:
         errori.append(f"Facile: solo {len(pagine)} pagine 'easiest-schengen-visa'")
     sitemap = sitemap_completa()
     for f in pagine:
@@ -1547,7 +1564,7 @@ def controlla_altri():
     attese = {n for n in au["naz"] if n not in escl and sum(au_po(n, a1)) >= soglia}
     t = (SITO / "visa-refusal-rates" / "australia-visas" / "index.html").read_text(encoding="utf-8")
     tab = re.search(r'<table class="ord[^"]*" id="t-au">.*?<tbody>(.*?)</tbody>', t, re.S)
-    righe = re.findall(r"<tr>(.*?)</tr>", tab.group(1), re.S) if tab else []
+    righe = re.findall(RE_TR_V, tab.group(1), re.S) if tab else []
     if len(righe) != len(attese):
         errori.append(f"Altri: tabella australiana con {len(righe)} righe, attese {len(attese)} (soglia {soglia})")
     for r in righe:
@@ -1710,6 +1727,8 @@ def controlla_trasferimenti():
     # pagine della nazionalità: totale UE, righe dei Paesi
     for c, s in slug_naz.items():
         f = base / s / "index.html"
+        if tolta(f"moved-to/{s}/"):   # 26/12/2026: pagina della nazionalità tolta (controllo 44)
+            continue
         if not f.exists():
             errori.append(f"Trasferimenti: manca la pagina {s}")
             continue
@@ -1718,7 +1737,7 @@ def controlla_trasferimenti():
         if f"<strong>{num(ue[y1][0])}</strong> " not in re.search(r'<p class="lead">(.*?)</p>', t, re.S).group(1) or f"({num(ue[y0][0])})" not in t:
             errori.append(f"Trasferimenti: totale UE di {s} diverso dai dati")
         tab = re.search(r'id="t-tr"[^>]*>.*?<tbody>(.*?)</tbody>', t, re.S).group(1)
-        righe = re.findall(r'<tr><td>(?:<a href="([^"]+)">)?([^<]+)(?:</a>)?</td><td class="n" data-v="(\d+)">', tab)
+        righe = re.findall(r'<tr(?: id="r-[a-z0-9-]+")?><td>(?:<a href="([^"]+)">)?([^<]+)(?:</a>)?</td><td class="n" data-v="(\d+)">', tab)   # 26/12: righe «r-»
         for href, nome, x in righe:
             g = next((k for k, n in nomi.items() if n == nome), None)
             if g is None or eu[c][g][y1][0] != int(x):
@@ -1871,6 +1890,8 @@ def controlla_mev():
     n = 1
     for p in sorted(paesi):
         slug = G.SLUG_RIF[p]
+        if tolta(f"visa-refusal-rates/{slug}/"):   # 26/12/2026: pagina tolta (controllo 44)
+            continue
         fp = SITO / "visa-refusal-rates" / slug / "index.html"
         tp = fp.read_text(encoding="utf-8")
         n += 1
@@ -1995,7 +2016,7 @@ def controlla_selt():
                 errori.append("SELT: totali della prima frase dell'indice diversi dal ricalcolo")
             for tid, attesi in (("t-uk-c", {c: sum(1 for r in uk if r[2] == c) for c in citta}), ("t-est", {p: sum(1 for r in est if r[2] == p) for p in paesi})):
                 tab = re.search(r'<table[^>]*id="%s".*?</table>' % tid, main, re.S)
-                righe = re.findall(r'<tr><td>(.*?)</td><td class="n" data-v="(\d+)"', tab.group(0)) if tab else []
+                righe = re.findall(r'<tr(?: id="r-[a-z0-9-]+")?><td>(.*?)</td><td class="n" data-v="(\d+)"', tab.group(0)) if tab else []   # 26/12: righe «r-»
                 if len(righe) != len(attesi) or sorted(int(x[1]) for x in righe) != sorted(attesi.values()) or sum(int(x[1]) for x in righe) != sum(attesi.values()):
                     errori.append(f"SELT: tabella {tid} dell'indice diversa dal ricalcolo ({len(righe)} righe, attese {len(attesi)})")
             if b2_ok and "B2 for settlement applications made on or after 26 March 2027" not in prima:
@@ -2168,6 +2189,8 @@ def controlla_ppsn():
         atteso = atteso and not tolta(f"moved-to/{s}/ireland/")   # 5/12/2026: pagina tolta (controllo 44): il blocco dell'hub resta, senza link
         if f.exists() != atteso:
             errori.append(f"PPS: pagina {s}/ireland {'mancante' if atteso else 'in più'}")
+        if tolta(f"moved-to/{s}/"):   # 26/12/2026: pagina della nazionalità tolta (controllo 44); i numeri restano nell'indice della sezione
+            continue
         hub = (SITO / "moved-to" / s / "index.html").read_text(encoding="utf-8")
         if 'id="ireland-pps"' not in hub or (atteso and 'href="ireland/"' not in hub):
             errori.append(f"PPS: blocco o link all'Irlanda mancante nella pagina della nazionalità {s}")
@@ -2330,7 +2353,7 @@ def controlla_dtv(online=True):
                 errori.append(f"DTV: data di modifica della pagina ufficiale mancante nella prima frase di {slug}")
         else:
             tab = re.search(r'id="t-dtv">.*?<tbody>(.*?)</tbody>', main, re.S).group(1)
-            righe = re.findall(r"<tr>(.*?)</tr>", tab, re.S)
+            righe = re.findall(RE_TR_V, tab, re.S)
             if len(righe) != len(L):
                 errori.append(f"DTV: la tabella dell'indice ha {len(righe)} righe, attese {len(L)}")
             for x in L:
@@ -2432,6 +2455,8 @@ def _controlla_dtv_temi(D, aff, sitemap, letto, costo):
     for slug in TEMI_DTV_SLUG:
         percorso = f"thailand-dtv-visa/{slug}/"
         f = SITO / percorso / "index.html"
+        if tolta(percorso):   # 26/12/2026: pagina tolta (controllo 44)
+            continue
         if not f.exists():
             errori.append(f"DTV temi: {percorso} mancante")
             continue
@@ -2469,12 +2494,12 @@ def _controlla_dtv_temi(D, aff, sitemap, letto, costo):
                 errori.append(f"DTV temi: SafetyWing prima delle informazioni ufficiali in {percorso}")
         elif sw:
             errori.append(f"DTV temi: link SafetyWing in {percorso} ma voce spenta")
-        if 'href="../"' not in main or any(f'href="../{x}/"' not in main for x in TEMI_DTV_SLUG if x != slug):
+        if 'href="../"' not in main or any(f'href="../{x}/"' not in main for x in TEMI_DTV_SLUG if x != slug and not tolta(f"thailand-dtv-visa/{x}/")):
             errori.append(f"DTV temi: {percorso} non rimanda all'indice o alle altre pagine per tema")
         faq_ok(percorso, t, main)
     def righe(main, id_tab):
         m = re.search(rf'id="{id_tab}">.*?<tbody>(.*?)</tbody>', main, re.S)
-        return re.findall(r"<tr>(.*?)</tr>", m.group(1), re.S) if m else []
+        return re.findall(RE_TR_V, m.group(1), re.S) if m else []
     # costo
     if "fee" in pagine:
         main = pagine["fee"]
@@ -2595,7 +2620,7 @@ def _controlla_dtv_temi(D, aff, sitemap, letto, costo):
     t_i = (SITO / "thailand-dtv-visa" / "index.html").read_text(encoding="utf-8")
     m_i = t_i.split('<main id="main">', 1)[1].split("</main>", 1)[0]
     faq_ok("thailand-dtv-visa/", t_i, m_i)
-    if any(f'href="{x}/"' not in m_i for x in TEMI_DTV_SLUG):
+    if any(f'href="{x}/"' not in m_i for x in TEMI_DTV_SLUG if not tolta(f"thailand-dtv-visa/{x}/")):
         errori.append("DTV: l'indice non rimanda a tutte le pagine per tema")
     for percorso in [p_ for p_ in G.FAQ_DTV if p_ != "thailand-dtv-visa/" and p_.count("/") == 2 and p_.split("/")[1] not in TEMI_DTV_SLUG and not tolta(p_)]:
         t_s = (SITO / percorso / "index.html").read_text(encoding="utf-8")
@@ -2932,7 +2957,7 @@ def controlla_graduate(online=True):
             errori.append("Graduate: citazione di GR 8.1 mancante")
     if "cost" in P:
         tab = re.search(r'id="t-famiglie-grad".*?<tbody>(.*?)</tbody>', P["cost"][1], re.S).group(1)
-        for (a, f), riga in zip(((1, 0), (2, 0), (2, 1), (2, 2)), re.findall(r"<tr>(.*?)</tr>", tab, re.S)):
+        for (a, f), riga in zip(((1, 0), (2, 0), (2, 1), (2, 2)), re.findall(RE_TR_V, tab, re.S)):
             for mesi in (24, 18, 36):
                 v = gbp(py_costo(mesi, a, f, k)["totale"])
                 if v not in riga:
@@ -3083,7 +3108,7 @@ def controlla_mx(online=True):
             if x not in testo:
                 errori.append(f"Messico: indice senza {x!r}")
         tab = re.search(r'id="t-cons-mx".*?<tbody>(.*?)</tbody>', main, re.S)
-        righe = re.findall(r"<tr>(.*?)</tr>", tab.group(1), re.S) if tab else []
+        righe = re.findall(RE_TR_V, tab.group(1), re.S) if tab else []
         if len(righe) != len(cons):
             errori.append(f"Messico: righe della tabella dei consolati {len(righe)} invece di {len(cons)}")
         for c in cons:
@@ -3107,7 +3132,7 @@ def controlla_mx(online=True):
             if x not in testo:
                 errori.append(f"Messico: pagina dei costi senza {x!r}")
         tab = re.search(r'id="t-esempi-mx".*?<tbody>(.*?)</tbody>', P["fees"][1], re.S).group(1)
-        for (n_, c), riga in zip(((1, L["a4_rt"]["1"][1]), (2, L["a4_rt"]["1"][1]), (1, L["a4_rp"][1]), (2, L["a4_rp"][1])), re.findall(r"<tr>(.*?)</tr>", tab, re.S)):
+        for (n_, c), riga in zip(((1, L["a4_rt"]["1"][1]), (2, L["a4_rt"]["1"][1]), (1, L["a4_rp"][1]), (2, L["a4_rp"][1])), re.findall(RE_TR_V, tab, re.S)):
             if mx(n_ * c) not in riga or imp(n_ * 56, "USD") not in riga:
                 errori.append(f"Messico: esempio dei costi sbagliato: {n_} × {c}")
     if "income-requirements" in P:
@@ -3311,7 +3336,8 @@ def controlla_it(online=True):
             if x not in testo:
                 errori.append(f"Italia: indice senza {x!r}")
         tab = re.search(r'id="t-enti-it".*?<tbody>(.*?)</tbody>', main, re.S)
-        righe = re.findall(r"<tr>(.*?)</tr>", tab.group(1), re.S) if tab else []
+        # 26/12/2026: la riga di un ente senza più la sua pagina ha l'id dell'ancora del 301 (controllo 44) e il nome senza link
+        righe = [f'href="{i}/"' * bool(i) + r for i, r in re.findall(r'<tr(?: id="r-([a-z0-9-]+)")?>(.*?)</tr>', tab.group(1), re.S)] if tab else []
         if len(righe) != len(enti):
             errori.append(f"Italia: righe della tabella degli enti {len(righe)} invece di {len(enti)}")
         for E in enti:
@@ -3330,7 +3356,7 @@ def controlla_it(online=True):
             if x not in testo:
                 errori.append(f"Italia: pagina dei mezzi senza {x!r}")
         tab = re.search(r'id="t-mezzi-it".*?<tbody>(.*?)</tbody>', main, re.S)
-        for r in re.findall(r"<tr>(.*?)</tr>", tab.group(1) if tab else "", re.S):
+        for r in re.findall(RE_TR_V, tab.group(1) if tab else "", re.S):
             v = re.search(r'<th[^>]*>([A-Z]{3}) ', r).group(1)
             tasso = G.CAMBI["tassi"][v] if v in G.CAMBI["tassi"] else D["cambi_bdi"]["anni"]["2025"][v]
             if f"{L['mezzi'] * tasso:,.0f}" not in r:
@@ -3379,6 +3405,9 @@ def controlla_it(online=True):
             if html.escape(D["fonti"][k_]["url"]) not in main:
                 errori.append(f"Italia: link al bando mancante nella pagina di {E['id']}")
     for k_, f in D["fonti"].items():
+        di_enti = [E_ for E_ in enti if k_ in E_["fonti"]]
+        if di_enti and all(tolta(f"study-in-italy/{E_['id']}/") for E_ in di_enti):   # 26/12/2026: fonte solo della pagina tolta (controllo 44)
+            continue
         if html.escape(f["url"]) not in tutto:
             errori.append(f"Italia: fonte non citata in nessuna pagina della sezione: {k_}")
     for f, link in (("index.html", 'href="study-in-italy/"'), ("how-it-works/index.html", 'href="../study-in-italy/"'),
@@ -3456,7 +3485,7 @@ def controlla_f7(online=True):
     sez = "italy-7-percent-flat-tax/"
     cart = SITO / sez.rstrip("/")
     trovate = {f.parent.relative_to(cart).as_posix().replace(".", "") for f in cart.rglob("index.html")}
-    if trovate != {"", "regions"}:
+    if trovate != {"", "regions"} - ({"regions"} if tolta(sez + "regions/") else set()):   # 26/12/2026: regions/ tolta (controllo 44)
         errori.append(f"7%: pagine diverse da quelle attese: {sorted(trovate)}")
     sitemap = sitemap_completa()
     P = {}
@@ -3508,7 +3537,7 @@ def controlla_f7(online=True):
                 errori.append(f"7%: fonte non citata nella sezione: {k_}")
         # tabella delle regioni
         tab = re.search(r'id="t-regioni-f7".*?<tbody>(.*?)</tbody>', main, re.S)
-        righe = re.findall(r"<tr>(.*?)</tr>", tab.group(1), re.S) if tab else []
+        righe = re.findall(RE_TR_V, tab.group(1), re.S) if tab else []
         attese = {}
         for c in comuni:
             a = area(c)
@@ -3531,7 +3560,7 @@ def controlla_f7(online=True):
             errori.append(f"7%: totale entro la soglia {tot[1]} (1/1/2025) non nella pagina o diverso da 2.535 (verifica del 30/10/2026)")
         # Comuni vicini alla soglia
         tab = re.search(r'id="t-vicini-f7".*?<tbody>(.*?)</tbody>', main, re.S)
-        righe = re.findall(r"<tr>(.*?)</tr>", tab.group(1), re.S) if tab else []
+        righe = re.findall(RE_TR_V, tab.group(1), re.S) if tab else []
         vicini = [c for c in comuni if area(c) and (abs(c[5] - soglia) <= 1000 or abs(c[6] - soglia) <= 1000)]
         if len(righe) != len(vicini):
             errori.append(f"7%: Comuni vicini alla soglia {len(righe)} invece di {len(vicini)}")
@@ -3550,7 +3579,7 @@ def controlla_f7(online=True):
         for r in ("Lazio", "Marche", "Umbria"):
             cc = [c for c in comuni if c[4] == r and area(c) in (2, 3)]
             tab = re.search(rf'id="t-sisma-{r.lower()}".*?<tbody>(.*?)</tbody>', main, re.S)
-            righe = re.findall(r"<tr>(.*?)</tr>", tab.group(1), re.S) if tab else []
+            righe = re.findall(RE_TR_V, tab.group(1), re.S) if tab else []
             if len(righe) != len(cc):
                 errori.append(f"7%: {r}, {len(righe)} Comuni del sisma invece di {len(cc)}")
             for c in cc:
@@ -3796,8 +3825,9 @@ def controlla_sr():
         primo = re.search(r'<p class="lead">(.*?)</p>', rp.split('<main id="main">', 1)[1], re.S).group(1)
         if f'href="../../{sez}"' not in primo or f"{pc(tot) * 100:.1f}%" not in primo:
             errori.append(f"SR {gl}: la prima risposta della pagina dei rifiuti {slug_p} non porta all'hub o ha un'altra cifra")
-        fp = (SITO / "visa-refusal-rates" / slug_p / "easiest-schengen-visa" / "index.html").read_text(encoding="utf-8")
-        if f'href="../../../{sez}"' not in fp:
+        fpp = SITO / "visa-refusal-rates" / slug_p / "easiest-schengen-visa" / "index.html"
+        fp = "" if tolta(f"visa-refusal-rates/{slug_p}/easiest-schengen-visa/") else fpp.read_text(encoding="utf-8")   # 26/12/2026: tolta (controllo 44)
+        if fp and f'href="../../../{sez}"' not in fp:
             errori.append(f"SR {gl}: la pagina easiest di {slug_p} non porta all'hub")
         for s in ok:
             if tolta(f"visa-refusal-rates/schengen/{slug(s)}/"):
@@ -3894,6 +3924,8 @@ def controlla_esperimento():
 
     n_csv = 0
     for s in tratt + (contr if chiuso else []):
+        if tolta(f"visa-refusal-rates/{s}/"):   # 26/12/2026: pagina dell'esperimento chiuso tolta con il secondo sfoltimento (controllo 44)
+            continue
         p = slug_p[s]
         t = leggi(f"visa-refusal-rates/{s}/index.html")
         perc = f"visa-refusal-rates/{s}/"
@@ -5480,7 +5512,7 @@ def controlla_tu():
     for f, x in (("index.html", f'href="{sez}"'), ("how-it-works/index.html", f'href="../{sez}"')):
         if x not in leggi(f):
             errori.append(f"30: manca il link {x} in {f}")
-    if "top-university" in G.piede_en("") or any("top-university" in leggi(f"visa-refusal-rates/{c}/index.html") for c in G.ESP.get("controllo", [])):
+    if "top-university" in G.piede_en("") or any("top-university" in leggi(f"visa-refusal-rates/{c}/index.html") for c in G.ESP.get("controllo", []) if not tolta(f"visa-refusal-rates/{c}/")):
         errori.append("30: il piè di pagina comune o una pagina di controllo dell'esperimento è cambiata")
     return errori, len(pagine), note
 
@@ -5499,7 +5531,7 @@ def _righe31(main, id_tab):
     m = re.search(rf'<table[^>]*id="{id_tab}".*?<tbody>(.*?)</tbody>', main, re.S)
     if not m:
         return None
-    return [[_testo29(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S)] for tr in re.findall(r"<tr>(.*?)</tr>", m.group(1), re.S)]
+    return [[_testo29(c) for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S)] for tr in re.findall(RE_TR_V, m.group(1), re.S)]
 
 
 def _usd31(x):
@@ -5726,7 +5758,7 @@ def controlla_h1b(online=True):
                 or "Proclamation 10973" not in stato[1][2] or "outside the United States" not in stato[1][2] or "national interest" not in stato[1][2]):
             errori.append("31: tabella dello stato delle regole: proposta presentata come in vigore o dati mancanti")
         for x in ("lottery-odds/", f"../{G.SEZ_OPT}"):
-            if f'href="{x}"' not in main:
+            if f'href="{x}"' not in main and not tolta(f"{sez}lottery-odds/" if x == "lottery-odds/" else G.SEZ_OPT):   # 26/12/2026 (controllo 44)
                 errori.append(f"31: manca il link {x} nell'indice")
     if "lottery-odds" in pagine:
         t, main = pagine["lottery-odds"]
@@ -5807,7 +5839,7 @@ def controlla_h1b(online=True):
     for f, x in (("index.html", f'href="{sez}"'), ("how-it-works/index.html", f'href="../{sez}"'), (f"{G.SEZ_OPT}index.html", f'href="../{sez}"')):
         if x not in leggi(f):
             errori.append(f"31: manca il link {x} in {f}")
-    if "h1b" in G.piede_en("") or any("h1b-wage-level" in leggi(f"visa-refusal-rates/{c}/index.html") for c in G.ESP.get("controllo", [])):
+    if "h1b" in G.piede_en("") or any("h1b-wage-level" in leggi(f"visa-refusal-rates/{c}/index.html") for c in G.ESP.get("controllo", []) if not tolta(f"visa-refusal-rates/{c}/")):
         errori.append("31: il piè di pagina comune o una pagina di controllo dell'esperimento è cambiata")
     # 9. online: documenti del Federal Register riletti (tipo, citazione, data)
     if online:
@@ -6255,6 +6287,7 @@ def controlla_al(online=True):
     attese |= {f.parent.relative_to(SITO).as_posix() + "/" for f in (SITO / "study-in-italy").rglob("index.html")}
     attese |= {"italy-7-percent-flat-tax/", "italy-7-percent-flat-tax/regions/"}
     attese = {p for p in attese if not G.fuori_indice(p)}
+    attese |= {p for p in TOLTE_2_V if p.startswith("study-in-italy/")}   # 26/12/2026: tolte, contano tra le 19 (controllo 44)
     n_base35 = len(attese)
     if attese != set(G.pagine_al()):
         errori.append(f"35: pagine del riquadro diverse da genera.pagine_al(): {sorted(attese ^ set(G.pagine_al()))}")
@@ -6401,7 +6434,8 @@ def controlla_wise(online=True):
     if attese != {p for p in attese if G.in_wise(p)} or any(G.in_wise(p) for p in cartelle("moved-to", 2) - attese - SOTTILI_V):
         errori.append(f"36: pagine del riquadro diverse da genera.in_wise(): {sorted(p for p in attese if not G.in_wise(p))[:5]}")
     n_tr = len({p for p in attese if p.startswith("moved-to/")})
-    if len(attese) < 100 or n_tr < 80:
+    n_t36 = sum(1 for p in TOLTE_2_V if p.startswith("moved-to/") or p.startswith("mexico-residency/") and p != "mexico-residency/fees/")   # 26/12/2026
+    if len(attese) + n_t36 < 100 or n_tr + sum(1 for p in TOLTE_2_V if p.startswith("moved-to/")) < 80:
         errori.append(f"36: troppo poche pagine attese per il riquadro ({len(attese)}, Who moved where {n_tr})")
     attese = {p for p in attese if not aff_tolto(p, "aff-wise-h")}   # 5/12/2026, V5: non su «Who moved where» né sotto 200 parole proprie
     if not 15 <= len(attese) <= 40:
@@ -6732,6 +6766,8 @@ def controlla_fuori_indice():
     # elenco delle pagine che restano in indice, ricalcolato dai dati
     tieni = {p for p, n in N["visite"].items() if n >= 1}
     for p in tieni:
+        if tolta(p):   # 26/12/2026: pagina tolta con il secondo sfoltimento (controllo 44)
+            continue
         if not (SITO / p / "index.html").exists() or not any(re.match(r, p) for r in SEZ.values()):
             errori.append(f"34: noindex.json: {p} non è una pagina delle sezioni in scala")
     for c, v in G.NAZ_TR.items():   # prime 3 destinazioni per numero dell'ultimo anno
@@ -6893,10 +6929,12 @@ def controlla_de(online=True):
     def volume(frase):
         return sum((D["domanda"]["query"].get(f"{p}|{frase}") or {}).get("volume") or 0 for p in D["domanda"]["paesi"])
     attese = {G.SEZ_ASS_DE} | {f"{G.SEZ_ASS_DE}{v['id']}/" for v in G.PAG_DE}
+    n_tolte_de = len(attese & TOLTE_V)   # 26/12/2026: pagine tolte con il secondo sfoltimento (controllo 44)
+    attese -= TOLTE_V
     trovate = {str(f.parent.relative_to(SITO)) + "/" for f in (SITO / G.SEZ_ASS_DE).rglob("index.html")}
     if trovate != attese:
         errori.append(f"38: pagine diverse dalle attese: in più {sorted(trovate - attese)}, mancanti {sorted(attese - trovate)}")
-    if len(attese) != 8:
+    if len(attese) + n_tolte_de != 8:
         errori.append(f"38: attese 8 pagine (indice + 7), sono {len(attese)}")
     mappa = sitemap_completa()
     frammenti = [v["frammento"] for v in L.values() if not v["fonte"] == "ottonova"] + [v["frammento"] for v in DA["letture"].values()]
@@ -6956,6 +6994,24 @@ def controlla_de(online=True):
                 errori.append(f"38: {p}: titolo diverso dalla prima variante entro 65 caratteri")
             if "The answer in short" not in main or main.index("The answer in short") > main.index("What the official sources say"):
                 errori.append(f"38: {p}: la risposta in breve non è prima delle citazioni")
+    # 26/12/2026: le parole ufficiali delle pagine tolte (ogni lettura dei loro blocchi) sono nell'indice, con la fonte e la data
+    # di lettura; la riga della tabella ha l'id del 301 e porta alla sezione dello scopo
+    if not tolta(G.SEZ_ASS_DE):
+        idx = leggi(G.SEZ_ASS_DE + "index.html")
+        pulito = html.unescape(idx.split('<main id="main">', 1)[1].split("</main>", 1)[0])
+        for v in G.PAG_DE:
+            if not tolta(f"{G.SEZ_ASS_DE}{v['id']}/"):
+                continue
+            if f'<h3 id="{v["id"]}">' not in idx or f'<tr id="r-{v["id"]}"><td><a href="#{v["id"]}">' not in idx:
+                errori.append(f"38: indice: {v['id']} tolta il 26/12 senza la sua sezione (h3 id) o senza la riga che ci porta")
+            for b in v["blocchi"]:
+                for k in b[2]:
+                    x = L.get(k) or DA["letture"].get(k) or {}
+                    fo = D["fonti"].get(x.get("fonte"), {})
+                    if not x.get("frammento") or x["frammento"] not in pulito:
+                        errori.append(f"38: indice: lettura {k} della pagina tolta {v['id']} non citata")
+                    elif fo and f"read on {G.data_lunga(fo['letto_il'])}" not in pulito:
+                        errori.append(f"38: indice: fonte di {k} senza la data di lettura")
     for d, nome in ((titoli, "titolo"), (descr, "descrizione")):
         for x, pp in d.items():
             if len(pp) > 1:
@@ -6964,6 +7020,8 @@ def controlla_de(online=True):
     frasi_titolo = {"": "health insurance germany", "private-or-public/": "private health insurance germany", "students/": "student health insurance germany",
                     "travel-insurance/": "travel insurance germany", "work-visa-eu-blue-card/": "health insurance for expats in germany"}
     for suff, frase in frasi_titolo.items():
+        if tolta(G.SEZ_ASS_DE + suff):
+            continue
         t = leggi(G.SEZ_ASS_DE + suff + "index.html")
         tit = html.unescape(re.search(r"<title>(.*?)</title>", t).group(1)).lower()
         if volume(frase) <= 0 or not tit.startswith(frase):
@@ -7048,7 +7106,7 @@ def controlla_de(online=True):
         i_box = main.index('id="aff-ot-h"')
         if not main.index("What the official sources say") < i_box < main.index("Questions people ask"):
             errori.append(f"38: {rel_p}: il riquadro non è tra le parole ufficiali e le FAQ")
-    if acceso and con_box != ammesse:
+    if acceso and con_box != ammesse - TOLTE_V:
         errori.append(f"38: ottonova acceso ma riquadro in {sorted(con_box)} invece di {sorted(ammesse)}")
     priv = leggi("privacy.html")
     if ("ottonova" in priv) != acceso:
@@ -7133,8 +7191,10 @@ def controlla_av(online=True):
     def volume(frase):
         return sum((D["domanda"]["query"].get(f"{p}|{frase}") or {}).get("volume") or 0 for p in D["domanda"]["paesi"])
     attese = {G.SEZ_AV, G.SEZ_AV_CALC, G.SEZ_AV_TAR} | {f"{G.SEZ_AV}{v['id']}/" for v in G.PAG_AV}
+    n_tolte_av = len(attese & TOLTE_V)   # 26/12/2026: pagine tolte con il secondo sfoltimento (controllo 44)
+    attese -= TOLTE_V
     trovate = {str(f.parent.relative_to(SITO)) + "/" for f in (SITO / G.SEZ_AV).rglob("index.html")}
-    if trovate != attese or len(attese) != 11:
+    if trovate != attese or len(attese) + n_tolte_av != 11:
         errori.append(f"40: pagine diverse dalle 11 attese: in più {sorted(trovate - attese)}, mancanti {sorted(attese - trovate)}")
     mappa = sitemap_completa()
     pezzi = set()
@@ -7254,7 +7314,7 @@ def controlla_av(online=True):
         for x, pp in d.items():
             if len(pp) > 1:
                 errori.append(f"40: {nome} uguale in {pp}")
-    if acceso and con_box != set(G.PAGINE_ME):
+    if acceso and con_box != {x for x in G.PAGINE_ME if not tolta(G.SEZ_AV if x == "indice" else f"{G.SEZ_AV}{x}/")}:
         errori.append(f"40: riquadro acceso in {sorted(con_box)} invece di {sorted(G.PAGINE_ME)}")
     me = A.get("_migration_expert", {})
     if bool(me.get("attivo")) != acceso or (acceso and me.get("url") != G.URL_ME):
@@ -7269,18 +7329,20 @@ def controlla_av(online=True):
                 errori.append(f"40: riquadro spento ma {f.relative_to(SITO)} contiene un link o il riquadro del partner")
     note.append(f"Migration Expert {'acceso' if acceso else 'spento'}: {len(con_box)} pagine con il riquadro")
     # tabella dei punti completa nella pagina del calcolatore; dati del calcolatore = dati
-    tc = leggi(G.SEZ_AV_CALC + "index.html")
-    for r in D["punti"] + D["nomina"]:
+    tc = "" if tolta(G.SEZ_AV_CALC) else leggi(G.SEZ_AV_CALC + "index.html")   # 26/12/2026: calcolatore tolto (controllo 44)
+    for r in (D["punti"] + D["nomina"]) if tc else []:
         if f'<q class="cit-av">{html.escape(r["parole"])}</q></td><td class="n"><strong>{r["punti"]}</strong>' not in tc:
             errori.append(f"40: calcolatore: riga {r['id']} ({r['punti']} punti) non in tabella con le parole ufficiali")
         if r["legge"] and f"Schedule 6D, item {r['voce']}" not in tc:
             errori.append(f"40: calcolatore: riga {r['id']} senza la voce della Schedule 6D")
-    for f in ("pts189", "pts190", "pts491", "reg3"):
+    for f in ("pts189", "pts190", "pts491", "reg3") if tc else ():
         if html.escape(D["fonti"][f].get("pubblico") or D["fonti"][f]["url"]) not in tc:
             errori.append(f"40: calcolatore: manca il link alla fonte {f}")
     m = re.search(r"data-punti-au data-k='([^']*)'", tc)
     K = json.loads(html.unescape(m.group(1))) if m else {}
-    if not K or K.get("punti") != {r["id"]: r["punti"] for r in D["punti"]} or K.get("nomina") != {"189": 0, "190": 5, "491": 15} or K.get("soglia") != 65 or K.get("tetto") != 20:
+    if not tc:
+        pass
+    elif not K or K.get("punti") != {r["id"]: r["punti"] for r in D["punti"]} or K.get("nomina") != {"189": 0, "190": 5, "491": 15} or K.get("soglia") != 65 or K.get("tetto") != 20:
         errori.append("40: calcolatore: i dati scritti nella pagina non sono quelli di dati/australia_visti.json")
     else:
         random.seed(40)
@@ -7310,13 +7372,13 @@ def controlla_av(online=True):
                     break
             note.append(f"calcolatore: {len(casi)} casi JS = Python; massimo {max(x for x in js if x is not None)} punti")
     # pagina delle tariffe: tutte le voci
-    tt = html.unescape(leggi(G.SEZ_AV_TAR + "index.html"))
-    for visto, t in D["tariffe"].items():
+    tt = "" if tolta(G.SEZ_AV_TAR) else html.unescape(leggi(G.SEZ_AV_TAR + "index.html"))   # 26/12/2026: pagina tolta (controllo 44)
+    for visto, t in D["tariffe"].items() if tt else ():
         for r in t["righe"]:
             if r["frammento"] not in tt or any(f"AUD {n:,}" not in tt for n in r["importi"]):
                 errori.append(f"40: tariffe: riga {visto}/{r['id']} senza frammento o importi")
     # collegamenti dalle pagine australiane; pagine dell'esperimento intatte
-    for p in ("", G.SEZ_AU, G.SEZ_TEMPI_CER):
+    for p in ("", G.SEZ_AU, G.SEZ_TEMPI_CER) if not tolta(G.SEZ_AV_CALC) else ():   # 26/12/2026: calcolatore tolto
         if G.SEZ_AV_CALC not in leggi(p + "index.html"):
             errori.append(f"40: {p or 'home'}: manca il link alla sezione")
     for f in (SITO / "visa-refusal-rates").glob("*/index.html"):
@@ -7385,7 +7447,8 @@ def controlla_stessa_naz_lastmod():
                 errori.append(f"43: {p}: {d} è già linkata fuori dalla riga")
         if G.impronta_contenuto(t) != G.impronta_contenuto(fuori):
             errori.append(f"43: {p}: la riga entra nell'impronta del lastmod")
-    if n_righe < 20:   # 5/12/2026: erano 30; con le pagine tolte dal sito (controllo 44) le righe con almeno un link sono meno
+    n_t43 = sum(1 for p in TOLTE_2_V if p in paesi)   # 26/12/2026: pagine Paese tolte con il secondo sfoltimento
+    if n_righe + n_t43 < 20:   # 5/12/2026: erano 30; con le pagine tolte dal sito (controllo 44) le righe con almeno un link sono meno
         errori.append(f"43: solo {n_righe} righe «More about» con link")
     # l'impronta non deve vedere le date di lettura/scaricamento
     provate = 0
@@ -7438,6 +7501,7 @@ def pagine_formato_esteso():
         for f in (SITO / sez).rglob("index.html"):
             attese[f.relative_to(SITO).as_posix()[:-len("index.html")]] = g
     sitemap = sitemap_completa()
+    attese = {p: g for p, g in attese.items() if not tolta(p)}   # 26/12/2026: pagine tolte con il secondo sfoltimento (controllo 44)
     dentro = {p: g for p, g in attese.items() if f"<loc>{G.URL_SITO}/{p}</loc>" in sitemap}
     return dentro, {p: g for p, g in attese.items() if p not in dentro}
 
@@ -7458,7 +7522,10 @@ def controlla_formato_esteso():
     conti = {}
     for g in dentro.values():
         conti[g] = conti.get(g, 0) + 1
-    if conti.get("facile", 0) < 30 or conti.get("hub") != 4 or conti.get("escluso") != len(E["escluse"]) or conti.get("generale") != 2:
+    # 26/12/2026: le pagine tolte con il secondo sfoltimento contano tra le attese (controllo 44)
+    t_fac = sum(1 for p in G.PAESI_FACILE if tolta(f"visa-refusal-rates/{G.SLUG_RIF[p]}/easiest-schengen-visa/"))
+    t_esc = sum(1 for s in E["escluse"] if tolta(f"visa-refusal-rates/{s}/"))
+    if conti.get("facile", 0) + t_fac < 30 or conti.get("hub") != 4 or conti.get("escluso", 0) + t_esc != len(E["escluse"]) or conti.get("generale") != 2:
         errori.append(f"45: pagine del formato esteso (V2) in indice diverse dalle attese: {conti}")
     sottili_g = {g: sum(1 for p, x in fuori.items() if x == g and p in SOTTILI_V) for g in ("selt", "cer")}   # 15/12/2026: online ma fuori indice
     if conti.get("selt", 0) + sottili_g["selt"] < 20 or conti.get("cer", 0) + sottili_g["cer"] < 20:
@@ -7573,6 +7640,148 @@ def controlla_formato_esteso():
 RM_GIORNO, RM_INIZIO_VISITE, RM_SOGLIA_RIENTRO = "2026-12-05", "2026-10-17", 3
 RM_HOST_VECCHIO = "https://visa-income-checker.netlify.app"
 RM_FILE = "_redirects"
+# 26/12/2026, secondo sfoltimento (chiave "sfoltimento_2026_12_26" di dati/rimozione.json, regole in raccolta/rimozione.py). Regole, date e
+# file scritti qui e ricontrollati con codice proprio (controlla_secondo_giro): pagine in indice al commit con 0 visite nel periodo, tranne
+# home, primo livello, menu e piè di pagina, pagine sopra una pagina che resta; 301 verso la pagina più vicina sopra di lei che resta
+# (l'indice della sezione per il secondo livello; la home se non resta niente) con l'ancora della riga; i 301 del primo giro verso una pagina tolta qui arrivano all'arrivo finale in un salto.
+RM2_CHIAVE, RM2_GIORNO, RM2_PERIODO = "sfoltimento_2026_12_26", "2026-12-26", "2026-11-01 / 2026-12-25"
+RM2_VISITE = SITO.parent.parent / "studio-business" / "strumenti" / "visa_visite_nov_dic.json"
+
+
+def _rm_arrivo_finale(arrivo, rinvii):
+    """Arrivo di un 301 dopo aver seguito i 301 delle pagine tolte (catena primo giro -> secondo giro)."""
+    for _ in range(5):
+        if arrivo is None or arrivo.split("#")[0] not in rinvii:
+            return arrivo
+        arrivo = rinvii[arrivo.split("#")[0]]
+    return "catena troppo lunga"
+
+
+def _rm_link(percorso, frammento):
+    """Percorsi del sito linkati (href relativi) in un frammento della pagina `percorso`."""
+    import posixpath
+    base = "/" + (percorso if percorso.endswith("/") or not percorso else posixpath.dirname(percorso) + "/" if "/" in percorso else "")
+    out = set()
+    for h in re.findall(r'href="([^"#?]*)', frammento):
+        if not h or re.match(r"[a-z][a-z0-9+.-]*:|//", h):
+            continue
+        q = posixpath.normpath(posixpath.join(base, h)).lstrip("/")
+        out.add("" if q in ("", ".") else q + "/" if h.endswith("/") or "." not in q.rsplit("/", 1)[-1] else q)
+    return out
+
+
+def controlla_secondo_giro(pagine, sitemap):
+    """44, parte «26/12» (secondo sfoltimento). pagine = {percorso: html} del sito scritto, sitemap = URL della sitemap. Ricontrolla:
+    a) intestazione (giorno, periodo, file delle visite), nessuna pagina in due giri, «visite» = 0 e = file delle visite;
+    b) con git: elenco rifatto dal sito del commit scritto nel file (sitemap = in indice prima; 0 visite; eccezioni: home, primo livello,
+       link del menu o del piè di pagina, pagine sopra una pagina che resta) = pagine tolte, e motivi delle tenute senza visite uguali;
+    c) ogni pagina con almeno 1 visita in indice al commit è ancora in indice (o sottile fuori indice: controllo 48);
+    d) arrivo = la pagina più vicina sopra la pagina tolta nel percorso che esiste nel sito scritto (per il secondo livello l'indice
+       della sezione; la home se sopra non resta niente); ancora «r-…» = id di una riga <tr> della pagina di arrivo, con il nome
+       «r-<percorso sotto l'arrivo>»; ogni altra ancora = id già presente nella pagina di arrivo;
+    e) nessuna pagina tolta è sopra una pagina che esiste (briciole) o è linkata dal menu o dal piè di pagina di una pagina online.
+    Ritorna (errori, conteggi)."""
+    import io
+    import tarfile
+    errori = []
+    G2 = RIMOZIONE_V.get(RM2_CHIAVE)
+    if not G2:
+        return ["44 (26/12): manca la chiave del secondo sfoltimento in dati/rimozione.json"], {}
+    tolte, tenute = G2["tolte"], G2["tenute_senza_visite"]
+    vis = json.loads(RM2_VISITE.read_text(encoding="utf-8"))
+    visite = lambda p: vis.get(p.strip("/"), 0)   # noqa: E731
+    if G2.get("fatto_il") != RM2_GIORNO or G2.get("periodo_visite") != RM2_PERIODO \
+            or G2.get("fonte_visite") != RM2_VISITE.relative_to(SITO.parent.parent).as_posix():
+        errori.append("44 (26/12): giorno, periodo o file delle visite del secondo sfoltimento diversi da quelli scritti in verifica.py")
+    if set(tolte) & (set(RIMOZIONE_V["rimosse"]) | set(RIMOZIONE_V["unite"])) or set(tolte) & set(tenute):
+        errori.append("44 (26/12): una pagina è in due elenchi")
+    for p, x in tolte.items():
+        if x.get("visite") != 0 or visite(p) != 0:
+            errori.append(f"44 (26/12): {p}: tolta con visite (scritte {x.get('visite')}, nel file {visite(p)})")
+    # b) elenco rifatto dal sito del commit
+    ricalcolo = "non ricalcolato (git non disponibile)"
+    try:
+        tar = subprocess.run(["git", "-C", str(SITO.parent.parent), "archive", G2["commit_pubblicato"], "visaincome/sito"],
+                             capture_output=True, check=True, timeout=120).stdout
+    except (OSError, subprocess.SubprocessError):
+        tar = None
+    if tar:
+        prima, ind = {}, set()
+        with tarfile.open(fileobj=io.BytesIO(tar)) as t:
+            for m in t.getmembers():
+                if not m.isfile():
+                    continue
+                n = m.name[len("visaincome/sito/"):]
+                if n.endswith(".html"):
+                    prima[n[:-len("index.html")] if n.endswith("index.html") else n] = t.extractfile(m).read().decode("utf-8")
+                elif n.startswith("sitemap-") and n.endswith(".xml") and "vecchi" not in n:
+                    ind |= {u[len(G.URL_SITO) + 1:] for u in re.findall(r"<loc>(.*?)</loc>", t.extractfile(m).read().decode("utf-8"))}
+        nav = set()
+        for p in ind:
+            for b in re.findall(r'(?s)<nav class="menu".*?</nav>|<footer.*?</footer>', prima[p]):
+                nav |= _rm_link(p, b)
+        motivi = {p: ("home" if p == "" else "primo livello") if p.count("/") <= 1 else "menu o piè di pagina"
+                  for p in ind if not visite(p) and (p.count("/") <= 1 or p in nav)}
+        resta = {p for p in ind if visite(p)} | set(motivi)
+        cambiato = True
+        while cambiato:
+            cambiato = False
+            for p in sorted(resta):
+                for i in range(1, p.rstrip("/").count("/") + 1):
+                    a = "/".join(p.split("/")[:i]) + "/"
+                    if a in ind and a not in resta:
+                        resta.add(a)
+                        motivi[a] = "sopra una pagina che resta"
+                        cambiato = True
+        if ind - resta != set(tolte) or motivi != tenute:
+            errori.append(f"44 (26/12): elenco rifatto dal commit {G2['commit_pubblicato']} diverso da dati/rimozione.json: "
+                          f"{sorted((ind - resta) ^ set(tolte))[:4]} {sorted(set(motivi.items()) ^ set(tenute.items()))[:2]}")
+        if G2.get("in_indice_prima") != len(ind) or G2.get("con_visite") != sum(1 for p in ind if visite(p)):
+            errori.append(f"44 (26/12): pagine in indice al commit {len(ind)} o con visite diverse dai conteggi scritti")
+        # c) le pagine con visite restano
+        ora = {u[len(G.URL_SITO) + 1:] for u in sitemap}
+        for p in sorted(ind):
+            if visite(p) and p not in ora and p not in SOTTILI_V:
+                errori.append(f"44 (26/12): {p}: {visite(p)} visite nel periodo ma non è più in indice")
+        ricalcolo = f"rifatto dal commit {G2['commit_pubblicato']}: {len(ind)} in indice, {len(ind) - len(resta)} tolte"
+    # d) arrivi e ancore
+    n_ancore = 0
+    for p, x in sorted(tolte.items()):
+        sopra = ["/".join(p.split("/")[:i]) + "/" for i in range(p.rstrip("/").count("/"), 0, -1)]
+        sez = next((a for a in sopra if a in pagine and a not in tolte), "")
+        arrivo, _, ancora = x["rinvio"].partition("#")
+        if arrivo != sez or (ancora and arrivo == ""):
+            errori.append(f"44 (26/12): {p}: il 301 porta a {x['rinvio'] or 'home'}, non alla pagina più vicina sopra di lei {sez or 'home'}")
+            continue
+        if ancora:
+            n_ancore += 1
+            t = pagine.get(arrivo, "")
+            if ancora.startswith("r-"):
+                riga = re.search(r'<tr id="' + re.escape(ancora) + r'"[^>]*>(.*?)</tr>', t, re.S)
+                if not riga or ancora != "r-" + p[len(sez):].strip("/").replace("/", "-") and not any(
+                        tolte.get(q, {}).get("rinvio") == x["rinvio"] and ancora == "r-" + q[len(sez):].strip("/").replace("/", "-") for q in tolte):
+                    errori.append(f"44 (26/12): {p}: ancora #{ancora} senza una riga di tabella nella pagina di arrivo {arrivo}, o con un nome diverso")
+            elif f'id="{ancora}"' not in t:
+                errori.append(f"44 (26/12): {p}: ancora #{ancora} assente dall'indice {arrivo}")
+    # e) briciole, menu, piè di pagina delle pagine online
+    for q, t in pagine.items():
+        for i in range(1, q.rstrip("/").count("/") + 1):
+            if "/".join(q.split("/")[:i]) + "/" in tolte:
+                errori.append(f"44 (26/12): {q} esiste ma la pagina sopra di lei nel percorso è stata tolta")
+        for b in re.findall(r'(?s)<nav class="menu".*?</nav>|<footer.*?</footer>', t):
+            for d in _rm_link(q if q != "404.html" else "", b) & set(tolte):
+                errori.append(f"44 (26/12): {q or 'home'}: menu o piè di pagina linka la pagina tolta {d}")
+    arrivi = {}
+    for x in tolte.values():
+        a = x["rinvio"].partition("#")[0]
+        k = "home" if a == "" else "indice di sezione" if a.count("/") == 1 else "pagina sotto l'indice"
+        arrivi[k] = arrivi.get(k, 0) + 1
+    c = {"tolte": len(tolte), "tenute": len(tenute), "ancore": n_ancore, "ricalcolo": ricalcolo,
+         "arrivi": ", ".join(f"{k} {v}" for k, v in sorted(arrivi.items())),
+         "per_sezione": {}}
+    for p in tolte:
+        c["per_sezione"][p.split("/")[0]] = c["per_sezione"].get(p.split("/")[0], 0) + 1
+    return errori, c
 
 
 def controlla_rimozione():
@@ -7596,11 +7805,16 @@ def controlla_rimozione():
     R = RIMOZIONE_V
     rimosse, unite, rientrate = R["rimosse"], R["unite"], R["rientrate"]
     rinvii = {p: v["rinvio"] for d in (rimosse, unite) for p, v in d.items()}
+    # 26/12/2026: pagine del secondo sfoltimento (controlla_secondo_giro) e arrivi finali dei 301 (catena primo giro -> secondo giro)
+    tolte2 = R.get(RM2_CHIAVE, {}).get("tolte", {})
+    rientrate = {p: v for p, v in rientrate.items() if p not in tolte2}
+    rinvii_dati = dict(rinvii, **{p: v["rinvio"] for p, v in tolte2.items()})
+    rinvii_finali = {p: _rm_arrivo_finale(a, rinvii_dati) for p, a in rinvii_dati.items()}
     if R.get("fatto_il") != RM_GIORNO or not str(R.get("periodo_visite", "")).startswith(RM_INIZIO_VISITE) or R.get("soglia_visite") != RM_SOGLIA_RIENTRO:
         errori.append("44: dati/rimozione.json: giorno, periodo delle visite o soglia diversi da quelli scritti in verifica.py")
-    if set(rimosse) & set(unite) or (set(rimosse) | set(unite)) & set(rientrate) or len(rinvii) != len(rimosse) + len(unite):
+    if set(rimosse) & set(unite) or (set(rimosse) | set(unite)) & set(R["rientrate"]) or len(rinvii) != len(rimosse) + len(unite):
         errori.append("44: dati/rimozione.json: una pagina è in due elenchi")
-    if set(rinvii) != G.TOLTE or set(rientrate) != G.RIENTRATE or G.RINVII != rinvii:
+    if set(rinvii_dati) != G.TOLTE or set(rientrate) != G.RIENTRATE or G.RINVII != rinvii_finali:
         errori.append("44: l'elenco di genera.py (TOLTE, RIENTRATE, RINVII) è diverso da dati/rimozione.json")
     pagine = {}
     for f in SITO.rglob("*.html"):
@@ -7608,6 +7822,7 @@ def controlla_rimozione():
             continue
         r = f.relative_to(SITO).as_posix()
         pagine[r[:-len("index.html")] if r.endswith("index.html") else r] = f.read_text(encoding="utf-8")
+    rinvii = rinvii_dati   # da qui: tutte le pagine tolte, dei due giri
     # a) nessun file
     for p in sorted(rinvii):
         if p in pagine or (SITO / p).exists():
@@ -7658,7 +7873,7 @@ def controlla_rimozione():
                 d = f"{sez_js}{x['id']}/"
                 if (d in rinvii or d not in pagine) != (x["id"] in k.get("senza", [])):
                     errori.append(f"44: {p}: il calcolatore scrive un link a {d} che non esiste, o lo salta anche se la pagina esiste")
-            if k.get("senza") and "k.senza.indexOf(x.id)>=0?nome(k,x.id):" not in t:
+            if k.get("senza") and ("k.senza.indexOf(x.id)>=0?nome(k,x.id):" if lista == "cons" else "k.senza.indexOf(x.id)>=0?e.nome:") not in t:
                 errori.append(f"44: {p}: il JS del calcolatore non salta i link dell'elenco «senza»")
     if n_js < 10:
         errori.append(f"44: solo {n_js} calcolatori con link dai dati trovati")
@@ -7680,9 +7895,18 @@ def controlla_rimozione():
     cong = json.loads((G.DATI / "sfoltimento_congelato.json").read_text(encoding="utf-8"))
     gia_in_indice = set(cong["pagine"]) - set(cong["eccezioni"])
     sitemap = set(re.findall(r"<loc>(.*?)</loc>", sitemap_completa()))
-    attese_regole, n301, n404, vis_301, vis_unite = {}, 0, 0, 0, 0
+    attese_regole, n301, n404, vis_301, vis_unite, n_catena = {}, 0, 0, 0, 0, 0
     for p, arrivo in sorted(rinvii.items()):
         v = vis.get(p, 0)
+        if p in tolte2:   # 26/12/2026: regole del secondo giro in controlla_secondo_giro(); qui solo le due righe del 301
+            attese_regole[f"{RM_HOST_VECCHIO}/{p}"] = (f"{G.URL_SITO}/{arrivo}", "301!")
+            attese_regole[f"/{p}"] = (f"/{arrivo}", "301")
+            pag_arrivo, _, ancora = arrivo.partition("#")
+            if pag_arrivo in rinvii or pag_arrivo not in pagine or f"{G.URL_SITO}/{pag_arrivo}" not in sitemap:
+                errori.append(f"44: {p}: il 301 porta a {pag_arrivo or 'home'}, che non esiste, non è in indice o è a sua volta tolta")
+            elif ancora and f'id="{ancora}"' not in pagine[pag_arrivo]:
+                errori.append(f"44: {p}: l'ancora #{ancora} non c'è nella pagina di arrivo {pag_arrivo}")
+            continue
         if p in rimosse and v != rimosse[p].get("visite"):
             errori.append(f"44: {p}: visite scritte nell'elenco ({rimosse[p].get('visite')}) diverse da dati/visite.json ({v})")
         if p in rimosse and v >= RM_SOGLIA_RIENTRO:
@@ -7693,6 +7917,9 @@ def controlla_rimozione():
         if arrivo is None:
             n404 += 1
             continue
+        if rinvii_finali[p] != arrivo:   # 26/12/2026: arrivo tolto nel secondo giro, il 301 va all'arrivo finale in un salto
+            n_catena += 1
+            arrivo = rinvii_finali[p]
         n301 += 1
         vis_301 += v if p in rimosse else 0
         vis_unite += v if p in unite else 0
@@ -7733,10 +7960,15 @@ def controlla_rimozione():
         d = u[len(RM_HOST_VECCHIO) + 1:] if u.startswith(RM_HOST_VECCHIO + "/") else None
         if d is None or d in rinvii or d not in pagine or d in noindex:
             errori.append(f"44: {G.SITEMAP_VECCHI}: indirizzo di una pagina tolta, inesistente o fuori indice ({u})")
-    atteso_indice = R.get("in_indice_prima", 0) - len(unite) + len(rientrate) - len(SOTTILI_V)
-    if len(in_indice) != atteso_indice or R.get("fuori_indice_prima") != len(rimosse) + len(rientrate) \
-            or R.get("pagine_online_prima") != R.get("in_indice_prima", 0) + R.get("fuori_indice_prima", 0):
-        errori.append(f"44: pagine in indice {len(in_indice)}, attese {atteso_indice} (in indice prima − unite + rientrate), o conteggi di dati/rimozione.json incoerenti")
+    # 26/12/2026: in indice = in indice prima del secondo giro − tolte il 26/12 − sottili; e in indice prima del secondo giro = in indice
+    # prima del primo − unite + rientrate (il sito non ha avuto pagine nuove tra i due giri)
+    G2 = R.get(RM2_CHIAVE, {})
+    atteso_indice = G2.get("in_indice_prima", 0) - len(tolte2) - len(SOTTILI_V)
+    if len(in_indice) != atteso_indice or R.get("fuori_indice_prima") != len(rimosse) + len(R["rientrate"]) \
+            or R.get("pagine_online_prima") != R.get("in_indice_prima", 0) + R.get("fuori_indice_prima", 0) \
+            or G2.get("in_indice_prima") != R.get("in_indice_prima", 0) - len(unite) + len(R["rientrate"]):
+        errori.append(f"44: pagine in indice {len(in_indice)}, attese {atteso_indice} (in indice prima del 26/12 − tolte il 26/12 − sottili), "
+                      "o conteggi di dati/rimozione.json incoerenti")
     # e) pubblicità solo dove c'è contenuto proprio
     e_c, uniche, sotto = cancello_indipendente()
     errori += [x.replace("34 (cancello)", "44 (cancello)") for x in e_c]
@@ -7762,6 +7994,8 @@ def controlla_rimozione():
     if not E.get("chiuso_il") or not G.ESP_CHIUSO:
         errori.append("44: l'esperimento delle citazioni non è chiuso (dati/esperimento_citazioni.json, chiuso_il)")
     for s in E["trattate"] + E["controllo"]:
+        if f"visa-refusal-rates/{s}/" in tolte2:   # 26/12/2026: tolta con il secondo sfoltimento
+            continue
         t = pagine.get(f"visa-refusal-rates/{s}/", "")
         if 'id="key-figures"' not in t or 'class="agg"' not in t or not (SITO / "visa-refusal-rates" / s / "data.csv").is_file():
             errori.append(f"44: visa-refusal-rates/{s}/: pagina dell'esperimento chiuso senza il formato (Key figures, riga «Updated on», data.csv)")
@@ -7769,7 +8003,9 @@ def controlla_rimozione():
          "in_indice": len(in_indice), "prima": R.get("in_indice_prima"), "online_prima": R.get("pagine_online_prima"), "pagine": len(pagine) - 1,
          "visite_rimosse": sum(x.get("visite", 0) for x in rimosse.values()), "rimosse_con_visite": sum(1 for x in rimosse.values() if x.get("visite")),
          "visite_unite": vis_unite, "ads": len(con_ads), "sotto": len(sotto), "simili": len(simili), "link": n_link, "file": n_file,
-         "periodo": V.get("periodo")}
+         "periodo": V.get("periodo"), "catena": n_catena}
+    e2, c["secondo"] = controlla_secondo_giro(pagine, sitemap)
+    errori += e2
     return errori, c
 
 
@@ -7890,6 +8126,108 @@ def controlla_sottili():
         if h in SOTTILI_V:
             errori.append(f"48: la home linka una pagina sottile fuori indice: {h}")
     return errori, len(SOTTILI_V), minimo
+
+
+# ---------------------------------------------------------------- 50. frasi e sezioni monche (26/12/2026)
+_BLOCCHI_50 = r"p|li|td|th|dd|dt|h[1-6]|div|section|tr|table|ul|ol|dl|caption|figcaption|blockquote|br|hr|form|label|select|option|summary|details|nav|header|footer|main"
+_PAROLE_SOLE_50 = ("Details", "See", "Read", "More", "Full page")
+
+
+_ABBR_50 = {"e.g.", "i.e.", "etc.", "vs.", "approx.", "no.", "st.", "dr.", "mr.", "ms.", "art.", "para.", "p.", "pp.", "cf.", "ca.", "fig."}
+
+
+def _fine_frase_50(t):
+    """Il testo finisce con «?» o con un punto di fine frase (non un'abbreviazione come e.g., U.S., No.)."""
+    t = t.rstrip()
+    if t.endswith("?"):
+        return True
+    if not t.endswith("."):
+        return False
+    w = t.split()[-1].lower() if t.split() else ""
+    return len(w) > 2 and w not in _ABBR_50 and "." not in w[:-1]
+
+
+_RE_TAG_50 = re.compile(r"""<[^>'"]*(?:(?:"[^"]*"|'[^']*')[^>'"]*)*>""")
+
+
+def _testo_50(frammento):
+    return re.sub(r"\s+", " ", html.unescape(_RE_TAG_50.sub(" ", frammento))).strip()
+
+
+def controlla_frasi_monche():
+    """50 (26/12/2026). Sul sito scritto, codice proprio (non chiama genera.py), dentro <main> di ogni pagina HTML tranne la 404:
+    a) ogni sezione h2 (fino al prossimo h2) o h3 (fino al prossimo h2 o h3) ha qualcosa oltre al titolo e a un paragrafo «lead»
+       (tolti gli spazi pubblicitari e gli elementi vuoti): una sezione con solo il titolo, o titolo + lead, è un errore;
+    b) nessun pezzo di frase rimasto dopo un link tolto: dentro uno stesso blocco (p, li, cella...), un testo che segue un tag in linea
+       e comincia con la minuscola dopo un testo che finisce con «?» o con un punto di fine frase; nessun paragrafo, voce o cella
+       che finisce con una parola sola come «Details», «See» o «Read» dopo una frase finita (o che è solo quella parola);
+    c) negli indici (pagine di primo livello e pagine con pagine sotto di loro, anche tolte) nessuna frase «own page», «page(s) of
+       its/their own» o «the <Nome> page» se nessuna riga di tabella ha un link a una pagina del sito.
+    Ritorna (errori, pagine lette, sezioni lette)."""
+    errori, n_pag, n_sez = [], 0, 0
+    pagine = {}
+    for f in sorted(SITO.rglob("*.html")):
+        rel = f.relative_to(SITO).as_posix()
+        if rel == "404.html":
+            continue
+        rel = rel[:-len("index.html")] if rel.endswith("index.html") else rel
+        m = re.search(r'(?s)<main\b.*?</main>', f.read_text(encoding="utf-8"))
+        if m:
+            pagine[rel] = re.sub(r"(?s)<(script|style|svg|template)\b.*?</\1>", " ", m.group(0))
+    sotto = set(pagine) | set(TOLTE_V)
+    for rel, main in pagine.items():
+        n_pag += 1
+        # a) sezioni
+        corpo = re.sub(r'<div class="ad-slot"[^>]*>\s*</div>', "", main)
+        for _ in range(3):
+            corpo = re.sub(r"<(div|ul|ol|p|span|section)\b[^>]*>\s*</\1>", "", corpo)
+        tit = list(re.finditer(r"<h([23])\b[^>]*>(.*?)</h\1>", corpo, re.S))
+        for i, h in enumerate(tit):
+            n_sez += 1
+            fine = next((x.start() for x in tit[i + 1:] if x.group(1) <= h.group(1) or h.group(1) == "3"), None)
+            if fine is None:
+                fine = corpo.find("</main>")
+            dentro = corpo[h.end():fine].strip()
+            dentro = re.sub(r"(?s)</?(div|section)\b[^>]*>", "", dentro).strip()
+            if not dentro or re.fullmatch(r'(?s)<p class="lead"[^>]*>(?:(?!</p>).)*</p>', dentro):
+                errori.append(f"50: {rel or 'home'}: la sezione «{_testo_50(h.group(2))[:60]}» ha solo il titolo{' e un paragrafo lead' if dentro else ''}")
+        # b) pezzi di frase
+        for b in re.finditer(r"<(p|li|td|th|dd|caption|figcaption)\b[^>]*>(.*?)</\1>", main, re.S):
+            interno = b.group(2)
+            if re.search(r"<(?:" + _BLOCCHI_50 + r")\b", interno):
+                continue   # blocco con blocchi dentro: si guardano quelli
+            pezzi = re.split(r"(<[^>]+>)", interno)
+            prima, tag = "", ""
+            for x in pezzi:
+                if x.startswith("<"):
+                    tag = x
+                    continue
+                x = html.unescape(x)
+                if not x.strip():
+                    prima += x
+                    continue
+                # una citazione (<q>) dopo un'etichetta («Pasaporte.» <q>seguirá…</q>) o un indirizzo (epik.go.kr) non sono pezzi di frase
+                if _fine_frase_50(prima) and re.match(r"\s*[a-z]", x) and not tag.startswith("<q") and "." not in x.split()[0]:
+                    errori.append(f"50: {rel or 'home'}: pezzo di frase dopo un link tolto? «…{_testo_50(prima)[-40:]} | {_testo_50(x)[:50]}»")
+                prima += x
+                tag = ""
+            t = _testo_50(interno)
+            for w in _PAROLE_SOLE_50:
+                if t == w or re.search(r"[.?!:)”\"]\s" + re.escape(w) + r"\.?$", t):
+                    errori.append(f"50: {rel or 'home'}: «{w}» rimasto da solo alla fine: «…{t[-60:]}»")
+        # c) frasi su pagine proprie negli indici senza righe con link
+        indice = rel.count("/") == 1 and not rel.endswith(".html") or any(q != rel and q.startswith(rel) and rel for q in sotto)
+        if indice and rel:
+            righe_link = [r for r in re.findall(r"(?s)<tr\b.*?</tr>", main) if re.search(r'<a\b[^>]*href="(?!#|https?:|mailto:)[^"]+"', r)]
+            if not righe_link:
+                testo = _testo_50(main)
+                # «the <Nome> page»: solo se <Nome> è l'ultimo pezzo di una pagina tolta sotto questo indice (es. the Taiwan page), o «country»
+                nomi = {q[len(rel):].strip("/").split("/")[-1] for q in TOLTE_V if q.startswith(rel) and q != rel} | {"country"}
+                for fr in re.findall(r"(?:(?<!'s )(?<!\bits )\bown pages?\b|\bpages? of (?:its|their) own\b|\b[Tt]he (?:[A-Z][a-z]+|country) page\b)", testo):
+                    if fr.lower().startswith("the ") and fr.split()[1].lower() not in nomi:
+                        continue
+                    errori.append(f"50: {rel}: «{fr}» ma nessuna riga di tabella ha un link a una pagina del sito")
+    return errori, n_pag, n_sez
 
 
 # ---------------------------------------------------------------- 49. pagine quasi doppie (20/12/2026)
@@ -8132,7 +8470,14 @@ def main():
           f"({c44['regole']} regole: vecchio host in un salto + dominio; arrivo esistente, in indice, con l'ancora) e {c44['con_404']} senza regola (404); "
           f"{c44['rientrate']} rientrate in indice senza pubblicità; pagine online {c44['online_prima']} -> {c44['pagine']}, in indice {c44['prima']} -> {c44['in_indice']} "
           f"(= sitemap = tutte tranne la 404); script AdSense su {c44['ads']} pagine, nessuna sotto {SOGLIA_PAROLE_UNICHE} parole proprie o simile "
-          f"≥ {SOGLIA_SOMIGLIANZA} a un'altra ({c44['sotto']} in indice senza script, {c44['simili']} per somiglianza); esperimento delle citazioni chiuso: {len(e44)} errori")
+          f"≥ {SOGLIA_SOMIGLIANZA} a un'altra ({c44['sotto']} in indice senza script, {c44['simili']} per somiglianza); esperimento delle citazioni chiuso; "
+          f"{c44['catena']} 301 del 5/12 portati all'arrivo finale (pagina di arrivo tolta il 26/12)")
+    c2 = c44.get("secondo") or {}
+    print(f"    Secondo sfoltimento del 26/12/2026 (visite {RM2_PERIODO}): {c2.get('tolte')} pagine senza visite tolte, 301 verso la pagina più vicina sopra di loro "
+          f"({c2.get('arrivi')}) "
+          f"({c2.get('ancore')} con l'ancora della riga), {c2.get('tenute')} tenute senza visite (home, primo livello, menu e piè di pagina, sopra "
+          f"una pagina che resta); elenco {c2.get('ricalcolo')}; per sezione: "
+          + ", ".join(f"{k} {v}" for k, v in sorted((c2.get('per_sezione') or {}).items())) + f". Controllo 44: {len(e44)} errori")
     e45, c45, f45 = controlla_formato_esteso()
     print(f"45. Formato «facile da citare» fuori dall'esperimento (5/12/2026: riga «Updated on» = data vera, dateModified, «Key figures» con le cifre "
           f"già in pagina): {c45.get('facile', 0)} easiest, {c45.get('hub', 0)} hub, {c45.get('escluso', 0)} Paesi esclusi, {c45.get('generale', 0)} generali; "
@@ -8158,7 +8503,10 @@ def main():
           "massimo per sezione: " + "; ".join(f"{k} {r:.3f} ({a} ~ {b})" for k, (r, a, b) in sorted(s49.items())) + f": {len(e49)} errori")
     for r, a, b in p49:
         print(f"    · {r:.3f} {a} ~ {b}")
-    tutti = errori + e49 + e48 + e47 + e44 + e45 + e46 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
+    e50, n50, s50 = controlla_frasi_monche()
+    print(f"50. Frasi e sezioni monche (26/12/2026): {n50} pagine, {s50} sezioni h2/h3 lette; nessuna sezione con solo titolo o titolo + lead, "
+          f"nessun pezzo di frase dopo un link tolto, nessuna «own page» negli indici senza righe con link: {len(e50)} errori")
+    tutti = errori + e50 + e49 + e48 + e47 + e44 + e45 + e46 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
     if AVVISI:  # fonti che rispondono non-200 o con una pagina anti-robot (controllo 28): non sono errori
         per_punto = {}
         for k, _ in AVVISI:
