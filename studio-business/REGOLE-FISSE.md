@@ -39,6 +39,13 @@ Da controllare PRIMA di proporre un business, non dopo.
 - **Ogni pubblicazione deve essere efficace** (Massimiliano, 15/12/2026): prima di pubblicare, nella riga di DA-PUBBLICARE si scrive lo scopo (quale numero deve muovere: AdSense, visite da Google su quali pagine, clic sul libro), il valore di partenza e la data del controllo (14 giorni dopo). Al controllo si scrive l'esito nel cruscotto; se una pubblicazione dello stesso tipo non ha mosso niente due volte di fila, quel tipo di lavoro si ferma.
 - Mai chiedere a Massimiliano di ricaricare crediti prima del rinnovo mensile del 19: si pianifica il lavoro sui crediti del mese.
 
+## ESAMEB1: UN SOLO PIANO, POI FERMO (regola del 27/12/2026)
+Causa del crollo trovata il 27/12: aggiornamento di Google del 10-24/11/2026 (giudizio «poco valore» sull'intero sito, come AdSense), non un guasto tecnico. Finora si sono curati i sintomi (indicizzazione pagina per pagina, ritocchi singoli): non serve. Da oggi:
+1. Un solo piano di recupero (esameb1-piano-recupero), costruito in UNA volta: pagine città, home, enti e date rifatte con informazioni uniche; pagine senza valore unite o tolte; promozione del libro ridotta a un punto per pagina, dove serve al lettore.
+2. Revisione indipendente ≥ 8,5, poi una sola pubblicazione.
+3. Dopo la pubblicazione EsameB1 resta FERMO 8 settimane: solo dati (date, sedi) e correzioni di cifre sbagliate. Niente pagine nuove, niente ritocchi, niente richieste d'indicizzazione a Massimiliano oltre la prima.
+4. Misura: impressioni Search Console (somma delle due proprietà) ogni 2 settimane; il giudizio arriva con il prossimo aggiornamento principale di Google.
+
 ## PRIORITÀ ESAMEB1 (regola rigida, Massimiliano 14/12/2026: «l'unico sito che ci dà qualcosa con le vendite del libro è giù», «devi farlo riprendere», «non te lo devo chiedere ogni volta, devi essere proattivo»)
 Finché le visite da Google a EsameB1 restano sotto il 50 % del picco (260 a settimana, 9-15/11/2026; il 7-13/12 erano 33):
 - OGNI riassunto del mattino: riga EsameB1 con visite da Google e da ChatGPT del giorno prima e della settimana, pagina per pagina sulle 5 pagine perse (/citta/milano/, /ente/cils/, home, /en/b1-exam-dates/, /risultati/cils/) e sugli esempi; clic sul libro. Se una pagina migliorata non risale dopo 10 giorni, si indaga quella pagina lo stesso giorno.
