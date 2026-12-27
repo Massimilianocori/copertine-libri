@@ -667,6 +667,7 @@ con il PLIDA hai 18 mesi per recuperare da una a tre abilità. Per il CERT.IT B1
 <a href="../../esempi/prova-scritta/">la prova scritta</a> · <a href="../../esenzioni-e-domande/">l'orale</a>.</p></div></li>
 </ol>
 </section>
+{G.libro_sito("../../", "libro-non-superato")}
 {sezioni}
 <div class="due">
 <section>
@@ -861,9 +862,6 @@ def pagina_livello(G, livello, prossime):
 <p>Come fare una prova d'esempio dall'inizio alla fine (tempi veri e ordine delle prove, ascolto, foglio delle risposte, parole da contare, orale), con le regole che gli enti scrivono per il B1:
 <a href="../#esercitarti">come esercitarti</a>. Quello che cambia al livello {nome} è più sotto, in tre punti.</p>
 </section>
-{G.libro_dopo(f"esempi/{livello}/", "Ti serve il B1 per la cittadinanza? Il nostro libro è sul B1",
-              f"«{G.LIBRO_TITOLO}» non è un libro di livello {nome}: è sugli esami B1 per la cittadinanza. Dentro c'è una simulazione con le soluzioni per ogni ente "
-              f"({', '.join(G.SIMULAZIONI_LIBRO)}), con i modelli per l'email e per l'orale.")}
 <section>
 <h2 id="livello">{G.ic("lista")}L'esempio {nome}: tre cose da sapere</h2>
 <ol class="passi">{"".join(f"<li><div><strong>{escape(t)}</strong><p>{x}</p></div></li>" for t, x in passi)}</ol>

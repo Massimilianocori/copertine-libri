@@ -155,12 +155,10 @@ COME_USARE_LINK = """<section>
 
 
 def libro_basso(G):
-    """A1, C1, C2: il libro è sul B1. In basso, dopo una frase che lo dice."""
+    """A1, C1, C2: in basso, i link alle prove B1 (27/12/2026: niente libro nelle pagine degli altri livelli, né riquadro né link a /libro/)."""
     return f"""<section>
 <h2 id="b1">{G.ic("libro")}Ti serve il B1 per la cittadinanza?</h2>
-<p>Per la cittadinanza italiana serve il livello B1, non questo. <a href="../">Le prove d'esempio B1 dei 4 enti</a> · <a href="../cils/">CILS B1 Cittadinanza: i file</a>.
-Il nostro libro è sul B1:</p>
-{G.libro_mini("../../", CLIC_LIBRO)}
+<p>Per la cittadinanza italiana serve il livello B1, non questo. <a href="../">Le prove d'esempio B1 dei 4 enti</a> · <a href="../cils/">CILS B1 Cittadinanza: i file</a>.</p>
 </section>"""
 
 
@@ -1020,12 +1018,18 @@ def controlli(G):
             if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
                 errori.append(f"{p}: domanda frequente non visibile: {q['name']}")
         # 16/12/2026: il riquadro «dopo l'esercizio» (G.libro_dopo) ha la sua etichetta e si conta a parte: 2 link dove la pagina lo ha
+        # 27/12/2026 (piano di recupero 5.11): un solo riquadro del libro, e solo nelle pagine B1 (G.LIBRO_DIRETTO); dove c'è il riquadro
+        # «dopo l'esercizio» resta quello. Nelle pagine degli altri livelli (A1, C1, C2) nessun riquadro.
         dopo = G.CLIC_LIBRO_DOPO.get(p)
         libro_dopo = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', "".join(G._RE_LIBRO_DOPO.findall(main)))
-        if len(libro_dopo) != (2 if dopo else 0) or any(f'data-goatcounter-click="esameb1.eu/clic/{dopo}"' not in x for x in libro_dopo):
-            errori.append(f"{p}: riquadro del libro dopo l'esercizio assente, doppio, fuori posto o con un'altra etichetta dei clic")
         libro = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', G._RE_LIBRO_DOPO.sub("", main))
-        if len(libro) not in (1, 2) or any(f'data-goatcounter-click="esameb1.eu/clic/{CLIC_PAGINA.get(p, CLIC_LIBRO)}"' not in x for x in libro):
+        if p not in G.LIBRO_DIRETTO:
+            if libro or libro_dopo:
+                errori.append(f"{p}: riquadro del libro B1 in una pagina di un altro livello")
+        elif dopo:
+            if len(libro_dopo) != 2 or libro or any(f'data-goatcounter-click="esameb1.eu/clic/{dopo}"' not in x for x in libro_dopo):
+                errori.append(f"{p}: riquadro del libro dopo l'esercizio assente, doppio, con un altro riquadro o con un'altra etichetta dei clic")
+        elif len(libro) not in (1, 2) or libro_dopo or any(f'data-goatcounter-click="esameb1.eu/clic/{CLIC_PAGINA.get(p, CLIC_LIBRO)}"' not in x for x in libro):
             errori.append(f"{p}: riquadro del libro assente, doppio o con un'altra etichetta dei clic")
         tab = main[main.find('liv-tab'):]
         for u in re.findall(r'href="(https?://[^"]+\.(?:pdf|mp3|zip))"', tab[:tab.find("</table>")], re.I):

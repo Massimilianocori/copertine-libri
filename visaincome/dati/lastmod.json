@@ -2,56 +2,16 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-21",
-"f092d9872910263fefb8"
+"2026-12-27",
+"72a463009353546c9067"
 ],
 "about/": [
 "2026-12-05",
 "a9a2c9067c82a4f765c8"
 ],
 "australia-visas/": [
-"2026-12-17",
-"c115e9ea4485c2506e40"
-],
-"australia-visas/189-visa/": [
-"2026-12-17",
-"e936b552719c22298a6a"
-],
-"australia-visas/190-visa/": [
-"2026-12-17",
-"7d7f7b23432b55a785e1"
-],
-"australia-visas/482-visa/": [
-"2026-12-17",
-"17a9b4c5cc8a6566ada0"
-],
-"australia-visas/491-visa/": [
-"2026-12-17",
-"4f4051b49dff86fa0eb2"
-],
-"australia-visas/partner-visa/": [
-"2026-12-17",
-"95ed348315d7eec58327"
-],
-"australia-visas/pr-points-calculator/": [
-"2026-12-17",
-"00fe251e0986fedc9d20"
-],
-"australia-visas/student-visa-500/": [
-"2026-12-17",
-"7e0de32c2f839e93acbb"
-],
-"australia-visas/visa-fees/": [
-"2026-12-17",
-"ff2884b465a5afa8227f"
-],
-"australia-visas/visitor-visa-600/": [
-"2026-12-17",
-"cd3e9de5907de79e2c56"
-],
-"australia-visas/working-holiday-visa/": [
-"2026-12-17",
-"37aea3be77bf187b2ce2"
+"2026-12-27",
+"978e88076a9167f97332"
 ],
 "australian-citizenship-ceremony-wait-times/": [
 "2026-12-20",
@@ -186,8 +146,8 @@
 "e4da9779544594c2ba1a"
 ],
 "australian-citizenship-processing-time/": [
-"2026-12-14",
-"62a583ff0e961e4670cd"
+"2026-12-27",
+"886fe1767fb51fed1d69"
 ],
 "austria-eu-blue-card/": [
 "2026-12-21",
@@ -197,21 +157,17 @@
 "2026-12-15",
 "33bf5fef850d6325db13"
 ],
-"country/portugal/": [
-"2026-12-15",
-"fa8994dfc7d85ee2c336"
-],
 "croatia-digital-nomad-visa/": [
-"2026-12-21",
-"2c7e61b3e09c03c451f7"
+"2026-12-27",
+"bd0a51ffcc58ed2565be"
 ],
 "denmark-pay-limit-scheme/": [
 "2026-12-21",
 "4f4bf312f46b6001c127"
 ],
 "digital-nomad-visa-income-requirements/": [
-"2026-12-21",
-"a1a138ae1593677bc0b1"
+"2026-12-27",
+"508f0097deebc7f9b5ec"
 ],
 "es/": [
 "2026-12-21",
@@ -258,20 +214,12 @@
 "a50725828a18236f4d67"
 ],
 "es/visados/": [
-"2026-12-13",
-"0008cc688d113357bee5"
-],
-"es/visados/visa-d7-portugal-para-argentinos/": [
-"2026-11-04",
-"a360cffa821398ef6a29"
-],
-"es/visados/visa-d8-nomada-digital-portugal/": [
-"2026-11-04",
-"97eabb73c2ab6deee26b"
+"2026-12-27",
+"1f7cf62272b571caf699"
 ],
 "es/visados/visa-de-estudiante-espana-para-argentinos/": [
-"2026-11-04",
-"2bfd089cbe286eeb20fa"
+"2026-12-27",
+"9e9dd511818c030b13f6"
 ],
 "es/visados/visa-de-estudiante-espana-para-colombianos/": [
 "2026-11-04",
@@ -281,229 +229,109 @@
 "2026-11-04",
 "7d1a8acaeb36f6fda000"
 ],
-"es/visados/visa-no-lucrativa-espana-para-argentinos/": [
-"2026-11-04",
-"3da671c4f3997edff0da"
-],
 "es/visados/visa-no-lucrativa-espana-para-colombianos/": [
 "2026-11-04",
 "b1af01945949f8a44608"
-],
-"es/visados/visa-nomada-digital-espana-para-argentinos/": [
-"2026-12-13",
-"d7581e8793883a4783a1"
 ],
 "es/visados/visa-nomada-digital-espana-para-colombianos/": [
 "2026-12-13",
 "2af5460eb35a9de0aed9"
 ],
 "france-eu-blue-card/": [
-"2026-12-21",
-"1a1aa375bef0a5e3c2c8"
+"2026-12-27",
+"afd8b95841d2612f1c9f"
 ],
 "germany-eu-blue-card/": [
-"2026-12-21",
-"685cb79ca7c9e1d18fe3"
+"2026-12-27",
+"cf38df3298801cadbb42"
 ],
 "germany-health-insurance/": [
-"2026-11-14",
-"7703a59d8b77a54147c7"
-],
-"germany-health-insurance/family-reunion/": [
-"2026-11-14",
-"f3cee5d686c0c15456e6"
-],
-"germany-health-insurance/freelance-visa/": [
-"2026-11-14",
-"e7d74eb67f5d6fa0e120"
-],
-"germany-health-insurance/opportunity-card/": [
-"2026-11-14",
-"3f16f849df1ae87cb77e"
+"2026-12-27",
+"9e4208cf9d8c3d97a148"
 ],
 "germany-health-insurance/private-or-public/": [
-"2026-11-14",
-"0eb3a60fef36482e9bbd"
-],
-"germany-health-insurance/students/": [
-"2026-11-14",
-"7b55d99d2874ebac8a89"
-],
-"germany-health-insurance/travel-insurance/": [
-"2026-11-14",
-"122050daac640ab2fade"
-],
-"germany-health-insurance/work-visa-eu-blue-card/": [
-"2026-11-14",
-"c8d30fc64774edec495b"
+"2026-12-27",
+"688f0cbb29a5a9766d58"
 ],
 "h1b-wage-level/": [
-"2026-12-05",
-"444f90e2082f6da80466"
+"2026-12-27",
+"5dfb31f6fd976d4a2bd7"
 ],
 "h1b-wage-level/actuaries/": [
-"2026-11-07",
-"5c12228f5d10e21052d6"
-],
-"h1b-wage-level/aerospace-engineers/": [
-"2026-11-07",
-"1097494e9ebe845f4f3c"
+"2026-12-27",
+"c363a32a1de1a8b23da4"
 ],
 "h1b-wage-level/architects/": [
-"2026-11-07",
-"b875706fbe2578d764f8"
+"2026-12-27",
+"738b9bb4bc85146e19da"
 ],
 "h1b-wage-level/biomedical-engineers/": [
-"2026-11-07",
-"f5d6c31f24991d061dda"
-],
-"h1b-wage-level/chemical-engineers/": [
-"2026-11-07",
-"c888ef1a439a52a0281b"
+"2026-12-27",
+"c022e053725e341661de"
 ],
 "h1b-wage-level/civil-engineers/": [
-"2026-11-07",
-"6c32a4f1971ccc251535"
-],
-"h1b-wage-level/computer-hardware-engineers/": [
-"2026-11-07",
-"ef0d4a3cbe630191e64e"
-],
-"h1b-wage-level/computer-network-architects/": [
-"2026-11-07",
-"2e5510ff10cfd2dbb4ff"
-],
-"h1b-wage-level/computer-programmers/": [
-"2026-11-07",
-"7dfd091272ec9b5d699f"
-],
-"h1b-wage-level/computer-research-scientists/": [
-"2026-11-07",
-"282020003863307fc898"
-],
-"h1b-wage-level/computer-systems-analysts/": [
-"2026-11-07",
-"ff3dc23bc6033646f0eb"
+"2026-12-27",
+"f1ab7335da47c8b4202f"
 ],
 "h1b-wage-level/data-scientists/": [
-"2026-11-07",
-"5f4b6254251d8503e773"
+"2026-12-27",
+"64590e1ea9eea999e1fa"
 ],
 "h1b-wage-level/data-scientists/chicago-il/": [
-"2026-11-07",
-"00e19f1acb2a8c731ead"
+"2026-12-27",
+"e6467d7fcf0647dab534"
 ],
 "h1b-wage-level/data-scientists/seattle-wa/": [
-"2026-11-07",
-"e675bb415fb485f656e0"
-],
-"h1b-wage-level/database-administrators/": [
-"2026-11-07",
-"6b000f17b0f772cf12cb"
+"2026-12-27",
+"4d79ecbbf01d1051221c"
 ],
 "h1b-wage-level/database-architects/": [
-"2026-11-07",
-"c661a594450c31d9c416"
+"2026-12-27",
+"e2023091c82ff1a65cb0"
 ],
 "h1b-wage-level/electrical-engineers/": [
-"2026-11-07",
-"b3411cabb1f6e7d7d726"
-],
-"h1b-wage-level/electronics-engineers/": [
-"2026-11-07",
-"dd04438de931ad0fa0ba"
-],
-"h1b-wage-level/engineers-all-other/": [
-"2026-11-07",
-"83b9aa70e486bd5b9cc9"
-],
-"h1b-wage-level/environmental-engineers/": [
-"2026-11-07",
-"5d12dafc70db9164c9ca"
-],
-"h1b-wage-level/health-and-safety-engineers/": [
-"2026-11-07",
-"4cf7726bb8207ff3084d"
-],
-"h1b-wage-level/industrial-engineers/": [
-"2026-11-07",
-"ca63ebdeb8c227f6b970"
+"2026-12-27",
+"3db1830eb314948ebaab"
 ],
 "h1b-wage-level/information-security-analysts/": [
-"2026-11-07",
-"5bafb24978ee968fd1f8"
-],
-"h1b-wage-level/lottery-odds/": [
-"2026-11-07",
-"f7b19eda7d6ab12df299"
+"2026-12-27",
+"24aa1e7b540411a4b4df"
 ],
 "h1b-wage-level/materials-engineers/": [
-"2026-11-07",
-"e37351105fb1a18dafea"
+"2026-12-27",
+"716a219ec5fd15ce3068"
 ],
 "h1b-wage-level/mechanical-engineers/": [
-"2026-11-07",
-"ce88ed974eac77afea48"
-],
-"h1b-wage-level/mining-and-geological-engineers/": [
-"2026-11-07",
-"2a030b837463d9e1ed46"
-],
-"h1b-wage-level/network-and-systems-administrators/": [
-"2026-11-07",
-"74895a70eae38f8e6a8a"
-],
-"h1b-wage-level/nuclear-engineers/": [
-"2026-11-07",
-"03c61a72513cb3a6eca8"
-],
-"h1b-wage-level/operations-research-analysts/": [
-"2026-11-07",
-"2ae8d04ba227ee8f7bec"
+"2026-12-27",
+"a3f0a8f4f4309ec922a7"
 ],
 "h1b-wage-level/other-computer-occupations/": [
-"2026-11-07",
-"89c7d2b656ddd54b80b7"
-],
-"h1b-wage-level/other-computer-occupations/san-jose-ca/": [
-"2026-11-08",
-"1597464c83bb3ca35f32"
-],
-"h1b-wage-level/petroleum-engineers/": [
-"2026-11-07",
-"5034c821eb7a5fdc9e82"
+"2026-12-27",
+"42612029381069714e63"
 ],
 "h1b-wage-level/software-developers/": [
-"2026-11-07",
-"c6ace682b716228cfdc4"
+"2026-12-27",
+"868f490a375dbfe645e1"
 ],
 "h1b-wage-level/software-developers/san-francisco-ca/": [
-"2026-11-07",
-"a6f3545f6d3361100c40"
+"2026-12-27",
+"2c78247fb49ed085e20f"
 ],
 "h1b-wage-level/software-developers/seattle-wa/": [
-"2026-11-07",
-"77868bea676dffd75863"
-],
-"h1b-wage-level/software-qa-analysts-and-testers/": [
-"2026-11-07",
-"44ea24b250762245c93d"
+"2026-12-27",
+"6ccd542d6392f848f81f"
 ],
 "h1b-wage-level/statisticians/": [
-"2026-11-07",
-"1f8e738c79b251ea6a6e"
-],
-"h1b-wage-level/web-and-interface-designers/": [
-"2026-11-07",
-"5a0d7b909080ee1f2bfd"
+"2026-12-27",
+"53eca687dd262857e77d"
 ],
 "h1b-wage-level/web-developers/": [
-"2026-11-07",
-"7648595f4a0b21218b2d"
+"2026-12-27",
+"5ae4ce2bc5cb1f2d0de2"
 ],
 "how-it-works/": [
-"2026-12-13",
-"70e9ff84798ae848feaf"
+"2026-12-27",
+"218a826368a21a5fb2bf"
 ],
 "hungary-white-card/": [
 "2026-12-21",
@@ -514,412 +342,140 @@
 "86bf32be48da84609bda"
 ],
 "italy-7-percent-flat-tax/": [
-"2026-11-12",
-"626d682a2ee3be53e6f0"
-],
-"italy-7-percent-flat-tax/regions/": [
-"2026-11-12",
-"9c5f05ca8284d525cbf3"
+"2026-12-27",
+"451363e0172428837116"
 ],
 "italy-digital-nomad-visa/": [
 "2026-12-21",
 "a8064bbcc598679c1ec6"
 ],
 "mexico-residency/": [
-"2026-12-21",
-"61caa63c6eb968b78daa"
-],
-"mexico-residency/fees/": [
-"2026-12-21",
-"2023d887cb72458748a9"
-],
-"mexico-residency/income-requirements/": [
-"2026-12-21",
-"4c3791c61feabf71b759"
-],
-"mexico-residency/london/": [
-"2026-12-21",
-"a88f9faabcc35d5547b2"
-],
-"mexico-residency/montreal/": [
-"2026-12-21",
-"18412d45063eea838b9a"
+"2026-12-27",
+"107be5259cb6af43fd02"
 ],
 "mexico-residency/new-york/": [
-"2026-12-21",
-"8b97d115b1c1442dfc74"
-],
-"mexico-residency/san-diego/": [
-"2026-12-21",
-"a5c08f197571278557e5"
+"2026-12-27",
+"be589570c5ea6b97bf49"
 ],
 "mexico-residency/vancouver/": [
-"2026-12-21",
-"23a18ce7dbac7ba6df39"
-],
-"mexico-residency/washington-dc/": [
-"2026-12-21",
-"15a20c6976e078c07da7"
+"2026-12-27",
+"cfa66906b493bde9e28e"
 ],
 "moved-to/": [
-"2026-12-20",
-"30f1fd6c9a3e1410bc8c"
+"2026-12-27",
+"f3438a392b5485733d69"
 ],
 "moved-to/americans/": [
-"2026-12-20",
-"3293af85ecfa137c21bf"
-],
-"moved-to/americans/france/": [
-"2026-12-20",
-"c83cceb65e5f35491aa2"
+"2026-12-27",
+"0e8b143ea34da8301a98"
 ],
 "moved-to/americans/spain/": [
-"2026-12-20",
-"cee87d4c2e3fa5e7fb84"
-],
-"moved-to/americans/uk/": [
-"2026-12-20",
-"bee00f090f6e61bb9ffe"
+"2026-12-27",
+"981256761d7ae98913a5"
 ],
 "moved-to/australians/": [
-"2026-12-20",
-"1f8b4857c6257d223015"
-],
-"moved-to/australians/france/": [
-"2026-12-20",
-"87e68f48344e21cea2b9"
-],
-"moved-to/australians/netherlands/": [
-"2026-12-20",
-"8b5d0b78620f83c21551"
-],
-"moved-to/australians/switzerland/": [
-"2026-12-20",
-"96262c831a479fd3790c"
-],
-"moved-to/australians/uk/": [
-"2026-12-20",
-"441e54985112a9f5cbe9"
+"2026-12-27",
+"f63c8a000a8eddd69e27"
 ],
 "moved-to/bangladeshis/": [
-"2026-12-20",
-"c2b93fbd0f3c91a682e5"
-],
-"moved-to/bangladeshis/italy/": [
-"2026-12-20",
-"cf1395a9fcde7763db7e"
+"2026-12-27",
+"0d2148d347b510c857be"
 ],
 "moved-to/bangladeshis/portugal/": [
-"2026-12-20",
-"11bb855d13cf508f3889"
-],
-"moved-to/bangladeshis/uk/": [
-"2026-12-20",
-"f929edc7941e358afb1a"
+"2026-12-27",
+"f9d2ad62ff8af730cb2a"
 ],
 "moved-to/brazilians/": [
-"2026-12-20",
-"c1aaeeaccb1e682999a9"
-],
-"moved-to/brazilians/ireland/": [
-"2026-12-20",
-"7fcbfbb42044a6bbbfa0"
-],
-"moved-to/brazilians/portugal/": [
-"2026-12-20",
-"df813870f574cff16055"
-],
-"moved-to/brazilians/spain/": [
-"2026-12-20",
-"a92e47b5b257c52358db"
+"2026-12-27",
+"f157d5592765492264e7"
 ],
 "moved-to/british/": [
-"2026-12-20",
-"34fd0db4106ed49ba678"
+"2026-12-27",
+"bb067b7eeda2f54987d6"
 ],
 "moved-to/british/canada/": [
-"2026-12-20",
-"e3025eb91f8647a7cbec"
-],
-"moved-to/british/france/": [
-"2026-12-20",
-"5f41f7bc531c51cbc278"
-],
-"moved-to/british/germany/": [
-"2026-12-20",
-"9c69f6f6c15af5de086e"
-],
-"moved-to/british/spain/": [
-"2026-12-20",
-"80f86a0cf66261d2bed3"
+"2026-12-27",
+"2393f8d0e6258a19bd75"
 ],
 "moved-to/canadians/": [
-"2026-12-20",
-"d2871fd36c9237d3712c"
+"2026-12-27",
+"b644266a25d0f408091e"
 ],
 "moved-to/canadians/france/": [
-"2026-12-20",
-"50f07b8145d98d4ca4d1"
-],
-"moved-to/canadians/germany/": [
-"2026-12-20",
-"58e4857f68ff98c6d829"
-],
-"moved-to/canadians/uk/": [
-"2026-12-20",
-"8488af9af00d4c067b84"
+"2026-12-27",
+"51d06cd725a45b1eee5e"
 ],
 "moved-to/chinese/": [
-"2026-12-20",
-"c7934b377aea36d14491"
-],
-"moved-to/chinese/spain/": [
-"2026-12-20",
-"2d56a0c7c86a4517b4cf"
+"2026-12-27",
+"b4f66a7d74abfd639832"
 ],
 "moved-to/chinese/uk/": [
-"2026-12-20",
-"65cc849d3da262756639"
-],
-"moved-to/colombians/": [
-"2026-12-20",
-"afbf22216a27b960afd1"
-],
-"moved-to/colombians/portugal/": [
-"2026-12-20",
-"4a9dba5941533b152f68"
-],
-"moved-to/colombians/spain/": [
-"2026-12-20",
-"be2f53b244da808b02e2"
+"2026-12-27",
+"a6c209cf79067ecb41bb"
 ],
 "moved-to/egyptians/": [
-"2026-12-20",
-"72948db0d1bff647955f"
+"2026-12-27",
+"9f831d0ff1a38fa0e17a"
 ],
 "moved-to/egyptians/germany/": [
-"2026-12-20",
-"5711869ae2ef2a61993f"
-],
-"moved-to/egyptians/italy/": [
-"2026-12-20",
-"3c5e59fccc3e2c3e522d"
-],
-"moved-to/egyptians/uk/": [
-"2026-12-20",
-"eb23a4331e4d80c9900f"
+"2026-12-27",
+"869d993287d51f3ca14c"
 ],
 "moved-to/filipinos/": [
-"2026-12-20",
-"7c169a2f06dde33295e2"
-],
-"moved-to/filipinos/hungary/": [
-"2026-12-20",
-"28f23867fa0521449590"
+"2026-12-27",
+"c13c825517bbbe72a971"
 ],
 "moved-to/filipinos/italy/": [
-"2026-12-20",
-"cb9513ecd9f7743a5124"
-],
-"moved-to/filipinos/uk/": [
-"2026-12-20",
-"8b78876547e1a5ae4fe1"
-],
-"moved-to/ghanaians/": [
-"2026-12-20",
-"90b9fc3a092bea08249a"
-],
-"moved-to/ghanaians/germany/": [
-"2026-12-20",
-"f6763b255696f38d53b2"
-],
-"moved-to/ghanaians/italy/": [
-"2026-12-20",
-"0a4d44d796db00ed0cd0"
-],
-"moved-to/ghanaians/uk/": [
-"2026-12-20",
-"49cd082ece4f6f032732"
+"2026-12-27",
+"2c7caf073ceabb142ae2"
 ],
 "moved-to/indians/": [
-"2026-12-20",
-"ec2783a9661f6b1c40c0"
+"2026-12-27",
+"f90331793b2a883e13a1"
 ],
 "moved-to/indians/canada/": [
-"2026-12-20",
-"2392c240de23163602f6"
+"2026-12-27",
+"6c1b6171d7e1c142265a"
 ],
 "moved-to/indians/germany/": [
-"2026-12-20",
-"cb56b6661be6af43abce"
-],
-"moved-to/indians/ireland/": [
-"2026-12-20",
-"affcbbf1c3bd7f89b80a"
+"2026-12-27",
+"0c9d976e54f835bb1c8f"
 ],
 "moved-to/indians/italy/": [
-"2026-12-20",
-"80e197515fc880ddac40"
-],
-"moved-to/indians/uk/": [
-"2026-12-20",
-"b885da923c09fae149e7"
+"2026-12-27",
+"d9e2e8b20433a47e59ca"
 ],
 "moved-to/kenyans/": [
-"2026-12-20",
-"8483a53c5210a19c3aaf"
-],
-"moved-to/kenyans/germany/": [
-"2026-12-20",
-"a55e174a0142c707123e"
-],
-"moved-to/kenyans/uk/": [
-"2026-12-20",
-"cba309ae00975beb965d"
+"2026-12-27",
+"7b90f47b3097b3b929b2"
 ],
 "moved-to/moroccans/": [
-"2026-12-20",
-"fa3d8e7119f6436b0238"
-],
-"moved-to/moroccans/france/": [
-"2026-12-20",
-"b9e7d6bfbb6e6901212f"
-],
-"moved-to/moroccans/italy/": [
-"2026-12-20",
-"b66e8d9eb6a12eb329ee"
-],
-"moved-to/moroccans/spain/": [
-"2026-12-20",
-"9b012bc61925eb270356"
-],
-"moved-to/nepalis/": [
-"2026-12-20",
-"fa2510f062ee3d5fb470"
-],
-"moved-to/nepalis/portugal/": [
-"2026-12-20",
-"f0ebc1a2b74fd3f82b8a"
-],
-"moved-to/nepalis/romania/": [
-"2026-12-20",
-"0efb026b8454965a7f87"
-],
-"moved-to/nepalis/uk/": [
-"2026-12-20",
-"ef794eea6a42552a40ee"
-],
-"moved-to/new-zealanders/": [
-"2026-12-20",
-"25666be4dc050cd2a237"
-],
-"moved-to/new-zealanders/netherlands/": [
-"2026-12-20",
-"bfcee7fcb809805f5540"
-],
-"moved-to/new-zealanders/uk/": [
-"2026-12-20",
-"2138281b8b13f1ca9a86"
+"2026-12-27",
+"aabe1c984e7e645969ee"
 ],
 "moved-to/nigerians/": [
-"2026-12-20",
-"f019bf456236f4eefeda"
-],
-"moved-to/nigerians/germany/": [
-"2026-12-20",
-"fa7956d42309066bd619"
-],
-"moved-to/nigerians/portugal/": [
-"2026-12-20",
-"b391a27ea236699d5c3f"
-],
-"moved-to/nigerians/uk/": [
-"2026-12-21",
-"91cb85efbcddb2937896"
+"2026-12-27",
+"a61c378b8f65cc9d4280"
 ],
 "moved-to/pakistanis/": [
-"2026-12-20",
-"ae482ed116a99234ad5b"
+"2026-12-27",
+"e57d20c065f71e7677b2"
 ],
 "moved-to/pakistanis/germany/": [
-"2026-12-20",
-"c16c6145952facd6f58c"
-],
-"moved-to/pakistanis/italy/": [
-"2026-12-20",
-"21f81dd15ebb95fba8e4"
+"2026-12-27",
+"7b1ae6c3f496948f8f56"
 ],
 "moved-to/pakistanis/portugal/": [
-"2026-12-20",
-"9c765edd17af6cd137f9"
-],
-"moved-to/pakistanis/sweden/": [
-"2026-12-20",
-"0affed2e3adbd5da14ae"
-],
-"moved-to/pakistanis/uk/": [
-"2026-12-20",
-"8186679e8fbaf3ea856e"
-],
-"moved-to/south-africans/": [
-"2026-12-20",
-"31f3410d5913cd26e80d"
-],
-"moved-to/south-africans/ireland/": [
-"2026-12-20",
-"29210dd0d4ffa0bb1e4a"
-],
-"moved-to/south-africans/netherlands/": [
-"2026-12-20",
-"c3f5e7e5a2104fc22a01"
-],
-"moved-to/south-africans/uk/": [
-"2026-12-20",
-"a0884ee5cbef70af0855"
+"2026-12-27",
+"b3af461bad41b32bd3ab"
 ],
 "moved-to/sri-lankans/": [
-"2026-12-20",
-"79e3ed801dd71b2c759d"
-],
-"moved-to/sri-lankans/italy/": [
-"2026-12-20",
-"ae00e61c8624addffbe4"
-],
-"moved-to/sri-lankans/romania/": [
-"2026-12-20",
-"aaec96f301e78bb8f353"
+"2026-12-27",
+"c708e390a8a73764c209"
 ],
 "moved-to/sri-lankans/uk/": [
-"2026-12-20",
-"36f6c2efd9097fd40059"
-],
-"moved-to/turkish/": [
-"2026-12-20",
-"d8011352212b6a49bb8b"
-],
-"moved-to/turkish/france/": [
-"2026-12-20",
-"1cf513a22d0b918da81e"
-],
-"moved-to/turkish/germany/": [
-"2026-12-20",
-"fa828e23bca913b87ef3"
-],
-"moved-to/turkish/uk/": [
-"2026-12-20",
-"e77acd6cbda3e3eb6873"
-],
-"moved-to/vietnamese/": [
-"2026-12-20",
-"87a8ea9b3e1e98518848"
-],
-"moved-to/vietnamese/germany/": [
-"2026-12-20",
-"c02c3b22ea40d12b7b22"
-],
-"moved-to/vietnamese/hungary/": [
-"2026-12-20",
-"bb3be3745218fa31fc3e"
+"2026-12-27",
+"5438fb214709859ad881"
 ],
 "netherlands-eu-blue-card/": [
 "2026-12-21",
@@ -930,76 +486,40 @@
 "c763e764c504668b39ed"
 ],
 "nurses-abroad/": [
-"2026-11-27",
-"e79d32872ad2c37f365b"
+"2026-12-27",
+"c10d80256628c6301914"
 ],
 "nurses-abroad/ghana/": [
-"2026-12-20",
-"ddaa6f909a900949002e"
+"2026-12-27",
+"3b0243ca7080e5752c99"
 ],
 "nurses-abroad/india/": [
-"2026-12-20",
-"fbc0b423f54eb60cda48"
-],
-"nurses-abroad/ireland/": [
-"2026-11-05",
-"9475f0164cf57b722bf5"
-],
-"nurses-abroad/jamaica/": [
-"2026-12-20",
-"83034fb1d75f55bdce2c"
-],
-"nurses-abroad/nepal/": [
-"2026-12-20",
-"a9fc14da3b4c31ed21e0"
+"2026-12-27",
+"a062c9f28147bcf91474"
 ],
 "nurses-abroad/nigeria/": [
-"2026-12-20",
-"f53d7dba681ff0eb577d"
-],
-"nurses-abroad/nmc-registration-cost/": [
-"2026-12-21",
-"4efce731002d4e458352"
+"2026-12-27",
+"51900a272fe7a1382809"
 ],
 "nurses-abroad/pakistan/": [
-"2026-12-20",
-"489fb8b003ed0c394bed"
-],
-"nurses-abroad/philippines/": [
-"2026-12-20",
-"f8c31735379138e0fa46"
+"2026-12-27",
+"4537db1f40f8cc7c1234"
 ],
 "nurses-abroad/red-list/": [
-"2026-12-04",
-"09f11f18b01031f78ccd"
-],
-"nurses-abroad/south-africa/": [
-"2026-12-20",
-"09dad45ea5816b2de117"
-],
-"nurses-abroad/sri-lanka/": [
-"2026-12-20",
-"eeb8b1fbab8b98221c60"
+"2026-12-27",
+"7086ae45349cab510189"
 ],
 "nurses-abroad/uk/": [
-"2026-11-05",
-"97e43fdd94fc5c489e3b"
-],
-"nurses-abroad/zambia/": [
-"2026-12-20",
-"e454296c44fedeb002cc"
-],
-"nurses-abroad/zimbabwe/": [
-"2026-12-20",
-"d41910152fe3d2a28d79"
+"2026-12-27",
+"123ab099768dffc0f6d1"
 ],
 "portugal-d7-visa/": [
-"2026-12-21",
-"d5a735b335c535bbfe42"
+"2026-12-27",
+"79d1d58a0acfbe0c7fc2"
 ],
 "portugal-d8-digital-nomad-visa/": [
-"2026-12-21",
-"075779867d0eff79aa8b"
+"2026-12-27",
+"066bfd540241f210cf72"
 ],
 "privacy.html": [
 "2026-12-05",
@@ -1051,115 +571,71 @@
 ],
 "pt/vistos/": [
 "2026-12-13",
-"b3932c8e3889a3485379"
-],
-"pt/vistos/visto-cplp-portugal/": [
-"2026-11-04",
-"e54292afe2089db9c62f"
-],
-"pt/vistos/visto-d7-portugal-para-brasileiros/": [
-"2026-11-04",
-"3e0bd2421dec7297b862"
-],
-"pt/vistos/visto-d8-nomade-digital-portugal-para-brasileiros/": [
-"2026-12-15",
-"5f8fc17b6b93b8f10d3d"
-],
-"pt/vistos/visto-de-estudante-espanha-para-brasileiros/": [
-"2026-11-04",
-"f3a9a2cd86219ae47df3"
+"a127692192ddd002a81b"
 ],
 "pt/vistos/visto-de-estudante-italia-para-brasileiros/": [
 "2026-11-04",
-"b70d62b201374a38e647"
-],
-"pt/vistos/visto-de-estudante-portugal-para-brasileiros/": [
-"2026-11-04",
-"75a212283ad0bc0cf5d5"
-],
-"pt/vistos/visto-nao-lucrativo-espanha-para-brasileiros/": [
-"2026-11-04",
-"28f2666569a0da457ae1"
-],
-"pt/vistos/visto-nomade-digital-espanha-para-brasileiros/": [
-"2026-12-13",
-"6a2237e6613122998117"
+"3d5f7142bb9edd51c563"
 ],
 "pt/vistos/visto-procura-de-trabalho-portugal/": [
 "2026-12-15",
-"f6c2dc8339e5ca9bef8e"
+"15491cd34f268e121e44"
 ],
 "schengen-visa-from-dubai/": [
-"2026-12-21",
-"f7f5cdc94cae7faa8d8a"
-],
-"schengen-visa-from-dubai/switzerland/": [
-"2026-12-21",
-"06730555f6dcb814d3f9"
+"2026-12-27",
+"91b70c9bd4f5b252aba5"
 ],
 "schengen-visa-from-uk/": [
-"2026-12-21",
-"8e477fb8d2bb21ce5268"
+"2026-12-27",
+"3bd8742ebd9f378f89e3"
 ],
 "schengen-visa-from-uk/belgium/": [
-"2026-12-21",
-"28cee2e283272189b557"
-],
-"schengen-visa-from-uk/germany/": [
-"2026-12-21",
-"b10e891b392a419469be"
+"2026-12-27",
+"329bd62cb6549a80f4a0"
 ],
 "schengen-visa-from-uk/italy/": [
-"2026-12-21",
-"ce91594db0a207c71282"
-],
-"schengen-visa-from-uk/portugal/": [
-"2026-12-21",
-"7f7ae11c4c39215dba93"
+"2026-12-27",
+"9a282679b5b567e6b369"
 ],
 "schengen-visa-insurance/": [
 "2026-11-26",
 "bee4faec4656d36ef564"
 ],
 "spain-digital-nomad-visa/": [
-"2026-12-21",
-"9b523694da81ed340193"
+"2026-12-27",
+"0a80bd86357192490fff"
 ],
 "spain-non-lucrative-visa/": [
-"2026-12-21",
-"97f9ef5b9882150cd364"
+"2026-12-27",
+"4ddc96e95f1967ca12f6"
 ],
 "study-in-italy/": [
 "2026-12-06",
-"38f29580127ebe8c4ac4"
+"98fbdb0cfb46765af908"
 ],
 "study-in-italy/adisu-campania/": [
 "2026-11-25",
-"5f798a96e3f93ba3c6fb"
+"2c50f47fe0a982a6d060"
 ],
 "study-in-italy/disco-lazio/": [
 "2026-12-11",
-"47418835dad1eeaa00fb"
+"d2537c24bc15e18e5a1d"
 ],
 "study-in-italy/dsu-scholarship-deadlines/": [
 "2026-12-11",
-"3d7c42aaed475ee8c009"
+"dadd160169356ce60dcb"
 ],
 "study-in-italy/dsu-toscana/": [
 "2026-11-12",
-"d49bc62fdbe938f1b46e"
+"7bc1a35ed44807e0ad2e"
 ],
 "study-in-italy/er-go/": [
 "2026-11-12",
-"e8f319866d57d1516127"
-],
-"study-in-italy/ersu-catania/": [
-"2026-12-06",
-"83e9f275de8b4ac908fa"
+"0c82f0154037d7ee3f93"
 ],
 "study-in-italy/ersu-palermo/": [
 "2026-12-06",
-"17db6f0096ba410174c3"
+"94a1c892572986ca6b54"
 ],
 "study-in-italy/health-insurance/": [
 "2026-11-12",
@@ -1167,15 +643,11 @@
 ],
 "study-in-italy/isee-parificato/": [
 "2026-11-12",
-"dd9e356124c3e58bf59b"
+"30edfe9a014665ffbb68"
 ],
 "study-in-italy/particularly-poor-countries/": [
 "2026-11-25",
 "cb3f44b214820f361ae6"
-],
-"study-in-italy/politecnico-di-milano/": [
-"2026-11-12",
-"cd284f23991096a30f92"
 ],
 "study-in-italy/student-visa-funds/": [
 "2026-12-21",
@@ -1183,111 +655,39 @@
 ],
 "study-in-italy/university-of-milan/": [
 "2026-11-12",
-"2ebe8c23cf77ac4b2c7d"
+"28c04b2537c8f5778e9f"
 ],
 "study-in-italy/university-of-padua/": [
 "2026-11-12",
-"10d67de402db3c7b0aed"
+"75b6506c4bb09be76f57"
 ],
 "sweden-eu-blue-card/": [
-"2026-12-21",
-"7443c8bb93077e633dba"
+"2026-12-27",
+"bdecdac91c5d229e3c29"
 ],
 "teach-english-abroad/": [
-"2026-12-21",
-"5f2e9f20a288de948b7a"
-],
-"teach-english-abroad/china/": [
-"2026-11-19",
-"2ff8885818b9c124e371"
-],
-"teach-english-abroad/japan/": [
-"2026-12-21",
-"79119daca20066ac5249"
-],
-"teach-english-abroad/spain/": [
-"2026-12-21",
-"86dfa309d34170714ceb"
-],
-"teach-english-abroad/taiwan/": [
-"2026-11-19",
-"1be3b6b27a7a97423b23"
-],
-"teach-english-abroad/thailand/": [
-"2026-11-19",
-"f8c6e28dc137e1fb548e"
+"2026-12-27",
+"33e1c6bded0f434ec8c0"
 ],
 "thailand-dtv-visa/": [
-"2026-12-21",
-"1f96b565578c16cf12de"
+"2026-12-27",
+"adf79370146d6db907cc"
 ],
 "thailand-dtv-visa/bucharest/": [
-"2026-12-21",
-"9e2457ecc6f3d38cf475"
-],
-"thailand-dtv-visa/dtv-vs-ltr-elite-retirement/": [
-"2026-12-21",
-"47959411756d1efa3210"
-],
-"thailand-dtv-visa/duration-and-extension/": [
-"2026-11-27",
-"44e1b66c18e9f0876a75"
-],
-"thailand-dtv-visa/fee/": [
-"2026-12-21",
-"c5276e9c82381e322b6c"
-],
-"thailand-dtv-visa/ho-chi-minh-city/": [
-"2026-12-21",
-"81fb946dc4fd8fbd905a"
-],
-"thailand-dtv-visa/hong-kong/": [
-"2026-12-21",
-"f4f88bc660e979b0bd11"
-],
-"thailand-dtv-visa/kuala-lumpur/": [
-"2026-12-21",
-"56bf726fba860d5aee85"
-],
-"thailand-dtv-visa/london/": [
-"2026-12-21",
-"b5848c59921612cd4294"
+"2026-12-27",
+"874ed3302386b674d8db"
 ],
 "thailand-dtv-visa/los-angeles/": [
-"2026-12-21",
-"24e29f083c8c36027a57"
-],
-"thailand-dtv-visa/madrid/": [
-"2026-12-21",
-"fd93b45b6e7100e942d1"
-],
-"thailand-dtv-visa/new-delhi/": [
-"2026-12-21",
-"72ac51a8c3e5d72cdca1"
+"2026-12-27",
+"be7acc46d49b2b289b1a"
 ],
 "thailand-dtv-visa/proof-of-funds/": [
-"2026-12-21",
-"98e99a1f3160dd60831b"
+"2026-12-27",
+"10cb3cfc30b16e2fad73"
 ],
 "thailand-dtv-visa/requirements/": [
-"2026-11-27",
-"fce5e22bcd581264ce49"
-],
-"thailand-dtv-visa/rome/": [
-"2026-12-21",
-"d30550f2d95d16e2b5b5"
-],
-"thailand-dtv-visa/soft-power-activities/": [
-"2026-11-27",
-"7fdb643ace873c6d33fd"
-],
-"thailand-dtv-visa/vientiane/": [
-"2026-12-21",
-"43b4cf74684184e0e8bb"
-],
-"thailand-dtv-visa/warsaw/": [
-"2026-12-21",
-"36f221f12e9c3969f85e"
+"2026-12-27",
+"54fb05092db264d0f756"
 ],
 "top-university-visas/": [
 "2026-12-05",
@@ -1326,132 +726,104 @@
 "d6ce5dd73883e1509b05"
 ],
 "uk-english-test/": [
-"2026-12-21",
-"90779be8e73d59442a47"
+"2026-12-27",
+"d09f0f9f6329b036c33d"
 ],
 "uk-english-test/a1-english-test-spouse-visa/": [
-"2026-12-21",
-"8ba4b1fd782b51042972"
+"2026-12-27",
+"ae9f09e3a057a2824263"
 ],
 "uk-english-test/b1-english-test-citizenship/": [
-"2026-12-21",
-"c05d2b13e976438533c3"
+"2026-12-27",
+"4b1c7ef721fb44fe4ec5"
 ],
 "uk-english-test/b2-english-test-ilr/": [
-"2026-12-21",
-"2960792099ad5d9b0f7e"
+"2026-12-27",
+"0f77d71ff2b37acc7513"
 ],
 "uk-english-test/bangladesh/": [
-"2026-12-21",
-"3b50d6d3393078e80acc"
-],
-"uk-english-test/brazil/": [
-"2026-12-21",
-"1b47993a11861d79b9d0"
-],
-"uk-english-test/china/": [
-"2026-12-21",
-"278f53fbdc2f2d87bc05"
+"2026-12-27",
+"7c173e01798403047572"
 ],
 "uk-english-test/egypt/": [
-"2026-12-21",
-"c127618e6eff251e4b72"
+"2026-12-27",
+"9b9781724b0c4883e0d8"
 ],
 "uk-english-test/india/": [
-"2026-12-21",
-"72e06b186e8debc50840"
+"2026-12-27",
+"9304871145f820e14063"
 ],
 "uk-english-test/indonesia/": [
-"2026-12-21",
-"5173a2c395be9915cfbc"
+"2026-12-27",
+"5ba93bfae3be9ec9b88b"
 ],
 "uk-english-test/iraq/": [
-"2026-12-21",
-"1185f0be8cdabe5dd60f"
+"2026-12-27",
+"cfb9656e19597859f0eb"
 ],
 "uk-english-test/jordan/": [
-"2026-12-21",
-"6e1b4a49999ebb9dc0eb"
-],
-"uk-english-test/kuwait/": [
-"2026-12-21",
-"28ea82b75215f74fa43a"
+"2026-12-27",
+"ff4cb8d008c621779b4c"
 ],
 "uk-english-test/london/": [
-"2026-12-21",
-"6465a09ca5bbe9f26f63"
+"2026-12-27",
+"1c802aee4a28d40182bc"
 ],
 "uk-english-test/malaysia/": [
-"2026-12-21",
-"3db43b860e0bae266e46"
+"2026-12-27",
+"a448acf1b4a84c816dc0"
 ],
 "uk-english-test/mexico/": [
-"2026-12-21",
-"9d7ffb35ffba7b8cadbe"
+"2026-12-27",
+"dfe67c54c7bc4be860f1"
 ],
 "uk-english-test/morocco/": [
-"2026-12-21",
-"beeca8c67da027c8f83f"
+"2026-12-27",
+"b1589bc4d878095479d5"
 ],
 "uk-english-test/nepal/": [
-"2026-12-21",
-"99d7af46974575cb9b9c"
+"2026-12-27",
+"4ab1954dd0c1874f3e76"
 ],
 "uk-english-test/nigeria/": [
-"2026-12-21",
-"09783addc99dad17f22f"
+"2026-12-27",
+"f6462b3486027c1d3713"
 ],
 "uk-english-test/pakistan/": [
-"2026-12-21",
-"b7242d5ef438c1d1cf41"
-],
-"uk-english-test/philippines/": [
-"2026-12-21",
-"23a2208dbb0b767aebdb"
+"2026-12-27",
+"a8b70e623bc1c84a0131"
 ],
 "uk-english-test/saudi-arabia/": [
-"2026-12-21",
-"14d30522002cbc970e96"
+"2026-12-27",
+"e2eb3e54bfc2056839eb"
 ],
 "uk-english-test/south-africa/": [
-"2026-12-21",
-"52a3d0f7e28243bca7ea"
-],
-"uk-english-test/sri-lanka/": [
-"2026-12-21",
-"29c8b4e81c25ddbcd262"
+"2026-12-27",
+"7211c3634161e6ede256"
 ],
 "uk-english-test/thailand/": [
-"2026-12-21",
-"cd5c7961e331e1b74df2"
+"2026-12-27",
+"c0e6e933a87429ead92e"
 ],
 "uk-english-test/turkey/": [
-"2026-12-21",
-"5394a0c0f9d5797b7815"
+"2026-12-27",
+"b4d30a78af4afa83b742"
 ],
 "uk-english-test/united-arab-emirates/": [
-"2026-12-21",
-"331038ad15c67882cf92"
+"2026-12-27",
+"e6d23363a1acc9cbe3e9"
 ],
 "uk-english-test/vietnam/": [
-"2026-12-21",
-"1ce71ee63bcc69756bee"
+"2026-12-27",
+"8d10bb19c26b6f6fb561"
 ],
 "uk-graduate-visa/": [
 "2026-10-30",
-"e110585466b380f73758"
-],
-"uk-graduate-visa/18-months/": [
-"2026-12-21",
-"bc2c2b5efda4f9a6d3ce"
+"21aea71b1d982ae3291a"
 ],
 "uk-graduate-visa/cost/": [
 "2026-10-30",
-"199cc369ee2f5e91f765"
-],
-"uk-graduate-visa/phd/": [
-"2026-12-21",
-"744eba2763e22d9c0732"
+"1798013b1c8726c6ed1e"
 ],
 "uk-skilled-worker-visa/": [
 "2026-12-21",
@@ -1463,659 +835,415 @@
 ],
 "us-opt/": [
 "2026-12-17",
-"4cb41570fb0f6351521b"
-],
-"us-opt/opt-application-deadline-calculator/": [
-"2026-12-17",
-"b53aeda3197bb112c422"
-],
-"us-opt/opt-fee-proposal/": [
-"2026-12-21",
-"f50c11d8c648783101e4"
-],
-"us-opt/opt-grace-period/": [
-"2026-12-17",
-"0fde25e3fc9b64686970"
-],
-"us-opt/opt-unemployment-days/": [
-"2026-11-25",
-"df50ac6887c7fae68adb"
-],
-"us-opt/stem-opt-extension-fee/": [
-"2026-12-17",
-"fa73686e67217ca738fd"
+"ee4d7508ddd7c137583e"
 ],
 "visa-health-insurance/": [
-"2026-12-04",
-"300584bb45016dcdd6f7"
-],
-"visa-health-insurance/spain-digital-nomad-visa/": [
-"2026-11-08",
-"9b36d47dc026a19076e6"
-],
-"visa-health-insurance/spain-non-lucrative-visa/": [
-"2026-11-08",
-"ebc57906f273f1987244"
-],
-"visa-health-insurance/spain-student-visa/": [
-"2026-11-08",
-"53f3e87321d743b61184"
-],
-"visa-health-insurance/thailand-ltr-visa/": [
-"2026-11-08",
-"63a2d3aad3812f03bf45"
+"2026-12-27",
+"2d66b201a51b99660827"
 ],
 "visa-refusal-rates/": [
-"2026-12-10",
-"5acc7d5bbf592289deb6"
+"2026-12-27",
+"a83abc031308644cd4e5"
 ],
 "visa-refusal-rates/algeria/": [
 "2026-12-04",
-"6f7bacae14a7891bfcf3"
+"b5ca8d494dcc1f771142"
 ],
 "visa-refusal-rates/algeria/easiest-schengen-visa/": [
 "2026-10-31",
-"08d182e4cbe6182431f3"
+"14d9a3fa0e0ea6ecc8d0"
 ],
 "visa-refusal-rates/angola/": [
-"2026-12-04",
-"f25c1f6020920c4b60d8"
-],
-"visa-refusal-rates/angola/easiest-schengen-visa/": [
-"2026-10-31",
-"aa72823329e763a477c7"
+"2026-12-27",
+"c3b1c2c5b1c3642bf21f"
 ],
 "visa-refusal-rates/armenia/": [
-"2026-12-04",
-"c189cad5f6a100b11ce5"
-],
-"visa-refusal-rates/armenia/easiest-schengen-visa/": [
-"2026-10-31",
-"174dce7340f61d68ac70"
+"2026-12-27",
+"8e36c72c74732f9336b2"
 ],
 "visa-refusal-rates/australia-visas/": [
-"2026-12-04",
-"81efb1efb43913a9b160"
+"2026-12-27",
+"86b01a937ecaff0cefba"
 ],
 "visa-refusal-rates/australia/": [
 "2026-12-04",
-"4cf6ca4358b0c6feb346"
+"e750dc1950b650717b06"
 ],
 "visa-refusal-rates/azerbaijan/": [
-"2026-12-04",
-"c5d81e84931d2cc2261b"
-],
-"visa-refusal-rates/azerbaijan/easiest-schengen-visa/": [
-"2026-10-31",
-"8c7628435edb828be8f3"
-],
-"visa-refusal-rates/bahrain/": [
-"2026-12-04",
-"d46323fc608f000f4f7f"
+"2026-12-27",
+"7bfb275d5c900332d7b3"
 ],
 "visa-refusal-rates/bangladesh/": [
-"2026-12-04",
-"c8ad9d56765081bbdc5b"
-],
-"visa-refusal-rates/bangladesh/easiest-schengen-visa/": [
-"2026-10-31",
-"7bf2ff2934c037df816b"
-],
-"visa-refusal-rates/belarus/": [
-"2026-12-04",
-"3b4be4aaf6240dc22c8b"
-],
-"visa-refusal-rates/belarus/easiest-schengen-visa/": [
-"2026-10-31",
-"9be330a288bc481f8b67"
-],
-"visa-refusal-rates/benin/": [
-"2026-12-04",
-"e751349a74404ac22154"
+"2026-12-27",
+"4b971d0b65b747768a20"
 ],
 "visa-refusal-rates/bolivia/": [
 "2026-12-04",
-"8cf4bc0ec05920a3d4f6"
+"09e1f987d999f57cc6d5"
 ],
 "visa-refusal-rates/cambodia/": [
 "2026-12-04",
-"854c02ed25e47b1e5c56"
+"bb182ef063af8a0c03cc"
 ],
 "visa-refusal-rates/cameroon/": [
 "2026-12-04",
-"0462d37c3f89624adab0"
+"0af2c2c6f1cd5d4b134c"
 ],
 "visa-refusal-rates/canada-visas/": [
-"2026-12-04",
-"f69660a974b1a01da998"
+"2026-12-27",
+"bb2a099d558e20aa0dda"
 ],
 "visa-refusal-rates/canada/": [
-"2026-12-04",
-"7cae9532e811948b7bdf"
-],
-"visa-refusal-rates/canada/easiest-schengen-visa/": [
-"2026-10-31",
-"f341dd34d2257dd6f250"
-],
-"visa-refusal-rates/cape-verde/": [
-"2026-11-27",
-"4b246c6b4dfdcc7e6cfb"
+"2026-12-27",
+"55735ad8510b4a1a875e"
 ],
 "visa-refusal-rates/china/": [
-"2026-12-04",
-"28d0bbf41aa9bb643ffe"
+"2026-12-27",
+"e8ced79a1c0fc7676a2e"
 ],
 "visa-refusal-rates/china/easiest-schengen-visa/": [
-"2026-10-31",
-"8cb0a126e299ed1a80ba"
+"2026-12-27",
+"b91853c7e7fe41cdc8a1"
 ],
 "visa-refusal-rates/cote-d-ivoire/": [
 "2026-12-04",
-"461ab37948cd6066ba4c"
+"7de4fdd1edad9bfe4d97"
 ],
 "visa-refusal-rates/cuba/": [
-"2026-12-04",
-"bbd53b23c0df8582d0dc"
-],
-"visa-refusal-rates/cuba/easiest-schengen-visa/": [
-"2026-10-31",
-"16d9832646d54a94cba1"
-],
-"visa-refusal-rates/cyprus/": [
-"2026-11-27",
-"9a20746566c0d2e3142d"
-],
-"visa-refusal-rates/cyprus/easiest-schengen-visa/": [
-"2026-10-31",
-"b28468440f57d7809fd9"
+"2026-12-27",
+"4ea9970dcb2bc49f8c50"
 ],
 "visa-refusal-rates/dominican-republic/": [
 "2026-12-04",
-"50fde59022aa28cf261e"
+"8bc7ae52b03db552be1e"
 ],
 "visa-refusal-rates/dr-congo/": [
 "2026-12-04",
-"fdec5a0a1868976c9409"
+"22931112d369a31a06eb"
 ],
 "visa-refusal-rates/ecuador/": [
 "2026-12-04",
-"a87484456218c43d82a4"
+"939c7832e7e3a5063f6e"
 ],
 "visa-refusal-rates/egypt/": [
 "2026-12-04",
-"c85432466487745ea573"
+"429d580f5b1334c5bbe2"
 ],
 "visa-refusal-rates/egypt/easiest-schengen-visa/": [
 "2026-10-31",
-"06559d8b16ad17af1fde"
-],
-"visa-refusal-rates/equatorial-guinea/": [
-"2026-11-27",
-"3ca64dceb22ad9911a00"
+"89ef6fb328aaca50640b"
 ],
 "visa-refusal-rates/ethiopia/": [
-"2026-12-04",
-"2016b5d6065f7a8065bb"
-],
-"visa-refusal-rates/ethiopia/easiest-schengen-visa/": [
-"2026-10-31",
-"ba6665082892328042be"
-],
-"visa-refusal-rates/gabon/": [
-"2026-12-04",
-"7d6001cd9485b9c1f63b"
+"2026-12-27",
+"a21aabd97b593bca4b58"
 ],
 "visa-refusal-rates/georgia/": [
 "2026-12-04",
-"34d9b89f568a32346e95"
+"3b8b2b811894ff84b6c7"
 ],
 "visa-refusal-rates/ghana/": [
 "2026-12-04",
-"5fa113d3d789cab6c095"
+"61ce31e2e92d0eb7d029"
 ],
 "visa-refusal-rates/ghana/easiest-schengen-visa/": [
 "2026-10-31",
-"b8d2f91a567f14a0cddf"
+"0807066fc1a9a841a27f"
 ],
 "visa-refusal-rates/guinea/": [
 "2026-12-04",
-"a53d8b5ee2a3ffec4d74"
-],
-"visa-refusal-rates/hong-kong/": [
-"2026-12-04",
-"88f14c0a0b95e61476aa"
-],
-"visa-refusal-rates/hong-kong/easiest-schengen-visa/": [
-"2026-10-31",
-"9791f52e1f3f43c1800d"
+"2258e6fd8e600cfda3d6"
 ],
 "visa-refusal-rates/india/": [
-"2026-12-04",
-"ddb89e89858b3addc18f"
+"2026-12-27",
+"84aafc30bae58943e864"
 ],
 "visa-refusal-rates/india/easiest-schengen-visa/": [
-"2026-10-31",
-"46692207965fa69abdf6"
+"2026-12-27",
+"40cf4e3af6265451ac2d"
 ],
 "visa-refusal-rates/indonesia/": [
-"2026-12-04",
-"8ba83870e984242c0ec7"
-],
-"visa-refusal-rates/indonesia/easiest-schengen-visa/": [
-"2026-10-31",
-"602a0b66cb2612e70f5a"
+"2026-12-27",
+"019de064890cfb3e7d35"
 ],
 "visa-refusal-rates/iran/": [
-"2026-12-04",
-"6ecb5a51a9968fbf5998"
-],
-"visa-refusal-rates/iran/easiest-schengen-visa/": [
-"2026-10-31",
-"fdfb56dee69274c12ba3"
+"2026-12-27",
+"8c4429cf53f31a371a74"
 ],
 "visa-refusal-rates/iraq/": [
-"2026-12-04",
-"e4a653ea53ca0c4bc9eb"
-],
-"visa-refusal-rates/iraq/easiest-schengen-visa/": [
-"2026-10-31",
-"f5d8e6855a78c29b2cbd"
+"2026-12-27",
+"2d508550720389c9dbaf"
 ],
 "visa-refusal-rates/ireland/": [
-"2026-12-04",
-"cc7a34a617cb44823fa1"
-],
-"visa-refusal-rates/ireland/easiest-schengen-visa/": [
-"2026-10-31",
-"82d00cc299225024293b"
+"2026-12-27",
+"a6c9fd4556231e115293"
 ],
 "visa-refusal-rates/israel/": [
-"2026-12-04",
-"ac7c8084ce751b577383"
-],
-"visa-refusal-rates/israel/easiest-schengen-visa/": [
-"2026-10-31",
-"e9e4676c04988cefbd05"
+"2026-12-27",
+"781c9273f7fb98525969"
 ],
 "visa-refusal-rates/japan/": [
 "2026-12-04",
-"b1c96bedb42a5288ec6a"
+"95d7bd67eccbe5685936"
 ],
 "visa-refusal-rates/jordan/": [
 "2026-12-04",
-"4aaa021bd05addec1f61"
+"b2c2a4ffa8863bcf1517"
 ],
 "visa-refusal-rates/jordan/easiest-schengen-visa/": [
 "2026-10-31",
-"5986e1e03fca4c6a6cd9"
+"2311b5b7ce7c229fa61d"
 ],
 "visa-refusal-rates/kazakhstan/": [
 "2026-12-04",
-"c1b7486d5d74f4cdd5b7"
+"34d740bd6bcfc5613c43"
 ],
 "visa-refusal-rates/kazakhstan/easiest-schengen-visa/": [
 "2026-10-31",
-"010a6159e7f515b68217"
+"2d00a5fe0f2549cf877b"
 ],
 "visa-refusal-rates/kenya/": [
 "2026-12-04",
-"3ae05ea9d9ad13dece32"
+"01dd95fbc33b13751883"
 ],
 "visa-refusal-rates/kenya/easiest-schengen-visa/": [
 "2026-10-31",
-"880d3201a92d7b67ea30"
+"5667bca1432d96d8f057"
 ],
 "visa-refusal-rates/kuwait/": [
 "2026-12-04",
-"5b131c22a18f175f882d"
+"dfd89f3a7b57eaada49b"
 ],
 "visa-refusal-rates/kuwait/easiest-schengen-visa/": [
 "2026-10-31",
-"6f8a6a1712a4b702afc0"
+"52b6d63ebf93705fd0f9"
 ],
 "visa-refusal-rates/kyrgyzstan/": [
 "2026-12-04",
-"a872356c9d2b08614b99"
+"a14cec77369fb811841d"
 ],
 "visa-refusal-rates/lebanon/": [
 "2026-12-04",
-"06e875447f5246e3f546"
+"fa5785c129b9adc34282"
 ],
 "visa-refusal-rates/lebanon/easiest-schengen-visa/": [
 "2026-10-31",
-"3cea3af06333fa3a7a9f"
+"82c5c9ebe620e0539e91"
 ],
 "visa-refusal-rates/libya/": [
 "2026-12-04",
-"9a790cb24a94a21ebac7"
-],
-"visa-refusal-rates/madagascar/": [
-"2026-12-04",
-"c2e38febd380c0e34e01"
-],
-"visa-refusal-rates/mali/": [
-"2026-12-04",
-"2dbe676ed2fe2b84b350"
-],
-"visa-refusal-rates/mauritania/": [
-"2026-12-04",
-"904ff8f039cbed6c5362"
+"4f3ee09dbc7a7c3640ad"
 ],
 "visa-refusal-rates/mongolia/": [
 "2026-12-04",
-"2e176b85b846c38284a2"
+"4d698c975f3b6f8ffd70"
 ],
 "visa-refusal-rates/morocco/": [
 "2026-12-04",
-"90ccf15b11125d44f224"
+"bfb3465ca8029e4411be"
 ],
 "visa-refusal-rates/morocco/easiest-schengen-visa/": [
 "2026-10-31",
-"ed3adc8188a945d20713"
+"7dab6fad5b5542683f7c"
 ],
 "visa-refusal-rates/mozambique/": [
 "2026-12-04",
-"f64826ee60eb5a634722"
+"ef3257a2e74f8348746c"
 ],
 "visa-refusal-rates/multiple-entry-schengen-visa/": [
-"2026-10-31",
-"3d3fb62d673d7b178fad"
+"2026-12-27",
+"8515321cec145d570d58"
 ],
 "visa-refusal-rates/new-zealand-visas/": [
-"2026-10-26",
-"8ed026e85464791e3011"
+"2026-12-27",
+"f94b0f793238563f8064"
 ],
 "visa-refusal-rates/nigeria/": [
 "2026-12-04",
-"0a63e8ffdb53d13e8e93"
+"116fcd7dd4b54d6485b8"
 ],
 "visa-refusal-rates/nigeria/easiest-schengen-visa/": [
 "2026-10-31",
-"54f0c817934f756ff118"
-],
-"visa-refusal-rates/oman/": [
-"2026-12-04",
-"8c38dff1ce6a29c0e6a6"
+"156438ec3cecae79f5d0"
 ],
 "visa-refusal-rates/pakistan/": [
 "2026-12-04",
-"541a8e78665864a3dc18"
+"21632c0dca91cc09eefa"
 ],
 "visa-refusal-rates/pakistan/easiest-schengen-visa/": [
 "2026-10-31",
-"b2ebf76547bceacf533d"
+"bb33c40d93de16c9f11d"
 ],
 "visa-refusal-rates/philippines/": [
 "2026-12-04",
-"27c8d562ecb75e2cabed"
+"dd29642204d7d3285675"
 ],
 "visa-refusal-rates/philippines/easiest-schengen-visa/": [
 "2026-10-31",
-"90d3ef71edb164bb1cac"
+"72644a670d5c8ce46bde"
 ],
 "visa-refusal-rates/qatar/": [
-"2026-12-04",
-"ebe02fd7eda15aeb1493"
-],
-"visa-refusal-rates/qatar/easiest-schengen-visa/": [
-"2026-10-31",
-"10e71e75e496edbea3e8"
-],
-"visa-refusal-rates/republic-of-the-congo/": [
-"2026-12-04",
-"3b52aec4f7371038b167"
+"2026-12-27",
+"c7c784b9ae57961c50a1"
 ],
 "visa-refusal-rates/russia/": [
-"2026-12-04",
-"22f76c434a3237225616"
-],
-"visa-refusal-rates/russia/easiest-schengen-visa/": [
-"2026-10-31",
-"30906b15e08cd7cafab0"
+"2026-12-27",
+"4ae899cb3a1abd6fdfcd"
 ],
 "visa-refusal-rates/saudi-arabia/": [
 "2026-12-04",
-"70cf14fea4e1242b56d9"
+"ed16ed4b016b33c05dcd"
 ],
 "visa-refusal-rates/saudi-arabia/easiest-schengen-visa/": [
 "2026-10-31",
-"d67455fb125f0cb1540e"
+"8f0069e3df813b237dc4"
 ],
 "visa-refusal-rates/schengen/austria/": [
-"2026-12-15",
-"47c0f7d92b89aec2ceb3"
-],
-"visa-refusal-rates/schengen/belgium/": [
-"2026-12-15",
-"00c1772354773a064216"
+"2026-12-27",
+"1243554a14d31e5d8534"
 ],
 "visa-refusal-rates/schengen/bulgaria/": [
-"2026-12-15",
-"64ed89fb265b59a5778e"
-],
-"visa-refusal-rates/schengen/croatia/": [
-"2026-12-15",
-"126b8ec2780441ff5725"
-],
-"visa-refusal-rates/schengen/czech-republic/": [
-"2026-12-15",
-"037d17cc9d08c5832e0c"
+"2026-12-27",
+"f9b0ff2026786cdd6bb9"
 ],
 "visa-refusal-rates/schengen/denmark/": [
-"2026-12-15",
-"0a287f7ddfacbfbc1e05"
-],
-"visa-refusal-rates/schengen/estonia/": [
-"2026-12-15",
-"366765742dd2c2c40b6e"
-],
-"visa-refusal-rates/schengen/finland/": [
-"2026-12-15",
-"f011bb5222b43ec7c21e"
-],
-"visa-refusal-rates/schengen/france/": [
-"2026-12-15",
-"078ebc4e0ede2329ad48"
+"2026-12-27",
+"5a6946d89beba037e8a6"
 ],
 "visa-refusal-rates/schengen/germany/": [
-"2026-12-15",
-"3c2ca745bdeb93af4e47"
+"2026-12-27",
+"d20f4c31a417660a602a"
 ],
 "visa-refusal-rates/schengen/greece/": [
-"2026-12-15",
-"d941d540e8a80fe4ea4f"
+"2026-12-27",
+"24cfe3b4193ba186dc94"
 ],
 "visa-refusal-rates/schengen/hungary/": [
-"2026-12-15",
-"fc9a7397eeae852b273b"
+"2026-12-27",
+"73f4d420c638f9380b97"
 ],
 "visa-refusal-rates/schengen/italy/": [
-"2026-12-15",
-"f94cb386e496f4982a77"
-],
-"visa-refusal-rates/schengen/latvia/": [
-"2026-12-15",
-"4dc9fbd5d638ade114d4"
-],
-"visa-refusal-rates/schengen/lithuania/": [
-"2026-12-15",
-"993bdfbe00820a7b0012"
+"2026-12-27",
+"04f68df0d94997fc09ae"
 ],
 "visa-refusal-rates/schengen/luxembourg/": [
-"2026-12-15",
-"c84f4edb62e23bf714c0"
+"2026-12-27",
+"c8337d5aa90fc3e46eaa"
 ],
 "visa-refusal-rates/schengen/malta/": [
-"2026-12-15",
-"d63829ebf4f7874fdc03"
+"2026-12-27",
+"307d4365e330a25eec31"
 ],
 "visa-refusal-rates/schengen/netherlands/": [
-"2026-12-15",
-"01e38d004042bc453671"
-],
-"visa-refusal-rates/schengen/norway/": [
-"2026-12-15",
-"d311fc970c5ea6fef411"
+"2026-12-27",
+"bd24bc56450e1276297c"
 ],
 "visa-refusal-rates/schengen/poland/": [
-"2026-12-15",
-"ddf0a2c9f4ecb9d03759"
-],
-"visa-refusal-rates/schengen/portugal/": [
-"2026-12-15",
-"e064f235c4907d987b6e"
+"2026-12-27",
+"18ec5540898a80285b7d"
 ],
 "visa-refusal-rates/schengen/romania/": [
-"2026-12-15",
-"00a1e0060ab19aade2e1"
-],
-"visa-refusal-rates/schengen/slovakia/": [
-"2026-12-15",
-"4c005e55c7f2b7ddb776"
+"2026-12-27",
+"136e70809180464df82b"
 ],
 "visa-refusal-rates/schengen/slovenia/": [
-"2026-12-15",
-"3b3ccf2d29bc7fce2a51"
+"2026-12-27",
+"094b0d75d23123d5e77c"
 ],
 "visa-refusal-rates/schengen/spain/": [
-"2026-12-15",
-"0ddaf2ddc33022752de1"
-],
-"visa-refusal-rates/schengen/sweden/": [
-"2026-12-15",
-"f801ba3c36a59fc75c09"
+"2026-12-27",
+"1daf27c64fdc1d8db47e"
 ],
 "visa-refusal-rates/schengen/switzerland/": [
-"2026-12-15",
-"108a7e3562a7457cc0bc"
+"2026-12-27",
+"1b4d06b8009a4736650a"
 ],
 "visa-refusal-rates/senegal/": [
 "2026-12-04",
-"3c014b64160666e96990"
+"37ad86d41ef4811f2080"
 ],
 "visa-refusal-rates/senegal/easiest-schengen-visa/": [
 "2026-10-31",
-"f1f78f71ed65166f186f"
+"b32a17af63127579c880"
 ],
 "visa-refusal-rates/serbia/": [
 "2026-12-04",
-"0288309c39f205532330"
+"c34503571237c5ec53c3"
 ],
 "visa-refusal-rates/serbia/easiest-schengen-visa/": [
 "2026-10-31",
-"54868cf5f4a31c68c1d2"
+"6cf72370c9c9f76097e2"
 ],
 "visa-refusal-rates/singapore/": [
-"2026-12-04",
-"f7cb616237df14ece590"
-],
-"visa-refusal-rates/singapore/easiest-schengen-visa/": [
-"2026-10-31",
-"d82a286ee3b28fe7745a"
+"2026-12-27",
+"94423e04c863747c15cb"
 ],
 "visa-refusal-rates/south-africa/": [
-"2026-12-04",
-"08a948ff4d421d36437f"
-],
-"visa-refusal-rates/south-africa/easiest-schengen-visa/": [
-"2026-10-31",
-"273f1df6273e3cdef87e"
+"2026-12-27",
+"2cebc67b1a87e470843a"
 ],
 "visa-refusal-rates/sri-lanka/": [
 "2026-12-04",
-"8de9ee3a94b3e409d2e2"
-],
-"visa-refusal-rates/suriname/": [
-"2026-11-27",
-"af0d82ed0f915f4fc498"
+"d2a5bacbd35d08c7a329"
 ],
 "visa-refusal-rates/tanzania/": [
-"2026-12-04",
-"12d9028675813205a585"
-],
-"visa-refusal-rates/tanzania/easiest-schengen-visa/": [
-"2026-10-31",
-"88e66a9c1c104ad2fee8"
+"2026-12-27",
+"fa0093eae65675890027"
 ],
 "visa-refusal-rates/thailand/": [
-"2026-12-04",
-"a36f8b4dbb916ef22771"
-],
-"visa-refusal-rates/thailand/easiest-schengen-visa/": [
-"2026-10-31",
-"132ebc5b048c13a5eb86"
-],
-"visa-refusal-rates/togo/": [
-"2026-12-04",
-"63c48706a9674c9638b2"
+"2026-12-27",
+"c7243246932c322a385a"
 ],
 "visa-refusal-rates/tunisia/": [
 "2026-12-04",
-"e78166e59ac0eff87876"
+"5ad8cc21ee6145ba3f92"
 ],
 "visa-refusal-rates/tunisia/easiest-schengen-visa/": [
 "2026-10-31",
-"f7e65e2d698f6b306fbc"
+"67eda0b0d5546f3ee199"
 ],
 "visa-refusal-rates/turkiye/": [
 "2026-12-04",
-"6208fd0dbc684a384b59"
+"a589e826a054d4e484cb"
 ],
 "visa-refusal-rates/turkiye/easiest-schengen-visa/": [
 "2026-10-31",
-"2f0b0e881e1bd7c87146"
+"f1280db113529ed23603"
 ],
 "visa-refusal-rates/uganda/": [
 "2026-12-04",
-"b3e3b7335b392c748b41"
+"60e3c3a22bf50c4a3e2b"
 ],
 "visa-refusal-rates/uk/": [
 "2026-11-27",
-"a62e3189eaf75cf589f0"
+"af206c89532df620fd8c"
 ],
 "visa-refusal-rates/uk/family-visas/": [
 "2026-11-27",
-"b828f361ae1454e04add"
+"750e50a98491b24b4266"
 ],
 "visa-refusal-rates/united-arab-emirates/": [
-"2026-11-27",
-"e420b55baca00b8ed974"
-],
-"visa-refusal-rates/united-arab-emirates/easiest-schengen-visa/": [
-"2026-10-31",
-"de580fe4937f1c249a99"
+"2026-12-27",
+"0baa175aafccc0322f47"
 ],
 "visa-refusal-rates/united-kingdom/": [
-"2026-12-04",
-"73db87a72c633c13fcf2"
-],
-"visa-refusal-rates/united-kingdom/easiest-schengen-visa/": [
-"2026-10-31",
-"b558ceb585e6ad0488cb"
+"2026-12-27",
+"0e7a23ecb069e18fc5bb"
 ],
 "visa-refusal-rates/united-states/": [
-"2026-12-04",
-"42eb6acbcccb76c18d50"
-],
-"visa-refusal-rates/united-states/easiest-schengen-visa/": [
-"2026-10-31",
-"424da3e25ac3e1209e62"
+"2026-12-27",
+"30e54a0914ea5df5bed8"
 ],
 "visa-refusal-rates/uzbekistan/": [
-"2026-12-04",
-"a48d9af30fa2a525020d"
-],
-"visa-refusal-rates/uzbekistan/easiest-schengen-visa/": [
-"2026-10-31",
-"e7f7e3184046303cfb75"
+"2026-12-27",
+"2e2e8e07772207dcb729"
 ],
 "visa-refusal-rates/vietnam/": [
 "2026-12-04",
-"c34dc00e2177b1ef026f"
+"120bdd1e5e74585c13c6"
 ],
 "visa-refusal-rates/vietnam/easiest-schengen-visa/": [
 "2026-10-31",
-"cc309af1db34ac6be685"
+"9cfa069405358cea8142"
 ],
 "work-visa-salary-thresholds/": [
 "2026-12-21",

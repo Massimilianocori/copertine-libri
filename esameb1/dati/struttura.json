@@ -47,8 +47,37 @@
   "",
   "esempi/",
   "ente/",
-  "dopo-esame/"
+  "libro/",
+  "dopo-esame/non-superato/"
  ],
+ "libro_diretto": [
+  "esempi/",
+  "esempi/cils/",
+  "esempi/celi/",
+  "esempi/plida/",
+  "esempi/certit/",
+  "esempi/celi-2/",
+  "esempi/cils-b1-standard/",
+  "esempi/ascolto/",
+  "esempi/prova-orale/",
+  "esempi/prova-scritta/",
+  "esempi/simulazione/",
+  "esempi/confronto/"
+ ],
+ "libro_verso_pagina": [
+  "",
+  "ente/",
+  "dopo-esame/non-superato/"
+ ],
+ "_nota_libro": "Piano di recupero del 27/12/2026 (studio-business/ESAMEB1-PIANO-RECUPERO.md, 5.11): il riquadro del libro sta solo dove chi legge prepara il B1. Un riquadro al massimo per pagina. Link diretto ad Amazon solo nelle 12 pagine B1 di /esempi/ di «libro_diretto» e nella pagina /libro/; home e /ente/ hanno un riquadro che porta a /libro/ (in home sotto i passi, in /ente/ dopo «Come prepararti»). Niente libro nelle pagine d'esempio degli altri livelli, in /dopo-esame/, /risultati/, città e guide. Il riquadro «libro CILS in preparazione» è tolto. 27/12/2026 (revisione): anche /dopo-esame/non-superato/ (chi non ha superato si prepara di nuovo), con il riquadro verso /libro/.",
+ "modulo_solo_in": [
+  "",
+  "citta/",
+  "ente/",
+  "iscrizione/",
+  "en/b1-exam-dates/"
+ ],
+ "_nota_modulo": "27/12/2026 (piano di recupero 5.13, azione 9): il modulo «avvisami» (lista email per le date) sta solo dove si cercano date e scadenze: home, pagine città, pagine /ente/, /iscrizione/ e /en/b1-exam-dates/. Nessun avviso è mai partito in automatico: il testo non promette avvisi automatici. Il nome del modulo Netlify e le iscrizioni salvate non cambiano.",
  "min_parole_proprie_sitemap": 300,
  "rinvii": {
   "citta/ancona/": "sedi/",
@@ -205,5 +234,9 @@
   "ro/cost-examen-b1/index.html",
   "uk/vartist-ispytu-b1/index.html"
  ],
- "_nota_lingue": "18/12/2026: sezioni /uk/ e /ro/ tolte (21 pagine: /uk/ 3 e /ro/ 7 visite in 30 giorni; Search Console: 112 indirizzi «Rilevata, ma non indicizzata»). Ogni pagina rinvia (301) all'equivalente italiano, o inglese se manca."
+ "_nota_lingue": "18/12/2026: sezioni /uk/ e /ro/ tolte (21 pagine: /uk/ 3 e /ro/ 7 visite in 30 giorni; Search Console: 112 indirizzi «Rilevata, ma non indicizzata»). Ogni pagina rinvia (301) all'equivalente italiano, o inglese se manca.",
+ "_nota_flussi": "27/12/2026 (piano di recupero, azione 7; revisione): /decreto-flussi-click-day/ tolta (visti per lavoro, nessun legame con l'esame B1; 0 visite in ottobre-novembre). Nessuna pagina la sostituisce: risponde 410 (pagina tolta) con la pagina /pagina-tolta.html, in noindex. I dati restano in dati/flussi.json.",
+ "tolte_410": [
+  "decreto-flussi-click-day/"
+ ]
 }

@@ -268,8 +268,8 @@ def modulo(G, rel):
     enti_opt = "".join(f'<option value="{e}">{e}</option>' for e in G.ENTE)
     return f"""<section class="card" id="avvisami">
 <div class="modulo-testa"><span class="bolla">{G.ic("campana")}</span><div>
-<h2>Email me when new dates come out</h2>
-<p class="small" style="margin:4px 0 0">Free. We write when a new exam session is published or when a deadline is about to close in your city. Emails are in Italian.</p></div></div>
+<h2>Email list for new dates</h2>
+<p class="small" style="margin:4px 0 0">Free. Leave your email and city: we may write when an exam body publishes new dates. It is not an automatic alert: the updated dates are always on this site. Emails are in Italian.</p></div></div>
 <form class="form avvisami" name="avvisami" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="avvisami">
 <input type="hidden" name="fonte" value="date">
@@ -282,10 +282,10 @@ def modulo(G, rel):
 <select name="ente"><option value="">No preference</option>{enti_opt}</select></label>
 <label class="check"><input type="checkbox" name="consenso" value="si" required>
 <span>I agree to receive emails from {G.NOME} about B1 exam dates. I can unsubscribe at any time. I have read the <a href="{rel}privacy/">privacy notice</a>.</span></label>
-<button class="btn" type="submit">{G.ic("campana")}Notify me</button>
+<button class="btn" type="submit">{G.ic("campana")}Join the list</button>
 <p class="errore" data-errore hidden>Sending failed. Please try again in a moment.</p>
 </form>
-<div class="ok" data-ok hidden>{G.ic("ok")}<span><strong>Done!</strong> We will write when there is news for your city.</span></div>
+<div class="ok" data-ok hidden>{G.ic("ok")}<span><strong>Done!</strong> You are on the list. The updated dates are always on this site.</span></div>
 </section>"""
 
 
@@ -366,6 +366,9 @@ GUIDE = [  # (percorso relativo a /en/, icona, titolo, sottotitolo)
 ]
 
 
+PIEDE_SENZA = ("family-reunification-income/",)
+
+
 def griglia_guide(G, rel, salta=None):
     return '<div class="griglia link3">' + "".join(
         f'<a href="{rel}{h}">{G.ic(i)}<span>{t}<small>{sm}</small></span></a>' for h, i, t, sm in GUIDE if h != salta) + "</div>"
@@ -387,8 +390,11 @@ def pagina_en(G, percorso, titolo, descrizione, corpo, it=None, jsonld=None):
     # hreflang (31/10/2026): tutte le lingue con la pagina equivalente (it, en, uk, ro), x-default = italiano (o inglese se manca)
     alternati = LG.alternati(G, "en", percorso)
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
-    avvisami = "#avvisami" if 'id="avvisami"' in corpo else f"{rel}#avvisami"
-    guide_piede = "".join(f'<li><a href="{rel}{h}">{t}</a></li>' for h, _, t, _ in GUIDE)
+    if not G.modulo_ammesso(percorso):  # 27/12/2026 (piano di recupero 5.13): il modulo solo nel calendario in inglese
+        corpo = G.senza_modulo(corpo, f"{rel}b1-exam-dates/#avvisami")
+    avvisami = "#avvisami" if 'id="avvisami"' in corpo else f"{rel}b1-exam-dates/#avvisami"
+    # 27/12/2026 (piano di recupero 5.8): come nel piede italiano, niente pagina del ricongiungimento familiare nel piede
+    guide_piede = "".join(f'<li><a href="{rel}{h}">{t}</a></li>' for h, _, t, _ in GUIDE if h not in PIEDE_SENZA)
     verificato = data_en(max([s["verificato_il"] for s in G.sessioni] + [s["verificato_il"] for s in G.sedi]))
     testo = f"""<!DOCTYPE html>
 <html lang="en">
@@ -421,7 +427,7 @@ def pagina_en(G, percorso, titolo, descrizione, corpo, it=None, jsonld=None):
 <header class="top"><div class="wrap">
 <a class="logo" href="{rel}" aria-label="{G.NOME} in English, home page">{G.MARCHIO}<span class="logo-testo">Esame<b>B1</b></span></a>
 <nav class="menu" aria-label="Menu">
-<a href="{rel}b1-exam-dates/">Dates</a><a href="{rel}#guides">Guides</a>{LG.menu_lingue(G, "en", percorso, rel_root)}<a class="nav-cta" href="{avvisami}" aria-label="Notify me">{G.ic("campana")}<span class="lungo">Notify me</span></a>
+<a href="{rel}b1-exam-dates/">Dates</a><a href="{rel}#guides">Guides</a>{LG.menu_lingue(G, "en", percorso, rel_root)}<a class="nav-cta" href="{avvisami}" aria-label="Email list for new dates">{G.ic("campana")}<span class="lungo">Email list</span></a>
 </nav>
 </div></header>
 <main class="wrap" id="contenuto">
@@ -1935,11 +1941,11 @@ def privacy(G):
               f"{FRASE_AMAZON_EN} Links to Amazon.it lead to book searches: prices and availability are shown only on Amazon and may change.</p>") if G.url_affiliato("amazon") else ""
     corpo = f"""<section class="hero">{briciole(G, ("EsameB1 in English", "../"), ("Privacy", None))}<h1>Privacy notice</h1><p class="small">Last updated: October 2026. This is an English summary; the <a href="../../privacy.html" hreflang="it" lang="it">Italian privacy notice</a> is the reference text.</p></section>
 <h2>Who processes the data</h2><p>The data controller is the person who runs {G.NOME} as an independent project in Italy, named in the Italian privacy notice. You can write to us by replying to any email we send you.</p>
-<h2>What data we collect</h2><p>Only if you fill in the «Notify me» form: your email, the city and exam body you choose, and the page or link you came from (to understand which channels work).</p>
-<h2>Why</h2><p>To send you alerts about B1 exam dates and deadlines. The legal basis is your consent (art. 6.1.a GDPR), which you can withdraw at any time.</p>
+<h2>What data we collect</h2><p>Only if you join the email list («Email list for new dates» form): your email, the city and exam body you choose, and the page or link you came from (to understand which channels work).</p>
+<h2>Why</h2><p>To write to you when an exam body publishes new B1 exam dates, if we do so: it is not an automatic service. The legal basis is your consent (art. 6.1.a GDPR), which you can withdraw at any time by asking us to delete your data.</p>
 <h2>Who handles it for us</h2><p>The site and the form are hosted by Netlify, Inc., which stores the form data on our behalf. Netlify may process data outside the EU with the safeguards required by the GDPR (standard contractual clauses). We do not sell or share your data.</p>
 {cookie}{amazon}
-<h2>How long</h2><p>As long as you are subscribed to the alerts. If you ask us to delete your data, we delete it.</p>
+<h2>How long</h2><p>As long as you stay on the email list. If you ask us to delete your data, we delete it.</p>
 <h2>Your rights</h2><p>You can ask for access, correction, deletion, restriction, portability and object (Articles 15-22 GDPR), and you can complain to the Italian Data Protection Authority (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>
 {in_italiano(G, "../../privacy.html", "Informativa privacy")}"""
     pagina_en(G, "en/privacy/", "Privacy | EsameB1", "Privacy notice of the EsameB1 website, in English.", corpo, it="privacy.html")
@@ -1982,6 +1988,7 @@ def testo_main(html):
     """Testo visibile del solo <main> (senza script, stili e le opzioni del modulo)."""
     m = html[html.find("<main"): html.find("</main>")]
     m = re.sub(r"<(script|style|select)\b.*?</\1>", " ", m, flags=re.S | re.I)
+    m = re.sub(r'<span class="conta[^"]*"[^>]*>.*?</span>', " ", m, flags=re.S)  # 27/12/2026: giorni che mancano, calcolati dalle date (controllate a parte)
     return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", m)))
 
 
@@ -2005,7 +2012,7 @@ def date_en_testo(testo):
 
 def date_it_testo(testo, html):
     """Date nelle pagine italiane: «11 novembre 2026», «19/12/2025» e gli attributi datetime="2026-11-11"."""
-    out = {(int(y), MESI.index(m.lower()) + 1, int(g)) for g, m, y in re.findall(r"\b(\d{1,2}) (" + "|".join(MESI) + r") (\d{4})\b", testo, re.I)}
+    out = {(int(y), MESI.index(m.lower()) + 1, int(g)) for g, m, y in re.findall(r"\b(\d{1,2})°? (" + "|".join(MESI) + r") (\d{4})\b", testo, re.I)}  # 27/12/2026: «1° maggio»
     out |= {(int(y), int(m), int(g)) for g, m, y in re.findall(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", testo)}
     out |= {(int(y), int(m), int(g)) for y, m, g in re.findall(r'datetime="(\d{4})-(\d{2})-(\d{2})"', html)}
     return out

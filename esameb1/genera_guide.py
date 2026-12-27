@@ -1317,7 +1317,6 @@ Il Portale Immigrazione elenca la {q("portale_imm", "Fotocopia del certificato d
 Il regolamento (art. 8-bis del DPR 394/1999, testo del 2005) parla di {q("dpr394_8bis", "un alloggio fornito")}.
 Con quale documento si dimostra (l'attestato del Comune o altro) lo indica lo Sportello unico per l'immigrazione della Prefettura.</p>
 {_fonte(G, "tu5bis", "tu22", "dpr394_8bis")}
-<p><a href="../decreto-flussi-click-day/">Decreto flussi e click day</a></p>
 </section>
 <section>
 <h2 id="parametri">{G.ic("lista")}I parametri: quanti metri quadri per quante persone</h2>

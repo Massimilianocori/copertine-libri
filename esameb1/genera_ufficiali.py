@@ -636,7 +636,10 @@ def controlli(G):
             if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
                 errori.append(f"{p}: domanda frequente non visibile: {q['name']}")
         libro = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', main)
-        if len(libro) != 2 or any(f'data-goatcounter-click="esameb1.eu/clic/{CLIC_LIBRO}"' not in x for x in libro):
+        if p not in G.LIBRO_DIRETTO:  # 27/12/2026 (piano di recupero 5.11): niente libro B1 nelle pagine degli altri livelli
+            if libro:
+                errori.append(f"{p}: riquadro del libro B1 in una pagina di un altro livello")
+        elif len(libro) != 2 or any(f'data-goatcounter-click="esameb1.eu/clic/{CLIC_LIBRO}"' not in x for x in libro):
             errori.append(f"{p}: riquadro del libro assente, doppio o con un'altra etichetta dei clic")
         for u in re.findall(r'href="(https?://[^"]+)"', main):
             u = unescape(u)

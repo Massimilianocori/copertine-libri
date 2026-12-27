@@ -11,6 +11,12 @@
   status = 301
   force = true
 
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/*"
+  to = "https://esameb1.eu/:splat"
+  status = 301
+  force = true
+
 # La pagina delle prove d'esempio è diventata la sezione /esempi/ (31/10/2026): il vecchio indirizzo resta valido.
 [[redirects]]
   from = "/esempi-esame-b1"
@@ -1600,6 +1606,19 @@
   from = "/uk"
   to = "/"
   status = 301
+  force = true
+
+# 27/12/2026 (dati/struttura.json, «tolte_410»): pagine tolte senza una pagina che ne prenda il posto: 410 «pagina tolta».
+[[redirects]]
+  from = "/decreto-flussi-click-day/*"
+  to = "/pagina-tolta.html"
+  status = 410
+  force = true
+
+[[redirects]]
+  from = "/decreto-flussi-click-day"
+  to = "/pagina-tolta.html"
+  status = 410
   force = true
 
 [[headers]]

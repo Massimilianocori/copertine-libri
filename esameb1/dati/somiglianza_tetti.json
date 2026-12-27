@@ -1,6 +1,6 @@
 {
- "_nota": "Scritto a mano il 21/12/2026 (verifica.py, controlli_somiglianza). Pagine in sitemap che oggi superano 0,70 di parole in comune con un'altra pagina in sitemap (testo del <main> senza script e stili, 2 × parole in comune / somma delle parole, solo coppie con lunghezze entro il 60 %). Il tetto è la misura arrotondata per eccesso al centesimo: può solo scendere. Ogni altra pagina sopra 0,70 è un errore; un tetto oltre 0,01 sopra la misura o per una pagina tornata sotto 0,70 dà un avviso. Non aggiungere tetti per far passare la verifica: si riscrive la pagina. 23/12/2026: tolti i tetti di 10 pagine di /esempi/ (CILS A2 e B2, CELI 1 e 3, PLIDA A2 e B2, A2, B2, CILS B1 standard, A1), tornate sotto 0,70 dopo il giro sulle pagine d'esempio; C1 e C2 da 0,75 a 0,74.",
- "misurato_il": "2026-12-23",
+ "_nota": "Scritto a mano il 21/12/2026 (verifica.py, controlli_somiglianza). Pagine in sitemap che oggi superano 0,70 di parole in comune con un'altra pagina in sitemap (testo del <main> senza script e stili, 2 × parole in comune / somma delle parole, solo coppie con lunghezze entro il 60 %). Il tetto è la misura arrotondata per eccesso al centesimo: può solo scendere. Ogni altra pagina sopra 0,70 è un errore; un tetto oltre 0,01 sopra la misura o per una pagina tornata sotto 0,70 dà un avviso. Non aggiungere tetti per far passare la verifica: si riscrive la pagina. 23/12/2026: tolti i tetti di 10 pagine di /esempi/ (CILS A2 e B2, CELI 1 e 3, PLIDA A2 e B2, A2, B2, CILS B1 standard, A1), tornate sotto 0,70 dopo il giro sulle pagine d'esempio; C1 e C2 da 0,75 a 0,74. 27/12/2026: tolti i tetti di /dopo-esame/ e /risultati/, scese a 0,673 dopo che il riquadro del libro è uscito da /dopo-esame/ (piano di recupero, fase 1).",
+ "misurato_il": "2026-12-27",
  "soglia": 0.7,
  "tetti": {
   "esempi/c1/": {
@@ -14,18 +14,6 @@
    "con": "esempi/c1/",
    "misura": 0.7378,
    "motivo": "Stesso modello di C1 (file e schede degli stessi 4 enti). Il 21/12/2026 da 0,844 a 0,745: date, consigli e CELI con rimando a C1, FAQ proprie del C2. Il 23/12/2026 da 0,745 a 0,738: «Cosa farne» con il link a /esempi/#esercitarti e passi propri del C1, schede CERT.IT senza la frase già nella nota della tabella, date con una frase."
-  },
-  "dopo-esame/": {
-   "tetto": 0.71,
-   "con": "risultati/",
-   "misura": 0.7046,
-   "motivo": "Guida sullo stesso tema di /risultati/ (dopo l'esame, risultati), con parti in comune; non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
-  },
-  "risultati/": {
-   "tetto": 0.71,
-   "con": "dopo-esame/",
-   "misura": 0.7046,
-   "motivo": "Guida sullo stesso tema di /dopo-esame/ (dopo l'esame, risultati), con parti in comune; non riscritta in questo giro (21/12/2026: pagine città ed esempi C1/C2)."
   }
  }
 }

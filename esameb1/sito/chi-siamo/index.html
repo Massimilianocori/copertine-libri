@@ -245,7 +245,7 @@ display:flex;align-items:center;justify-content:center;font-weight:800;font-size
 .ok .i{color:var(--brand);margin-top:3px}
 .errore{color:var(--rosso);font-weight:650}
 /* impaginazione */
-.due{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.due{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}.due:not(:has(>:nth-child(2))){display:block}
 .due>*{min-width:0}
 .due>aside>section+section{margin-top:8px}
 .due>section>h2:first-child,.due>aside>.card:first-child{margin-top:28px}
@@ -449,7 +449,7 @@ nav.menu details.lingue li a[aria-current]{color:var(--brand-ink);background:var
 <rect x="11" y="25.6" width="6" height="2.4" rx="1.1" fill="#3FB37F"/><rect x="17" y="25.6" width="6" height="2.4" rx="1.1" fill="#FFFFFF"/><rect x="23" y="25.6" width="6" height="2.4" rx="1.1" fill="#E4573D"/>
 </svg><span class="logo-testo">Esame<b>B1</b></span></a>
 <nav class="menu" aria-label="Menu">
-<a href="../#date">Date</a><a href="../#citta">Città</a><a href="../come-funziona/"><span class="lungo">Come funziona</span><span class="corto">Guida</span></a><details class="lingue"><summary aria-label="Lingua: Italiano"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-web"/></svg><span>IT</span></summary><ul><li><a href="../chi-siamo/" hreflang="it" lang="it" aria-current="true">Italiano</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li></ul></details><a class="nav-cta" href="../#avvisami" aria-label="Avvisami"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-campana"/></svg><span class="lungo">Avvisami</span></a>
+<a href="../#date">Date</a><a href="../#citta">Città</a><a href="../come-funziona/"><span class="lungo">Come funziona</span><span class="corto">Guida</span></a><details class="lingue"><summary aria-label="Lingua: Italiano"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-web"/></svg><span>IT</span></summary><ul><li><a href="../chi-siamo/" hreflang="it" lang="it" aria-current="true">Italiano</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li></ul></details><a class="nav-cta" href="../#avvisami" aria-label="Lista email per le nuove date"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-campana"/></svg><span class="lungo">Lista email</span></a>
 </nav>
 </div></header>
 <main class="wrap" id="contenuto">
@@ -470,7 +470,8 @@ in un solo posto, in italiano semplice, con il link alla fonte accanto a ogni da
 <li><span>Le guide su <a href="../costo/">costo</a>, <a href="../come-funziona/">come si svolge l'esame</a>, <a href="../risultati/">risultati</a>,
 <a href="../esempi/">prove d'esempio ufficiali</a> ed <a href="../esonero-test-italiano/">esoneri</a>.</span></li>
 <li><span>Il passo dopo l'esame: la <a href="../cittadinanza/">domanda di cittadinanza</a>, Prefettura per Prefettura, e il <a href="../reddito-minimo-cittadinanza/">reddito minimo</a>.</span></li>
-<li><span>Alcune guide anche in inglese, ucraino e rumeno, per chi legge meglio in un'altra lingua.</span></li>
+<li><span>Le guide principali anche <a href="../en/" hreflang="en">in inglese</a>, per chi legge meglio l'inglese.</span></li>
+<li><span>Il nostro libro di simulazioni d'esame: <a href="../libro/">cosa c'è dentro e per chi è</a>.</span></li>
 </ul>
 <h2 id="cosa-non-facciamo"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-attenzione"/></svg>Cosa non facciamo</h2>
 <ul class="passi-lista">
@@ -481,13 +482,12 @@ PLIDA (Società Dante Alighieri) o CERT.IT (Università Roma Tre). CILS, CELI, P
 <li><span><strong>Non diamo consulenza</strong> sulla pratica di cittadinanza o sul permesso di soggiorno: per il tuo caso decide la Prefettura o la Questura.</span></li>
 </ul>
 <h2 id="pubblicita"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-euro"/></svg>Pubblicità e indipendenza</h2>
-<p>Il sito è gratuito e si mantiene così:</p><ul class="passi-lista"><li><span><strong>Pubblicità di Google AdSense.</strong> Google sceglie e mostra gli annunci in modo automatico, con il tuo consenso dove la legge lo chiede. Non mostriamo annunci nelle pagine con poco testo. Gli annunci non cambiano mai date, sedi o costi. <a href="../privacy.html">Cookie e consenso nella privacy</a>.</span></li><li><span><strong>Il libro «Esame B1 Cittadinanza Italiana».</strong> È il libro di chi gestisce questo sito e si compra su Amazon: i riquadri del libro portano alla sua pagina con un link diretto, senza codice di affiliazione. Il prezzo lo mostra Amazon. Le tracce audio del libro sono gratis nella pagina <a href="../audio-libro/">audio del libro</a>. Tutte le pagine del sito restano gratuite: il libro non serve per leggerle.</span></li></ul><p>Nessun ente, scuola o sede paga per comparire nel sito o per avere più spazio.</p>
+<p>Il sito è gratuito e si mantiene così:</p><ul class="passi-lista"><li><span><strong>Pubblicità di Google AdSense.</strong> Google sceglie e mostra gli annunci in modo automatico, con il tuo consenso dove la legge lo chiede. Non mostriamo annunci nelle pagine con poco testo. Gli annunci non cambiano mai date, sedi o costi. <a href="../privacy.html">Cookie e consenso nella privacy</a>.</span></li><li><span><strong>Il libro «Esame B1 Cittadinanza Italiana».</strong> È il libro di chi gestisce questo sito e si compra su Amazon: c'è un solo riquadro del libro per pagina, solo nelle pagine dove ci si prepara al B1, e porta ad Amazon con un link diretto, senza codice di affiliazione, oppure alla <a href="../libro/">pagina del libro</a> su questo sito. Il prezzo lo mostra Amazon. Le tracce audio del libro sono gratis nella pagina <a href="../audio-libro/">audio del libro</a>. Tutte le pagine del sito restano gratuite: il libro non serve per leggerle.</span></li></ul><p>Nessun ente, scuola o sede paga per comparire nel sito o per avere più spazio.</p>
 <h2 id="contatti"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Contatti</h2>
 <p>Per scriverci c'è la pagina <a href="../contatti/">Contatti</a>. Per segnalare un errore o chiedere una correzione usa il <a href="../come-lavoriamo/#segnala">modulo «Segnala un errore»</a>.
-Per ricevere un'email quando escono nuove date nella tua città c'è il modulo <a href="../#avvisami">«Avvisami»</a>. Non rispondiamo a domande sulla singola
+Per lasciarci la tua email per le date nuove c'è il modulo <a href="../#avvisami">della lista email</a> (non è un avviso automatico). Non rispondiamo a domande sulla singola
 pratica di cittadinanza: per quelle scrivi alla tua Prefettura (trovi i contatti nella pagina <a href="../cittadinanza/">domanda di cittadinanza</a>).</p>
-<p>EsameB1 fa parte di una piccola rete di siti informativi gratuiti dello stesso gestore.
-<a href="../come-lavoriamo/">Come raccogliamo e controlliamo i dati</a>.</p>
+<p><a href="../come-lavoriamo/">Come raccogliamo e controlliamo i dati</a>.</p>
 <p>Lavori in una sede d'esame? Se nella scheda della tua sede un indirizzo o un contatto è cambiato, <a href="../contatti/#sedi">scrivici dalla pagina dei contatti</a>: lo correggiamo gratis.</p>
 </main>
 <footer class="piede"><div class="wrap">
@@ -499,7 +499,7 @@ pratica di cittadinanza: per quelle scrivi alla tua Prefettura (trovi i contatti
 <rect x="11" y="25.6" width="6" height="2.4" rx="1.1" fill="#3FB37F"/><rect x="17" y="25.6" width="6" height="2.4" rx="1.1" fill="#FFFFFF"/><rect x="23" y="25.6" width="6" height="2.4" rx="1.1" fill="#E4573D"/>
 </svg><span class="logo-testo">Esame<b>B1</b></span></a>
 <ul class="piede-link">
-<li><a href="../#date">Date d'esame</a></li><li><a href="../#citta">Sedi per città</a></li><li><a href="../sedi/">Tutte le sedi, per provincia</a></li><li><a href="../come-funziona/">Come funziona</a></li><li><a href="../costo/">Costo</a></li><li><a href="../risultati/">Risultati</a></li><li><a href="../esenzioni-e-domande/">Orale e domande</a></li><li><a href="../esonero-test-italiano/">Chi è esonerato</a></li><li><a href="../esempi/">Prove d'esempio</a></li><li><a href="../esempi/confronto/">CILS, CELI, PLIDA, CERT.IT a confronto</a></li><li><a href="../cittadinanza/">Domanda di cittadinanza</a></li><li><a href="../reddito-minimo-cittadinanza/">Reddito minimo</a></li><li><a href="../cittadinanza-per-matrimonio/">Cittadinanza per matrimonio</a></li><li><a href="../pratica-cittadinanza/">Stato della pratica e giuramento</a></li><li><a href="../carta-di-soggiorno/">Carta di soggiorno</a></li><li><a href="../test-italiano-a2/">Test di italiano A2</a></li><li><a href="../ricongiungimento-familiare/">Ricongiungimento familiare</a></li><li><a href="../permesso-soggiorno-motivi-familiari/">Permesso per motivi familiari</a></li><li><a href="../idoneita-alloggiativa/">Idoneità alloggiativa</a></li><li><a href="../dopo-esame/">Dopo l'esame: certificato</a></li><li><a href="../cpia/">CPIA: sedi e corsi</a></li><li><a href="../decreto-flussi-click-day/">Decreto flussi: click day</a></li><li><a href="../ente/cils/">CILS</a></li><li><a href="../ente/celi/">CELI</a></li><li><a href="../ente/plida/">PLIDA</a></li><li><a href="../ente/certit/">CERT.IT</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li><li><a href="../chi-siamo/">Chi siamo</a></li><li><a href="../come-lavoriamo/">Come lavoriamo</a></li><li><a href="../come-lavoriamo/#segnala">Segnala un errore</a></li><li><a href="../contatti/">Contatti</a></li><li><a href="../privacy.html">Privacy</a></li>
+<li><a href="../#date">Date d'esame</a></li><li><a href="../#citta">Sedi per città</a></li><li><a href="../sedi/">Tutte le sedi, per provincia</a></li><li><a href="../come-funziona/">Come funziona</a></li><li><a href="../costo/">Costo</a></li><li><a href="../risultati/">Risultati</a></li><li><a href="../esenzioni-e-domande/">Orale e domande</a></li><li><a href="../esonero-test-italiano/">Chi è esonerato</a></li><li><a href="../esempi/">Prove d'esempio</a></li><li><a href="../esempi/confronto/">CILS, CELI, PLIDA, CERT.IT a confronto</a></li><li><a href="../cittadinanza/">Domanda di cittadinanza</a></li><li><a href="../reddito-minimo-cittadinanza/">Reddito minimo</a></li><li><a href="../cittadinanza-per-matrimonio/">Cittadinanza per matrimonio</a></li><li><a href="../pratica-cittadinanza/">Stato della pratica e giuramento</a></li><li><a href="../carta-di-soggiorno/">Carta di soggiorno</a></li><li><a href="../test-italiano-a2/">Test di italiano A2</a></li><li><a href="../dopo-esame/">Dopo l'esame: certificato</a></li><li><a href="../cpia/">CPIA: sedi e corsi</a></li><li><a href="../ente/cils/">CILS</a></li><li><a href="../ente/celi/">CELI</a></li><li><a href="../ente/plida/">PLIDA</a></li><li><a href="../ente/certit/">CERT.IT</a></li><li><a href="../en/" hreflang="en" lang="en">English</a></li><li><a href="../chi-siamo/">Chi siamo</a></li><li><a href="../come-lavoriamo/">Come lavoriamo</a></li><li><a href="../come-lavoriamo/#segnala">Segnala un errore</a></li><li><a href="../contatti/">Contatti</a></li><li><a href="../privacy.html">Privacy</a></li>
 </ul>
 </div>
 <div>
@@ -541,6 +541,7 @@ Questo sito non dà consulenza sulla pratica di cittadinanza: per quella vedi la
   /* /iscrizione/ (26/11/2026): via le righe degli esami passati; termine passato tra una pubblicazione e l'altra */
   document.querySelectorAll('[data-via]').forEach(function(el){if(giorni(el.dataset.via)<0){var tb=el.parentNode;el.remove();if(tb.tagName==='TBODY'&&!tb.children.length){var w=tb.closest('.tab-wrap');if(w)w.remove();}}});
   document.querySelectorAll('[data-chiude]').forEach(function(el){if(giorni(el.dataset.chiude)<0){var c=el.querySelector('.conta');var pr=el.querySelector('[data-prima]');if(pr)pr.remove();if(c){c.classList.remove('vicino');c.classList.add('urg');c.textContent='termine passato: chiedi alla sede';}}});
+  document.querySelectorAll('[data-termine]').forEach(function(el){if(giorni(el.dataset.termine)<0)el.textContent=el.dataset.dopo;});
   document.querySelectorAll('[data-conta]').forEach(function(el){var g=giorni(el.dataset.conta);if(g>=0)conta(el,g,el.dataset.modo);});
   /* elenco corto: le prossime 6 date, poi "Mostra tutte" */
   var LIMITE=6;

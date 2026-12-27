@@ -114,7 +114,7 @@ def controlli_cpia(err):
 
 LIBRO_NOSTRO = "B0HRS46GSB"  # il nostro libro su Amazon: l'unico link che conta come «riquadro del libro»
 # Sezioni dove il riquadro del libro può stare (14/12/2026), scritte qui a mano apposta: devono coincidere con dati/struttura.json
-LIBRO_SOLO_IN = ("", "esempi/", "ente/", "dopo-esame/")
+LIBRO_SOLO_IN = ("", "esempi/", "ente/", "libro/", "dopo-esame/non-superato/")  # 27/12/2026 (piano di recupero 5.11): via /dopo-esame/ tranne «non superato», più /libro/
 MIN_PAROLE_PROPRIE_SITEMAP = 300  # scritta a mano apposta: deve coincidere con dati/struttura.json
 SITI_404 = ("poloparitariosanpietro.it/DanteAlighieriIsernia",)  # link esterni che il 14/12/2026 rispondevano 404: non devono tornare
 # Parole dei prodotti non usciti tolti il 14/12/2026 (pagina /per-le-scuole/, Pass, riquadro «Libro in arrivo»)
@@ -211,8 +211,8 @@ def controlli_struttura(err, sitemap, proprie):
                 err.append(f"{rel}: link a un indirizzo tolto: {href}")
         if LIBRO_NOSTRO in h:
             con_libro[percorso.split("/")[0] + "/" if "/" in percorso else percorso] += 1
-            if not (percorso == "" or any(v and percorso.startswith(v) for v in LIBRO_SOLO_IN)):
-                err.append(f"{rel}: riquadro del libro fuori da home, /esempi/, /ente/, /dopo-esame/")
+            if not (percorso in LIBRO_DIRETTO or percorso == "libro/"):  # 27/12/2026: il link ad Amazon solo nelle pagine B1 di /esempi/ e in /libro/
+                err.append(f"{rel}: link ad Amazon al libro fuori dalle pagine B1 di /esempi/ e da /libro/")
         senza_cils = RE_LIBRO_CILS.sub(" ", h)
         for modello in PRODOTTI_TOLTI:
             if re.search(modello, senza_cils):
@@ -225,14 +225,16 @@ def controlli_struttura(err, sitemap, proprie):
             if s in h:
                 err.append(f"{rel}: link esterno che risponde 404: {s}")
     home = (SITO / "index.html").read_text(encoding="utf-8")
-    i_date, i_libro, i_citta = home.find('<section id="date">'), home.find(LIBRO_NOSTRO), home.find('<section id="citta">')
-    if not 0 <= i_date < home.find("</section>", i_date) < i_libro < i_citta or home.count('id="libro"') != 1:
-        err.append("index.html: il riquadro del libro deve stare una volta sola, sotto il blocco delle date e sopra le città")
+    # 27/12/2026 (piano di recupero 5.1): in home il riquadro del libro sta una volta sola, sotto «Dal certificato alla cittadinanza: i passi»
+    # e sopra le città, e porta alla pagina /libro/ (non ad Amazon)
+    i_passi, i_libro, i_citta = home.find('<section id="passi">'), home.find('class="libro-mini libro-sito"'), home.find('<section id="citta">')
+    if not 0 <= i_passi < home.find("</section>", i_passi) < i_libro < i_citta or home.count('class="libro-mini libro-sito"') != 1 or LIBRO_NOSTRO in home:
+        err.append("index.html: il riquadro del libro deve stare una volta sola, sotto i passi e sopra le città, con il link a /libro/")
     priv = testo((SITO / "privacy.html").read_text(encoding="utf-8"))
     for frase in ("Pass EsameB1", "Libro in arrivo", "per le sedi d'esame e le scuole", "licenza", "scheda in evidenza"):
         if frase.lower() in priv.lower():
             err.append(f"privacy.html: c'è ancora «{frase}» (prodotto tolto il 14/12/2026)")
-    for frase in ("Titolare del trattamento", "Avvisami", "Segnala un errore", "Netlify", "GoatCounter", "artt. 15-22 GDPR", "garanteprivacy.it"):
+    for frase in ("Titolare del trattamento", "Lista email per le nuove date", "Segnala un errore", "Netlify", "GoatCounter", "artt. 15-22 GDPR", "garanteprivacy.it"):
         if frase not in priv:
             err.append(f"privacy.html: manca «{frase}» (serve per quello che è online)")
     # g)
@@ -274,6 +276,7 @@ def controlli_cancello(err):
         corpo = re.sub(r'<section class="card libro-cils" id="libro-cils".*?</section>', " ", corpo, flags=re.S)  # 28/11/2026: riquadro «libro CILS in preparazione», fuori dalla misura
         corpo = re.sub(r'<a class="sede-tu".*?</a>', " ", corpo, flags=re.S)  # 27/11/2026: pulsante «Sei questa sede?» delle schede, fuori dalla misura
         corpo = RE_LIBRO_DOPO.sub(" ", corpo)  # 16/12/2026: riquadro del libro dopo l'esercizio, fuori dalla misura
+        corpo = RE_LIBRO_SITO.sub(" ", corpo)  # 27/12/2026: riquadro del libro verso /libro/, fuori dalla misura
         corpo = re.sub(r"<(nav|script|style|svg|select)\b.*?</\1>", " ", corpo, flags=re.S | re.I)
         testi[str(f.relative_to(SITO))] = (re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", corpo)).lower()), h)
     quante = collections.Counter()
@@ -488,7 +491,7 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia, simili=()):
         # g) Pass, libro, pubblicità
         if h.count('id="pass"') != (0 if (not genera.PASS_ACCESO or rel.split("/")[1] in genera.PASS_ESCLUSE) else 1):
             err.append(f"{rel}: riquadro del Pass assente, doppio o comparso dove non c'era")
-        if rel not in ("esempi/a2/", "esempi/b2/") and 'data-libro-proprio="si"' not in h:  # A2 e B2 non hanno mai avuto il riquadro del libro
+        if rel in LIBRO_DIRETTO and 'data-libro-proprio="si"' not in h:  # 27/12/2026: solo le pagine B1 tengono il riquadro del libro
             err.append(f"{rel}: riquadro del libro sparito")
         if rel not in sotto_soglia and rel + "index.html" not in simili and "adsbygoogle" not in h[:h.find("</head>")]:
             err.append(f"{rel}: script AdSense sparito da una pagina sopra la soglia")
@@ -750,12 +753,12 @@ def escape_(u):
 # titoli prima dei quali deve stare): sotto i file ufficiali in CILS, CELI, PLIDA e CERT.IT, dopo «come usare/esercitarti» nelle altre;
 # scritti qui a mano apposta: devono coincidere con genera.CLIC_LIBRO_DOPO.
 RE_LIBRO_DOPO = re.compile(r'<div class="libro-mini libro-dopo"[^>]*>.*?</a></div></div>', re.S)
+RE_LIBRO_SITO = re.compile(r'<div class="libro-mini libro-sito"[^>]*>.*?</a></div></div>', re.S)  # 27/12/2026: riquadro verso /libro/
 _PRIMA = ('id="date"', 'id="preparati"')  # il riquadro sta sempre prima delle date e del riquadro «Preparati»
 LIBRO_DOPO = {"esempi/": ("libro-dopo-esempi", 'id="esercitarti"', _PRIMA), "esempi/cils/": ("libro-dopo-cils", 'id="file"', ('id="prove"',)),
               "esempi/celi/": ("libro-dopo-celi", 'id="file"', ('id="prove"',)), "esempi/plida/": ("libro-dopo-plida", 'id="file"', ('id="prove"',)),
               "esempi/certit/": ("libro-dopo-certit", 'id="file"', ('id="prove"',)),
-              "esempi/cils-b1-standard/": ("libro-dopo-b1standard", 'id="come-usare"', _PRIMA),
-              "esempi/a2/": ("libro-dopo-a2", 'id="come-usare"', _PRIMA), "esempi/b2/": ("libro-dopo-b2", 'id="come-usare"', _PRIMA)}
+              "esempi/cils-b1-standard/": ("libro-dopo-b1standard", 'id="come-usare"', _PRIMA)}  # 27/12/2026: via A2 e B2 (altri livelli)
 
 
 def controlli_libro_dopo(err):
@@ -831,92 +834,284 @@ def controlli_clic_affiliati(err, sotto_soglia):
     return riga
 
 
-PAGINE_LIBRO_CILS = ("esempi/cils/index.html", "ente/cils/index.html", "risultati/cils/index.html")  # scritte a mano apposta, come nella scheda
 RE_LIBRO_CILS = re.compile(r'<section class="card libro-cils" id="libro-cils".*?</section>', re.S)
 
 
-def controlli_libro_cils(err, registro, sotto_soglia):
-    """28/11/2026 (scheda 2026-11-28-libro-cils-prova): riquadro «libro CILS B1 Cittadinanza in preparazione».
-    a) c'è una volta sola in ognuna delle 3 pagine CILS e in nessun'altra pagina; b) un solo evento GoatCounter
-    esameb1.eu/clic/libro-cils, su un pulsante che non è un link; c) modulo Netlify «avvisami» con fonte=libro-cils: l'unico campo
-    da scrivere è l'email, più la casella del consenso; d) testo onesto: «preparando», «non è ancora in vendita», nessun prezzo, nessun
-    link a un negozio, e le sole date scritte sono quelle della decisione e della cancellazione delle email; e) il riquadro resta fuori
-    dall'impronta del lastmod e dalla misura delle parole; il riquadro del libro 1 e quello del Pass ci sono ancora."""
-    evento = 'data-goatcounter-click="esameb1.eu/clic/libro-cils"'
+# 27/12/2026: piano di recupero dopo l'aggiornamento di Google di novembre (studio-business/ESAMEB1-PIANO-RECUPERO.md), fase 1. Elenchi
+# scritti qui a mano apposta: devono coincidere con dati/struttura.json («libro_diretto», «libro_verso_pagina», «modulo_solo_in»).
+LIBRO_DIRETTO = ("esempi/", "esempi/cils/", "esempi/celi/", "esempi/plida/", "esempi/certit/", "esempi/celi-2/", "esempi/cils-b1-standard/",
+                 "esempi/ascolto/", "esempi/prova-orale/", "esempi/prova-scritta/", "esempi/simulazione/", "esempi/confronto/")
+LIBRO_VERSO_PAGINA = ("", "ente/", "dopo-esame/non-superato/")
+MODULO_SOLO_IN = ("", "citta/", "ente/", "iscrizione/", "en/b1-exam-dates/")
+TOLTE_410 = ("decreto-flussi-click-day/",)  # pagine tolte dal piano senza una pagina che le sostituisca: 410 verso /pagina-tolta.html
+# 27/12/2026 (revisione): le 12 città con più visite prima del calo (piano, tabella 2b): tetto dello scheletro 20 %; le altre 15 al 25 %, finché
+# la fase 2 non aggiunge le righe locali «sede per sede» (date e prezzi nazionali per ente sono in ogni pagina città, per scelta).
+CITTA_TOP_PIANO = ("milano", "torino", "bologna", "parma", "verona", "roma", "bari", "brescia", "genova", "como", "napoli", "udine")
+MAX_QUOTA_SCHELETRO_ALTRE = 0.25
+# Parole proprie (misura del cancello) delle 12 città con il riquadro «Prossimo esame», il 27/12/2026: possono solo salire.
+# Seconda revisione (27/12/2026, sera): Milano 1598→1575, Bari 783→781, Parma 600→596 (il prezzo ripetuto due volte ora sta una volta sola,
+# nel blocco «Quanto costa» della guida locale), Como 462→458 (nota delle date del riquadro al singolare con un ente solo).
+MIN_PROPRIE_CITTA = {"milano": 1575, "bologna": 302, "torino": 896, "brescia": 530, "parma": 596, "bari": 781, "como": 458, "verona": 467,
+                     "monza": 471, "lecco": 430, "roma": 1035, "bergamo": 553}
+PIEDE_VIETATI = ("ricongiungimento-familiare/", "permesso-soggiorno-motivi-familiari/", "idoneita-alloggiativa/", "decreto-flussi-click-day/",
+                 "family-reunification-income/")
+MAX_QUOTA_SCHELETRO = 0.20  # pagine città: quota di parole in gruppi di 5 parole presenti in almeno metà delle pagine città (misura del piano)
+MAX_FAQ_HOME = 4
+RE_RIQUADRI_LIBRO = re.compile(r'<div class="libro-mini(?: libro-(?:dopo|sito)"[^>]*|")>.*?</a></div></div>|<section class="card libro libro-top" id="libro">.*?</section>'
+                               r'|<aside class="libro-top".*?</aside>|<section class="card libro-cils" id="libro-cils".*?</section>', re.S)
+
+
+def parole_main_piano(h):
+    """Parole del <main> come le misura il piano: senza nav, script, stili, icone, menu a tendina e moduli."""
+    m = re.sub(r"<(nav|script|style|svg|select|form)\b.*?</\1>", " ", m_main(h), flags=re.S | re.I)
+    return re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", m)).lower())
+
+
+def quote_scheletro(pagine_citta, minimo):
+    """{pagina: quota di parole dentro gruppi di 5 parole presenti in almeno «minimo» pagine città}."""
+    gr = {k: [tuple(w[i:i + 5]) for i in range(len(w) - 4)] for k, w in pagine_citta.items()}
+    quante = collections.Counter(g for k in gr for g in set(gr[k]))
+    out = {}
+    for k, w in pagine_citta.items():
+        com = [False] * len(w)
+        for i, g in enumerate(gr[k]):
+            if quante[g] >= minimo:
+                com[i:i + 5] = [True] * 5
+        out[k] = sum(com) / len(w) if w else 0
+    return out
+
+
+ESEMPI_NON_B1 = tuple(f"esempi/{x}/" for x in ("a1", "a2", "b2", "c1", "c2", "cils-a2", "cils-b2", "celi-1", "celi-3", "plida-a2", "plida-b2"))
+RE_AMAZON = re.compile(r'href="https?://(?:[\w-]+\.)*(?:amazon\.[a-z.]+|amzn\.[a-z]+)[/"]', re.I)
+_RE_BLOCCO_TESTO = re.compile(r"<(p|li)\b[^>]*>(.*?)</\1>", re.S)
+
+
+def sospese(h):
+    """27/12/2026: frasi del <main> (paragrafi e voci di elenco) che finiscono con «:» senza un elenco, una tabella o un riquadro subito dopo."""
+    m = m_main(h)
+    out = []
+    for x in _RE_BLOCCO_TESTO.finditer(m):
+        if "<ul" in x.group(2) or "<ol" in x.group(2) or "<table" in x.group(2):
+            continue
+        t = testo(x.group(2)).strip()
+        if t.endswith(":"):
+            dopo = m[x.end():x.end() + 400].lstrip()
+            if not re.match(r"<(ul|ol|table|div|blockquote|dl|figure|details|section|form|pre)\b|<p class=\"citaz\"|<p>«", dopo):
+                out.append(t[-70:])
+    return out
+
+
+def controlli_scadenze_ripetute(err, massimo=2):
+    """27/12/2026 (revisione): nella home e nelle pagine città lo stesso termine d'iscrizione ancora aperto (giorno e mese) compare al massimo
+    «massimo» volte nel testo visibile del <main> (elenco in alto + calendario, o riquadro + elenco per ente). Restituisce il massimo trovato."""
+    oggi = date.fromisoformat(os.environ["ESAMEB1_OGGI"]) if os.environ.get("ESAMEB1_OGGI") else date.today()
+    sess = json.loads((SITO.parent / "dati" / "sessioni.json").read_text(encoding="utf-8"))
+    termini = {date.fromisoformat(s.get("scadenza") or s["iscrizioni_al"]) for s in sess if (s.get("scadenza") or s.get("iscrizioni_al"))}
+    termini = {x for x in termini if x >= oggi}
+    peggiore = 0
+    for f in [SITO / "index.html"] + sorted((SITO / "citta").glob("*/index.html")):
+        m = re.sub(r"<(script|style|select|form)\b.*?</\1>", " ", m_main(f.read_text(encoding="utf-8")), flags=re.S)
+        m = re.sub(r'<div data-fino="[^"]+" hidden>.*?</div>\n</div>', " ", m, flags=re.S)  # voci nascoste del riquadro: si vedono solo quando tocca a loro
+        t = " ".join(testo(m).split())
+        for x in termini:
+            n = len(re.findall(rf"\b{x.day}°? {_MESI_IT[x.month - 1]}\b(?! (?!{x.year})\d{{4}})", t))  # un altro anno non conta
+            esami = {s["data"] for s in sess if (s.get("scadenza") or s.get("iscrizioni_al")) == x.isoformat()}
+            if any(date.fromisoformat(e).day == x.day and date.fromisoformat(e).month == x.month for e in esami):
+                continue  # stesso giorno di un esame: il conto non distingue
+            peggiore = max(peggiore, n)
+            if n > massimo:
+                err.append(f"{f.relative_to(SITO).as_posix()}: il termine del {x.day} {_MESI_IT[x.month - 1]} compare {n} volte (al massimo {massimo})")
+    return peggiore
+
+
+def controlli_citta_enti(err, proprie):
+    """27/12/2026 (revisione della fase 1). Ogni pagina città, per ogni ente con almeno una sede nella pagina (dati/sedi.json: la provincia per i
+    capoluoghi, il comune per le altre città; le sedi lette dal titolo «X a Città (n)» o «X in provincia di …» dei blocchi della pagina sono
+    confrontate con sedi.json): una voce (li o riga di tabella) con il marchio dell'ente, la prossima data dell'ente da dati/sessioni.json e il
+    suo termine (giorno del termine, o «lo decide il centro»); la riga del costo o il link a /costo/; il blocco della Prefettura con
+    «In breve, secondo la Prefettura di X.» quando la Prefettura ha il suo testo in dati/prefetture_locali.json. Le 12 città del riquadro: parole
+    proprie non sotto MIN_PROPRIE_CITTA."""
+    oggi = date.fromisoformat(os.environ["ESAMEB1_OGGI"]) if os.environ.get("ESAMEB1_OGGI") else date.today()
+    dati = SITO.parent / "dati"
+    sess = sorted(json.loads((dati / "sessioni.json").read_text(encoding="utf-8")), key=lambda s: s["data"])
+    sedi = json.loads((dati / "sedi.json").read_text(encoding="utf-8"))
+    citta = {c["slug"]: c for c in json.loads((dati / "citta.json").read_text(encoding="utf-8"))}
+    loc = json.loads((dati / "prefetture_locali.json").read_text(encoding="utf-8"))["prefetture"]
+    controllate = 0
+    for f in sorted((SITO / "citta").glob("*/index.html")):
+        sl, h = f.parent.name, f.read_text(encoding="utf-8")
+        rel = f"citta/{sl}/"
+        m = m_main(h)
+        c = citta.get(sl)
+        if not c:
+            continue
+        enti = {x for x in re.findall(r'<h3 id="sedi-([a-z]+)"', m)}
+        mappa = {"cils": "CILS", "celi": "CELI", "plida": "PLIDA", "certit": "CERT.IT"}
+        enti_pag = {mappa[x] for x in enti if x in mappa}
+        enti_dati = {s["ente"] for s in sedi if s["provincia"] == c["provincia"]}
+        if not enti_pag <= enti_dati or not enti_pag:
+            err.append(f"{rel}: gli enti dei blocchi delle sedi ({', '.join(sorted(enti_pag))}) non tornano con dati/sedi.json")
+        voci = re.findall(r"<(li|tr)\b[^>]*>(.*?)</\1>", m, re.S)
+        for e in sorted(enti_pag):
+            prossima = next((s for s in sess if s["ente"] == e and date.fromisoformat(s["data"]) >= oggi), None)
+            if not prossima:
+                continue
+            x = date.fromisoformat(prossima["data"])
+            giorno = rf"\b{x.day}°? {_MESI_IT[x.month - 1]} {x.year}\b"
+            t_ = prossima.get("scadenza") or prossima.get("iscrizioni_al")
+            if t_:
+                y = date.fromisoformat(t_)
+                termine = rf"\b{y.day}°? {_MESI_IT[y.month - 1]}\b"
+            else:
+                termine = r"(lo decide|la decide|decide il suo)"
+            if not any(f'eb-{e.replace(".", "")}"' in v for _, v in voci
+                       if re.search(giorno, " ".join(testo(v).split())) and re.search(termine, " ".join(testo(v).split()))):
+                err.append(f"{rel}: manca la voce {e} con la prossima data ({x.isoformat()}) e il suo termine d'iscrizione")
+        if 'id="costo"' not in m and 'href="../../costo/"' not in m:
+            err.append(f"{rel}: manca la riga del costo (o il link a /costo/)")
+        if sl != "roma":  # 27/12/2026 (seconda revisione): gli 80 € del CERT.IT sono il prezzo della sede di Roma Tre, non di questa città
+            t_m = " ".join(testo(m).split())
+            for x in re.finditer(r"(?<![\d.,])80 (?:€|euro)\b", t_m):
+                if not re.search(r"CERT\.IT|Roma Tre", t_m[max(0, x.start() - 80):x.end() + 50]):
+                    continue  # un altro prezzo di 80 € (es. il CELI al CPIA di Modena), non quello di Roma Tre
+                if not re.search(r"^.{0,40}(solo alla sede di Roma Tre|valgono per la sede di Roma\b)", t_m[x.end():]):
+                    err.append(f"{rel}: «{t_m[max(0, x.start() - 40):x.end() + 30]}»: gli 80 € del CERT.IT vanno detti come prezzo della sola sede di Roma Tre")
+        if m.count('id="costo"') != 1 or ('<h3 id="costo">' in m and re.search(r"<strong>Costo (?:a|ad|in) ", m)):
+            err.append(f"{rel}: il prezzo deve stare una volta sola (la riga «Costo a X» oppure il blocco «Quanto costa» della guida locale)")
+        i = m.find('id="domanda-cittadinanza"')
+        if i >= 0:
+            sez = m[i:m.find("</section>", i)]
+            for para in re.findall(r"<p\b[^>]*>(.*?)</p>", sez, re.S):
+                t = testo(para).strip()
+                if t and t[0].islower():
+                    err.append(f"{rel}: nel blocco della Prefettura un paragrafo comincia in minuscolo: «{t[:50]}»")
+            t_sez = " ".join(testo(sez).split())
+            if any(v.get("lead") and " ".join(testo(v["lead"]).split())[:60] in t_sez for v in loc.values()) and not re.search(r"In breve, secondo la Prefettura [^:.,]{2,40}[.,]", t_sez):
+                err.append(f"{rel}: il testo della Prefettura è in pagina senza «In breve, secondo la Prefettura di ….»")
+        r = proprie.get(f"citta/{sl}/index.html")
+        if sl in MIN_PROPRIE_CITTA and r is not None and r < MIN_PROPRIE_CITTA[sl]:
+            err.append(f"{rel}: {r} parole proprie, meno di {MIN_PROPRIE_CITTA[sl]} (il valore del 27/12/2026 può solo salire)")
+        controllate += 1
+    return controllate
+
+
+def controlli_piano_recupero(err, sitemap):
+    """27/12/2026, piano di recupero (fase 1). a) al massimo un riquadro del libro per pagina; b) riquadri del libro solo nelle pagine B1 di
+    /esempi/ (link diretto ad Amazon), in home e in /ente/ (riquadro verso /libro/, senza Amazon) e in /libro/; nessuno nelle pagine d'esempio
+    degli altri livelli, in /dopo-esame/, /risultati/, città e guide; c) /libro/ esiste, è in sitemap e ha il link ad Amazon; d) modulo
+    «avvisami» solo nelle pagine di MODULO_SOLO_IN e senza la promessa di avvisi automatici; e) ogni pagina tolta dal piano non esiste, non è in
+    sitemap e ha il suo 301 (dati/struttura.json); f) piede senza le guide sull'immigrazione tolte; g) /chi-siamo/ senza le versioni in
+    ucraino e rumeno; h) home: al massimo MAX_FAQ_HOME domande, scadenze d'iscrizione prima del calendario, «Aggiornamenti»; i) pagine
+    città: quota dello scheletro (gruppi di 5 parole presenti in almeno metà delle pagine città) al massimo MAX_QUOTA_SCHELETRO in ogni pagina.
+    Restituisce la riga del riepilogo."""
+    S = json.loads((SITO.parent / "dati" / "struttura.json").read_text(encoding="utf-8"))
+    if (tuple(S["libro_diretto"]) != LIBRO_DIRETTO or tuple(S["libro_verso_pagina"]) != LIBRO_VERSO_PAGINA
+            or tuple(S["modulo_solo_in"]) != MODULO_SOLO_IN):
+        err.append("piano di recupero: «libro_diretto», «libro_verso_pagina» o «modulo_solo_in» di dati/struttura.json diversi da verifica.py")
+    n_riq, n_amazon, n_moduli, max_riq = 0, 0, 0, 0
+    citta_w = {}
     for f in sorted(SITO.rglob("*.html")):
         rel = f.relative_to(SITO).as_posix()
+        p = rel[:-len("index.html")] if rel.endswith("index.html") else rel
         h = f.read_text(encoding="utf-8")
-        riquadri = RE_LIBRO_CILS.findall(h)
-        if rel not in PAGINE_LIBRO_CILS:
-            if riquadri or "libro-cils" in h:
-                err.append(f"{rel}: riquadro o evento del libro CILS fuori dalle 3 pagine CILS")
-            continue
-        if len(riquadri) != 1 or h.count('id="libro-cils"') != 1 or riquadri[0] not in m_main(h):
-            err.append(f"{rel}: riquadro del libro CILS assente, doppio o fuori dal <main>")
-        # 16/12/2026: in /esempi/cils/ sta dopo «Come usare questo esempio» e prima di «Esercitazioni online» (sotto i file c'è il libro uscito)
-        if rel == "esempi/cils/index.html" and not 0 <= h.find('id="come-usare"') < h.find('id="libro-cils"') < h.find('id="esercitazioni"'):
-            err.append(f"{rel}: il riquadro del libro CILS non è tra «Come usare questo esempio» e «Esercitazioni online»")
-            continue
-        r = riquadri[0]
-        # b) evento
-        tag = re.findall(r"<(\w+)\b([^>]*" + re.escape(evento) + r"[^>]*)>", r)
-        if h.count("/clic/libro-cils") != 1 or len(tag) != 1 or tag[0][0] != "button" or 'type="button"' not in tag[0][1] or "data-goatcounter-title=" not in tag[0][1]:
-            err.append(f"{rel}: l'evento esameb1.eu/clic/libro-cils non è una volta sola, su un pulsante con il titolo")
-        if 'aria-controls="libro-cils-pannello"' not in r or not re.search(r'<div class="libro-cils-pannello" id="libro-cils-pannello" tabindex="-1" hidden>', r):
-            err.append(f"{rel}: il pulsante del libro CILS non apre il pannello del modulo, o il pannello non nasce chiuso")
-        # c) modulo
-        moduli = re.findall(r"<form\b([^>]*)>(.*?)</form>", r, re.S)
-        if len(moduli) != 1:
-            err.append(f"{rel}: il riquadro del libro CILS non ha un solo modulo")
-            continue
-        attr, dentro = moduli[0]
-        for pezzo in ('class="form avvisami"', 'name="avvisami"', 'method="POST"', 'action="/"', 'data-netlify="true"', 'netlify-honeypot="bot-field"'):
-            if pezzo not in attr:
-                err.append(f"{rel}: modulo del libro CILS senza {pezzo}")
-        campi = sorted((re.search(r'name="([^"]*)"', c).group(1), (re.search(r'type="([^"]*)"', c) or [None, "text"])[1])
-                       for c in re.findall(r"<(?:input|select|textarea)\b[^>]*>", dentro))
-        if campi != [("bot-field", "text"), ("consenso", "checkbox"), ("email", "email"), ("fonte", "hidden"), ("form-name", "hidden"), ("source", "hidden")]:
-            err.append(f"{rel}: campi del modulo del libro CILS diversi dal previsto (solo email e consenso, più i campi nascosti): {campi}")
-        for pezzo in ('<input type="hidden" name="form-name" value="avvisami">', '<input type="hidden" name="fonte" value="libro-cils">',
-                      '<input type="email" name="email" required', '<input type="checkbox" name="consenso" value="si" required>', 'href="/privacy.html"',
-                      "data-errore hidden"):
-            if pezzo not in dentro:
-                err.append(f"{rel}: nel modulo del libro CILS manca {pezzo}")
-        if "data-ok hidden" not in r[r.find("</form>"):]:
-            err.append(f"{rel}: dopo il modulo del libro CILS manca il messaggio di conferma")
-        # d) testo onesto
-        vis = testo(re.sub(r"<(script|style)\b.*?</\1>", " ", r, flags=re.S))
-        for frase in ("Pensiamo di fare un libro di sole prove CILS B1 Cittadinanza", "Non è ancora in vendita", "la data di uscita e il prezzo non sono decisi",
-                      "una sola email quando il libro esce", "Posso cancellarmi quando voglio", "solo per questo avviso",
-                      "se non lo facciamo, cancelliamo la tua email entro il 15 gennaio 2027", "Non paghi niente"):
-            if frase not in vis:
-                err.append(f"{rel}: nel riquadro del libro CILS manca «{frase}»")
-        if re.search(r"€|\beuro\b|amazon|sconto|gratis|garantit|supera", vis, re.I) or re.search(r'<a\b[^>]*href="(?!/privacy\.html")', r):
-            err.append(f"{rel}: il riquadro del libro CILS ha un prezzo, una promessa o un link che non è la privacy")
-        date_ = re.findall(r"\b\d{1,2} (?:gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre) \d{4}\b|\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b|\b20\d\d\b", vis)
-        if sorted(set(date_)) != ["10 gennaio 2027", "15 gennaio 2027"]:
-            err.append(f"{rel}: nel riquadro del libro CILS ci sono date diverse da decisione (10 gennaio 2027) e cancellazione (15 gennaio 2027): {date_}")
-        if re.search(r"[\w.+-]+@(?!esempio\.it)[\w-]+\.\w+", vis):
-            err.append(f"{rel}: un indirizzo email scritto nel riquadro del libro CILS")
-        # e) impronta, misura delle parole, altri riquadri
-        import genera
-        senza = h.replace(r, "")
-        voce = registro.get(rel[:-len("index.html")], [None, None])[1]
-        if genera.impronta_contenuto(h) != genera.impronta_contenuto(senza) or (rel not in sotto_soglia and voce != genera.impronta_contenuto(senza)):
-            err.append(f"{rel}: il riquadro del libro CILS entra nell'impronta del lastmod (o l'impronta non è quella del registro)")
-        if genera._parole_main(h) != genera._parole_main(senza) or genera.parole_principali(m_main(h)) != genera.parole_principali(m_main(senza)):
-            err.append(f"{rel}: il riquadro del libro CILS entra nella misura delle parole della pubblicità")
-        # /risultati/cils/ non ha mai avuto il riquadro del libro 1
-        if (not rel.startswith("risultati/") and 'data-libro-proprio="si"' not in senza) or (rel.startswith("esempi/") and senza.count('id="pass"') != (1 if genera.PASS_ACCESO else 0)):
-            err.append(f"{rel}: con il riquadro del libro CILS è sparito il riquadro del libro 1 o quello del Pass")
-    for rel in PAGINE_LIBRO_CILS:
-        if not (SITO / rel).exists():
-            err.append(f"{rel}: pagina CILS mancante")
-    # nessun dato personale nel repository: nessun file di iscrizioni fra i dati
+        riq = RE_RIQUADRI_LIBRO.findall(h)
+        max_riq = max(max_riq, len(riq))
+        n_riq += 1 if riq else 0
+        if len(riq) > 1:
+            err.append(f"{rel}: {len(riq)} riquadri del libro (al massimo uno per pagina)")
+        verso = any((v == "" and p == "") or (v and p.startswith(v)) for v in LIBRO_VERSO_PAGINA)
+        if riq and not (p in LIBRO_DIRETTO or verso or p == "libro/"):
+            err.append(f"{rel}: riquadro del libro in una pagina dove chi legge non prepara il B1")
+        if verso and riq and ('class="libro-mini libro-sito"' not in riq[0] or LIBRO_NOSTRO in h):
+            err.append(f"{rel}: in home e in /ente/ il riquadro del libro porta a /libro/, non ad Amazon")
+        if verso and p != "" and f.parent.parent.name == "ente" and riq:
+            m = m_main(h)
+            if not 0 <= m.find('id="prepararsi"') < m.find(riq[0]) < m.find('id="sedi"'):
+                err.append(f"{rel}: il riquadro del libro deve stare dopo «Come prepararti» e prima delle sedi")
+        if p in ESEMPI_NON_B1 and re.search(r'href="(?:\.\./)*libro/"', m_main(h)):
+            err.append(f"{rel}: pagina d'esempio di un altro livello con il link alla pagina del libro (il libro è sul B1)")
+        if LIBRO_NOSTRO in h or RE_AMAZON.search(h):  # 27/12/2026: per dominio (amazon.*, amzn.*), non solo per codice del libro
+            n_amazon += 1
+            if not (p in LIBRO_DIRETTO or p == "libro/"):
+                err.append(f"{rel}: link ad Amazon fuori dalle pagine B1 di /esempi/ e da /libro/")
+        if p.startswith(("", "en/")) and rel.endswith(".html"):
+            for frase in sospese(h):
+                err.append(f"{rel}: testo che finisce con «:» e non ha niente dopo: «{frase}»")
+        moduli = len(re.findall(r'<form\b[^>]*name="avvisami"', h))
+        n_moduli += moduli
+        ammesso = any((v == "" and p == "") or (v and p.startswith(v)) for v in MODULO_SOLO_IN)
+        if moduli and not ammesso:
+            err.append(f"{rel}: modulo «avvisami» fuori dalle pagine di date e scadenze")
+        if moduli and re.search(r"Ti scriviamo quando esce|Ti scriveremo quando|We write when a new|We will write when", h):
+            err.append(f"{rel}: il modulo promette avvisi automatici che non partono")
+        piede = h[h.find('<footer class="piede"'):]
+        for v in PIEDE_VIETATI:  # il link alla stessa pagina in un'altra lingua (hreflang) non conta
+            if re.search(r'<a href="(?:\.\./|\./)*(?:en/)?' + re.escape(v) + r'"(?![^>]*hreflang)', piede):
+                err.append(f"{rel}: nel piede c'è ancora il link a {v}")
+        if p.startswith("citta/") and p.count("/") == 2 and URL + p in sitemap:
+            citta_w[p] = parole_main_piano(h)
+    libro = SITO / "libro" / "index.html"
+    if not libro.exists() or URL + "libro/" not in sitemap or LIBRO_NOSTRO not in libro.read_text(encoding="utf-8"):
+        err.append("libro/: la pagina del libro non esiste, non è in sitemap o non ha il link ad Amazon")
+    import tomllib
+    regole = {r["from"]: r for r in tomllib.loads((SITO / "netlify.toml").read_text(encoding="utf-8")).get("redirects", [])}
+    tolta = SITO / "pagina-tolta.html"
+    if tuple(S.get("tolte_410", [])) != TOLTE_410 or not tolta.exists() or 'name="robots" content="noindex' not in tolta.read_text(encoding="utf-8"):
+        err.append("pagina-tolta.html: «tolte_410» di dati/struttura.json diverso da verifica.py, o la pagina del 410 manca o non è in noindex")
+    for da in TOLTE_410:
+        if da in S["rinvii"] or (SITO / da / "index.html").exists() or URL + da in sitemap:
+            err.append(f"{da}: pagina tolta con 410 ancora tra i rinvii 301, online o in sitemap")
+        for forma in ("/" + da.rstrip("/"), "/" + da + "*"):
+            r = regole.get(forma)
+            if not r or r.get("to") != "/pagina-tolta.html" or r.get("status") != 410 or r.get("force") is not True:
+                err.append(f"{da}: manca la regola 410 da {forma} a /pagina-tolta.html in netlify.toml")
+    chi = testo(m_main((SITO / "chi-siamo" / "index.html").read_text(encoding="utf-8")))
+    if re.search(r"piccola rete", chi, re.I):
+        err.append("chi-siamo/: c'è ancora la frase sulla «piccola rete di siti» senza siti da nominare")
+    if re.search(r"ucrain|rumen", chi, re.I):
+        err.append("chi-siamo/: parla ancora delle versioni in ucraino e rumeno (tolte il 18/12/2026)")
+    home = (SITO / "index.html").read_text(encoding="utf-8")
+    faq_home = len(re.findall(r'"@type":\s*"Question"', home))
+    m_h = m_main(home)
+    i_faq = m_h.find("Domande frequenti</h2>")
+    faq_vis = m_h[i_faq:m_h.find("</section>", i_faq)].count("<details><summary>") if i_faq >= 0 else 0  # 27/12/2026: anche nell'HTML visibile
+    if max(faq_home, faq_vis) > MAX_FAQ_HOME or faq_home != faq_vis:
+        err.append(f"index.html: {faq_home} domande nel JSON-LD e {faq_vis} visibili (al massimo {MAX_FAQ_HOME}, uguali)")
+    for f in ("pagina-tolta.html", "privacy.html", "contatti/index.html"):
+        t = testo((SITO / f).read_text(encoding="utf-8"))
+        if f != "pagina-tolta.html" and re.search(r"\bavvisi (sulle|delle) date|Avvisami|iscritto agli avvisi|riquadro del libro «CILS B1 Cittadinanza» \(in preparazione\)", t):
+            err.append(f"{f}: parla ancora di «avvisi»/«Avvisami» o del riquadro del libro CILS come se fosse online")
+    n_scad = controlli_scadenze_ripetute(err)
+    if not 0 <= home.find('class="scad-home"') < home.find('<section id="date">') or 'id="aggiornamenti"' not in home:
+        err.append("index.html: mancano le scadenze d'iscrizione prima del calendario o il blocco «Aggiornamenti»")
+    q = quote_scheletro(citta_w, (len(citta_w) + 1) // 2) if citta_w else {}
+    q3 = quote_scheletro(citta_w, 3) if citta_w else {}
+    for k, v in sorted(q.items()):
+        tetto = MAX_QUOTA_SCHELETRO if k.split("/")[1] in CITTA_TOP_PIANO else MAX_QUOTA_SCHELETRO_ALTRE
+        if v > tetto + 1e-9:
+            err.append(f"{k}: {v:.1%} di testo uguale nella maggior parte delle pagine città (massimo {tetto:.0%})")
+    import statistics
+    med = statistics.median(q.values()) if q else 0
+    return (f"piano di recupero del 27/12: riquadri del libro su {n_riq} pagine (al massimo {max_riq} per pagina), link ad Amazon su {n_amazon} pagine, "
+            f"modulo «avvisami» {n_moduli} volte; pagine città: scheletro mediana {med:.0%}, massimo {max(q.values(), default=0):.0%} "
+            f"(gruppi di 5 parole in almeno metà delle città; in almeno 3 città: mediana {statistics.median(q3.values()) if q3 else 0:.0%}); "
+            f"home {faq_home} domande; pagine tolte con 410: {', '.join(TOLTE_410)}; stessa scadenza al massimo {n_scad} volte in una pagina")
+
+
+def controlli_libro_cils(err, registro, sotto_soglia):
+    """27/12/2026 (piano di recupero 5.11): il riquadro «libro CILS B1 Cittadinanza in preparazione» (28/11/2026, lista d'attesa sulle 3
+    pagine CILS) è tolto. Nessuna pagina ha più il riquadro, l'evento esameb1.eu/clic/libro-cils o il modulo con fonte=libro-cils.
+    Nessun dato personale nel repository: nessun file di iscrizioni fra i dati. Restituisce il numero di pagine con un resto (0)."""
+    n = 0
+    for f in sorted(SITO.rglob("*.html")):
+        h = f.read_text(encoding="utf-8")
+        if RE_LIBRO_CILS.search(h) or "libro-cils" in h:
+            n += 1
+            err.append(f"{f.relative_to(SITO).as_posix()}: resto del riquadro del libro CILS (tolto il 27/12/2026)")
     for f in sorted((SITO.parent / "dati").iterdir()):
         if re.search(r"iscri|avvisami|email|libro-cils", f.name, re.I):
             err.append(f"dati/{f.name}: un file che sembra un elenco di iscrizioni non deve stare nel repository")
-    return len(PAGINE_LIBRO_CILS)
+    return n
 
 
 # 21/12/2026 (pagine quasi doppie, «Rilevata, ma attualmente non indicizzata» in Search Console): somiglianza del testo tra pagine in
@@ -1194,6 +1389,8 @@ def main():
     n_cit = controlli_citabile(err, registro, dict(voci), sotto_soglia, set(simili))
     riga_clic = controlli_clic_affiliati(err, sotto_soglia)
     n_cils = controlli_libro_cils(err, registro, sotto_soglia)
+    piano = controlli_piano_recupero(err, sitemap)
+    n_citta_enti = controlli_citta_enti(err, proprie)
     n_riq, parole_guida, n_evid = controlli_indagine(err)
     n_adesso = controlli_adesso(err)
     n_dopo = controlli_libro_dopo(err)
@@ -1206,10 +1403,12 @@ def main():
     print("link «Contatti» nel piè di pagina: " + ", ".join(f"{lg} {n_piede[lg]}" for lg in ("it", "en", "uk", "ro")) + " pagine")
     print(riga_clic)
     print(f"struttura del 14/12: {n_citta} pagine città (dati/struttura.json), {n_tolti} indirizzi tolti ognuno con il suo 301 e nessun link interno; "
-          f"riquadro del libro solo su: {', '.join(f'{k or 'home'} {v}' for k, v in sorted(con_libro.items()))}; nessun prodotto «in preparazione» tranne la lista d'attesa del libro CILS")
+          f"link ad Amazon al libro solo su: {', '.join(f'{k or 'home'} {v}' for k, v in sorted(con_libro.items()))}; nessun prodotto «in preparazione»")
     print(f"parole proprie: {len(sotto_300)} pagine in sitemap sotto {MIN_PAROLE_PROPRIE_SITEMAP} (elencate, non riempite): "
           + ", ".join(f"{rel.replace('index.html', '') or 'home'} {n}" for rel, n in sotto_300))
-    print(f"libro CILS in preparazione: riquadro solo su {n_cils} pagine CILS, evento esameb1.eu/clic/libro-cils, modulo «avvisami» con solo email e consenso (fonte=libro-cils), fuori dall'impronta del lastmod e dalla misura delle parole")
+    print(f"libro CILS in preparazione: tolto il 27/12/2026, riquadro ed evento in {n_cils} pagine; nessun file di iscrizioni fra i dati")
+    print(piano)
+    print(f"pagine città controllate ente per ente (prossima data e termine di ogni ente con sedi, costo, Prefettura): {n_citta_enti}")
     print(f"formato citabile: {n_cit} pagine con riquadro dei dati ufficiali, data = dateModified = lastmod, fonte e data in ogni riga, titoli e H1 invariati")
     print(f"indagine del 9/12: riquadro «Prossimo esame e iscrizioni» sotto il titolo in {n_riq} città; sezione «Iscriversi» in {len(parole_guida)} città ("
           + ", ".join(f"{k} {v} parole" for k, v in parole_guida.items()) + f"); blocco «in evidenza» su {n_evid} pagine, nessuna data passata in vista")
