@@ -7288,6 +7288,12 @@ def extra(urls):
   status = 301
   force = true
 
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/*"
+  to = "https://esameb1.eu/:splat"
+  status = 301
+  force = true
+
 # La pagina delle prove d'esempio è diventata la sezione /esempi/ (31/10/2026): il vecchio indirizzo resta valido.
 [[redirects]]
   from = "/esempi-esame-b1"

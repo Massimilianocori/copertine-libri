@@ -1826,6 +1826,12 @@ def extra():
   status = 301
   force = true
 
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--paga-ccnl.netlify.app/*"
+  to = "https://pagaccnl.com/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]
