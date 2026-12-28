@@ -626,47 +626,48 @@
      "nota": "2026: €4,225.00 gross a month (€50,700 a year); shortage occupations €3,827.85 a month (€45,934.20 a year)."
     }
    ],
-   "proposta": {
+   "nuovo": {
     "dal": "2027-01-01",
     "anno": 2027,
-    "base": {
-     "valore": 106200.0,
-     "valuta": "EUR",
-     "periodo": "year",
-     "etichetta": "annual contribution ceiling of the general pension insurance proposed for 2027"
-    },
-    "fattori": {
-     "std": 0.5,
-     "red": 0.453
-    },
-    "stato": "draft ordinance adopted by the Federal Cabinet on 7 October 2026, not yet published in the Federal Law Gazette",
-    "testo": "The Federal Ministry of Labour and Social Affairs lists the 2027 annual contribution ceiling of the general pension insurance at €106,200 in the draft Social Insurance Calculation Values Ordinance 2027 (Cabinet decision of 7 October 2026). The same page says the ordinance still needs the consent of the Bundesrat and shows it as not yet published; we did not find it in the Federal Law Gazette feed either. The Federal Ministry of the Interior publishes the Blue Card amounts for each year in a separate notice, which we had not read for 2027 on the day of our check.",
+    "valuta": "EUR",
+    "periodo": "year",
+    "atto": "Social Insurance Calculation Values Ordinance 2027, Federal Law Gazette 2026 I No. 387 of 18 December 2026",
+    "testo": "The ordinance sets the 2027 annual contribution ceiling of the general pension insurance at €106,200 (€8,850 a month), in force on 1 January 2027. Section 18g of the Residence Act sets the Blue Card minimum at 50% of that ceiling, and at 45.3% for shortage occupations, people who graduated less than 3 years ago and IT specialists. The Federal Ministry of the Interior also publishes the amounts in a notice each year; we had not found the 2027 notice on 28 December 2026.",
     "fonti": [
      {
-      "titolo": "Sozialversicherungsrechengrößen-Verordnung 2027 (draft ordinance and status)",
-      "editore": "Federal Ministry of Labour and Social Affairs (BMAS)",
-      "url": "https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2027.html",
-      "formato": "ministry page",
-      "controllato_il": "2026-12-13",
+      "titolo": "Verordnung über maßgebende Rechengrößen der Sozialversicherung für 2027 (BGBl. 2026 I Nr. 387, 18 December 2026)",
+      "editore": "Federal Ministry of Justice – Federal Law Gazette",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/387/VO",
+      "formato": "official gazette",
+      "controllato_il": "2026-12-28",
       "http": 200,
-      "nota": "Beitragsbemessungsgrenze in der allgemeinen Rentenversicherung 2027: €8,850 a month, €106,200 a year. Status: Cabinet decision 7 October 2026; 'Abschluss der Verordnung: Noch nicht veröffentlicht'; entry into force 1 January 2027.",
-      "frammenti": {
-       "bbg": "Beitragsbemessungsgrenze in der allgemeinen Rentenversicherung und Arbeitslosenversicherung 8.850 106.200",
-       "stato": "Abschluss der Verordnung Noch nicht veröffentlicht. Kabinettbeschluss (Regierungsentwurf) 07. Oktober 2026",
-       "bundesrat": "Anschließend bedarf sie noch der Zustimmung des Bundesrats"
-      }
+      "nota": "§ 5(1) no. 1: contribution ceiling of the general pension insurance for 2027 €106,200 a year (€8,850 a month). § 6: in force on 1 January 2027."
      },
      {
-      "titolo": "Bundesgesetzblatt Teil I – RSS feed of promulgated acts (no 2027 ordinance among the 500 entries up to 11 December 2026)",
-      "editore": "Federal Ministry of Justice – recht.bund.de",
-      "url": "https://www.recht.bund.de/rss/feeds/rss_bgbl-1.xml?nn=211452",
-      "formato": "official gazette feed",
-      "controllato_il": "2026-12-13",
+      "titolo": "Werte der Rentenversicherung",
+      "editore": "Deutsche Rentenversicherung",
+      "url": "https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung.html",
+      "formato": "pension insurance page",
+      "controllato_il": "2026-12-28",
       "http": 200,
-      "nota": "Latest ordinance of this kind in the feed: 'Verordnung über maßgebende Rechengrößen der Sozialversicherung für 2026' (BGBl. 2025 I Nr. 278, 26 November 2025)."
+      "nota": "'Die Beitragsbemessungsgrenze in der allgemeinen Rentenversicherung steigt zum 1. Januar 2027 von 8.450 auf 8.850 Euro im Monat.'",
+      "frammenti": {
+       "bbg": "steigt zum 1. Januar 2027 von 8.450 auf 8.850 Euro im Monat"
+      }
      }
     ],
-    "etichetta": "Proposed"
+    "varianti": {
+     "std": {
+      "valore": 53100.0,
+      "etichetta": "50% of the 2027 annual contribution ceiling of the statutory pension insurance",
+      "regola": "50% of the annual contribution ceiling of the statutory pension insurance = €53,100 gross a year in 2027."
+     },
+     "red": {
+      "valore": 48108.6,
+      "etichetta": "45.3% of the 2027 annual contribution ceiling of the statutory pension insurance",
+      "regola": "45.3% of the annual contribution ceiling = €48,108.60 gross a year in 2027 (shortage occupations, people who graduated less than 3 years ago, and IT specialists under § 18g(2) of the Residence Act)."
+     }
+    }
    }
   },
   {
@@ -744,7 +745,46 @@
      "nota": "2026, gross per month: 30 or older €5,942; younger than 30 €4,357; reduced salary criterion €3,122."
     }
    ],
-   "confronto": "mese"
+   "confronto": "mese",
+   "nuovo": {
+    "dal": "2027-01-01",
+    "anno": 2027,
+    "valuta": "EUR",
+    "periodo": "month",
+    "atto": "IND announcement of 16 December 2026",
+    "testo": "The IND published the 2027 amounts on 16 December 2026. They apply to applications from 1 January 2027, throughout 2027, and exclude the 8% holiday allowance.",
+    "fonti": [
+     {
+      "titolo": "Fees and required amounts for 2027 known",
+      "editore": "Immigration and Naturalisation Service (IND)",
+      "url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+      "formato": "immigration authority news page",
+      "controllato_il": "2026-12-28",
+      "http": 200,
+      "nota": "Last update 16 December 2026. Highly skilled migrant and European Blue Card, gross per month without holiday pay, throughout 2027: 30 and over €6168; younger than 30 €4523; reduced salary criterion €3241; European Blue Card €6168; reduced salary criterion European Blue Card €4935.",
+      "frammenti": {
+       "tabella": "Highly skilled migrant aged 30 and over € 6168 Highly skilled migrant younger than 30 years old € 4523 Reduced salary criterion Highly skilled migrant € 3241 European Blue Card € 6168 Reduced salary criterion European Blue Card € 4935"
+      }
+     }
+    ],
+    "varianti": {
+     "30plus": {
+      "valore": 6168,
+      "etichetta": "IND required amount 2027",
+      "regola": "€6,168 gross a month (without holiday allowance) in 2027."
+     },
+     "under30": {
+      "valore": 4523,
+      "etichetta": "IND required amount 2027",
+      "regola": "€4,523 gross a month (without holiday allowance) in 2027."
+     },
+     "reduced": {
+      "valore": 3241,
+      "etichetta": "IND required amount 2027",
+      "regola": "€3,241 gross a month (without holiday allowance) in 2027, for applications within 3 years of graduation or after an orientation year."
+     }
+    }
+   }
   },
   {
    "slug": "netherlands-eu-blue-card",
@@ -804,7 +844,41 @@
      "nota": "2026, gross per month: European Blue Card €5,942; reduced salary criterion European Blue Card €4,754."
     }
    ],
-   "confronto": "mese"
+   "confronto": "mese",
+   "nuovo": {
+    "dal": "2027-01-01",
+    "anno": 2027,
+    "valuta": "EUR",
+    "periodo": "month",
+    "atto": "IND announcement of 16 December 2026",
+    "testo": "The IND published the 2027 amounts on 16 December 2026. They apply to applications from 1 January 2027, throughout 2027, and exclude the 8% holiday allowance.",
+    "fonti": [
+     {
+      "titolo": "Fees and required amounts for 2027 known",
+      "editore": "Immigration and Naturalisation Service (IND)",
+      "url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+      "formato": "immigration authority news page",
+      "controllato_il": "2026-12-28",
+      "http": 200,
+      "nota": "Last update 16 December 2026. Highly skilled migrant and European Blue Card, gross per month without holiday pay, throughout 2027: 30 and over €6168; younger than 30 €4523; reduced salary criterion €3241; European Blue Card €6168; reduced salary criterion European Blue Card €4935.",
+      "frammenti": {
+       "tabella": "Highly skilled migrant aged 30 and over € 6168 Highly skilled migrant younger than 30 years old € 4523 Reduced salary criterion Highly skilled migrant € 3241 European Blue Card € 6168 Reduced salary criterion European Blue Card € 4935"
+      }
+     }
+    ],
+    "varianti": {
+     "std": {
+      "valore": 6168,
+      "etichetta": "IND required amount 2027",
+      "regola": "€6,168 gross a month (without holiday allowance) in 2027."
+     },
+     "reduced": {
+      "valore": 4935,
+      "etichetta": "IND required amount 2027",
+      "regola": "€4,935 gross a month (without holiday allowance) in 2027, within 3 years of graduation."
+     }
+    }
+   }
   },
   {
    "slug": "austria-eu-blue-card",

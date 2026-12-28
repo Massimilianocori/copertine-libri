@@ -515,7 +515,8 @@ def anno_nomadi():
 
 def anno_prog(P):
     """Anno mostrato nel titolo del calcolatore: quello dell'indice in vigore alla data di generazione."""
-    return max([ANNO] + [INDICI[k]["prossimo"]["anno"] for k in indici_prossimi(P) if k in CAMBIATI])
+    return max([ANNO] + [INDICI[k]["prossimo"]["anno"] for k in indici_prossimi(P) if k in CAMBIATI]
+               + ([P["nuovo"]["anno"]] if P["slug"] in NUOVI_CAMBIATI else []))
 
 
 def cifre_cambio(P, quale):
@@ -550,7 +551,31 @@ def applica_prossimi():
                 V["regola"] = N["regola"][V["id"]].format(**seg)
 
 
+
 applica_prossimi()
+
+# 28/12/2026 — cifre nuove UFFICIALI dei programmi con l'importo scritto nella variante (non da un indice): Germania Blue Card
+# (BGBl. 2026 I Nr. 387), Olanda HSM e Blue Card (IND, 16/12/2026). Campo 'nuovo' del programma: fino al giorno prima di 'dal' il motore
+# usa la cifra di oggi e la pagina mostra anche quella nuova; da 'dal' il motore (Python e JS, stessi dati) usa la nuova.
+NUOVI_CAMBIATI = set()
+
+
+def applica_nuovi():
+    for P in PROG:
+        N = P.get("nuovo")
+        if not N:
+            continue
+        P["_prima_nuovo"] = {V["id"]: V["base"]["valore"] for V in P["varianti"]}
+        if GIORNO_INDICI.isoformat() < N["dal"]:
+            continue
+        for V in P["varianti"]:
+            x = N["varianti"][V["id"]]
+            V["base"]["valore"], V["base"]["etichetta"], V["regola"] = x["valore"], x["etichetta"], x["regola"]
+        P["fonti"] = N["fonti"] + P["fonti"]
+        NUOVI_CAMBIATI.add(P["slug"])
+
+
+applica_nuovi()
 
 ETICHETTE_FAM = {"first": "First family member, a month", "other": "Each further family member, a month", "adult": "Each further adult, a month",
                  "child": "Each child, a month", "firstchild": "First child, a month", "otherchild": "Each further child, a month"}
@@ -655,8 +680,41 @@ def blocco_proposta_2027(P):
             + "".join(fonte_2027(f) for f in X["fonti"]) + "</div>")
 
 
+def anno_lavoro():
+    """Anno della pagina di confronto dei visti di lavoro: «2026», o «2026–2027» dal giorno in cui una cifra 2027 è in vigore."""
+    anni = {P["nuovo"]["anno"] for P in PROG if P["slug"] in NUOVI_CAMBIATI and P["categoria"] == "work"}
+    return f"{ANNO}–{max(anni)}" if anni else str(ANNO)
+
+
+def blocco_nuovo_2027(P):
+    """Cifre nuove ufficiali scritte nella variante (campo 'nuovo'): tabella prima/dopo il cambio, con l'atto e le fonti lette."""
+    N = P.get("nuovo")
+    if not N:
+        return ""
+    dal = date.fromisoformat(N["dal"])
+    fino_g = (dal - timedelta(days=1)).isoformat()
+    da, fino = data_lunga(N["dal"]), data_lunga(fino_g)
+    per = periodo_testo(N["periodo"])
+    corpo = "".join(f'<tr><th scope="row" style="white-space:normal;text-transform:none;letter-spacing:0">{escape(V["nome"])}, {per}</th>'
+                    f'<td class="n">{soldi(P["_prima_nuovo"][V["id"]], N["valuta"])}</td><td class="n">{soldi(N["varianti"][V["id"]]["valore"], N["valuta"])}</td></tr>'
+                    for V in P["varianti"])
+    tab = (f'<div class="tab compatta"><table id="t-nuovo"><caption class="sr">{escape(nome_prog(P))}: amounts until {fino} and from {da}</caption><thead><tr>'
+           f'<th scope="col" style="white-space:normal">Amount</th><th scope="col" class="n" style="white-space:normal">Until {data_corta(fino_g)}</th>'
+           f'<th scope="col" class="n" style="white-space:normal">From {data_corta(N["dal"])}</th></tr></thead><tbody>{corpo}</tbody></table></div>')
+    if P["slug"] in NUOVI_CAMBIATI:
+        tit = f'{escape(nome_prog(P))} {N["anno"]}: the official amounts since {da}'
+        testo = (f'<p><strong>Since {da}</strong> the {N["anno"]} amounts apply ({escape(N["atto"])}). '
+                 f'The figures at the top of this page and the calculator use them.</p>')
+    else:
+        tit = f'{escape(nome_prog(P))} {N["anno"]}: new official amounts from {da}'
+        testo = (f'<p><strong>From {da}</strong> the minimum goes up ({escape(N["atto"])}). '
+                 f'Until {fino} the {N["anno"] - 1} amounts apply, and the figures at the top of this page and the calculator use them.</p>')
+    return (f'<h2 id="new-{N["anno"]}">{tit}</h2><div class="indice">{testo}{tab}<p>{escape(N["testo"])}</p>'
+            + "".join(fonte_2027(f) for f in N["fonti"]) + "</div>")
+
+
 def blocco_2027(P):
-    return blocco_ufficiale_2027(P) or blocco_proposta_2027(P)
+    return blocco_ufficiale_2027(P) or blocco_nuovo_2027(P) or blocco_proposta_2027(P)
 
 
 def riga_cambio_hero(P):
@@ -2415,7 +2473,7 @@ def pagina_programma(P):
 {box_affiliati()}{box_al(P['slug'] + '/')}{box_wise(P['slug'] + '/')}
 {link_sorelle}
 {link_simili}
-<p><a href="{rel}country/{P['paese_slug']}/">All visa income requirements in {escape(P['paese'])}</a> · <a href="{rel}digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {anno_nomadi()}</a> · <a href="{rel}work-visa-salary-thresholds/">Work visa salary thresholds {ANNO}</a></p>
+<p><a href="{rel}country/{P['paese_slug']}/">All visa income requirements in {escape(P['paese'])}</a> · <a href="{rel}digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {anno_nomadi()}</a> · <a href="{rel}work-visa-salary-thresholds/">Work visa salary thresholds {anno_lavoro()}</a></p>
 {link_rifiuti(P['paese'], rel)}
 {link_selt(P, rel)}{link_graduate(P, rel)}{link_studio_it(P, rel)}{link_flat7_it(P, rel)}"""
     pagina(f"{P['slug']}/", titolo, descr, corpo, calcolatore=True,
@@ -2572,7 +2630,7 @@ def home():
 <p class="lead">The official minimum income for {len(PROG)} visas and permits in {len(PAESI)} countries, calculated from the official base (minimum wage, IPREM, average salary, legal salary thresholds) for you and each family member, and converted into your currency with the latest European Central Bank reference rates.</p>
 <ul class="cat">{cat}</ul>
 <div class="griglia">{lista}</div>
-<p>Side by side: <a href="digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {anno_nomadi()}</a> (with passive income visas) · <a href="work-visa-salary-thresholds/">EU Blue Card and work visa salary thresholds {ANNO}</a>{paese_unico}</p>
+<p>Side by side: <a href="digital-nomad-visa-income-requirements/">Digital nomad visa income requirements {anno_nomadi()}</a> (with passive income visas) · <a href="work-visa-salary-thresholds/">EU Blue Card and work visa salary thresholds {anno_lavoro()}</a>{paese_unico}</p>
 <h3>Income and money rules outside the calculator</h3>
 <div class="griglia">{altre_soglie}</div>
 <h2>Visa refusal rates</h2>
@@ -2653,8 +2711,12 @@ def pagina_confronto_lavoro():
                                f'<td class="n">{live_anno(o, "USD")}</td>'
                                f'<td><a href="{escape(f["url"])}" rel="noopener">official</a>, {data_lunga(f["controllato_il"])}</td></tr>'))
     righe.sort(key=lambda x: x[0])
-    corpo = f"""<section class="hero"><h1>EU Blue Card and work visa salary thresholds {ANNO}</h1>
-<p class="lead">The official minimum gross salary for the EU Blue Card and similar work permits in the countries we cover, sorted from the lowest to the highest (converted to euros where needed).</p></section>
+    # 28/12/2026: dal 1/1/2027 Germania e Olanda hanno le cifre 2027 (campo 'nuovo'); gli altri restano all'ultima cifra ufficiale
+    gia = sorted({P["paese"] for P in PROG if P["slug"] in NUOVI_CAMBIATI and P["categoria"] == "work"})
+    _n = next((P["nuovo"] for P in PROG if P["slug"] in NUOVI_CAMBIATI and P["categoria"] == "work"), None)
+    nota_anno = (f' {" and ".join(gia)}: {_n["anno"]} amounts, in force since {data_lunga(_n["dal"])}; the other rows are the latest official amounts.' if gia else "")
+    corpo = f"""<section class="hero"><h1>EU Blue Card and work visa salary thresholds {anno_lavoro()}</h1>
+<p class="lead">The official minimum gross salary for the EU Blue Card and similar work permits in the countries we cover, sorted from the lowest to the highest (converted to euros where needed).{nota_anno}</p></section>
 <div class="tab"><table><thead><tr><th>Permit</th><th class="n">A year (official currency)</th><th class="n">In EUR</th><th class="n">In USD</th><th>Source</th></tr></thead><tbody>{''.join(r[1] for r in righe)}</tbody></table></div>
 <p class="fonte">{cambi_nota()}</p>
 <p class="small">Salary thresholds are for the job holder and do not change with family members. Netherlands: the IND amounts exclude the 8% holiday allowance, so the yearly figure (monthly × 12) is lower than a full gross annual salary. UK: £33,400 and £37,500 are floors; the going rate for the occupation also applies. Family visas (such as the <a href="{rel}uk-spouse-visa/">UK spouse visa</a>) are not in this table.</p>
@@ -2662,9 +2724,11 @@ def pagina_confronto_lavoro():
 {AD}
 <h2>Calculator</h2>
 {modulo_calcolatore(rel=rel, paese='Germany', valuta='INR')}"""
-    pagina("work-visa-salary-thresholds/", f"EU Blue Card salary thresholds {ANNO}: Germany, Netherlands, France, Austria, Sweden and more",
-           f"Official {ANNO} salary thresholds for the EU Blue Card (Germany €50,700, Netherlands, France, Austria, Sweden), Denmark's pay limit, Ireland's Critical Skills permit and the UK Skilled Worker visa.",
-           corpo, calcolatore=True, briciole=[(f"Work visa salary thresholds {ANNO}", "work-visa-salary-thresholds/")])
+    _de = next(P for P in PROG if P["slug"] == "germany-eu-blue-card")
+    _a = anno_lavoro()
+    pagina("work-visa-salary-thresholds/", f"EU Blue Card salary thresholds {_a}: Germany, Netherlands, France, Austria, Sweden and more",
+           f"Official {_a} salary thresholds for the EU Blue Card (Germany {soldi(calcola(_de, 'std', 1, 0)['annuale'], 'EUR')}, Netherlands, France, Austria, Sweden), Denmark's pay limit, Ireland's Critical Skills permit and the UK Skilled Worker visa.",
+           corpo, calcolatore=True, briciole=[(f"Work visa salary thresholds {_a}", "work-visa-salary-thresholds/")])
 
 
 def indice_altro_periodo(k):
@@ -2691,7 +2755,7 @@ def pagina_come_funziona():
 <p class="lead">How we turn official rules into amounts, where the numbers come from and what can make them change.</p></section>
 <div class="testo">
 <h2>1. The official rule</h2>
-<p>For each visa we read the rule in an official source: a law or decree in the official gazette, a ministry or consulate page, or the immigration authority's page. The rule is either a fixed amount (for example €3,000 net a month for Hungary's White Card, €50,700 a year for Germany's Blue Card) or a percentage of an official index (for example 200% of Spain's minimum wage).</p>
+<p>For each visa we read the rule in an official source: a law or decree in the official gazette, a ministry or consulate page, or the immigration authority's page. The rule is either a fixed amount (for example €3,000 net a month for Hungary's White Card) or a percentage of an official index (for example 200% of Spain's minimum wage).</p>
 <h2>2. The official index</h2>
 <p>When the rule depends on an index, we take the index from the law that sets it or from the statistics office, and show how we got the monthly figure:</p>
 {indici}

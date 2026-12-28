@@ -656,8 +656,23 @@ ESEMPI_DOPO = [
     ("ES nomadi 2027, coppia + 2 figli, annuo: 4.179,50 × 14", "spain-digital-nomad-visa", "std", 2, 2, "annuale", None, 58513.00),
     ("ES non lucrativo 2027: IPREM senza valore nuovo, resta 4 × 600", "spain-non-lucrative-visa", "std", 1, 0, "mensile", None, 2400.00),
     ("PT D7 2027: la proposta (970) non entra nel calcolo, resta 920", "portugal-d7-visa", "std", 1, 0, "mensile", None, 920.00),
-    ("DE Blue Card 2027: la proposta (53.100) non entra nel calcolo, resta 50.700", "germany-eu-blue-card", "std", 1, 0, "annuale", None, 50700.00),
 ]
+
+# 28/12/2026: cifre 2027 ufficiali scritte nelle varianti (campo 'nuovo' di programmi.json: Germania BGBl. 2026 I Nr. 387, Olanda IND 16/12/2026).
+# Fino al 31/12 valgono gli esempi 2026 sopra; dal giorno del cambio (G.NUOVI_CAMBIATI) quelli di questi programmi si sostituiscono con questi.
+ESEMPI_NUOVI = [
+    ("DE Blue Card 2027: 50% × 106.200 = 53.100", "germany-eu-blue-card", "std", 1, 0, "annuale", None, 53100.00),
+    ("DE Blue Card ridotta 2027, mensile: 45,3% × 106.200 = 48.108,60 / 12", "germany-eu-blue-card", "red", 1, 0, "mensile", None, 4009.05),
+    ("DE Blue Card 2027 in JPY (0 decimali): 53.100 × 177,34", "germany-eu-blue-card", "std", 1, 0, "annuale", "JPY", 9416754),
+    ("NL kennismigrant 30+ 2027, annuo: 6.168 × 12", "netherlands-highly-skilled-migrant", "30plus", 1, 0, "annuale", None, 74016.00),
+    ("NL Blue Card ridotta 2027, mensile: 4.935", "netherlands-eu-blue-card", "reduced", 1, 0, "mensile", None, 4935.00),
+]
+ESITI_NUOVI = [
+    ("DE Blue Card 2027: 4.425 × 12 = 53.100 → sì", "germany-eu-blue-card", "std", 4425, 12, "EUR", "si"),
+    ("DE Blue Card 2027: 4.424 × 12 → no", "germany-eu-blue-card", "std", 4424, 12, "EUR", "no"),
+]
+ESEMPI = [e for e in ESEMPI if e[1] not in G.NUOVI_CAMBIATI] + [e for e in ESEMPI_NUOVI if e[1] in G.NUOVI_CAMBIATI]
+ESITI = [e for e in ESITI if e[1] not in G.NUOVI_CAMBIATI] + [e for e in ESITI_NUOVI if e[1] in G.NUOVI_CAMBIATI]
 
 
 def controlla_esempi():
@@ -918,6 +933,48 @@ def controlla_2027(online=True):
                 errori.append(f"47: {rel}: riga datata sullo SMI {N_['anno']} assente, senza fonte o con cifre diverse dal ricalcolo")
             elif (("serán" in m_.group(1) or "serão" in m_.group(1) or "será" in m_.group(1)) == dopo_):
                 errori.append(f"47: {rel}: riga sullo SMI {N_['anno']} con il tempo sbagliato per la data di generazione")
+    # 28/12/2026: cifre nuove ufficiali scritte nelle varianti (campo 'nuovo'): riquadro con tutte le cifre e le fonti lette,
+    # calcolatore con la cifra in vigore alla data di generazione, nessuna riga «not yet official»
+    for Pj in D["programmi"]:
+        N = Pj.get("nuovo")
+        t = leggi(f"{Pj['slug']}/index.html")
+        if not N:
+            if 'id="new-' in t:
+                errori.append(f"47: {Pj['slug']}: riquadro delle cifre nuove senza dati")
+            continue
+        m = re.search(rf'<h2 id="new-{N["anno"]}">.*?</h2><div class="indice">.*?</table></div>.*?</div>', t, re.S)
+        if not m:
+            errori.append(f"47: {Pj['slug']}: manca il riquadro delle cifre {N['anno']}")
+            continue
+        b = m.group(0)
+        dopo = giorno >= N["dal"]
+        if set(N["varianti"]) != {V["id"] for V in Pj["varianti"]}:
+            errori.append(f"47: {Pj['slug']}: cifre nuove senza una cifra per ogni categoria")
+        for V in Pj["varianti"]:
+            if f'<td class="n">{_eur47(N["varianti"][V["id"]]["valore"])}</td>' not in b:
+                errori.append(f"47: {Pj['slug']}: cifra {N['anno']} di «{V['id']}» assente dal riquadro")
+        if ("Since " if dopo else "From ") not in b or "not yet official" in b or "proposed" in b.lower():
+            errori.append(f"47: {Pj['slug']}: riquadro delle cifre {N['anno']} con il tempo sbagliato per la data {giorno} o detto come proposta")
+        for f_ in N["fonti"]:
+            if f_.get("http") != 200 or f_["url"].replace("&", "&amp;") not in b or f"read on {_data47(f_['controllato_il'])}" not in b:
+                errori.append(f"47: {Pj['slug']}: fonte delle cifre {N['anno']} assente, non letta o senza data: {f_['url']}")
+        tit = re.search(r"<title>(.*?)</title>", t, re.S).group(1)
+        if str(N["anno"] if dopo else N["anno"] - 1) not in tit or (dopo and str(N["anno"] - 1) in tit) or (not dopo and str(N["anno"]) in tit):
+            errori.append(f"47: {Pj['slug']}: titolo con l'anno sbagliato per la data {giorno}: {tit}")
+        vecchie = [_eur47(V["base"]["valore"]) for V in Pj["varianti"]]
+        if dopo:
+            for altra in ("how-it-works/index.html", "work-visa-salary-thresholds/index.html", "index.html"):
+                tx = re.sub(r"<script\b.*?</script>", "", leggi(altra), flags=re.S)
+                for v_ in vecchie:
+                    if re.search(re.escape(v_) + r"(?![\d.,]*\d)", tx):
+                        errori.append(f"47: {altra}: cifra {N['anno'] - 1} {v_} di {Pj['slug']} ancora presente dopo il cambio")
+        dv = json.loads(re.search(r'<script type="application/json" id="dati-visti">(.*?)</script>', t, re.S).group(1).replace("<\\/", "</"))
+        pj = next((x for x in dv["programmi"] if x["slug"] == Pj["slug"]), None) if isinstance(dv.get("programmi"), list) else None
+        if pj:
+            for V in pj["varianti"]:
+                atteso = N["varianti"][V["id"]]["valore"] if dopo else Pj["varianti"][[x["id"] for x in Pj["varianti"]].index(V["id"])]["base"]["valore"]
+                if V["base"]["valore"] != atteso:
+                    errori.append(f"47: {Pj['slug']}: il calcolatore non usa la cifra in vigore alla data {giorno} per «{V['id']}»")
     if not n_uff or not n_prop:
         errori.append("47: nessun programma con cifre 2027 ufficiali o proposte (atteso almeno uno dal 13/12/2026)")
     return errori, n_uff, n_prop
