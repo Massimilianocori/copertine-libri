@@ -310,8 +310,23 @@ def main():
     DATI.mkdir(exist_ok=True)
     comuni = carica_comuni()
     tutte, non_localizzate = [], []
+    # 28/12/2026: una fonte che non si legge (certificato, 403, rete) non ferma le altre. Per quell'ente restano le sedi
+    # dell'ultima lettura riuscita, con la loro data «verificato_il» vecchia (salute.py la segnala), e il nome finisce in
+    # NON_LETTE. Mai aggirare il certificato o il blocco: la fonte si legge a mano.
+    precedenti = json.loads((DATI / "sedi.json").read_text(encoding="utf-8")) if (DATI / "sedi.json").exists() else []
+    enti = {"sedi_cils": "CILS", "sedi_celi": "CELI", "sedi_plida": "PLIDA", "sedi_certit": "CERT.IT"}
+    non_lette = []
     for raccogli in (sedi_cils, sedi_celi, sedi_plida, sedi_certit):
-        sedi = raccogli()
+        try:
+            sedi = raccogli()
+        except Exception as e:
+            vecchie = [x for x in precedenti if x.get("ente") == enti[raccogli.__name__]]
+            print(f"{raccogli.__name__}: FONTE NON LETTA ({str(e)[:160]}); restano {len(vecchie)} sedi della lettura precedente")
+            if not vecchie:
+                raise
+            non_lette.append(enti[raccogli.__name__])
+            tutte.extend(vecchie)
+            continue
         print(f"{raccogli.__name__}: {len(sedi)} sedi")
         if not sedi:
             raise RuntimeError(f"{raccogli.__name__}: zero sedi, fonte cambiata?")
@@ -332,6 +347,8 @@ def main():
         print(f"{len(non_localizzate)} sedi senza comune ISTAT riconosciuto (restano con i dati della fonte):")
         for n in non_localizzate:
             print("  -", n)
+    if non_lette:
+        print("DA LEGGERE A MANO, sedi non aggiornate:", ", ".join(non_lette))
     cambiate = controlla_calendari()
     if cambiate:
         print("CALENDARI CAMBIATI, ricontrollare sessioni.json:", ", ".join(cambiate))

@@ -989,8 +989,12 @@ def controlli_citta_enti(err, proprie):
             if any(v.get("lead") and " ".join(testo(v["lead"]).split())[:60] in t_sez for v in loc.values()) and not re.search(r"In breve, secondo la Prefettura [^:.,]{2,40}[.,]", t_sez):
                 err.append(f"{rel}: il testo della Prefettura è in pagina senza «In breve, secondo la Prefettura di ….»")
         r = proprie.get(f"citta/{sl}/index.html")
-        if sl in MIN_PROPRIE_CITTA and r is not None and r < MIN_PROPRIE_CITTA[sl]:
-            err.append(f"{rel}: {r} parole proprie, meno di {MIN_PROPRIE_CITTA[sl]} (il valore del 27/12/2026 può solo salire)")
+        # 28/12/2026: le parole proprie scendono anche per un cambio vero degli elenchi ufficiali (una sede in meno a Milano il
+        # 28/12). Il pavimento ferma i tagli di testo, non i dati: errore sotto il 90 % del valore del 27/12, avviso sotto il 100 %.
+        if sl in MIN_PROPRIE_CITTA and r is not None and r < 0.9 * MIN_PROPRIE_CITTA[sl]:
+            err.append(f"{rel}: {r} parole proprie, meno del 90 % di {MIN_PROPRIE_CITTA[sl]} (valore del 27/12/2026): testo tagliato?")
+        elif sl in MIN_PROPRIE_CITTA and r is not None and r < MIN_PROPRIE_CITTA[sl]:
+            print(f"  avviso: {rel}: {r} parole proprie, sotto le {MIN_PROPRIE_CITTA[sl]} del 27/12/2026 (controllare che siano i dati, non il testo)")
         controllate += 1
     return controllate
 
