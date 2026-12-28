@@ -7454,6 +7454,13 @@ def descrizione_big(a):
         return scegli([a["descrizione"].format(d=d)], LIMITE_DESCRIZIONE)
     e = prossimo_big(a, "uscita")
     r0 = next((r for r in a["uscite"] if e and r["id"] == e["regola"]), {})
+    # 28/12/2026: se la prossima uscita settimanale cade lo stesso giorno di un'altra regola (Cenacolo: il mercoledì prima della
+    # prima domenica), vale la regola settimanale, che si ripete ogni settimana.
+    _sett = [r for r in a["uscite"] if r["tipo"] == "settimanale"]
+    if e and _sett and r0.get("tipo") != "settimanale":
+        _nx = [x for x in uscite_future_big(a) if x["regola"] == _sett[0]["id"]]
+        if _nx and _nx[0]["data"] == e["data"]:
+            r0 = _sett[0]
     if e and r0.get("tipo") == "settimanale" and r0.get("indice"):  # 8/12/2026: la data della prossima uscita settimanale scade ogni settimana; la descrizione per Google dice la regola, la pagina aggiorna la data da sola
         regola = r0["indice"] if "ticket" in r0["indice"].lower() else "tickets released " + r0["indice"]
         cands = [f"{a['nome']}: {regola}, closures and free days, from the official website."]  # 9/12/2026: nessuna data nella descrizione
@@ -7475,6 +7482,13 @@ def pagina_big(a):
     cand_usc = [(x["data"], quando_big(x, a)) for x in uscite_future_big(a)]
     ant = [r for r in a["uscite"] if r["tipo"] == "anticipo"]
     r0 = next((r for r in a["uscite"] if e and r["id"] == e["regola"]), {})
+    # 28/12/2026: se la prossima uscita settimanale cade lo stesso giorno di un'altra regola (Cenacolo: il mercoledì prima della
+    # prima domenica), vale la regola settimanale, che si ripete ogni settimana.
+    _sett = [r for r in a["uscite"] if r["tipo"] == "settimanale"]
+    if e and _sett and r0.get("tipo") != "settimanale":
+        _nx = [x for x in uscite_future_big(a) if x["regola"] == _sett[0]["id"]]
+        if _nx and _nx[0]["data"] == e["data"]:
+            r0 = _sett[0]
     esito = (f'{ico("calendar")}<strong>{escape("Next " + r0["etichetta"].lower() if r0.get("etichetta") else "Next ticket release")}: '
              f'{prox_big(cand_usc, "")}{" (" + escape(a["ora_locale"]) + ")" if e["ora"] else ""}</strong>' if e else
              f'{ico("calendar")}<strong>{escape(ant[0]["breve"])}</strong>' if ant else
