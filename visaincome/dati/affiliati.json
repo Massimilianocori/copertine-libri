@@ -77,10 +77,157 @@
     "utm_source": "hellosafe-in",
     "link_verificato": "https://hellosafe.com/en/travel-insurance/app?ref=wzxn7mck-njwar3t3&utm_source=hellosafe-in&utm_medium=affiliate&utm_campaign=direct&utm_content=schengen&intent=schengenArea&countryResidence=IN",
     "link_breve": "https://atlas.hellosafe.com/r/njwar3t3",
-    "nota": "INTERRUTTORE dei riquadri HelloSafe Atlas (sezione Health insurance for visas, dal 7/11/2026): con 'attivo': false le pagine escono senza riquadro e senza alcun link a hellosafe.com (verifica.py lo controlla). Account approvato il 7/11/2026 (email di accettazione delle 17:58), codice partner wzxn7mck. Il link si costruisce in genera.py (url_hs): stessi ref e utm_source del link verificato, utm_campaign=vic-<sezione>, intent=schengenArea solo sulla pagina Schengen, countryResidence (codice ISO) solo quando la pagina sa dove vive il lettore. Riquadri: pagina /schengen-visa-insurance/ (un link per Paese di residenza), indice /visa-health-insurance/ e pagine Portogallo D7 e Portogallo studio (non Thailandia LTR: la checklist BOI esclude l'assicurazione di viaggio). MAI nelle pagine dell'esperimento /visa-refusal-rates/<paese>/ prima del verdetto del 28/12/2026.",
+    "nota": "INTERRUTTORE dei riquadri HelloSafe Atlas (sezione Health insurance for visas, dal 7/11/2026): con 'attivo': false le pagine escono senza riquadro e senza alcun link a hellosafe.com (verifica.py lo controlla). Account approvato il 7/11/2026 (email di accettazione delle 17:58), codice partner wzxn7mck. Il link si costruisce in genera.py (url_hs): stessi ref e utm_source del link verificato, utm_campaign=vic-<sezione>, intent=schengenArea solo sulla pagina Schengen, countryResidence (codice ISO) solo quando la pagina sa dove vive il lettore. Riquadri: pagina /schengen-visa-insurance/ (un link per Paese di residenza), indice /visa-health-insurance/ e pagine Portogallo D7 e Portogallo studio (non Thailandia LTR: la checklist BOI esclude l'assicurazione di viaggio). Pagine Paese dei rifiuti /visa-refusal-rates/<paese>/: l'esperimento delle citazioni è chiuso (5/12/2026) e il 28/12/2026 il proprietario ha approvato la prova di 2 settimane (chiave prova_rifiuti): riquadro solo sulle 20 pagine dell'elenco, le altre pagine Paese restano senza riquadro come confronto. Nessun link HelloSafe sulle altre pagine dei rifiuti.",
     "attivo_dal": "2026-11-07",
     "compenso": "fino al 50 % del premio, cookie 90 giorni (pagina del programma Atlas); il tasso vero si legge nel pannello",
-    "regole": "rel=\"sponsored noopener\", etichetta Affiliate, riga di trasparenza; nessuna promessa sul visto o sull'accettazione della polizza da parte del consolato. Per spegnere: 'attivo': false e rigenerare."
+    "regole": "rel=\"sponsored noopener\", etichetta Affiliate, riga di trasparenza; nessuna promessa sul visto o sull'accettazione della polizza da parte del consolato. Per spegnere: 'attivo': false e rigenerare.",
+    "prova_rifiuti": {
+      "attiva": true,
+      "nota": "Prova del 28/12/2026 (studio-business/ricerca-2026-11-26-sera-concorrenti.md, «2ª — HelloSafe sulle pagine dei rifiuti Schengen»; sì del proprietario il 28/12/2026). Riquadro HelloSafe (id aff-hsr-h, genera.py box_hs_rifiuti) SOLO sulle pagine di «pagine»; le altre pagine Paese dei rifiuti restano senza riquadro e fanno da confronto. Con 'attiva': false (o _hellosafe.attivo false) il riquadro esce e le pagine tornano come prima, lastmod compreso (il riquadro non entra nell'impronta del lastmod). Elenco scritto una volta: non si ricalcola a ogni generazione.",
+      "dal": "2026-12-29",
+      "al": "2027-01-11",
+      "polizze_entro": "2027-01-25",
+      "piano": {
+        "successo": "almeno 5 clic in 14 giorni (29/12/2026-11/1/2027, eventi GoatCounter) e almeno 1 polizza nel pannello HelloSafe Atlas entro 28 giorni (entro il 25/1/2027) -> riquadro su tutte le pagine Paese dei rifiuti TRANNE quelle dei Paesi di paesi_esclusi_sanzioni (e le pagine UK/Dubai e gli hub già esclusi)",
+        "stop": "meno di 2 clic in 14 giorni -> togliere il riquadro ('attiva': false e rigenerare)",
+        "in_mezzo": "da 2 a 4 clic, o 5 clic senza polizza al 25/1/2027: decide il proprietario (prolungare o togliere)",
+        "clic_minimi": 5,
+        "polizze_minime": 1,
+        "stop_sotto_clic": 2,
+        "posizione": "riquadro subito dopo la prima tabella (Schengen per Stato) e la sua fonte, prima della classifica «Easiest»: più in alto del vecchio riquadro SafetyWing (che stava sotto UK, Australia, Nuova Zelanda e Canada). Da tenere presente nel verdetto: un'estensione deve usare lo stesso posto"
+      },
+      "evento": "visaincomechecker.com/clic/aff-hellosafe-refusal-<slug> (data-goatcounter-click sul link; nel cruscotto GoatCounter rete-siti è un evento con quel percorso)",
+      "link": "url_hs('refusal', countryResidence, schengen=True): stessi ref e utm_source del link verificato, utm_medium=affiliate, utm_campaign=vic-refusal, utm_content=schengen, intent=schengenArea; countryResidence solo dove indicato",
+      "visite": {
+        "fonte": "GoatCounter rete-siti, API pubblica /api/v0/stats/hits (start 2026-11-30T00:00:00Z, end 2026-12-27T23:59:59Z, paginata con exclude_paths, client semplice); somma dei percorsi /visaincomechecker.com/visa-refusal-rates/<slug> e /visa-income-checker.netlify.app/visa-refusal-rates/<slug> (nel periodo nessuna visita sul vecchio indirizzo)",
+        "da": "2026-11-30",
+        "a": "2026-12-27",
+        "letto_il": "2026-12-28",
+        "regola": "le 20 pagine Paese con più visite, in indice, con lo script AdSense e almeno 200 parole proprie (cancelli di genera.py: nessuna esclusa), tolti i Paesi sotto sanzioni (iran, russia; esclusi anche gli altri Paesi sotto sanzioni generali, es. Cuba, Corea del Nord, Siria, Bielorussia, se fossero entrati); a pari visite (4 visite: 7 pagine per 6 posti) vince il Paese con più domande di visto Schengen nel 2025 (Commissione europea)",
+        "escluse": {
+          "united-kingdom": "5 visite: pagina «Schengen visa from the UK» con la sezione /schengen-visa-from-uk/ (riquadro SafetyWing); esclusa come le pagine UK/Dubai",
+          "united-arab-emirates": "3 visite: pagina «Schengen visa from Dubai» con la sezione /schengen-visa-from-dubai/; esclusa",
+          "australia-visas, canada-visas, new-zealand-visas, uk, multiple-entry-schengen-visa": "non sono pagine Paese per chi fa domanda di visto Schengen",
+          "iran, russia": "13 e 4 visite: tolte il 28/12/2026 su indicazione del coordinatore (sanzioni: un link di confronto di assicurazioni per chi vive lì non va bene e HelloSafe quasi certamente non può vendere lì); al loro posto iraq e ghana (4 visite, le seguenti per domande Schengen 2025). Pagine identiche a prima della prova",
+          "japan": "4 visite, a pari merito, meno domande nel 2025 (16.369) delle 6 scelte a 4 visite (Sudafrica 195.946, Stati Uniti 187.033, Ecuador 106.167, Giordania 73.264, Iraq 70.312, Ghana 63.725)",
+          "sanzioni": "nessun altro Paese sotto sanzioni generali (Cuba, Corea del Nord, Siria, Bielorussia) è entrato nell'elenco: Cuba ha 0 visite nel periodo, Bielorussia 1 (la sua pagina è tolta dal sito), Siria e Corea del Nord non hanno pagina"
+        }
+      },
+      "residenza": "countryResidence solo per India (IN): è il Paese del link generato dal pannello Atlas (link_verificato, aperto il 7/11/2026). Per gli altri 19 Paesi non abbiamo potuto verificare se HelloSafe vende ai residenti: il 28/12/2026 hellosafe.com e atlas.hellosafe.com rispondono 403 (Cloudflare, error code 1010) al client semplice; non aggirato. Il riquadro chiede al lettore di scegliere il Paese su HelloSafe e dice «if any».",
+      "pagine": [
+        {
+          "slug": "turkiye",
+          "visite": 22,
+          "countryResidence": null
+        },
+        {
+          "slug": "pakistan",
+          "visite": 20,
+          "countryResidence": null
+        },
+        {
+          "slug": "egypt",
+          "visite": 17,
+          "countryResidence": null
+        },
+        {
+          "slug": "morocco",
+          "visite": 16,
+          "countryResidence": null
+        },
+        {
+          "slug": "bangladesh",
+          "visite": 11,
+          "countryResidence": null
+        },
+        {
+          "slug": "china",
+          "visite": 10,
+          "countryResidence": null
+        },
+        {
+          "slug": "nigeria",
+          "visite": 9,
+          "countryResidence": null
+        },
+        {
+          "slug": "india",
+          "visite": 9,
+          "countryResidence": "IN"
+        },
+        {
+          "slug": "algeria",
+          "visite": 7,
+          "countryResidence": null
+        },
+        {
+          "slug": "saudi-arabia",
+          "visite": 6,
+          "countryResidence": null
+        },
+        {
+          "slug": "sri-lanka",
+          "visite": 6,
+          "countryResidence": null
+        },
+        {
+          "slug": "indonesia",
+          "visite": 6,
+          "countryResidence": null
+        },
+        {
+          "slug": "kazakhstan",
+          "visite": 5,
+          "countryResidence": null
+        },
+        {
+          "slug": "ethiopia",
+          "visite": 5,
+          "countryResidence": null
+        },
+        {
+          "slug": "south-africa",
+          "visite": 4,
+          "countryResidence": null
+        },
+        {
+          "slug": "united-states",
+          "visite": 4,
+          "countryResidence": null
+        },
+        {
+          "slug": "ecuador",
+          "visite": 4,
+          "countryResidence": null
+        },
+        {
+          "slug": "jordan",
+          "visite": 4,
+          "countryResidence": null
+        },
+        {
+          "slug": "iraq",
+          "visite": 4,
+          "countryResidence": null
+        },
+        {
+          "slug": "ghana",
+          "visite": 4,
+          "countryResidence": null
+        }
+      ],
+      "paesi_esclusi_sanzioni": [
+        "iran",
+        "russia",
+        "cuba",
+        "syria",
+        "north-korea",
+        "belarus",
+        "libya",
+        "lebanon"
+      ],
+      "paesi_esclusi_sanzioni_nota": "Slug delle pagine /visa-refusal-rates/<slug>/ di Paesi sotto sanzioni (28/12/2026, indicazione del coordinatore e della revisione): nessun link di confronto di assicurazioni per chi vive lì, né nella prova né nell'estensione. genera.py si ferma se uno è in «pagine»; verifica.py (controllo 51) legge lo stesso elenco."
+    }
   },
   "_safetywing_salute": {
     "url": "https://safetywing.com/nomad-insurance?referenceID=26614957&campaign=visa-health-insurance&utm_campaign=visa-health-insurance&utm_source=26614957&utm_medium=Ambassador",

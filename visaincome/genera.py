@@ -1352,6 +1352,9 @@ ADSENSE_IN_ATTESA = set(json.loads((RADICE / "dati" / "adsense_in_attesa.json").
 #   aff-i-h     italki sugli elenchi dei centri d'esame per città e Paese -> resta su indice e pagine dei livelli (preparazione al test).
 # Restano come sono: assicurazione sulle pagine dell'assicurazione e della domanda di visto Schengen (requisito ufficiale), AnchorLess,
 # Genki, HelloSafe. Per riaccendere una famiglia: togliere la sua riga da AFF_FUORI_TEMA. verifica.py, controllo 46, rifà il conto.
+# Eccezione del 28/12/2026 (prova HelloSafe, _hellosafe.prova_rifiuti): sulle 20 pagine Paese dei rifiuti della prova il riquadro aff-hsr-h resta
+# (non è in AFF_FUORI_TEMA) perché l'assicurazione medica è un requisito ufficiale della domanda di visto Schengen (Commissione europea,
+# URL_COMMISSIONE_DOMANDA, letta il 15/10/2026; art. 15 del Codice dei visti, dati/assicurazione.json): chi guarda i rifiuti sta per fare domanda.
 MIN_PAROLE_PROPRIE_AFF = 200
 MAX_QUOTA_PAGINE_AFF = 0.30
 AFF_FUORI_TEMA = {
@@ -1950,12 +1953,18 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(testo, encoding="utf-8")
     if indicizza:
-        IMPRONTE[percorso] = impronta_contenuto(testo)
-        # impronte della stessa pagina con i link verso le pagine tolte: se una è quella del registro, la data del lastmod non si muove
-        IMPRONTE_ALT[percorso] = {impronta_contenuto(con_link)}
+        if percorso in FUORI_IMPRONTA:   # 28/12/2026: riquadro della prova HelloSafe, non contenuto: l'impronta vede la pagina di prima
+            IMPRONTE[percorso] = impronta_contenuto(FUORI_IMPRONTA[percorso](testo))
+            IMPRONTE_ALT[percorso] = {impronta_contenuto(FUORI_IMPRONTA[percorso](con_link))}
+        else:
+            IMPRONTE[percorso] = impronta_contenuto(testo)
+            # impronte della stessa pagina con i link verso le pagine tolte: se una è quella del registro, la data del lastmod non si muove
+            IMPRONTE_ALT[percorso] = {impronta_contenuto(con_link)}
     pezzi = [x for x in (fmt or [])] + [x for x in (pezzi_fmt or [])]
     if pezzi:   # impronta della stessa pagina senza il formato: se è quella del registro, la data del lastmod non si muove
         senza = con_link
+        if percorso in FUORI_IMPRONTA:   # 28/12/2026: come sopra, il riquadro della prova HelloSafe non entra nelle impronte
+            senza = FUORI_IMPRONTA[percorso](senza)
         for pezzo in pezzi:
             if pezzo:
                 assert senza.count(pezzo) == 1, percorso
@@ -2886,9 +2895,12 @@ def privacy():
         cookie += ("\n<p>Affiliate links to SafetyWing (travel medical insurance) appear in the box marked “Affiliate” on the Schengen visa "
                    "from the UK and from Dubai pages" + (", on the travel insurance pages in Spanish and Portuguese" if URL_SW_EE else "") + (" and on the Study in Italy health insurance page" if URL_SW_IT else "") + (" and on the nomad pages of the health insurance for visas section" if URL_SW_SALUTE and not {"visa-health-insurance/portugal-d8-digital-nomad-visa/", "visa-health-insurance/thailand-dtv-visa/"} <= TOLTE else "") + ". Buying a policy does not change the decision on your visa.</p>")
     if cookie and HS_ATTIVO:
-        cookie += ("\n<p>Affiliate links to HelloSafe (comparison of travel and health insurance) appear in the box marked “Affiliate” on the Schengen visa insurance page "
-                   "and on some pages of the health insurance for visas section: our site sets no cookie for them, but if you click one you go to HelloSafe's website, "
-                   "which uses its own cookies under its own privacy policy and tells HelloSafe that you came from us. Buying a policy does not change the decision on your visa.</p>")
+        cookie += ("\n<p>Affiliate links to HelloSafe (comparison of travel and health insurance) appear in the box marked “Affiliate” on the Schengen visa insurance page"
+                   + (", on some pages of the health insurance for visas section and, during a test, on some Schengen visa refusal rate pages by country "
+                      "(we count clicks on those links with GoatCounter, in the same aggregate way as visits)" if PAGINE_PROVA_HS else " and on some pages of the health insurance for visas section") +
+                   ": our site sets no cookie for them, but if you click one you go to HelloSafe's website, "
+                   "which uses its own cookies under its own privacy policy and tells HelloSafe that you came from us. "
+                   + ("Buying a policy does not guarantee a visa: the consulate decides.</p>" if PAGINE_PROVA_HS else "Buying a policy does not change the decision on your visa.</p>"))
     if cookie and URL_ITALKI:
         cookie += ("\n<p>Affiliate links to italki (online English teachers) appear in the box marked “Affiliate” on the main UK visa English test page and on the pages for each level. "
                    "Lessons do not change your test result or the decision on your visa.</p>")
@@ -3652,6 +3664,13 @@ def pagina_rif_paese(p):
                    f'Fees in {"pounds" if R_["valuta"] == "GBP" else "dirhams"}, insurance and money to show for each country: '
                    f'<a href="{rel}{R_["sez"]}">Schengen visa {R_["da"]}, country by country</a>.</p>')
     trattata = slug in TRATTATE
+    box_ass, box_alto = box_assicurazione(rel), ""
+    if slug in PAGINE_PROVA_HS:
+        # 28/12/2026: prova HelloSafe (dati/affiliati.json, _hellosafe.prova_rifiuti). Il riquadro va subito dopo la tabella principale (box_alto);
+        # al vecchio posto non resta niente. L'impronta del lastmod vede la pagina di prima (testo_impronta_prova): riquadro tolto dall'alto,
+        # riquadro SafetyWing di prima al vecchio posto.
+        box_alto, box_ass = box_hs_rifiuti(slug, nome, rel) + "\n", ""
+        FUORI_IMPRONTA[f"{SEZ}{slug}/"] = lambda x, b=box_alto, sw=box_assicurazione(rel): testo_impronta_prova(x, b, sw)
     agg = riga_agg(f"European Commission, {A1}") if trattata else ""
     corpo = f"""<section class="hero">{h1_diviso(titolo_h1)}
 {agg}{lead_sr}<p class="lead">How many Schengen visa applications made in {escape(art(nome))} were not issued in {A1}, country by country and consulate by consulate, with the easiest and hardest countries for {escape(demonimo(p))}{', and how many UK ' + tipi_uk + ' visa applications by nationals of ' + escape(art(nome)) + ' were refused' if con_uk else ''}{(', with the latest figures for ' + ', '.join(dest[:-1]) + (' and ' if len(dest) > 1 else '') + dest[-1]) if dest else ''}. Official figures only.</p></section>
@@ -3672,7 +3691,7 @@ def pagina_rif_paese(p):
 <p class="small">Tap a column heading to sort. "Not issued" includes refusals and applications whose examination was discontinued. * Fewer than {SOGLIA_POCO} decisions: the rate can swing a lot.</p>
 {tab}
 {fonte_ue_p(A1, A0)}
-{clas}
+{box_alto}{clas}
 {sezione_mev(p, rel)}
 <h2>By consulate</h2>
 <p class="lead">Each Schengen country's consulates (or visa sections) in {escape(art(nome))}, by number of applications in {A1}. Where a country is represented by another, the applications appear under the country that decided them.</p>
@@ -3682,7 +3701,7 @@ def pagina_rif_paese(p):
 {au_html}
 {nz_html}
 {ca_html}
-{box_assicurazione(rel)}
+{box_ass}
 <h2>How to read these figures</h2>
 <ul class="testo">
 <li><strong>Where you apply, not your passport.</strong> The Schengen figures count applications made in {escape(art(nome))}, including residents of other nationalities, and leave out nationals of {escape(art(nome))} who applied elsewhere.</li>
@@ -15974,6 +15993,14 @@ def extra():
     if not RIENTRATE <= set(URLS) | set(SOTTILI):
         raise SystemExit(f"rimozione: pagine rientrate non in indice: {sorted(RIENTRATE - set(URLS))}")
     controllo_sottili_finale()
+    # 28/12/2026, prova HelloSafe: ogni pagina dell'elenco ha passato i cancelli (in indice, script, parole proprie) e ha il riquadro;
+    # se una non lo ha, la generazione si ferma: nell'elenco di dati/affiliati.json va la pagina seguente per visite.
+    for slug in PAGINE_PROVA_HS:
+        f = SITO / SEZ / slug / "index.html"
+        t = f.read_text(encoding="utf-8") if f.exists() else ""
+        if t.count('id="aff-hsr-h"') != 1 or f"{SEZ}{slug}/" not in URLS:
+            raise SystemExit(f"prova HelloSafe: {SEZ}{slug}/ non ha il riquadro (pagina tolta, fuori indice o sotto un cancello delle affiliazioni): "
+                             f"sostituirla in dati/affiliati.json (_hellosafe.prova_rifiuti) con la pagina seguente per visite")
 
 
 def copia_grafica():
@@ -17527,6 +17554,27 @@ COPERTURA_ASS = L_ASS["ue_15_3_minimo"]["valore"]
 # invece di 12 (le affiliazioni devono restare una parte minore della pagina). Restano i 3 Paesi con più visite al sito tra gli 11
 # (studio-business/dati-recupero/visite-visaincome.json: Pakistan 61, Türkiye 42, India 41); chi vive altrove usa «another country».
 RESIDENZE_HS = [("India", "IN"), ("Pakistan", "PK"), ("Türkiye", "TR")]
+# 28/12/2026: prova di 2 settimane (29/12/2026-11/1/2027) del riquadro HelloSafe su 20 pagine Paese dei rifiuti (/visa-refusal-rates/<slug>/),
+# elenco scritto una volta in dati/affiliati.json (_hellosafe.prova_rifiuti: pagine, visite GoatCounter, piano, soglie). Le altre pagine Paese
+# restano senza riquadro (confronto). slug -> codice ISO per countryResidence (None = il lettore sceglie il Paese su HelloSafe).
+# Il riquadro non entra nell'impronta del lastmod (FUORI_IMPRONTA): l'impronta vede il riquadro SafetyWing di prima, che il filtro V5 toglie
+# comunque (aff-r-h), quindi spegnere la prova riporta le pagine identiche a prima. verifica.py, controllo 51.
+PROVA_HS = _HS.get("prova_rifiuti", {})
+PAGINE_PROVA_HS = ({x["slug"]: x.get("countryResidence") for x in PROVA_HS.get("pagine", [])} if HS_ATTIVO and PROVA_HS.get("attiva") else {})
+DOMINIO_CLIC = _up.urlsplit(URL_SITO).netloc
+FUORI_IMPRONTA = {}   # percorso -> funzione: testo della pagina -> testo che l'impronta del lastmod vede (la pagina di prima)
+# Paesi sotto sanzioni: mai nella prova né nell'estensione a tutte le pagine (elenco nei dati, letto anche da verifica.py, controllo 51)
+SANZIONATI_HS = set(PROVA_HS.get("paesi_esclusi_sanzioni", []))
+if set(PAGINE_PROVA_HS) & SANZIONATI_HS:
+    raise SystemExit(f"prova HelloSafe: Paesi sotto sanzioni nell'elenco: {sorted(set(PAGINE_PROVA_HS) & SANZIONATI_HS)}")
+_DOVE_RIF = "\n<h2>How to read these figures</h2>"
+
+
+def testo_impronta_prova(testo, box, sw):
+    """La pagina Paese dei rifiuti come era prima della prova: senza il riquadro HelloSafe in alto e con il riquadro SafetyWing (che il filtro
+    V5 toglie dopo) al vecchio posto, subito prima di «How to read these figures». Ferma la generazione se i pezzi non ci sono una volta sola."""
+    assert testo.count(box) == 1 and testo.count("\n" + _DOVE_RIF) == 1, "prova HelloSafe: riquadro o vecchio posto non trovati"
+    return testo.replace(box, "", 1).replace("\n" + _DOVE_RIF, "\n" + sw + _DOVE_RIF, 1)
 
 # Traduzioni nostre dei frammenti non inglesi (la pagina mostra la traduzione e il testo ufficiale)
 TRAD_ASS = {
@@ -17613,6 +17661,30 @@ def box_hs_schengen():
             f'Check the cover, the dates and the certificate before you pay.</p>'
             f'<div class="griglia">{voci}</div>'
             f'<p class="small">{MON.RIGA_EN} Buying insurance does not guarantee a visa: the consulate decides, and we have not checked any policy against a consulate\'s requirements.</p></section>')
+
+
+def evento_hs_rifiuti(slug):
+    """Evento GoatCounter del link HelloSafe di una pagina della prova: <dominio>/clic/aff-hellosafe-refusal-<slug> (monetizzazione.py)."""
+    return MON.evento_clic(DOMINIO_CLIC, "hellosafe", f"refusal-{slug}")
+
+
+def box_hs_rifiuti(slug, nome, rel):
+    """Riquadro HelloSafe della prova sulle pagine Paese dei rifiuti (PAGINE_PROVA_HS): regola ufficiale (Commissione, art. 15), poi il link
+    con intent=schengenArea e, solo dove indicato nei dati, countryResidence; evento di clic distinto per pagina. Nessuna promessa."""
+    iso = PAGINE_PROVA_HS[slug]
+    req = (f'A Schengen visa application must include medical insurance covering emergency medical care, hospitalisation and repatriation '
+           f'(<a href="{URL_COMMISSIONE_DOMANDA}" rel="noopener">European Commission</a>, checked on {data_lunga(DATA_COMMISSIONE_DOMANDA)}).')
+    regola = (f' (full text on our <a href="{rel}{PERC_SCH_ASS}">Schengen visa insurance</a> page)' if viva(PERC_SCH_ASS) else "")
+    minimo = f' Article 15 of the Visa Code asks for at least €{COPERTURA_ASS:,} of cover, valid in all Schengen countries for your whole stay{regola}.'
+    paese = (f' The link opens it with {escape(art(nome))} as the country where you live; change it there if you live elsewhere.' if iso else
+             ' On HelloSafe, choose the country where you live: it shows the policies its insurers sell there, if any.')
+    return (f'<section class="card aff-r" aria-labelledby="aff-hsr-h"><div class="aff-r-t"><span class="ic">{ico("shield")}</span>'
+            f'<h2 id="aff-hsr-h">Travel medical insurance for a Schengen visa</h2><span class="aff-tag">Affiliate</span></div>'
+            f'<p>{req}{minimo}</p><p>HelloSafe is an online insurance comparison site.{paese} '
+            f'We have not checked any policy against a consulate\'s requirements.</p>'
+            f'<p class="aff-r-cta"><a class="btn" href="{escape(url_hs("refusal", iso, schengen=True))}" rel="sponsored noopener" target="_blank" '
+            f'data-goatcounter-click="{evento_hs_rifiuti(slug)}" data-goatcounter-title="HelloSafe refusal {slug}">Compare policies on HelloSafe{ico("arrow")}<span class="sr"> (opens in a new tab)</span></a></p>'
+            f'<p class="small">{MON.RIGA_EN} Buying insurance does not guarantee a visa: the consulate decides; check the consulate\'s minimum cover before you pay.</p></section>')
 
 
 def box_sw_ass(testo):

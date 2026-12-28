@@ -246,6 +246,13 @@ Esce con codice 1 se qualcosa non va.
     e dopo un «?» o un punto di fine frase nello stesso blocco (citazioni <q> e indirizzi esclusi), nessun blocco che finisce con
     «Details», «See», «Read», «More» da soli; c) negli indici, nessuna frase «own page», «page of its/their own», «the <Nome> page»
     se nessuna riga di tabella linka una pagina del sito.
+51. (28/12/2026) Prova HelloSafe sulle pagine Paese dei rifiuti (dati/affiliati.json, _hellosafe.prova_rifiuti, letto qui e non da
+    genera.py): 20 pagine diverse in ordine di visite, date 29/12/2026-11/1/2027 e soglie del piano; esattamente le pagine dell'elenco
+    hanno il riquadro aff-hsr-h (in indice, una volta, un solo link HelloSafe, dentro il riquadro) con ref e utm_source del link
+    verificato, utm_campaign vic-refusal, intent schengenArea, countryResidence solo se nei dati, rel="sponsored noopener", target
+    _blank, evento <dominio>/clic/aff-hellosafe-refusal-<slug> diverso per pagina, etichetta Affiliate, riga di trasparenza, frase sul
+    visto, frase della Commissione con link e data, nessuna promessa; nessun HelloSafe sulle altre pagine Paese; con _hellosafe.attivo
+    o prova_rifiuti.attiva a false nessuna pagina; il riquadro non entra nell'impronta del lastmod; privacy coerente.
 """
 import html
 import json
@@ -1000,10 +1007,22 @@ SOGLIA_AFF, TETTO_PAGINE_AFF = 200, 0.30
 AFF_SOLO_INDICE_E_LIVELLI = re.compile(r"uk-english-test/(?:[abc][12]-[a-z0-9-]+/)?")
 
 
+def prova_hs_v():
+    """28/12/2026: pagine della prova HelloSafe sulle pagine Paese dei rifiuti, lette qui da dati/affiliati.json (non da genera.py):
+    {"visa-refusal-rates/<slug>/": countryResidence o None}; vuoto se _hellosafe.attivo o prova_rifiuti.attiva sono spenti."""
+    hs = json.loads((SITO.parent / "dati" / "affiliati.json").read_text(encoding="utf-8")).get("_hellosafe", {})
+    pr = hs.get("prova_rifiuti", {})
+    if not (hs.get("attivo") and hs.get("ref") and pr.get("attiva")):
+        return {}
+    return {f"visa-refusal-rates/{x['slug']}/": x.get("countryResidence") for x in pr.get("pagine", [])}
+
+
 def aff_tolto(rel_p, id_box):
     """True se la pagina rel_p non deve avere il riquadro id_box (V5): fuori tema, o pagina sotto SOGLIA_AFF parole proprie."""
     if cancello_indipendente()[1].get(rel_p, 0) < SOGLIA_AFF:
         return True
+    if id_box == "aff-hsr-h":                          # 28/12/2026: HelloSafe sui rifiuti solo nelle pagine della prova (controllo 51)
+        return rel_p not in prova_hs_v()
     if id_box in ("aff-r-h", "aff-d-h", "aff-m-h"):   # SafetyWing su rifiuti, DTV e Messico: l'assicurazione non è l'argomento (o non è richiesta)
         return True
     if id_box == "aff-wise-h":                         # Wise: non sulle statistiche «Who moved where»
@@ -1042,7 +1061,7 @@ def controlla_affiliazioni_v5():
                 errori.append(f"46: {p}: riquadro {i or 'senza id'} fuori tema o su una pagina con meno di {SOGLIA_AFF} parole proprie")
     if not 30 <= len(con) <= TETTO_PAGINE_AFF * pagine:
         errori.append(f"46: {len(con)} pagine con affiliazioni su {pagine} in indice (attese tra 30 e il {TETTO_PAGINE_AFF:.0%})")
-    if any(p.startswith(("visa-refusal-rates/", "moved-to/", "australian-citizenship-ceremony-wait-times/")) for p in con):
+    if any(p.startswith(("visa-refusal-rates/", "moved-to/", "australian-citizenship-ceremony-wait-times/")) and p not in prova_hs_v() for p in con):
         errori.append("46: affiliazioni su pagine di statistiche (rifiuti, trasferimenti, cerimonie)")
     priv = (SITO / "privacy.html").read_text(encoding="utf-8")
     if "on the visa refusal" in priv or "Who moved where and" in priv or "Mexico residency pages. Buying" in priv:
@@ -6012,6 +6031,7 @@ def controlla_ass(online=True):
     vietate = ("guarantee your visa", "guaranteed visa", "will be accepted", "accepted by every", "approved by the consulate", "embassy-approved",
                "visa-approved", "get your visa", "100% accepted")
     ammesse = {G.SEZ_ASS, G.PERC_SCH_ASS} | {G.perc_ass(v) for v in G.PAG_ASS if v["box"] == "hs"}
+    prova = set(prova_hs_v())   # 28/12/2026: pagine Paese dei rifiuti della prova HelloSafe (controllo 51 per link, evento e testo)
     iso_ok = {iso for _, iso in G.RESIDENZE_HS}
     n_link = 0
     for f in SITO.rglob("*.html"):
@@ -6019,14 +6039,14 @@ def controlla_ass(online=True):
         rel_p = "" if rel_p == "./" else rel_p
         t = f.read_text(encoding="utf-8")
         parti = f.relative_to(SITO).parts
-        if parti[0] == "visa-refusal-rates" and len(parti) == 3 and ("hellosafe" in t.lower() or "schengen-visa-insurance/" in t or G.SEZ_ASS in t):
-            errori.append(f"32: pagina dell'esperimento {rel_p} con HelloSafe o link alla sezione (deve restare identica fino al 28/12)")
+        if parti[0] == "visa-refusal-rates" and len(parti) == 3 and rel_p not in prova and ("hellosafe" in t.lower() or "schengen-visa-insurance/" in t or G.SEZ_ASS in t):
+            errori.append(f"32: pagina Paese dei rifiuti {rel_p} fuori dalla prova HelloSafe con HelloSafe o link alla sezione")
         if "hellosafe.com" not in t:
             continue
         if not acceso:
             errori.append(f"32: HelloSafe spento ma {rel_p} contiene hellosafe.com")
             continue
-        if rel_p not in ammesse:
+        if rel_p not in ammesse | prova:
             errori.append(f"32: link HelloSafe in una pagina non prevista: {rel_p}")
         if "safetywing.com/nomad-insurance?" in t:
             errori.append(f"32: {rel_p}: due riquadri assicurativi (HelloSafe e SafetyWing) nella stessa pagina")
@@ -6045,6 +6065,8 @@ def controlla_ass(online=True):
                 errori.append(f"32: {rel_p}: link HelloSafe senza ref=wzxn7mck, utm_medium o utm_campaign vic-: {url}")
             if not re.search(r'rel="sponsored noopener"', tag):
                 errori.append(f"32: {rel_p}: link HelloSafe senza rel=\"sponsored noopener\"")
+            if rel_p in prova:   # parametri della prova: controllo 51
+                continue
             if "countryResidence" in qs and (rel_p != G.PERC_SCH_ASS or qs["countryResidence"] not in iso_ok):
                 errori.append(f"32: {rel_p}: countryResidence dove la pagina non sa il Paese del lettore ({qs['countryResidence']})")
             if ("intent" in qs) != (rel_p == G.PERC_SCH_ASS):
@@ -8185,6 +8207,128 @@ def controlla_sottili():
     return errori, len(SOTTILI_V), minimo
 
 
+# ---------------------------------------------------------------- 51. prova HelloSafe sulle pagine Paese dei rifiuti (28/12/2026)
+_RE_BOX_HSR = re.compile(r'<section class="card aff-r" aria-labelledby="aff-hsr-h">.*?</section>', re.S)
+
+
+def controlla_prova_hs():
+    """51. Elenco e piano in dati/affiliati.json (_hellosafe.prova_rifiuti) coerenti; ESATTAMENTE le pagine dell'elenco hanno il riquadro,
+    una volta, in indice, con un solo link HelloSafe dentro il riquadro: parametri giusti (ref e utm_source del link verificato,
+    utm_medium affiliate, utm_campaign vic-refusal, utm_content schengen, intent schengenArea, countryResidence = dati), rel="sponsored
+    noopener", target _blank con testo per lo schermo, evento GoatCounter <dominio>/clic/aff-hellosafe-refusal-<slug> (uno per pagina,
+    tutti diversi), riga di trasparenza, frase sul visto, frase e link della Commissione con la data, nessuna promessa; nessun HelloSafe
+    e nessun riquadro sulle altre pagine Paese dei rifiuti; con l'interruttore spento nessuna pagina. Il riquadro non entra nell'impronta
+    del lastmod: la pagina con il riquadro di prima al suo posto ha l'impronta del registro."""
+    import urllib.parse as up
+    errori = []
+    hs = json.loads((SITO.parent / "dati" / "affiliati.json").read_text(encoding="utf-8")).get("_hellosafe", {})
+    pr = hs.get("prova_rifiuti", {})
+    attese = prova_hs_v()
+    reg = json.loads((SITO.parent / "dati" / "lastmod.json").read_text(encoding="utf-8"))["pagine"]
+    sitemap = sitemap_completa()
+    # dati: 20 pagine diverse, in ordine di visite, piano di 14 giorni con le soglie dello studio
+    pag = pr.get("pagine", [])
+    slug = [x.get("slug") for x in pag]
+    if pr:
+        if len(pag) != 20 or len(set(slug)) != 20 or [x["visite"] for x in pag] != sorted((x["visite"] for x in pag), reverse=True):
+            errori.append("51: l'elenco della prova non ha 20 pagine diverse in ordine di visite")
+        piano = pr.get("piano", {})
+        if (pr.get("dal"), pr.get("al"), pr.get("polizze_entro")) != ("2026-12-29", "2027-01-11", "2027-01-25") or \
+                (piano.get("clic_minimi"), piano.get("polizze_minime"), piano.get("stop_sotto_clic")) != (5, 1, 2):
+            errori.append("51: date o soglie della prova diverse dal piano (29/12-11/1, 5 clic, 1 polizza entro il 25/1, stop sotto 2 clic)")
+        sanz = set(pr.get("paesi_esclusi_sanzioni", []))   # elenco nei dati, lo stesso che legge genera.py
+        if not {"iran", "russia", "libya", "lebanon"} <= sanz:
+            errori.append("51: elenco dei Paesi sotto sanzioni (paesi_esclusi_sanzioni) mancante o senza iran, russia, libya, lebanon")
+        if "paesi_esclusi_sanzioni" not in piano.get("successo", ""):
+            errori.append("51: il piano non dice che l'estensione esclude i Paesi sotto sanzioni")
+        for x in pag:
+            iso = x.get("countryResidence")
+            if iso is not None and not re.fullmatch(r"[A-Z]{2}", iso):
+                errori.append(f"51: {x.get('slug')}: countryResidence non è un codice ISO di 2 lettere ({iso})")
+            if x.get("slug") in ("united-kingdom", "united-arab-emirates", "uk", "australia-visas", "canada-visas", "new-zealand-visas", "multiple-entry-schengen-visa"):
+                errori.append(f"51: {x.get('slug')}: non è una pagina Paese ammessa nella prova")
+            if x.get("slug") in sanz:   # 28/12/2026: niente confronto di assicurazioni per chi vive in un Paese sotto sanzioni
+                errori.append(f"51: {x.get('slug')}: Paese sotto sanzioni nell'elenco della prova")
+        if "MAI nelle pagine dell'esperimento" in hs.get("nota", ""):
+            errori.append("51: la nota di _hellosafe vieta ancora le pagine dell'esperimento")
+    dominio = up.urlsplit(G.URL_SITO).netloc
+    vietate = ("guarantee your visa", "guaranteed visa", "will be accepted", "accepted by every", "approved by the consulate", "embassy-approved",
+               "visa-approved", "get your visa", "100% accepted", "accepted by all")
+    eventi, con_box = set(), set()
+    for f in sorted((SITO / "visa-refusal-rates").glob("*/index.html")):
+        p = f.relative_to(SITO).as_posix()[:-len("index.html")]
+        t = f.read_text(encoding="utf-8")
+        box = _RE_BOX_HSR.findall(t)
+        if p not in attese:
+            if box or "hellosafe" in t.lower():
+                errori.append(f"51: {p}: HelloSafe su una pagina dei rifiuti fuori dalla prova")
+            continue
+        if len(box) != 1:
+            errori.append(f"51: {p}: {len(box)} riquadri della prova (atteso 1)")
+            continue
+        con_box.add(p)
+        b = box[0]
+        if f"<loc>{G.URL_SITO}/{p}</loc>" not in sitemap or 'content="noindex' in t or G.MON.SEGNO_SENZA_ADSENSE in t:
+            errori.append(f"51: {p}: pagina della prova fuori indice, fuori sitemap o sotto il cancello della pubblicità")
+        if t.count("hellosafe.com") != 1 or "hellosafe.com" not in b or "safetywing" in t.lower():
+            errori.append(f"51: {p}: link HelloSafe fuori dal riquadro, più di uno, o SafetyWing nella stessa pagina")
+        a = re.search(r'<a [^>]*href="(https://hellosafe\.com[^"]*)"[^>]*>(.*?)</a>', b, re.S)
+        if not a:
+            errori.append(f"51: {p}: nessun link HelloSafe nel riquadro")
+            continue
+        tag = a.group(0)[:a.group(0).index(">") + 1]
+        u = up.urlsplit(html.unescape(a.group(1)))
+        qs = up.parse_qsl(u.query)
+        atteso = [("ref", hs["ref"]), ("utm_source", hs["utm_source"]), ("utm_medium", "affiliate"), ("utm_campaign", "vic-refusal"),
+                  ("utm_content", "schengen"), ("intent", "schengenArea")] + ([("countryResidence", attese[p])] if attese[p] else [])
+        verificato = dict(up.parse_qsl(up.urlsplit(hs["link_verificato"]).query))
+        if (u.scheme, u.netloc, u.path) != ("https", "hellosafe.com", up.urlsplit(hs["url_base"]).path) or qs != atteso or \
+                (hs["ref"], hs["utm_source"]) != (verificato["ref"], verificato["utm_source"]) or u.fragment:
+            errori.append(f"51: {p}: parametri del link diversi da quelli attesi: {qs}")
+        if not re.search(r'\brel="sponsored noopener"', tag) or 'target="_blank"' not in tag or "(opens in a new tab)" not in a.group(2):
+            errori.append(f"51: {p}: link senza rel=\"sponsored noopener\", target _blank o testo per lo schermo")
+        ev = re.findall(r'data-goatcounter-click="([^"]*)"', tag)
+        ev_atteso = f"{dominio}/clic/aff-hellosafe-refusal-{p.split('/')[1]}"
+        if ev != [ev_atteso] or b.count("data-goatcounter-click=") != 1 or f'data-goatcounter-title="HelloSafe refusal {p.split("/")[1]}"' not in tag:
+            errori.append(f"51: {p}: evento di clic {ev} diverso da {ev_atteso} o data-goatcounter-title mancante")
+        eventi.update(ev)
+        if "gc.zgo.at/count.js" not in t:
+            errori.append(f"51: {p}: la pagina non carica il contatore GoatCounter")
+        testo = html.unescape(re.sub(r"<[^>]+>", " ", b))
+        testo = re.sub(r"\s+", " ", testo)
+        if '<span class="aff-tag">Affiliate</span>' not in b or G.MON.RIGA_EN not in testo or "Buying insurance does not guarantee a visa: the consulate decides" not in testo \
+                or "minimum cover before you pay" not in testo or "have not checked any policy" not in testo:
+            errori.append(f"51: {p}: etichetta, riga di trasparenza, frase sul visto o avvertenza sulla copertura mancante")
+        if f'href="{G.URL_COMMISSIONE_DOMANDA}" rel="noopener">European Commission</a>, checked on {G.data_lunga(G.DATA_COMMISSIONE_DOMANDA)}' not in b:
+            errori.append(f"51: {p}: frase della Commissione senza il link o la data")
+        basso = testo.lower()
+        for x in vietate:
+            if x in basso:
+                errori.append(f"51: {p}: promessa vietata ({x})")
+        if (attese[p] is not None) != ("as the country where you live" in testo) or (attese[p] is None) != ("if any" in testo):
+            errori.append(f"51: {p}: frase sul Paese di residenza non coerente con countryResidence")
+        if "change the decision on your visa" in testo:   # revisione del 28/12: falso, l'assicurazione è obbligatoria (art. 32(1)(a)(vi))
+            errori.append(f"51: {p}: il riquadro dice che l'assicurazione non cambia la decisione")
+        # posto: subito dopo la prima tabella e la sua fonte, prima della classifica; niente al vecchio posto
+        dopo_tab = re.search(r'</table></div>\n<p class="fonte">.*?</p>\n<section class="card aff-r" aria-labelledby="aff-hsr-h">', t, re.S)
+        if not dopo_tab or t.index('aria-labelledby="aff-hsr-h"') > t.index('<h2 id="easiest">' if '<h2 id="easiest">' in t else "<h2>By consulate</h2>"):
+            errori.append(f"51: {p}: riquadro non subito dopo la prima tabella")
+        # il riquadro non sposta il lastmod: la pagina di prima = senza il riquadro in alto, con il riquadro SafetyWing (poi tolto dal filtro V5)
+        # al vecchio posto, prima di «How to read these figures» (ricostruzione scritta qui)
+        dove = "\n\n<h2>How to read these figures</h2>"
+        prima = t.replace(b + "\n", "", 1).replace(dove, "\n" + G.box_assicurazione("../../") + dove[1:], 1) if t.count(dove) == 1 else ""
+        if reg.get(p, [None, None])[1] != G.impronta_contenuto(prima):
+            errori.append(f"51: {p}: il riquadro entra nell'impronta del lastmod")
+    if con_box != set(attese):
+        errori.append(f"51: pagine con il riquadro diverse dall'elenco (mancano: {sorted(set(attese) - con_box)[:5]})")
+    if len(eventi) != len(con_box):
+        errori.append("51: eventi di clic non tutti diversi")
+    priv = (SITO / "privacy.html").read_text(encoding="utf-8")
+    if bool(attese) != ("Schengen visa refusal rate pages by country" in priv):
+        errori.append("51: la privacy non dice (o dice ancora) che HelloSafe è su alcune pagine dei rifiuti")
+    return errori, len(con_box), len(eventi), bool(attese)
+
+
 # ---------------------------------------------------------------- 50. frasi e sezioni monche (26/12/2026)
 _BLOCCHI_50 = r"p|li|td|th|dd|dt|h[1-6]|div|section|tr|table|ul|ol|dl|caption|figcaption|blockquote|br|hr|form|label|select|option|summary|details|nav|header|footer|main"
 _PAROLE_SOLE_50 = ("Details", "See", "Read", "More", "Full page")
@@ -8466,7 +8610,7 @@ def main():
     e32, n32, r32 = controlla_ass(online="--offline" not in sys.argv)
     print(f"32. Health insurance for visas e Schengen visa insurance: {n32} pagine, impronta e fonti, valori = frammenti, pagine per visto solo con domanda salvata, "
           f"titoli, sitemap, FAQ, citazioni = frammenti, riga Health insurance nei programmi, HelloSafe (interruttore, ref, rel, trasparenza, nessuna promessa, "
-          f"pagine ammesse), nessun riquadro doppio, pagine A/B intatte: {len(e32)} errori")
+          f"pagine ammesse), nessun riquadro doppio, nessun HelloSafe sulle pagine Paese dei rifiuti fuori dalla prova (controllo 51): {len(e32)} errori")
     for x in r32:
         print("    ·", x)
     e33, n33 = controlla_meta_nuove()
@@ -8544,7 +8688,7 @@ def main():
           + f": {len(e45)} errori")
     e46, c46 = controlla_affiliazioni_v5()
     print(f"46. Affiliazioni solo dove il prodotto serve la pagina (5/12/2026, studio AdSense V5): riquadri su {c46['pagine']} pagine in indice su "
-          f"{c46['in_indice']} ({c46['pagine'] / c46['in_indice']:.0%}, tetto {TETTO_PAGINE_AFF:.0%}), nessuno sotto {SOGLIA_AFF} parole proprie, nessuno su rifiuti, "
+          f"{c46['in_indice']} ({c46['pagine'] / c46['in_indice']:.0%}, tetto {TETTO_PAGINE_AFF:.0%}), nessuno sotto {SOGLIA_AFF} parole proprie, nessuno su rifiuti (tranne le pagine della prova HelloSafe, controllo 51), "
           f"trasferimenti, cerimonie, elenchi dei centri d'esame, SafetyWing di DTV e Messico; per riquadro: "
           + ", ".join(f"{k} {v}" for k, v in sorted(c46['per_id'].items())) + f": {len(e46)} errori")
     e47, u47, p47 = controlla_2027(online="--offline" not in sys.argv)
@@ -8563,7 +8707,11 @@ def main():
     e50, n50, s50 = controlla_frasi_monche()
     print(f"50. Frasi e sezioni monche (26/12/2026): {n50} pagine, {s50} sezioni h2/h3 lette; nessuna sezione con solo titolo o titolo + lead, "
           f"nessun pezzo di frase dopo un link tolto, nessuna «own page» negli indici senza righe con link: {len(e50)} errori")
-    tutti = errori + e50 + e49 + e48 + e47 + e44 + e45 + e46 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
+    e51, n51, ev51, acc51 = controlla_prova_hs()
+    print(f"51. Prova HelloSafe sulle pagine Paese dei rifiuti (28/12/2026): {'accesa' if acc51 else 'spenta'}, {n51} pagine con il riquadro "
+          f"(elenco di dati/affiliati.json), {ev51} eventi di clic diversi; link, rel, trasparenza, Commissione, nessuna promessa, nessun HelloSafe "
+          f"sulle altre pagine Paese, riquadro fuori dall'impronta del lastmod: {len(e51)} errori")
+    tutti = errori + e51 + e50 + e49 + e48 + e47 + e44 + e45 + e46 +e2 + e3 + e4 + e5 + e6 + e7 + e8 + e9 + e10 + e11 + e12 + e13 + e14 + e15 + e16 + e17 + e18 + e19 + e20 + e21 + e22 + e23 + e24 + e25 + e26 + e27 + e28 + e29 + e30 + e31 + e32 + e33 + e34 + e35 + e36 + e37 + e38 + e39 + e40 + e41 + e42 + e43
     if AVVISI:  # fonti che rispondono non-200 o con una pagina anti-robot (controllo 28): non sono errori
         per_punto = {}
         for k, _ in AVVISI:
