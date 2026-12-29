@@ -21,41 +21,17 @@
    "frase": "ccnl commercio quadro",
    "volume": 480
   },
-  "terziario-commercio/3-livello/": {
-   "titolo": "CCNL commercio 3° livello: stipendio minimo e paga oraria 2026",
-   "h1": "CCNL commercio 3° livello",
-   "frase": "ccnl commercio 3 livello",
-   "volume": 1600
-  },
-  "terziario-commercio/4-livello/": {
-   "titolo": "CCNL commercio 4° livello: stipendio minimo e paga oraria 2026",
-   "h1": "CCNL commercio 4° livello",
-   "frase": "ccnl commercio 4 livello",
-   "volume": 2400
-  },
   "terziario-commercio/5-livello/": {
    "titolo": "CCNL commercio 5° livello: stipendio minimo e paga oraria 2026",
    "h1": "CCNL commercio 5° livello",
    "frase": "ccnl commercio 5 livello",
    "volume": 4400
   },
-  "terziario-commercio/7-livello/": {
-   "titolo": "CCNL commercio 7° livello: stipendio minimo e paga oraria 2026",
-   "h1": "CCNL commercio 7° livello",
-   "frase": null,
-   "volume": 0
-  },
   "metalmeccanici-industria/": {
    "titolo": "CCNL metalmeccanici 2026: livelli e tabelle retributive",
    "h1": "Livelli e tabelle retributive dei metalmeccanici 2026",
    "frase": "livelli metalmeccanici",
    "volume": 18100
-  },
-  "metalmeccanici-industria/livello-d1/": {
-   "titolo": "Livello D1 metalmeccanico: stipendio minimo e paga oraria 2026",
-   "h1": "Livello D1 metalmeccanico",
-   "frase": "livello d1 metalmeccanico",
-   "volume": 1000
   },
   "metalmeccanici-industria/livello-c2/": {
    "titolo": "Livello C2 metalmeccanico: stipendio minimo e paga oraria 2026",
@@ -75,71 +51,11 @@
    "frase": "ccnl multiservizi 1 livello",
    "volume": 170
   },
-  "multiservizi-pulizie/2-livello/": {
-   "titolo": "CCNL multiservizi 2° livello: paga oraria e minimo 2026",
-   "h1": "CCNL multiservizi 2° livello",
-   "frase": "ccnl multiservizi 2 livello",
-   "volume": 170
-  },
-  "multiservizi-pulizie/3-livello/": {
-   "titolo": "CCNL multiservizi 3° livello: paga oraria e minimo 2026",
-   "h1": "CCNL multiservizi 3° livello",
-   "frase": "ccnl multiservizi 3 livello",
-   "volume": 110
-  },
-  "multiservizi-pulizie/4-livello/": {
-   "titolo": "CCNL multiservizi 4° livello: paga oraria e minimo 2026",
-   "h1": "CCNL multiservizi 4° livello",
-   "frase": null,
-   "volume": 0
-  },
-  "multiservizi-pulizie/5-livello/": {
-   "titolo": "CCNL multiservizi 5° livello: paga oraria e minimo 2026",
-   "h1": "CCNL multiservizi 5° livello",
-   "frase": null,
-   "volume": 0
-  },
-  "multiservizi-pulizie/6-livello/": {
-   "titolo": "CCNL multiservizi 6° livello: paga oraria e minimo 2026",
-   "h1": "CCNL multiservizi 6° livello",
-   "frase": null,
-   "volume": 0
-  },
-  "multiservizi-pulizie/7-livello/": {
-   "titolo": "CCNL multiservizi 7° livello: paga oraria e minimo 2026",
-   "h1": "CCNL multiservizi 7° livello",
-   "frase": null,
-   "volume": 0
-  },
-  "multiservizi-pulizie/quadro/": {
-   "titolo": "CCNL multiservizi quadro: paga oraria e minimo 2026",
-   "h1": "CCNL multiservizi quadro",
-   "frase": null,
-   "volume": 0
-  },
   "logistica-trasporto-merci/": {
    "titolo": "CCNL logistica e trasporti 2026: livelli, minimi e paga oraria",
    "h1": "CCNL logistica e trasporti 2026",
    "frase": "ccnl logistica e trasporti",
    "volume": 4400
-  },
-  "logistica-trasporto-merci/2-livello/": {
-   "titolo": "2° livello CCNL logistica: paga oraria e minimo 2026",
-   "h1": "2° livello CCNL logistica",
-   "frase": null,
-   "volume": 0
-  },
-  "logistica-trasporto-merci/3-livello/": {
-   "titolo": "3° livello CCNL logistica: paga oraria e minimo 2026",
-   "h1": "3° livello CCNL logistica",
-   "frase": null,
-   "volume": 0
-  },
-  "logistica-trasporto-merci/4-livello/": {
-   "titolo": "4° livello CCNL logistica: paga oraria e minimo 2026",
-   "h1": "4° livello CCNL logistica",
-   "frase": null,
-   "volume": 0
   },
   "logistica-trasporto-merci/5-livello/": {
    "titolo": "5° livello CCNL logistica: paga oraria e minimo 2026",
@@ -147,39 +63,9 @@
    "frase": null,
    "volume": 0
   },
-  "logistica-trasporto-merci/6-livello/": {
-   "titolo": "6° livello CCNL logistica: paga oraria e minimo 2026",
-   "h1": "6° livello CCNL logistica",
-   "frase": null,
-   "volume": 0
-  },
-  "logistica-trasporto-merci/livello-c3/": {
-   "titolo": "Livello C3 (viaggiante) CCNL logistica: paga oraria e minimo 2026",
-   "h1": "Livello C3 (viaggiante) CCNL logistica",
-   "frase": null,
-   "volume": 0
-  },
-  "logistica-trasporto-merci/livello-a3/": {
-   "titolo": "Livello A3 (viaggiante) CCNL logistica: paga oraria e minimo 2026",
-   "h1": "Livello A3 (viaggiante) CCNL logistica",
-   "frase": null,
-   "volume": 0
-  },
-  "logistica-trasporto-merci/livello-h1/": {
-   "titolo": "Livello H1 CCNL logistica: paga oraria e minimo 2026",
-   "h1": "Livello H1 CCNL logistica",
-   "frase": null,
-   "volume": 0
-  },
   "logistica-trasporto-merci/livello-g1/": {
    "titolo": "Livello G1 CCNL logistica: paga oraria e minimo 2026",
    "h1": "Livello G1 CCNL logistica",
-   "frase": null,
-   "volume": 0
-  },
-  "logistica-trasporto-merci/livello-i/": {
-   "titolo": "Livello I CCNL logistica: paga oraria e minimo 2026",
-   "h1": "Livello I CCNL logistica",
    "frase": null,
    "volume": 0
   },

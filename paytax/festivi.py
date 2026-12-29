@@ -390,7 +390,7 @@ PAGINE = {
         "sub": "Queensland dates worked out from the rules in the Holidays Act 1983, including the Christmas Eve part-day from 6pm, and what an employer owes for each.",
         "risposta": ("<p>Under the Holidays Act 1983 Queensland has <strong>{conta:2026} full-day public holidays in 2026 and {conta:2027} in 2027</strong>, plus a part-day on Christmas Eve from 6pm. "
                      "Christmas 2026: {d:2026-12-24} from 6pm to midnight, {d:2026-12-25}, {d:2026-12-26} and an additional {d:2026-12-28}; then {d:2027-01-01}.[[ph_qld]] "
-                     "The Queensland Government's own list refused our checking server, so these dates are our calculation from the Act and do not include show holidays or any day the Minister has moved.</p>"),
+                     "The Queensland Government's own list could not be verified by us, so these dates are our calculation from the Act and do not include show holidays or any day the Minister has moved.</p>"),
         "sezioni": [
             ("how", "Where these Queensland dates come from", [
                 "The official list at qld.gov.au answered our server with an error on the day we checked, and we do not go around a refusal. The law behind the list is readable, though, and it is precise. "
@@ -486,7 +486,7 @@ PAGINE = {
         "sub": "Tasmanian dates worked out from the rules in the Statutory Holidays Act 2000, the regional holidays area by area, and what an employer owes for each.",
         "risposta": ("<p>Under the Statutory Holidays Act 2000 Tasmania has <strong>{conta:2026} statewide public holidays in 2026 and {conta:2027} in 2027</strong>, plus regional days for shows, the Hobart regatta and Recreation Day. "
                      "For Christmas 2026 the holidays are {d:2026-12-25} and {d:2026-12-28}: the Act moves Boxing Day to the Monday, so {n:2026-12-26} is not a public holiday. New Year's Day is {d:2027-01-01}.[[ph_tas]] "
-                     "WorkSafe Tasmania's own list refused our checking server; these dates are our calculation from the Act.</p>"),
+                     "WorkSafe Tasmania's own list could not be verified by us; these dates are our calculation from the Act.</p>"),
         "sezioni": [
             ("how", "Where these Tasmanian dates come from", [
                 "The government list of Tasmanian holidays answered our server with a refusal, and we do not go around one. The Act itself is open on the Tasmanian legislation site and reads like a calendar. "
@@ -535,7 +535,7 @@ PAGINE = {
         "descrizione": "ACT public holidays 2026 and 2027 from the ACT Government open data file: Canberra Day, Reconciliation Day, Christmas observed days, and public holiday pay.",
         "sub": "Dates from the ACT Government's open data file, the rows we could not use and why, and what an employer in Canberra owes for the day.",
         "risposta": ("<p>The ACT Government data file gives {d:2026-12-25} and {d:2026-12-26} as the Christmas 2026 public holidays and {d:2027-01-01} as New Year's Day. "
-                     "It lists no weekday in place of the Saturday, and the ACT Government page that would settle it refused our checking server, so <strong>whether {x:2026-12-28} is a public holiday in the ACT is not checked by us</strong>. "
+                     "It lists no weekday in place of the Saturday, and the ACT Government page that would settle it could not be verified by us, so <strong>whether {x:2026-12-28} is a public holiday in the ACT is not checked by us</strong>. "
                      "For 2027 the file gives {conta:2027} public holidays that we could date, including Canberra Day on {d:2027-03-08} and Reconciliation Day on {d:2027-05-31}.[[ph_act]]</p>"),
         "sezioni": [
             ("file", "What the ACT data file contains, and three rows we left out", [
@@ -577,7 +577,7 @@ PAGINE = {
         "descrizione": "SA public holidays 2026 and 2027: the South Australian sources refused our checks, so this page links the official list and sets out the federal pay rules.",
         "sub": "We could not read South Australia's official list, so this page prints no SA dates. It links the official source and sets out the federal rules that apply whatever the dates are.",
         "risposta": ("<p><strong>South Australian dates: not checked by us.</strong> SafeWork SA publishes the state's public holidays, and its site, like sa.gov.au and the South Australian legislation site, "
-                     "answered our checking server with a refusal on the day we tried. We do not go around a refusal and we do not copy dates from other websites, so there is no South Australian table here.[[ph_sa]] "
+                     "could not be verified by us on the day we tried. We do not go around a refusal and we do not copy dates from other websites, so there is no South Australian table here.[[ph_sa]] "
                      "What does not depend on the state list is the pay rule, which comes from the Fair Work Act and is set out below.[[ph_fwa]]</p>"),
         "sezioni": [
             ("federal-days", "The days the Fair Work Act names for every state", [
@@ -613,7 +613,7 @@ PAGINE = {
         "h1": "NT public holidays 2026 and 2027: where to find the dates, and the pay rules",
         "descrizione": "NT public holidays 2026 and 2027: the Northern Territory sources refused our checks, so this page links the official list and explains public holiday pay.",
         "sub": "We could not read the Northern Territory's official list, so this page prints no NT dates. It links the official source and explains what an employer owes once the dates are known.",
-        "risposta": ("<p><strong>Northern Territory dates: not checked by us.</strong> The Territory Government's public holidays page answered our checking server with a refusal, and the Territory legislation site showed a maintenance notice "
+        "risposta": ("<p><strong>Northern Territory dates: not checked by us.</strong> The Territory Government's public holidays page could not be verified by us, and the Territory legislation site showed a maintenance notice "
                      "in place of the Public Holidays Act. We print no Northern Territory date, because none of them reached us from an official source.[[ph_nt]] "
                      "The pay rules below come from the Fair Work Act, which we did read, and they apply in Darwin and Alice Springs as elsewhere.[[ph_fwa]]</p>"),
         "sezioni": [

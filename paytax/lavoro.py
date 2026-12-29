@@ -297,7 +297,7 @@ REDUNDANCY = {
             "Redundancy pay is rarely the only item in a final pay. Untaken annual leave is paid out, in some awards with <a href=\"/annual-leave-loading/\">annual leave loading</a>; long service leave may be due under <a href=\"/long-service-leave/\">the state rules</a>; "
             "and a casual, who gets neither notice nor redundancy pay under the Act, has been paid a <a href=\"/casual-loading/\">casual loading</a> on each hour instead."]),
         ("tax", "Tax on a redundancy payment", [
-            "How a redundancy payment is taxed is set by the ATO; we could not read its page, because the ATO website refuses our checking server, so we print no tax-free amount, cap or rate here.[[fw_ato_redundancy]] "
+            "How a redundancy payment is taxed is set by the ATO; we could not verify its page, so we print no tax-free amount, cap or rate here.[[fw_ato_redundancy]] "
             "Take the figures for the current income year from <a href=\"{ato_url}\" rel=\"noopener\">the address we have for the ATO page, which we could not open</a>, or from a registered tax agent.",
             "The amounts in the table and the calculator on this page are gross, before any tax is withheld. Whether a termination payment counts as wages for state payroll tax is a separate question, decided by each state's payroll tax law, and this page does not cover it."]),
     ],
@@ -400,7 +400,7 @@ CASUAL = {
         ("award-free", "Casuals with no award and no agreement", [
             "Some jobs are covered by no modern award and no enterprise agreement. For them the Act hands the question to the Fair Work Commission's yearly national minimum wage order, which <q>must set the casual loading for award/agreement free employees</q> "
             "and <q>must require employers to pay, to award/agreement free employees who are casual employees, a casual loading that at least equals the casual loading for award/agreement free employees (as applied to the employees’ base rates of pay).</q>[[fw_act_wages]]",
-            "The order is published by the Fair Work Commission, whose website refuses our checking server, so we do not print the figure it sets.[[fw_fwc]] An employer of an award-free casual should take it from the current order. "
+            "The order is published by the Fair Work Commission, whose website could not be verified by us, so we do not print the figure it sets.[[fw_fwc]] An employer of an award-free casual should take it from the current order. "
             "The base rate it is added to is on our <a href=\"/minimum-wage/\">national minimum wage</a> page, which also explains where we read that rate."]),
         ("definition", "Who is a casual employee: section 15A", [
             "Whether the loading is owed starts with whether the person is a casual at all. The Act's general rule has two limbs: <q>An employee is a casual employee of an employer only if: (a) the employment relationship is characterised by an absence of a firm advance commitment to continuing and indefinite work; and "

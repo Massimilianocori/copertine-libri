@@ -180,7 +180,7 @@ MINIMA = {
             "(i) junior employees; (ii) employees to whom training arrangements apply; (iii) employees with a disability</q>.[[mw_act]]",
             "Business.gov.au describes the same groups for employers under awards: <q>Some employees have special minimum wages in an award, like juniors (people under 21 years old) or apprentices and trainees</q>, and "
             "<q>Employees with reduced capacity for work because of a disability may receive a percentage of a full wage.</q>[[mw_bga_pay]]",
-            "We print none of the special rates. They are set in the order and in each award, the government page we read gives no amounts for them, and the order is published on a website that refuses our checking server.[[fw_fwc]] "
+            "We print none of the special rates. They are set in the order and in each award, the government page we read gives no amounts for them, and the order is published on a website that could not be verified by us.[[fw_fwc]] "
             "An employer of a junior, an apprentice or a trainee has to take the rate from the award that covers the job, or from the order if there is no award."]),
         ("casual", "Casual loading on the minimum wage", [
             "A casual employee with no award and no agreement is owed the national minimum wage plus a loading. The order <q>must set the casual loading for award/agreement free employees</q>, it has to be <q>expressed as a percentage</q>, "
@@ -198,7 +198,7 @@ MINIMA = {
             "For payroll, the practical date is the first full pay period on or after 1 July each year. Award minimum wages can be varied in the same review, so it is the week to re-check every pay table, not only the national minimum wage."]),
         ("read", "What we read, and what we could not", [
             "The two dollar figures on this page were read on {letto} on two pages of business.gov.au, which is run by the Australian Government.[[mw_bga_news,mw_bga_pay]] The rules were read in the Fair Work Act 2009 on the Federal Register of Legislation.[[mw_act]]",
-            "The national minimum wage order itself is published by the Fair Work Commission, and the pay guides by the Fair Work Ombudsman. The Commission's website answers our checking server with a refusal and the Ombudsman's main website closes the connection, "
+            "The national minimum wage order itself is published by the Fair Work Commission, and the pay guides by the Fair Work Ombudsman. Neither the Commission's website nor the Ombudsman's main website could be verified by us, "
             "so neither was read and neither is quoted.[[fw_fwc,fw_fwo]] We do not work around such blocks. That is why this page has no junior, apprentice or trainee rate and no casual loading percentage from the order.",
             "The same hourly figure sets the daily amount of the government's <a href=\"/parental-leave-pay/\">Parental Leave Pay</a>. Super is paid on top of wages at the rate on our <a href=\"/super-guarantee-rate/\">super guarantee rate</a> page, "
             "by the deadlines on the <a href=\"/payday-super/\">Payday Super</a> page."]),
@@ -234,7 +234,7 @@ PARENTALE = {
             "Two tests decide whether a parent qualifies, and the government applies them, not the employer. The Act summarises the income test: <q>the person’s income for a particular income year must not be more than either the individual PPL income limit "
             "(which is $150,000 until 30 June 2021 and then indexed) or the family PPL income limit (which is $350,000 until 30 June 2024 and then indexed). If the person has a partner, their partner’s income is also counted towards the family PPL income limit.</q>[[plp_act]]",
             "Those two amounts are starting points, not today's limits. Both <q>are to be indexed under this Subdivision on 1 July each year</q>, and we could not read the indexed figures for the current year: the Services Australia website, where business.gov.au sends employers for this payment, "
-            "closes the connection to our checking server.[[plp_act,plp_sa]] We therefore print only the starting amounts in the Act, {lim_ind} and {lim_fam}, and no current limit.",
+            "could not be verified by us.[[plp_act,plp_sa]] We therefore print only the starting amounts in the Act, {lim_ind} and {lim_fam}, and no current limit.",
             "The work test looks back before the birth. The parent needs a qualifying period <q>of 295 consecutive days</q> and, within it, <q>at least 330 hours of qualifying work</q>.[[plp_act]] "
             "The Act has separate rules for premature births, pregnancy complications and special circumstances, which we do not set out here.",
             "There is also a residency test, and the parent has to be caring for the child. An employer is not asked to check any of this: its part begins only when it is given notice of an employer determination."]),
@@ -270,7 +270,7 @@ PARENTALE = {
             "For the business, the change on 1 July 2026 is about time away, not cost. In the words of business.gov.au, <q>While the payments are government-funded, employers will need to manage longer periods of employee leave.</q>[[mw_bga_news]]"]),
         ("read", "What we read, and what we could not", [
             "The days, the tests and the employer duties on this page were read on {letto} in the Paid Parental Leave Act 2010 on the Federal Register of Legislation.[[plp_act]] The hourly figure and the weeks were read the same day on business.gov.au.[[mw_bga_pay,mw_bga_news]]",
-            "Services Australia, where business.gov.au sends employers for this payment, and the Department of Social Services, which administers the Act, both close the connection to our checking server, so their pages were not read and are not quoted.[[plp_sa,plp_dss]] "
+            "Services Australia, where business.gov.au sends employers for this payment, and the Department of Social Services, which administers the Act, could not be verified by us, so their pages were not read and are not quoted.[[plp_sa,plp_dss]] "
             "The national minimum wage order is on the website of the Fair Work Commission, which refuses our server as well.[[fw_fwc]] We do not work around such blocks. "
             "That is why this page has no current income limit, no published daily amount and no claim steps: for those, go to Services Australia."]),
     ],

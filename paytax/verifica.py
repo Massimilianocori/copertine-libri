@@ -82,6 +82,10 @@ def pagine():
     return sorted(SITO.rglob("*.html"))
 
 
+# 29/12/2026: pagine noindex,follow ammesse (festività senza date: elenco ufficiale non letto), fuori dalla sitemap e dai menu
+NOINDEX_AMMESSE = {f"public-holidays/{s}/" for s in G.PH.ORDINE if G.PH.STATI[s].get("non_letta")}
+
+
 def percorso_di(f):
     rel = f.relative_to(SITO).as_posix()
     return rel[:-len("index.html")] if rel.endswith("index.html") else rel
@@ -993,7 +997,8 @@ def controlla_paga():
                 errore(f"{dove}: manca «{pezzo}» (cifra dei dati, fonte o collegamento)")
         if "General information, not legal or workplace advice" not in html_ or "General information, not tax advice" in html_:
             errore(f"{dove}: avviso della pagina mancante, o avviso del payroll tax presente")
-        if f"read on {G.pg_letto()}" not in testo(html_) or "not readable from our checking server" not in html_:
+        # 29/12/2026: la riga delle fonti non lette è ora «Not verified by us: see the official page.» (spiegazione in /how-we-check/)
+        if f"read on {G.pg_letto()}" not in testo(html_) or "Not verified by us: see the official page." not in html_:
             errore(f"{dove}: manca la data di lettura della fonte o la riga delle fonti non leggibili")
         i, j = html_.find('class="ad-slot"'), html_.find('id="calculator"')
         if j < 0 or (0 <= i < j):
@@ -1403,8 +1408,17 @@ def controlla_struttura():
             canonici.add(m.group(1))
             if m.group(1) != f"{G.URL_SITO}/{p}":
                 errore(f"{nome}: canonical {m.group(1)} diverso dall'indirizzo")
+        elif p in NOINDEX_AMMESSE:
+            # 29/12/2026 (revisione indipendente): pagine festività senza date (elenco ufficiale non letto): noindex,follow, fuori dalla sitemap
+            if '<meta name="robots" content="noindex, follow">' not in t or "adsbygoogle" in t:
+                errore(f"{nome}: deve essere noindex,follow e senza AdSense")
         elif f.name != "404.html":
             errore(f"{nome}: né canonical né 404")
+        if f.name != "404.html" and p not in NOINDEX_AMMESSE:
+            for blocco in re.findall(r'<nav class="menu".*?</nav>|<details class="nav-m">.*?</details>|<footer>.*?</footer>', t, re.S):
+                for href in re.findall(r'href="/([^"#?]*)"', blocco):
+                    if href in NOINDEX_AMMESSE:
+                        errore(f"{nome}: il menu o il piè di pagina porta a /{href} (pagina noindex)")
         tit = re.search(r"<title>(.*?)</title>", t)
         if not tit or len(unescape(tit.group(1))) > 65:
             errore(f"{nome}: titolo assente o oltre 65 caratteri ({unescape(tit.group(1)) if tit else ''})")
@@ -1453,7 +1467,7 @@ def controlla_struttura():
         errore(f"sitemap ≠ pagine con canonical: in più {sorted(sm - canonici)[:5]}, mancano {sorted(canonici - sm)[:5]}")
     attese = ["", "calculator/"] + [f"{s}/" for s in motore.ORDINE] + ["interstate-wages/", "grouping/", "regional-rates/", "thresholds-history/", "due-dates/",
                                                                        "what-changed-2026-27/", "payday-super/", "over-the-threshold/", "about/", "how-we-check/", "privacy/"]
-    attese += ["public-holidays/"] + [f"public-holidays/{s}/" for s in G.PH.ORDINE]  # 13/12/2026
+    attese += ["public-holidays/"] + [f"public-holidays/{s}/" for s in G.PH.ORDINE if f"public-holidays/{s}/" not in NOINDEX_AMMESSE]  # 13/12/2026
     attese += list(G.FW.PERCORSI)  # 13/12/2026: redundancy pay, annual leave loading, casual loading
     attese += list(G.PG.PERCORSI)  # 14/12/2026: minimum wage, Parental Leave Pay
     for p in attese:
@@ -1528,7 +1542,7 @@ def controlla_monetizzazione():
             errore(f"cancello pubblicità: {nome} misura {n}, nel registro {registro.get(nome)}")
         if ha and (n < G.MIN_PAROLE_PROPRIE_ADSENSE or "noindex" in h_ or nome in ("privacy/index.html", "contact/index.html", "404.html")):
             errore(f"cancello pubblicità: {nome} ha lo script AdSense con {n} parole proprie (o è privacy, contact, 404, noindex)")
-        if tag and not ha and n >= G.MIN_PAROLE_PROPRIE_ADSENSE and nome not in ("privacy/index.html", "contact/index.html", "404.html"):
+        if tag and not ha and n >= G.MIN_PAROLE_PROPRIE_ADSENSE and nome not in ("privacy/index.html", "contact/index.html", "404.html") and "noindex" not in h_:
             errore(f"cancello pubblicità: {nome} è senza script con {n} parole proprie")
     if re.search(r"network of|our other sites", (SITO / "index.html").read_text(encoding="utf-8").split("<footer>")[-1], re.I):
         errore("piè di pagina: blocco della rete di siti")
@@ -1656,6 +1670,148 @@ def browser():
         errore("browser: " + (r.stderr.strip() or r.stdout.strip())[-2500:])
 
 
+def controlla_scadenze():
+    """29/12/2026: calendario dei prossimi ritorni mensili in /due-dates/, rifatto qui da zero (non con le funzioni di genera.py).
+    Ogni cella: data ufficiale (QLD; NSW dove la frase del calendario è ritrovata nell'ultima lettura) oppure la regola del 7 del mese dopo
+    (NT: il 21) spostata al primo giorno lavorativo, con le festività di giornata intera di public_holidays.json; SA e NT senza elenco: solo
+    sabato e domenica, segnati ‡. Nessuna cella passata senza la scritta «passed»; la prima riga ha almeno una scadenza da oggi in poi."""
+    html_ = (SITO / "due-dates" / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'<h2 id="next">.*?</table>', html_, re.S)
+    if not m:
+        errore("due-dates: manca il calendario dei prossimi ritorni")
+        return
+    if "prossime" in (RADICE / "genera.py").read_text(encoding="utf-8").split("def scadenze():")[1].split("def ")[0]:
+        errore("due-dates: tabella scritta a mano ancora nel codice")
+    ph = json.loads((RADICE / "dati" / "public_holidays.json").read_text(encoding="utf-8"))
+    fonti = json.loads((RADICE / "dati" / "fonti.json").read_text(encoding="utf-8"))["fonti"]
+    mesi_en = {mm: i + 1 for i, mm in enumerate(G.MESI)}
+    uff = {"qld": {}, "nsw": {}}
+    for frase, ok in fonti["qld_due"]["trovate"].items():
+        x = re.match(r"^(\d+) (\w+) (\d{4}) (\w+) (\d{4})( monthly periodic)?$", frase)
+        if ok and x:
+            uff["qld"][(int(x.group(5)), mesi_en[x.group(4)])] = date(int(x.group(3)), mesi_en[x.group(2)], int(x.group(1)))
+    for frase, ok in fonti["nsw_keydates"]["trovate"].items():
+        x = re.match(r"^(\w+) monthly return (\d+) (\w+) (\d{4})$", frase)
+        if ok and x:
+            mm, d_ = mesi_en[x.group(1)], date(int(x.group(4)), mesi_en[x.group(3)], int(x.group(2)))
+            uff["nsw"][(d_.year if mm < d_.month else d_.year - 1, mm)] = d_
+    oggi = G.OGGI
+    righe = re.findall(r'<tr><th scope="row">(\w+) (\d{4})</th>(.*?)</tr>', m.group(0), re.S)
+    if len(righe) != 6:
+        errore(f"due-dates: {len(righe)} mesi nel calendario, attesi 6")
+    n = 0
+    for i, (mese, anno, celle) in enumerate(righe):
+        am = (int(anno), mesi_en[mese])
+        tds = re.findall(r'<td data-l="(\w+)" data-scadenza="([\d-]+)">(.*?)</td>', celle, re.S)
+        if [x[0] for x in tds] != [G.J[s_]["breve"] for s_ in motore.ORDINE]:
+            errore(f"due-dates: {mese} {anno}: Stati mancanti o in altro ordine")
+            continue
+        if i == 0 and not any(date.fromisoformat(x[1]) >= oggi for x in tds):
+            errore(f"due-dates: la prima riga ({mese} {anno}) ha solo scadenze passate")
+        for s_, (_, iso, cella) in zip(motore.ORDINE, tds):
+            n += 1
+            d_ = date.fromisoformat(iso)
+            if s_ in uff and am in uff[s_]:
+                attesa, segno = uff[s_][am], None
+            else:
+                giorno = 21 if s_ == "nt" else 7
+                a2, m2 = (am[0] + 1, 1) if am[1] == 12 else (am[0], am[1] + 1)
+                attesa = date(a2, m2, giorno)
+                lista = None if ph["stati"][s_].get("non_letta") else {r["data"] for r in ph["righe"] if r["stato"] == s_ and r["ambito"] in ("statewide", "additional", "substitute")}
+                while attesa.weekday() >= 5 or (lista and attesa.isoformat() in lista):
+                    attesa = date.fromordinal(attesa.toordinal() + 1)
+                segno = "‡" if lista is None else "*"
+            if d_ != attesa:
+                errore(f"due-dates: {s_.upper()} {mese} {anno}: {iso} nella pagina, {attesa} rifatta qui")
+            if segno and f'<span class="etich">{segno}</span>' not in cella:
+                errore(f"due-dates: {s_.upper()} {mese} {anno}: data calcolata da noi senza il segno {segno}")
+            if not segno and ('<span class="etich">' in cella or 'class="ref"' not in cella):
+                errore(f"due-dates: {s_.upper()} {mese} {anno}: data del calendario ufficiale senza il rimando alla fonte")
+            if (d_ < oggi) != ("passed" in cella):
+                errore(f"due-dates: {s_.upper()} {mese} {anno}: data passata senza «passed» (o il contrario)")
+            gg = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][d_.weekday()]
+            if f"{gg} {d_.day} {G.MESI[d_.month - 1]} {d_.year}" not in unescape(re.sub(r"<[^>]+>", "", cella)):
+                errore(f"due-dates: {s_.upper()} {mese} {anno}: giorno della settimana o data scritti male")
+    # la regola, applicata ai mesi del calendario QLD, dà le date stampate tranne dicembre (14 gennaio): controllo della regola stessa
+    for (a_, m_), d_ in uff["qld"].items():
+        a2, m2 = (a_ + 1, 1) if m_ == 12 else (a_, m_ + 1)
+        r_ = date(a2, m2, 7)
+        lista = {r["data"] for r in ph["righe"] if r["stato"] == "qld" and r["ambito"] in ("statewide", "additional", "substitute")}
+        while r_.weekday() >= 5 or r_.isoformat() in lista:
+            r_ = date.fromordinal(r_.toordinal() + 1)
+        if r_ != d_ and m_ != 12:
+            errore(f"due-dates: la regola dà {r_} per il ritorno QLD {m_}/{a_}, il calendario ufficiale {d_}")
+    print(f"Due dates: {len(righe)} mesi, {n} scadenze rifatte da zero (calendario QLD/NSW o regola + festività), regola confermata sul calendario QLD")
+
+
+def _impronta_verifica(t):
+    """Impronta del contenuto rifatta qui, senza usare genera.impronta_pagina: titolo, descrizione, JSON-LD e testo visibile del <main>,
+    senza il riquadro «Next public holiday», la frase «counted from <data>» e le impronte dei file in /assets/."""
+    import hashlib
+    t = re.sub(r'<div class="esempio" data-prossima="[^"]*"[^>]*>.*?</div>', "", t, flags=re.S)
+    t = re.sub(r"[Cc]ounted from \d{1,2} [A-Z][a-z]+ \d{4}", "counted from {data}", t)
+    t = re.sub(r"\b([Cc]hecked|[Rr]ead)( on)? \d{1,2} [A-Z][a-z]+ \d{4}", r"\1 {data}", t)  # date di controllo delle fonti, come PagaCCNL
+    t = re.sub(r"(/assets/[a-z]+)\.[0-9a-f]{10}\.", r"\1.", t)
+    ti = re.search(r"<title>(.*?)</title>", t, re.S)
+    de = re.search(r'<meta name="description" content="(.*?)">', t, re.S)
+    mn = re.search(r'<main id="main">(.*?)</main>', t, re.S)
+    pezzi = [ti.group(1) if ti else "", de.group(1) if de else ""] + re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S)
+    pezzi.append(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", mn.group(1) if mn else "")))
+    return hashlib.sha256("\n".join(pezzi).encode("utf-8")).hexdigest()[:20]
+
+
+def controlla_lastmod():
+    """29/12/2026 (revisione indipendente): il lastmod segue il contenuto, come PagaCCNL. Registro dati/lastmod.json = sitemap =
+    impronta rifatta qui; e, confrontando con l'ultima versione salvata nel repository (git show, sola lettura): una pagina con il
+    testo cambiato deve avere un lastmod più recente di quello che aveva, una pagina con il testo uguale deve tenere il suo."""
+    sm = (SITO / "sitemap.xml").read_text(encoding="utf-8")
+    voci = dict(re.findall(r"<url><loc>https://payrolltaxbystate\.com/([^<]*)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod></url>", sm))
+    if sm.count("<url>") != len(voci):
+        errore("sitemap: una voce senza lastmod")
+    oggi = G.OGGI.isoformat()
+    for u, d_ in voci.items():
+        if not "2026-11-01" <= d_ <= oggi:
+            errore(f"sitemap: /{u} ha una data impossibile ({d_})")
+        if d_ < max(G.CONTROLLO.isoformat(), G.MODIFICATE_IL.get(u, "")):
+            errore(f"sitemap: /{u} ha lastmod {d_}, prima della data minima di MODIFICATE_IL")
+        t = (SITO / u / "index.html").read_text(encoding="utf-8")
+        if _impronta_verifica(t) != _impronta_verifica(re.sub(r"checked (on )?\d{1,2} [A-Z][a-z]+ \d{4}", r"checked \g<1>3 March 2031", t)):
+            errore(f"/{u}: le date di lettura delle fonti entrano nell'impronta del lastmod")
+    f = G.DATI / "lastmod.json"
+    if not f.exists():
+        errore("manca dati/lastmod.json")
+        return
+    reg = json.loads(f.read_text(encoding="utf-8"))["pagine"]
+    if set(reg) != set(voci):
+        errore(f"lastmod.json: pagine diverse dalla sitemap ({sorted(set(reg) ^ set(voci))[:5]})")
+    for u, (d_, imp) in reg.items():
+        if voci.get(u) != d_:
+            errore(f"/{u}: lastmod {voci.get(u)} nella sitemap, {d_} nel registro")
+        if (SITO / u / "index.html").exists() and _impronta_verifica((SITO / u / "index.html").read_text(encoding="utf-8")) != imp:
+            errore(f"/{u}: l'impronta del registro non è quella della pagina (rigenerare)")
+    # confronto con l'ultima versione salvata (sola lettura)
+    radice = RADICE.parent
+    r = subprocess.run(["git", "-C", str(radice), "show", "HEAD:paytax/sito/sitemap.xml"], capture_output=True, text=True)
+    if r.returncode != 0:
+        AVVISI.append("lastmod: ultima versione salvata non leggibile con git, confronto saltato")
+        return
+    prima = dict(re.findall(r"<loc>https://payrolltaxbystate\.com/([^<]*)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", r.stdout))
+    cambiate = 0
+    for u, d_ in voci.items():
+        if u not in prima:
+            continue
+        h_ = subprocess.run(["git", "-C", str(radice), "show", f"HEAD:paytax/sito/{u}index.html"], capture_output=True, text=True)
+        if h_.returncode != 0:
+            continue
+        diversa = _impronta_verifica(h_.stdout) != _impronta_verifica((SITO / u / "index.html").read_text(encoding="utf-8"))
+        cambiate += diversa
+        if diversa and d_ <= prima[u]:
+            errore(f"/{u}: testo cambiato rispetto all'ultima versione salvata ma lastmod fermo a {d_}")
+        if not diversa and d_ != prima[u] and d_ != max(prima[u], G.MODIFICATE_IL.get(u, "")):
+            errore(f"/{u}: testo uguale all'ultima versione salvata ma lastmod spostato da {prima[u]} a {d_}")
+    print(f"Lastmod: {len(voci)} pagine, registro = sitemap = impronta ricalcolata; {cambiate} con il testo cambiato dall'ultima versione salvata, tutte con data nuova")
+
+
 def main():
     rete = "--rete" in sys.argv
     controlla_fonti(rete)
@@ -1670,6 +1826,8 @@ def main():
     controlla_lavoro()
     controlla_paga()
     controlla_struttura()
+    controlla_scadenze()
+    controlla_lastmod()
     controlla_monetizzazione()
     controlla_contatti()
     controlla_parole()

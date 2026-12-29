@@ -404,7 +404,7 @@ INDICE = {
             "Long service leave is an employment entitlement. Payroll tax and super are separate obligations: see the <a href=\"/calculator/\">payroll tax calculator</a>, the page on <a href=\"/payday-super/\">Payday Super</a>, "
             "and ask the revenue office of your state how leave payments count in taxable wages."]),
     ],
-    "non_letti": ("On {data} the official long service leave pages and legislation websites of South Australia, the Australian Capital Territory and the Northern Territory refused our checking server. "
+    "non_letti": ("On {data} the official long service leave pages and legislation websites of South Australia, the Australian Capital Territory and the Northern Territory could not be verified by us. "
                   "We do not go round such blocks, and we do not copy figures from other websites. So this page prints no number for these three: read the official source."),
 }
 # link ufficiali mostrati per gli Stati non letti (nessuna cifra)

@@ -70,6 +70,17 @@ function calcola(P,salari,giorni,giorniAnno,rv,rq){
 }
 
 (function(){
+  // 29/12/2026: /due-dates/: le scadenze già passate oggi (data del browser) si segnano «passed» anche tra una costruzione e l'altra;
+  // senza JS resta lo stato del giorno della costruzione
+  var d0=new Date(),oggi=d0.getFullYear()+'-'+('0'+(d0.getMonth()+1)).slice(-2)+'-'+('0'+d0.getDate()).slice(-2);
+  document.querySelectorAll('td[data-scadenza]').forEach(function(td){
+    if(td.getAttribute('data-scadenza')>=oggi||td.querySelector('s'))return;
+    var t=td.firstChild;if(!t||t.nodeType!==3)return;
+    var s=document.createElement('s');s.textContent=t.nodeValue.replace(/\s+$/,'');td.replaceChild(s,t);
+    var m=document.createElement('span');m.className='small';m.textContent='passed';
+    td.insertBefore(document.createTextNode(' '),s.nextSibling);td.insertBefore(m,s.nextSibling.nextSibling);
+    if(t.nodeValue.match(/\s$/))td.insertBefore(document.createTextNode(' '),m.nextSibling);
+  });
   var b=document.querySelector('[data-tema]');
   if(b)b.addEventListener('click',function(){var r=document.documentElement,c=r.getAttribute('data-theme');
     if(!c)c=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';

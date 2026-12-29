@@ -34,7 +34,7 @@
       "minimo_mensile_lordo": "1856.68"
     }
   ],
-  "riga_annuncio": "Retribuzione iniziale: 1.816,68 € lordi al mese per 14 mensilità (25.433,52 € lordi l'anno), tempo pieno (40 ore settimanali). Inquadramento: 4° livello, CCNL Terziario, distribuzione e servizi (Confcommercio), codice CNEL H011. Importo: minimo del contratto in vigore dal 1° novembre 2026. Fonte: testo unico del CCNL del 3 febbraio 2026 depositato al CNEL e tabelle dei minimi di Filcams CGIL; cifre controllate il 12 novembre 2026.",
+  "riga_annuncio": "Retribuzione iniziale: 1.816,68 € lordi al mese per 14 mensilità (25.433,52 € lordi l'anno), tempo pieno (40 ore settimanali). Inquadramento: 4° livello, CCNL Terziario, distribuzione e servizi (Confcommercio), codice CNEL H011. Importo: minimo del contratto in vigore dal 1° novembre 2026. Fonte: testo unico del CCNL del 3 febbraio 2026 depositato al CNEL e tabelle dei minimi di Filcams CGIL; cifre controllate il 10 dicembre 2026.",
   "fonti": [
     {
       "titolo": "Testo unico del CCNL Terziario, distribuzione e servizi del 3 febbraio 2026 (deposito CNEL 246574)",
@@ -51,5 +51,5 @@
       "sha256": "5acece90ffcf29c62f935abd1538eeb79cec6a5b33c48a133d86f910057a17db"
     }
   ],
-  "controllato_il": "2026-11-12"
+  "controllato_il": "2026-12-10"
 }

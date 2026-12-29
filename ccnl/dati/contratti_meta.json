@@ -1,6 +1,6 @@
 {
  "_nota": "Scritto a mano dai testi ufficiali. Ogni regola (divisore, mensilità, orario) ha la fonte e la frase esatta: verifica.py controlla che la frase sia nel testo della fonte (dati/fonti.json, campo cerca). Le citazioni delle declaratorie sono controllate allo stesso modo sul testo estratto. Le cifre NON stanno qui: vengono da raccolta/estrai.py (dati/contratti.json).",
- "controllato_il": "2026-11-12",
+ "controllato_il": "2026-12-10",
  "contratti": {
   "domestico": {
    "slug": "lavoro-domestico",

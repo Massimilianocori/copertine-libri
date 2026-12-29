@@ -2,216 +2,132 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-20",
-"1a50c12f58597b64100d"
+"2026-12-29",
+"fa30a74b3862802ce655"
 ],
 "annuncio-di-lavoro/": [
-"2026-12-05",
-"dc87ff78954cad8c7f0e"
+"2026-12-29",
+"495b58a6fc94c8f47bd9"
 ],
 "annuncio-di-lavoro/cosa-scrivere/": [
 "2026-11-27",
 "ed1bc4aaf2aa7f7c38ab"
-],
-"api/": [
-"2026-11-27",
-"494c66dfc83649affa85"
 ],
 "chi-siamo/": [
 "2026-12-06",
 "c8c0ed7fd4f24a37be2c"
 ],
 "colf-badanti/": [
-"2026-12-20",
-"7584484153d5b343777e"
+"2026-12-29",
+"d80160e93bc86a25f5e4"
 ],
 "come-lavoriamo/": [
-"2026-12-20",
-"8ac830443da7bae6b14f"
+"2026-12-29",
+"d435ae0671268ee780b8"
 ],
 "contatti/": [
-"2026-12-06",
-"075b68f99f9beb4fa32b"
+"2026-12-29",
+"14deeef31b53a233ae74"
 ],
 "lavoro-domestico/": [
-"2026-12-20",
-"02a43a289e1c11287945"
+"2026-12-29",
+"2c50dfa2345e01f7a8d7"
 ],
 "lavoro-domestico/livello-cs/": [
-"2026-12-20",
-"b124da60fcc1eea81336"
+"2026-12-29",
+"ec4285e9235a97ecd140"
 ],
 "logistica-trasporto-merci/": [
-"2026-12-20",
-"c721f06ce6ef337babe3"
-],
-"logistica-trasporto-merci/2-livello/": [
-"2026-12-20",
-"7e88aedd964e241d0fce"
-],
-"logistica-trasporto-merci/3-livello/": [
-"2026-12-20",
-"8b278b22721d28913553"
-],
-"logistica-trasporto-merci/4-livello/": [
-"2026-12-20",
-"3a3a47c4c4b03acd2fba"
+"2026-12-29",
+"f38c9500741d53f327ab"
 ],
 "logistica-trasporto-merci/5-livello/": [
-"2026-12-20",
-"d2a2fb70adb1bf79cfbf"
-],
-"logistica-trasporto-merci/6-livello/": [
-"2026-12-20",
-"4eb18a3d6057812ad96b"
-],
-"logistica-trasporto-merci/livello-a3/": [
-"2026-12-20",
-"3c18bf55013a66e9ff00"
-],
-"logistica-trasporto-merci/livello-c3/": [
-"2026-12-20",
-"4f0b11220c4bbf1f967c"
+"2026-12-29",
+"4e546471bdd8789c34a4"
 ],
 "logistica-trasporto-merci/livello-g1/": [
-"2026-12-20",
-"77edbf457179c432c5b8"
-],
-"logistica-trasporto-merci/livello-h1/": [
-"2026-12-20",
-"275b94636df6bc85bf3e"
-],
-"logistica-trasporto-merci/livello-i/": [
-"2026-12-20",
-"307b902f7a95f2a4b247"
+"2026-12-29",
+"8a1b8893c4d147ae2cd3"
 ],
 "metalmeccanici-industria/": [
-"2026-12-20",
-"62e451b2ee4c4cded7d2"
+"2026-12-29",
+"616b803a04789ec42a93"
 ],
 "metalmeccanici-industria/livello-c2/": [
-"2026-12-20",
-"f0af2eb57d8c84e1b0cb"
-],
-"metalmeccanici-industria/livello-d1/": [
-"2026-12-20",
-"6663b2e203947a398ce3"
+"2026-12-29",
+"2c7b71865073627239da"
 ],
 "multiservizi-pulizie/": [
-"2026-12-20",
-"6fa2f7d31be2107fcdd8"
+"2026-12-29",
+"c2d0648643ea095396d8"
 ],
 "multiservizi-pulizie/1-livello/": [
-"2026-12-20",
-"a45420ad640a2648d753"
-],
-"multiservizi-pulizie/2-livello/": [
-"2026-12-20",
-"9b8fd749b122f547eb67"
-],
-"multiservizi-pulizie/3-livello/": [
-"2026-12-20",
-"f5364bcd98b48b47f693"
-],
-"multiservizi-pulizie/4-livello/": [
-"2026-12-20",
-"798b010fb4f5a2424c8d"
-],
-"multiservizi-pulizie/5-livello/": [
-"2026-12-20",
-"1fdaa18ce21fa9c0aa89"
-],
-"multiservizi-pulizie/6-livello/": [
-"2026-12-20",
-"4d58b475ad939394c35d"
-],
-"multiservizi-pulizie/7-livello/": [
-"2026-12-20",
-"b5d188b599e545e29109"
-],
-"multiservizi-pulizie/quadro/": [
-"2026-12-20",
-"b28d3e6bd679bf3fa31c"
-],
-"per-consulenti-e-aziende/": [
-"2026-11-27",
-"32602c9831ac57f87c9d"
+"2026-12-29",
+"821a7468188dec0898bf"
 ],
 "preavviso/": [
 "2026-12-20",
 "bccd8d5381380ce9a9e8"
 ],
 "preavviso/lavoro-domestico/": [
-"2026-12-20",
-"a173747229407ebca07e"
+"2026-12-29",
+"14db6eb178f3feb3ed48"
 ],
 "preavviso/logistica-trasporto-merci/": [
-"2026-12-20",
-"920ddde36b28a4d8f9f5"
+"2026-12-29",
+"5839fba0ff0ab66e9eec"
 ],
 "preavviso/metalmeccanici-industria/": [
-"2026-12-20",
-"937f745161118c8e09d1"
+"2026-12-29",
+"88c5d4b53a35db5dee49"
 ],
 "preavviso/multiservizi-pulizie/": [
-"2026-12-20",
-"3b8e5e0e55284c70f930"
+"2026-12-29",
+"079f7b2bd29a3ffbd0f6"
 ],
 "preavviso/terziario-commercio/": [
-"2026-12-20",
-"2642acb8f78c56d360de"
+"2026-12-29",
+"8c8c66e60e3547877929"
 ],
 "privacy/": [
 "2026-12-06",
 "d1fe06dd78eae8af523f"
 ],
 "terziario-commercio/": [
-"2026-12-20",
-"9b17f797cc784bc5610a"
-],
-"terziario-commercio/3-livello/": [
-"2026-12-20",
-"37b62dda48ac83d9c7a9"
-],
-"terziario-commercio/4-livello/": [
-"2026-12-20",
-"f7746cb44a953c0319c6"
+"2026-12-29",
+"7d767d1fe3e58a9d316d"
 ],
 "terziario-commercio/5-livello/": [
-"2026-12-20",
-"faaf6f052b073de67720"
-],
-"terziario-commercio/7-livello/": [
-"2026-12-20",
-"6b39c3d4d653b768bc2d"
+"2026-12-29",
+"d4346060193cc5d4c6fa"
 ],
 "terziario-commercio/quadro/": [
-"2026-12-20",
-"4a4636fd02bc157476db"
+"2026-12-29",
+"9158c495d487c2179dfd"
 ],
 "tredicesima/": [
 "2026-12-20",
 "bd76a9529a7893fcbe63"
 ],
 "tredicesima/lavoro-domestico/": [
-"2026-12-20",
-"978bb0106c8f23dc56cb"
+"2026-12-29",
+"c9d1f5544f72ee0b4c72"
 ],
 "tredicesima/logistica-trasporto-merci/": [
-"2026-12-20",
-"4e80687e7790ae71603a"
+"2026-12-29",
+"ff95b31bcc8779b7a1a2"
 ],
 "tredicesima/metalmeccanici-industria/": [
-"2026-12-20",
-"fdad5f9d27b89e128057"
+"2026-12-29",
+"6d5a4fc720c1dc5357b9"
 ],
 "tredicesima/multiservizi-pulizie/": [
-"2026-12-20",
-"87e0788e38e54044c108"
+"2026-12-29",
+"f27a49723a85d072c155"
 ],
 "tredicesima/terziario-commercio/": [
-"2026-12-20",
-"17d0ec50c35a2fd6354e"
+"2026-12-29",
+"3104ee831150c6dc7d63"
 ]
 }
 }

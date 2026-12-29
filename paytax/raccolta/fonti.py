@@ -156,7 +156,11 @@ FONTI = {
     "qld_due": {
         "url": "https://qro.qld.gov.au/payroll-tax/returns/due-dates/", "titolo": "Payroll tax due dates", "chi": "Queensland Revenue Office",
         "cerca": ["7 August 2026 July 2026 monthly periodic", "7 December 2026 November 2026 monthly periodic", "14 January 2027 December 2026", "21 July 2027 2026–27 annual return",
-                  "If a due date is on a weekend or a public holiday, the due date is the next business day"]},
+                  "If a due date is on a weekend or a public holiday, the due date is the next business day",
+                  # 29/12/2026: tutte le righe mensili del calendario 2026-27, per il calendario generato di /due-dates/
+                  "7 September 2026 August 2026 monthly periodic", "7 October 2026 September 2026 monthly periodic", "9 November 2026 October 2026 monthly periodic",
+                  "8 February 2027 January 2027 monthly periodic", "8 March 2027 February 2027 monthly periodic", "7 April 2027 March 2027 monthly periodic",
+                  "7 May 2027 April 2027 monthly periodic", "7 June 2027 May 2027 monthly periodic"]},
     "qld_register": {
         "url": "https://qro.qld.gov.au/payroll-tax/register/", "titolo": "Register for payroll tax", "chi": "Queensland Revenue Office",
         "cerca": ["You must register within 7 days of the first month that your or your group’s Australian wages exceed $25,000 a week"]},

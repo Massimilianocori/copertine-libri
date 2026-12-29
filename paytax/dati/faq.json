@@ -454,7 +454,7 @@
    "pagina": "due-dates",
    "ricerca": "payroll tax due dates 2027",
    "q": "What are the payroll tax due dates in 2027?",
-   "a": "Monthly returns are due on the 7th of each month for the month before (in 2027 NSW and Queensland list 14 January for December 2026, 8 February, 8 March, 7 April, 7 May and 7 June). The 2026-27 annual returns are due on 21 July 2027 or 28 July 2027 depending on the state.",
+   "a": "Monthly returns are due on the 7th of each month for the month before, the 21st in the Northern Territory (in 2027 the Queensland calendar lists 14 January for December 2026, 8 February, 8 March, 7 April, 7 May and 7 June; NSW lists 14 January for December 2026). The 2026-27 annual returns are due on 21 July 2027 or 28 July 2027 depending on the state.",
    "fonti": [
     "nsw_keydates",
     "qld_due",
@@ -672,7 +672,7 @@
    "pagina": "long-service-leave",
    "ricerca": "long service leave",
    "q": "Is long service leave the same in every state?",
-   "a": "No. Among the five states whose official source we could read, four give leave after 10 years of continuous service and Victoria after 7 years, and the rules on pro rata, cashing out and notice all differ. For South Australia, the ACT and the Northern Territory the official websites refuse our checking server, so we print no figure and link the official pages.",
+   "a": "No. Among the five states whose official source we could read, four give leave after 10 years of continuous service and Victoria after 7 years, and the rules on pro rata, cashing out and notice all differ. For South Australia, the ACT and the Northern Territory the official websites could not be verified by us, so we print no figure and link the official pages.",
    "fonti": [
     "lsl_nsw",
     "lsl_vic",
@@ -1049,7 +1049,7 @@
    "pagina": "public-holidays/act",
    "ricerca": "public holiday pay",
    "q": "Is there public holiday pay for Monday 28 December 2026 in the ACT?",
-   "a": "Not checked by us. The ACT Government data file lists Boxing Day on Saturday 26 December 2026 and names no additional or substitute weekday, and the ACT Government public holidays page refused our checking server. Confirm the date on the official page before the pay run.",
+   "a": "Not checked by us. The ACT Government data file lists Boxing Day on Saturday 26 December 2026 and names no additional or substitute weekday, and the ACT Government public holidays page could not be verified by us. Confirm the date on the official page before the pay run.",
    "fonti": [
     "ph_act",
     "ph_act_gov"

@@ -527,7 +527,7 @@ def pro(G, D):
                       "oggi solo lista d'attesa.", corta=False, icona="people")
     G.pagina(P_PRO, "Paga CCNL Pro per consulenti e aziende: prezzi e lista d'attesa",
              f"Paga CCNL Pro, non ancora in vendita: {PREZZI['pro_anno']} € l'anno o {PREZZI['pro_mese']} € al mese previsti. Riga dell'annuncio in PDF, avvisi sui rinnovi, storico. Lista d'attesa.",
-             corpo, testata, briciole=[("Home", ""), ("Per consulenti e aziende", P_PRO)])
+             corpo, testata, briciole=[("Home", ""), ("Per consulenti e aziende", P_PRO)], indicizza=False)  # 29/12/2026: servizio non in vendita, noindex,follow e fuori da sitemap e menu
 
 
 # ---------------------------------------------------------------- 4. API
@@ -633,7 +633,7 @@ def api(G, D):
                       "chiave senza trattativa quando il servizio esiste.", corta=False, icona="doc")
     G.pagina(P_API, "API CCNL in JSON: minimi per livello (non ancora attiva)",
              f"API dei minimi CCNL in valutazione: esempio JSON vero con minimo, voci, paga oraria, aumenti e fonti. {PREZZI['api_mese']} € al mese previsti. Chiedi una chiave di prova.",
-             corpo, testata, briciole=[("Home", ""), ("API", P_API)])
+             corpo, testata, briciole=[("Home", ""), ("API", P_API)], indicizza=False)  # 29/12/2026: servizio non attivo, noindex,follow e fuori da sitemap e menu
 
 
 # Frase per la pagina privacy (una sola, come chiede la scheda) e voce per «Chi siamo».

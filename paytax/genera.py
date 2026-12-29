@@ -160,7 +160,7 @@ class Rimandi:
             f = FONTI[i]
             es = ESITI.get(i, {})
             if f.get("non_letta"):
-                stato = f"not readable from our checking server: {h(f['motivo'])}"
+                stato = "Not verified by us: see the official page."   # 29/12/2026: una riga per fonte; la spiegazione è in /how-we-check/
             elif es.get("http") == 200:
                 agg = f"; page says “{h(es['aggiornata'])}”" if es.get("aggiornata") else ""
                 stato = f"checked {data_lunga(es['letto_il'])}{agg}"
@@ -277,7 +277,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
 <meta name="google-site-verification" content="{GOOGLE_VERIFICA_2}">{adsense}
 <title>{h(titolo)}</title>
 <meta name="description" content="{h(descrizione)}">
-{f'<link rel="canonical" href="{url_pag}">' if indicizza else '<meta name="robots" content="noindex">'}
+{f'<link rel="canonical" href="{url_pag}">' if indicizza else '<meta name="robots" content="noindex, follow">'}
 <meta property="og:title" content="{h(titolo)}">
 <meta property="og:description" content="{h(descrizione)}">
 <meta property="og:type" content="website">
@@ -316,7 +316,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
 <a class="logo" href="/">{LOGO}<span>Payroll Tax <b>by State</b></span></a>
 <p><strong>{NOME}</strong> compares Australian payroll tax in all eight states and territories and estimates your tax with the formulas published by
 the revenue offices and in the payroll tax Acts. It is an independent site, not a government website and not linked to any revenue office.</p>
-<p>Rates for the {ANNO} financial year (1 July 2026 to 30 June 2027). Payroll tax sources checked on {data_lunga(CONTROLLO)}; other pages show their own dates.</p>
+<p>Rates for the {ANNO} financial year (1 July 2026 to 30 June 2027). Each figure shows the date its source was read.</p>
 </div><div>
 <h2>States and territories</h2><ul>{stati_piede}</ul>
 </div><div>
@@ -1176,6 +1176,117 @@ def storico_pagina():
            corpo, testata, briciole=[("Home", ""), ("Thresholds history", "thresholds-history/")], jsonld=[faq_ld] if faq_ld else None)
 
 
+# 29/12/2026 (revisione indipendente): calendario dei prossimi ritorni mensili Stato per Stato, calcolato dalla data della costruzione.
+# Prima c'era una tabella scritta a mano il 5/12 (ritorni di novembre e dicembre), scaduta dopo il 14/1/2027.
+# - QLD: date stampate nel calendario ufficiale, solo le righe ritrovate nell'ultima lettura (fonti.json, qld_due, «trovate»).
+# - NSW: il calendario Revenue NSW risponde 403 dal 10/12: valgono solo le righe ritrovate nell'ultima lettura buona (11/11);
+#   gli altri mesi sono calcolati come per gli altri Stati.
+# - Gli altri: regola ufficiale (il 7 del mese dopo; NT: 21 giorni dopo la fine del mese) spostata al giorno lavorativo dopo, con le
+#   festività di dati/public_holidays.json (giornata intera, tutto lo Stato). SA e NT non hanno l'elenco delle festività: si saltano
+#   solo sabato e domenica e la data è quella più presto possibile, detta così.
+RE_RIGA_CAL = re.compile(r"^(\d{1,2}) ([A-Z][a-z]+) (\d{4}) ([A-Z][a-z]+) (\d{4})(?: monthly (?:periodic|return))?$")
+RE_RIGA_NSW = re.compile(r"^([A-Z][a-z]+) monthly return (\d{1,2}) ([A-Z][a-z]+) (\d{4})$")
+REGOLA_MENSILE = {"nsw": (7, ["portal_lodging"]), "vic": (7, ["vic_monthly"]), "qld": (7, ["qld_due"]), "wa": (7, ["wa_returns", "portal_lodging"]),
+                  "sa": (7, ["portal_lodging"]), "tas": (7, ["tas_lodge", "portal_lodging"]), "act": (7, ["portal_lodging"]), "nt": (21, ["nt_act", "portal_lodging"])}
+N_RITORNI = 6
+
+
+def calendario_ufficiale(fid):
+    """{(anno, mese) del ritorno: data di scadenza} dalle righe del calendario ufficiale ritrovate nell'ultima lettura buona."""
+    out = {}
+    for frase, ok in ESITI.get(fid, {}).get("trovate", {}).items():
+        if not ok:
+            continue
+        m = RE_RIGA_CAL.match(frase)
+        if m:
+            out[(int(m.group(5)), MESI.index(m.group(4)) + 1)] = date(int(m.group(3)), MESI.index(m.group(2)) + 1, int(m.group(1)))
+            continue
+        m = RE_RIGA_NSW.match(frase)
+        if m:
+            d_ = date(int(m.group(4)), MESI.index(m.group(3)) + 1, int(m.group(2)))
+            mese = MESI.index(m.group(1)) + 1
+            out[(d_.year if mese < d_.month else d_.year - 1, mese)] = d_
+    return out
+
+
+def festivi_interi(s):
+    """Date ISO delle festività di giornata intera in tutto lo Stato; None se l'elenco dello Stato non è stato letto (SA, NT)."""
+    if PH.STATI[s].get("non_letta"):
+        return None
+    return {r["data"] for r in PH.righe_stato(s, ambiti=PH.GIORNO_INTERO)}
+
+
+def scadenza_da_regola(s, anno, mese):
+    """(data, festività saltate) per il ritorno del mese (anno, mese): il giorno della regola nel mese dopo, poi il primo giorno lavorativo."""
+    giorno, _ = REGOLA_MENSILE[s]
+    a2, m2 = (anno + 1, 1) if mese == 12 else (anno, mese + 1)
+    d_ = date(a2, m2, giorno)
+    if d_.year not in PH.DATI["anni"] and festivi_interi(s) is not None:
+        raise SystemExit(f"due-dates: festività {d_.year} assenti in public_holidays.json ({s})")
+    fest = festivi_interi(s) or set()
+    saltate = []
+    while d_.weekday() >= 5 or d_.isoformat() in fest:
+        if d_.isoformat() in fest:
+            saltate.append(d_)
+        d_ = date.fromordinal(d_.toordinal() + 1)
+    return d_, saltate
+
+
+def ritorni_prossimi(oggi=None):
+    """Mesi dei prossimi N_RITORNI ritorni mensili (dal primo con una scadenza da oggi in poi in almeno uno Stato) e, per ogni Stato,
+    {mese: (data, origine)} con origine 'ufficiale' (calendario stampato) o 'regola' (calcolata da noi)."""
+    oggi = oggi or OGGI
+    uff = {"qld": calendario_ufficiale("qld_due"), "nsw": calendario_ufficiale("nsw_keydates")}
+    def una(s, am):
+        if am in uff.get(s, {}):
+            return uff[s][am], "ufficiale", []
+        d_, salt = scadenza_da_regola(s, *am)
+        return d_, "regola", salt
+    am = (oggi.year, oggi.month - 1) if oggi.month > 1 else (oggi.year - 1, 12)
+    while not any(una(s, am)[0] >= oggi for s in ORDINE):
+        am = (am[0] + 1, 1) if am[1] == 12 else (am[0], am[1] + 1)
+    mesi = []
+    while len(mesi) < N_RITORNI:
+        if am[1] != 6:   # giugno va nel ritorno annuale (Queensland e Western Australia lo scrivono)
+            mesi.append(am)
+        am = (am[0] + 1, 1) if am[1] == 12 else (am[0], am[1] + 1)
+    return mesi, {s: {x: una(s, x) for x in mesi} for s in ORDINE}
+
+
+def calendario_ritorni(rim):
+    mesi, cal = ritorni_prossimi()
+    ufficiale = lambda s: rim.ref(["qld_due"] if s == "qld" else ["nsw_keydates"])  # noqa: E731
+    righe = ""
+    for am in mesi:
+        celle = ""
+        for s in ORDINE:
+            d_, origine, salt = cal[s][am]
+            passata = d_ < OGGI
+            if origine == "ufficiale":
+                segno = ufficiale(s)
+            else:
+                segno = ' <span class="etich">*</span>' if festivi_interi(s) is not None else ' <span class="etich">‡</span>'
+            nota_f = f' <span class="small">(after {", ".join(h(PH.lunga(x, con_giorno=False)) for x in salt)}: public holiday)</span>' if salt else ""
+            celle += (f'<td data-l="{h(J[s]["breve"] if "breve" in J[s] else s.upper())}" data-scadenza="{d_.isoformat()}">'
+                      + (f'<s>{PH.lunga(d_)}</s> <span class="small">passed</span>' if passata else PH.lunga(d_)) + segno + nota_f + '</td>')
+        righe += f'<tr><th scope="row">{MESI[am[1] - 1]} {am[0]}</th>{celle}</tr>'
+    intest = "".join(f'<th scope="col">{h(J[s]["breve"] if "breve" in J[s] else s.upper())}</th>' for s in ORDINE)
+    primo, ultimo = mesi[0], mesi[-1]
+    out = (f'<h2 id="next">Next due dates: monthly returns from {MESI[primo[1] - 1]} {primo[0]} to {MESI[ultimo[1] - 1]} {ultimo[0]}</h2>'
+           f'<p>The next {len(mesi)} monthly returns in every state and territory, counted from {data_lunga(OGGI)}, the day this page was built. Each date is the deadline for '
+           'both the return and the payment.</p>'
+           f'<div class="tab"><table class="dati stack"><thead><tr><th scope="col">Return for</th>{intest}</tr></thead><tbody>{righe}</tbody></table></div>')
+    regole = ", ".join(f'{h(J[s]["breve"] if "breve" in J[s] else s.upper())}{rim.ref(REGOLA_MENSILE[s][1])}' for s in ORDINE if s not in ("qld",))
+    out += rim.t('<div class="testo"><p class="small">Dates with a source number and no mark are printed in the official calendar: Queensland Revenue Office for Queensland'
+                 '[[qld_due]], Revenue NSW for the NSW dates it printed when we last read its key dates page.[[nsw_keydates]] '
+                 f'<strong>*</strong> calculated by us from the rule (source): the 7th of the following month, 21 days after the end of the month in the Northern Territory, '
+                 f'moved to the next business day after a weekend or a public holiday on the state lists of this site ({regole}). '
+                 '<strong>‡</strong> calculated by us from the same rule, skipping weekends only: South Australia and the Northern Territory have no public holiday list on this site, '
+                 'so a public holiday could make the real date one business day later; the date shown is the earliest one, never too late.[[portal_lodging]] '
+                 'June wages go into the annual return, due by 21 or 28 July.[[qld_due,wa_returns]] The date printed on your own return in the office\'s online system is the one to follow.</p></div>')
+    return out
+
+
 def scadenze():
     rim = Rimandi()
     righe = []
@@ -1191,51 +1302,24 @@ def scadenze():
                    "or by <strong>28 July</strong> in the ACT, NSW and South Australia. When a due date falls on a weekend or public holiday, lodgement and payment are accepted on the next business day.[[portal_lodging,portal_rates]]</p></div>")
     corpo += (f'<h2>Due dates by state, {ANNO}</h2><div class="tab"><table class="dati stack"><thead><tr><th scope="col">State or territory</th><th scope="col">Monthly return and payment</th>'
               f'<th scope="col">Annual return ({ANNO})</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>')
-    corpo += rim.t('<p class="small">The Northern Territory dates come from the Payroll Tax Act 2009, s 87 (the NT revenue website does not answer our checking server). Some offices let small payrolls lodge '
+    corpo += rim.t('<p class="small">The Northern Territory dates come from the Payroll Tax Act 2009, s 87 (the NT revenue website could not be verified by us). Some offices let small payrolls lodge '
                    'quarterly, half-yearly or annually: Western Australia, for example, allows quarterly returns under $150,000 of estimated annual tax and annual returns under $20,000.[[wa_returns]]</p>')
-    # 5/12/2026: le due prossime scadenze Stato per Stato (la pagina riceve le visite da Google proprio sulle date di dicembre e gennaio).
-    # NSW e QLD: data dei calendari ufficiali (SA: regola del 7, calendario non riletto il 5/12 per il 403). Gli altri: regola ufficiale applicata al mese (7 dicembre 2026 è lunedì, 7 gennaio 2027 giovedì).
-    prossime = {"nsw": ("7 December 2026", "14 January 2027", "Revenue NSW calendar", ["nsw_keydates"]),
-                "vic": ("7 December 2026", "7 January 2027", "SRO rule: the 7th of the next month, or the next business day; no separate December date", ["vic_monthly"]),
-                "qld": ("7 December 2026", "14 January 2027", "Queensland Revenue Office calendar", ["qld_due"]),
-                "wa": ("7 December 2026", "7 January 2027", "RevenueWA rule: the 7th day of the month after the return period", ["wa_returns"]),
-                "sa": ("7 December 2026", "7 January 2027", "RevenueSA rule: the 7th of the following month; RevenueSA's own calendar could not be re-read on 5 December 2026, so check it for a later December date", ["sa_returns"]),
-                "tas": ("7 December 2026", "7 January 2027", "SRO Tasmania rule: the 7th of the month following", ["tas_lodge"]),
-                "act": ("7 December 2026", "7 January 2027", "Payroll Tax Act 2011: within 7 days after the end of the month", ["act_act"]),
-                "nt": ("21 December 2026", "21 January 2027", "Payroll Tax Act 2009: within 21 days after the end of the month", ["nt_act"])}
-    for s, (nov, dic, _b, _f) in prossime.items():
-        for d in (nov, dic):   # nessuna di queste date cade di sabato o domenica: altrimenti varrebbe il giorno lavorativo dopo
-            g, m_, a = d.split()
-            assert date(int(a), MESI.index(m_) + 1, int(g)).weekday() < 5, (s, d)
-    rp = "".join(f'<tr><td><a href="/{s}/">{h(J[s]["nome"])}</a></td><td data-l="November 2026 return">{nov}</td><td data-l="December 2026 return"><strong>{dic}</strong></td>'
-                 f'<td data-l="Where the date comes from">{h(base)}{rim.ref(ff)}</td></tr>' for s, (nov, dic, base, ff) in prossime.items())
-    corpo += ('<h2 id="next">Next due dates: the November and December 2026 returns</h2><div class="tab"><table class="dati stack"><thead><tr><th scope="col">State or territory</th>'
-              '<th scope="col">November 2026 return</th><th scope="col">December 2026 return</th><th scope="col">Where the date comes from</th></tr></thead>'
-              f'<tbody>{rp}</tbody></table></div>')
-    corpo += rim.t('<div class="testo"><p><strong>The December return is the one that differs.</strong> NSW and Queensland publish a calendar that moves it to 14 January 2027, '
-                   'and we show that date only where we could read it in the official calendar.[[nsw_keydates,qld_due]] In Queensland 14 January 2027 is also the due date for half-yearly lodgers (July to December 2026).[[qld_due]] '
-                   'Victoria, Western Australia and Tasmania publish only the general rule, and the pages we read on 5 December 2026 give no separate, later date for December: under that rule the '
-                   'December 2026 return falls due on Thursday 7 January 2027.[[vic_monthly,wa_returns,tas_lodge]] South Australia states the same 7th-of-the-month rule; its online calendar did not answer our checking server on 5 December 2026, so the table shows the rule and the safer, earlier date.[[sa_returns]] For the ACT and the Northern Territory the dates are counted from the wording of the Act, '
-                   'because their revenue websites do not answer our checking server.[[act_act,nt_act]]</p>'
-                   '<p>A due date is a deadline for both the return and the payment. If you lodge in more than one state, each office has its own return and its own date: '
-                   'a business with staff in Sydney and Melbourne has a December return due on 14 January in NSW and on 7 January in Victoria. '
-                   'The date printed on your own return in the office’s online system is the one to follow.</p></div>')
+    corpo += calendario_ritorni(rim)
     corpo += rim.t('<h2 id="super">Looking for super due dates?</h2><div class="testo"><p>Superannuation is a separate, federal obligation with its own dates. For wages paid from 1 July 2026 there are no quarterly '
                    'super due dates: under Payday Super the contribution for each payday must reach the fund within 7 business days.[[payday_act]] The last quarter under the old rules was April to June 2026, '
                    'and the Act names its window, 1 July to 28 July 2026. <a href="/payday-super/#due-dates">Super due dates for 2026-27</a> · '
                    '<a href="/super-guarantee-rate/">super guarantee rate by year (12% in 2026-27)</a>.[[super_rate_now]]</p></div>')
-    cal = [("July 2026", "7 August 2026"), ("August 2026", "7 September 2026"), ("September 2026", "7 October 2026"), ("October 2026", "9 November 2026"),
-           ("November 2026", "7 December 2026"), ("December 2026", "14 January 2027"), ("January 2027", "8 February 2027"), ("February 2027", "8 March 2027"),
-           ("March 2027", "7 April 2027"), ("April 2027", "7 May 2027"), ("May 2027", "7 June 2027"), ("June 2027 and annual return", "21 July 2027 (QLD) · 28 July 2027 (NSW)")]
-    corpo += (f'<h2>NSW and Queensland monthly calendar, {ANNO}</h2><p>Both offices publish the same monthly dates for {ANNO}; there is no June monthly return because June is included in the annual return.{rim.ref(["nsw_keydates", "qld_due"])}</p>'
+    cq = calendario_ufficiale("qld_due")
+    corpo += (f'<h2>Queensland monthly calendar, {ANNO}</h2><p>Every monthly date in the Queensland Revenue Office calendar for {ANNO}, as printed there; there is no June monthly '
+              f'return because June is included in the annual return, due 21 July 2027.{rim.ref(["qld_due"])}</p>'
               '<div class="tab"><table class="dati"><thead><tr><th scope="col">Return for</th><th scope="col">Due</th></tr></thead><tbody>'
-              + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in cal) + "</tbody></table></div>")
+              + "".join(f"<tr><td>{MESI[m_ - 1]} {a_}</td><td>{PH.lunga(d_)}</td></tr>" for (a_, m_), d_ in sorted(cq.items())) + "</tbody></table></div>")
     corpo += AD
     corpo += box_affiliati("due-dates")
     faq_html, faq_ld = faq_blocco("due-dates", rim)
     corpo += faq_html + '<h2>Guides</h2>' + griglia_guide("due-dates/") + rim.elenco()
     testata = banda(f"Due dates · {ANNO}", "Payroll tax due dates 2026-27: monthly returns and annual reconciliation",
-                    "When each state wants its monthly return and the annual return, with the official calendars of NSW and Queensland.", corta=True, icona="calendar")
+                    "When each state wants its monthly return and the annual return, with the official Queensland calendar and the NSW December date.", corta=True, icona="calendar")
     pagina("due-dates/", "Payroll Tax Due Dates 2026-27 by State (21 and 28 July)",
            "Payroll tax due dates 2026-27 in every state: monthly returns by the 7th (NT 21 days) and the annual return by 21 July or 28 July (NSW, SA, ACT).",
            corpo, testata, briciole=[("Home", ""), ("Due dates", "due-dates/")], jsonld=[faq_ld] if faq_ld else None)
@@ -1423,7 +1507,7 @@ def super_rate():
                    "<a href=\"/payday-super/#due-dates\">super due dates for 2026-27</a> covers the last quarterly deadline.</p>"
                    "<p>The Act also caps the earnings on which the guarantee is required each payday, the <strong>maximum contributions base</strong>. It is worked out from the concessional "
                    "contributions cap and the charge percentage, and <q>is the following amount (rounded down to the nearest multiple of $10)</q>.[[super_rate_now]] The dollar figure for the year "
-                   "is published by the ATO, whose website does not answer our checking server, so we do not print it here.[[ato_payday]]</p></div>")
+                   "is published by the ATO, whose website could not be verified by us, so we do not print it here.[[ato_payday]]</p></div>")
     # esempio nostro
     per_paga = round(ESEMPIO_SG / 26, 2)
     righe_es = [("Qualifying earnings per fortnightly payday ($85,000 ÷ 26)", soldi(per_paga, True))]
@@ -1536,7 +1620,7 @@ def lsl_riga_stato(s):
     if "fonte" in st:
         return (f'<h2 id="long-service-leave">Long service leave in {h(st["nome"])}</h2><div class="testo"><p>A separate entitlement from payroll tax, set by the {h(st["legge"])}: '
                 f'<a href="/long-service-leave/{s}/">long service leave in {h(st["breve"])}, with the rule, pro rata and payment on termination</a>.</p></div>')
-    return (f'<h2 id="long-service-leave">Long service leave in {h(st["nome"])}</h2><div class="testo"><p>Not checked by us: the official {h(st["breve"])} sources refuse our checking server, so we print no figure. '
+    return (f'<h2 id="long-service-leave">Long service leave in {h(st["nome"])}</h2><div class="testo"><p>Not checked by us: the official {h(st["breve"])} sources could not be verified by us, so we print no figure. '
             f'See <a href="/long-service-leave/#{s}">long service leave by state</a> for the official links and the states we could read.</p></div>')
 
 
@@ -1556,7 +1640,7 @@ def lsl_indice():
         else:
             fid = st["non_letta"]
             righe.append(f'<tr id="{s}"><td>{h(st["nome"])}</td><td class="na" colspan="3" data-l="Leave, years and pro rata">Not checked by us: read the official source</td>'
-                         f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(FONTI[fid]["chi"])}</a>{rim.ref([fid])}<br><span class="small">refused our checking server on {lsl_letto(fid)}</span></td></tr>')
+                         f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(FONTI[fid]["chi"])}</a>{rim.ref([fid])}<br><span class="small">not verified by us: see the official page</span></td></tr>')
     corpo += ('<h2 id="table">Long service leave by state and territory</h2>'
               '<div class="tab"><table class="dati stack"><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">General state rules for employees not covered by a different award, agreement or industry scheme. '
               'Each row comes from the source named in it, read on the date shown.</caption><thead><tr><th scope="col">State or territory</th><th scope="col">Leave</th><th scope="col">After</th>'
@@ -1611,7 +1695,7 @@ def lsl_stato(s):
     corpo += faq_html
     corpo += (f'<h2 id="other">Other states, and {h(st["breve"])} payroll tax</h2><div class="testo"><p>Compare the five states we could read in the <a href="/long-service-leave/#table">long service leave table</a>. '
               f'For the tax on wages in this state see <a href="/{s}/">{h(st["nome"])} payroll tax</a>; for the dates of the days off, '
-              f'<a href="/public-holidays/{s}/">{h(st["breve"])} public holidays</a>.</p></div>' + lsl_griglia(s))
+              f'<a href="/{ph_href(s)}">{h(st["breve"])} public holidays</a>.</p></div>' + lsl_griglia(s))
     corpo += rim.elenco()
     testata = banda(f"Long service leave · {st['breve']}", T["h1"], h(T["sub"]), corta=True, icona="calendar")
     pagina(f"long-service-leave/{s}/", T["titolo"], T["descrizione"], corpo, testata,
@@ -1687,7 +1771,7 @@ def ph_avviso():
 
 def ph_non_controllata(x, rim, colonne=3):
     f = FONTI[x["fonte"]]
-    dove = (f"refused our checking server on {ph_letto(x['fonte'])}" if f.get("non_letta") else "on separate pages that we did not read")
+    dove = ("not verified by us: see the official page" if f.get("non_letta") else "on separate pages that we did not read")
     return (f'<tr class="non-controllata"><td class="na" colspan="{colonne}" data-l="Not checked by us"><strong>Not checked by us.</strong> {h(x["cosa"])}.</td>'
             f'<td data-l="Official source">See <a href="{h(x["url"])}" rel="noopener">{h(f["titolo"])}</a> ({h(f["chi"])}){rim.ref([x["fonte"]])}<br><span class="small">{dove}</span></td></tr>')
 
@@ -1728,6 +1812,12 @@ def ph_prossima(s):
             + (f' After that: {poi}.' if poi else "") + dubbio + '</p><p class="small">Whole-day holidays for the whole state or territory only; regional and part-day holidays are in the tables below.</p></div>')
 
 
+def ph_href(s):
+    """29/12/2026: le pagine festività di SA e NT non hanno date (elenco ufficiale non letto): noindex,follow e fuori dalla sitemap;
+    i link interni vanno alla riga dello Stato nella tabella di /public-holidays/, che ha il link ufficiale."""
+    return f"public-holidays/#{s}" if PH.STATI[s].get("non_letta") else f"public-holidays/{s}/"
+
+
 def ph_griglia(escludi=""):
     voci = ""
     for s in PH.ORDINE:
@@ -1736,7 +1826,7 @@ def ph_griglia(escludi=""):
         st = PH_S[s]
         sotto = (ph_conta_html(s, 2026, "{n} days in {a}" if not ph_incompleto(s, 2026) else "{n} in {a}") + " · " + ph_conta_html(s, 2027, "{n} in {a}")
                  if "fonte" in st else "Official link and pay rules; dates not checked by us")
-        voci += f'<li><a href="/public-holidays/{s}/"><b>{h(st["breve"])}</b>{h(st["nome"])}<small>{sotto}</small></a></li>'
+        voci += f'<li><a href="/{ph_href(s)}"><b>{h(st["breve"])}</b>{h(st["nome"])}<small>{sotto}</small></a></li>'
     return f'<ul class="griglia stati">{voci}</ul>'
 
 
@@ -1747,16 +1837,16 @@ def ph_riga_stato(s):
         r = PH.prossima(s, OGGI)
         prossima = f" The next one, counted from {data_lunga(OGGI)}, is {ph_time(r['data'])} ({h(r['nome'])})." if r else ""
         return (f'<h2 id="public-holidays">Public holidays in {h(st["nome"])}</h2><div class="testo"><p>Dates for 2026 and 2027 from the {h(st["tipo_fonte"])}, with the pay rules for employers: '
-                f'<a href="/public-holidays/{s}/">{h(st["breve"])} public holidays 2026 and 2027</a>.{prossima}</p></div>')
-    return (f'<h2 id="public-holidays">Public holidays in {h(st["nome"])}</h2><div class="testo"><p>Not checked by us: the official {h(st["breve"])} list refuses our checking server, so we print no dates. '
-            f'The <a href="/public-holidays/{s}/">{h(st["breve"])} public holidays page</a> has the official link and the federal pay rules.</p></div>')
+                f'<a href="/{ph_href(s)}">{h(st["breve"])} public holidays 2026 and 2027</a>.{prossima}</p></div>')
+    return (f'<h2 id="public-holidays">Public holidays in {h(st["nome"])}</h2><div class="testo"><p>Not checked by us: the official {h(st["breve"])} list could not be verified by us, so we print no dates. '
+            f'The <a href="/{ph_href(s)}">{h(st["breve"])} public holidays page</a> has the official link and the federal pay rules.</p></div>')
 
 
 def ph_confronto(rim):
     """Tabella di confronto dell'indice: da Natale 2026 a Pasqua 2027, una colonna per Stato."""
     da, a = PH.CONFRONTO
     date_ = sorted({r["data"] for r in PH.RIGHE if da <= r["data"] <= a and r["ambito"] != "restricted"})
-    testa = "".join(f'<th scope="col"><a href="/public-holidays/{s}/">{h(PH_S[s]["breve"])}</a></th>' for s in PH.ORDINE)
+    testa = "".join(f'<th scope="col"><a href="/{ph_href(s)}">{h(PH_S[s]["breve"])}</a></th>' for s in PH.ORDINE)
     corpo = ""
     for iso in date_:
         celle = ""
@@ -1789,13 +1879,13 @@ def ph_elenco_stati(rim):
         st = PH_S[s]
         if "fonte" in st:
             fid = st["fonte"]
-            righe += (f'<tr><td><a href="/public-holidays/{s}/">{h(st["nome"])}</a></td><td data-l="Days in 2026 and 2027">{ph_conta_html(s, 2026, "{a}: {n}")}<br>{ph_conta_html(s, 2027, "{a}: {n}")}</td>'
+            righe += (f'<tr><td><a href="/{ph_href(s)}">{h(st["nome"])}</a></td><td data-l="Days in 2026 and 2027">{ph_conta_html(s, 2026, "{a}: {n}")}<br>{ph_conta_html(s, 2027, "{a}: {n}")}</td>'
                       f'<td data-l="Worth knowing">{h(PH.DISTINTIVO[s])}</td>'
                       f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(st["tipo_fonte"])}</a>{rim.ref([fid])}<br><span class="small">{h(st["come"])} Read {ph_letto(fid)}</span></td></tr>')
         else:
             fid = st["non_letta"]
-            righe += (f'<tr id="{s}"><td><a href="/public-holidays/{s}/">{h(st["nome"])}</a></td><td class="na" colspan="2" data-l="Dates">Not checked by us: read the official source</td>'
-                      f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(FONTI[fid]["chi"])}</a>{rim.ref([fid])}<br><span class="small">refused our checking server on {ph_letto(fid)}</span></td></tr>')
+            righe += (f'<tr id="{s}"><td><a href="/{ph_href(s)}">{h(st["nome"])}</a></td><td class="na" colspan="2" data-l="Dates">Not checked by us: read the official source</td>'
+                      f'<td data-l="Source"><a href="{h(url_fonte(fid))}" rel="noopener">{h(FONTI[fid]["chi"])}</a>{rim.ref([fid])}<br><span class="small">not verified by us: see the official page</span></td></tr>')
     return ('<div class="tab"><table class="dati stack"><caption class="small" style="caption-side:bottom;text-align:left;padding:8px 12px">Days counted are whole-day public holidays for the whole state or territory, '
             'additional and moved days included; regional and part-day holidays are on each state page. «List incomplete» means the source left something out for that year that we could not date, so the number is not a total.</caption>'
             '<thead><tr><th scope="col">State or territory</th><th scope="col">Days in 2026 and 2027</th><th scope="col">Worth knowing</th><th scope="col">Source</th></tr></thead>'
@@ -1837,7 +1927,7 @@ def ph_stato(s):
             corpo += f'<h2 id="dates-{anno}">{h(st["breve"])} public holidays {anno}</h2>' + ph_tabella(s, anno, rim)
         generali = [x for x in PH.DATI["non_controllate"] if x["stato"] == s and x["anno"] is None]
     else:
-        corpo += f'<p class="small">Official source: {h(FONTI[fid]["chi"])}. It refused our checking server on {ph_letto(fid)}.</p></div>'
+        corpo += f'<p class="small">Official source: {h(FONTI[fid]["chi"])}. Not verified by us: see the official page.</p></div>'
         generali = [x for x in PH.DATI["non_controllate"] if x["stato"] == s]
     if generali:
         corpo += (f'<h2 id="not-checked">Not checked by us</h2><div class="tab"><table class="dati stack"><thead><tr><th scope="col" colspan="3">What is missing</th><th scope="col">Official source</th></tr></thead>'
@@ -1856,7 +1946,7 @@ def ph_stato(s):
     testata = banda(f"Public holidays · {st['breve']}", T["h1"], h(T["sub"]), corta=True, icona="calendar")
     pagina(f"public-holidays/{s}/", T["titolo"], T["descrizione"], corpo, testata,
            briciole=[("Home", ""), ("Public holidays", "public-holidays/"), (st["nome"], f"public-holidays/{s}/")],
-           jsonld=[faq_ld] if faq_ld else None)
+           jsonld=[faq_ld] if faq_ld else None, indicizza=not PH.STATI[s].get("non_letta"))
 
 
 # ---------------------------------------------------------------- redundancy pay, annual leave loading, casual loading (13/12/2026)
@@ -2288,9 +2378,11 @@ def come_controlliamo():
     frasi = sum(len(FONTI[k].get("cerca", [])) for k in FONTI if not FONTI[k].get("non_letta"))
     ufficiali = [c for c in ESEMPI["casi"] if not c.get("legge")]
     corpo = ('<div class="testo pull card">'
-             f'<p>Every figure on this site comes from an official page or a piece of legislation. On {data_lunga(CONTROLLO)} we read <strong>{lette}</strong> official sources and checked '
+             f'<p>Every figure on this site comes from an official page or a piece of legislation. We read <strong>{lette}</strong> official sources (between {data_lunga(min(ESITI[k]["letto_il"] for k in ESITI if ESITI[k].get("http") == 200 and not FONTI[k].get("non_letta")))} '
+             f'and {data_lunga(max(ESITI[k]["letto_il"] for k in ESITI if ESITI[k].get("http") == 200 and not FONTI[k].get("non_letta")))}; each page lists its sources with the day they were read) and checked '
              f'<strong>{frasi}</strong> exact phrases and figures in them (for example “$1,200,000 x (184 ÷ 365) = $604,931.51” on the Revenue NSW page). If a phrase disappears from its page, '
-             'our checks fail and the figure is reviewed before it stays on the site.</p></div>')
+             'our checks fail and the figure is reviewed before it stays on the site.</p>'
+             '<p style="margin:10px 0 0">The pages are generated by a program from the data; a program checks figures, dates and links before every publication.</p></div>')
     corpo += "<h2>Where the figures come from</h2><div class=\"testo\"><ul>"
     corpo += rim.t("<li>The joint portal of the eight revenue offices, payrolltax.gov.au, for the current rates and thresholds of every state.[[portal_rates]]</li>"
                    "<li>The pages of Revenue NSW, the State Revenue Offices of Victoria and Tasmania, the Queensland Revenue Office, RevenueWA and RevenueSA.[[nsw_rates,vic_rates,qld_rates,wa_calc,sa_rates,tas_rates]]</li>"
@@ -2326,7 +2418,11 @@ def come_controlliamo():
               + "".join(f'<tr><td>{h(k)}</td><td class="n">{v}</td></tr>' for k, v in agg.items()) + "</tbody></table></div>")
     corpo += "<h2>What we could not read</h2><div class=\"testo\">"
     corpo += rim.t("<p>Three websites answer our checking server with a 403 (bot protection): the ATO, the ACT Revenue Office and the NT Treasury.[[ato_payday,act_revenue,nt_treasury]] We do not try to get "
-                   "round these blocks. ACT and NT figures come from the joint portal and from the legislation; for Payday Super we rely on the Act and point you to the ATO page.</p></div>")
+                   "round these blocks. ACT and NT figures come from the joint portal and from the legislation; for Payday Super we rely on the Act and point you to the ATO page.</p>"
+                   "<p>Other official websites refuse our reader in the same way: the public holiday lists of South Australia and the Northern Territory, "
+                   "the long service leave pages of South Australia, the ACT and the Northern Territory, the Fair Work Commission, Services Australia and the Department of Social Services. "
+                   "Where a source list on this site says <strong>“Not verified by us: see the official page”</strong>, the official website refused our reader on the day we tried. "
+                   "We print no figure or date from that page, and its link takes you to it so you can check it yourself.</p></div>")
     corpo += "<h2>How the calculator is tested</h2><div class=\"testo\">"
     corpo += (f"<p>The calculator in your browser is a copy of a reference implementation that we run before every update. The checks:</p><ul>"
               f"<li>recalculate <strong>{len(ufficiali)}</strong> worked examples published by the revenue offices (listed below), each within a dollar or two of the official figure where the office rounds its steps;</li>"
@@ -2434,11 +2530,45 @@ def cancello_pubblicita():
     return tolte
 
 
+# 29/12/2026 (revisione indipendente): lastmod che segue il contenuto, come PagaCCNL. Registro dati/lastmod.json: per ogni pagina della
+# sitemap la data e l'impronta del contenuto (titolo, descrizione, JSON-LD, testo visibile del <main>). Se l'impronta cambia, la data diventa quella della
+# costruzione; MODIFICATE_IL resta come data minima. Dall'impronta restano fuori solo le parti che cambiano ogni giorno senza che cambi
+# la pagina: il riquadro «Next public holiday» (giorni che mancano), la frase «counted from <data>» e i nomi con impronta dei file in /assets/.
+FILE_LASTMOD = DATI / "lastmod.json"
+
+
+def impronta_pagina(testo):
+    testo = re.sub(r'<div class="esempio" data-prossima="[^"]*"[^>]*>.*?</div>', "", testo, flags=re.S)
+    testo = re.sub(r"[Cc]ounted from \d{1,2} [A-Z][a-z]+ \d{4}", "counted from {data}", testo)
+    testo = re.sub(r"\b([Cc]hecked|[Rr]ead)( on)? \d{1,2} [A-Z][a-z]+ \d{4}", r"\1 {data}", testo)  # date di controllo delle fonti, come PagaCCNL
+    testo = re.sub(r"(/assets/[a-z]+)\.[0-9a-f]{10}\.", r"\1.", testo)
+    pezzi = [(re.search(r"<title>(.*?)</title>", testo, re.S) or [0, ""])[1], (re.search(r'<meta name="description" content="(.*?)">', testo, re.S) or [0, ""])[1]]
+    pezzi += re.findall(r'<script type="application/ld\+json">(.*?)</script>', testo, re.S)
+    # del <main> conta il testo visibile (senza tag): un link che cambia solo indirizzo non sposta la data
+    pezzi.append(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", (re.search(r'<main id="main">(.*?)</main>', testo, re.S) or [0, ""])[1])))
+    return hashlib.sha256("\n".join(pezzi).encode("utf-8")).hexdigest()[:20]
+
+
+def date_lastmod():
+    reg = json.loads(FILE_LASTMOD.read_text(encoding="utf-8"))["pagine"] if FILE_LASTMOD.exists() else {}
+    nuovo, out = {}, []
+    for u, base in URLS:
+        imp = impronta_pagina((SITO / u / "index.html").read_text(encoding="utf-8"))
+        prima = reg.get(u)
+        d_ = prima[0] if prima and prima[1] == imp else (OGGI.isoformat() if prima else base)
+        d_ = max(d_, base)
+        nuovo[u] = [d_, imp]
+        out.append((u, d_))
+    FILE_LASTMOD.write_text(json.dumps({"_nota": "Scritto da genera.py (date_lastmod): data e impronta del contenuto di ogni pagina della sitemap. "
+                                        "verifica.py rifà l'impronta. Non modificare a mano.", "pagine": nuovo}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
 def extra():
     (SITO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL_SITO}/sitemap.xml\n", encoding="utf-8")
     (SITO / f"{CHIAVE_INDEXNOW}.txt").write_text(CHIAVE_INDEXNOW, encoding="utf-8")
     MON.scrivi_ads_txt(SITO_ID, SITO)
-    voci = "".join(f"<url><loc>{URL_SITO}/{u}</loc><lastmod>{d}</lastmod></url>" for u, d in URLS)
+    voci = "".join(f"<url><loc>{URL_SITO}/{u}</loc><lastmod>{d}</lastmod></url>" for u, d in date_lastmod())
     (SITO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{voci}</urlset>\n', encoding="utf-8")
     (SITO / "netlify.toml").write_text("""[build]
   publish = "."

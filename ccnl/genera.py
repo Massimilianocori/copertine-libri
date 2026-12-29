@@ -52,6 +52,7 @@ MIN_PAROLE_PROPRIE_ADSENSE = 200
 MAX_SOMIGLIANZA_ADSENSE = 0.6
 SENZA_PUBBLICITA = {"privacy/", "contatti/"}  # pagine di servizio: sempre senza script AdSense (contatti/ dal 6/12/2026)
 HOST_VECCHIO = "https://paga-ccnl.netlify.app"
+HOST_RAMO = "https://ccr-b7fd6b9e-n096cr--paga-ccnl.netlify.app"  # indirizzo di prova del ramo (stesso progetto Netlify)
 
 
 def carica(nome):
@@ -79,7 +80,17 @@ for _x in VOLUMI["frasi"].values():
             MISURE.setdefault(_s, _vv)
 MIN_VOLUME = 100
 TITOLI_MISURATI = {}  # percorso -> titolo, h1, frase misurata e volume (scritto in dati/titoli_misurati.json, controllato da verifica.py)
-CONTROLLO = date.fromisoformat(META["controllato_il"])
+# Data di controllo mostrata nelle pagine (29/12/2026): è la data in cui le fonti sono state davvero lette (dati/fonti.json, letto_il,
+# scritto da raccolta/fonti.py), non un campo scritto a mano. CONTROLLO = la lettura più vecchia tra tutte le fonti; accanto a una cifra
+# la data è quella delle sue due fonti (data_controllo). contratti_meta.json → controllato_il deve coincidere (verifica.py lo controlla).
+CONTROLLO = min(date.fromisoformat(_es["letto_il"]) for _es in FONTI.values())
+
+
+def data_controllo(ids):
+    """Data in cui sono state lette le fonti indicate (la più vecchia): è la data «Controllato il» accanto alle cifre."""
+    return min(date.fromisoformat(FONTI[i]["letto_il"]) for i in ([ids] if isinstance(ids, str) else ids))
+
+
 # CCNL_OGGI=2027-01-02 python3 ccnl/genera.py: prova di una data futura (solo per i controlli, non per pubblicare)
 # Pagine livello tolte il 5/12/2026 (stesso studio): deboli e mai o quasi mai visitate. ELENCO CONGELATO in dati/rimozione.json
 # (regola scritta lì). Il noindex non basta: chi rivede il sito per AdSense vede tutte le pagine online. Che cosa fa genera.py:
@@ -244,6 +255,45 @@ def valori(cid, L):
     return v
 
 
+# ---------------------------------------------------------------- terza situazione: voci verificate, totale calcolato (29/12/2026)
+# Oltre a «verificata» (somma = totale stampato e seconda fonte uguale) e «sospesa» (resta l'ultima verificata con la nota), una riga in
+# vigore della logistica può avere le due voci (minimo contrattuale ed EPA) uguali nel contratto e nelle tabelle del Ministero, ma un
+# totale stampato nel contratto che non è la loro somma (dal 1/1/2027: il totale usa già il minimo di giugno 2027). In questa situazione
+# la pagina livello e le tabelle di contratto e home mostrano le due voci e la loro somma, sempre con l'etichetta «somma delle due voci
+# (conto nostro)» e la nota sul totale stampato diverso, con le due fonti: mai come cifra ufficiale. FAQ, strumento per l'annuncio,
+# preavviso, tredicesima e API restano come prima (valori(): la riga è sospesa, nessuna cifra pronta).
+ETICHETTA_SOMMA = "somma delle due voci (conto nostro)"
+
+
+def voci_verificate(v):
+    """(tranche in vigore sospesa, somma delle sue voci) se le voci sono confermate dalle due fonti; altrimenti None."""
+    if not v.get("sospese"):
+        return None
+    t = v["sospese"][-1]
+    if t.get("parti") and t.get("seconda_fonte_ok") and t.get("totale"):
+        return t, sum(D(x) for _, x in t["parti"])
+    return None
+
+
+def valori_pagina(cid, L):
+    """Cifre per la pagina livello e per le tabelle di contratto e home: valori(), oppure, nella terza situazione (logistica), le
+    stesse cifre calcolate sulla somma delle due voci, con calcolata=True e la riga ufficiale in voci (verifica.py le ricalcola)."""
+    v = valori(cid, L)
+    x = voci_verificate(v) if cid == "logistica" else None
+    if not x:
+        return v
+    t, somma = x
+    m = C[cid]
+    w = dict(v)
+    w.update(calcolata=True, voci=t, somma=somma, ultimo=v, mensile=somma, dal=t["dal"],
+             oraria=div(somma, m["divisore_orario"]["valore"]), annuo=somma * m["mensilita"]["valore"],
+             giornaliera=div(somma, m["divisore_giornaliero"]["valore"]) if m.get("divisore_giornaliero") else None,
+             p={o: prorata(somma, o, v["ore_norm"]) for o in sorted({20, 24, 30, v["ore_norm"]})})
+    if m.get("divisore_giornaliero") and m["divisore_giornaliero"].get("valore_alt"):
+        w["giornaliera_alt"] = div(somma, m["divisore_giornaliero"]["valore_alt"])
+    return w
+
+
 # ---------------------------------------------------------------- cifre che scattano a una data (senza rigenerare)
 # Le tabelle cambiano a date già scritte nei contratti (es. logistica 1/1/2027). Se quel giorno nessuno rigenera il sito, la
 # pagina mostrerebbe come «in vigore» il minimo vecchio. Per questo la pagina contiene già oggi anche il pezzo del giorno dello
@@ -292,10 +342,16 @@ def scatto_tabella(cid, pub, vs):
     if not date_s or cid == "domestico":
         return None, vs, ""
     g = date_s[0]
-    vs2 = [al_giorno(g, valori, cid, L) for L in pub]
+    vs2 = [al_giorno(g, valori_pagina, cid, L) for L in pub]
     nuove = [L for L, v, v2 in zip(pub, vs, vs2) if v2["sospese"] and not v["sospese"]]
     avv = ""
-    if nuove:
+    calc = [L for L, v, v2 in zip(pub, vs, vs2) if v2.get("calcolata") and not v.get("calcolata")]
+    if calc:
+        avv = dal_giorno(g, nota(f'<strong>Dal {data_lunga(g)}, totale calcolato da noi.</strong> Per {len(calc)} livelli la tabella del {data_lunga(g)} ha le due voci '
+                                 '(minimo contrattuale ed EPA) uguali nel contratto e nelle tabelle del Ministero, ma il totale stampato nel contratto non è la loro '
+                                 f'somma. Le righe con † mostrano la {ETICHETTA_SOMMA}, non una cifra stampata: le voci e il totale stampato sono nelle pagine '
+                                 'dei livelli che ne hanno una (nome con il link).', "", "alert"))
+    elif nuove:
         avv = dal_giorno(g, nota(f'<strong>Cifre da aggiornare dal {data_lunga(g)}.</strong> Per {len(nuove)} livelli la tabella del {data_lunga(g)} non passa i nostri '
                                  'controlli: le righe con l\'asterisco mostrano l\'ultimo minimo verificato e il minimo in vigore oggi è più alto. '
                                  'I dettagli sono nelle pagine dei livelli che ne hanno una (nome con il link).', "", "alert"))
@@ -304,10 +360,24 @@ def scatto_tabella(cid, pub, vs):
 
 def celle_scatto(g, v, v2):
     """Celle «minimo al mese», «paga oraria», «in vigore dal» che cambiano da sole il giorno g."""
-    quando = lambda x: data_lunga(x["dal"]) + (" *" if x["sospese"] else "")  # noqa: E731
+    quando = lambda x: data_lunga(x["dal"]) + (" †" if x.get("calcolata") else " *" if x["sospese"] else "")  # noqa: E731
     if not g:
         return euro(v["mensile"]), euro(v["oraria"]), quando(v)
     return poi(g, euro(v["mensile"]), euro(v2["mensile"])), poi(g, euro(v["oraria"]), euro(v2["oraria"])), poi(g, quando(v), quando(v2))
+
+
+def ancora_livello(L):
+    """id della riga del livello nella tabella dell'indice: «livello-5-livello», «livello-a3» (lo slug «livello-a3» non si ripete)."""
+    return L["slug"] if L["slug"].startswith("livello-") else f"livello-{L['slug']}"
+
+
+def arrivo_rinvio(p_):
+    """Arrivo del 301 di una pagina tolta: l'indice del contratto con l'ancora della riga del livello, se la riga c'è."""
+    a = RINVII[p_]
+    seg = p_.rstrip("/").split("/")[-1]
+    anc = seg if seg.startswith("livello-") else f"livello-{seg}"
+    f = SITO / a / "index.html"
+    return f"{a}#{anc}" if f.exists() and f'id="{anc}"' in f.read_text(encoding="utf-8") else a
 
 
 def pagina_url(cid, L=None):
@@ -404,7 +474,7 @@ class Rimandi:
             voci.append(f'<li id="f{n}"><a href="{h(url_fonte(i))}" rel="noopener">{h(f["titolo"])}</a> · {h(f["chi"])}.{nota_cnel(i)} '
                         f'<span class="small">Letto il {data_lunga(es["letto_il"])}.</span></li>')
         return (f'<section class="fonti-box" aria-labelledby="fonti-h"><h2 id="fonti-h">{ico("doc")}Fonti</h2><ol>{"".join(voci)}</ol>'
-                f'<p class="small">Controllato il {data_lunga(CONTROLLO)}. Come leggiamo e confrontiamo le fonti: <a href="/come-lavoriamo/">come lavoriamo</a>.</p></section>')
+                f'<p class="small">Controllato il {data_lunga(data_controllo(self.ordine))}. Come leggiamo e confrontiamo le fonti: <a href="/come-lavoriamo/">come lavoriamo</a>.</p></section>')
 
 
 # ---------------------------------------------------------------- risorse
@@ -472,7 +542,7 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
 <meta name="google-site-verification" content="{GOOGLE_VERIFICA_2}">{adsense}
 <title>{h(titolo)}</title>
 <meta name="description" content="{h(descrizione)}">
-{f'<link rel="canonical" href="{url_pag}">' if indicizza else '<meta name="robots" content="noindex">'}
+{f'<link rel="canonical" href="{url_pag}">' if indicizza else '<meta name="robots" content="noindex, follow">'}
 <meta property="og:title" content="{h(titolo)}">
 <meta property="og:description" content="{h(descrizione)}">
 <meta property="og:type" content="website">
@@ -512,13 +582,12 @@ def pagina(percorso, titolo, descrizione, corpo, testata="", briciole=None, json
 <p><strong>{NOME}</strong> riporta i minimi dei contratti collettivi nazionali per livello, con la paga oraria calcolata con il divisore scritto
 nel contratto. Ogni cifra viene da due fonti ufficiali confrontate al centesimo. È un sito indipendente: non è del CNEL, del Ministero del Lavoro,
 di un sindacato o di un'associazione di imprese.</p>
-<p>Fonti controllate il {data_lunga(CONTROLLO)}.</p>
 </div><div>
 <h2>Contratti</h2><ul>{contratti_piede}<li><a href="/colf-badanti/">Colf e badanti: guida per le famiglie</a></li>
 <li><a href="/{INV.P_PRE}">Preavviso di dimissioni e licenziamento</a></li><li><a href="/{INV.P_TRE}">Tredicesima: calcolo per livello</a></li></ul>
 </div><div>
 <h2>Per chi assume</h2><ul><li><a href="/{AN.P_STRUMENTO}">Retribuzione per l'annuncio di lavoro</a></li><li><a href="/{AN.P_GUIDA}">Cosa scrivere nell'annuncio</a></li>
-<li><a href="/{AN.P_PRO}">Per consulenti e aziende</a></li><li><a href="/{AN.P_API}">API</a></li></ul>
+</ul>
 </div><div>
 <h2>Il sito</h2><ul><li><a href="/come-lavoriamo/">Come lavoriamo</a></li><li><a href="/come-lavoriamo/#segnala">Segnala un errore</a></li>
 <li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/contatti/">Contatti</a></li><li><a href="/privacy/">Privacy</a></li></ul>
@@ -598,7 +667,7 @@ def faq_blocco(pid, rim, titolo="Domande frequenti"):
     voci = [x for x in FAQ if x["pagina"] == pid]
     if not voci:
         return "", None
-    blocchi, ld = [], []
+    blocchi, ld, fine_tutte = [], [], []
     for x in voci:
         try:
             a = segnaposto(x["a"])
@@ -607,11 +676,31 @@ def faq_blocco(pid, rim, titolo="Domande frequenti"):
             # la domanda si salta finché non si riscrive in faq.json (o finché la riga torna pubblicabile)
             print(f"AVVISO: FAQ saltata «{x['q'][:50]}» ({e})", file=sys.stderr)
             continue
-        blocchi.append(f'<div class="faq"><h3>{h(x["q"])}</h3><p>{h(a)}{rim.ref(x["fonti"])}</p></div>')
+        blocco = f'<div class="faq"><h3>{h(x["q"])}</h3><p>{h(a)}{rim.ref(x["fonti"])}</p></div>'
+        # 29/12/2026: se una cifra della risposta cambia al prossimo scatto, la risposta visibile cambia da sola quel giorno (data-dal /
+        # data-fino, come le cifre in alto); se da quel giorno la risposta non si può più dare, sparisce. Il JSON-LD resta quello del giorno
+        # della costruzione: cambia solo rigenerando.
+        g = min((d_ for d_ in (prossimo_scatto(c_, L_) for c_, l_ in set(re.findall(r"\{([a-z]+)/([a-z0-9_]+):", x["a"])) if c_ != "domestico"
+                                for L_ in C[c_]["livelli"] if L_["id"] == l_) if d_), default=None)
+        if "{domestico/" in x["a"] and capodanno_domestico():
+            g = min(g, capodanno_domestico()) if g else capodanno_domestico()
+        if g:
+            try:
+                a2 = al_giorno(g, segnaposto, x["a"])
+            except (LookupError, KeyError):
+                a2 = None
+            if a2 is None:
+                blocco = fino_al(g, blocco)
+            elif a2 != a:
+                blocco = fino_al(g, blocco) + dal_giorno(g, f'<div class="faq"><h3>{h(x["q"])}</h3><p>{h(a2)}{rim.ref(x["fonti"])}</p></div>')
+        blocchi.append(blocco)
+        fine_tutte.append(g if g and a2 is None else None)
         ld.append({"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": a}})
     if not blocchi:
         return "", None
     html_ = f'<h2 id="faq">{h(titolo)}</h2><p class="small">Domande che le persone cercano davvero su Google, con la risposta presa dalle fonti.</p>' + "".join(blocchi)
+    if fine_tutte and None not in fine_tutte and len(set(fine_tutte)) == 1:
+        html_ = fino_al(fine_tutte[0], f'<div>{html_}</div>')   # 29/12/2026: nessuna risposta resta da quel giorno: sparisce anche il titolo
     return html_, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": ld}
 
 
@@ -634,12 +723,13 @@ def calcolatore(v, modo, mensilita, titolo, etichetta, max_ore, nota):
 </section>"""
 
 
-def tabella(intest, righe, caption="", num=None, classi=None):
+def tabella(intest, righe, caption="", num=None, classi=None, ids=None):
     num = num if num is not None else list(range(1, len(intest)))
     th = "".join(f'<th scope="col"{" class=\"n\"" if i in num else ""}>{x}</th>' for i, x in enumerate(intest))
     body = ""
     for k, r in enumerate(righe):
         cl = f' class="{classi[k]}"' if classi and classi[k] else ""
+        cl += f' id="{ids[k]}"' if ids and ids[k] else ""
         body += f"<tr{cl}>" + "".join(f'<td{" class=\"n\"" if i in num else ""}>{x}</td>' for i, x in enumerate(r)) + "</tr>"
     cap = f"<caption>{caption}</caption>" if caption else ""
     return f'<div class="tab"><table class="dati">{cap}<thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>'
@@ -668,10 +758,46 @@ def nota_sospesa(cid, v):
                 f'non lo pubblichiamo come minimo. Qui sotto resta l\'ultimo minimo verificato, del {data_lunga(v["dal"])}: quello in vigore oggi è più alto.', "", "alert")
 
 
+def nota_calcolata(v, rim, oggi=None):
+    """Nota della terza situazione: le due voci con le due fonti, la loro somma come conto nostro, il totale stampato diverso.
+    oggi: valori mostrati nel resto della pagina, per il pezzo nascosto che il browser mostra dal giorno della tabella nuova."""
+    t = v["voci"]
+    fa, fb = C["logistica"]["fonte_a"], C["logistica"]["fonte_b"]
+    b = t["fonte_b"]
+    testo = (f'<strong>Totale calcolato da noi.</strong> Dal {data_lunga(t["dal"])} il contratto e le tabelle del Ministero riportano le stesse due voci: '
+             f'{h(voci_txt(t))}{rim.ref([fa, fb])}. La loro somma, {euro(v["mensile"])}, è la {ETICHETTA_SOMMA}: la tabella del contratto stampa come totale '
+             f'{euro(t["totale"])}, che non è la somma delle due voci{rim.ref(fa)}; il Ministero riporta le voci in importi annui (base {euro(b["annuo_base"])}, '
+             f'EPA {euro(b["annuo_epa"])}){rim.ref(fb)}. La somma quindi non è una cifra stampata, e il totale stampato non torna con le voci: '
+             'quando una fonte ufficiale chiarisce il totale, lo riportiamo qui.')
+    if oggi:
+        testo += (f' Il resto della pagina usa ancora la tabella precedente ({euro(oggi["mensile"])} al mese, dal {data_lunga(oggi["dal"])}) '
+                  'fino al prossimo aggiornamento.')
+    else:
+        testo += f' L\'ultimo totale verificato, dal {data_lunga(v["ultimo"]["dal"])}, era {euro(v["ultimo"]["mensile"])}.'
+    return nota(testo, "", "alert")
+
+
 def domestico_vecchio():
     """True quando la tabella del lavoro domestico caricata è di un anno precedente (la nuova esce a gennaio)."""
     L0 = C["domestico"]["livelli"][0]
     return OGGI.year > date.fromisoformat(stato_livello("domestico", L0)[0]["dal"]).year
+
+
+def capodanno_domestico():
+    """29/12/2026: data ISO dalla quale la tabella caricata del lavoro domestico diventa «dell'anno prima», se arriva prima della prossima
+    costruzione (1° gennaio prossimo, se la tabella nuova non è già nei dati); None se è già così o se non succede."""
+    if domestico_vecchio():
+        return None
+    cap = date(OGGI.year + 1, 1, 1)
+    return cap.isoformat() if al_giorno(cap, domestico_vecchio) else None
+
+
+def dom_dicitura(ora, vecchia):
+    """Parole che cambiano quando la tabella del lavoro domestico diventa dell'anno prima: subito, o dal 1° gennaio con data-poi."""
+    if domestico_vecchio():
+        return vecchia
+    cap = capodanno_domestico()
+    return poi(cap, ora, vecchia) if cap else ora
 
 
 def nota_domestico():
@@ -682,9 +808,9 @@ def nota_domestico():
             return ""  # la tabella dell'anno nuovo è già nei dati: nessuna nota da preparare
         return dal_giorno(capodanno.isoformat(), al_giorno(capodanno, nota_domestico))
     anno = date.fromisoformat(stato_livello("domestico", C["domestico"]["livelli"][0])[0]["dal"]).year
-    return nota(f'<strong>Tabella {anno}.</strong> La tabella ufficiale del {OGGI.year} non è ancora in queste pagine: la carichiamo quando il Ministero del Lavoro '
-                f'la pubblica e la copia depositata al CNEL la conferma. Dal 1° gennaio {OGGI.year} i minimi sono più alti di quelli qui sotto '
-                f'(aumento del contratto più adeguamento ISTAT).', "", "alert")
+    return nota(f'<strong>Cifre del {anno}, non quelle in vigore oggi.</strong> Dal 1° gennaio {OGGI.year} i minimi sono più alti (aumento del contratto '
+                f'più adeguamento ISTAT), ma la tabella ufficiale del {OGGI.year} non è pubblicata o non l\'abbiamo ancora letta: la carichiamo quando '
+                f'il Ministero del Lavoro la pubblica e la copia depositata al CNEL la conferma.', "", "alert")
 
 
 def nome_corto(L):
@@ -712,7 +838,7 @@ def scelta_livello(cid, L):
     """Titolo, h1 e frase misurata della pagina livello. Il modello del titolo segue la forma più cercata del contratto
     (misurata il 13/11/2026); la frase registrata è quella del livello, se ha volume."""
     m = C[cid]
-    anno = date.fromisoformat(valori(cid, L)["dal"]).year
+    anno = date.fromisoformat(valori_pagina(cid, L)["dal"]).year
     frase, vol = None, 0
     if cid == "domestico":
         nl = L["nome"][0].lower() + L["nome"][1:]
@@ -767,6 +893,10 @@ def descr_livello(cid, L, v):
         else:
             cands = [f"{L['nome']} del lavoro domestico nel {anno}: {euro(v['oraria'])} l'ora non convivente, {cv}. Calcolo per ore e fonti ufficiali.",
                      f"{L['nome']} colf e badanti {anno}: {euro(v['oraria'])} l'ora, {cv}. Calcolo per ore e fonti."]
+    elif v.get("calcolata"):
+        testa = scelta_livello(cid, L)["h1"]
+        cands = [f"{testa}: dal {data_lunga(v['dal'])} minimo ed EPA fanno {euro(v['mensile'])} al mese (somma delle due voci, conto nostro); il totale stampato è diverso.",
+                 f"{nome_corto(L)} {m['nome_titolo']}: dal {data_lunga(v['dal'])} minimo ed EPA fanno {euro(v['mensile'])} (somma nostra delle due voci)."]
     elif v["sospese"]:
         # riga in vigore sospesa («Cifra da aggiornare»): la descrizione non presenta l'ultimo minimo verificato come quello di oggi
         testa = scelta_livello(cid, L)["h1"]
@@ -828,47 +958,53 @@ def citazione(paragrafi, dopo=""):
     return '<blockquote class="legge">' + "".join(f"<p>{h(_testo_q(p))}</p>" for p in paragrafi) + dopo + "</blockquote>"
 
 
-PAROLE_PROFILI_APERTI = 250   # oltre questa lunghezza l'elenco dei profili si apre a richiesta, per non spingere giù il calcolatore
+# 29/12/2026 (revisione indipendente del 29/12): nella pagina livello resta solo la declaratoria del livello, citata, al massimo
+# MAX_PAROLE_DECLARATORIA parole con il rimando all'articolo. Gli elenchi lunghi dei profili (per esempio i 34 dell'art. 115 del commercio)
+# non si copiano più in ogni pagina: passano in UNA tabella «profilo → livello» nella pagina del contratto (tabella_profili), con
+# etichette brevi tagliate dal testo del contratto (etichette_profilo). Periodo di prova, note a verbale, norme transitorie e passaggi
+# restano nel documento ufficiale (link nelle fonti). verifica.py ritrova ogni pezzo citato e ogni etichetta nel testo ufficiale.
+MAX_PAROLE_DECLARATORIA = 100
 
 
-def _profili_html(prof):
-    n = sum(len(g["esempi"]) for g in prof)
-    corpo = ""
-    for g in prof:
-        et = g.get("gruppo") or g.get("profilo")
-        if et:
-            corpo += f'<p><strong>{h(et)}</strong>' + (f' {h(_testo_q(g["nota_gruppo"]))}' if g.get("nota_gruppo") else "") + "</p>"
-        if g["esempi"]:
-            corpo += _lista(g["esempi"])
-    corpo = f'<blockquote class="legge">{corpo}</blockquote>'
-    titolo = f'<h3>{"Il profilo indicato" if n == 1 else "I profili indicati"} dal contratto</h3>'
-    if len(re.sub(r"<[^>]+>", " ", corpo).split()) > PAROLE_PROFILI_APERTI:
-        return titolo + f'<details class="profili"><summary>Mostra {_gli(n)} {n} profili elencati dal contratto</summary>{corpo}</details>'
-    return titolo + corpo
+def _taglia_parole(t, k):
+    """L'inizio di t entro k parole, tagliato all'ultimo punto, punto e virgola, due punti o virgola; None se non c'è un taglio utile."""
+    parole = t.split()
+    if len(parole) <= k:
+        return t
+    pezzo = " ".join(parole[:k])
+    for seg in (". ", "; ", ": ", ", "):
+        pos = pezzo.rfind(seg.strip())
+        if pos > len(pezzo) // 3:
+            return pezzo[:pos].rstrip(" ,;:")
+    return None
 
 
-def _prova_html(pr, r):
-    out = f'<h3>Periodo di prova</h3>'
-    if pr.get("tabella"):
-        t = pr["tabella"]
-        out += f'<p>Il contratto ({h(_dove(pr["dove"]))}) fissa queste durate per il gruppo di livelli di questa pagina:{r}</p>'
-        out += ('<blockquote class="legge"><table><thead><tr>' + "".join(f"<th>{h(x)}</th>" for x in t["intestazione"]) +
-                "</tr></thead><tbody><tr>" + "".join(f"<td>{h(x)}</td>" for x in t["celle"]) + "</tr></tbody></table>")
-        righe = pr["righe"]
-        out += f"<p>{h(righe[0])}</p>" + ('<ul class="semplice">' + "".join(f"<li>{h(x)}</li>" for x in righe[1:]) + "</ul>" if righe[1:] else "")
-        return out + "</blockquote>"
-    if len(pr["righe"]) == 1:
-        out += f'<p>{h(pr["dove"][0].upper() + pr["dove"][1:])}: {_q(pr["righe"][0])}{r}</p>'
-    else:
-        out += (f'<p>{h(pr["dove"][0].upper() + pr["dove"][1:])}, in due punti:{r}</p><ul>' +
-                "".join(f"<li>{_q(x)}</li>" for x in pr["righe"]) + "</ul>")
-    if pr.get("nota"):
-        out += f'<p>Nello stesso articolo: {_q(pr["nota"])}</p>'
+def declaratoria_breve(q):
+    """Pezzi del contratto che descrivono il livello, in tutto al massimo MAX_PAROLE_DECLARATORIA parole: i paragrafi della declaratoria
+    (con le alternative che la completano) o, se il livello non ne ha una (lavoro domestico AS, BS, CS, DS), i profili dell'art. 9.
+    Un paragrafo che non sta nel limite è tagliato a fine frase o a un segno di punteggiatura e chiuso da «[…]»."""
+    pezzi = [_testo_q(x) for x in q.get("declaratoria", [])] + [_testo_q(x) for x in q.get("alternative", [])]
+    if not pezzi:
+        pezzi = [_testo_q(e) for g in q.get("profili", []) for e in g["esempi"]]
+    out, n = [], 0
+    for t in pezzi:
+        w = len(t.split())
+        if n + w <= MAX_PAROLE_DECLARATORIA:
+            out.append(t)
+            n += w
+            continue
+        if MAX_PAROLE_DECLARATORIA - n >= 20:
+            cut = _taglia_parole(t, MAX_PAROLE_DECLARATORIA - n)
+            if cut:
+                out.append(cut + " […]")
+        elif not out:
+            out.append(_taglia_parole(t, MAX_PAROLE_DECLARATORIA) + " […]")
+        break
     return out
 
 
 def inquadramento_html(cid, L, rim):
-    """Sezione «Chi è inquadrato»: ogni parola del contratto sta in <blockquote> o <q>; il testo nostro è solo l'aggancio."""
+    """Sezione «Chi è inquadrato»: la declaratoria del livello citata (<blockquote>), il parametro e l'aggancio sono testo nostro."""
     q = L.get("inquadramento")
     out = '<h2 id="chi">Chi è inquadrato a questo livello</h2>'
     if not q:
@@ -878,64 +1014,133 @@ def inquadramento_html(cid, L, rim):
     nome = L["nome"][0].lower() + L["nome"][1:] if cid == "domestico" else L["nome"]
     par = q.get("parametro")
     dove = h(_dove(q["dove"]))
-    prof = [g for g in q.get("profili", []) if g.get("esempi") or g.get("gruppo") or g.get("profilo")]
+    pezzi = declaratoria_breve(q)
+    solo_profili = not q.get("declaratoria") and not q.get("alternative")
     if q.get("lettera") and q.get("qualifica"):
         testa = f'Personale viaggiante, qualifica {q["qualifica"]}, lettera {q["lettera"]}' + (f' (parametro {h(_parametro(par))})' if par else "")
         out += f'<p>{testa}. Il contratto ({dove}) descrive così questi conducenti:{r}</p>'
     elif q.get("campo"):
         out += f'<p>Il contratto ({dove}) mette il {h(nome)} nel {_q(q["campo"])} e lo descrive così:{r}</p>'
-    elif not q.get("declaratoria") and not q.get("premessa"):
-        n = sum(len(g["esempi"]) for g in prof)
-        out += (f'<p>Il contratto ({dove}) non ha una descrizione a parte per il {h(nome)}: indica soltanto '
-                f'{"il profilo che vi appartiene" if n == 1 else "i profili che vi appartengono"}.{r}</p>')
+    elif solo_profili:
+        out += (f'<p>Il contratto ({dove}) non ha una descrizione a parte per il {h(nome)}: indica '
+                f'{"il profilo che vi appartiene" if len(pezzi) == 1 else "i profili che vi appartengono"}.{r}</p>')
     elif par:
         out += f'<p>Parametro {h(_parametro(par))} nella scala del contratto. Il testo ({dove}) descrive così il {h(nome)}:{r}</p>'
     else:
         out += f'<p>Il testo del contratto ({dove}) descrive così il {h(nome)}:{r}</p>'
-    dopo = _lista(q["alternative"]) if q.get("alternative") else ""
-    if q.get("premessa") and q.get("disposizioni"):
-        out += citazione([q["premessa"]], _lista(q["disposizioni"], "ol"))
-        out += citazione(q.get("declaratoria", []), dopo) if q.get("declaratoria") else ""
-    elif q.get("premessa") and not q.get("declaratoria"):
-        out += citazione([q["premessa"]])
-    elif q.get("declaratoria"):
-        out += citazione(q["declaratoria"], dopo)
-    if prof:
-        out += _profili_html(prof)
-    for x in q.get("note", []):
-        out += f'<p><strong>{h(x["titolo"])}.</strong> {_q(x["testo"])}</p>'
-    for x in q.get("note_piede", []):
-        out += f'<p class="small">Nota del contratto al profilo {_q(x["profilo"])}: {_q(x["testo"])}</p>'
-    if q.get("nota_a_verbale"):
-        out += f'<p><strong>Nota a verbale.</strong> {_q(q["nota_a_verbale"])}</p>'
-    if q.get("norma_transitoria"):
-        out += '<h3>Norma transitoria</h3><blockquote class="legge">'
-        aperta = False
-        for x in q["norma_transitoria"]:
-            if x.rstrip().endswith(":"):
-                out += ("</ul>" if aperta else "") + f"<p>{h(x)}</p>"
-                aperta = False
-            else:
-                out += ("" if aperta else "<ul>") + f"<li>{h(x)}</li>"
-                aperta = True
-        out += ("</ul>" if aperta else "") + "</blockquote>"
-    if q.get("passaggi"):
-        out += f'<h3>Passaggi di livello</h3><p>Il contratto ({h(_dove(q["passaggi_dove"]))}) fissa i tempi per salire dal livello:{r}</p>'
-        out += '<blockquote class="legge">' + "".join(f'<p><strong>{h(g["gruppo"])}</strong></p>{_lista(g["righe"])}' for g in q["passaggi"]) + "</blockquote>"
-    if q.get("discontinui"):
-        out += f'<p>Addetti a mansioni discontinue o di attesa ({h(_dove(q["discontinui_dove"]))}): {_q(q["discontinui"])}</p>'
-    if q.get("note_a_verbale"):
-        out += '<h3>Note a verbale dell\'articolo</h3><blockquote class="legge">' + _lista(q["note_a_verbale"], "ol") + "</blockquote>"
-    for x in q.get("altri_articoli", []):
-        out += f'<p>Il contratto nomina questo livello anche all\'{h(x["dove"])}:</p>' + citazione([x["testo"]])
-    if q.get("prova"):
-        out += _prova_html(q["prova"], r)
+    out += (citazione([], _lista(pezzi)) if solo_profili else citazione(pezzi))
+    if any(p_.endswith("[…]") for p_ in pezzi):
+        out += f'<p class="small">Il testo continua nel documento ufficiale ({dove}).{r}</p>'
+    if q.get("profili") and not solo_profili:
+        n = len(etichette_livello(q))
+        out += (f'<p>Gli esempi di mansioni che il contratto mette a questo livello ({n}) sono nella tabella '
+                f'<a href="/{pagina_url(cid)}#profili">profilo → livello</a> della pagina del contratto, insieme a quelli degli altri livelli.</p>')
     dec = L.get("declaratoria") or {}
     if dec.get("nota") and (cid, L["id"]) in NOTE_DA_TENERE:
         nota = dec["nota"]
-        if L["id"].startswith(("i_", "l_")):   # la regola dei 6 mesi è già nel testo del contratto citato sopra
+        if L["id"].startswith(("i_", "l_")) and "Questa pagina riguarda" in nota:
             nota = nota[nota.index("Questa pagina riguarda"):]
         out += f'<p class="small">{h(nota)}{rim.ref(dec["fonte"])}</p>'
+    return out
+
+
+_RE_PARENTESI = re.compile(r"\s*\([^()]*\)")
+
+
+_PAROLE_VUOTE = {"che", "quali", "quale", "di", "del", "della", "delle", "dei", "degli", "a", "al", "alla", "ai", "per", "con", "in", "e", "ed", "o",
+                 "il", "lo", "la", "i", "gli", "le", "cui", "da", "gestisce"}
+
+
+def _accorcia(x):
+    """Un pezzo di etichetta entro 12 parole: taglio alla prima virgola o a un trattino, se il pezzo resta sensato; altrimenti
+    le prime parole fino a 10 con «…». Il pezzo non finisce mai con una parola vuota («che», «di»…)."""
+    parole = x.split()
+    if len(parole) <= 12:
+        return x
+    for sep in (",", " – ", " - "):
+        if sep in x:
+            cand = x.split(sep)[0].strip()
+            if sep != ",":
+                cand = sep.join(y for y in x.split(sep)[:2]).strip() if len(cand.split()) < 3 else cand
+            if 2 <= len(cand.split()) <= 12 and cand.split()[-1].lower() not in _PAROLE_VUOTE:
+                return cand
+    corte = parole[:10]
+    while corte and corte[-1].lower().strip(",;:") in _PAROLE_VUOTE:
+        corte.pop()
+    return " ".join(corte).rstrip(" ,;:-–") + "…"
+
+
+def etichette_profilo(t):
+    """Etichette brevi di un profilo del contratto, fatte solo di parole del suo testo (nessuna parola nostra dentro l'etichetta): la
+    parte prima della definizione («Addetto alle pulizie. Svolge…», «pompista specializzato: attende…»), senza parentesi, divisa ai
+    punti e virgola; dove il testo è un elenco dopo i due punti («operai qualificati quali: elettricisti, falegnami…») ogni voce
+    dell'elenco diventa un'etichetta. Un pezzo oltre 12 parole si accorcia (_accorcia)."""
+    t = re.split(r"\.\s+(?=[A-ZÀ-Ú])", t, maxsplit=1)[0]
+    testa, due, coda = t.partition(":")
+    testa = _RE_PARENTESI.sub("", testa).strip()
+    pezzi = None
+    if due:
+        voci = [x.strip(" .") for x in re.split(r"[,;]", _RE_PARENTESI.sub("", coda)) if x.strip(" .")]
+        vuota = testa.split()[-1].lower() in _PAROLE_VUOTE if testa.split() else False
+        if voci and all(len(x.split()) <= 6 for x in voci) and (len(testa.split()) > 6 or vuota):
+            voci = [re.sub(r"^(?:e|ed|o)\s+", "", x) for x in voci]
+            pezzi = voci if len(testa.split()) > 6 else [f"{testa} {x}" for x in voci]
+    if pezzi is None:
+        pezzi = testa.split(";")
+    out = []
+    for x in pezzi:
+        x = _accorcia(_RE_PARENTESI.sub("", x).strip(" .,;:-–"))
+        if not x:
+            continue
+        x = x[0].upper() + x[1:]
+        if x not in out:
+            out.append(x)
+    return out
+
+
+def etichette_livello(q):
+    out = []
+    for g in q.get("profili", []):
+        for e in g["esempi"]:
+            for x in etichette_profilo(_testo_q(e)):
+                if x.lower().startswith("altre qualifiche di valore equivalente"):   # 29/12/2026: frase di chiusura dell'elenco, non un profilo
+                    continue
+                if x not in out:
+                    out.append(x)
+    return out
+
+
+def tabella_profili(cid, rim):
+    """Pagina del contratto: una sola tabella «profilo → livello» con le etichette brevi di tutti i profili del contratto, in ordine
+    alfabetico. Il livello è un link alla sua pagina, o alla sua riga nella tabella dei minimi qui sopra se la pagina non c'è."""
+    import unicodedata
+    righe, fonti, dove = [], [], []
+    for L in C[cid]["livelli"]:
+        q = L.get("inquadramento") or {}
+        if not q.get("profili"):
+            continue
+        fonti.append(q["fonte"])
+        dove.append(_dove(q["dove"]))
+        pubblicato = L in livelli_pubblicati(cid)
+        if pubblicato and ha_pagina(cid, L):
+            cella = f'<a href="/{pagina_url(cid, L)}">{h(L["nome"])}</a>'
+        elif pubblicato:
+            cella = f'<a href="#{ancora_livello(L)}">{h(L["nome"])}</a>'
+        else:
+            cella = h(L["nome"]) + ' <span class="small">(cifra non pubblicata)</span>'
+        for x in etichette_livello(q):
+            righe.append((x, cella))
+    if not righe:
+        return ""
+    chiave = lambda r: unicodedata.normalize("NFD", r[0].lower()).encode("ascii", "ignore").decode()  # noqa: E731
+    righe.sort(key=chiave)
+    dove = list(dict.fromkeys(dove))
+    out = '<h2 id="profili">Profilo → livello: in quale livello è una mansione</h2>'
+    out += (f'<p>I {len(righe)} profili che il contratto usa come esempi ({h(", ".join(dove))}), in ordine alfabetico, con il livello in cui li mette. '
+            f'L\'etichetta è l\'inizio del testo del contratto, accorciato: la descrizione completa di ogni profilo è nel documento ufficiale.'
+            f'{rim.ref(list(dict.fromkeys(fonti)))}</p>')
+    out += (f'<details class="profili"><summary>Mostra la tabella dei {len(righe)} profili</summary>'
+            + tabella(["Profilo (in breve)", "Livello"], [(h(a), b) for a, b in righe], num=[]) + '</details>')
     return out
 
 
@@ -956,16 +1161,19 @@ def posto_e_vicini_dom(L, v):
 def posto_e_vicini(cid, L, v):
     """Due frasi vere prese dai dati del sito: posto del livello per minimo mensile e differenze con i livelli vicini della tabella."""
     pub = [x for x in livelli_pubblicati(cid) if x.get("gruppo_nome") == L.get("gruppo_nome")]
-    vals = {x["id"]: valori(cid, x)["mensile"] for x in pub}
+    vals = {x["id"]: valori_pagina(cid, x)["mensile"] for x in pub}
     ordine = sorted(pub, key=lambda x: vals[x["id"]])
     k = ordine.index(L) + 1
     g = f' del gruppo «{h(L["gruppo_nome"])}»' if L.get("gruppo_nome") else ""
+    # 29/12/2026: nella terza situazione le cifre confrontate sono somme delle due voci calcolate da noi, non totali verificati
+    suff = (" della tabella, dove il minimo è la somma delle due voci calcolata da noi" if any(valori_pagina(cid, x).get("calcolata") for x in pub)
+            else " con le cifre verificate")
     if k == 1:
-        pos = f"il minimo più basso tra {_gli(len(pub))} {len(pub)} livelli{g} con le cifre verificate"
+        pos = f"il minimo più basso tra {_gli(len(pub))} {len(pub)} livelli{g}{suff}"
     elif k == len(pub):
-        pos = f"il minimo più alto tra {_gli(len(pub))} {len(pub)} livelli{g} con le cifre verificate"
+        pos = f"il minimo più alto tra {_gli(len(pub))} {len(pub)} livelli{g}{suff}"
     else:
-        pos = f"il {k}° minimo dal basso tra {_gli(len(pub))} {len(pub)} livelli{g} con le cifre verificate"
+        pos = f"il {k}° minimo dal basso tra {_gli(len(pub))} {len(pub)} livelli{g}{suff}"
     pre, dopo = vicini(cid, L)
     parti = []
     for x in (pre, dopo):
@@ -993,7 +1201,7 @@ def vicini(cid, L):
 
 def pagina_livello(cid, L):
     m = C[cid]
-    v = valori(cid, L)
+    v = valori_pagina(cid, L)
     rim = Rimandi()
     fa, fb = m["fonte_a"], m["fonte_b"]
     cur = v["cur"]
@@ -1001,35 +1209,79 @@ def pagina_livello(cid, L):
     mens = m["mensilita"]["valore"]
     # cifre in alto
     def cifre_html(v):
+        if v.get("calcolata"):
+            t = v["voci"]
+            voci = "".join(f'<div class="cifra"><b>{euro(x)}</b><span>{h(n.split(" (")[0] if n.split(" (")[0].isupper() else n.split(" (")[0].lower())}, '
+                           'voce del contratto e del Ministero</span></div>' for n, x in t["parti"])
+            return (f'<div class="card cifre pull">'
+                    f'<div class="cifra main"><b>{euro(v["mensile"])}</b><span>{ETICHETTA_SOMMA}, al mese dal {data_lunga(v["dal"])}</span></div>'
+                    + voci +
+                    f'<div class="cifra"><b>{euro(t["totale"])}</b><span>totale stampato nella tabella del contratto: non è la somma delle voci</span></div>'
+                    f'<p class="asof">{ico("check")} Voci uguali in due fonti ufficiali{rim.ref([fa, fb])}; la somma è un conto nostro. '
+                    f'Controllato il {data_lunga(data_controllo([fa, fb]))}.</p></div>')
         return (f'<div class="card cifre pull">'
                 f'<div class="cifra main"><b>{euro(v["mensile"])}</b><span>minimo lordo al mese, dal {data_lunga(v["dal"])}</span></div>'
                 f'<div class="cifra"><b>{euro(v["oraria"])}</b><span>paga oraria lorda (÷ {div_o["valore"]})</span></div>'
                 + (f'<div class="cifra"><b>{euro(v["giornaliera"])}</b><span>paga giornaliera (÷ {div_g["valore"]})</span></div>' if v.get("giornaliera") else
                    f'<div class="cifra"><b>{m["ore"]["valore"]} ore</b><span>orario settimanale del contratto</span></div>')
                 + f'<div class="cifra"><b>{euro(v["annuo"])}</b><span>minimo lordo annuo ({mens} mensilità)</span></div>'
-                f'<p class="asof">{ico("check")} Stessa cifra in due fonti ufficiali{rim.ref([fa, fb])}. Controllato il {data_lunga(CONTROLLO)}.</p></div>')
+                f'<p class="asof">{ico("check")} Stessa cifra in due fonti ufficiali{rim.ref([fa, fb])}. Controllato il {data_lunga(data_controllo([fa, fb]))}.</p></div>')
     cifre = cifre_html(v)
-    corpo = cifre + nota_sospesa(cid, v)
+    corpo = cifre + (nota_calcolata(v, rim) if v.get("calcolata") else nota_sospesa(cid, v))
     # prossimo scatto: il pezzo del giorno della nuova tabella è già nella pagina, nascosto fino a quella data
     scatto = prossimo_scatto(cid, L)
+    cambia_posto = False
     if scatto:
-        v2 = al_giorno(scatto, valori, cid, L)
-        if v2["sospese"] and not v["sospese"]:
+        v2 = al_giorno(scatto, valori_pagina, cid, L)
+        cambia_posto = (v2.get("calcolata") and not v["sospese"]) or (not v2["sospese"] and (not v["sospese"] or v.get("calcolata")))
+        if v2.get("calcolata") and not v["sospese"]:
+            # voci verificate, totale calcolato: da quel giorno in alto le due voci e la loro somma (conto nostro), con la nota
+            corpo = fino_al(scatto, cifre) + dal_giorno(scatto, cifre_html(v2)) + dal_giorno(scatto, nota_calcolata(v2, rim, v))
+        elif v2["sospese"] and not v["sospese"]:
             # la tabella nuova non passa i controlli: da quel giorno compare la nota «Cifra da aggiornare» (la cifra in alto resta l'ultima verificata)
             corpo = cifre + dal_giorno(scatto, nota_sospesa(cid, v2))
-        elif not v2["sospese"] and not v["sospese"]:
+        elif not v2["sospese"] and (not v["sospese"] or v.get("calcolata")):
             fine = date.fromisoformat(scatto) - timedelta(days=1)
-            avviso_scatto = nota(f'<strong>Minimo aggiornato dal {data_lunga(scatto)}.</strong> Il resto della pagina usa ancora la tabella '
-                                 f'precedente ({euro(v["mensile"])} al mese, fino al {data_lunga(fine)}) fino al prossimo aggiornamento.', "", "alert")
-            corpo = fino_al(scatto, cifre) + dal_giorno(scatto, cifre_html(v2)) + dal_giorno(scatto, avviso_scatto)
-    corpo += posto_e_vicini(cid, L, v)
+            prima = f'la {ETICHETTA_SOMMA} della tabella precedente' if v.get("calcolata") else "la tabella precedente"
+            avviso_scatto = nota(f'<strong>Minimo aggiornato dal {data_lunga(scatto)}.</strong> Il resto della pagina usa ancora {prima} '
+                                 f'({euro(v["mensile"])} al mese, fino al {data_lunga(fine)}) fino al prossimo aggiornamento.', "", "alert")
+            corpo = (fino_al(scatto, cifre) + fino_al(scatto, nota_calcolata(v, rim)) if v.get("calcolata") else fino_al(scatto, cifre)) \
+                + dal_giorno(scatto, cifre_html(v2)) + dal_giorno(scatto, avviso_scatto)
+    if cambia_posto:
+        # 29/12/2026: anche la frase sul posto del livello cambia da sola il giorno della tabella nuova (stesso meccanismo delle cifre)
+        p_ora, p_poi = posto_e_vicini(cid, L, v), al_giorno(scatto, posto_e_vicini, cid, L, v2)
+        corpo += p_ora if p_ora == p_poi else fino_al(scatto, p_ora) + dal_giorno(scatto, p_poi)
+    else:
+        corpo += posto_e_vicini(cid, L, v)
     corpo += inquadramento_html(cid, L, rim)
     # voci
-    righe = [(h(n), euro(x)) for n, x in cur["parti"]]
     corpo += f'<h2 id="voci">Le voci del minimo mensile</h2>'
-    corpo += f'<p>{"Ultima tabella verificata, dal" if v["sospese"] else "Tabella in vigore dal"} {data_lunga(v["dal"])}.{rim.ref(fa)}</p>'
-    t = tabella(["Voce", "Importo mensile"], righe + [("<strong>Totale</strong>", f"<strong>{euro(v['mensile'])}</strong>")])
-    corpo += t + verifica_frase(cid, L, cur, rim)
+    def voci_html(v):
+      corpo = ""
+      if v.get("calcolata"):
+        t_ = v["voci"]
+        corpo += f'<p>Tabella del contratto dal {data_lunga(v["dal"])}.{rim.ref([fa, fb])}</p>'
+        corpo += tabella(["Voce", "Importo mensile"], [(h(n), euro(x)) for n, x in t_["parti"]] +
+                         [(f"<strong>{ETICHETTA_SOMMA.capitalize()}</strong>", f"<strong>{euro(v['mensile'])}</strong>"),
+                          ("Totale stampato nella tabella del contratto", euro(t_["totale"]))])
+        b_ = t_["fonte_b"]
+        corpo += (f'<p class="small">{ico("check")} Controllo: le due voci sono uguali nel contratto e negli importi annui del Ministero '
+                  f'(base {euro(b_["annuo_base"])}, EPA {euro(b_["annuo_epa"])}, divisi per 12).{rim.ref([fa, fb])} Il totale stampato nel contratto, '
+                  f'{euro(t_["totale"])}, non è la loro somma ({euro(v["mensile"])}): per questo il minimo di questa pagina è la {ETICHETTA_SOMMA}, '
+                  f'non una cifra stampata in una delle due fonti.{rim.ref(fa)}</p>')
+      else:
+        righe = [(h(n), euro(x)) for n, x in v["cur"]["parti"]]
+        corpo += f'<p>{"Ultima tabella verificata, dal" if v["sospese"] else "Tabella in vigore dal"} {data_lunga(v["dal"])}.{rim.ref(fa)}</p>'
+        t = tabella(["Voce", "Importo mensile"], righe + [("<strong>Totale</strong>", f"<strong>{euro(v['mensile'])}</strong>")])
+        corpo += t + verifica_frase(cid, L, v["cur"], rim)
+      return corpo
+
+    def cambia(ora, dopo, tag="div"):
+        """29/12/2026: pezzo che il giorno della tabella nuova lascia il posto alla sua versione con le cifre nuove (data-fino / data-dal)."""
+        if not cambia_posto or ora == dopo:
+            return ora
+        return fino_al(scatto, f"<{tag}>{ora}</{tag}>") + dal_giorno(scatto, f"<{tag}>{dopo}</{tag}>")
+    corpo += cambia(voci_html(v), voci_html(v2) if cambia_posto else "")
     if cid == "terziario":
         corpo += f'<p class="small">{h(m["terzo_elemento"]["testo"])}{rim.ref(fa)}</p>'
     if cid == "multiservizi" and cur.get("edr"):
@@ -1043,6 +1295,8 @@ def pagina_livello(cid, L):
     # paga oraria e giornaliera
     # i divisori sono spiegati una volta nella pagina del contratto (#regole): qui solo i conti del livello
     corpo += '<h2 id="oraria">Paga oraria e giornaliera</h2>'
+    if v.get("calcolata"):
+        corpo += f'<p>Le cifre qui sotto partono dalla {ETICHETTA_SOMMA}, {euro(v["mensile"])} al mese.</p>'
     corpo += f'<div class="formula">{euro(v["mensile"])} ÷ {div_o["valore"]} = <strong>{euro(v["oraria"])}</strong> l\'ora{rim.ref(div_o["fonte"])}</div>'
     if v.get("giornaliera"):
         extra5 = (f'<small>Con il divisore {div_g["valore_alt"]}: {euro(v["mensile"])} ÷ {div_g["valore_alt"]} = {euro(v["giornaliera_alt"])}.</small>' if v.get("giornaliera_alt") else "")
@@ -1069,7 +1323,7 @@ def pagina_livello(cid, L):
         for x, qui in [(pre, False), (L, True), (dopo, False)]:
             if not x:
                 continue
-            vx = valori(cid, x)
+            vx = valori_pagina(cid, x)
             nome = h(x["nome"]) if qui else f'<a href="/{pagina_url(cid, x)}">{h(x["nome"])}</a>'
             diff = "" if qui else (("+" if vx["mensile"] > v["mensile"] else "") + euro(vx["mensile"] - v["mensile"]))
             rr.append((nome, euro(vx["mensile"]), euro(vx["oraria"]), diff))
@@ -1084,8 +1338,21 @@ def pagina_livello(cid, L):
     sc = scelta_livello(cid, L)
     titolo = sc["titolo"]
     registra_titolo(pagina_url(cid, L), titolo, sc["h1"], sc["frase"], sc["volume"])
-    sub = (f'{"Ultimo minimo verificato, dal" if v["sospese"] else "Minimo in vigore dal"} <strong>{data_lunga(v["dal"])}</strong>: {euro(v["mensile"])} lordi al mese, {euro(v["oraria"])} l\'ora. '
-           f'{h(m["nome"])}, codice CNEL {m["codice_cnel"]}.')
+    if v.get("calcolata"):
+        sub = (f'Dal <strong>{data_lunga(v["dal"])}</strong>: {h(voci_txt(v["voci"]))}, in tutto {euro(v["mensile"])} al mese, {ETICHETTA_SOMMA}; '
+               f'il totale stampato nel contratto è diverso. {h(m["nome"])}, codice CNEL {m["codice_cnel"]}.')
+    else:
+        sub = (f'{"Ultimo minimo verificato, dal" if v["sospese"] else "Minimo in vigore dal"} <strong>{data_lunga(v["dal"])}</strong>: {euro(v["mensile"])} lordi al mese, {euro(v["oraria"])} l\'ora. '
+               f'{h(m["nome"])}, codice CNEL {m["codice_cnel"]}.')
+    if cambia_posto:
+        # 29/12/2026: anche la riga sotto il titolo cambia da sola il giorno della tabella nuova
+        if v2.get("calcolata"):
+            sub2 = (f'Dal <strong>{data_lunga(v2["dal"])}</strong>: {h(voci_txt(v2["voci"]))}, in tutto {euro(v2["mensile"])} al mese, {ETICHETTA_SOMMA}; '
+                    f'il totale stampato nel contratto è diverso. {h(m["nome"])}, codice CNEL {m["codice_cnel"]}.')
+        else:
+            sub2 = (f'Minimo in vigore dal <strong>{data_lunga(v2["dal"])}</strong>: {euro(v2["mensile"])} lordi al mese, {euro(v2["oraria"])} l\'ora. '
+                    f'{h(m["nome"])}, codice CNEL {m["codice_cnel"]}.')
+        sub = cambia(sub, sub2, "span")
     testata = banda(m["nome_breve"], sc["h1"], sub)
     ld = [x for x in [faq_ld] if x]
     pagina(pagina_url(cid, L), titolo, descr_livello(cid, L, v), corpo, testata,
@@ -1125,11 +1392,16 @@ def aumenti_html(cid, L, v, rim):
     out = '<h2 id="aumenti">Aumenti già firmati</h2>'
     fut = v["future"]
     pub = [t for t in fut if t["pubblicabile"]]
+    # 29/12/2026: il giorno del prossimo scatto le etichette «(in vigore)» passano da sole alla riga nuova (data-poi), senza rigenerare
+    sc_ = prossimo_scatto(cid, L)
+    v2_ = al_giorno(sc_, valori_pagina, cid, L) if sc_ else None
+    nuova_ok = bool(v2_) and not v["sospese"] and not v2_["sospese"] and not v2_.get("calcolata")
+    nuova_calc = bool(v2_) and not v["sospese"] and bool(v2_.get("calcolata"))
     if pub:
         righe, prec = [], v["mensile"]
         for t in pub:
             tot = totale(t)
-            righe.append((data_lunga(t["dal"]), euro(tot), "+" + euro(tot - prec), euro(div(tot, m["divisore_orario"]["valore"]))))
+            righe.append((poi(sc_, data_lunga(t["dal"]), data_lunga(t["dal"]) + " (in vigore)") if nuova_ok and t["dal"] == sc_ else data_lunga(t["dal"]), euro(tot), "+" + euro(tot - prec), euro(div(tot, m["divisore_orario"]["valore"]))))
             prec = tot
         out += f'<p>Prossimi minimi già fissati.{rim.ref([fa, fb])}</p>'
         out += tabella(["Dal", "Minimo al mese", "Aumento", "Paga oraria"], righe)
@@ -1140,7 +1412,7 @@ def aumenti_html(cid, L, v, rim):
         if t.get("seconda_fonte_ok") and t.get("parti"):
             out += nota(f'Dal {data_lunga(t["dal"])} il contratto prevede: {h(voci_txt(t))} (voci uguali nel contratto e nelle tabelle del Ministero). '
                         f'Il totale stampato nel contratto, {euro(t["totale"])}, non è però la somma di queste voci '
-                        f'({euro(sum(D(x) for _, x in t["parti"]))}): per questo non lo mettiamo nella tabella qui sopra.', "", "alert")
+                        f'(somma delle due voci, conto nostro: {euro(sum(D(x) for _, x in t["parti"]))}): per questo non lo mettiamo nella tabella qui sopra.', "", "alert")
         else:
             out += nota(f'Dal {data_lunga(t["dal"])} il contratto prevede un altro importo, ma la riga non passa i nostri controlli '
                         f'({h("; ".join(t["motivi"]))}): la pubblichiamo quando una fonte ufficiale la chiarisce.', "", "alert")
@@ -1150,9 +1422,19 @@ def aumenti_html(cid, L, v, rim):
         out += f'<p>Nessun altro aumento è scritto nel contratto fino alla scadenza ({data_lunga(m["testo"]["scadenza"])}).</p>'
     else:
         out += f'<p class="small">Scadenza del contratto: {data_lunga(m["testo"]["scadenza"])}.</p>'
-    if v["storico"]:
-        righe = [(data_lunga(t["dal"]), euro(totale(t)), euro(div(totale(t), m["divisore_orario"]["valore"]))) for t in v["storico"]] + \
-                [(data_lunga(v["dal"]) + (" (ultimo verificato)" if v["sospese"] else " (in vigore)"), euro(v["mensile"]), euro(v["oraria"]))]
+    if v["storico"] or v.get("calcolata"):
+        righe = [(data_lunga(t["dal"]), euro(totale(t)), euro(div(totale(t), m["divisore_orario"]["valore"]))) for t in v["storico"]]
+        if v.get("calcolata"):
+            u = v["ultimo"]
+            righe += [(data_lunga(u["dal"]) + " (ultimo totale verificato)", euro(u["mensile"]), euro(u["oraria"])),
+                      (data_lunga(v["dal"]) + " (somma delle due voci, conto nostro)", euro(v["mensile"]), euro(v["oraria"]))]
+        else:
+            et_ = data_lunga(v["dal"]) + (" (ultimo verificato)" if v["sospese"] else " (in vigore)")
+            if nuova_ok:
+                et_ = poi(sc_, et_, data_lunga(v["dal"]))
+            elif nuova_calc:
+                et_ = poi(sc_, et_, data_lunga(v["dal"]) + " (ultimo totale verificato)")
+            righe += [(et_, euro(v["mensile"]), euro(v["oraria"]))]
         out += f'<h3>I minimi precedenti</h3>' + tabella(["Dal", "Minimo al mese", "Paga oraria"], righe)
     return out
 
@@ -1180,13 +1462,14 @@ def pagina_domestico(L):
     rim = Rimandi()
     fa, fb = m["fonte_a"], m["fonte_b"]
     ind = v["ind"]
+    anno_t = dom_dicitura("", f' {date.fromisoformat(v["dal"]).year}')   # tabella dell'anno prima: l'anno accanto a ogni cifra (dal 1° gennaio da solo)
     cifre = (f'<div class="card cifre pull">'
-             f'<div class="cifra main"><b>{euro(v["oraria"])}</b><span>paga oraria lorda, chi non convive (tabella C)</span></div>'
-             f'<div class="cifra"><b>{euro(v["conv"])}</b><span>minimo mensile, chi convive (tabella A)</span></div>'
+             f'<div class="cifra main"><b>{euro(v["oraria"])}</b><span>paga oraria lorda{anno_t}, chi non convive (tabella C)</span></div>'
+             f'<div class="cifra"><b>{euro(v["conv"])}</b><span>minimo mensile{anno_t}, chi convive (tabella A)</span></div>'
              + (f'<div class="cifra"><b>{euro(ind)}</b><span>indennità di funzione al mese (livelli D e DS)</span></div>' if ind else
                 f'<div class="cifra"><b>{euro(v["p"][20])}</b><span>al mese a 20 ore settimanali, chi non convive</span></div>')
              + f'<div class="cifra"><b>{euro(v["annuo_conv"])}</b><span>minimo annuo da convivente (13 mensilità)</span></div>'
-             f'<p class="asof">{ico("check")} Tabella {"con decorrenza" if domestico_vecchio() else "in vigore dal"} {data_lunga(v["dal"])}, uguale nelle due copie ufficiali{rim.ref([fa, fb])}. Controllato il {data_lunga(CONTROLLO)}.</p></div>')
+             f'<p class="asof">{ico("check")} Tabella {dom_dicitura("in vigore dal", "con decorrenza")} {data_lunga(v["dal"])}, uguale nelle due copie ufficiali{rim.ref([fa, fb])}. Controllato il {data_lunga(data_controllo([fa, fb]))}.</p></div>')
     corpo = cifre + nota_domestico()
     corpo += posto_e_vicini_dom(L, v)
     corpo += inquadramento_html(cid, L, rim)
@@ -1259,7 +1542,10 @@ def pagina_domestico(L):
     sc = scelta_livello(cid, L)
     titolo = sc["titolo"]
     registra_titolo(pagina_url(cid, L), titolo, sc["h1"], sc["frase"], sc["volume"])
-    sub = (f'Tabella ufficiale {"con decorrenza" if domestico_vecchio() else "in vigore dal"} <strong>{data_lunga(v["dal"])}</strong>: {euro(v["oraria"])} l\'ora per chi non convive, '
+    cap_ = capodanno_domestico()
+    sub = ((f"Cifre del {date.fromisoformat(v['dal']).year}: la tabella del {OGGI.year} non è ancora pubblicata o letta. " if domestico_vecchio() else
+            dal_giorno(cap_, f"<span>Cifre del {date.fromisoformat(v['dal']).year}: la tabella del {cap_[:4]} non è ancora pubblicata o letta. </span>") if cap_ else "") +
+           f'Tabella ufficiale {dom_dicitura("in vigore dal", "con decorrenza")} <strong>{data_lunga(v["dal"])}</strong>: {euro(v["oraria"])} l\'ora per chi non convive, '
            + (f'{euro(v["conv_tot"])} al mese per chi convive ({euro(v["conv"])} più {euro(ind)} di indennità di funzione).' if ind else f'{euro(v["conv"])} al mese per chi convive.')
            + f' CCNL lavoro domestico, codice CNEL {m["codice_cnel"]}.')
     testata = banda("Colf e badanti", sc["h1"], sub)
@@ -1279,26 +1565,40 @@ def pagina_contratto(cid):
         corpo += (f'<div class="card cifre pull"><div class="cifra main"><b>{euro(vs[0]["oraria"])} – {euro(vs[-1]["oraria"])}</b><span>paga oraria, chi non convive</span></div>'
                   f'<div class="cifra"><b>{euro(vs[0]["conv"])} – {euro(vs[-1]["conv"])}</b><span>minimo mensile, chi convive</span></div>'
                   f'<div class="cifra"><b>13</b><span>mensilità (art. 39)</span></div><div class="cifra"><b>54 / 40 ore</b><span>orario massimo settimanale, convivente / non</span></div>'
-                  f'<p class="asof">{ico("check")} Tabella {"con decorrenza" if domestico_vecchio() else "in vigore dal"} {data_lunga(vs[0]["dal"])}, uguale nelle due copie ufficiali{rim.ref([fa, fb])}.</p></div>')
+                  f'<p class="asof">{ico("check")} Tabella {dom_dicitura("in vigore dal", "con decorrenza")} {data_lunga(vs[0]["dal"])}, uguale nelle due copie ufficiali{rim.ref([fa, fb])}.</p></div>')
         corpo += nota_domestico()
         righe = [(f'<a href="/{pagina_url(cid, L)}">{h(L["nome"])}</a>', euro(v["oraria"]), euro(v["conv"]) + (f" + {euro(v['ind'])}" if v["ind"] else ""),
                   euro(v["p"][20])) for L, v in zip(pub, vs)]
         corpo += '<h2 id="tabella">Minimi 2026 per livello</h2>'
         corpo += f'<p>{h(m["nota_fonti"])}{rim.ref([fa, fb])}</p>'
-        corpo += tabella(["Livello", "Paga oraria (non convivente)", "Mensile (convivente)", "A 20 ore settimanali"], righe)
+        corpo += tabella(["Livello", "Paga oraria (non convivente)", "Mensile (convivente)", "A 20 ore settimanali"], righe,
+                         ids=[ancora_livello(L) for L in pub])
         corpo += ('<p class="small">Per i livelli D e DS la tabella stampa a parte l\'indennità di funzione, che fa parte della retribuzione minima '
                   f'(art. 34, comma 2): le due cifre vanno sommate.{rim.ref("cnel_245143")}</p>')
         corpo += '<p>Chi assume trova orari, vitto e alloggio, notturno e tredicesima nella <a href="/colf-badanti/">guida per le famiglie</a>.</p>'
+        corpo += tabella_profili(cid, rim)
     else:
-        vs = [valori(cid, L) for L in pub]
+        vs = [valori_pagina(cid, L) for L in pub]
         corpo += (f'<div class="card cifre pull"><div class="cifra main"><b>{len(pub)}</b><span>livelli con le cifre verificate</span></div>'
                   f'<div class="cifra"><b>÷ {m["divisore_orario"]["valore"]}</b><span>divisore orario ({h(m["divisore_orario"]["dove"].split(" del CCNL")[0])})</span></div>'
                   f'<div class="cifra"><b>{m["mensilita"]["valore"]}</b><span>mensilità ({h(m["mensilita"]["dove"].split(" del CCNL")[0])})</span></div>'
                   f'<div class="cifra"><b>{m["ore"]["valore"]} ore</b><span>orario settimanale normale</span></div>'
-                  f'<p class="asof">{ico("check")} Ogni cifra è uguale in due fonti ufficiali{rim.ref([fa, fb])}. Controllato il {data_lunga(CONTROLLO)}.</p></div>')
+                  f'<p class="asof">{ico("check")} Ogni cifra è uguale in due fonti ufficiali{rim.ref([fa, fb])}'
+                  + ("; nelle righe con † sono uguali le due voci e la somma è un conto nostro" if any(v.get("calcolata") for v in vs) else
+                     # 29/12/2026: se le righe con † arrivano allo scatto, la frase cambia da sola quel giorno
+                     dal_giorno(g_i, "<span>; nelle righe con † sono uguali le due voci e la somma è un conto nostro</span>")
+                     if (g_i := scatto_tabella(cid, pub, vs)[0]) and any(al_giorno(g_i, valori_pagina, cid, L).get("calcolata") for L in pub) else "")
+                  + f'. Controllato il {data_lunga(data_controllo([fa, fb]))}.</p></div>')
         corpo += '<h2 id="tabella">Minimi in vigore oggi, livello per livello</h2>'
         corpo += f'<p>{h(m["nota_fonti"])}{rim.ref([fa, fb, m["testo"]["fonte"]])}</p>'
-        sosp = [(L, v) for L, v in zip(pub, vs) if v["sospese"]]
+        calc = [(L, v) for L, v in zip(pub, vs) if v.get("calcolata")]
+        sosp = [(L, v) for L, v in zip(pub, vs) if v["sospese"] and not v.get("calcolata")]
+        if calc:
+            t0 = calc[0][1]["voci"]
+            corpo += nota(f'<strong>Totale calcolato da noi.</strong> Per {len(calc)} livelli ({h(calc[0][0].get("gruppo_nome") or "vedi la tabella").lower()}) la tabella del '
+                          f'{data_lunga(t0["dal"])} ha le due voci, minimo contrattuale ed EPA, uguali nel contratto e nelle tabelle del Ministero{rim.ref([fa, fb])}, ma il totale '
+                          f'stampato nel contratto non è la loro somma{rim.ref(fa)}. Le righe con † mostrano la {ETICHETTA_SOMMA}, non una cifra stampata in una delle due '
+                          'fonti; le voci e il totale stampato sono nelle pagine dei livelli che ne hanno una (nome con il link).', "", "alert")
         if sosp:
             t0 = sosp[0][1]["sospese"][-1]
             corpo += nota(f'<strong>Cifre da aggiornare.</strong> Per {len(sosp)} livelli ({h(sosp[0][0].get("gruppo_nome") or "vedi la tabella").lower()}) la riga del '
@@ -1309,11 +1609,11 @@ def pagina_contratto(cid):
         corpo += avv_sc
         gruppi = list(dict.fromkeys(L.get("gruppo_nome", "") for L in pub))
         for g in gruppi:
-            righe = [(f'<a href="/{pagina_url(cid, L)}">{h(L["nome"])}</a>', *celle_scatto(g_sc, v, v2))
-                     for L, v, v2 in zip(pub, vs, vs2) if L.get("gruppo_nome", "") == g]
+            nel_gruppo = [(L, v, v2) for L, v, v2 in zip(pub, vs, vs2) if L.get("gruppo_nome", "") == g]
+            righe = [(f'<a href="/{pagina_url(cid, L)}">{h(L["nome"])}</a>', *celle_scatto(g_sc, v, v2)) for L, v, v2 in nel_gruppo]
             if g:
                 corpo += f"<h3>{h(g)}</h3>"
-            corpo += tabella(["Livello", "Minimo al mese", "Paga oraria", "In vigore dal"], righe)
+            corpo += tabella(["Livello", "Minimo al mese", "Paga oraria", "In vigore dal"], righe, ids=[ancora_livello(L) for L, _, _ in nel_gruppo])
         if cid == "logistica":
             corpo += f'<p class="small">{h(m["edr"]["testo"])}{rim.ref(m["edr"]["fonte"])}</p>'
         if m.get("extra_tabella"):
@@ -1326,6 +1626,7 @@ def pagina_contratto(cid):
                 corpo += ('<p class="small">Gli operatori di vendita hanno una tabella a parte nello stesso contratto; qui riportiamo solo il minimo mensile, '
                           f'confrontato con Filcams, senza pagina dedicata.{rim.ref([fa, fb])}</p>' + tabella(["Categoria", "Minimo al mese"], rr))
         corpo += calendario(cid, pub, rim)
+        corpo += tabella_profili(cid, rim)
     corpo += AN.riquadro(sys.modules[__name__], cid) + INV.riquadro(sys.modules[__name__], cid)
     corpo += AD
     # regole
@@ -1366,7 +1667,7 @@ def pagina_contratto(cid):
              "multiservizi": "CCNL multiservizi e pulizie: livelli e paga oraria (divisore 173) dal 1° ottobre 2026, tutte le rate fino al 2029, 14 mensilità. Fonti ufficiali.",
              "logistica": "CCNL logistica, trasporto merci e spedizione: minimi ed EPA per livello dal 1° gennaio 2026, paga oraria (divisore 168), magazzino, autisti e rider.",
              "domestico": "CCNL lavoro domestico 2026: livelli di colf e badanti, paga oraria per chi lavora a ore e minimo mensile per chi convive. Tabella ufficiale."}[cid]
-    sub = {"domestico": f"Tabella ufficiale {'con decorrenza' if domestico_vecchio() else 'in vigore dal'} 1° gennaio 2026, livello per livello, per chi convive e per chi lavora a ore."}.get(
+    sub = {"domestico": f"Tabella ufficiale {dom_dicitura('in vigore dal', 'con decorrenza')} 1° gennaio 2026, livello per livello, per chi convive e per chi lavora a ore."}.get(
         cid, f"{h(m['nome'])}: minimo mensile, paga oraria e aumenti già firmati per ogni livello. Codice CNEL {m['codice_cnel']}.")
     testata = banda(f"CCNL · codice CNEL {m['codice_cnel']}", h1, sub)
     pagina(pagina_url(cid), titolo, descr, corpo, testata, briciole=[("Home", ""), (m["nome_breve"], pagina_url(cid))], jsonld=[x for x in [faq_ld] if x])
@@ -1397,27 +1698,51 @@ def calendario(cid, pub, rim):
         return ""
     intest = ["Livello", "Oggi"] + [data_lunga(d_) for d_ in date_f]
     righe = []
+    segna = lambda x: euro(x["mensile"]) + (" †" if x.get("calcolata") else " *" if x["sospese"] else "")  # noqa: E731
+    g_sc = scatto_tabella(cid, pub, [valori_pagina(cid, L) for L in pub])[0]
     for L in pub:
-        v = valori(cid, L)
+        v = valori_pagina(cid, L)
         per = {t["dal"]: t for t in v["future"]}
-        righe.append([f'<a href="/{pagina_url(cid, L)}">{h(L["nome"])}</a>', euro(v["mensile"]) + (" *" if v["sospese"] else "")] +
+        # 29/12/2026: la colonna «Oggi» cambia da sola il giorno del prossimo scatto (data-poi), senza rigenerare
+        oggi_c = poi(g_sc, segna(v), segna(al_giorno(g_sc, valori_pagina, cid, L))) if g_sc else segna(v)
+        righe.append([f'<a href="/{pagina_url(cid, L)}">{h(L["nome"])}</a>', oggi_c] +
                      [euro(totale(per[d_])) if d_ in per and per[d_]["pubblicabile"] else "—" for d_ in date_f])
     out = '<h2 id="calendario">Calendario degli aumenti già firmati</h2>'
     out += f'<p>Minimo mensile di ogni livello alle date già scritte nel contratto. Il trattino indica una cifra che non pubblichiamo (vedi sotto).{rim.ref([m["fonte_a"], m["fonte_b"]])}</p>'
     return out + tabella(intest, righe)
 
 
+def voci_calcolabili(cid, L, t):
+    """Tranche non pubblicabile della logistica che le pagine mostrano come voci e loro somma (conto nostro) da quel giorno:
+    livello pubblicato e terza situazione di valori_pagina() alla data della tranche."""
+    if cid != "logistica" or t["pubblicabile"] or L not in livelli_pubblicati(cid):
+        return False
+    w = al_giorno(t["dal"], valori_pagina, cid, L)
+    return bool(w.get("calcolata")) and w["voci"]["dal"] == t["dal"]
+
+
 def esclusi_html(cid):
     righe = []
+    calc = False
     for L in C[cid]["livelli"]:
         for t in tranche_livello(cid, L["id"]):
             if not t["pubblicabile"] and not (cid == "metalmeccanici" and t["dal"] > OGGI.isoformat()):
-                righe.append((h(L["nome"]), data_lunga(t["dal"]), h("; ".join(t["motivi"]))))
+                if voci_calcolabili(cid, L, t):
+                    # 29/12/2026: riga non pubblicata come totale, ma le voci e la loro somma sono nelle pagine: si dice così, non «resta fuori»
+                    calc = True
+                    motivo = (f'totale stampato {euro(D(t["totale"]))} diverso dalla somma delle voci: pubblichiamo le due voci e la loro somma, '
+                              f'{euro(sum(D(x) for _, x in t["parti"]))}, conto nostro, non il totale stampato')
+                    righe.append((h(L["nome"]), data_lunga(t["dal"]), h(motivo)))
+                else:
+                    righe.append((h(L["nome"]), data_lunga(t["dal"]), h("; ".join(t["motivi"]))))
     if not righe:
         return ('<h2 id="esclusi">Cifre escluse</h2><p>Per questo contratto tutte le cifre lette hanno passato i due controlli: la somma delle voci '
                 'e il confronto con la seconda fonte.</p>')
     return ('<h2 id="esclusi">Cifre che non pubblichiamo</h2><p>Queste righe sono nei documenti ufficiali ma non passano i nostri controlli. Non le correggiamo '
-            'a mano e non le stimiamo: restano fuori finché una fonte ufficiale non le chiarisce.</p>'
+            'a mano e non le stimiamo.'
+            + (' Dove le due voci sono uguali nelle due fonti e solo il totale stampato non torna, pubblichiamo le voci e la loro somma, conto nostro; '
+               'le altre righe' if calc else ' Queste righe')
+            + ' restano fuori finché una fonte ufficiale non le chiarisce.</p>'
             + tabella(["Livello", "Dal", "Motivo"], righe, num=[]))
 
 
@@ -1433,7 +1758,7 @@ def colf_badanti():
              f'<div class="cifra"><b>{euro(vs["cs"]["conv"])}</b><span>al mese per una badante convivente CS</span></div>'
              f'<div class="cifra"><b>{euro(A["BS"]["F_totale"])}</b><span>al giorno per vitto e alloggio non dati</span></div>'
              f'<div class="cifra"><b>13</b><span>mensilità: c\'è la tredicesima</span></div>'
-             f'<p class="asof">{ico("check")} Tabella ufficiale {"con decorrenza" if domestico_vecchio() else "in vigore dal"} 1° gennaio 2026{rim.ref([fa, fb])}.</p></div>')
+             f'<p class="asof">{ico("check")} Tabella ufficiale {dom_dicitura("in vigore dal", "con decorrenza")} 1° gennaio 2026{rim.ref([fa, fb])}.</p></div>')
     corpo += nota_domestico()
     corpo += '<h2 id="livello">1. Scegliere il livello giusto</h2>'
     corpo += f'<p>Il livello dipende da cosa fa la persona, non da quante ore lavora. Il contratto (art. 9) indica questi profili.{rim.ref("cnel_245143")}</p>'
@@ -1513,13 +1838,13 @@ def home():
     rim = Rimandi()
     blocchi = ""
     n = 0
-    da_agg = False
+    da_agg = da_calc = False
     avvisi_sc = ""
     for cid in ORDINE:
         m = C[cid]
         righe = ""
         pub = livelli_pubblicati(cid)
-        vs = [valori(cid, L) for L in pub]
+        vs = [valori_pagina(cid, L) for L in pub]
         g_sc, vs2, avv_sc = scatto_tabella(cid, pub, vs)
         avvisi_sc += avv_sc
         for L, v, v2 in zip(pub, vs, vs2):
@@ -1528,7 +1853,9 @@ def home():
                 cifra, ora, quando = v["conv_txt"] + ' <span class="small">convivente</span>', euro(v["oraria"]), data_lunga(v["dal"])
             else:
                 cifra, ora, quando = celle_scatto(g_sc, v, v2)
-            if v.get("sospese"):
+            if v.get("calcolata"):
+                da_calc = True
+            elif v.get("sospese"):
                 da_agg = True
             righe += (f'<tr data-riga="{h(SINONIMI[cid] + " " + chiavi_livello(L))}"><td><a href="/{pagina_url(cid, L)}">{h(L["nome"])}</a></td>'
                       f'<td class="n">{cifra}</td><td class="n">{ora}</td><td class="n nascondi-m">{quando}</td></tr>')
@@ -1547,6 +1874,10 @@ def home():
     if da_agg:
         corpo += nota('<strong>Cifre da aggiornare.</strong> Le righe con l\'asterisco mostrano l\'ultimo minimo verificato: la tabella più recente del contratto '
                       'non passa i nostri controlli e il minimo in vigore oggi è più alto. I dettagli sono nelle pagine dei livelli che ne hanno una (nome con il link).', "", "alert")
+    if da_calc:
+        corpo += nota(f'<strong>Totale calcolato da noi.</strong> Le righe con † (logistica) mostrano la {ETICHETTA_SOMMA}: minimo contrattuale ed EPA sono '
+                      'uguali nel contratto e nelle tabelle del Ministero, ma il totale stampato nel contratto non è la loro somma. Voci e totale stampato sono '
+                      'nelle pagine dei livelli che ne hanno una (nome con il link).', "", "alert")
     corpo += avvisi_sc
     corpo += nota_domestico()
     corpo += blocchi + '<p class="vuoto-ricerca" data-vuoto hidden>Nessun livello trovato. Prova con il nome del contratto (commercio, metalmeccanici, multiservizi, logistica, colf).</p>'
@@ -1577,7 +1908,7 @@ def home():
 MODULO = """<form name="segnalazioni" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form card">
 <input type="hidden" name="form-name" value="segnalazioni">
 <p class="hp"><label>Lascia vuoto questo campo <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<label>Pagina o cifra<input type="text" name="pagina" required maxlength="300" placeholder="Per esempio /terziario-commercio/4-livello/"></label>
+<label>Pagina o cifra<input type="text" name="pagina" required maxlength="300" placeholder="Per esempio /terziario-commercio/5-livello/"></label>
 <label>Cosa non torna?<textarea name="messaggio" required rows="5" maxlength="3000"></textarea></label>
 <label>Fonte ufficiale (facoltativa)<input type="url" name="fonte" maxlength="500" placeholder="https://"></label>
 <label>La tua email (facoltativa, solo se vuoi una risposta)<input type="email" name="email" maxlength="200" autocomplete="email"></label>
@@ -1597,7 +1928,8 @@ def come_lavoriamo():
     ncorr = len(carica("correzioni_ocr.json")["correzioni"])
     corpo = (f'<div class="card pull"><p style="margin:0"><strong>Ogni cifra del sito viene da due fonti ufficiali e deve essere uguale in entrambe, al centesimo.</strong> '
              f'Il {data_lunga(CONTROLLO)} abbiamo letto {len(FONTI)} documenti ufficiali e confrontato {tot} righe di tabella (livello per data): '
-             f'{pub} hanno passato i controlli, {tot - pub} restano fuori con il motivo scritto.</p></div>')
+             f'{pub} hanno passato i controlli, {tot - pub} restano fuori con il motivo scritto.</p>'
+             '<p style="margin:10px 0 0">Le pagine sono generate da un programma a partire dai dati; cifre, date e link li controlla un programma prima di ogni pubblicazione.</p></div>')
     corpo += '<h2 id="regola">La regola: somma e seconda fonte</h2><div class="testo"><ol>'
     corpo += ('<li><strong>La somma.</strong> Quando la tabella stampa le voci (paga base, contingenza, elemento d\'area…) e il totale, le voci devono sommare al totale. '
               'Se non tornano, la riga non si pubblica, anche se l\'errore è di pochi centesimi.</li>'
@@ -1657,7 +1989,7 @@ MODULO_CONTATTI = """<form name="contatti" method="POST" data-netlify="true" net
 <option value="domanda-dati">Una domanda sui dati o sulle fonti</option><option value="privacy">I miei dati personali</option>
 <option value="altro">Altro sul sito</option></select></label>
 <label>Il tuo messaggio<textarea name="messaggio" required rows="6" maxlength="3000"></textarea></label>
-<label>Pagina del sito (facoltativa)<input type="text" name="pagina" maxlength="300" placeholder="Per esempio /terziario-commercio/4-livello/"></label>
+<label>Pagina del sito (facoltativa)<input type="text" name="pagina" maxlength="300" placeholder="Per esempio /terziario-commercio/5-livello/"></label>
 <label>La tua email (facoltativa, solo se vuoi una risposta)<input type="email" name="email" maxlength="200" autocomplete="email"></label>
 <label class="check"><input type="checkbox" name="consenso" value="si" required><span>Accetto che il messaggio, e l'email se l'ho scritta, siano conservati per leggere e rispondere al messaggio (vedi la <a href="/privacy/#contatti">privacy</a>).</span></label>
 <p class="small" data-errore hidden style="margin:0;color:var(--warm-ink);font-weight:700">Invio non riuscito. Riprova tra poco.</p>
@@ -1734,7 +2066,7 @@ def privacy():
              f'{AN.PRIVACY}'
              '<h2>I tuoi diritti</h2><p>Puoi chiedere accesso, correzione, cancellazione, limitazione, portabilità e opposizione (artt. 15-22 GDPR) e fare reclamo al Garante per la protezione dei dati '
              'personali (<a href="https://www.garanteprivacy.it" rel="noopener">garanteprivacy.it</a>).</p>'
-             f'<h2>Modifiche</h2><p>Aggiorniamo questa pagina quando il sito cambia. Ultimo aggiornamento: {data_lunga(max(CONTROLLO, AN.AGGIORNATO, PRIVACY_AGGIORNATA))}.</p></div>')
+             f'<h2>Modifiche</h2><p>Aggiorniamo questa pagina quando il sito cambia. Ultimo aggiornamento: {data_lunga(max(AN.AGGIORNATO, PRIVACY_AGGIORNATA))}.</p></div>')
     breve = MON.privacy_breve("it", SITO_ID) or "Cosa raccogliamo (pochissimo) e come funziona il contatore delle visite."
     testata = banda("Privacy", "Privacy", h(breve), corta=True, icona="lock")
     pagina("privacy/", "Privacy | Paga CCNL", "Privacy di Paga CCNL: calcolo nel browser, contatore delle visite senza cookie e pubblicità di Google solo con il tuo consenso.",
@@ -1809,8 +2141,11 @@ def extra():
     voci = "".join(f"<url><loc>{URL_SITO}/{u}</loc><lastmod>{date_[u]}</lastmod></url>" for u in URLS)
     (SITO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{voci}</urlset>\n', encoding="utf-8")
     righe = []   # 5/12/2026: 301 delle pagine tolte, prima il vecchio indirizzo (un salto solo), poi il dominio
+    # 29/12/2026: anche l'indirizzo di prova del ramo (HOST_RAMO) va dritto alla pagina finale sul dominio, con un salto solo: le righe
+    # assolute stanno prima di quella relativa (Netlify legge _redirects prima di netlify.toml), come esameb1/genera.py rinvii_vecchi_host_diretti()
     for p_ in sorted(RINVII):
-        righe += [f"{HOST_VECCHIO}/{p_} {URL_SITO}/{RINVII[p_]} 301!", f"/{p_} /{RINVII[p_]} 301"]
+        a_ = arrivo_rinvio(p_)   # 29/12/2026: con l'ancora della riga del livello nell'indice, come beforeyoufly
+        righe += [f"{HOST_VECCHIO}/{p_} {URL_SITO}/{a_} 301!", f"{HOST_RAMO}/{p_} {URL_SITO}/{a_} 301!", f"/{p_} /{a_} 301"]
     (SITO / "_redirects").write_text("\n".join(righe) + "\n", encoding="utf-8")
     (SITO / "netlify.toml").write_text("""[build]
   publish = "."

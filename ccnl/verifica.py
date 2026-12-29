@@ -68,12 +68,20 @@ for _x in VOL["frasi"].values():
         if _v is not None and _s not in MISURE:
             MISURE[_s] = _v
 MIN_VOLUME = 100
-CONTROLLO = date.fromisoformat(META["controllato_il"])
+# 29/12/2026: la data «Controllato il» delle pagine è la data in cui le fonti sono state davvero lette (fonti.json, letto_il; la più
+# vecchia), come in genera.py. contratti_meta.json → controllato_il deve essere la stessa data (controllato in controlla_date).
+CONTROLLO = min(date.fromisoformat(_x["letto_il"]) for _x in FJ["fonti"].values())
+NOINDEX_AMMESSE = {"404.html", "per-consulenti-e-aziende/index.html", "api/index.html"}  # 29/12/2026: servizi non attivi, noindex,follow
 D = lambda x: Decimal(str(x))  # noqa: E731
 
 
 def arr(x):
     return D(x).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+
+def escape_html(x):
+    from html import escape
+    return escape(str(x), quote=True)
 
 
 def euro(x):
@@ -101,7 +109,18 @@ def visibile(html):
     return norm(unescape(re.sub(r"<[^>]+>", " ", t)))
 
 
-def controlla_scatto(pagina, html, att, div_o):
+ETICHETTA_SOMMA = "somma delle due voci (conto nostro)"
+
+
+def somma_voci(cid, L, riga):
+    """Terza situazione (29/12/2026): riga della logistica non pubblicabile con le due voci confermate dalle due fonti -> somma delle voci; altrimenti None."""
+    dt, ok, tot, a = riga
+    if cid != "logistica" or ok or not a or not voci_confermate(cid, L, dt):
+        return None
+    return D(a["minimo"]) + D(a["epa"])
+
+
+def controlla_scatto(pagina, html, att, div_o, cid=None, L=None):
     """Prossima tranche del livello: la pagina deve contenere già, nascosto fino a quel giorno, il pezzo che il browser mostra
     da solo (stile.APP_JS). Tabella nuova pubblicabile: le cifre nuove in alto e la nota «Minimo aggiornato»; non pubblicabile:
     la nota «Cifra da aggiornare». Ogni pezzo deve essere davvero nascosto oggi (attributo hidden) e avere la data giusta."""
@@ -125,10 +144,20 @@ def controlla_scatto(pagina, html, att, div_o):
                 errore(f"{pagina}: nel pezzo del {d2} manca «{x}»")
         if f'data-fino="{d2}"' not in html:
             errore(f"{pagina}: le cifre di oggi non hanno data-fino={d2}")
+    elif cid and somma_voci(cid, L, fut[0]) is not None:
+        # voci verificate, totale calcolato: dal giorno della tabella in alto le due voci, la loro somma (conto nostro) e il totale stampato
+        sv = somma_voci(cid, L, fut[0])
+        for x in (ETICHETTA_SOMMA, euro(sv), euro(t2), euro(D(fut[0][3]["minimo"])), euro(D(fut[0][3]["epa"])), "Totale calcolato da noi"):
+            if norm(x) not in testo:
+                errore(f"{pagina}: nel pezzo del {d2} manca «{x}»")
+        if f'data-fino="{d2}"' not in html:
+            errore(f"{pagina}: le cifre di oggi non hanno data-fino={d2}")
     else:
         if "Cifra da aggiornare" not in testo or "quello in vigore oggi è più alto" not in testo:
             errore(f"{pagina}: nel pezzo del {d2} manca la nota «Cifra da aggiornare»")
-        if 'data-fino="' in html:
+        # 29/12/2026: fanno eccezione le domande frequenti che da quel giorno non si possono più dare (riga sospesa): spariscono da sole
+        # e il riquadro delle domande frequenti intero, titolo compreso, quando da quel giorno non resta nessuna risposta
+        if any('class="faq"' not in tag for tag in re.findall(r'<\w+ [^>]*data-fino="[^>]*>(?!<h2 id="faq">)', html)):
             errore(f"{pagina}: cifre di oggi nascoste a una data in cui non c'è una cifra nuova pubblicabile")
 
 
@@ -295,6 +324,17 @@ def controlla_cifre():
                     errore(f"{cid}/{L['id']} {dt}: totale {t['totale']} diverso dal ricalcolo {tot}")
             # pagina del livello
             cur, sosp = corrente(att, cid, L)
+            # 29/12/2026 (revisione indipendente): una riga con le due voci confermate che le pagine mostrano come somma (conto nostro)
+            # non può comparire tra le «Cifre che non pubblichiamo» come una riga che «resta fuori»: oggi e a ogni data futura
+            if cur and cur[1]:
+                indice = leggi_html(SITO / m["slug"] / "index.html")
+                for riga in att:
+                    if somma_voci(cid, L, riga) is None or not corrente(att, cid, L, riga[0])[1]:
+                        continue
+                    r_ = re.search(rf"<tr><td>{re.escape(escape_html(L['nome']))}</td><td>{re.escape(data_lunga(riga[0]))}</td><td>(.*?)</td></tr>",
+                                   indice.split('id="esclusi"')[-1])
+                    if r_ and ("restano fuori" in r_.group(1) or "pubblichiamo le due voci" not in r_.group(1)):
+                        errore(f"{cid}/{L['id']} {riga[0]}: tra le cifre escluse la riga non dice che pubblichiamo le due voci e la loro somma")
             pagina = SITO / m["slug"] / L["slug"] / "index.html"
             if tolta(m, L):   # 5/12/2026: pagina tolta (dati/rimozione.json); la cifra resta nelle tabelle, controllate più sotto
                 if pagina.exists():
@@ -304,9 +344,19 @@ def controlla_cifre():
                 if not pagina.exists():
                     errore(f"{cid}/{L['id']}: cifra pubblicabile ma pagina assente")
                     continue
-                controlla_pagina_livello(cid, m, L, att, cur, pagina)
+                sv = somma_voci(cid, L, sosp[-1]) if sosp else None
+                # terza situazione: i calcoli della pagina (paga oraria, part time, annuo) partono dalla somma delle due voci
+                controlla_pagina_livello(cid, m, L, att, (sosp[-1][0], True, sv, sosp[-1][3]) if sv is not None else cur, pagina)
                 vis_ = visibile(leggi_html(pagina))
-                if sosp:
+                if sv is not None:
+                    # 29/12/2026, terza situazione: voci confermate, totale stampato diverso dalla somma. La pagina mostra le voci, la loro
+                    # somma con l'etichetta «conto nostro» e il totale stampato; mai la somma come cifra ufficiale (niente FAQ, niente «in vigore»)
+                    for x in (ETICHETTA_SOMMA, euro(sv), euro(sosp[-1][2]), "Totale calcolato da noi"):
+                        if norm(x) not in vis_:
+                            errore(f"{cid}/{L['id']}: voci verificate e totale calcolato, ma la pagina non mostra «{x}»")
+                    if "(in vigore)" in vis_ or "Minimo in vigore dal" in vis_ or "FAQPage" in leggi_html(pagina):
+                        errore(f"{cid}/{L['id']}: la somma calcolata da noi è presentata come cifra in vigore (testo o FAQ)")
+                elif sosp:
                     AVVISI_SOSPESE.append(f"{cid}/{L['id']}")
                     if "Cifra da aggiornare" not in vis_ or "Ultimo minimo verificato" not in vis_:
                         errore(f"{cid}/{L['id']}: la riga in vigore dal {sosp[-1][0]} è sospesa ma la pagina non lo dichiara")
@@ -372,7 +422,7 @@ def controlla_pagina_livello(cid, m, L, att, cur, pagina):
         if not m_ or (int(m_.group(1)), int(m_.group(2)), int(m_.group(3))) != (int(tot * 100), ore, mens):
             errore(f"{pagina}: attributi del calcolo diversi dai dati")
         CASI_JS.append(("prorata", int(tot * 100), ore, [(o, int(prorata(tot, o, ore) * 100)) for o in range(1, ore + 1)]))
-        controlla_scatto(pagina, html, att, div_o)
+        controlla_scatto(pagina, html, att, div_o, cid, L)
         # aumenti futuri pubblicabili
         for (d2, ok, t2, _) in att:
             if d2 > OGGI.isoformat() and ok and euro(t2) not in vis:
@@ -406,7 +456,7 @@ def controlla_pagine():
             errore(f"{rel}: titolo o descrizione assenti")
             continue
         tt, dd = unescape(t.group(1)), unescape(dsc.group(1))
-        noindex = 'name="robots" content="noindex"' in html
+        noindex = 'name="robots" content="noindex' in html
         if not noindex:
             if len(tt) > 65:
                 errore(f"{rel}: titolo di {len(tt)} caratteri (max 65)")
@@ -657,13 +707,23 @@ def controlla_titoli_misurati():
 
 # ---------------------------------------------------------------- 6. date
 def controlla_date():
+    if META["controllato_il"] != CONTROLLO.isoformat():
+        errore(f"contratti_meta.json: controllato_il {META['controllato_il']} diverso dalla lettura delle fonti in fonti.json ({CONTROLLO})")
+    for p in pagine_html():
+        piede = re.search(r"<footer>(.*?)</footer>", leggi_html(p), re.S)
+        if piede and re.search(r"(?:controllat[ei]|letto|lette) il", piede.group(1), re.I):
+            errore(f"{p.relative_to(SITO)}: data di controllo nel piè di pagina (va solo accanto alle cifre)")
+        v_ = visibile(leggi_html(p))
+        for d_ in set(re.findall(r"Controllato il ((?:1°|\d{1,2}) [a-z]+ \d{4})", v_)):
+            if d_ != data_lunga(CONTROLLO.isoformat()):
+                errore(f"{p.relative_to(SITO)}: «Controllato il {d_}» diverso dalla lettura delle fonti ({data_lunga(CONTROLLO.isoformat())})")
     if (OGGI - CONTROLLO).days > 45:
         avviso(f"controllato_il {CONTROLLO}: più di 45 giorni, rifare il giro mensile (NOTE.md)")
     anno_dom = max(date.fromisoformat(t["dal"]).year for L in RIS["domestico"]["livelli"] for t in L["tranche"])
     if OGGI.year > anno_dom:
         avviso(f"lavoro domestico: manca la tabella del {OGGI.year}; le pagine devono dichiararlo")
         for p in [SITO / "index.html", SITO / "colf-badanti" / "index.html"] + sorted((SITO / C["domestico"]["slug"]).rglob("index.html")):
-            if f"Tabella {anno_dom}." not in visibile(leggi_html(p)) or "in vigore dal 1° gennaio" in visibile(leggi_html(p)):
+            if f"Cifre del {anno_dom}, non quelle in vigore oggi." not in visibile(leggi_html(p)) or "in vigore dal 1° gennaio" in visibile(leggi_html(p)):
                 errore(f"{p.relative_to(SITO)}: la tabella del lavoro domestico è dell'anno prima ma la pagina non lo dichiara")
     for cid in RIS:
         for L in RIS[cid]["livelli"]:
@@ -892,13 +952,20 @@ def controlla_annuncio():
     vis = {k: visibile(t) for k, t in html.items()}
     for k, perc in P_ANN.items():
         t = html[k]
-        if f"<loc>https://pagaccnl.com/{perc}</loc>" not in sm or 'name="robots" content="noindex"' in t:
-            errore(f"/{perc}: non è nella sitemap o è noindex")
-        # cancello della pubblicità: testo vero, almeno 400 parole fuori dai moduli, e il tag di AdSense presente
+        if k in ("pro", "api"):
+            # 29/12/2026 (revisione indipendente): servizi non in vendita o non attivi: noindex,follow, fuori dalla sitemap e dai menu
+            if f"<loc>https://pagaccnl.com/{perc}</loc>" in sm or '<meta name="robots" content="noindex, follow">' not in t or 'rel="canonical"' in t:
+                errore(f"/{perc}: deve essere noindex,follow e fuori dalla sitemap")
+            if "adsbygoogle" in t:
+                errore(f"/{perc}: script AdSense in una pagina noindex")
+        else:
+            if f"<loc>https://pagaccnl.com/{perc}</loc>" not in sm or 'name="robots" content="noindex' in t:
+                errore(f"/{perc}: non è nella sitemap o è noindex")
+            if MON.SEGNO_SENZA_ADSENSE in t:
+                errore(f"/{perc}: pagina segnata senza pubblicità (non passa il cancello delle 400 parole)")
+        # testo vero: almeno 400 parole fuori dai moduli
         if _principale(t) < 400:
             errore(f"/{perc}: solo {_principale(t)} parole di contenuto (minimo 400)")
-        if MON.SEGNO_SENZA_ADSENSE in t:
-            errore(f"/{perc}: pagina segnata senza pubblicità (non passa il cancello delle 400 parole)")
         if "verifica con il tuo consulente" not in vis[k]:
             errore(f"/{perc}: manca la frase «verifica con il tuo consulente»")
     # 2. citazioni di legge: ogni citazione in pagina è un frammento salvato, parola per parola
@@ -1167,9 +1234,9 @@ def controlla_annuncio():
     # 11. privacy: la frase sui due moduli
     priv = leggi_html(SITO / "privacy" / "index.html")
     if 'id="lista"' not in priv or "Avvisami all'apertura" not in visibile(priv) or "Chiedi una chiave di prova" not in visibile(priv) or "non è un acquisto" not in visibile(priv) \
-            or "comunque entro il 31 marzo 2027 se non apriamo" not in visibile(priv) or f"Ultimo aggiornamento: {data_lunga(max(META['controllato_il'], AN['aggiornato_il'], PRIVACY_AGGIORNATA))}" not in visibile(priv):
+            or "comunque entro il 31 marzo 2027 se non apriamo" not in visibile(priv) or f"Ultimo aggiornamento: {data_lunga(max(AN['aggiornato_il'], PRIVACY_AGGIORNATA))}" not in visibile(priv):
         errore("privacy: manca la frase sui moduli «Avvisami all'apertura» e «Chiedi una chiave di prova»")
-    controlla_lastmod(set(P_ANN.values()), AN["aggiornato_il"])
+    controlla_lastmod({P_ANN["strumento"], P_ANN["guida"]}, AN["aggiornato_il"])
     print(f"Annuncio: {len(CASI_ANNUNCIO)} righe del browser = ricalcolo (ogni livello, tempo pieno, part time in ore e in percentuale, date future); "
           f"{n_cit} citazioni di legge uguali ai frammenti; {n_es} esempi; {n_riq} riquadri; moduli pro e api; nessun link di pagamento")
 
@@ -1425,7 +1492,7 @@ def controlla_inverno():
             return
         t = html[perc] = leggi_html(f)
         vis_ = visibile(t)
-        if perc not in date_sm or 'name="robots" content="noindex"' in t:
+        if perc not in date_sm or 'name="robots" content="noindex' in t:
             errore(f"/{perc}: non è nella sitemap o è noindex")
         elif date_sm[perc] < INV["aggiornato_il"]:
             errore(f"/{perc}: lastmod {date_sm[perc]} prima della pubblicazione ({INV['aggiornato_il']})")
@@ -1963,15 +2030,30 @@ def controlla_rimozione():
         a = x["rinvio"]
         if a not in sm or a in TOLTE:
             errore(f"rimozione.json: l'arrivo /{a} di /{p} non è una pagina in indice (301 in un salto solo)")
-        for r in (f"https://paga-ccnl.netlify.app/{p} https://pagaccnl.com/{a} 301!", f"/{p} /{a} 301"):
+        # 29/12/2026: anche l'indirizzo di prova del ramo va alla pagina finale in un salto, con la riga assoluta prima di quella relativa
+        # 29/12/2026: l'arrivo porta l'ancora della riga del livello nell'indice quando la riga c'è (id="livello-…")
+        seg = p.rstrip("/").split("/")[-1]
+        anc = seg if seg.startswith("livello-") else f"livello-{seg}"
+        if (SITO / a / "index.html").exists() and f'id="{anc}"' in leggi_html(SITO / a / "index.html"):
+            a = f"{a}#{anc}"
+        attese_r = (f"https://paga-ccnl.netlify.app/{p} https://pagaccnl.com/{a} 301!",
+                    f"https://ccr-b7fd6b9e-n096cr--paga-ccnl.netlify.app/{p} https://pagaccnl.com/{a} 301!", f"/{p} /{a} 301")
+        for r in attese_r:
             if r not in righe:
                 errore(f"_redirects: manca la riga «{r}»")
-    if len(righe) != 2 * len(RIMOZIONE):
-        errore(f"_redirects: {len(righe)} righe, attese {2 * len(RIMOZIONE)}")
+        if all(r in righe for r in attese_r) and not righe.index(attese_r[0]) < righe.index(attese_r[1]) < righe.index(attese_r[2]):
+            errore(f"_redirects: per /{p} le righe assolute devono stare prima di quella relativa")
+    if len(righe) != 3 * len(RIMOZIONE):
+        errore(f"_redirects: {len(righe)} righe, attese {3 * len(RIMOZIONE)}")
     for f in pagine_html():
         html = leggi_html(f)
-        if f.name != "404.html" and 'content="noindex' in html:
-            errore(f"{f.relative_to(SITO)}: pagina noindex online (solo la 404 può esserlo)")
+        if f.relative_to(SITO).as_posix() not in NOINDEX_AMMESSE and 'content="noindex' in html:
+            errore(f"{f.relative_to(SITO)}: pagina noindex online (solo la 404 e le due pagine dei servizi non attivi possono esserlo)")
+        # menu in testata e piè di pagina: nessun link verso pagine noindex o tolte
+        for blocco in re.findall(r'<nav class="menu".*?</nav>|<details class="nav-m">.*?</details>|<footer>.*?</footer>', html, re.S):
+            for href in re.findall(r'href="/([^"#?]*)"', blocco):
+                if (href + "index.html") in NOINDEX_AMMESSE or href in TOLTE:
+                    errore(f"{f.relative_to(SITO)}: il menu o il piè di pagina porta a /{href} (pagina noindex o tolta)")
         for href in re.findall(r'href="(?:https://pagaccnl\.com)?/([^"#?]*)', html):
             if href in TOLTE:
                 errore(f"{f.relative_to(SITO)}: link verso la pagina tolta /{href}")
@@ -2090,25 +2172,85 @@ def controlla_inquadramento():
                     errore(f"{cid}/{L['id']}: testo dell'inquadramento non trovato in {fid}: «{corto}»")
                 elif not DQ.nel_suo_ambito(fid, x, *DQ.ambito(cid, L["id"], campo)):
                     errore(f"{cid}/{L['id']}: «{corto}» ({campo}) è in {fid} ma non nel pezzo di questo livello")
+            # 3. (29/12/2026, revisione indipendente) la pagina del livello cita solo la declaratoria, al massimo circa 100 parole, dentro
+            #    <blockquote>; ogni pezzo citato è l'inizio di un testo del livello ritrovato al punto 1. Gli elenchi dei profili stanno
+            #    nella tabella «profilo → livello» della pagina del contratto (controllata più sotto).
             f = SITO / m["slug"] / L["slug"] / "index.html"
+            testi_liv = [norm(x["testo"] if isinstance(x, dict) else x) for campo, x in testi if campo not in ("parametro", "area")]
             if tolta(m, L) or not f.exists():
                 continue
             n_pag += 1
             html = leggi_html(f)
+            chi = _sezione_chi(html)
             vis = visibile(html)
-            fuori = visibile(re.sub(r"<(blockquote|q)\b.*?</\1>", " ", _sezione_chi(html), flags=re.S))
-            for campo, x in testi:
-                t = x["testo"] if isinstance(x, dict) else x
-                if campo == "parametro" or campo == "area":
-                    continue  # riga della tabella dei parametri e area dei viaggianti: la pagina dice solo il valore e la qualifica
-                if norm(t) not in vis:
-                    errore(f"{f.relative_to(SITO)}: la pagina non mostra il testo del contratto «{t[:60]}»")
-                elif len(t.split()) >= 6 and norm(t) in fuori:
+            pezzi = [norm(unescape(re.sub(r"<[^>]+>", " ", x))) for x in re.findall(r"<(?:p|li)>(.*?)</(?:p|li)>", "".join(re.findall(r"<blockquote\b.*?</blockquote>", chi, re.S)), re.S)]
+            if not pezzi:
+                errore(f"{f.relative_to(SITO)}: la sezione «Chi è inquadrato» non cita la declaratoria")
+            parole_cit = 0
+            for x in pezzi:
+                base = x[:-len(" […]")] if x.endswith(" […]") else x
+                parole_cit += len(base.split())
+                if not any(t.startswith(base) for t in testi_liv):
+                    errore(f"{f.relative_to(SITO)}: testo citato che non è l'inizio di un testo del contratto per questo livello «{base[:60]}»")
+            if parole_cit > 110:
+                errore(f"{f.relative_to(SITO)}: {parole_cit} parole citate nella sezione «Chi è inquadrato» (massimo circa 100)")
+            fuori = visibile(re.sub(r"<(blockquote|q)\b.*?</\1>", " ", chi, flags=re.S))
+            for t in testi_liv:
+                if len(t.split()) >= 6 and t in fuori:
                     errore(f"{f.relative_to(SITO)}: testo del contratto fuori da <blockquote>/<q> «{t[:60]}»")
             if "Chi è inquadrato a questo livello" not in vis:
                 errore(f"{f.relative_to(SITO)}: manca la sezione «Chi è inquadrato a questo livello»")
+            if q.get("profili") and q.get("declaratoria") and f'href="/{m["slug"]}/#profili"' not in chi:
+                errore(f"{f.relative_to(SITO)}: manca il link alla tabella «profilo → livello» della pagina del contratto")
+    # 4. pagina del contratto: una sola tabella «profilo → livello»; ogni etichetta è fatta di parole del testo di un profilo del suo
+    #    livello (nessuna parola aggiunta), ogni livello con profili ha almeno una riga, il livello è scritto nella sua cella
+    n_et = 0
+    parole = lambda t: set(re.findall(r"\w+", norm(t).lower().replace("…", "")))   # noqa: E731
+    for cid, m in C.items():
+        con_prof = [L for L in m["livelli"] if (L.get("inquadramento") or {}).get("profili")]
+        html = leggi_html(SITO / m["slug"] / "index.html")
+        if not con_prof:
+            if 'id="profili"' in html:
+                errore(f"{m['slug']}/: tabella dei profili senza profili nei dati")
+            continue
+        sez = re.search(r'<h2 id="profili">.*?(?=<h2 |</main>)', html, re.S)
+        if not sez or html.count('id="profili"') != 1:
+            errore(f"{m['slug']}/: manca la tabella «profilo → livello» (o ce n'è più di una)")
+            continue
+        righe = re.findall(r"<tr><td>(.*?)</td><td>(.*?)</td></tr>", sez.group(0), re.S)
+        per_liv = {}
+        for et, cella in righe:
+            et_ = norm(unescape(et))
+            nome = norm(unescape(re.sub(r"<[^>]+>", "", re.sub(r'<span class="small">.*?</span>', "", cella)))).strip()
+            L = next((x for x in con_prof if x["nome"] == nome), None)
+            if not L:
+                errore(f"{m['slug']}/: riga dei profili con un livello sconosciuto «{nome}»")
+                continue
+            per_liv[L["id"]] = per_liv.get(L["id"], 0) + 1
+            testi_p = [(e["testo"] if isinstance(e, dict) else e) for g in L["inquadramento"]["profili"] for e in g["esempi"]]
+            if not any(parole(et_) <= parole(t) for t in testi_p):
+                errore(f"{m['slug']}/: l'etichetta «{et_}» ({nome}) ha parole che non sono nel testo dei profili del livello")
+            if len(et_.split()) > 14:
+                errore(f"{m['slug']}/: etichetta troppo lunga «{et_[:60]}»")
+            n_et += 1
+        for L in con_prof:
+            if not per_liv.get(L["id"]):
+                errore(f"{m['slug']}/: nessuna riga della tabella dei profili per {L['nome']}")
+    # 5. nessun blocco lungo di testo copiato in nessuna pagina del sito
+    n_bq = 0
+    for f in pagine_html():
+        html_ = leggi_html(f)
+        for bq in re.findall(r"<blockquote\b.*?</blockquote>", html_, re.S):
+            n_bq += 1
+            w = len(visibile(bq).split())
+            if w > 130:
+                errore(f"{f.relative_to(SITO)}: citazione di {w} parole (massimo 130): «{visibile(bq)[:60]}»")
+        for q_ in re.findall(r"<q>.*?</q>", html_, re.S):
+            if len(visibile(q_).split()) > 70:
+                errore(f"{f.relative_to(SITO)}: citazione breve di {len(visibile(q_).split())} parole (massimo 70)")
+    print(f"Profili: {n_et} etichette nelle tabelle «profilo → livello», tutte fatte di parole del contratto; {n_bq} citazioni a blocco, nessuna oltre 130 parole")
     print(f"Inquadramento: {n} testi citati dal contratto ritrovati nei documenti ufficiali, ognuno nel pezzo del suo livello; "
-          f"{n_pag} pagine livello li mostrano tutti, dentro <blockquote> o <q>")
+          f"{n_pag} pagine livello citano solo la declaratoria, dentro <blockquote>")
 
 
 # ---------------------------------------------------------------- 18. pagine troppo simili (20/12/2026)
@@ -2119,6 +2261,12 @@ def controlla_inquadramento():
 # senza togliere cifre o tabelle obbligatorie (minimo, paga oraria, part time, aumenti, vicini; importi della tredicesima per livello)
 # o il testo del contratto, che per livelli vicini è scritto in parallelo. Il registro si scrive a mano e può solo scendere:
 # una coppia nuova sopra 0,60 è un errore, non si aggiunge al registro per farla passare.
+# 29/12/2026: la misura che decide è quella della rete, studio-business/strumenti/qualita.py (misura()): testo del <main> senza <nav>,
+# cifre sostituite da «#», gruppi di 5 parole, indice di Jaccard tra le pagine della sitemap. È la misura del piano anti-errore
+# (studio-business/PIANO-ANTI-ERRORE.md) e del controllo obbligatorio prima di pubblicare: la verifica del sito e quel controllo non
+# possono più dare risposte diverse. Il quick_ratio del 20/12 (parole del <main> in sacchetto, senza ordine e con le cifre) resta
+# stampato come informazione: i suoi tetti erano misurati su pagine livello distinte soprattutto dal testo del contratto copiato,
+# tolto il 29/12 (revisione indipendente); le pagine livello che dopo quel taglio erano uno stampo sono state unite all'indice (rimozione.json).
 SOGLIA_SOMIGLIANZA = 0.60
 
 
@@ -2131,14 +2279,31 @@ def _testo_main(html):
 def controlla_somiglianza():
     import difflib
     import itertools
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "studio-business" / "strumenti"))
+    import qualita as QU
     reg = carica("somiglianza_tetti.json")
     tetti = {frozenset((x["a"], x["b"])): x["tetto"] for x in reg["coppie"]}
     sm = (SITO / "sitemap.xml").read_text(encoding="utf-8")
     urls = re.findall(r"<loc>https://pagaccnl\.com/([^<]*)</loc>", sm)
     testi = {u: _testo_main(leggi_html(SITO / u / "index.html" if u else SITO / "index.html")) for u in urls}
-    coppie, sotto = [], []
+    os.environ["QUALITA_SITI"] = str(SITO.parent.parent)
+    PQ = QU.pagine(SITO.parent.name)
+    if sorted(PQ) != sorted("/" + u for u in urls):
+        errore(f"somiglianza: pagine lette da qualita.py diverse dalla sitemap ({sorted(set(PQ) ^ {'/' + u for u in urls})[:5]})")
+    _, _, cq = QU.misura(PQ)   # coppie sopra la soglia secondo qualita.py
+    # la stessa misura per ogni coppia (qualita.misura restituisce solo quelle sopra 0,6): stesse parole, stessi gruppi di 5
+    gq = {}
+    for u, d in PQ.items():
+        w = re.findall(r"\S+", re.sub(r"\d[\d.,']*", "#", d["testo"].lower()))
+        gq[u.lstrip("/")] = {tuple(w[i:i + 5]) for i in range(len(w) - 4)}
+    misura_q = {frozenset((a, b)): (len(gq[a] & gq[b]) / len(gq[a] | gq[b]) if gq.get(a) and gq.get(b) else 0.0) for a, b in itertools.combinations(urls, 2)}
+    for j, a, b in cq:
+        if abs(misura_q[frozenset((a.lstrip("/"), b.lstrip("/")))] - j) > 0.001:
+            errore(f"somiglianza: misura diversa da qualita.py per /{a} – /{b}")
+    coppie, sotto, qr = [], [], []
     for a, b in itertools.combinations(urls, 2):
-        r = difflib.SequenceMatcher(None, testi[a], testi[b], autojunk=False).quick_ratio()
+        qr.append((difflib.SequenceMatcher(None, testi[a], testi[b], autojunk=False).quick_ratio(), a, b))
+        r = misura_q.get(frozenset((a, b)), 0.0)
         coppie.append((r, a, b))
         t = tetti.get(frozenset((a, b)), SOGLIA_SOMIGLIANZA)
         if r > t + 1e-9:
@@ -2153,8 +2318,11 @@ def controlla_somiglianza():
     coppie.sort(reverse=True)
     sopra = [x for x in coppie if x[0] > SOGLIA_SOMIGLIANZA]
     peggiori = "; ".join(f"/{a} – /{b} {r:.3f}" for r, a, b in coppie[:10])
-    print(f"Somiglianza: {len(urls)} pagine, {len(coppie)} coppie, massimo {coppie[0][0]:.3f}; sopra {SOGLIA_SOMIGLIANZA:.2f}: {len(sopra)} "
-          f"(tutte nel registro dei tetti, {len(tetti)} coppie). Le 10 peggiori: {peggiori}")
+    massimo = max((x[0] for x in coppie), default=0.0)
+    print(f"Somiglianza (qualita.py, cifre mascherate, gruppi di 5 parole): {len(urls)} pagine, {len(coppie)} coppie, massimo {massimo:.3f}; "
+          f"sopra {SOGLIA_SOMIGLIANZA:.2f}: {len(sopra)} (registro dei tetti: {len(tetti)} coppie). Le peggiori: {peggiori or 'nessuna sopra 0,6'}")
+    qr.sort(reverse=True)
+    print("  Per informazione, quick_ratio del 20/12 (parole in sacchetto): " + "; ".join(f"/{a} – /{b} {r:.3f}" for r, a, b in qr[:8]))
     if sotto:
         avviso(f"somiglianza: {len(sotto)} coppie del registro ora sotto {SOGLIA_SOMIGLIANZA:.2f}, da togliere da dati/somiglianza_tetti.json: {'; '.join(sotto[:5])}")
     if sopra:

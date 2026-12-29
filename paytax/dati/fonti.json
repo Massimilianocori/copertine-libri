@@ -289,7 +289,15 @@
     "7 December 2026 November 2026 monthly periodic",
     "14 January 2027 December 2026",
     "21 July 2027 2026–27 annual return",
-    "If a due date is on a weekend or a public holiday, the due date is the next business day"
+    "If a due date is on a weekend or a public holiday, the due date is the next business day",
+    "7 September 2026 August 2026 monthly periodic",
+    "7 October 2026 September 2026 monthly periodic",
+    "9 November 2026 October 2026 monthly periodic",
+    "8 February 2027 January 2027 monthly periodic",
+    "8 March 2027 February 2027 monthly periodic",
+    "7 April 2027 March 2027 monthly periodic",
+    "7 May 2027 April 2027 monthly periodic",
+    "7 June 2027 May 2027 monthly periodic"
    ]
   },
   "qld_register": {
@@ -1810,16 +1818,24 @@
   },
   "qld_due": {
    "http": 200,
-   "letto_il": "2026-12-10",
-   "sha256": "96d17b82e399e4ced67a8d317ef6f77fd134b7fe74940c1af2f7ba13a101067d",
-   "byte": 100931,
+   "letto_il": "2026-12-29",
+   "sha256": "fad191d430ab73d927cf68b485cc26042ead9fdc0112f4a69afd45d79cf9fa74",
+   "byte": 100236,
    "aggiornata": "Last updated: 5 August 2026",
    "trovate": {
     "7 August 2026 July 2026 monthly periodic": true,
     "7 December 2026 November 2026 monthly periodic": true,
     "14 January 2027 December 2026": true,
     "21 July 2027 2026–27 annual return": true,
-    "If a due date is on a weekend or a public holiday, the due date is the next business day": true
+    "If a due date is on a weekend or a public holiday, the due date is the next business day": true,
+    "7 September 2026 August 2026 monthly periodic": true,
+    "7 October 2026 September 2026 monthly periodic": true,
+    "9 November 2026 October 2026 monthly periodic": true,
+    "8 February 2027 January 2027 monthly periodic": true,
+    "8 March 2027 February 2027 monthly periodic": true,
+    "7 April 2027 March 2027 monthly periodic": true,
+    "7 May 2027 April 2027 monthly periodic": true,
+    "7 June 2027 May 2027 monthly periodic": true
    }
   },
   "qld_register": {

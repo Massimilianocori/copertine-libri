@@ -1,0 +1,169 @@
+{
+ "_nota": "Scritto da genera.py (date_lastmod): data e impronta del contenuto di ogni pagina della sitemap. verifica.py rifà l'impronta. Non modificare a mano.",
+ "pagine": {
+  "": [
+   "2026-12-14",
+   "f8c891ee3ae71d7acb2a"
+  ],
+  "calculator/": [
+   "2026-11-11",
+   "33f628470a880d5acd79"
+  ],
+  "nsw/": [
+   "2026-12-13",
+   "823a7409ca32fad3087d"
+  ],
+  "vic/": [
+   "2026-12-13",
+   "3fcc4c626dfc539460d9"
+  ],
+  "qld/": [
+   "2026-12-13",
+   "5d93d36aa62a9bcb3d17"
+  ],
+  "wa/": [
+   "2026-12-13",
+   "0077237fdacd20bfcb19"
+  ],
+  "sa/": [
+   "2026-12-29",
+   "4d2e97a936c82cfb3de9"
+  ],
+  "tas/": [
+   "2026-12-13",
+   "500e06d0ff67913dbc98"
+  ],
+  "act/": [
+   "2026-12-29",
+   "478c6b6131bec196f132"
+  ],
+  "nt/": [
+   "2026-12-29",
+   "661d39463639c5a0e096"
+  ],
+  "interstate-wages/": [
+   "2026-11-11",
+   "bc456831c04cba739bd3"
+  ],
+  "grouping/": [
+   "2026-11-11",
+   "f746cfaf01c3f9538776"
+  ],
+  "regional-rates/": [
+   "2026-11-11",
+   "3522038e3c974a0468de"
+  ],
+  "thresholds-history/": [
+   "2026-11-11",
+   "99c9176708b3f51ce6dd"
+  ],
+  "due-dates/": [
+   "2026-12-29",
+   "124583f0e453e8f7a921"
+  ],
+  "what-changed-2026-27/": [
+   "2026-11-11",
+   "ea73f4f884d97daecda2"
+  ],
+  "payday-super/": [
+   "2026-12-29",
+   "b8355e1b54cd74d89498"
+  ],
+  "super-guarantee-rate/": [
+   "2026-12-29",
+   "eec548879d3a67e197fc"
+  ],
+  "long-service-leave/": [
+   "2026-12-29",
+   "831d9c6724d7837505cd"
+  ],
+  "long-service-leave/nsw/": [
+   "2026-12-13",
+   "bb8ea4d9f3ceb7392f8a"
+  ],
+  "long-service-leave/vic/": [
+   "2026-12-13",
+   "d141d3839181f8f70ba2"
+  ],
+  "long-service-leave/qld/": [
+   "2026-12-13",
+   "3825b1e52f47721125d3"
+  ],
+  "long-service-leave/wa/": [
+   "2026-12-13",
+   "2ac65a0ecb21612e9cee"
+  ],
+  "long-service-leave/tas/": [
+   "2026-12-13",
+   "f48bcd466c53c3960bbe"
+  ],
+  "public-holidays/": [
+   "2026-12-29",
+   "26fb9baf2a559fa0a245"
+  ],
+  "public-holidays/nsw/": [
+   "2026-12-13",
+   "000a06328839d6d12a7e"
+  ],
+  "public-holidays/vic/": [
+   "2026-12-29",
+   "1e2b9bd54a5322986464"
+  ],
+  "public-holidays/qld/": [
+   "2026-12-29",
+   "aeb3e2b5cbef38d90b56"
+  ],
+  "public-holidays/wa/": [
+   "2026-12-13",
+   "2c11d13e9e8365069024"
+  ],
+  "public-holidays/tas/": [
+   "2026-12-29",
+   "ac9a1c5c506d5ee2855a"
+  ],
+  "public-holidays/act/": [
+   "2026-12-29",
+   "e7ea39f8899c3bc672dd"
+  ],
+  "redundancy-pay/": [
+   "2026-12-29",
+   "b1e791b5668dc50af97a"
+  ],
+  "annual-leave-loading/": [
+   "2026-12-13",
+   "d86de45ff0290a8e12a0"
+  ],
+  "casual-loading/": [
+   "2026-12-29",
+   "f8b8a5120928dfe9c74b"
+  ],
+  "minimum-wage/": [
+   "2026-12-29",
+   "d020d2c8ae5651044dca"
+  ],
+  "parental-leave-pay/": [
+   "2026-12-29",
+   "8bdfc743de4884ea60d0"
+  ],
+  "over-the-threshold/": [
+   "2026-11-11",
+   "4c68f5846636c5f32999"
+  ],
+  "about/": [
+   "2026-11-11",
+   "7a0da8ff825327f04e8d"
+  ],
+  "how-we-check/": [
+   "2026-12-29",
+   "91972e284bd244eebc2a"
+  ],
+  "contact/": [
+   "2026-12-06",
+   "95924abe9c1c11015780"
+  ],
+  "privacy/": [
+   "2026-12-06",
+   "eb4b36ede2165b7d1b17"
+  ]
+ }
+}
