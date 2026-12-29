@@ -4,6 +4,3199 @@
   # Pubblica solo se è cambiato qualcosa in esameb1/sito (ogni pubblicazione consuma crediti Netlify).
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
 
+# 29/12/2026: vecchi indirizzi di pagine tolte o unite -> pagina finale su esameb1.eu con un solo 301.
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi-esame-b1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi-esame-b1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/alba/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/alba"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/borgomanero/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/borgomanero"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/civitanova-marche/*"
+  to = "https://esameb1.eu/citta/macerata/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/civitanova-marche"
+  to = "https://esameb1.eu/citta/macerata/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/gavardo/*"
+  to = "https://esameb1.eu/citta/brescia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/gavardo"
+  to = "https://esameb1.eu/citta/brescia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/rovereto/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/rovereto"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/schio/*"
+  to = "https://esameb1.eu/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/schio"
+  to = "https://esameb1.eu/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/voghera/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/voghera"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/rezidenta-italia-cetateni-ue/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/rezidenta-italia-cetateni-ue"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/ispyt-b1-dlia-hromadianstva/*"
+  to = "https://esameb1.eu/come-funziona/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/ispyt-b1-dlia-hromadianstva"
+  to = "https://esameb1.eu/come-funziona/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/dokhid-dlia-hromadianstva/*"
+  to = "https://esameb1.eu/reddito-minimo-cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/dokhid-dlia-hromadianstva"
+  to = "https://esameb1.eu/reddito-minimo-cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/reggio-emilia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/reggio-emilia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/decreto-flussi-click-day/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/decreto-flussi-click-day"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/scutire-test-italiana/*"
+  to = "https://esameb1.eu/esonero-test-italiano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/scutire-test-italiana"
+  to = "https://esameb1.eu/esonero-test-italiano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/venit-minim-cetatenie/*"
+  to = "https://esameb1.eu/reddito-minimo-cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/venit-minim-cetatenie"
+  to = "https://esameb1.eu/reddito-minimo-cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/zvilnennia-vid-ispytu/*"
+  to = "https://esameb1.eu/esonero-test-italiano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/zvilnennia-vid-ispytu"
+  to = "https://esameb1.eu/esonero-test-italiano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/hromadianstvo-italii/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/hromadianstvo-italii"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/examen-b1-cetatenie/*"
+  to = "https://esameb1.eu/come-funziona/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/examen-b1-cetatenie"
+  to = "https://esameb1.eu/come-funziona/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/tymchasovyi-zakhyst/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/tymchasovyi-zakhyst"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/reggio-calabria/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/reggio-calabria"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/carta-di-soggiorno/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/carta-di-soggiorno"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/cetatenie-italiana/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/cetatenie-italiana"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/karta-di-soggiorno/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/karta-di-soggiorno"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/vozziednannia-simi/*"
+  to = "https://esameb1.eu/reddito-ricongiungimento-familiare/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/vozziednannia-simi"
+  to = "https://esameb1.eu/reddito-ricongiungimento-familiare/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/bergamo/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/bergamo"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/bologna/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/bologna"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/brescia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/brescia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/catania/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/catania"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/cremona/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/cremona"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/firenze/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/firenze"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/palermo/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/palermo"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/perugia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/perugia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/ravenna/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/ravenna"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/treviso/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/treviso"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/venezia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/venezia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/vartist-ispytu-b1/*"
+  to = "https://esameb1.eu/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/vartist-ispytu-b1"
+  to = "https://esameb1.eu/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ascoli-piceno/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ascoli-piceno"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/ancona/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/ancona"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/genova/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/genova"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/milano/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/milano"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/modena/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/modena"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/napoli/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/napoli"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/rimini/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/rimini"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/torino/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/torino"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/varese/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/varese"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/verona/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/verona"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/modele-examen-b1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/modele-examen-b1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/zrazky-ispytu-b1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/zrazky-ispytu-b1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/cuneo/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/cuneo"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/lecco/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/lecco"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/lucca/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/lucca"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/parma/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/parma"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/pavia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/pavia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/prato/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/prato"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/udine/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/udine"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/bari/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/bari"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/roma/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cittadinanza/roma"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/cost-examen-b1/*"
+  to = "https://esameb1.eu/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/cost-examen-b1"
+  to = "https://esameb1.eu/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/date-examen-b1/*"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/date-examen-b1"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/daty-ispytu-b1/*"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/daty-ispytu-b1"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/campobasso/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/campobasso"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/arzignano/*"
+  to = "https://esameb1.eu/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/arzignano"
+  to = "https://esameb1.eu/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/frosinone/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/frosinone"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/la-spezia/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/la-spezia"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pordenone/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pordenone"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/treviglio/*"
+  to = "https://esameb1.eu/citta/bergamo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/treviglio"
+  to = "https://esameb1.eu/citta/bergamo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/avellino/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/avellino"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/brindisi/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/brindisi"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/cagliari/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/cagliari"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/grosseto/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/grosseto"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/l-aquila/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/l-aquila"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/piacenza/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/piacenza"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/siracusa/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/siracusa"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/brescia-1/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/brescia-1"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/belluno/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/belluno"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/bolzano/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/bolzano"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/caserta/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/caserta"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/cosenza/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/cosenza"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/cremona/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/cremona"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ferrara/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ferrara"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/isernia/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/isernia"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/livorno/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/livorno"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/mantova/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/mantova"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/messina/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/messina"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/palermo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/palermo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pescara/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pescara"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/potenza/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/potenza"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ravenna/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ravenna"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/salerno/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/salerno"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/sassari/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/sassari"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/taranto/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/taranto"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/trapani/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/trapani"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/treviso/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/treviso"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/trieste/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/trieste"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/viterbo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/viterbo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/milano-5/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/milano-5"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/torino-2/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/torino-2"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/per-le-scuole/*"
+  to = "https://esameb1.eu/contatti/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/per-le-scuole"
+  to = "https://esameb1.eu/contatti/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ancona/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ancona"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/arezzo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/arezzo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/chieti/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/chieti"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/foggia/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/foggia"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/novara/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/novara"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/padova/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/padova"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pesaro/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pesaro"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ragusa/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/ragusa"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/rimini/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/rimini"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/rovigo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/rovigo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/savona/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/savona"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/trento/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/trento"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/varese/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/varese"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/ferrara/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/ferrara"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/vicenza/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/vicenza"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/cuneo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/cuneo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/forli/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/forli"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/lecce/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/lecce"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/lucca/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/lucca"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/massa/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/massa"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pavia/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pavia"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/siena/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/siena"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/terni/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/terni"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/modena/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/modena"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/novara/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/novara"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/padova/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/padova"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/rovigo/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/rovigo"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/savona/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/savona"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/verona/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/verona"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/asti/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/asti"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/lodi/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/lodi"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pisa/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/citta/pisa"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/parma/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/cpia/parma"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro/*"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ro"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk/*"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/uk"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi-esame-b1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi-esame-b1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/alba/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/alba"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/borgomanero/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/borgomanero"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/civitanova-marche/*"
+  to = "https://esameb1.eu/citta/macerata/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/civitanova-marche"
+  to = "https://esameb1.eu/citta/macerata/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/gavardo/*"
+  to = "https://esameb1.eu/citta/brescia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/gavardo"
+  to = "https://esameb1.eu/citta/brescia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/rovereto/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/rovereto"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/schio/*"
+  to = "https://esameb1.eu/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/schio"
+  to = "https://esameb1.eu/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/voghera/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/voghera"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/rezidenta-italia-cetateni-ue/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/rezidenta-italia-cetateni-ue"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/ispyt-b1-dlia-hromadianstva/*"
+  to = "https://esameb1.eu/come-funziona/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/ispyt-b1-dlia-hromadianstva"
+  to = "https://esameb1.eu/come-funziona/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/dokhid-dlia-hromadianstva/*"
+  to = "https://esameb1.eu/reddito-minimo-cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/dokhid-dlia-hromadianstva"
+  to = "https://esameb1.eu/reddito-minimo-cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/reggio-emilia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/reggio-emilia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/decreto-flussi-click-day/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/decreto-flussi-click-day"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/scutire-test-italiana/*"
+  to = "https://esameb1.eu/esonero-test-italiano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/scutire-test-italiana"
+  to = "https://esameb1.eu/esonero-test-italiano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/venit-minim-cetatenie/*"
+  to = "https://esameb1.eu/reddito-minimo-cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/venit-minim-cetatenie"
+  to = "https://esameb1.eu/reddito-minimo-cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/zvilnennia-vid-ispytu/*"
+  to = "https://esameb1.eu/esonero-test-italiano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/zvilnennia-vid-ispytu"
+  to = "https://esameb1.eu/esonero-test-italiano/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/hromadianstvo-italii/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/hromadianstvo-italii"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/examen-b1-cetatenie/*"
+  to = "https://esameb1.eu/come-funziona/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/examen-b1-cetatenie"
+  to = "https://esameb1.eu/come-funziona/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/tymchasovyi-zakhyst/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/tymchasovyi-zakhyst"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/reggio-calabria/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/reggio-calabria"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/carta-di-soggiorno/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/carta-di-soggiorno"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/cetatenie-italiana/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/cetatenie-italiana"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/karta-di-soggiorno/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/karta-di-soggiorno"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/vozziednannia-simi/*"
+  to = "https://esameb1.eu/reddito-ricongiungimento-familiare/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/vozziednannia-simi"
+  to = "https://esameb1.eu/reddito-ricongiungimento-familiare/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/bergamo/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/bergamo"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/bologna/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/bologna"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/brescia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/brescia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/catania/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/catania"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/cremona/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/cremona"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/firenze/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/firenze"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/palermo/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/palermo"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/perugia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/perugia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/ravenna/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/ravenna"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/treviso/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/treviso"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/venezia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/venezia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/vartist-ispytu-b1/*"
+  to = "https://esameb1.eu/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/vartist-ispytu-b1"
+  to = "https://esameb1.eu/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ascoli-piceno/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ascoli-piceno"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/ancona/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/ancona"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/genova/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/genova"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/milano/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/milano"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/modena/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/modena"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/napoli/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/napoli"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/rimini/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/rimini"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/torino/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/torino"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/varese/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/varese"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/verona/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/verona"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/modele-examen-b1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/modele-examen-b1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/zrazky-ispytu-b1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/zrazky-ispytu-b1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/cuneo/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/cuneo"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/lecco/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/lecco"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/lucca/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/lucca"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/parma/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/parma"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/pavia/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/pavia"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/prato/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/prato"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/udine/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/udine"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/bari/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/bari"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/roma/*"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/roma"
+  to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/cost-examen-b1/*"
+  to = "https://esameb1.eu/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/cost-examen-b1"
+  to = "https://esameb1.eu/costo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/date-examen-b1/*"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/date-examen-b1"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/daty-ispytu-b1/*"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/daty-ispytu-b1"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/campobasso/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/campobasso"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/arzignano/*"
+  to = "https://esameb1.eu/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/arzignano"
+  to = "https://esameb1.eu/citta/vicenza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/frosinone/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/frosinone"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/la-spezia/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/la-spezia"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pordenone/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pordenone"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/treviglio/*"
+  to = "https://esameb1.eu/citta/bergamo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/treviglio"
+  to = "https://esameb1.eu/citta/bergamo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/avellino/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/avellino"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/brindisi/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/brindisi"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/cagliari/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/cagliari"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/grosseto/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/grosseto"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/l-aquila/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/l-aquila"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/piacenza/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/piacenza"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/siracusa/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/siracusa"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/brescia-1/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/brescia-1"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/belluno/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/belluno"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/bolzano/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/bolzano"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/caserta/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/caserta"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/cosenza/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/cosenza"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/cremona/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/cremona"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ferrara/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ferrara"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/isernia/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/isernia"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/livorno/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/livorno"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/mantova/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/mantova"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/messina/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/messina"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/palermo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/palermo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pescara/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pescara"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/potenza/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/potenza"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ravenna/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ravenna"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/salerno/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/salerno"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/sassari/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/sassari"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/taranto/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/taranto"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/trapani/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/trapani"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/treviso/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/treviso"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/trieste/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/trieste"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/viterbo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/viterbo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/milano-5/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/milano-5"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/torino-2/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/torino-2"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/per-le-scuole/*"
+  to = "https://esameb1.eu/contatti/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/per-le-scuole"
+  to = "https://esameb1.eu/contatti/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ancona/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ancona"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/arezzo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/arezzo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/chieti/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/chieti"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/foggia/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/foggia"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/novara/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/novara"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/padova/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/padova"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pesaro/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pesaro"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ragusa/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/ragusa"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/rimini/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/rimini"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/rovigo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/rovigo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/savona/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/savona"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/trento/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/trento"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/varese/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/varese"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/ferrara/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/ferrara"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/vicenza/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/vicenza"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/cuneo/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/cuneo"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/forli/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/forli"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/lecce/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/lecce"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/lucca/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/lucca"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/massa/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/massa"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pavia/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pavia"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/siena/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/siena"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/terni/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/terni"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/modena/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/modena"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/novara/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/novara"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/padova/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/padova"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/rovigo/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/rovigo"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/savona/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/savona"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/verona/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/verona"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/asti/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/asti"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/lodi/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/lodi"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pisa/*"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/pisa"
+  to = "https://esameb1.eu/sedi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/parma/*"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/parma"
+  to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/*"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/*"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk"
+  to = "https://esameb1.eu/"
+  status = 301
+  force = true
+
 # Dominio proprio dall'8/11/2026: il vecchio indirizzo esameb1.netlify.app porta al nuovo, pagina per pagina.
 [[redirects]]
   from = "https://esameb1.netlify.app/*"
@@ -165,6 +3358,18 @@
 [[redirects]]
   from = "/cittadinanza/reggio-emilia"
   to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/decreto-flussi-click-day/*"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/decreto-flussi-click-day"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
@@ -1609,18 +4814,6 @@
   force = true
 
 # 27/12/2026 (dati/struttura.json, «tolte_410»): pagine tolte senza una pagina che ne prenda il posto: 410 «pagina tolta».
-[[redirects]]
-  from = "/decreto-flussi-click-day/*"
-  to = "/pagina-tolta.html"
-  status = 410
-  force = true
-
-[[redirects]]
-  from = "/decreto-flussi-click-day"
-  to = "/pagina-tolta.html"
-  status = 410
-  force = true
-
 [[headers]]
   for = "/*"
   [headers.values]

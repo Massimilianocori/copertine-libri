@@ -843,7 +843,7 @@ LIBRO_DIRETTO = ("esempi/", "esempi/cils/", "esempi/celi/", "esempi/plida/", "es
                  "esempi/ascolto/", "esempi/prova-orale/", "esempi/prova-scritta/", "esempi/simulazione/", "esempi/confronto/")
 LIBRO_VERSO_PAGINA = ("", "ente/", "dopo-esame/non-superato/")
 MODULO_SOLO_IN = ("", "citta/", "ente/", "iscrizione/", "en/b1-exam-dates/")
-TOLTE_410 = ("decreto-flussi-click-day/",)  # pagine tolte dal piano senza una pagina che le sostituisca: 410 verso /pagina-tolta.html
+TOLTE_410 = ()  # 29/12/2026: decreto-flussi-click-day/ ora 301 a carta-di-soggiorno/ (richiesta di Massimiliano)  # pagine tolte dal piano senza una pagina che le sostituisca: 410 verso /pagina-tolta.html
 # 27/12/2026 (revisione): le 12 città con più visite prima del calo (piano, tabella 2b): tetto dello scheletro 20 %; le altre 15 al 25 %, finché
 # la fase 2 non aggiunge le righe locali «sede per sede» (date e prezzi nazionali per ente sono in ogni pagina città, per scelta).
 CITTA_TOP_PIANO = ("milano", "torino", "bologna", "parma", "verona", "roma", "bari", "brescia", "genova", "como", "napoli", "udine")

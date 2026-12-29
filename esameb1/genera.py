@@ -7590,6 +7590,21 @@ def privacy():
     pagina("privacy.html", "Privacy | EsameB1", "Informativa privacy del sito EsameB1.", corpo)
 
 
+
+def rinvii_vecchi_host_diretti():
+    """29/12/2026 (controllo di Massimiliano sul vecchio indirizzo): i vecchi indirizzi esameb1.netlify.app di pagine
+    tolte facevano due 301 (vecchio host -> stesso percorso su esameb1.eu -> pagina che lo sostituisce). Per ogni rinvio
+    301 del sito si aggiunge, prima della regola generale del vecchio host, la stessa regola sul vecchio host (e sull'host
+    di prova del ramo) verso la pagina finale su esameb1.eu: un solo 301, senza tappe."""
+    toml = (SITO / "netlify.toml").read_text(encoding="utf-8")
+    regole = re.findall(r'\[\[redirects\]\]\n  from = "(/[^"]*)"\n  to = "(/[^"]*)"\n  status = 301\n  force = true\n', toml)
+    host = ["https://esameb1.netlify.app", "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app"]
+    blocco = "# 29/12/2026: vecchi indirizzi di pagine tolte o unite -> pagina finale su esameb1.eu con un solo 301.\n" + "".join(
+        f'[[redirects]]\n  from = "{h}{da}"\n  to = "{URL_SITO}{a}"\n  status = 301\n  force = true\n\n' for h in host for da, a in regole)
+    segno = "# Dominio proprio dall'8/11/2026"
+    assert toml.count(segno) == 1 and regole
+    (SITO / "netlify.toml").write_text(toml.replace(segno, blocco + segno), encoding="utf-8")
+
 def extra(urls):
     (SITO / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL_SITO}/sitemap.xml\n")
     (SITO / f"{CHIAVE_INDEXNOW}.txt").write_text(CHIAVE_INDEXNOW)  # file chiave IndexNow: non in sitemap, non linkato
@@ -7651,6 +7666,7 @@ def extra(urls):
 # Tracce audio del libro (12/11/2026): cache lunga, fuori dai risultati di ricerca. Se una traccia cambia, cambiarle nome.
 """ + "".join(f'[[headers]]\n  for = "/audio-libro/{file_audio(t["numero"])}"\n  [headers.values]\n'
               f'    Cache-Control = "public, max-age=31536000"\n    X-Robots-Tag = "noindex"\n\n' for t in AUDIO_LIBRO["tracce"]))
+    rinvii_vecchi_host_diretti()  # 29/12/2026: un solo 301 dai vecchi indirizzi .netlify.app alla pagina finale
     pagina("404.html", "Pagina non trovata | EsameB1", "Pagina non trovata.",
            '<section class="hero"><span class="occhiello">Errore 404</span><h1>Pagina non trovata</h1><p class="lead">Torna al <a href="/">calendario delle date</a>.</p>'
            f'<div class="azioni"><a class="btn" href="/">{ic("cal")}Vedi tutte le date</a><a class="btn btn-2" href="/#citta">{ic("pin")}Sedi per città</a></div></section>',

@@ -203,7 +203,8 @@
   "ro/venit-minim-cetatenie/": "reddito-minimo-cittadinanza/",
   "ro/cetatenie-italiana/": "cittadinanza/",
   "ro/carta-di-soggiorno/": "carta-di-soggiorno/",
-  "ro/rezidenta-italia-cetateni-ue/": "cittadinanza/"
+  "ro/rezidenta-italia-cetateni-ue/": "cittadinanza/",
+  "decreto-flussi-click-day/": "carta-di-soggiorno/"
  },
  "sotto_soglia_note": [
   "citta/alessandria/index.html",
@@ -235,8 +236,6 @@
   "uk/vartist-ispytu-b1/index.html"
  ],
  "_nota_lingue": "18/12/2026: sezioni /uk/ e /ro/ tolte (21 pagine: /uk/ 3 e /ro/ 7 visite in 30 giorni; Search Console: 112 indirizzi «Rilevata, ma non indicizzata»). Ogni pagina rinvia (301) all'equivalente italiano, o inglese se manca.",
- "_nota_flussi": "27/12/2026 (piano di recupero, azione 7; revisione): /decreto-flussi-click-day/ tolta (visti per lavoro, nessun legame con l'esame B1; 0 visite in ottobre-novembre). Nessuna pagina la sostituisce: risponde 410 (pagina tolta) con la pagina /pagina-tolta.html, in noindex. I dati restano in dati/flussi.json.",
- "tolte_410": [
-  "decreto-flussi-click-day/"
- ]
+ "_nota_flussi": "27/12/2026 (piano di recupero, azione 7; revisione): /decreto-flussi-click-day/ tolta (visti per lavoro, nessun legame con l'esame B1; 0 visite in ottobre-novembre). Nessuna pagina la sostituisce: risponde 410 (pagina tolta) con la pagina /pagina-tolta.html, in noindex. I dati restano in dati/flussi.json. 29/12/2026: su richiesta di Massimiliano (pagine tolte -> 301 alla pagina più vicina per argomento) non risponde più 410: rinvio 301 a /carta-di-soggiorno/ (permesso di soggiorno, il tema più vicino rimasto).",
+ "tolte_410": []
 }
