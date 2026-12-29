@@ -4918,5 +4918,345 @@
 "rinvio": "visa-refusal-rates/uzbekistan/"
 }
 }
+},
+"unione_2026_12_29": {
+"_nota": "Unione del 29/12/2026 (audit indipendente del 29/12: pagine figlie che ripetono la pagina madre). Scritto UNA volta da raccolta/rimozione.py --2026-12-29 (regole lì): non modificare a mano. Le chiavi dei giri precedenti non cambiano. 'tolte' = pagine unite alla pagina madre: genera.py non le genera, toglie i link verso di loro e scrive i 301 ('rinvio' = pagina madre, con l'ancora della riga o della tabella dove sono finite le cifre; le pagine «easiest» e moved-to senza ancora) per il dominio, il vecchio indirizzo netlify.app e l'indirizzo di ramo. Riscritto dopo la revisione del 29/12 (ancore, 26 council uniti alla pagina del loro Stato).",
+"fatto_il": "2026-12-29",
+"fonte": "audit indipendente del 29/12/2026, tabella «Da unire» (unioni certe)",
+"in_indice_prima": 312,
+"tolte": {
+"australian-citizenship-ceremony-wait-times/belmont/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/western-australia/#council-belmont",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/blacktown/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/new-south-wales/#council-blacktown",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/brimbank/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-brimbank",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/bundaberg/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/queensland/#council-bundaberg",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/canada-bay/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/new-south-wales/#council-canada-bay",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/canterbury-bankstown/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/new-south-wales/#council-canterbury-bankstown",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/casey/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-casey",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/cockburn/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/western-australia/#council-cockburn",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/cumberland/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/new-south-wales/#council-cumberland",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/dandenong/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-dandenong",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/glenorchy/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/tasmania/#council-glenorchy",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/gosnells/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/western-australia/#council-gosnells",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/hobart/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/tasmania/#council-hobart",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/hornsby/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/new-south-wales/#council-hornsby",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/hume/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-hume",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/liverpool/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/new-south-wales/#council-liverpool",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/manningham/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-manningham",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/melbourne/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-melbourne",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/melton/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-melton",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/penrith/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/new-south-wales/#council-penrith",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/shepparton/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-shepparton",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/stirling/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/western-australia/#council-stirling",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/stonnington/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/victoria/#council-stonnington",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/swan/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/western-australia/#council-swan",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/west-torrens/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/south-australia/#council-west-torrens",
+"gruppo": "council"
+},
+"australian-citizenship-ceremony-wait-times/wollongong/": {
+"rinvio": "australian-citizenship-ceremony-wait-times/new-south-wales/#council-wollongong",
+"gruppo": "council"
+},
+"es/cuanto-dinero-para-entrar-a-alemania/": {
+"rinvio": "es/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"es/cuanto-dinero-para-entrar-a-francia/": {
+"rinvio": "es/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"es/cuanto-dinero-para-entrar-a-italia/": {
+"rinvio": "es/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"es/cuanto-dinero-para-entrar-a-portugal/": {
+"rinvio": "es/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"es/cuanto-dinero-para-entrar-a-suiza/": {
+"rinvio": "es/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"moved-to/americans/spain/": {
+"rinvio": "moved-to/americans/",
+"gruppo": "moved-to UE"
+},
+"moved-to/bangladeshis/portugal/": {
+"rinvio": "moved-to/bangladeshis/",
+"gruppo": "moved-to UE"
+},
+"moved-to/canadians/france/": {
+"rinvio": "moved-to/canadians/",
+"gruppo": "moved-to UE"
+},
+"moved-to/egyptians/germany/": {
+"rinvio": "moved-to/egyptians/",
+"gruppo": "moved-to UE"
+},
+"moved-to/filipinos/italy/": {
+"rinvio": "moved-to/filipinos/",
+"gruppo": "moved-to UE"
+},
+"moved-to/indians/germany/": {
+"rinvio": "moved-to/indians/",
+"gruppo": "moved-to UE"
+},
+"moved-to/indians/italy/": {
+"rinvio": "moved-to/indians/",
+"gruppo": "moved-to UE"
+},
+"moved-to/pakistanis/germany/": {
+"rinvio": "moved-to/pakistanis/",
+"gruppo": "moved-to UE"
+},
+"moved-to/pakistanis/portugal/": {
+"rinvio": "moved-to/pakistanis/",
+"gruppo": "moved-to UE"
+},
+"nurses-abroad/ghana/": {
+"rinvio": "nurses-abroad/#r-ghana",
+"gruppo": "nurses-abroad"
+},
+"nurses-abroad/india/": {
+"rinvio": "nurses-abroad/#r-india",
+"gruppo": "nurses-abroad"
+},
+"nurses-abroad/nigeria/": {
+"rinvio": "nurses-abroad/#r-nigeria",
+"gruppo": "nurses-abroad"
+},
+"nurses-abroad/pakistan/": {
+"rinvio": "nurses-abroad/#r-pakistan",
+"gruppo": "nurses-abroad"
+},
+"pt/quanto-dinheiro-para-entrar-na-alemanha/": {
+"rinvio": "pt/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"pt/quanto-dinheiro-para-entrar-na-franca/": {
+"rinvio": "pt/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"pt/quanto-dinheiro-para-entrar-na-italia/": {
+"rinvio": "pt/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"pt/quanto-dinheiro-para-entrar-na-suica/": {
+"rinvio": "pt/#t-ee",
+"gruppo": "entrar a Europa"
+},
+"visa-refusal-rates/algeria/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/algeria/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/china/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/china/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/egypt/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/egypt/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/ghana/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/ghana/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/india/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/india/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/jordan/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/jordan/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/kazakhstan/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/kazakhstan/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/kenya/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/kenya/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/kuwait/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/kuwait/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/lebanon/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/lebanon/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/morocco/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/morocco/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/nigeria/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/nigeria/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/pakistan/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/pakistan/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/philippines/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/philippines/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/saudi-arabia/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/saudi-arabia/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/schengen/austria/": {
+"rinvio": "visa-refusal-rates/#r-schengen-austria",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/bulgaria/": {
+"rinvio": "visa-refusal-rates/#r-schengen-bulgaria",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/denmark/": {
+"rinvio": "visa-refusal-rates/#r-schengen-denmark",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/germany/": {
+"rinvio": "visa-refusal-rates/#r-schengen-germany",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/greece/": {
+"rinvio": "visa-refusal-rates/#r-schengen-greece",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/hungary/": {
+"rinvio": "visa-refusal-rates/#r-schengen-hungary",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/italy/": {
+"rinvio": "visa-refusal-rates/#r-schengen-italy",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/luxembourg/": {
+"rinvio": "visa-refusal-rates/#r-schengen-luxembourg",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/malta/": {
+"rinvio": "visa-refusal-rates/#r-schengen-malta",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/netherlands/": {
+"rinvio": "visa-refusal-rates/#r-schengen-netherlands",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/poland/": {
+"rinvio": "visa-refusal-rates/#r-schengen-poland",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/romania/": {
+"rinvio": "visa-refusal-rates/#r-schengen-romania",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/slovenia/": {
+"rinvio": "visa-refusal-rates/#r-schengen-slovenia",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/spain/": {
+"rinvio": "visa-refusal-rates/#r-schengen-spain",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/schengen/switzerland/": {
+"rinvio": "visa-refusal-rates/#r-schengen-switzerland",
+"gruppo": "stato schengen"
+},
+"visa-refusal-rates/senegal/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/senegal/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/serbia/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/serbia/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/tunisia/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/tunisia/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/turkiye/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/turkiye/",
+"gruppo": "easiest"
+},
+"visa-refusal-rates/vietnam/easiest-schengen-visa/": {
+"rinvio": "visa-refusal-rates/vietnam/",
+"gruppo": "easiest"
+}
+}
 }
 }

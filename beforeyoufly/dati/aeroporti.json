@@ -24,7 +24,9 @@
    "url": "https://www.heathrow.com/at-the-airport/security-and-baggage/hand-baggage-and-liquids",
    "titolo_fonte": "Heathrow – Hand baggage and liquids",
    "lettura": "diretta",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "gatwick",
@@ -44,9 +46,7 @@
    "url": "https://www.gatwickairport.com/passenger-guides/security.html",
    "titolo_fonte": "London Gatwick – Security",
    "lettura": "diretta",
-   "controllato_il": "2026-10-10",
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib) il 6/12: 403, pagina di verifica Cloudflare («Just a moment...»); pagina non letta, da leggere a mano"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "edinburgh",
@@ -70,8 +70,8 @@
    "titolo_fonte": "Edinburgh Airport – Liquids, food items and electricals",
    "lettura": "browser",
    "controllato_il": "2026-10-10",
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib) il 6/12: 403, pagina di verifica Cloudflare («Just a moment...»); pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "bristol",
@@ -91,7 +91,9 @@
    "url": "https://www.bristolairport.co.uk/at-the-airport/security",
    "titolo_fonte": "Bristol Airport – Security",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "manchester",
@@ -110,7 +112,7 @@
    "url": "https://www.manchesterairport.co.uk/help/security/",
    "titolo_fonte": "Manchester Airport – Security",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "stansted",
@@ -129,7 +131,7 @@
    "url": "https://www.stanstedairport.com/help/security/",
    "titolo_fonte": "London Stansted – Security",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "luton",
@@ -148,7 +150,9 @@
    "url": "https://www.london-luton.co.uk/inside-lla/security",
    "titolo_fonte": "London Luton Airport – Security",
    "lettura": "diretta",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "east-midlands",
@@ -167,7 +171,7 @@
    "url": "https://www.eastmidlandsairport.com/help/security/",
    "titolo_fonte": "East Midlands Airport – Security",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "aberdeen",
@@ -186,7 +190,9 @@
    "titolo_fonte": "Aberdeen Airport – Security FAQs",
    "lettura": "diretta",
    "controllato_il": "2026-11-04",
-   "nota": "The sentence is part of an older notice on the same page about the Department for Transport reintroducing the 100ml limit 'from midnight on Saturday 8 June'."
+   "nota": "The sentence is part of an older notice on the same page about the Department for Transport reintroducing the 100ml limit 'from midnight on Saturday 8 June'.",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "dublin",
@@ -206,7 +212,7 @@
    "url": "https://www.dublinairport.com/at-the-airport/security/carry-on-baggage",
    "titolo_fonte": "Dublin Airport – Carry-on baggage",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "frankfurt",
@@ -216,32 +222,22 @@
    "paese": "Germany",
    "area": "Europe",
    "regola": "dipende",
-   "sintesi": "2 litres at most Terminal 1 checkpoints and all Terminal 3 checkpoints; 100 ml at gates C1, C2, C4, C6, some special Terminal 1 checkpoints and transfer checkpoints",
+   "sintesi": "2 litres at most Terminal 1 checkpoints and all Terminal 3 checkpoints; 100 ml at gates C1, C2, C4, C6 and at some special and transfer checkpoints",
    "citazioni": [
-    "At most security checkpoints in Terminal 1 and at all checkpoints in Terminal 3 , modern CT scanners are in use.",
-    "Therefore, you may carry liquids of up to 2 liters in your hand luggage. Packing them in a transparent, resealable bag is not required."
+    "At most security checkpoints in Terminal 1 and at all security checkpoints in Terminal 3, CT scanners allow liquids of up to 2 litres and electronic devices (laptops, cameras, etc.) to remain in your hand baggage.",
+    "A transparent bag is not required."
    ],
    "eccezioni": [
-    "The previous regulations for liquids still apply at the following checkpoints:",
-    "Gates C1, C2, C4, C6",
-    "Certain special security checkpoints in Terminal 1",
-    "Transfer checkpoints (for connecting passengers)",
-    "Here, liquids may only be carried in individual containers of up to 100 ml, packed in a transparent, resealable plastic bag with a total capacity of up to 1 liter.",
-    "Before your journey, check under “Departures” to find out from which gate you are departing."
+    "Exceptions: At Gates C1, C2, C4 and C6, as well as at certain special and transfer security checkpoints, the 100 ml rule still applies (see also “Departures from Terminal 1, Hall C” below).",
+    "Liquids must be carried in a transparent, resealable 1-litre bag at these checkpoints."
    ],
-   "contrasto": {
-    "citazione": "Liquids, aerosols and gels in containers of 100ml or less packed in a single, transparent, re-sealable 1-litre plastic bag.",
-    "url": "https://www.frankfurt-airport.com/content/dam/fraport-travel/airport/dokumente/reisevorbereitung/Gep%C3%A4ck/_EU_Provisions_Liquids%20EN.pdf/_jcr_content/renditions/original.media_file.download_attachment.file/_EU_Provisions_Liquids%20EN.pdf",
-    "titolo": "Generic EU leaflet 'Flying with liquids is easy' hosted on the Frankfurt Airport site (PDF linked from the security page, undated)",
-    "intestazione": "A generic EU leaflet linked from the same page still shows the 100 ml rule",
-    "commento": "The leaflet is a general EU text, not a Frankfurt-specific statement. The airport's own security page above lists which checkpoints use 2 litres and which keep 100 ml."
-   },
-   "url": "https://www.frankfurt-airport.com/en/travel-planning/check-in-luggage-controls/security-check.html",
+   "url": "https://www.frankfurt-airport.com/en/travel-planning/check-in-luggage-and-controls/security-check.html",
    "titolo_fonte": "Frankfurt Airport – Security check",
    "lettura": "diretta",
-   "controllato_il": "2026-11-25",
+   "controllato_il": "2026-12-29",
    "intestazioni": [
-    "At most security checkpoints in Terminal 1 and at all checkpoints in Terminal 3 , modern CT scanners are in use."
+    "At most security checkpoints in Terminal 1 and at all security checkpoints in Terminal 3, CT scanners allow liquids of up to 2 litres and electronic devices (laptops, cameras, etc.) to remain in your hand baggage.",
+    "Exceptions: At Gates C1, C2, C4 and C6, as well as at certain special and transfer security checkpoints, the 100 ml rule still applies (see also “Departures from Terminal 1, Hall C” below)."
    ]
   },
   {
@@ -268,8 +264,8 @@
    },
    "url": "https://www.munich-airport.com/security-screening-and-passport-control-3949908",
    "titolo_fonte": "Munich Airport – Security screening and passport control",
-   "lettura": "browser",
-   "controllato_il": "2026-12-10"
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "berlin",
@@ -291,7 +287,7 @@
    "url": "https://ber.berlin-airport.de/en/flying/reise-vorbereiten/controls/security-control.html",
    "titolo_fonte": "BER Airport – Security control",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10",
+   "controllato_il": "2026-12-29",
    "intestazioni": [
     "Currently, security areas 1 and 5 in Terminal 1 and the security area in Terminal 2 are equipped with new security technology, known as CT scanner."
    ]
@@ -314,8 +310,8 @@
    ],
    "url": "https://viennaairport.com/en/passengers/airport/security_control",
    "titolo_fonte": "Vienna Airport – Security control",
-   "lettura": "browser",
-   "controllato_il": "2026-12-10"
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "rome-fiumicino",
@@ -337,8 +333,8 @@
    "titolo_fonte": "Aeroporti di Roma – Fiumicino security checks",
    "lettura": "browser",
    "controllato_il": "2026-10-10",
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib) il 6/12: risposta 202 con controllo anti-robot («verify that you're not a robot»); pagina non letta, da leggere a mano",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: risposta 202 con controllo anti-robot («verify that you're not a robot. This requires JavaScript»); pagina non letta, da leggere a mano",
    "risposta": "Yes, with exceptions"
   },
   {
@@ -360,7 +356,9 @@
    "controllato_il": "2026-12-10",
    "faq_salta": [
     "terminal"
-   ]
+   ],
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 200, ma nel testo della pagina non c'è più la regola sui liquidi (la frase citata è solo nei dati JavaScript della pagina, che non usiamo); pagina non letta, da leggere a mano"
   },
   {
    "slug": "milan-malpensa",
@@ -379,7 +377,9 @@
    "url": "https://milanomalpensa-airport.com/en/assistance/check-in-security",
    "titolo_fonte": "Milano Malpensa – Check-in and security",
    "lettura": "browser",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-10",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 200, ma nel testo della pagina non c'è più la regola sui liquidi (le due frasi citate sono solo nei dati JavaScript della pagina, che non usiamo); pagina non letta, da leggere a mano"
   },
   {
    "slug": "helsinki",
@@ -404,7 +404,9 @@
     "citazioni": [
      "In the security control for transfer passengers at Helsinki Airport and in the security control of Finavia’s regional airports, carrying liquids in hand baggage is allowed if the product is in a package no larger than 100 ml and it is placed in a resealable transparent plastic bag no larger than one litre."
     ]
-   }
+   },
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "stockholm-arlanda",
@@ -426,7 +428,9 @@
    "url": "https://www.swedavia.com/arlanda/security-control/",
    "titolo_fonte": "Swedavia – Stockholm Arlanda security control",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "gothenburg-landvetter",
@@ -444,7 +448,9 @@
    "url": "https://www.swedavia.com/landvetter/security-control/",
    "titolo_fonte": "Swedavia – Göteborg Landvetter security control",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "malmo",
@@ -462,7 +468,9 @@
    "url": "https://www.swedavia.com/malmo/security-control/",
    "titolo_fonte": "Swedavia – Malmö Airport security control",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "copenhagen",
@@ -481,8 +489,8 @@
    ],
    "url": "https://public.cph.dk/en/practical/baggage/liquids-in-carry-on-baggage",
    "titolo_fonte": "Copenhagen Airport – Liquids in carry-on baggage",
-   "lettura": "browser",
-   "controllato_il": "2026-12-10"
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "eindhoven",
@@ -500,7 +508,7 @@
    "url": "https://www.eindhovenairport.nl/en/security",
    "titolo_fonte": "Eindhoven Airport – Security",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "prague",
@@ -527,7 +535,7 @@
    "url": "https://www.prg.aero/en/security-check",
    "titolo_fonte": "Prague Airport – Security check",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "krakow",
@@ -545,7 +553,7 @@
    "url": "https://krakowairport.pl/en/passenger/departure/security-control",
    "titolo_fonte": "Kraków Airport – Security control",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "lisbon",
@@ -563,7 +571,9 @@
    "url": "https://www.lisbonairport.pt/en/lis/passenger-guide/plan-your-trip/security-screening",
    "titolo_fonte": "Lisbon Airport (ANA) – Security screening",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 200 senza testo leggibile; pagina non letta, da leggere a mano"
   },
   {
    "slug": "porto",
@@ -583,7 +593,9 @@
    "url": "https://www.portoairport.pt/en/opo/passenger-guide/plan-your-trip/security-screening",
    "titolo_fonte": "Porto Airport (ANA) – Security screening",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 200 senza testo leggibile; pagina non letta, da leggere a mano"
   },
   {
    "slug": "faro",
@@ -601,7 +613,9 @@
    "url": "https://www.faroairport.pt/en/fao/passenger-guide/plan-your-trip/security-screening",
    "titolo_fonte": "Faro Airport (ANA) – Security screening",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 200 senza testo leggibile; pagina non letta, da leggere a mano"
   },
   {
    "slug": "madeira",
@@ -619,7 +633,9 @@
    "url": "https://www.madeiraairport.pt/en/fnc/passenger-guide/plan-your-trip/security-screening",
    "titolo_fonte": "Madeira Airport (ANA) – Security screening",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 200 senza testo leggibile; pagina non letta, da leggere a mano"
   },
   {
    "slug": "madrid",
@@ -642,7 +658,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/adolfo-suarez-madrid-barajas.html",
    "http": 200,
@@ -650,7 +666,7 @@
    "fonte2": {
     "url": "https://www.aena.es/en/adolfo-suarez-madrid-barajas/airport-services/categories-and-terminals/departures-area.html",
     "titolo": "Aena – Adolfo Suárez Madrid-Barajas Airport: Departures area, “Security checks”",
-    "letto_il": "2026-12-05",
+    "letto_il": "2026-12-29",
     "citazioni": [
      "Passengers accessing boarding areas must pass through a metal-detector arch at a security checkpoint and their hand luggage and any other objects that they are carrying (coats, jackets, mobile phones, keys) must undergo an x-ray inspection.",
      "To ensure items and small articles in particular pass through the scan, passengers must place them in the special trays put at their disposal.",
@@ -693,7 +709,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat.html",
    "http": 200,
@@ -701,7 +717,7 @@
    "fonte2": {
     "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/airport-services/categories-and-terminals/departures-area.html",
     "titolo": "Aena – Josep Tarradellas Barcelona-El Prat Airport: Departures area, “Security checks”",
-    "letto_il": "2026-12-02",
+    "letto_il": "2026-12-29",
     "citazioni": [
      "All passengers must go through the security checkpoint to get to the boarding area. They must pass through a metal detector and their carry-on luggage and other objects (coats, jackets, mobile phones, keys) must pass through an X-ray machine.",
      "Accepted liquids and electronic equipment without a cover must be removed from the carry-on luggage.",
@@ -744,7 +760,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/malaga-costa-del-sol.html",
    "http": 200,
@@ -771,7 +787,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/palma-de-mallorca.html",
    "http": 200,
@@ -798,7 +814,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/alicante-elche-miguel-hernandez.html",
    "http": 200,
@@ -821,8 +837,8 @@
    ],
    "url": "https://www.istairport.com/en/flights/airport-guides/departing-passenger-guide/services/complimentary-services/security-and-baggage-restrictions",
    "titolo_fonte": "Istanbul Airport – Security and baggage restrictions",
-   "lettura": "browser",
-   "controllato_il": "2026-12-10"
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "doha",
@@ -839,8 +855,8 @@
    "eccezioni": [],
    "url": "https://www.dohahamadairport.com/airport-guide/at-the-airport/security-customs",
    "titolo_fonte": "Hamad International Airport – Security and customs",
-   "lettura": "browser",
-   "controllato_il": "2026-12-10"
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "hong-kong",
@@ -861,8 +877,8 @@
    "nota": "Source: the Hong Kong Civil Aviation Department (the aviation authority), not the airport operator's site (no current airport page found). The page describes measures in place since 21 March 2007 and shows 'Last revision date: 1 June 2024'.",
    "url": "https://www.cad.gov.hk/english/packing_tips.html",
    "titolo_fonte": "Civil Aviation Department, Hong Kong – Packing tips for air passengers",
-   "lettura": "browser",
-   "controllato_il": "2026-12-10"
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "brisbane",
@@ -882,8 +898,8 @@
    ],
    "url": "https://www.bne.com.au/passenger/passenger-information/security-screening/powders-liquids-aerosols-and-gels",
    "titolo_fonte": "Brisbane Airport – Powders, liquids, aerosols and gels",
-   "lettura": "browser",
-   "controllato_il": "2026-12-10",
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29",
    "risposta": "No, on international flights"
   },
   {
@@ -904,7 +920,9 @@
    "titolo_fonte": "Schiphol – Liquids in hand baggage",
    "lettura": "browser",
    "controllato_il": "2026-11-27",
-   "nota": "This Schiphol address opens the page on schiphol.nl (en/prepare-for-your-flight-at-schiphol/liquids-in-hand-baggage); opened directly, schiphol.nl showed our browser a connection check instead of the page."
+   "nota": "This Schiphol address opens the page on schiphol.nl (en/prepare-for-your-flight-at-schiphol/liquids-in-hand-baggage); opened directly, schiphol.nl showed our browser a connection check instead of the page.",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "athens",
@@ -926,8 +944,8 @@
    "titolo_fonte": "Athens International Airport – Security",
    "lettura": "browser",
    "controllato_il": "2026-10-17",
-   "ultimo_tentativo_fallito": "2026-12-06",
-   "ultimo_errore": "richiesta semplice (urllib) il 6/12: 403, pagina di verifica Cloudflare («Just a moment...»); pagina non letta, da leggere a mano"
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "malta",
@@ -949,7 +967,7 @@
    "url": "https://maltairport.com/practical-information/security-passport-control/hand-luggage/",
    "titolo_fonte": "Malta International Airport – Hand luggage",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "zurich",
@@ -974,7 +992,7 @@
    "url": "https://www.flughafen-zuerich.ch/en/passengers/fly/all-about-the-flight/security-check",
    "titolo_fonte": "Zurich Airport – Security check",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10",
+   "controllato_il": "2026-12-29",
    "intestazioni": [
     "Baggage inspection for passengers departing from Zurich",
     "Note for transit passengers"
@@ -1003,7 +1021,7 @@
    "url": "https://www.dus.com/en/inform/security-control",
    "titolo_fonte": "Düsseldorf Airport – Security control",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "brussels",
@@ -1020,8 +1038,8 @@
    "eccezioni": [],
    "url": "https://www.brusselsairport.be/en/passenger/travel-planner/liquids-and-gels",
    "titolo_fonte": "Brussels Airport – Liquids and gels in your hand luggage",
-   "lettura": "browser",
-   "controllato_il": "2026-11-27"
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "dubai",
@@ -1039,7 +1057,9 @@
    "url": "https://dubaiairports.ae/information/security-tips",
    "titolo_fonte": "Dubai Airports – Security tips (DXB)",
    "lettura": "diretta",
-   "controllato_il": "2026-11-04"
+   "controllato_il": "2026-11-04",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "budapest",
@@ -1058,7 +1078,9 @@
    "url": "https://www.bud.hu/en/flight-and-travel-information/travel/security-screening",
    "titolo_fonte": "Budapest Airport – Security screening",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "tenerife-south",
@@ -1081,7 +1103,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/tenerife-sur.html",
    "http": 200,
@@ -1108,7 +1130,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/cesar-manrique-lanzarote.html",
    "http": 200,
@@ -1135,7 +1157,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/gran-canaria.html",
    "http": 200,
@@ -1162,7 +1184,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/ibiza.html",
    "http": 200,
@@ -1189,7 +1211,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/fuerteventura.html",
    "http": 200,
@@ -1216,7 +1238,7 @@
    "url": "https://www.aena.es/en/passengers/baggage-controls/hand-luggage.html",
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/menorca.html",
    "http": 200,
@@ -1245,7 +1267,9 @@
    "titolo_fonte": "London City Airport – Security & Baggage",
    "lettura": "browser",
    "controllato_il": "2026-11-27",
-   "nota": "The site answers simple automated requests with HTTP 403, so we read the page in a browser. The page quotes a Department for Transport directive of 9 June 2024 that reintroduced the 100 ml limit at airports with next-generation checkpoints; it gives no date for a future change."
+   "nota": "The site answers simple automated requests with HTTP 403, so we read the page in a browser. The page quotes a Department for Transport directive of 9 June 2024 that reintroduced the 100 ml limit at airports with next-generation checkpoints; it gives no date for a future change.",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "liverpool",
@@ -1268,7 +1292,9 @@
    "url": "https://www.liverpoolairport.com/prepare/security",
    "titolo_fonte": "Liverpool John Lennon Airport – Security",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "newcastle",
@@ -1290,7 +1316,9 @@
    "titolo_fonte": "Newcastle International Airport – Preparing for Security Search",
    "lettura": "browser",
    "controllato_il": "2026-11-27",
-   "nota": "The site answers simple automated requests, and sometimes the first browser attempt, with HTTP 403; we read the page in a browser on a second attempt."
+   "nota": "The site answers simple automated requests, and sometimes the first browser attempt, with HTTP 403; we read the page in a browser on a second attempt.",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "leeds-bradford",
@@ -1312,7 +1340,9 @@
    "titolo_fonte": "Leeds Bradford Airport – Security",
    "lettura": "diretta",
    "controllato_il": "2026-11-25",
-   "nota": "The page's question 'What are my liquid limits?' opens on click and adds that there is no need for a plastic bag and that breast milk, formula milk and sterilised water for a baby are allowed in containers up to 2,000 ml. We quote only the text visible without clicking."
+   "nota": "The page's question 'What are my liquid limits?' opens on click and adds that there is no need for a plastic bag and that breast milk, formula milk and sterilised water for a baby are allowed in containers up to 2,000 ml. We quote only the text visible without clicking.",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 429; pagina non letta, da leggere a mano"
   },
   {
    "slug": "belfast-international",
@@ -1333,7 +1363,9 @@
    "titolo_fonte": "Belfast International Airport – Hand Luggage",
    "lettura": "diretta",
    "controllato_il": "2026-11-25",
-   "nota": "The page says 'up to 2 litres' without saying whether the limit is per container. The answers in the page's 'Hand Luggage FAQ's' open on click and are not quoted."
+   "nota": "The page says 'up to 2 litres' without saying whether the limit is per container. The answers in the page's 'Hand Luggage FAQ's' open on click and are not quoted.",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "southampton",
@@ -1354,7 +1386,9 @@
    "url": "https://www.southamptonairport.com/at-the-airport/security-screening/",
    "titolo_fonte": "Southampton Airport – Security Screening",
    "lettura": "diretta",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "exeter",
@@ -1379,7 +1413,9 @@
    "url": "https://exeter-airport.co.uk/passenger-information/",
    "titolo_fonte": "Exeter Airport – Passenger Information",
    "lettura": "diretta",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "bournemouth",
@@ -1404,7 +1440,9 @@
    "url": "https://www.bournemouthairport.com/passenger-information/",
    "titolo_fonte": "Bournemouth Airport – Passenger Information",
    "lettura": "diretta",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "cork",
@@ -1413,22 +1451,19 @@
    "citta": "Cork",
    "paese": "Ireland",
    "area": "UK and Ireland",
-   "regola": "100ml",
-   "sintesi": "Containers under 100 ml in one 1-litre plastic bag, presented separately",
+   "regola": "2l",
+   "sintesi": "Up to 2 litres per container; no limit on the number; no plastic bag; liquids stay in your bag",
    "citazioni": [
-    "The 100ml liquids, gels and pastes rule still applies at Cork Airport.",
-    "Passengers should prepare liquids gels and pastes under 100ml in a single, transparent, resealable plastic bag with a total content maximum of 1 litre (approximately 20cm x 20cm). Passengers will need to present these separately at Passenger Screening.",
-    "You cannot bring any liquids, lotions, gels or pastes over 100 millilitres on board the aircraft. These items can only be checked in as Hold Baggage. Please give any such items to the security screening staff, who will dispose of them for you."
+    "The previous 100ml maximum limit on liquids and gels no longer applies, and items in containers up to 2 litres can be brought through security.",
+    "There is no limit on the number of liquids and gels that can be carried in your carry-on baggage.",
+    "Liquids and gels no longer need to be packed inside clear plastic bags.",
+    "Liquids, gels and electronics can stay in your carry-on baggage when going through security."
    ],
-   "eccezioni": [
-    "Passengers travelling with babies and young children are permitted to bring as much baby formula, milk and snacks as is required for the duration of the flight. Please ask one of our security team members for a special tray to put the liquids in as it will be subjected to additional screening as well as going through the x-ray machine.",
-    "Essential Prescription Medicines and special dietary requirements including baby foods required for the flight are permitted but these must be presented separately for screening.",
-    "Please note Cork Airport does not provide plastic bags but these can be purchased in the terminal BEFORE you approach the passenger security screening area."
-   ],
+   "eccezioni": [],
    "url": "https://www.corkairport.com/at-the-airport/airport-security/how-to-prepare-for-security",
    "titolo_fonte": "Cork Airport – How to prepare for security",
    "lettura": "diretta",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-12-29"
   },
   {
    "slug": "jersey",
@@ -1450,7 +1485,7 @@
    "url": "https://www.jerseyairport.com/airport/security/",
    "titolo_fonte": "Jersey Airport – Security",
    "lettura": "diretta",
-   "controllato_il": "2026-12-10",
+   "controllato_il": "2026-12-29",
    "nota": "Jersey is a Crown Dependency, not part of the United Kingdom; its airport is listed with the UK and Ireland airports."
   },
   {
@@ -1475,7 +1510,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/valencia.html"
@@ -1502,7 +1537,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/sevilla.html"
@@ -1529,7 +1564,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/reus.html"
@@ -1556,7 +1591,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/internacional-region-de-murcia.html"
@@ -1583,7 +1618,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/almeria.html"
@@ -1610,7 +1645,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/la-palma.html"
@@ -1637,7 +1672,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/bilbao.html"
@@ -1664,7 +1699,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/girona-costa-brava.html"
@@ -1691,7 +1726,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/tenerife-norte-ciudad-de-la-laguna.html"
@@ -1718,7 +1753,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/santiago-rosalia-de-castro.html"
@@ -1745,7 +1780,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/jerez.html"
@@ -1772,7 +1807,7 @@
    "titolo_fonte": "Aena – What am I allowed to travel with on an aircraft?",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "42fab2661f44bd97",
    "risposta": "No, according to Aena's general hand-luggage page",
    "pagina_gestore": "https://www.aena.es/en/f.g.l.-granada-jaen.html"
@@ -1802,7 +1837,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "b3b5d986f1bba261"
+   "impronta": "b3b5d986f1bba261",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "corfu",
@@ -1829,7 +1866,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "fe291562eac817b9"
+   "impronta": "fe291562eac817b9",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "chania",
@@ -1856,7 +1895,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "b3b5d986f1bba261"
+   "impronta": "b3b5d986f1bba261",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "kefalonia",
@@ -1883,7 +1924,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "b3b5d986f1bba261"
+   "impronta": "b3b5d986f1bba261",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "zakynthos",
@@ -1910,7 +1953,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "2ff51d23d6bc9e00"
+   "impronta": "2ff51d23d6bc9e00",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "rhodes",
@@ -1937,7 +1982,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "fe291562eac817b9"
+   "impronta": "fe291562eac817b9",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "kos",
@@ -1964,7 +2011,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "b3b5d986f1bba261"
+   "impronta": "b3b5d986f1bba261",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "mykonos",
@@ -1991,7 +2040,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "1e7241a5d6a6ccf0"
+   "impronta": "1e7241a5d6a6ccf0",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "santorini",
@@ -2018,7 +2069,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "fe291562eac817b9"
+   "impronta": "fe291562eac817b9",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "preveza-aktion",
@@ -2045,7 +2098,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "fe291562eac817b9"
+   "impronta": "fe291562eac817b9",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "kavala",
@@ -2072,7 +2127,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "b3b5d986f1bba261"
+   "impronta": "b3b5d986f1bba261",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "mytilene",
@@ -2099,7 +2156,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "b3b5d986f1bba261"
+   "impronta": "b3b5d986f1bba261",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "samos",
@@ -2126,7 +2185,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "fe291562eac817b9"
+   "impronta": "fe291562eac817b9",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "skiathos",
@@ -2153,7 +2214,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "b3b5d986f1bba261"
+   "impronta": "b3b5d986f1bba261",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "milan-bergamo",
@@ -2177,7 +2240,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "61b8ec2d914551e5"
+   "impronta": "61b8ec2d914551e5",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "bologna",
@@ -2196,7 +2261,7 @@
    "titolo_fonte": "Bologna Airport – Baggage",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "855b127f12055bbf"
   },
   {
@@ -2238,7 +2303,9 @@
    ],
    "faq_nota_fonte2": [
     "scanner"
-   ]
+   ],
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: nessuna risposta; pagina non letta, da leggere a mano"
   },
   {
    "slug": "zadar",
@@ -2260,7 +2327,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "ecc7d6af3a46b9ee"
+   "impronta": "ecc7d6af3a46b9ee",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "antalya",
@@ -2289,7 +2358,7 @@
    },
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "9a2c76765754988d"
   },
   {
@@ -2314,7 +2383,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "1d24bb62a83a2b08"
+   "impronta": "1d24bb62a83a2b08",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "inverness",
@@ -2342,7 +2413,7 @@
    "titolo_fonte": "Highlands and Islands Airports (HIAL) – Security",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "d99d288aa57e3691",
    "risposta": "No, according to HIAL's group security page"
   },
@@ -2369,7 +2440,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "5005e7ce88ea2db7"
+   "impronta": "5005e7ce88ea2db7",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "teesside",
@@ -2389,7 +2462,7 @@
    "titolo_fonte": "Teesside International Airport – Preparing for security",
    "lettura": "diretta",
    "http": 200,
-   "controllato_il": "2026-11-05",
+   "controllato_il": "2026-12-29",
    "impronta": "34c95129af13519b"
   },
   {
@@ -2426,7 +2499,9 @@
    "lettura": "diretta",
    "http": 200,
    "controllato_il": "2026-11-05",
-   "impronta": "9269d2055e6e34f4"
+   "impronta": "9269d2055e6e34f4",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "knock",
@@ -2451,7 +2526,9 @@
    "http": 200,
    "controllato_il": "2026-11-05",
    "impronta": "8d460fbf9038f7c4",
-   "nota": "The two exceptions about medicines and dietary requirements come from the FAQ at the bottom of the official page, where the answers open with a click."
+   "nota": "The two exceptions about medicines and dietary requirements come from the FAQ at the bottom of the official page, where the answers open with a click.",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   }
  ],
  "nazionali": [
@@ -2472,7 +2549,9 @@
    "url": "https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule",
    "titolo_fonte": "TSA – Liquids, Aerosols, and Gels Rule",
    "lettura": "browser",
-   "controllato_il": "2026-11-25"
+   "controllato_il": "2026-11-25",
+   "ultimo_tentativo_fallito": "2026-12-29",
+   "ultimo_errore": "richiesta semplice (urllib) il 29/12: HTTP 403; pagina non letta, da leggere a mano"
   },
   {
    "slug": "canada-airports-catsa",
@@ -2489,8 +2568,8 @@
    ],
    "url": "https://www.catsa-acsta.gc.ca/en/what-can-bring/liquids-non-solid-food-personal-items",
    "titolo_fonte": "CATSA – Liquids, non-solid food and personal items",
-   "lettura": "browser",
-   "controllato_il": "2026-12-10"
+   "lettura": "diretta",
+   "controllato_il": "2026-12-29"
   }
  ],
  "contesto": [

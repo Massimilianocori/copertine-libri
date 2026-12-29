@@ -12068,7 +12068,9 @@ def controlli():
     for A in AER["aeroporti"]:
         if A["slug"] not in LIQ_DOMANDA["aeroporti"] and "impronta" not in A:  # aeroporti di prima del 5/11/2026: niente impronta né ricerche salvate
             continue
-        if A.get("gestore") == "aena" and (A["controllato_il"] != "2026-11-05" or not A.get("pagina_gestore") or A["pagina_gestore"].split("/")[-1] not in A.get("nota", "")):
+        # 29/12/2026: la data può solo avanzare (riletture con il client semplice, tutte le 23 Aena con la stessa data: verifica.py punto 30);
+        # prima era fissa al 5/11 e una rilettura buona dava errore
+        if A.get("gestore") == "aena" and (A["controllato_il"] < "2026-11-05" or not A.get("pagina_gestore") or A["pagina_gestore"].split("/")[-1] not in A.get("nota", "")):
             errori.append(f"aeroporto {A['slug']}: pagina Aena senza la data, la pagina del gestore o la nota comune alle altre")
         if A.get("lettura") != "diretta" or A.get("http") != 200 or not re.fullmatch(r"[0-9a-f]{16}", A.get("impronta") or "") \
                 or not A["url"].startswith("https://"):
@@ -12077,7 +12079,7 @@ def controlli():
             errori.append(f"aeroporto {A['slug']}: seconda fonte senza impronta")
         R = LIQ_DOMANDA["aeroporti"].get(A["slug"])
         sugg = (R or {}).get("uk", []) + (R or {}).get("us", [])
-        if A["controllato_il"] == "2026-11-05" and A.get("gestore") == "aena" and not R:  # gli 11 Aena di ottobre: riletti il 5/11, già in pagina prima
+        if A.get("gestore") == "aena" and not R:  # gli 11 Aena di ottobre: riletti il 5/11, già in pagina prima (29/12/2026: senza la data, che ora avanza)
             continue
         if not R or not any(x.startswith(R["ricerca"]) for x in sugg) or not R["ricerca"].startswith(nome_titolo(A).lower() + " airport liquid"):
             errori.append(f"aeroporto {A['slug']}: nessuna ricerca vera '<nome del titolo> airport liquid…' in dati/liquidi_domanda.json")

@@ -834,6 +834,7 @@ h3{font-size:1.12rem;margin:22px 0 8px}
 .avviso::before{content:"";position:absolute;left:16px;top:14px;width:20px;height:20px;background:var(--warn);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 3 2 20h20z'/%3E%3Cpath d='M12 10v4M12 17h.01'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 3 2 20h20z'/%3E%3Cpath d='M12 10v4M12 17h.01'/%3E%3C/svg%3E") center/contain no-repeat}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0;box-shadow:var(--sh-1)}
 .summary{padding:0;overflow:hidden;margin-top:8px;box-shadow:var(--sh-2)}
+.come{margin:26px 0 8px}.come h2{margin-top:0;font-size:1.1rem}.come p{margin:0 0 6px;max-width:760px}
 .summary .s-top{display:flex;align-items:center;gap:10px;background:var(--navy);color:var(--on-navy-2);padding:10px 20px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid var(--gold)}
 .summary .s-top .ico{color:var(--gold)}
 .summary .s-top span:last-child{margin-left:auto;letter-spacing:.04em}
@@ -1294,6 +1295,7 @@ def piede_en(rel):
 # ferma). Le pagine: i 4 livelli SELT, le 7 pagine per Stato e i 35 council con 2 suggerimenti (CER_NUOVI_11_11) delle cerimonie
 # australiane, hub e coppie delle 10 nazionalità nuove di "Who moved where" (NAZ_TR_11_11). verifica.py ricontrolla i limiti su queste pagine.
 LIM_TIT_NUOVE, LIM_DESCR_NUOVE = 65, 160
+LIM_DESCR_RISCRITTE = 155   # 29/12/2026 (audit, punto 8): famiglie riscritte (rifiuti per Paese, council, moved-to, H-1B)
 
 
 def entro(varianti, limite):
@@ -1363,6 +1365,9 @@ AFF_FUORI_TEMA = {
     "aff-m-h": lambda p: True,
     "aff-wise-h": lambda p: p.startswith("moved-to/"),
     "aff-i-h": lambda p: p.startswith("uk-english-test/") and p != "uk-english-test/" and not re.match(r"uk-english-test/[abc][12]-", p),
+    # 29/12/2026: con i 26 council uniti l'indice scende a 229 pagine e 69 riquadri superano il tetto del 30%: esce il riquadro più lontano
+    # dal tema della sua pagina (codice fiscale sull'elenco dei Paesi particolarmente poveri, pagina senza visite Google dopo dicembre)
+    "aff-al-h": lambda p: p == "study-in-italy/particularly-poor-countries/",
 }
 _RE_RIQUADRO_AFF_ID = re.compile(r'\n?<section class="card aff-r" aria-labelledby="([a-z0-9-]+)">.*?</section>', re.S)
 AFF_ESITO = {}   # dopo applica_soglia_adsense(): {"pagine": pagine in indice con affiliazioni, "tolti": riquadri tolti, "pagine_tolte": pagine}
@@ -1471,18 +1476,15 @@ def applica_soglia_adsense():
     return con, tolte, link, pag_link
 
 
-# ---------------------------------------------------------------- Pagine sottili fuori indice (15/12/2026)
-# Revisione AdSense in corso; un altro sito della rete è stato rifiutato per «Low value content». Regola fissa e automatica, nessun elenco
-# a mano: una pagina che starebbe in indice con meno di MIN_PROPRIE_INDICE parole proprie resta online e linkata (stesso indirizzo, nessun
-# rinvio), ma esce dall'indice: <meta name="robots" content="noindex, follow">, nessun canonical, fuori dalla sitemap, niente script
-# AdSense e nessun riquadro di affiliazione. Rientra da sola quando viene arricchita. È l'unica eccezione alla regola del 5/12 («nessuna
-# pagina noindex online oltre alla 404»): le pagine dell'elenco congelato di dati/rimozione.json restano tolte.
-# Misura (quella dello strumento di controllo esterno, diversa dal cancello della pubblicità): parole dentro <main>, tolti script e stili;
-# una parola è propria se non sta in un gruppo di 5 parole di fila presente in almeno 3 pagine in indice. Qui la misura si fa senza i
-# riquadri di affiliazione (applica_soglia_adsense() li può togliere dopo) e prima dei blocchi «Most used»; controllo_sottili_finale() la
-# rifà sul sito finito: se una pagina in sitemap è scesa sotto la soglia la scrive tra le «forzate» di dati/sottili.json e ferma la
-# generazione (alla generazione dopo esce dall'indice da sola). Le pagine obbligatorie (ESENTI_SOTTILI) non escono mai dall'indice: sotto
-# la soglia fermano la generazione (vanno arricchite). verifica.py, controllo 48, rifà misura e controlli con codice scritto a parte.
+# ---------------------------------------------------------------- Pagine da valutare (29/12/2026; prima: pagine sottili fuori indice, 15/12/2026)
+# Fino al 28/12 una pagina sotto MIN_PROPRIE_INDICE parole proprie usciva da sola dall'indice. L'audit indipendente del 29/12 (punto 2) ha
+# mostrato che la soglia era diventata un obiettivo di lunghezza: le pagine erano state allungate con frasi ricavate dai numeri per
+# restare sopra 300 parole proprie, e la misura contava come proprie le cifre che cambiano da una pagina all'altra.
+# Ora la misura è quella più severa dell'audit (misura b) e serve SOLO a segnalare: proprie_main() maschera le cifre (ogni numero = «#»)
+# e conta propria una parola solo se nessun gruppo di 5 parole di fila che la contiene si trova in 3 o più pagine in indice. Le pagine
+# sotto la soglia finiscono in dati/sottili.json («segnalate», per sezione) come elenco da valutare a mano (unire alla pagina madre o
+# togliere): nessun noindex automatico, nessun arresto della generazione, nessun testo da aggiungere per «passare». verifica.py,
+# controllo 48, rifà la misura con codice scritto a parte e chiede che l'elenco sia lo stesso.
 MIN_PROPRIE_INDICE = 300
 MARGINE_FORZATE = 60   # una pagina «forzata» torna alla misura normale quando supera la soglia di almeno queste parole
 MARGINE_RIENTRO = 30   # isteresi: una pagina che era sottile alla generazione precedente rientra in indice solo da soglia + margine
@@ -1505,21 +1507,29 @@ def parole_main(html):
     return unescape(re.sub(r"<[^>]+>", " ", t)).split()
 
 
+_RE_NAV_MISURA = re.compile(r"(?s)<!--(piu-usate|stessa-naz)-->.*?<!--/\1-->|<nav class=\"briciole\".*?</nav>")
+_RE_CIFRE = re.compile(r"\d[\d,.]*")
+
+
 def proprie_main(pagine):
-    """{percorso: html} -> {percorso: parole proprie} con la misura delle pagine sottili (gruppi comuni contati solo tra queste pagine)."""
+    """{percorso: html} -> {percorso: parole proprie} con la misura severa (29/12/2026, misura b dell'audit): parole minuscole del <main>
+    (senza script, stili, riquadri di affiliazione, briciole e blocchi di link «Most used» / «More about»), ogni cifra sostituita da «#»;
+    una parola è propria solo se NESSUN gruppo di 5 parole che la contiene compare in 3 o più delle pagine date. Serve solo a segnalare
+    pagine da unire o togliere (dati/sottili.json), mai come lunghezza da raggiungere."""
     from collections import Counter
     n = 5
-    parole = {u: parole_main(h) for u, h in pagine.items()}
+    parole = {u: _RE_CIFRE.sub("#", " ".join(parole_main(_RE_NAV_MISURA.sub(" ", _RE_RIQUADRO_AFF.sub(" ", h))))).lower().split()
+              for u, h in pagine.items()}
     in_pagine = Counter()
     for w in parole.values():
         in_pagine.update({tuple(w[i:i + n]) for i in range(len(w) - n + 1)})
     out = {}
     for u, w in parole.items():
-        propria = [False] * len(w)
+        comune = [False] * len(w)
         for i in range(len(w) - n + 1):
-            if in_pagine[tuple(w[i:i + n])] < 3:
-                propria[i:i + n] = [True] * n
-        out[u] = sum(propria)
+            if in_pagine[tuple(w[i:i + n])] >= 3:
+                comune[i:i + n] = [True] * n
+        out[u] = len(w) - sum(comune)
     return out
 
 
@@ -1538,90 +1548,36 @@ def _forzate_sottili():
         return set()
 
 
-def _scrivi_sottili(forzate):
+def _scrivi_sottili(segnalate):
     from collections import Counter
-    fam = Counter(_sezione_sottile(u) for u in SOTTILI)
+    fam = Counter(_sezione_sottile(u) for u in segnalate)
     FILE_SOTTILI.write_text(json.dumps({
-        "_nota": "Scritto da genera.py (fuori_indice_sottili): pagine online ma fuori indice perché hanno meno di «soglia» parole proprie "
-                 "dentro <main> (gruppi di 5 parole presenti in almeno 3 pagine in indice non contano). Hanno noindex, follow; nessun "
-                 "canonical; non sono in sitemap; niente AdSense né riquadri di affiliazione. «forzate»: pagine che la misura rifatta sul "
-                 "sito finito ha trovato sotto la soglia (controllo_sottili_finale). Non modificare a mano: si riscrive a ogni generazione.",
-        "soglia": MIN_PROPRIE_INDICE, "margine_rientro": MARGINE_RIENTRO, "gruppo_parole": 5, "pagine_per_gruppo_comune": 3,
-        "pagine_in_indice": len(URLS), "fuori_indice": len(SOTTILI), "per_sezione": dict(sorted(fam.items())),
-        "forzate": sorted(forzate), "pagine": dict(sorted(SOTTILI.items()))}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+        "_nota": "Scritto da genera.py (controllo_sottili_finale) a ogni generazione: non modificare a mano. Dal 29/12/2026 è un elenco DA "
+                 "VALUTARE, non una regola: «segnalate» = pagine in indice con meno di «soglia_segnalazione» parole proprie dentro <main> con la "
+                 "misura severa (cifre sostituite da #; una parola è propria solo se nessun gruppo di 5 parole che la contiene è in 3 o più "
+                 "pagine in indice; fuori riquadri di affiliazione, briciole e blocchi di link). Una persona decide se unirle alla pagina madre "
+                 "o toglierle; nessuna pagina esce dall'indice da sola e nessun testo si aggiunge per passare la soglia. «pagine» (pagine fuori "
+                 "indice con noindex) resta vuoto: la regola automatica del 15/12 non c'è più.",
+        "misura": "b (audit del 29/12/2026)", "soglia_segnalazione": MIN_PROPRIE_INDICE, "gruppo_parole": 5, "pagine_per_gruppo_comune": 3,
+        "pagine_in_indice": len(URLS), "segnalate_n": len(segnalate), "per_sezione": dict(sorted(fam.items())),
+        "segnalate": dict(sorted(segnalate.items())), "pagine": {}}, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
 
 def fuori_indice_sottili():
-    """Toglie dall'indice (noindex, follow; via canonical, script AdSense e riquadri di affiliazione; fuori da URLS e quindi dalla sitemap)
-    le pagine con meno di MIN_PROPRIE_INDICE parole proprie. Gira in extra(), dopo l'ultima pagina e prima di lastmod, sitemap e cancello."""
-    forzate = _forzate_sottili()
-    tenute = set()
-    senza = MON.script_adsense(SITO_ID, False)
-    while True:
-        pagine = {u: _RE_RIQUADRO_AFF.sub(" ", _file_pagina(u).read_text(encoding="utf-8")) for u in URLS}
-        n = proprie_main(pagine)
-        tenute |= {u for u in forzate if u in n and n[u] < MIN_PROPRIE_INDICE + MARGINE_FORZATE}
-        nuove = {u: n[u] for u in URLS if n[u] < MIN_PROPRIE_INDICE or u in tenute
-                 or (u in SOTTILI_PRIMA and u not in ESENTI_SOTTILI and n[u] < MIN_PROPRIE_INDICE + MARGINE_RIENTRO)}
-        ferme = sorted(u for u in nuove if u in ESENTI_SOTTILI)
-        if ferme:
-            raise SystemExit(f"pagine sottili: pagine obbligatorie sotto {MIN_PROPRIE_INDICE} parole proprie, da arricchire (non escono dall'indice): "
-                             f"{[(u or 'home', nuove[u]) for u in ferme]}")
-        if not nuove:
-            break
-        for u in nuove:
-            f = _file_pagina(u)
-            h = f.read_text(encoding="utf-8")
-            canonico = f'<link rel="canonical" href="{URL_SITO}/{u}">'
-            assert h.count(canonico) == 1 and h.count("</head>") == 1 and "noindex" not in h[:h.index("</head>")], u
-            h = h.replace(canonico, "").replace("</head>", ROBOTS_SOTTILI + "\n</head>")
-            h = _RE_ALT_LINGUA.sub("", h)   # una pagina fuori indice non dichiara versioni in altre lingue
-            if ADSENSE_HEAD and ADSENSE_HEAD in h:
-                h = h.replace(ADSENSE_HEAD, senza, 1)
-            h = _RE_RIQUADRO_AFF.sub("", h)
-            if 'rel="sponsored' in h:
-                raise SystemExit(f"pagine sottili: {u} esce dall'indice ma ha ancora un link di affiliazione fuori da un riquadro aff-r")
-            f.write_text(h, encoding="utf-8")
-            SOTTILI[u] = nuove[u]
-        URLS[:] = [u for u in URLS if u not in SOTTILI]
-    # le pagine in indice non indicano come versione in un'altra lingua una pagina uscita dall'indice; se resta solo l'alternato
-    # verso sé stessa, via anche quello
-    if SOTTILI:
-        fuori = {f"{URL_SITO}/{u}" for u in SOTTILI}
-        for u in URLS:
-            f = _file_pagina(u)
-            h = f.read_text(encoding="utf-8")
-            alt = _RE_ALT_LINGUA.findall(h)
-            if not any(a in fuori for a in alt):
-                continue
-            restano = [a for a in alt if a not in fuori]
-            solo_se = set(restano) <= {f"{URL_SITO}/{u}"}
-            h = _RE_ALT_LINGUA.sub(lambda m: "" if m.group(1) in fuori or solo_se else m.group(0), h)
-            f.write_text(h, encoding="utf-8")
-    _scrivi_sottili(tenute)
-    from collections import Counter
-    fam = Counter(_sezione_sottile(u) for u in SOTTILI)
-    print(f"Pagine sottili: {len(SOTTILI)} pagine sotto {MIN_PROPRIE_INDICE} parole proprie fuori indice e senza AdSense, online e linkate "
-          f"({', '.join(f'{k} {v}' for k, v in sorted(fam.items()))}); restano in indice {len(URLS)} pagine")
+    """29/12/2026: nessuna pagina esce più dall'indice per numero di parole (vedi il commento di MIN_PROPRIE_INDICE). Resta il nome, chiamato da
+    extra() prima di lastmod e sitemap; la misura si fa sul sito finito (controllo_sottili_finale)."""
+    SOTTILI.clear()
 
 
 def controllo_sottili_finale():
-    """Sul sito finito: nessuna pagina in sitemap sotto MIN_PROPRIE_INDICE parole proprie, nessuna pagina fuori indice con AdSense."""
+    """Sul sito finito: misura severa delle parole proprie delle pagine in sitemap; scrive l'elenco da valutare (dati/sottili.json)."""
     n = proprie_main({u: _file_pagina(u).read_text(encoding="utf-8") for u in URLS})
-    sotto = {u: x for u, x in n.items() if x < MIN_PROPRIE_INDICE}
-    if sotto:
-        _scrivi_sottili(_forzate_sottili() | (set(sotto) - ESENTI_SOTTILI))
-        raise SystemExit(f"pagine sottili: sul sito finito {len(sotto)} pagine in sitemap hanno meno di {MIN_PROPRIE_INDICE} parole proprie: "
-                         f"{sorted(sotto.items())[:8]}. Scritte tra le «forzate» di dati/sottili.json: rigenerare (escono dall'indice da sole); "
-                         "le pagine obbligatorie vanno arricchite.")
-    for u in SOTTILI:
-        h = _file_pagina(u).read_text(encoding="utf-8")
-        if "adsbygoogle" in h or "googlesyndication.com" in h or 'rel="sponsored' in h or ROBOTS_SOTTILI not in h or 'rel="canonical"' in h:
-            raise SystemExit(f"pagine sottili: {u} è fuori indice ma ha AdSense, un link di affiliazione, il canonical o non ha il noindex")
-    dalla_home = sorted(x for x in set(re.findall(r'<a\b[^>]*?\bhref="([^"#?:]*)', _file_pagina("").read_text(encoding="utf-8"))) if x and x in SOTTILI)
-    if dalla_home:
-        raise SystemExit(f"pagine sottili: la home linka pagine appena uscite dall'indice ({dalla_home}). L'elenco è scritto in dati/sottili.json: "
-                         "rigenerare (la home le lascia fuori da sola).")
+    segnalate = {u: x for u, x in n.items() if x < MIN_PROPRIE_INDICE}
+    _scrivi_sottili(segnalate)
+    from collections import Counter
+    fam = Counter(_sezione_sottile(u) for u in segnalate)
+    print(f"Pagine da valutare (misura severa, cifre mascherate): {len(segnalate)} pagine in indice su {len(URLS)} sotto {MIN_PROPRIE_INDICE} parole proprie "
+          f"({', '.join(f'{k} {v}' for k, v in sorted(fam.items()))}); nessuna esce dall'indice da sola: elenco in dati/sottili.json")
 
 
 # ---------------------------------------------------------------- Rimozione del 5/12/2026 (STUDIO-ADSENSE-RECUPERO-2026-12-05.md, V1-V4)
@@ -1657,6 +1613,13 @@ GIRO_2 = RIMOZIONE.get("sfoltimento_2026_12_26", {"tolte": {}})
 TOLTE_2 = set(GIRO_2["tolte"])
 _RINVII_DATI = {p: v["rinvio"] for k in ("rimosse", "unite") for p, v in RIMOZIONE[k].items()}
 _RINVII_DATI.update({p: v["rinvio"] for p, v in GIRO_2["tolte"].items()})
+# UNIONE DEL 29/12/2026 (audit indipendente del 29/12, dopo l'aggiornamento principale di Google di novembre): chiave nuova
+# "unione_2026_12_29" di dati/rimozione.json, scritta una volta da raccolta/rimozione.py --2026-12-29 (regole lì). 57 pagine figlie che
+# ripetevano la pagina madre (Easiest Schengen visa, Stati Schengen, infermieri per Paese, moved-to UE, es/pt per Paese) sono tolte come le
+# altre (TOLTE: non generate, link tolti, 301 verso la pagina madre senza ancora); i giri precedenti non cambiano.
+GIRO_3 = RIMOZIONE.get("unione_2026_12_29", {"tolte": {}})
+TOLTE_3 = set(GIRO_3["tolte"])
+_RINVII_DATI.update({p: v["rinvio"] for p, v in GIRO_3["tolte"].items()})
 
 
 def _arrivo_finale(arrivo):
@@ -1672,10 +1635,10 @@ def _arrivo_finale(arrivo):
 RINVII = {p: _arrivo_finale(a) for p, a in _RINVII_DATI.items()}   # pagina tolta -> arrivo del 301 (None = 404)
 TOLTE = set(RINVII)
 UNITE = set(RIMOZIONE["unite"])
-RIENTRATE = set(RIMOZIONE["rientrate"]) - TOLTE_2
+RIENTRATE = set(RIMOZIONE["rientrate"]) - TOLTE_2 - TOLTE_3
 # indice di sezione -> {pagina tolta il 26/12: id della riga che la linkava}
 ANCORE_2 = {}
-for _p, _v in GIRO_2["tolte"].items():
+for _p, _v in list(GIRO_2["tolte"].items()) + list(GIRO_3["tolte"].items()):   # 29/12/2026: anche le ancore dell'unione
     if "#" in _v["rinvio"]:
         ANCORE_2.setdefault(_v["rinvio"].split("#")[0], {})[_p] = _v["rinvio"].split("#")[1]
 
@@ -1691,6 +1654,9 @@ NON_GENERATE = set()   # pagine dell'elenco che il generatore ha provato a scriv
 IMPRONTE_ALT = {}      # percorso -> impronte della stessa pagina prima di modifiche che non sono contenuto (link tolti, formato)
 FILE_RINVII = "_redirects"
 HOST_VECCHIO = "https://visa-income-checker.netlify.app"
+# 29/12/2026 (audit, punto 10): indirizzo di ramo. La regola generale di netlify.toml scatta dopo le righe relative di _redirects, quindi una
+# pagina tolta faceva due salti (ramo -> stesso host con l'arrivo -> dominio). Ora anche per il ramo una riga assoluta «301!», prima delle relative.
+HOST_RAMO = "https://ccr-b7fd6b9e-n096cr--visa-income-checker.netlify.app"
 _RE_A = re.compile(r'<a\b[^>]*?\bhref="([^"]*)"[^>]*>(.*?)</a>', re.S)
 _RE_LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 _RE_VOCE_JSON = re.compile(r'"[^"{}:,]+":"([a-z0-9-]+(?:/[a-z0-9-]+)+/)",')            # "chiave":"percorso/di/pagina/",
@@ -1771,6 +1737,10 @@ def _con_ancore_righe(testo, percorso):
     righe = list(re.finditer(r"<tr\b[^>]*>.*?</tr>", testo, flags=re.S))
     nuovi = {}
     for p, ancora in sorted(ANCORE_2[percorso].items()):
+        if not ancora.startswith(("r-", "council-")):   # 29/12/2026: ancora di una tabella intera (#t-ee): deve esserci già
+            if f'id="{ancora}"' not in testo:
+                raise SystemExit(f"rimozione 29/12: {percorso} non ha l'id {ancora}")
+            continue
         r = next((m for m in righe if p in {_arrivo_link(percorso, h) for h in re.findall(r'href="([^"]*)"', m.group(0))}), None)
         if r is None:
             if f'id="{ancora}"' not in testo:
@@ -1802,13 +1772,65 @@ def _senza_briciole_ld(testo):
     return _RE_LD.sub(f, testo) if '"BreadcrumbList"' in testo else testo
 
 
+_RE_FAQ_VISIBILE = re.compile(r'\n?<h2>(?:Questions people ask|Preguntas frecuentes|Perguntas frequentes)</h2>\s*<div class="testo">(?:(?!</div>).)*</div>', re.S)
+INDICI_SEZIONE_FONDI = {"es/visados/", "pt/vistos/"}   # indici delle sezioni es/pt dei visti di lunga durata (secondo livello)
+# indici di sezione con il blocco «How these pages are made»; fuori quelli con visite da Google dopo l'aggiornamento di dicembre (audit, parte 3)
+SEZIONI_COME = {"visa-refusal-rates/", "moved-to/", "nurses-abroad/", "study-in-italy/", "germany-health-insurance/", "schengen-visa-from-uk/",
+                "uk-graduate-visa/", "es/", "pt/", "es/visados/", "pt/vistos/"}
+REVISIONE_COME = "2026-12-29"   # ultima revisione del testo del blocco «How these pages are made» (cambiare solo se il testo cambia)
+REV_COME = {"en": "Last revised on", "es": "Revisado por última vez el", "pt": "Revisto pela última vez em"}
+
+
+def data_lingua(iso, l):
+    return data_lunga(iso) if l == "en" else data_ee(iso, l)
+
+
+TESTI_COME = {
+    "en": ("How these pages are made",
+           "These pages are generated by a program from official data files and official pages. The texts are written with automatic writing "
+           "tools. Before each publication, a program checks the figures, dates and quotes against the official data we saved, and checks the links."),
+    "es": ("Cómo se hacen estas páginas",
+           "Estas páginas las genera un programa a partir de datos y páginas oficiales. Los textos se escriben con herramientas de escritura "
+           "automática. Antes de cada publicación, un programa comprueba las cifras, las fechas y las citas con los datos oficiales guardados, y comprueba los enlaces."),
+    "pt": ("Como são feitas estas páginas",
+           "Estas páginas são geradas por um programa a partir de dados e páginas oficiais. Os textos são escritos com ferramentas de escrita "
+           "automática. Antes de cada publicação, um programa verifica os números, as datas e as citações com os dados oficiais guardados, e verifica os links."),
+}
+
+
+FAQ_VISITATE = ("australian-citizenship-ceremony-wait-times/", "h1b-wage-level/", "uk-english-test/", "thailand-dtv-visa/", "top-university-visas/",
+                "mexico-residency/", "moved-to/americans/", "study-in-italy/isee-parificato/", "study-in-italy/student-visa-funds/",
+                "visa-refusal-rates/multiple-entry-schengen-visa/", "visa-refusal-rates/australia-visas/", "nurses-abroad/red-list/")
+
+
+def faq_visitata(percorso):
+    return any(percorso == x or (x.count("/") == 1 and percorso.startswith(x)) for x in FAQ_VISITATE)
+
+
+def faq_ammessa(percorso):
+    """29/12/2026: FAQ visibile ammessa (indice di sezione o pagina con visite da Google dopo dicembre)."""
+    return indice_di_sezione(percorso) or faq_visitata(percorso)
+
+
+def indice_di_sezione(percorso):
+    """Pagina di primo livello (home, indici di sezione, pagine dei programmi) o indice es/pt dei visti."""
+    return percorso.count("/") <= 1 or percorso in INDICI_SEZIONE_FONDI
+
+
+def blocco_come(lingua="en"):
+    tit, testo = TESTI_COME[lingua]
+    return (f'<section class="card come" id="how-made" aria-labelledby="how-made-h"><h2 id="how-made-h">{tit}</h2>'
+            f'<p>{testo}</p><p class="small">{REV_COME[lingua]} {data_lingua(REVISIONE_COME, lingua)}. — {NOME}</p></section>')
+
+
 def righe_rinvii():
     """Righe di sito/_redirects: per ogni pagina tolta con un arrivo, prima il vecchio indirizzo (un salto solo), poi il dominio."""
-    righe = []
+    righe, relative = [], []
     for p in sorted(p for p, a in RINVII.items() if a is not None):
         righe.append(f"{HOST_VECCHIO}/{p} {URL_SITO}/{RINVII[p]} 301!")
-        righe.append(f"/{p} /{RINVII[p]} 301")
-    return righe
+        righe.append(f"{HOST_RAMO}/{p} {URL_SITO}/{RINVII[p]} 301!")
+        relative.append(f"/{p} /{RINVII[p]} 301")
+    return righe + relative   # 29/12/2026: tutte le righe assolute (vecchio host e ramo) prima delle relative
 
 
 def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, calcolatore=False, jsonld_extra=None, assoluto=False, testata="", ordina=False, script="", css_extra="",
@@ -1831,6 +1853,17 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
     # (noindex, follow; nessun canonical; fuori dalla sitemap; senza AdSense). Indirizzo, contenuto e link verso di loro non cambiano.
     if indicizza and percorso in SFOLT_ATTIVE and percorso not in RIENTRATE:
         raise SystemExit(f"rimozione: {percorso} è nell'elenco dello sfoltimento e non in dati/rimozione.json")
+    # 29/12/2026 (audit, punto 7): FAQ visibili solo negli indici di sezione (primo livello, più es/visados/ e pt/vistos/); nelle pagine sotto
+    # l'indice le domande ripetute («How many X moved to X», «How long is the wait in X») escono. FAQPage non si scrive più (qui sotto, ld).
+    # Eccezione: le pagine con visite da Google dopo l'aggiornamento di dicembre (audit, «Cosa NON cambiare»: FAQ_VISITATE) tengono per ora
+    # le domande visibili, che lì vengono da ricerche salvate; nei council e nell'H-1B, senza, 17 pagine scendono sotto 150 parole proprie
+    # (qualita.py contenuto) e la regola è unire, non tagliare a metà. Decisione nel lotto dopo; il FAQPage esce comunque.
+    if indicizza and not indice_di_sezione(percorso) and not faq_visitata(percorso):
+        corpo = _RE_FAQ_VISIBILE.sub("", corpo)
+    # 29/12/2026 (audit, punto 4): «How these pages are made» in fondo agli indici di sezione (non su quelli che hanno ancora visite da Google
+    # dopo l'aggiornamento di dicembre, che non si toccano oltre i punti 7-9 dell'audit) e in About (about()).
+    if percorso in SEZIONI_COME:
+        corpo = corpo + "\n" + blocco_come(lingua)
     # 5/12/2026, formato «facile da citare» fuori dall'esperimento (più sotto, PAGINE_FMT): riga «Updated on» sotto l'H1, riquadro
     # «Key figures» dopo la testata, nodo WebPage con dateModified. Solo pagine in indice. cit = dict(gruppo, dati, righe, fonte, iso, ld).
     fmt = None
@@ -1877,7 +1910,12 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
               "".join(f' › <a href="{rel}{p}">{escape(n)}</a>' for n, p in briciole[:-1]) + f" › {escape(briciole[-1][0])}</nav>")
     if jsonld_extra:
         ld += jsonld_extra if isinstance(jsonld_extra, list) else [jsonld_extra]
+    # 29/12/2026 (audit, punto 7): niente FAQPage (Google non mostra più i risultati FAQ dal 7/5/2026; le domande erano a modello)
+    ld_faq_tolto = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld if x)
+    ld = [x for x in ld if x and x.get("@type") != "FAQPage"]
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    # impronta del lastmod: togliere solo il FAQPage (dati strutturati, non testo della pagina) non sposta la data (IMPRONTE_ALT, più sotto)
+    con_faq_ld = (lambda s, a=ld_html, b=ld_faq_tolto: s.replace(a, b, 1)) if ld_faq_tolto != ld_html and ld_html else None
     if fmt and cit.get("ld", True):
         fmt[2] = f'<script type="application/ld+json">{json.dumps(ld_pagina_agg(titolo, url_pag), ensure_ascii=False)}</script>'
         ld_html += fmt[2]
@@ -1973,6 +2011,11 @@ def pagina(percorso, titolo, descrizione, corpo, briciole=None, indicizza=True, 
             PAGINE_FMT[percorso] = cit["gruppo"]
         IMPRONTE_SENZA_FMT[percorso] = impronta_contenuto(senza_link_tolti(senza, percorso))
         IMPRONTE_ALT[percorso] |= {IMPRONTE_SENZA_FMT[percorso], impronta_contenuto(senza)}
+    if indicizza and con_faq_ld:   # 29/12/2026: stessa pagina con il FAQPage di prima (solo dati strutturati tolti)
+        base = FUORI_IMPRONTA[percorso] if percorso in FUORI_IMPRONTA else (lambda s: s)
+        IMPRONTE_ALT[percorso] |= {impronta_contenuto(base(con_faq_ld(testo))), impronta_contenuto(base(con_faq_ld(con_link)))}
+        if pezzi:
+            IMPRONTE_ALT[percorso] |= {impronta_contenuto(con_faq_ld(senza)), impronta_contenuto(senza_link_tolti(con_faq_ld(senza), percorso))}
 
 
 # ---------------------------------------------------------------- blocchi «Most used» e «Popular pages in this section» (25/11/2026, recupero dopo il cambio di dominio)
@@ -2004,7 +2047,8 @@ def visite_sezione(indice):
     """Pagine della sezione (percorsi sotto l'indice) con le visite minime, dalla più visitata."""
     # 15/12/2026: senza le pagine sottili fuori indice della generazione precedente (SOTTILI_PRIMA, dati/sottili.json): il blocco elenca solo
     # pagine in indice, e un indice lo ha solo se gliene restano abbastanza
-    voci = [(n, p) for p, n in PIU_USATE.items() if p.startswith(indice) and p != indice and n >= MIN_VISITE_PIU_SEZ and p not in SOTTILI_PRIMA]
+    voci = [(n, p) for p, n in PIU_USATE.items() if p.startswith(indice) and p != indice and n >= MIN_VISITE_PIU_SEZ and p not in SOTTILI_PRIMA
+            and p not in TOLTE]   # 29/12/2026: senza le pagine tolte (un indice che non ne ha più abbastanza perde il blocco)
     return [p for n, p in sorted(voci, key=lambda x: (-x[0], x[1]))]
 
 
@@ -2628,8 +2672,8 @@ def home():
     ])
     testata = f"""<div class="band"><div class="wrap band-in">{DECO}
 <section class="hero">{h1_diviso(f"Visa income checker {ANNO}: how much income do you need for a digital nomad, retirement or work visa?")}
-<p class="sub">The official minimum for {len(PROG)} visas in {len(PAESI)} countries, for you and your family, in your currency.</p>
-<p class="trust"><span>{ico("shield")}Official sources · last checked {ultimo_controllo()}</span><span>{ico("exchange")}ECB exchange rates</span></p></section>
+<p class="sub">The official minimum for {len(PROG)} visas in {len(PAESI)} countries, for you and your family, in your currency. Official visa and immigration figures, with the source and read date for each.</p>
+<p class="trust"><span>{ico("shield")}Official sources · source and date on each page</span><span>{ico("exchange")}ECB exchange rates</span></p></section>
 {modulo_calcolatore(rel='', paese='Spain')}
 </div></div>"""
     corpo = f"""{AVVISO}
@@ -2831,7 +2875,7 @@ def about():
     paga = (["advertising served by Google AdSense"] if MON.adsense_attivo(SITO_ID) else []) + (['affiliate links, always marked "Affiliate"'] if ci_sono_affiliati() else [])
     PAGATO_DA = (f"The site is free to use. It is paid for by {' and by '.join(paga)}." if paga else "The site is free to use and shows no advertising.")
     corpo = f"""<section class="hero"><h1>About {NOME}</h1></section><div class="testo">
-<p>{NOME} is an independent project that turns official visa income rules into a simple calculator, for the main applicant and each family member, in your currency. We are not affiliated with any government, consulate, immigration authority, law firm or visa agency.</p>
+<p>{NOME} is an independent project that turns official visa income rules into a simple calculator, for the main applicant and each family member, in your currency. We are not affiliated with any government, consulate, immigration authority, law firm or visa agency. The site publishes official visa and immigration figures, with the source and read date for each.</p>
 <h2>Who runs it</h2>
 <p>{NOME} is run from Italy by one person, as an independent project: the person responsible is named in the <a href="{rel}privacy.html">privacy notice</a>. There is no company, agency or law firm behind it, and we do not sell visa services or handle applications. You can reach us through the <a href="{rel}contact/?ref=about">contact form</a>. {riga_altri(ALTRI_SITI)}</p>
 <h2>What you find here</h2>
@@ -2842,6 +2886,9 @@ def about():
 <ul><li>Every amount comes from an official source (law, official gazette, ministry, consulate, immigration authority or statistics office). The link and the date we checked it are printed under the figure.</li>
 <li>No blogs, agencies or other visa sites are used as sources. If we cannot read the official rule, the visa is not published.</li>
 <li>This is information, not immigration or legal advice. Requirements change and consulates can ask for more: always check the official page or ask the consulate.</li></ul>
+</div>
+{blocco_come()}
+<div class="testo">
 <h2>Visa refusal rates: sources</h2>
 <ul class="fonti"><li><a href="{escape(F_UE[A1]["url"])}" rel="noopener">European Commission, Visa statistics for consulates {A1}</a> and <a href="{escape(F_UE[A0]["url"])}" rel="noopener">{A0}</a> (XLSX), downloaded on {data_lunga(F_UE[A1]["scaricato_il"])}</li>
 <li><a href="{escape(F_UK["url"])}" rel="noopener">Home Office, {escape(F_UK["titolo"])}</a> (XLSX, published {escape(F_UK["pubblicato"])}), downloaded on {data_lunga(F_UK["scaricato_il"])}</li></ul>
@@ -3051,7 +3098,7 @@ def confronto_punti(t1, t0):
 
 
 def scrivi_date_esperimento(date_):
-    for perc in sorted(({f"{SEZ}{slug}/" for slug in TRATTATE} | set(PAGINE_FMT)) - TOLTE_2):   # 26/12/2026: le pagine tolte non ci sono
+    for perc in sorted(({f"{SEZ}{slug}/" for slug in TRATTATE} | set(PAGINE_FMT)) - TOLTE_2 - TOLTE_3):   # 26/12/2026: le pagine tolte non ci sono
         f = SITO / perc / "index.html"
         if perc not in date_ or not f.exists():
             raise SystemExit(f"esperimento: pagina trattata {perc} non generata")
@@ -3414,18 +3461,24 @@ def fonte_ue(anno, rel_pag=False):
             f'({escape(f["formato"])}, downloaded on {data_lunga(f["scaricato_il"])})')
 
 
-def fonte_ue_p(*anni):
-    return (f'<p class="fonte">Source: ' + "; ".join(fonte_ue(a) for a in anni) +
-            f'. Short-stay (Schengen) visas, calendar year. <a href="{escape(F_UE[A1]["pagina"])}" rel="noopener">All years on the Commission website</a>.</p>')
+def fonte_ue_p(*anni, csv=False):
+    # 29/12/2026 (audit, punto 9): una riga di fonte per blocco con una sola data (quella del file più recente); gli altri anni solo con il link.
+    # Il significato dei tassi e il link a tutti gli anni stanno nell'indice della sezione (#method, «Official sources»).
+    f = F_UE[anni[0]]
+    altri = "".join(f', and <a href="{escape(F_UE[a]["url"])}" rel="noopener">{a}</a>' for a in anni[1:])
+    return (f'<p class="fonte">Source: <a href="{escape(f["url"])}" rel="noopener">European Commission, Visa statistics for consulates {anni[0]}</a> '
+            f'({escape(f["formato"])}, downloaded on {data_lunga(f["scaricato_il"])}){altri}.'
+            + (' <a href="data.csv" download>Download these figures (CSV)</a>, CC BY 4.0, © European Union.' if csv else "") + '</p>')
 
 
 def fonte_uk_p():
     return (f'<p class="fonte">Source: <a href="{escape(F_UK["url"])}" rel="noopener">Home Office, {escape(F_UK["titolo"])}</a> '
-            f'(XLSX, published {escape(F_UK["pubblicato"])}, downloaded on {data_lunga(F_UK["scaricato_il"])}; next update {escape(F_UK["prossimo"])}). '
-            f'Refusal rate = refused ÷ (granted + refused), as in the Home Office grant rate; withdrawn and lapsed applications are excluded. '
-            f'Figures from 2026 Q1 are provisional.</p>')
+            f'(XLSX, downloaded on {data_lunga(F_UK["scaricato_il"])}). Refused ÷ (granted + refused); figures from 2026 Q1 are provisional.</p>')
 
 
+# 29/12/2026 (audit, punto 2): nelle pagine Paese l'avviso in una riga; la regola su dove si fa domanda sta una volta nell'indice (#method)
+AVVISO_RIF_BREVE = ('<p class="avviso"><strong>Statistics, not advice.</strong> Past decisions do not predict yours, and you cannot pick the country '
+                    'with the lowest rate: <a href="../#method">where you must apply</a>.</p>')
 AVVISO_RIF = ('<p class="avviso"><strong>Statistics, not advice.</strong> These are official figures for all applications made in a past period. '
               'They cannot predict the decision on your application, and a lower rate does not make a visa easier for you: '
               'you must apply to the Schengen country where you will spend the most time (or, for equal stays, the one you enter first), '
@@ -3497,17 +3550,17 @@ def tabella_consolati(p):
 
 
 def sezione_uk(p, nome):
+    """29/12/2026: tabella compatta dei visti UK per nazionalità, una frase e una riga di fonte; trimestri e spiegazioni nella pagina UK."""
     nuk = nome_uk(p)
     if p == "UNITED KINGDOM":
         return (f'<h2>UK visa refusal rates</h2><p>The UK figures are by nationality: see <a href="../uk/">UK visa refusal rates for all nationalities</a>.</p>'), None
     ok = gruppi_uk_ok(p)
     if not ok:
         d = decisioni_uk_visitor(nuk)
-        return (f'<h2>UK visa refusal rate</h2><p>The Home Office data show {intero(d)} UK visitor visa decisions for nationals of {escape(art(nome))} '
-                f'from {periodo_uk(T1)} (and fewer than {intero(SOGLIA_UK)} for study and work visas), fewer than the {intero(SOGLIA_UK)} we need to show a meaningful rate. '
-                f'See <a href="../uk/">UK refusal rates for all nationalities</a>.</p>{fonte_uk_p()}'), None
+        return (f'<h2>UK visa refusal rate</h2><p>{intero(d)} UK visitor visa decisions for nationals of {escape(art(nome))} from {periodo_uk(T1)}: '
+                f'fewer than the {intero(SOGLIA_UK)} we need to show a rate. <a href="../uk/">UK refusal rates for all nationalities</a>.</p>'), None
     righe = []
-    stelle = [False, False]   # asterisco: un gruppo sotto SOGLIA_POCO, il partner sotto SOGLIA_UK (nota sotto la tabella, 27/11/2026)
+    stelle = [False, False]   # asterisco: un gruppo sotto SOGLIA_POCO, il partner sotto SOGLIA_UK
     for g in GRUPPI_UK + ["All"]:
         gg = GRUPPI_UK if g == "All" else [g]
         v1, v0 = uk_somma(nuk, gg, T1), uk_somma(nuk, gg, T0)
@@ -3527,72 +3580,32 @@ def sezione_uk(p, nome):
                              f'{cella_tasso(uk_tasso(p1), p1[0] + p1[1] < SOGLIA_UK)}{cella_tasso(uk_tasso(p0)) if p0[0] + p0[1] >= SOGLIA_POCO else cella_tasso(None)}'
                              f'<td class="n">{intero(p1[0] + p1[1])}</td><td class="n">{intero(p1[0])}</td><td class="n">{intero(p1[1])}</td></tr>')
     tassi = {g: (uk_tasso(uk_somma(nuk, [g], T1)), decisioni_uk(nuk, g)) for g in ok}
-    primo = ok[0]  # turismo se c'è, altrimenti studio o lavoro
+    primo = ok[0]
     vis1 = uk_somma(nuk, [primo], T1)
-    # andamento trimestrale del gruppo principale
-    tq = []
-    for q in TRIM:
-        v = uk_somma(nuk, [primo], [q])
-        tq.append((q, uk_tasso(v), v[0] + v[1]))
-    mx = max([t for _, t, _ in tq if t is not None] + [0.05])
-    barre = "".join(f'<li><span class="tq-v">{pct(t)}</span><span class="tq-c"><span class="tq-b" style="height:{max(3, round((t or 0) / mx * 100))}%"></span></span>'
-                    f'<span class="tq-l">{q.split()[1]}<br>{q.split()[0]}</span><span class="sr"> {intero(d)} decisions</span></li>' for q, t, d in tq)
-    altri = [g for g in ok if g != primo]
-    frase_altri = ""
-    if altri:
-        frase_altri = " " + "; ".join(f'<strong>{pct(tassi[g][0])}</strong> of {NOMI_BREVI_UK[g]} visa decisions were refused ({intero(tassi[g][1])} decisions)' for g in altri) + "."
-    # studio e lavoro trimestre per trimestre (solo i gruppi con abbastanza decisioni)
-    tab_q = ""
-    gruppi_q = [g for g in ("Study", "Work", "Family") if g in ok]
-    if gruppi_q:
-        righe_q = []
-        for q in TRIM:
-            celle = ""
-            for g in gruppi_q:
-                v = uk_somma(nuk, [g], [q])
-                d = v[0] + v[1]
-                celle += f'{cella_tasso(uk_tasso(v), d < SOGLIA_POCO) if d else cella_tasso(None)}<td class="n" data-v="{d}">{intero(d)}</td>'
-            righe_q.append(f'<tr><td>{trimestre_testo(q)}</td>{celle}</tr>')
-        testa = "".join(f'{th_ord(f"{NOMI_GRUPPI_UK[g]} refused", primo="ascending")}{th_ord("Decisions")}' for g in gruppi_q)
-        nomi_q = [NOMI_BREVI_UK[g] for g in gruppi_q]
-        tab_q = (f'<h3>{(nomi_q[0] if len(nomi_q) == 1 else ", ".join(nomi_q[:-1]) + " and " + nomi_q[-1]).capitalize()} visas, quarter by quarter</h3>'
-                 f'<div class="tab compatta"><table class="ord"><thead><tr>{th_ord("Quarter", False, "ascending")}{testa}</tr></thead><tbody>{"".join(righe_q)}</tbody></table></div>'
-                 f'<p class="fonte">Source: <a href="{escape(F_UK["url"])}" rel="noopener">Home Office, {escape(F_UK["titolo"])}</a> (XLSX, published {escape(F_UK["pubblicato"])}, downloaded on {data_lunga(F_UK["scaricato_il"])}). '
-                 f'"Study" is the Home Office group for sponsored study (Student, Child Student) and short-term study visas; "Work" groups all work routes '
-                 f'(Skilled Worker, Health and Care Worker, temporary and seasonal work, Global Business Mobility, talent and business visas, and their dependants). '
-                 + (DEF_FAMIGLIA_UK + " " if "Family" in gruppi_q else "") +
-                 f'* Fewer than {SOGLIA_POCO} decisions; 2026 figures are provisional.</p>')
-    nomi_g = [NOMI_BREVI_UK[g] for g in ok]
-    tipi = nomi_g[0] if len(nomi_g) == 1 else ", ".join(nomi_g[:-1]) + " and " + nomi_g[-1]
-    pf = uk_somma(nuk, [PARTNER_UK], T1)
-    frase_partner = ""
-    if "Family" in ok and pf[0] + pf[1] >= SOGLIA_POCO:
-        frase_partner = (f' For partner (spouse) visas alone the rate was {pct(uk_tasso(pf))} ({intero(pf[1])} refused out of {intero(pf[0] + pf[1])} decisions'
-                         + (', a small number' if pf[0] + pf[1] < SOGLIA_UK else '') + f'; <a href="../uk/family-visas/">compare all nationalities</a>).')
-    corpo = (f'<h2 id="uk">UK visa refusal rate for nationals of {escape(art(nome))}: {tipi} visas</h2>'
-             f'<p class="lead">From {periodo_uk(T1)}, the UK refused <strong>{pct(uk_tasso(vis1))}</strong> of {NOMI_BREVI_UK[primo]} visa decisions for nationals of {escape(art(nome))} '
-             f'({intero(vis1[1])} refused out of {intero(vis1[0] + vis1[1])}).{frase_altri}{frase_partner} Unlike the Schengen figures, the UK counts applicants by <strong>nationality</strong>, wherever they apply.'
-             + ((f' With only {intero(vis1[0] + vis1[1])} visitor visa decisions, read this rate with care: where most nationals can visit the UK without a visa, '
-                 f'the people who apply for one are a small and unusual group.' if primo == "Visitor" else
-                 f' With only {intero(vis1[0] + vis1[1])} {NOMI_BREVI_UK[primo]} visa decisions, read this rate with care: a few refusals move it a lot.')
-                if vis1[0] + vis1[1] < 5000 else '') + '</p>'
+    corpo = (f'<h2 id="uk">UK visa refusal rate for nationals of {escape(art(nome))}</h2>'
+             f'<p>From {periodo_uk(T1)}, the UK refused <strong>{pct(uk_tasso(vis1))}</strong> of {NOMI_BREVI_UK[primo]} visa decisions for nationals of {escape(art(nome))} '
+             f'({intero(vis1[1])} refused out of {intero(vis1[0] + vis1[1])}). The UK counts nationality, wherever people apply. '
+             f'<a href="../uk/">Quarter by quarter, all nationalities</a>.</p>'
              f'<div class="tab compatta"><table><thead><tr><th scope="col">Visa type</th><th class="n" scope="col">Refused<br><span class="small">{periodo_breve(T1)}</span></th>'
              f'<th class="n" scope="col">Year before<br><span class="small">{periodo_breve(T0)}</span></th><th class="n" scope="col">Decisions</th><th class="n" scope="col">Granted</th>'
              f'<th class="n" scope="col">Refused</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>'
              f'{fonte_uk_p()}'
              + (f'<p class="small">* ' + "; ".join(x for x, s in ((f"Fewer than {intero(SOGLIA_POCO)} decisions", stelle[0]),
                                                                (f"partner visas: fewer than {intero(SOGLIA_UK)} decisions", stelle[1])) if s).capitalize()
-                + ': the rate can swing a lot.</p>' if any(stelle) else '') +
-             f'<h3>{NOMI_GRUPPI_UK[primo]}, quarter by quarter</h3><ol class="trim" aria-label="UK {NOMI_BREVI_UK[primo]} visa refusal rate by quarter">{barre}</ol>'
-             f'<p class="fonte">Source: Home Office, same file as above (published {escape(F_UK["pubblicato"])}, downloaded on {data_lunga(F_UK["scaricato_il"])}). Each bar is the share of {NOMI_BREVI_UK[primo]} visa decisions '
-             f'taken in that quarter that were refusals; 2026 figures are provisional.</p>{tab_q}')
+                + '.</p>' if any(stelle) else ''))
     return corpo, tassi
 
 
 def pagina_rif_paese(p):
+    """Pagina Paese dei rifiuti. 29/12/2026 (audit indipendente, punti 1, 2, 7, 8, 9): niente testo a modello per arrivare alle soglie.
+    Restano H1, una frase con le cifre chiave, il riquadro dei numeri, le tabelle e una riga di fonte per blocco (una data). Le spiegazioni
+    comuni (come leggere i tassi, la regola della destinazione principale, il significato dei visti a ingresso multiplo) stanno una volta
+    nell'indice della sezione (#method) e nella pagina dei visti a ingresso multiplo. Le sezioni UK, Australia, Nuova Zelanda e Canada sono
+    una tabella compatta con il link alla pagina di quella destinazione. Niente FAQ e niente FAQPage."""
     rel = "../../"
     nome = nome_paese(p)
     slug = SLUG_RIF[p]
+    luogo = escape(art(nome))
     v1, v0 = PER_PAESE[A1][p], PER_PAESE[A0].get(p)
     t1, t0 = tasso(v1), (tasso(v0) if v0 else None)
     tab, s1, s0 = tabella_stati_paese(p, rel)
@@ -3604,136 +3617,95 @@ def pagina_rif_paese(p):
     au_html, au_r = sezione_au(p, nome)
     nz_html, nz_r = sezione_nz(p, nome)
     ca_html, ca_r = sezione_ca(p, nome)
-    dest = [x for x, r in (("Australia", au_r), ("New Zealand", nz_r), ("Canada", ca_r)) if r]
     rank_paesi = sorted(PAESI_RIF, key=lambda x: tasso(PER_PAESE[A1][x]))
     pos = rank_paesi.index(p) + 1
-    facile = p in PAESI_FACILE and viva(f"{SEZ}{slug}/easiest-schengen-visa/")   # 26/12: senza la pagina, niente frasi che la annunciano
-    link_facile = 'easiest-schengen-visa/' if facile else ""
-    if basso:
-        sb, vb = basso[0]
-        frase_basso = (f'Easiest Schengen visa from {escape(art(nome))}, by the numbers: the lowest not-issued rate among Schengen countries with at least {intero(SOGLIA_CLASSIFICA)} decisions was '
-                       f'<strong>{escape(sb)} ({pct(tasso(vb))})</strong>' + (f'; the highest was <strong>{escape(alto[0][0])} ({pct(tasso(alto[0][1]))})</strong>' if alto else "") +
-                       '.' + (f' <a href="{link_facile}">Full ranking by country and consulate</a>.' if facile else ""))
-    else:
-        frase_basso = f'No Schengen country took {intero(SOGLIA_CLASSIFICA)} or more decisions on applications made in {escape(art(nome))}.'
     if n_ok >= 2:
         scala = max([tasso(v) for _, v in basso + alto] + [0.01])
-        clas = (f'<h2 id="easiest">Easiest Schengen visa from {escape(art(nome))}: lowest and highest refusal rates ({A1})</h2>'
-                f'<p class="lead">Which Schengen country has the lowest rejection rate for {escape(demonimo(p))}? Among the {n_ok} Schengen countries that decided at least {intero(SOGLIA_CLASSIFICA)} applications made in {escape(art(nome))} in {A1}, '
-                f'<strong>{escape(basso[0][0])}</strong> had the lowest not-issued rate ({pct(tasso(basso[0][1]))}) and <strong>{escape(alto[0][0])}</strong> the highest ({pct(tasso(alto[0][1]))}). '
-                f'Smaller numbers move too much from year to year to compare. These rates describe past decisions, not your chances.'
-                + (f' See the <a href="{link_facile}">easiest Schengen visa from {escape(art(nome))}: all countries and consulates ranked</a>.' if facile else "") + '</p>'
-                f'<div class="due"><div><h3>Lowest refusal rates</h3>{lista_classifica(basso, rel, "basso", scala)}</div><div><h3>Highest refusal rates</h3>{lista_classifica(alto, rel, "alto", scala)}</div></div>'
-                f'<p class="avviso"><strong>A lower rate is not a guarantee, and you cannot choose freely.</strong> Each rate mixes different travellers, purposes and documents. '
-                f'You must apply to the country of your main destination: the rule is on the <a href="{URL_COMMISSIONE_DOMANDA}" rel="noopener">European Commission page on applying for a Schengen visa</a> '
-                f'(checked on {data_lunga(DATA_COMMISSIONE_DOMANDA)}). Applying to a country you do not plan to visit mainly can itself lead to a refusal.</p>'
-                f'{fonte_ue_p(A1)}')
+        clas = (f'<h2 id="easiest">Lowest and highest not-issued rates ({A1})</h2>'
+                f'<p class="small">Schengen countries with at least {intero(SOGLIA_CLASSIFICA)} decisions on applications made in {luogo} ({n_ok} countries); '
+                f'same file as the table above. <a href="../#method">What the rates mean and who can apply where</a>.</p>'
+                f'<div class="due"><div><h3>Lowest refusal rates</h3>{lista_classifica(basso, rel, "basso", scala)}</div><div><h3>Highest refusal rates</h3>{lista_classifica(alto, rel, "alto", scala)}</div></div>')
     else:
         clas = ""
-    cambio = (f'{punti(t1, t0)} on {A0} ({pct(t0)})' if t0 is not None else f"no {A0} figure")
     uk_kpi = ""
     if con_uk:
         g1 = list(uk_r)[0]
         altri_uk = [g for g in uk_r if g != g1]
         kpi_uk = (f'<div class="kpi kpi-uk">' + "".join(f'<div><b>{pct(uk_r[g][0])}</b><span>{NOMI_BREVI_UK[g]} visas refused · {intero(uk_r[g][1])} decisions</span></div>' for g in altri_uk) + '</div>') if altri_uk else ""
-        uk_kpi = (f'<p class="cifra cifra-2"><span class="c-lab">United Kingdom · nationals of {escape(art(nome))} · {periodo_uk(T1)}</span>'
-                  f'<strong>{pct(uk_r[g1][0])}</strong> of {NOMI_BREVI_UK[g1]} visa decisions refused <a href="#uk">(details)</a></p>{kpi_uk}'
-                  f'<p class="fonte">Source: <a href="{escape(F_UK["url"])}" rel="noopener">Home Office, entry clearance visa outcomes</a>, published {escape(F_UK["pubblicato"])}, downloaded on {data_lunga(F_UK["scaricato_il"])}</p>')
+        uk_kpi = (f'<p class="cifra cifra-2"><span class="c-lab">United Kingdom · nationals of {luogo} · {periodo_uk(T1)}</span>'
+                  f'<strong>{pct(uk_r[g1][0])}</strong> of {NOMI_BREVI_UK[g1]} visa decisions refused <a href="#uk">(details)</a></p>{kpi_uk}')
     vicini = [x for x in rank_paesi if x != p]
     altri = sorted(vicini, key=lambda x: abs(PER_PAESE[A1][x][0] - v1[0]))[:8]
     griglia_altri = "".join(f'<a href="../{SLUG_RIF[x]}/"><span class="ic">{ico("globe")}</span><span>{escape(nome_paese(x))}<small>{pct(tasso(PER_PAESE[A1][x]))} not issued in {A1}</small></span></a>' for x in altri)
-    altre = (["the UK"] if con_uk else []) + dest
-    titolo_h1 = (f"Visa refusal rates for {art(nome)}: Schengen countries ({A1}), easiest and hardest"
-                 + ((", and " + altre[0]) if len(altre) == 1 else (", " + ", ".join(altre[:-1]) + " and " + altre[-1]) if altre else ""))
+    titolo_h1 = f"Schengen visa rejection rate in {art(nome)} ({A1})"
     nota_dest = ""
     if p in ("AUSTRALIA", "CANADA"):
         dd = "australia-visas" if p == "AUSTRALIA" else "canada-visas"
-        nota_dest = (f'<p class="avviso"><strong>Applying for a visa to {escape(nome)}?</strong> This page is about Schengen visas applied for <em>in</em> {escape(nome)}. '
+        nota_dest = (f'<p class="small">This page is about Schengen visas applied for <em>in</em> {escape(nome)}. '
                      f'For {escape(nome)}\'s own visas see <a href="../{dd}/">{escape(nome)} visa refusal and approval rates by nationality</a>.</p>')
-    tipi_uk = ""
-    if con_uk:
-        nomi_g = [NOMI_BREVI_UK[g] for g in uk_r]
-        tipi_uk = nomi_g[0] if len(nomi_g) == 1 else ", ".join(nomi_g[:-1]) + " and " + nomi_g[-1]
     lead_sr = ""
-    if p in RES:  # 31/10/2026: la gente cerca "schengen visa from uk / from dubai", non "rejection rate United Kingdom"
+    if p in RES:  # 31/10/2026: la gente cerca "schengen visa from uk / from dubai"
         R_ = RES[p]
-        titolo_h1 = (f"Schengen visa {R_['da']}: refusal rates by country and consulate ({A1})"
-                     + ((", and " + altre[0]) if len(altre) == 1 else (", " + ", ".join(altre[:-1]) + " and " + altre[-1]) if altre else ""))
-        lead_sr = (f'<p class="lead"><strong>Applying for a Schengen visa {R_["da"]}?</strong> In {A1}, Schengen consulates {R_["in"]} did not issue {pct(t1)} of the '
-                   f'{intero(decisioni(v1))} applications they decided (European Commission); among the countries with at least {intero(SOGLIA_SR)} applications, the lowest rate was {escape(art(SR_PAG[p][0]))} ({pct(tasso(sr_stati(p)[SR_PAG[p][0]]))}). '
-                   f'Fees in {"pounds" if R_["valuta"] == "GBP" else "dirhams"}, insurance and money to show for each country: '
+        titolo_h1 = f"Schengen visa {R_['da']}: rejection rate ({A1})"
+        lead_sr = (f'<p class="lead">Fees in {"pounds" if R_["valuta"] == "GBP" else "dirhams"}, insurance and money to show for each country: '
                    f'<a href="{rel}{R_["sez"]}">Schengen visa {R_["da"]}, country by country</a>.</p>')
     trattata = slug in TRATTATE
-    box_ass, box_alto = box_assicurazione(rel), ""
+    box_alto = ""
     if slug in PAGINE_PROVA_HS:
-        # 28/12/2026: prova HelloSafe (dati/affiliati.json, _hellosafe.prova_rifiuti). Il riquadro va subito dopo la tabella principale (box_alto);
-        # al vecchio posto non resta niente. L'impronta del lastmod vede la pagina di prima (testo_impronta_prova): riquadro tolto dall'alto,
-        # riquadro SafetyWing di prima al vecchio posto.
-        box_alto, box_ass = box_hs_rifiuti(slug, nome, rel) + "\n", ""
-        FUORI_IMPRONTA[f"{SEZ}{slug}/"] = lambda x, b=box_alto, sw=box_assicurazione(rel): testo_impronta_prova(x, b, sw)
+        # 28/12/2026: prova HelloSafe (dati/affiliati.json, _hellosafe.prova_rifiuti). Il riquadro resta subito dopo la tabella principale e la
+        # sua fonte. L'impronta del lastmod vede la pagina senza il riquadro (testo_impronta_prova; dal 29/12 nessun riquadro SafetyWing).
+        box_alto = box_hs_rifiuti(slug, nome, rel) + "\n"
+        FUORI_IMPRONTA[f"{SEZ}{slug}/"] = lambda x, b=box_alto: testo_impronta_prova(x, b, "")
     agg = riga_agg(f"European Commission, {A1}") if trattata else ""
+    frase_uk = (f' For nationals of {luogo}, the UK refused {pct(uk_r[list(uk_r)[0]][0])} of {NOMI_BREVI_UK[list(uk_r)[0]]} visa decisions from {periodo_uk(T1)}.'
+                if con_uk else "")
     corpo = f"""<section class="hero">{h1_diviso(titolo_h1)}
-{agg}{lead_sr}<p class="lead">How many Schengen visa applications made in {escape(art(nome))} were not issued in {A1}, country by country and consulate by consulate, with the easiest and hardest countries for {escape(demonimo(p))}{', and how many UK ' + tipi_uk + ' visa applications by nationals of ' + escape(art(nome)) + ' were refused' if con_uk else ''}{(', with the latest figures for ' + ', '.join(dest[:-1]) + (' and ' if len(dest) > 1 else '') + dest[-1]) if dest else ''}. Official figures only.</p></section>
-{riquadro_cifre(p, nome) if trattata else ""}{nota_dest}
+{agg}<p class="lead">In {A1}, Schengen countries did not issue <strong>{pct(t1)}</strong> of the {intero(decisioni(v1))} visa decisions on applications made in {luogo}{f" ({pct(t0)} in {A0})" if t0 is not None else ""}.{frase_uk}</p>{lead_sr}</section>
+{nota_dest}
 <section class="card summary" aria-label="Summary">
 <div class="s-top">{ico("passport")}<span>Visa refusal rates</span><span>{escape(nome)}</span></div>
 <div class="s-body">
-<p class="cifra"><span class="c-lab">Schengen visas · applications made in {escape(art(nome))} · {A1}</span><span class="sr">: </span><strong>{pct(t1)}</strong> not issued ({intero(v1[3])} of {intero(decisioni(v1))} decisions)</p>
-<div class="kpi"><div><b>{intero(v1[0])}</b><span>applications</span></div><div><b>{intero(v1[1])}</b><span>uniform visas issued</span></div><div><b>{intero(v1[3])}</b><span>not issued</span></div><div><b>{punti(t1, t0) if t0 is not None else '–'}</b><span>change on {A0}{f' ({pct(t0)})' if t0 is not None else ''}</span></div></div>
-<p class="lead" style="margin-top:6px">{frase_basso} Of the {len(PAESI_RIF)} countries with the most applications, {escape(art(nome))} ranks {pos} (1 = lowest rate). Multiple-entry visas: {pct(quota_mev(MEV_PAESE[A1][p]))} of uniform visas issued in {A1} (<a href="#multiple-entry">by country</a>).</p>
-{fonte_ue_p(A1, A0)}
+<p class="cifra"><span class="c-lab">Schengen visas · applications made in {luogo} · {A1}</span><span class="sr">: </span><strong>{pct(t1)}</strong> not issued ({intero(v1[3])} of {intero(decisioni(v1))} decisions)</p>
+<div class="kpi"><div><b>{intero(v1[0])}</b><span>applications</span></div><div><b>{intero(v1[1])}</b><span>uniform visas issued</span></div><div><b>{intero(v1[3])}</b><span>not issued</span></div><div><b>{pos} of {len(PAESI_RIF)}</b><span>rank, 1 = lowest rate</span></div></div>
 {uk_kpi}
 {kpi_altri(au_r, nz_r, ca_r)}
 </div></section>
-{AVVISO_RIF}
+{AVVISO_RIF_BREVE}
 {AD}
-<h2>Schengen visa rejection rate by country, applications made in {escape(art(nome))}</h2>
-<p class="small">Tap a column heading to sort. "Not issued" includes refusals and applications whose examination was discontinued. * Fewer than {SOGLIA_POCO} decisions: the rate can swing a lot.</p>
+<h2>Schengen visa refusal rate by country, applications made in {luogo}</h2>
+<p class="small">"Not issued" = refused or discontinued. * Fewer than {SOGLIA_POCO} decisions.</p>
 {tab}
-{fonte_ue_p(A1, A0)}
+{fonte_ue_p(A1, A0, csv=trattata)}
 {box_alto}{clas}
 {sezione_mev(p, rel)}
 <h2>By consulate</h2>
-<p class="lead">Each Schengen country's consulates (or visa sections) in {escape(art(nome))}, by number of applications in {A1}. Where a country is represented by another, the applications appear under the country that decided them.</p>
 {tab_c}
 {fonte_ue_p(A1)}
 {uk_html}{SEGNA_NAZ}
 {au_html}
 {nz_html}
 {ca_html}
-{box_ass}
-<h2>How to read these figures</h2>
-<ul class="testo">
-<li><strong>Where you apply, not your passport.</strong> The Schengen figures count applications made in {escape(art(nome))}, including residents of other nationalities, and leave out nationals of {escape(art(nome))} who applied elsewhere.</li>
-<li><strong>Not-issued rate</strong> = visas not issued ÷ (uniform visas issued + visas with limited territorial validity + visas not issued), the formula in the Commission's file. Applications still pending at the end of the year are not counted.</li>
-<li><strong>If you are refused</strong>, the consulate must tell you why and how to appeal (<a href="{URL_COMMISSIONE_DOMANDA}" rel="noopener">European Commission</a>).</li>
-<li><strong>Australia, New Zealand and Canada</strong> count applicants by citizenship (Canada: "source country"), like the UK, and each authority defines its rate differently: see the notes under each table.</li>
-<li>Full method: <a href="../#method">how we calculate the rates</a>.</li></ul>
 <h2>Other countries where people apply</h2>
 <div class="griglia">{griglia_altri}</div>
-{link_sr_rif(p, rel)}<p><a href="../">Schengen visa refusal rates by country, {A1}</a> · <a href="../multiple-entry-schengen-visa/">Multiple-entry Schengen visas by country</a> · <a href="../uk/">UK visa refusal rates by nationality</a> · <a href="../australia-visas/">Australia</a> · <a href="../new-zealand-visas/">New Zealand</a> · <a href="../canada-visas/">Canada</a> · <a href="{rel}">Visa income calculator</a></p>
+{link_sr_rif(p, rel)}<p><a href="../">Schengen visa refusal rates by country, {A1}</a> · <a href="../#method">How we calculate the rates</a> · <a href="../multiple-entry-schengen-visa/">Multiple-entry visas</a> · <a href="../uk/">UK</a> · <a href="../australia-visas/">Australia</a> · <a href="../new-zealand-visas/">New Zealand</a> · <a href="../canada-visas/">Canada</a></p>
 {link_tr_naz(p, rel)}"""
-    plus = (["UK"] if con_uk else []) + (["Australia"] if au_r else [])
-    coda = (", plus " + " and ".join(plus)) if plus else ""
-    # titolo entro 75 caratteri dove possibile (revisione 26/10/2026): si tolgono prima "by country", poi "easiest and hardest", mai UK/Australia
-    varianti = [f"Schengen visa rejection rate {nome} {A1}: by country, easiest and hardest{coda}",
-                f"Schengen visa rejection rate {nome} {A1}: easiest and hardest{coda}",
-                f"Schengen visa rejection rate {nome} {A1} by country{coda}",
-                f"Schengen visa rejection rate {nome} {A1}{coda}"]
-    titolo = next((v for v in varianti if len(v) <= 75), varianti[-1])
+    # 29/12/2026 (audit, punto 8): un tema per titolo, entro 65 caratteri, l'anno dei dati una volta, nessun elenco di Paesi
+    # 29/12/2026 (revisione): la frase misurata è «schengen visa rejection rate» (dati/volumi-2026-12-05.json), «refusal» non è mai stata misurata
+    titolo = entro([f"Schengen visa rejection rate in {art(nome)} ({A1}): by country",
+                    f"Schengen visa rejection rate in {art(nome)} ({A1})",
+                    f"Schengen visa rejection rate, {nome} ({A1})"], 65)
     if p in RES:
-        titolo = f"Schengen visa {RES[p]['da']} {A1}: refusal rate by country and consulate"
-    descr = (f"Official {A1} figures: {pct(t1)} of Schengen visa applications made in {art(nome)} were not issued."
-             + (f" Easiest Schengen visa for {demonimo(p)}: {basso[0][0]} ({pct(tasso(basso[0][1]))}); hardest: {alto[0][0]} ({pct(tasso(alto[0][1]))})." if basso and alto else "")
-             + " Every Schengen country and consulate"
-             + (f", and the UK refusal rate for nationals of {art(nome)} ({', '.join(f'{NOMI_BREVI_UK[g]} {pct(uk_r[g][0])}' for g in uk_r)})" if con_uk else "") + "."
-             + (f" Australia student visas: {pct(au_r[0])} refused ({AU_A1})." if au_r else "")
-             + (" New Zealand and Canada figures too." if nz_r and ca_r else " New Zealand figures too." if nz_r else " Canada figures too." if ca_r else ""))
+        titolo = entro([f"Schengen visa {RES[p]['da']}: rejection rate by country ({A1})",
+                        f"Schengen visa {RES[p]['da']}: rejection rate ({A1})"], 65)
+    descr = entro([f"In {A1}, {pct(t1)} of Schengen visa decisions on applications made in {art(nome)} were not issued. "
+                   f"Rates for every Schengen country and consulate.",
+                   f"In {A1}, {pct(t1)} of Schengen visa decisions on applications made in {art(nome)} were not issued.",
+                   f"{pct(t1)} of Schengen visa decisions in {art(nome)} were not issued in {A1}."], 155)
     PAGINE_NAZ[f"{SEZ}{slug}/"] = p
     if trattata:
         ld_e = ld_esperimento(p, nome, slug, titolo)
         # ex pagine di controllo (esperimento chiuso il 5/12/2026): i pezzi del formato, per tenere la data del lastmod che avevano
-        pezzi = ([agg, riquadro_cifre(p, nome)] + [f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld_e]
+        pezzi = ([agg] + [f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld_e]
                  if slug in EX_CONTROLLO else None)
         pagina(f"{SEZ}{slug}/", titolo, descr, corpo, ordina=True, briciole=[("Visa refusal rates", SEZ), (nome, f"{SEZ}{slug}/")],
                jsonld_extra=ld_e, css_extra=CSS_ESP, pezzi_fmt=pezzi)
@@ -3741,7 +3713,7 @@ def pagina_rif_paese(p):
             scrivi_csv(p, slug)
     else:
         # formato esteso (V2) solo sui Paesi esclusi dall'esperimento; le 36 pagine di controllo restano senza (cit=None)
-        cit = (dict(gruppo="escluso", dati=f"European Commission, {A1}", righe=righe_cifre(p, nome), fonte=fonte_cifre(t0 is not None, csv=False))
+        cit = (dict(gruppo="escluso", dati=f"European Commission, {A1}", righe=None, fonte=None)
                if slug in ESP.get("escluse", {}) else None)
         pagina(f"{SEZ}{slug}/", titolo, descr, corpo, ordina=True,
                briciole=[("Visa refusal rates", SEZ), (nome, f"{SEZ}{slug}/")], cit=cit)
@@ -4090,8 +4062,8 @@ def pagina_rif_uk_famiglia():
 <li>The income needed for a partner visa is on our <a href="{rel}uk-spouse-visa/">UK spouse visa income requirement</a> page.</li></ul>
 <p><a href="../">UK visa refusal rates by nationality (all visa types)</a> · <a href="../../">Schengen visa refusal rates</a> · <a href="{rel}uk-spouse-visa/">UK spouse visa income requirement</a></p>"""
     titolo = f"UK spouse and family visa refusal rate by nationality {TRIM[-1].split()[0]}"
-    descr = (f"Home Office data from {periodo_uk(T1)}: {pct(uk_tasso(par1))} of UK partner (spouse) visa decisions and {pct(uk_tasso(fam1))} of all family visa "
-             f"decisions were refusals. Rates for {len(voci)} nationalities, quarter by quarter.")
+    descr = entro([f"{periodo_uk(T1)}: {pct(uk_tasso(par1))} of UK partner (spouse) visa decisions and {pct(uk_tasso(fam1))} of all family visa decisions were refusals.",
+                   f"{pct(uk_tasso(par1))} of UK partner (spouse) visa decisions and {pct(uk_tasso(fam1))} of all family visa decisions were refusals (Home Office)."], LIM_DESCR_RISCRITTE)
     pagina(percorso, titolo, descr, corpo, ordina=True, jsonld_extra=ld,
            briciole=[("Visa refusal rates", SEZ), ("UK refusal rates by nationality", f"{SEZ}uk/"), ("Family and spouse visas", percorso)])
 
@@ -4143,8 +4115,9 @@ def pagina_rif_uk():
 {schede_destinazioni("../")}
 <p><a href="../">Schengen visa refusal rates</a> · <a href="{rel}uk-skilled-worker-visa/">UK Skilled Worker salary threshold</a> · <a href="{rel}uk-spouse-visa/">UK spouse visa income requirement</a></p>
 <p><a href="{rel}{PERC_ANC}">UK Ancestry visa: issued and refused by nationality</a> · <a href="{rel}{SEZ_INF}">Nurses trained abroad and Health and Care Worker visas by country</a></p>"""
-    pagina(f"{SEZ}uk/", f"UK visa refusal rate by nationality {TRIM[-1].split()[0]}: visitor, study, work, family",
-           f"UK visa refusal rates by nationality from {periodo_uk(T1)}: visitor visas {pct(uk_tasso(vis))} refused overall; India, Nigeria, Pakistan, Bangladesh, Ghana and more. Home Office data.",
+    pagina(f"{SEZ}uk/", f"UK visa refusal rate by nationality ({TRIM[-1].split()[0]})",
+           entro([f"UK visa refusal rates by nationality, {periodo_uk(T1)}: {pct(uk_tasso(vis))} of visitor visa decisions were refusals (Home Office).",
+                  f"UK visa refusal rates by nationality: {pct(uk_tasso(vis))} of visitor visa decisions were refusals (Home Office)."], LIM_DESCR_RISCRITTE),
            corpo, ordina=True, briciole=[("Visa refusal rates", SEZ), ("UK refusal rates by nationality", f"{SEZ}uk/")],
            cit=dict(gruppo="hub", dati=f"Home Office, {periodo_uk(T1)}", fonte=fonte_uk_p(), righe=[   # formato esteso (V2): le cifre del riepilogo
                f'<li>From {periodo_uk(T1)}, the UK refused <b>{pct(uk_tasso(vis))}</b> of visitor visa decisions for all nationalities: <b>{intero(vis[1])}</b> of <b>{intero(vis[0] + vis[1])}</b> decisions.</li>',
@@ -4204,10 +4177,8 @@ def pagina_rif_panoramica():
 <p class="filtro"><label><span class="sr">Filter countries</span><input type="search" placeholder="Filter: e.g. Pakistan" data-filtro="t-paesi" autocomplete="off"></label></p>
 <div class="tab compatta"><table class="ord" id="t-paesi"><thead><tr>{th_ord("Applied in", False, "ascending")}{th_ord(f"Rate {A1}", primo="ascending")}{th_ord(f"{A0}", primo="ascending")}{th_ord("Applications")}{th_ord("Not issued")}</tr></thead><tbody>{"".join(righe_p)}</tbody></table></div>
 {fonte_ue_p(A1, A0)}
-<h2>Easiest Schengen visa, by country where you apply ({A1})</h2>
-<p class="lead">"Which Schengen country has the lowest rejection rate for applicants from my country?" For {f"{len(FACILE_VIVI)} of the {len(PAESI_FACILE)}" if len(FACILE_VIVI) < len(PAESI_FACILE) else f"the {len(PAESI_FACILE)}"} countries where at least {SOGLIA_FACILE} Schengen countries decided {intero(SOGLIA_CLASSIFICA)}+ applications, a page ranks every country and consulate from the lowest not-issued rate. Rates describe past decisions, not your chances.</p>
-<div class="griglia">{''.join(f'<a href="{SLUG_RIF[x]}/easiest-schengen-visa/"><span class="ic">{ico("passport")}</span><span>Easiest Schengen visa from {escape(art(nome_paese(x)))}<small>lowest rate: {escape(classifica(raggruppa(A1, 0, lambda r, x=x: r[1] == x))[0][0][0])}</small></span></a>' for x in FACILE_VIVI[:12])}</div>
-{f'<p class="small">The other {len(FACILE_VIVI) - 12} rankings are linked from each country page.</p>' if len(FACILE_VIVI) > 12 else ""}
+<h2 id="easiest">Easiest Schengen visa, by country where you apply ({A1})</h2>
+<p>Which Schengen country has the lowest not-issued rate for applicants from your country? Each country page lists the Schengen countries with the lowest and highest rates for people who applied there, in its section "Lowest and highest not-issued rates": choose your country above or in the table. Rates describe past decisions, not your chances.</p>
 <h2 id="multiple-entry">Multiple-entry Schengen visas ({A1})</h2>
 <p>In {A1}, {pct(quota_mev(MEV_TOT[A1]))} of the {intero(MEV_TOT[A1][0])} uniform visas issued were multiple-entry visas ({pct(quota_mev(MEV_TOT[A0]))} in {A0}). Which Schengen countries issue them most often, and the share in each country where people apply: <a href="multiple-entry-schengen-visa/">multiple-entry Schengen visas by country ({A1})</a>. The file does not say how long the visas were valid for.</p>
 <h2 id="residents">Living in the UK or the UAE?</h2>
@@ -4228,7 +4199,9 @@ def pagina_rif_panoramica():
 <ul><li><strong>Source:</strong> the Commission's yearly "Visa statistics for consulates", which every Schengen country must report under Article 46 of the Visa Code. Latest year: {A1}; we also show {A0} for comparison. The next file (year {int(A1) + 1}) is usually published in spring.</li>
 <li><strong>Not issued</strong> means refused, plus applications whose examination was discontinued (Commission metadata). We use the Commission's own formula: not issued ÷ (uniform visas issued + visas with limited territorial validity + not issued). Applications and decisions in a year do not match exactly, because some decisions fall in the next year.</li>
 <li><strong>By the country where the application was made</strong>, not by nationality. The figures for "India" are applications lodged at consulates or visa centres in India, which also include residents of other nationalities.</li>
-<li>Short-stay visas only (up to 90 days in any 180 days): tourism, business, family visits. Long-stay national visas (work, study, residence) are not included.</li></ul>
+<li>Short-stay visas only (up to 90 days in any 180 days): tourism, business, family visits. Long-stay national visas (work, study, residence) are not included.</li>
+<li><strong>On each country page</strong>, the rank compares the countries where people applied (1 = lowest not-issued rate), and the lists of lowest and highest rates count only Schengen countries that decided at least {intero(SOGLIA_CLASSIFICA)} applications there. You cannot choose the Schengen country with the lowest rate: you apply to the one where you will spend the most time (or, for equal stays, the one you enter first).</li>
+<li><strong>If you are refused</strong>, the consulate must tell you why and how to appeal (<a href="{URL_COMMISSIONE_DOMANDA}" rel="noopener">European Commission</a>).</li></ul>
 <h3>United Kingdom (Home Office)</h3>
 <ul><li><strong>Source:</strong> the Home Office's quarterly entry clearance visa datasets, by <strong>nationality</strong>. We use the latest four quarters ({periodo_uk(T1)}) and the four before.</li>
 <li><strong>Refusal rate</strong> = refused ÷ (granted + refused); withdrawn and lapsed applications are left out, as in the Home Office grant rate.</li></ul>
@@ -4260,8 +4233,10 @@ def pagina_rif_panoramica():
           "url": f"{URL_SITO}/{SEZ}", "creator": {"@type": "Organization", "name": NOME, "url": URL_SITO + "/"},
           "isBasedOn": [F_UE[A1]["url"], F_UE[A0]["url"], F_UK["url"]], "temporalCoverage": f"{A0}/{TRIM[-1].split()[0]}",
           "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"}
-    pagina(SEZ, f"Schengen visa rejection rate by country {A1} (official) and UK visa refusal rates",
-           f"Official {A1} Schengen visa rejection rates: {pct(t1)} of decisions were visas not issued. Every Schengen country, {len(PAESI_RIF)} countries where people apply, and UK refusal rates by nationality.",
+    # 29/12/2026 (audit, punto 8): titolo entro 65, descrizione entro 155, senza anni e Paesi accatastati
+    pagina(SEZ, f"Schengen visa rejection rate by country ({A1}), UK refusal rates",
+           entro([f"In {A1}, {pct(t1)} of Schengen visa decisions were visas not issued. Every Schengen country, {len(PAESI_RIF)} countries where people apply, UK by nationality.",
+                  f"In {A1}, {pct(t1)} of Schengen visa decisions were visas not issued: every Schengen country and {len(PAESI_RIF)} countries where people apply."], LIM_DESCR_RISCRITTE),
            corpo, ordina=True, testata=testata, jsonld_extra=ld, briciole=[("Visa refusal rates", SEZ)],
            cit=dict(gruppo="generale", dati=f"European Commission, {A1}; UK Home Office, to {trimestre_testo(TRIM[-1])}", fonte=fonte_ue_p(A1, A0), righe=[   # formato esteso (V2): le cifre del riepilogo
                f'<li>In {A1}, <b>{pct(t1)}</b> of decisions on Schengen short-stay visa applications, in all Schengen countries and consulates, were "not issued".</li>',
@@ -4346,39 +4321,20 @@ def tabella_mev_paese(ok, rel):
 
 
 def sezione_mev(p, rel):
-    """Riquadro "Multiple-entry Schengen visas issued in <Paese>" delle pagine dei rifiuti per Paese."""
+    """Visti a ingresso multiplo rilasciati nel Paese (pagine dei rifiuti per Paese). 29/12/2026: una frase con la cifra, la tabella e la fonte;
+    che cosa significa la quota (e che cosa no) sta solo nella pagina dei visti a ingresso multiplo."""
     nome = nome_paese(p)
-    v1, v0 = MEV_PAESE[A1][p], MEV_PAESE[A0].get(p)
-    q1, q0 = quota_mev(v1), quota_mev(v0)
+    v1 = MEV_PAESE[A1][p]
+    q1 = quota_mev(v1)
     ok, sotto = mev_stati_paese(p)
-    if len(ok) >= 2:
-        kpi = (f'<div><b>{pct(q0)}</b><span>in {A0}</span></div><div><b>{punti(q1, q0) if q0 is not None else "–"}</b><span>change on {A0}</span></div>'
-               f'<div><b>{escape(ok[0][0])}</b><span>highest share: {pct(quota_mev(ok[0][1]))}</span></div>'
-               f'<div><b>{escape(ok[-1][0])}</b><span>lowest share: {pct(quota_mev(ok[-1][1]))}</span></div>')
-        frase = (f'Among the {len(ok)} Schengen countries that issued at least {intero(SOGLIA_MEV)} visas in {escape(art(nome))} in {A1}, '
-                 f'<strong>{escape(ok[0][0])}</strong> gave the highest share of multiple-entry visas ({pct(quota_mev(ok[0][1]))}) and '
-                 f'<strong>{escape(ok[-1][0])}</strong> the lowest ({pct(quota_mev(ok[-1][1]))}).')
-    else:
-        kpi = (f'<div><b>{pct(q0)}</b><span>in {A0}</span></div><div><b>{punti(q1, q0) if q0 is not None else "–"}</b><span>change on {A0}</span></div>'
-               f'<div><b>{intero(v1[0])}</b><span>uniform visas issued</span></div><div><b>{intero(v1[1])}</b><span>multiple-entry visas</span></div>')
-        frase = (f'Fewer than two Schengen countries issued {intero(SOGLIA_MEV)} or more visas in {escape(art(nome))} in {A1}, so there is no comparison between countries.')
     tab = ""
     if ok:
-        tab = (f'<p class="small">Schengen countries that issued at least {intero(SOGLIA_MEV)} uniform visas in {escape(art(nome))} in {A1}, from the highest share of multiple-entry visas. '
-               f'Tap a column heading to sort. "Change" is in percentage points; * fewer than {intero(SOGLIA_MEV)} visas issued in {A0}.'
-               + (f' Not shown (fewer than {intero(SOGLIA_MEV)} visas issued): {escape(", ".join(sotto))}.' if sotto else "") + '</p>'
+        tab = (f'<p class="small">Countries that issued at least {intero(SOGLIA_MEV)} uniform visas in {escape(art(nome))}; * fewer than {intero(SOGLIA_MEV)} in {A0}.'
+               + (f' Not shown: {escape(", ".join(sotto))}.' if sotto else "") + '</p>'
                f'{tabella_mev_paese(ok, rel)}\n{fonte_ue_p(A1, A0)}')
-    return f"""<h2 id="multiple-entry">Multiple-entry Schengen visas issued in {escape(art(nome))} ({A1})</h2>
-<section class="card summary" aria-label="Multiple-entry visas">
-<div class="s-top">{ico("calendar")}<span>Multiple-entry visas</span><span>{escape(nome)} · {A1}</span></div>
-<div class="s-body">
-<p class="cifra"><span class="c-lab">Schengen visas issued in {escape(art(nome))} · {A1}</span><span class="sr">: </span><strong>{pct(q1)}</strong> were multiple-entry visas ({intero(v1[1])} of {intero(v1[0])} uniform visas issued)</p>
-<div class="kpi">{kpi}</div>
-<p class="lead" style="margin-top:6px">{frase} All Schengen visas issued worldwide in {A1}: {pct(quota_mev(MEV_TOT[A1]))} multiple-entry. <a href="{rel}{PERCORSO_MEV}">Multiple-entry Schengen visas by country and by place of application</a>.</p>
-{fonte_ue_p(A1, A0)}
-</div></section>
-{tab}
-<p class="avviso"><strong>What this share means, and what it does not.</strong> {COSA_MEV} {LIMITI_MEV}</p>"""
+    return f"""<h2 id="multiple-entry">Multiple-entry visas issued in {escape(art(nome))} ({A1})</h2>
+<p><strong>{pct(q1)}</strong> were multiple-entry visas ({intero(v1[1])} of {intero(v1[0])} uniform visas issued; {pct(quota_mev(MEV_TOT[A1]))} worldwide). The file does not say how long they are valid: <a href="{rel}{PERCORSO_MEV}">what the share means</a>.</p>
+{tab}"""
 
 
 def pagina_rif_mev():
@@ -4490,8 +4446,8 @@ def pagina_rif_mev():
                      "Share of multiple-entry visas among uniform Schengen visas issued, by Schengen country and by country of application, recalculated from the European Commission's visa statistics for consulates.",
                      PERCORSO_MEV, [F_UE[A1]["url"], F_UE[A0]["url"]], f"{A0}/{A1}", "https://creativecommons.org/licenses/by/4.0/")]
     titolo = f"Multiple-entry Schengen visa: which countries give them most ({A1})"
-    descr = (f"Official {A1} figures: {pct(q1)} of uniform Schengen visas issued were multiple-entry. {alto} had the highest share ({pct(quota_mev(MEV_STATO[A1][alto]))}), "
-             f"{basso} the lowest. By Schengen country and by place of application, from the European Commission.")
+    descr = entro([f"In {A1}, {pct(q1)} of uniform Schengen visas issued were multiple-entry. {alto} had the highest share ({pct(quota_mev(MEV_STATO[A1][alto]))}), {basso} the lowest.",
+                   f"In {A1}, {pct(q1)} of uniform Schengen visas issued were multiple-entry (European Commission)."], LIM_DESCR_RISCRITTE)
     pagina(PERCORSO_MEV, titolo, descr, corpo, ordina=True, jsonld_extra=ld,
            briciole=[("Visa refusal rates", SEZ), ("Multiple-entry Schengen visas", PERCORSO_MEV)],
            cit=dict(gruppo="generale", dati=f"European Commission, {A1}", fonte=fonte_ue_p(A1, A0), righe=[   # formato esteso (V2): le cifre del riepilogo
@@ -4825,6 +4781,22 @@ def barre_mesi(serie, etichetta, unita="decisions"):
 
 
 # ---------- sezioni nelle pagine per Paese
+# 29/12/2026 (audit, punto 1): una tabella compatta per destinazione, una frase con la cifra, una riga di fonte (una data) e il link alla pagina
+# della destinazione, che ha settori, mesi, anni e la spiegazione di come ogni autorità conta.
+def fonte_altri_breve(chi):
+    if chi == "au":
+        f = F_AUS
+        return (f'<p class="fonte">Source: <a href="{escape(f["url"])}" rel="noopener">Home Affairs, BP0015 Student visa grant rates</a> '
+                f'(decisions to {AU_FINO_AL}, {lic_link(f)}). Refused ÷ (granted + refused).</p>')
+    if chi == "nz":
+        f = F2["nz_visitor"]
+        return (f'<p class="fonte">Source: <a href="{escape(f["pagina"])}" rel="noopener">Immigration New Zealand statistics</a> '
+                f'(decisions to {escape(f["periodo"][1])}, Crown copyright, {lic_link(f)}). Declined includes withdrawn applications.</p>')
+    f = F2["ca_tr_processed"]
+    return (f'<p class="fonte">Source: <a href="{escape(f["pagina"])}" rel="noopener">IRCC, Operational Processing – Monthly IRCC Updates</a> '
+            f'(XLSX, downloaded on {data_lunga(f["scaricato_il"])}; {lic_link(f)}).</p>')
+
+
 def sezione_au(p, nome):
     """Sezione Australia nella pagina del Paese p. Restituisce (html, cifra per il riquadro) o ('', None)."""
     if p == "AUSTRALIA":
@@ -4834,78 +4806,25 @@ def sezione_au(p, nome):
         return "", None
     v1 = au_v(n, AU_A1, PO)
     if sum(v1) < SOGLIA_ALTRI:
-        return (f'<h2 id="australia">Australia student visa refusal rate</h2><p>In {AU_A1} Australia decided {intero(sum(v1))} student visa applications from primary applicants '
-                f'who are nationals of {escape(art(nome))} and applied from outside Australia, fewer than the {intero(SOGLIA_ALTRI)} we need to show a meaningful rate. '
-                f'See <a href="../australia-visas/">Australia visa refusal rates for all nationalities</a>.</p>'), None
+        return "", None
     v0 = au_v(n, AU_A0, PO)
-    vy = au_v(n, AU_YTD, PO) if AU_YTD else [0, 0]
     righe = []
     for etichetta, combo in (("Primary applicants applying from outside Australia", PO), ("Primary applicants applying in Australia", PI),
                              ("Family members (secondary applicants)", SEC), ("All student visa applicants", TUTTI)):
-        a1, a0, ay = au_v(n, AU_A1, combo), au_v(n, AU_A0, combo), (au_v(n, AU_YTD, combo) if AU_YTD else [0, 0])
+        a1, a0 = au_v(n, AU_A1, combo), au_v(n, AU_A0, combo)
         if sum(a1) == 0:
             continue
         cls = ' class="tot-r"' if combo == TUTTI else ""
-        righe.append(f'<tr{cls}><td>{etichetta}</td>{cella_quota(a1)}{cella_quota(a0)}{cella_quota(ay)}'
+        righe.append(f'<tr{cls}><td>{etichetta}</td>{cella_quota(a1)}{cella_quota(a0)}'
                      f'<td class="n" data-v="{sum(a1)}">{intero(sum(a1))}</td><td class="n" data-v="{a1[1]}">{intero(a1[1])}</td></tr>')
-    tab = (f'<div class="tab compatta"><table class="ord larga"><thead><tr>{th_ord("Applicants", False, "ascending")}{th_ord(f"Refused {AU_A1}", primo="ascending")}'
-           f'{th_ord(AU_A0, primo="ascending")}{th_ord(au_ytd_breve(), primo="ascending")}{th_ord(f"Decisions {AU_A1}")}{th_ord("Refused")}</tr></thead>'
+    tab = (f'<div class="tab compatta"><table class="ord"><thead><tr>{th_ord("Applicants", False, "ascending")}{th_ord(f"Refused {AU_A1}", primo="ascending")}'
+           f'{th_ord(AU_A0, primo="ascending")}{th_ord(f"Decisions {AU_A1}")}{th_ord("Refused")}</tr></thead>'
            f'<tbody>{"".join(righe)}</tbody></table></div>')
-    # per settore
-    sett = AU_NAZ[n].get("s", {}).get(AU_A1, {})
-    righe_s = []
-    piccoli = []
-    for s in sorted(sett, key=lambda s: -sum(sett[s][0])):
-        v = sett[s][0]
-        if sum(v) < SOGLIA_POCO:
-            if sum(v):
-                piccoli.append(NOMI_SETTORI.get(s, s))
-            continue
-        v0s = AU_NAZ[n]["s"].get(AU_A0, {}).get(s, [[0, 0]])[0]
-        righe_s.append(f'<tr{" class=\"poco\"" if sum(v) < SOGLIA_ALTRI else ""}><td>{escape(NOMI_SETTORI.get(s, s))}</td>{cella_quota(v)}{cella_quota(v0s)}'
-                       f'<td class="n" data-v="{sum(v)}">{intero(sum(v))}</td><td class="n" data-v="{v[1]}">{intero(v[1])}</td></tr>')
-    tab_s = (f'<div class="tab compatta"><table class="ord"><thead><tr>{th_ord("Education sector", False, "ascending")}{th_ord(f"Refused {AU_A1}", primo="ascending")}'
-             f'{th_ord(AU_A0, primo="ascending")}{th_ord("Decisions")}{th_ord("Refused")}</tr></thead><tbody>{"".join(righe_s)}</tbody></table></div>')
-    # anni
-    righe_a = []
-    for a in AU["anni"][-11:]:
-        po, tu = au_v(n, a, PO), au_v(n, a, TUTTI)
-        if sum(tu) == 0:
-            continue
-        et = au_ytd_testo() + f" ({a[:7]})" if a == AU_YTD else a
-        righe_a.append(f'<tr><td>{escape(et)}</td>{cella_quota(po)}<td class="n" data-v="{sum(po)}">{intero(sum(po))}</td>{cella_quota(tu)}<td class="n" data-v="{sum(tu)}">{intero(sum(tu))}</td></tr>')
-    tab_a = (f'<div class="tab compatta"><table class="ord larga"><thead><tr>{th_ord("Financial year", False, "ascending")}{th_ord("Refused: primary, outside Australia", primo="ascending")}'
-             f'{th_ord("Decisions")}{th_ord("Refused: all applicants", primo="ascending")}{th_ord("Decisions")}</tr></thead><tbody>{"".join(righe_a)}</tbody></table></div>')
-    mesi = au_mesi(n)
-    cambio = punti(rapporto(v1), rapporto(v0)) if sum(v0) else "–"
-    frase_ytd = (f' From {au_ytd_testo()}: <strong>{pct(rapporto(vy))}</strong> ({intero(vy[1])} of {intero(sum(vy))} decisions'
-                 + (', a small number: read with care' if sum(vy) < SOGLIA_ALTRI else '') + ').') if AU_YTD and sum(vy) >= SOGLIA_POCO else ""
-    # turisti (se la nazionalità è nel rapporto con abbastanza concessioni)
-    tur = ""
-    righe_t = []
-    for tab_id in ("3.02", "3.03"):
-        if n in au_tur_ok(tab_id):
-            rr = AU_TUR["tabelle"][tab_id]["righe"][n]
-            celle = "".join(cella_tasso(1 - x) for x in rr)
-            righe_t.append(f'<tr><td>{NOMI_TUR[tab_id]}</td>{celle}</tr>')
-    if righe_t:
-        testa = "".join(th_ord(trim_au_testo(t, True), primo="ascending") for t in TRIM_AU)
-        tur = (f'<h3>Visitor visas: share not granted, quarter by quarter</h3>'
-               f'<p class="lead">Home Affairs publishes visitor visa grant rates by citizenship only in its six-monthly visitor visa report, for the 15 countries it lists for each visa. For nationals of {escape(art(nome))}, these are the shares of decisions that were <strong>not</strong> grants (100% minus the grant rate).</p>'
-               f'<div class="tab compatta"><table class="ord"><thead><tr>{th_ord("Visitor visa", False, "ascending")}{testa}</tr></thead><tbody>{"".join(righe_t)}</tbody></table></div>'
-               f'{fonte_au_tur_p()}')
-    corpo = (f'<h2 id="australia">Australia student visa refusal rate for nationals of {escape(art(nome))} ({AU_A1})</h2>'
-             f'<p class="lead">In the Australian financial year {AU_A1} ({au_fy(AU_A1)}), Australia refused <strong>{pct(rapporto(v1))}</strong> of student visa decisions for primary applicants '
+    corpo = (f'<h2 id="australia">Australia student visas, nationals of {escape(art(nome))} ({AU_A1})</h2>'
+             f'<p>In {AU_A1} ({au_fy(AU_A1)}), Australia refused <strong>{pct(rapporto(v1))}</strong> of student visa decisions for primary applicants '
              f'who are nationals of {escape(art(nome))} and applied from outside Australia ({intero(v1[1])} refused out of {intero(sum(v1))}). '
-             + (f'In {AU_A0}: {pct(rapporto(v0))} ({cambio}).' if sum(v0) >= SOGLIA_POCO else '') + frase_ytd +
-             f' Like the UK, Australia counts applicants by <strong>citizenship</strong>, wherever they apply.</p>'
-             f'{tab}{fonte_au_p(f" * Fewer than {intero(SOGLIA_ALTRI)} decisions; – fewer than {SOGLIA_POCO}.")}'
-             f'<h3>Student visas by education sector (primary applicants outside Australia)</h3>{tab_s}{fonte_au_p(f" * Fewer than {intero(SOGLIA_ALTRI)} decisions; – fewer than {SOGLIA_POCO}." + (f" Not shown (fewer than {SOGLIA_POCO} decisions in {AU_A1}): {escape(', '.join(piccoli))}." if piccoli else ""), True)}'
-             f'<h3>Month by month (primary applicants outside Australia)</h3>{barre_mesi(mesi, f"Australia student visa refusal rate by month, nationals of {nome}")}'
-             f'<p class="fonte">Source: <a href="{escape(F_AUS["url"])}" rel="noopener">Home Affairs BP0015</a>, same file as above (decisions to {AU_FINO_AL}, downloaded on {data_lunga(F_AUS["scaricato_il"])}, {lic_link(F_AUS)}). Each bar is the share of decisions in that month that were refusals; monthly figures can be small and move a lot.</p>'
-             f'<h3>Year by year</h3>{tab_a}{fonte_au_p(" Financial years run from July to June.", True)}'
-             f'{tur}'
-             f'<p class="small">All nationalities, by sector and month: <a href="../australia-visas/">Australia student visa refusal rate by nationality</a>.</p>')
+             f'<a href="../australia-visas/">By sector and month, all nationalities</a>.</p>'
+             f'{tab}{fonte_altri_breve("au")}')
     return corpo, (rapporto(v1), sum(v1))
 
 
@@ -4915,42 +4834,24 @@ def sezione_nz(p, nome):
         return "", None
     ok = [(t, et, br) for t, et, br in NZ_TIPI if sum(nz_v(n, t, NZ_A1)) >= SOGLIA_ALTRI]
     if not ok:
-        d = max(sum(nz_v(n, t, NZ_A1)) for t, _, _ in NZ_TIPI)
-        return (f'<h2 id="new-zealand">New Zealand visa decline rate</h2><p>In {NZ_A1} Immigration New Zealand decided at most {intero(d)} visitor, student or work visa applications '
-                f'from nationals of {escape(art(nome))} in each category, fewer than the {intero(SOGLIA_ALTRI)} we need to show a meaningful rate. '
-                f'See <a href="../new-zealand-visas/">New Zealand visa decline rates for all nationalities</a>.</p>'), None
+        return "", None
     righe = []
     for t, et, _ in NZ_TIPI:
         a1, a0 = nz_v(n, t, NZ_A1), nz_v(n, t, NZ_A0)
-        ay = nz_v(n, t, NZ_YTD) if NZ_YTD else [0, 0]
         if sum(a1) == 0 and sum(a0) == 0:
             continue
-        righe.append(f'<tr><td>{et}</td>{cella_quota(a1)}{cella_quota(a0)}{cella_quota(ay)}<td class="n" data-v="{sum(a1)}">{intero(sum(a1))}</td>'
+        righe.append(f'<tr><td>{et}</td>{cella_quota(a1)}{cella_quota(a0)}<td class="n" data-v="{sum(a1)}">{intero(sum(a1))}</td>'
                      f'<td class="n" data-v="{a1[1]}">{intero(a1[1])}</td></tr>')
-    tab = (f'<div class="tab compatta"><table class="ord larga"><thead><tr>{th_ord("Visa type", False, "ascending")}{th_ord(f"Declined {NZ_A1}", primo="ascending")}'
-           f'{th_ord(NZ_A0, primo="ascending")}{th_ord(nz_ytd_testo() if NZ_YTD else "", primo="ascending")}{th_ord(f"Decisions {NZ_A1}")}{th_ord("Declined")}</tr></thead>'
+    tab = (f'<div class="tab compatta"><table class="ord"><thead><tr>{th_ord("Visa type", False, "ascending")}{th_ord(f"Declined {NZ_A1}", primo="ascending")}'
+           f'{th_ord(NZ_A0, primo="ascending")}{th_ord(f"Decisions {NZ_A1}")}{th_ord("Declined")}</tr></thead>'
            f'<tbody>{"".join(righe)}</tbody></table></div>')
-    righe_a = []
-    for a in NZ_ANNI:
-        celle = ""
-        for t, _, _ in NZ_TIPI:
-            v = nz_v(n, t, a)
-            celle += f'{cella_quota(v)}<td class="n" data-v="{sum(v)}">{intero(sum(v))}</td>'
-        et = f"{nz_ytd_testo()} ({a})" if a == NZ_YTD else a
-        righe_a.append(f'<tr><td>{escape(et)}</td>{celle}</tr>')
-    testa = "".join(f'{th_ord(f"{et} declined", primo="ascending")}{th_ord("Decisions")}' for _, et, _ in NZ_TIPI)
-    tab_a = (f'<div class="tab compatta"><table class="ord larga"><thead><tr>{th_ord("Financial year", False, "ascending")}{testa}</tr></thead><tbody>{"".join(righe_a)}</tbody></table></div>')
     t1, _, br1 = ok[0]
     v1 = nz_v(n, t1, NZ_A1)
-    altri = "; ".join(f'<strong>{pct(rapporto(nz_v(n, t, NZ_A1)))}</strong> of {br} visa applications ({intero(sum(nz_v(n, t, NZ_A1)))} decisions)' for t, _, br in ok[1:])
-    corpo = (f'<h2 id="new-zealand">New Zealand visa decline rate for nationals of {escape(art(nome))} ({NZ_A1})</h2>'
-             f'<p class="lead">In the New Zealand financial year {NZ_A1} ({nz_fy(NZ_A1)}), Immigration New Zealand declined <strong>{pct(rapporto(v1))}</strong> of {br1} visa applications '
-             f'from nationals of {escape(art(nome))} ({intero(v1[1])} declined out of {intero(sum(v1))} decided)' + (f'; {altri}' if altri else '') + '. '
-             f'INZ counts applications by the country that issued the passport, and its "declined" figure includes applications that were withdrawn, '
-             f'so these rates are not directly comparable with the UK or Australian refusal rates.</p>'
-             f'{tab}{fonte_nz_p()}'
-             f'<h3>New Zealand, year by year</h3>{tab_a}{fonte_nz_p(breve=True)}'
-             f'<p class="small">* Fewer than {intero(SOGLIA_ALTRI)} decisions; – fewer than {SOGLIA_POCO}. All nationalities: <a href="../new-zealand-visas/">New Zealand visa decline rate by nationality</a>.</p>')
+    corpo = (f'<h2 id="new-zealand">New Zealand visas, nationals of {escape(art(nome))} ({NZ_A1})</h2>'
+             f'<p>In {NZ_A1} ({nz_fy(NZ_A1)}), Immigration New Zealand declined <strong>{pct(rapporto(v1))}</strong> of {br1} visa applications '
+             f'from nationals of {escape(art(nome))} ({intero(v1[1])} declined out of {intero(sum(v1))} decided). '
+             f'<a href="../new-zealand-visas/">All nationalities, year by year</a>.</p>'
+             f'{tab}{fonte_altri_breve("nz")}')
     return corpo, (rapporto(v1), sum(v1), br1)
 
 
@@ -4962,41 +4863,22 @@ def sezione_ca(p, nome):
         return "", None
     ap, es, q = ca_quota(n, CA_A1)
     if es < SOGLIA_ALTRI:
-        return (f'<h2 id="canada">Canada temporary resident applications</h2><p>IRCC processed {intero(es)} temporary resident applications from {escape(art(nome))} in {CA_A1}, '
-                f'fewer than the {intero(SOGLIA_ALTRI)} we need to show a meaningful rate. See <a href="../canada-visas/">Canada temporary resident approval rates by country</a>.</p>'), None
-    ap0, es0, q0 = ca_quota(n, CA_A0)
-    apy, esy, qy = ca_quota(n, CA_YTD) if CA_YTD else (0, 0, None)
-    sp = ca_somma("sp_processed", n, CA_A1)[0]
-    trv = ca_somma("trv_approved", n, CA_A1)[0]
+        return "", None
     righe = []
-    for a in ([CA_YTD] if CA_YTD else []) + CA_PIENI[::-1]:
+    for a in ([CA_YTD] if CA_YTD else []) + CA_PIENI[::-1][:3]:
         x_ap, x_es, x_q = ca_quota(n, a)
-        x_sp, x_trv = ca_somma("sp_processed", n, a)[0], ca_somma("trv_approved", n, a)[0]
         et = f"January to {CA_ULTIMO_MESE} {a}" if a == CA_YTD else a
         righe.append(f'<tr><td>{et}</td>{cella_tasso(x_q, x_es < SOGLIA_ALTRI) if x_es >= SOGLIA_POCO else cella_tasso(None)}<td class="n" data-v="{x_es}">{intero(x_es)}</td>'
-                     f'<td class="n" data-v="{x_ap}">{intero(x_ap)}</td>{cella_ca("sp_processed", n, a)}{cella_ca("trv_approved", n, a)}</tr>')
-    tab = (f'<div class="tab compatta"><table class="ord larga"><thead><tr>{th_ord("Period", False, "ascending")}{th_ord("Approved: all temporary resident applications")}'
-           f'{th_ord("Processed")}{th_ord("Approved")}{th_ord("New study permits: processed")}{th_ord("Visitor visas: approved")}</tr></thead>'
+                     f'<td class="n" data-v="{x_ap}">{intero(x_ap)}</td></tr>')
+    tab = (f'<div class="tab compatta"><table class="ord"><thead><tr>{th_ord("Period", False, "ascending")}{th_ord("Approved share")}'
+           f'{th_ord("Processed")}{th_ord("Approved")}</tr></thead>'
            f'<tbody>{"".join(righe)}</tbody></table></div>')
-    # ultimi 12 mesi: quota approvata
-    serie = []
-    for m in CA_MESI[-12:]:
-        a_ = CA["tr_approved"]["paesi"].get(n, {}).get(m) or 0
-        e_ = CA["tr_processed"]["paesi"].get(n, {}).get(m) or 0
-        serie.append((f"{MESI[int(m[5:]) - 1][:3]} {m[:4]}", [e_ - a_ if e_ >= a_ else 0, a_]))  # rapporto() -> quota approvata
-    corpo = (f'<h2 id="canada">Canada: temporary resident applications from {escape(art(nome))} approved ({CA_A1})</h2>'
-             f'<p class="lead">In {CA_A1}, IRCC approved <strong>{pct(q)}</strong> of the temporary resident applications from {escape(art(nome))} that it processed '
-             f'({intero(ap)} approved out of {intero(es)} people). This share mixes visitor visas, study permits and work permits, first applications and extensions; '
-             f'"processed" includes applications refused and withdrawn, so the other {pct(1 - q)} were refused <em>or</em> withdrawn.'
-             + (f' In {CA_A0}: {pct(q0)}.' if es0 >= SOGLIA_POCO else '') + (f' January to {CA_ULTIMO_MESE} {CA_YTD}: {pct(qy)} ({intero(esy)} processed).' if CA_YTD and esy >= SOGLIA_POCO else '') + '</p>'
-             f'<p class="avviso"><strong>No study permit or visitor visa refusal rate.</strong> For each country IRCC publishes only the number of new study permit applications '
-             f'<em>processed</em> ({intero(sp)} from {escape(art(nome))} in {CA_A1}) and the number of visitor visas <em>approved</em> ({intero(trv)}), never both for the same visa, '
-             f'so a study permit or visitor visa refusal rate cannot be calculated from the official files.</p>'
-             f'{tab}{fonte_ca_p(("tr_processed", "tr_approved", "sp_processed", "trv_approved"))}'
-             f'<h3>Approved share, month by month (all temporary resident applications)</h3>{barre_mesi(serie, f"Canada temporary resident approval share by month, {nome}", "processed")}'
-             f'<p class="fonte">Source: IRCC, same files as above (data as of {escape(F2["ca_tr_processed"]["dati_al"])}, downloaded on {data_lunga(F2["ca_tr_processed"]["scaricato_il"])}). '
-             f'Each bar is approved ÷ processed in that month. Contains information licensed under the {lic_link(F2["ca_tr_processed"])}.</p>'
-             f'<p class="small">All countries: <a href="../canada-visas/">Canada temporary resident approval rate by country</a>.</p>')
+    corpo = (f'<h2 id="canada">Canada temporary resident applications from {escape(art(nome))} ({CA_A1})</h2>'
+             f'<p>In {CA_A1}, IRCC approved <strong>{pct(q)}</strong> of the temporary resident applications from {escape(art(nome))} that it processed '
+             f'({intero(ap)} approved out of {intero(es)} people): visitor visas, study and work permits together; the rest were refused or withdrawn. '
+             f'A refusal rate for study permits or visitor visas alone cannot be calculated from the official files. '
+             f'<a href="../canada-visas/">All countries, month by month</a>.</p>'
+             f'{tab}{fonte_altri_breve("ca")}')
     return corpo, (q, es)
 
 
@@ -5015,8 +4897,7 @@ def kpi_altri(au_r, nz_r, ca_r):
     if not voci:
         return ""
     return (f'<p class="cifra cifra-2"><span class="c-lab">Australia, New Zealand and Canada · by citizenship</span>'
-            f'<span class="sr">: </span>Latest official full-year figures for nationals of this country</p><div class="kpi kpi-uk">{"".join(voci)}</div>'
-            f'<p class="fonte">Sources: {"; ".join(fonti)}; downloaded on {data_lunga(F_AUS["scaricato_il"])}. Details and definitions below.</p>')
+            f'<span class="sr">: </span>Latest official full-year figures for nationals of this country</p><div class="kpi kpi-uk">{"".join(voci)}</div>')   # 29/12/2026: fonti sotto ogni tabella
 
 
 # ---------- pagine di riepilogo
@@ -5122,9 +5003,9 @@ def pagina_rif_au():
           "description": "Australian student visa (subclass 500) refusal rates by citizenship, financial year, month and education sector, and visitor visa grant rates, recalculated from Department of Home Affairs files.",
           "url": f"{URL_SITO}/{SEZ_AU}", "creator": {"@type": "Organization", "name": NOME, "url": URL_SITO + "/"},
           "isBasedOn": [F_AUS["url"], F_AUT["url"]], "temporalCoverage": f"{AU['anni'][0][:4]}-07/{AU_FINO_AL[-4:]}", "license": F_AUS["licenza_url"]}
-    pagina(SEZ_AU, f"Australia visa refusal rate by nationality {AU_A1}: students and visitors",
-           f"Official Home Affairs data: Australia refused {pct(rapporto(tot1))} of student visa decisions for applicants outside Australia in {AU_A1}. "
-           f"{len(AU_OK)} nationalities (India, Nepal, Pakistan, Bangladesh, Philippines and more), by month and sector, plus visitor visa grant rates.",
+    pagina(SEZ_AU, f"Australia visa refusal rate by nationality ({AU_A1})",
+           entro([f"Australia refused {pct(rapporto(tot1))} of student visa decisions for applicants outside Australia in {AU_A1}: {len(AU_OK)} nationalities (Home Affairs).",
+                  f"Australia refused {pct(rapporto(tot1))} of student visa decisions for applicants outside Australia in {AU_A1} (Home Affairs)."], LIM_DESCR_RISCRITTE),
            corpo, ordina=True, jsonld_extra=ld, briciole=[("Visa refusal rates", SEZ), ("Australia", SEZ_AU)],
            cit=dict(gruppo="hub", dati=f"Department of Home Affairs, decisions to {AU_FINO_AL}", fonte=fonte_au_p(), righe=[   # formato esteso (V2): le cifre del riepilogo
                f'<li>From {au_fy(AU_A1)}, Australia refused <b>{pct(rapporto(tot1))}</b> of student visa decisions for primary applicants outside Australia, all nationalities: '
@@ -5196,9 +5077,9 @@ def pagina_rif_nz():
           "url": f"{URL_SITO}/{SEZ_NZ}", "creator": {"@type": "Organization", "name": NOME, "url": URL_SITO + "/"},
           "isBasedOn": [F2[f"nz_{t}"]["url"] for t, _, _ in NZ_TIPI], "temporalCoverage": f"{NZ_ANNI[0][:4]}-07/{NZ_INFO['periodo'][1][-4:]}",
           "license": F2["nz_visitor"]["licenza_url"]}
-    pagina(SEZ_NZ, f"New Zealand visa decline rate by nationality {NZ_A1}: visitor, study, work",
-           f"Immigration New Zealand data: {pct(rapporto(tot['visitor']))} of visitor visa applications were declined in {NZ_A1}. "
-           f"Visitor, student and work visa decline rates for {len(NZ_OK)} nationalities, year by year since {NZ_ANNI[0]}.",
+    pagina(SEZ_NZ, f"New Zealand visa decline rate by nationality ({NZ_A1})",
+           entro([f"Immigration New Zealand: {pct(rapporto(tot['visitor']))} of visitor visa applications were declined in {NZ_A1}. Visitor, student and work visas, {len(NZ_OK)} nationalities.",
+                  f"Immigration New Zealand: {pct(rapporto(tot['visitor']))} of visitor visa applications were declined in {NZ_A1}."], LIM_DESCR_RISCRITTE),
            corpo, ordina=True, jsonld_extra=ld, briciole=[("Visa refusal rates", SEZ), ("New Zealand", SEZ_NZ)],
            cit=dict(gruppo="hub", dati=f"Immigration New Zealand, {NZ_A1}", fonte=fonte_nz_p(), righe=[   # formato esteso (V2): le cifre del riepilogo
                f'<li>From {nz_fy(NZ_A1)}, New Zealand declined <b>{pct(rapporto(tot["visitor"]))}</b> of visitor visa applications decided, all nationalities: '
@@ -5263,9 +5144,9 @@ def pagina_rif_ca():
           "url": f"{URL_SITO}/{SEZ_CA}", "creator": {"@type": "Organization", "name": NOME, "url": URL_SITO + "/"},
           "isBasedOn": [F2[f"ca_{k}"]["url"] for k in ("tr_processed", "tr_approved", "sp_processed", "trv_approved")],
           "temporalCoverage": f"{CA_MESI[0]}/{CA_MESI[-1]}", "license": F2["ca_tr_processed"]["licenza_url"]}
-    pagina(SEZ_CA, f"Canada visa approval rate by country {CA_A1}: temporary residents (IRCC data)",
-           f"IRCC data: {pct(q)} of temporary resident applications processed in {CA_A1} were approved. Approval share for {len(CA_OK)} countries, "
-           f"study permit applications processed and visitor visas approved, month by month.",
+    pagina(SEZ_CA, f"Canada visa approval rate by country ({CA_A1}): temporary residents",
+           entro([f"IRCC data: {pct(q)} of temporary resident applications processed in {CA_A1} were approved. Approval share for {len(CA_OK)} countries, month by month.",
+                  f"IRCC data: {pct(q)} of temporary resident applications processed in {CA_A1} were approved."], LIM_DESCR_RISCRITTE),
            corpo, ordina=True, jsonld_extra=ld, briciole=[("Visa refusal rates", SEZ), ("Canada", SEZ_CA)],
            cit=dict(gruppo="hub", dati=f"IRCC, data to {CA_ULTIMO_MESE} {CA_MESI[-1][:4]}", fonte=fonte_ca_p(), righe=[   # formato esteso (V2): le cifre del riepilogo
                f'<li>In {CA_A1}, Canada approved <b>{pct(q)}</b> of the temporary resident applications it processed, all countries: <b>{intero(ap)}</b> of <b>{intero(es)}</b>.</li>',
@@ -5580,7 +5461,8 @@ def h1_tr(X, dove, anno):
 def descr_tr(c, varianti, coppia=True):
     """Descrizione di una pagina "Who moved where": la prima variante entro 160 caratteri per le coppie (dal 13/11/2026, giro dei titoli) e per le
     10 nazionalità dell'11/11/2026; gli hub delle nazionalità di prima tengono la prima variante."""
-    return entro(varianti, LIM_DESCR_NUOVE) if coppia or c in NAZ_TR_11_11 else varianti[0]
+    # 29/12/2026 (audit, punto 8): tutte le pagine moved-to entro 155 caratteri (prima variante che ci sta)
+    return entro(varianti, LIM_DESCR_RISCRITTE)
 
 
 def link_sito_dest(d, rel):
@@ -5677,6 +5559,10 @@ def nota_segni(c, g, anni):
 
 
 # ---------- pagina nazionalità × Paese (Eurostat)
+# 29/12/2026 (audit, punto 2): contesto_eu, contesto_ca, contesto_uk, confronto_ee, confronto_inf e lettura_rif_stato (15/12 e
+# 20/12) scrivevano frasi ricavate dai numeri per superare le soglie di parole proprie e di somiglianza. Non sono più chiamate dalle pagine:
+# le tabelle restano. confronto_cer, storia_cer (cerimonie), confronto_costo_dtv (Thailandia) e confronto_cons_mx (Messico) restano: quelle
+# sezioni hanno ancora visite da Google dopo l'aggiornamento di dicembre (audit, «Cosa NON cambiare»); da decidere nel lotto dopo.
 def contesto_eu(c, g, nf, cit, rank, r1, ue1):
     """«How {country} compares»: vicini in classifica, motivi rispetto al totale UE (divisi tra quelli sopra e sotto la media), durata,
     andamento dal primo anno. Solo conti sulle righe Eurostat; le frasi cambiano con i dati."""
@@ -5897,7 +5783,6 @@ def pagina_tr_ca(c, d="canada"):
 <div class="tab compatta"><table><caption class="sr">New permanent residents of Canada, citizens of {escape(NAZ_TR[c][3])}, by year</caption><thead><tr><th scope="col">Year</th><th class="n" scope="col">New permanent residents</th><th class="n" scope="col">Change</th></tr></thead><tbody>{"".join(righe)}</tbody></table></div>
 {fonte_breve_tr("pr")}
 <p class="small">IRCC category: "{escape(nome_ircc)}". {f'In {", ".join(dati["mesi_nascosti"])} some months had between 0 and 5 people and are not published ("--" in the file).' if dati["mesi_nascosti"] else ''} The file has no breakdown by reason.</p>{box_wise(percorso)}
-{contesto_ca(c)}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
 <h2>Visas and statistics for Canada on this site</h2>
@@ -5992,7 +5877,6 @@ def pagina_tr_uk(c, d="uk"):
 <h2>UK visas granted to {escape(cit)}, year by year</h2>
 <div class="tab compatta"><table><caption class="sr">UK work, study and family visas granted to {escape(cit)} by year</caption><thead><tr><th scope="col">Year</th><th class="n" scope="col">Total</th>{"".join(f'<th class="n" scope="col">{g}</th>' for g in gruppi)}</tr></thead><tbody>{righe_s}</tbody></table></div>
 {fonte_breve_tr("ukv", "Figures from " + str(a_ytd) + " are provisional.") if a_ytd else fonte_breve_tr("ukv")}{box_wise(percorso)}
-{contesto_uk(c)}
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html(domande)}</div>
 <h2>Visas and statistics for the UK on this site</h2>
@@ -6292,13 +6176,12 @@ def pagina_tr_naz(c):
 <h2>Other nationalities</h2>
 <div class="griglia">{"".join(f'<a href="../{NAZ_TR[x][0]}/"><span class="ic">{ico("passport")}</span><span>{escape(NAZ_TR[x][1])}<small>{intero(riga_eu(x, "EU27_2020", Y1)[0])} first permits in the EU in {Y1}</small></span></a>' for x in NAZ_TR if x != c)}</div>
 <p><a href="../">Who moved where: all nationalities</a> · <a href="{rel}{SEZ}">Visa refusal rates</a> · <a href="{rel}">Visa income calculator</a></p>"""
-    titolo = next(v for v in (f"How many {X} moved to Europe in {Y1}? Official EU figures", f"How many {X} moved to Europe in {Y1}? EU figures",
-                              f"How many {X} moved to Europe in {Y1}?") if len(v) <= (LIM_TIT_NUOVE if c in NAZ_TR_11_11 else 70))
+    # 29/12/2026 (audit, punto 8): titolo entro 65 caratteri per tutte le nazionalità
+    titolo = entro([f"How many {X} moved to Europe in {Y1}? Official EU figures", f"How many {X} moved to Europe in {Y1}? EU figures",
+                    f"How many {X} moved to Europe in {Y1}?", f"{X} who moved to Europe in {Y1}"], LIM_TIT_NUOVE)
     base = f"{intero(t1)} {cit} got a first residence permit in the EU in {Y1} ({variazione(t1, t0)} on {Y0})."
-    descr = descr_tr(c, coppia=False, varianti=[f"{base} Most went to {t3}. Every EU country by reason, plus Canada and the UK. Eurostat data.",
-                         f"{base} Most went to {t3}. Every EU country, plus Canada and the UK.", f"{base} Most went to {t3}. Eurostat data.",
-                         f"{base} Most went to {t1_paese}. Every EU country, plus Canada and the UK.", f"{base} Most went to {t1_paese}. Eurostat data.",
-                         f"{base} Eurostat data, every EU country."])
+    descr = descr_tr(c, coppia=False, varianti=[f"{base} Most went to {t3}.", f"{base} Most went to {t1_paese}.", base,
+                         f"{intero(t1)} {cit} got a first residence permit in the EU in {Y1}."])
     ld = ld_dataset(f"First residence permits issued to {cit} in the EU and EFTA, {anni[0]}-{Y1}", f"Eurostat first residence permits for {cit} by country and reason.",
                     percorso, [F_ES["pagina"]], f"{anni[0]}/{Y1}", "https://creativecommons.org/licenses/by/4.0/")
     pagina(percorso, titolo, descr, corpo, ordina=True, jsonld_extra=[ld_faq(domande), ld], briciole=[("Who moved where", SEZ_TR), (X, percorso)])
@@ -6369,8 +6252,7 @@ def pagina_tr_indice():
                     SEZ_TR, [F_ES["pagina"], F_PR["url"], F_UKV["url"]], f"{ANNI_TR[0]}/{Y1}", "https://creativecommons.org/licenses/by/4.0/")
     # 13/11/2026 (giro dei titoli): "who moved where" non si cerca; "migration to europe" 1.300 us, "immigration by nationality" 0
     pagina(SEZ_TR, f"Migration to Europe, Canada and the UK by Nationality ({Y1})",
-           f"Migration by nationality in {Y1}: how many Americans, British, Indians and {len(NAZ_TR) - 3} more moved to Europe, Canada and the UK. "
-           f"Official permits, residents and visas.", corpo, ordina=True, jsonld_extra=[ld],
+           f"How many Americans, British, Indians and {len(NAZ_TR) - 3} more nationalities moved to Europe, Canada and the UK in {Y1}: official permits and visas.", corpo, ordina=True, jsonld_extra=[ld],
            briciole=[("Who moved where", SEZ_TR)])
 
 
@@ -11556,7 +11438,7 @@ def pagina_sr_stato(P, s):
     varianti = [f"{s} visa {R['da']}: refusal rate, fee and money to show ({A1})", f"{s} visa {R['da']}: refusal rate, fee and money to show",
                 f"{s} visa {R['da']}: refusal rate and fee ({A1})"]
     titolo = next((x for x in varianti if len(x) <= 70), varianti[-1])
-    descr = (f"{s} Schengen visa {R['da']}: {pct(t1)} of applications made {R['in']} not issued in {A1} ({cambio}). "
+    descr = (f"{s} Schengen visa {R['da']}: {pct(t1)} of decisions on applications made {R['in']} not issued in {A1} ({cambio}). "
              f"Fee €{TASSA_SR} (≈ {loc_sr(TASSA_SR, V)}), €{COPERTURA_SR:,} insurance, money to show, consulates.")
     pagina(f"{R['sez']}{SLUG_STATO[s]}/", titolo, descr, corpo, ordina=True, jsonld_extra=[ld_faq(domande)],
            briciole=[(f"Schengen visa {R['da']}", R["sez"]), (s, f"{R['sez']}{SLUG_STATO[s]}/")])
@@ -11703,7 +11585,7 @@ def ordinale(n):
 
 def fonte_cer_p(extra=""):
     return (f'<p class="fonte">Source: Australian Government Department of Home Affairs, <a href="{F_CER["attese"]["url"]}" rel="noopener">Ceremony wait times</a> '
-            f'(figures to {data_lunga(AL_CER)}, published {data_lunga(PUB_CER)}; read on {data_lunga(F_CER["lista"]["letto_il"])}). '
+            f'(figures to {data_lunga(AL_CER)}). '   # 29/12/2026: una data sola per riga di fonte (audit, punto 9)
             f'Licensed under <a href="{LIC_CER["url"]}" rel="noopener">CC BY 3.0 AU</a>.{extra}</p>')
 
 
@@ -11806,7 +11688,7 @@ def ld_cer(nome, descr, percorso):
 
 def link_cer_pagine(rel_sez, escludi=None, stato=None):
     """Link alle pagine dei council: tutti nell'indice, quelli dello stesso Stato nelle pagine dei council."""
-    righe = [r for r in PAG_CER if r[0] != escludi and (stato is None or r[1] == stato)]
+    righe = [r for r in PAG_CER if r[0] != escludi and (stato is None or r[1] == stato) and f"{SEZ_CER}{SLUG_CER[r[0]]}/" not in TOLTE]   # 29/12/2026
     if not righe:
         return ""
     voci = " · ".join(f'<a href="{rel_sez}{SLUG_CER[r[0]]}/">{escape(nome_cer(r, True))}</a>' for r in righe)
@@ -11967,9 +11849,10 @@ AVVISO_CER_BREVE = ('<p class="avviso"><strong>Not legal or immigration advice.<
 
 
 def fonte_cer_breve():
-    return (f'<p class="fonte">Source: Australian Government Department of Home Affairs, <a href="{F_CER["attese"]["url"]}" rel="noopener">Ceremony wait times</a>, '
-            f'read {data_lunga(F_CER["lista"]["letto_il"])}; national 90% figure: <a href="{F_CER["tempi"]["url"]}" rel="noopener">Citizenship processing times</a>, '
-            f'updated {data_lunga(T_CER["aggiornata"])}; <a href="{LIC_CER["url"]}" rel="noopener">CC BY 3.0 AU</a>.</p>')
+    # 29/12/2026 (audit, punto 9): una data sola, quella delle cifre (la data di lettura e quella dei tempi nazionali sono nell'indice)
+    return (f'<p class="fonte">Source: Australian Government Department of Home Affairs, <a href="{F_CER["attese"]["url"]}" rel="noopener">Ceremony wait times</a> '
+            f'(figures to {data_lunga(AL_CER)}); national 90% figure: <a href="{F_CER["tempi"]["url"]}" rel="noopener">Citizenship processing times</a>; '
+            f'<a href="{LIC_CER["url"]}" rel="noopener">CC BY 3.0 AU</a>.</p>')
 
 
 def _uscite_cer(r):
@@ -12196,22 +12079,14 @@ def pagina_cer_council(r):
 <h2>Questions people ask</h2>
 <div class="testo">{faq_html([(q, escape(a)) for q, a in domande])}</div>
 {link_cer_pagine("../", r[0], r[1])}"""
-    var_t = [f"{breve} citizenship ceremony wait time: {intero(r[2])} waiting ({mese_cer(AL_CER, True)})",
-             f"{breve} citizenship ceremony wait time ({mese_cer(AL_CER, True)})", f"{breve} citizenship ceremony wait time"]
-    descr = (f"{intero(r[2])} approved applicants waiting for a citizenship ceremony with {pieno} on {data_lunga(AL_CER)}: {r[3]}% had waited under 3 months since approval, "
-             f"{r[5]}% over 6 months (Home Affairs). How ceremony dates and invitations work.")
-    if r[0] in CER_NUOVI_11_11:   # pagine dell'11/11/2026: titolo ≤ 65, descrizione ≤ 160
-        titolo = entro(var_t, LIM_TIT_NUOVE)
-        quote = f"{r[3]}% had waited under 3 months since approval, {r[5]}% over 6 months (Home Affairs)."
-        quote_b = f"{r[3]}% under 3 months since approval, {r[5]}% over 6 months (Home Affairs)."
-        descr = entro([f"{intero(r[2])} people approved for citizenship were waiting for a ceremony with {pieno} on {data_lunga(AL_CER)}: {quote}",
-                       f"{intero(r[2])} people approved for citizenship were waiting for a ceremony with {pieno} on {data_lunga(AL_CER)}: {quote_b}",
-                       f"{intero(r[2])} people approved for citizenship were waiting for a ceremony with {breve} on {data_lunga(AL_CER)}: {quote_b}",
-                       f"{breve}: {intero(r[2])} people approved for citizenship waiting for a ceremony on {data_lunga(AL_CER)}; {quote_b}",
-                       f"{breve}: {intero(r[2])} people approved for citizenship waiting for a ceremony on {data_lunga(AL_CER)}; {r[3]}% under 3 months, "
-                       f"{r[5]}% over 6 months (Home Affairs)."], LIM_DESCR_NUOVE)
-    else:
-        titolo = titolo_breve(var_t)
+    # 29/12/2026 (audit, punto 8): titolo entro 65 caratteri senza il mese, descrizione entro 155 con 1-2 cifre. Il resto della pagina
+    # (frasi di confronto e di storia comprese) NON cambia in questo lotto: la sezione ha ancora visite da Google dopo l'aggiornamento di
+    # dicembre (audit, «Cosa NON cambiare»); FAQ visibili e FAQPage escono da sole in pagina().
+    titolo = entro([f"{breve} citizenship ceremony wait time: {intero(r[2])} waiting",
+                    f"{breve} citizenship ceremony wait time", f"{breve} citizenship ceremony wait"], LIM_TIT_NUOVE)
+    descr = entro([f"{intero(r[2])} people approved for citizenship were waiting for a ceremony with {pieno} on {data_lunga(AL_CER)}; {r[5]}% for over 6 months.",
+                   f"{intero(r[2])} people approved for citizenship were waiting for a ceremony with {breve} on {data_lunga(AL_CER)}; {r[5]}% for over 6 months.",
+                   f"{breve}: {intero(r[2])} approved applicants waiting for a citizenship ceremony on {data_lunga(AL_CER)}."], LIM_DESCR_RISCRITTE)
     pagina(percorso, titolo, descr, corpo, ordina=True, css_extra=CSS_CER, jsonld_extra=ld,
            briciole=[("Citizenship ceremony wait times", SEZ_CER), (breve, percorso)], cit=CIT_CER)
 
@@ -12352,7 +12227,7 @@ def pagina_cer_stato(s):
                    f"{intero(tot)} people approved for citizenship were waiting for a ceremony in {stato} on {int(AL_CER[8:])} {mese_cer(AL_CER, True)}: "
                    f"{pc_cer(m3)} under 3 months, {pc_cer(m6)} over 6 months (Home Affairs).",
                    f"{stato}: {intero(tot)} people approved for citizenship waiting for a ceremony on {data_lunga(AL_CER)}; {pc_cer(m3)} under 3 months, "
-                   f"{pc_cer(m6)} over 6 months."], LIM_DESCR_NUOVE)
+                   f"{pc_cer(m6)} over 6 months."], LIM_DESCR_RISCRITTE)
     pagina(percorso, titolo, descr, corpo, ordina=True, css_extra=CSS_CER, jsonld_extra=ld,
            briciole=[("Citizenship ceremony wait times", SEZ_CER), (stato, percorso)], cit=CIT_CER)
 
@@ -12894,7 +12769,9 @@ def altro_ee(l):
 
 
 def alternati_ee(chiave):
-    return {l: perc_ee(l, chiave) for l in ("es", "pt")}
+    # 29/12/2026: una coppia hreflang esce intera se una delle due pagine è tolta (pt/…-em-portugal/ resta, es/…-a-portugal/ è unita a /es/)
+    alt = {l: perc_ee(l, chiave) for l in ("es", "pt")}
+    return None if any(p in TOLTE for p in alt.values()) else alt
 
 
 def piede_ee(l, rel):
@@ -12940,8 +12817,9 @@ def lingue_ee(l, chiave, rel):
     o = altro_ee(l)
     return (f'<nav class="lingue" aria-label="{"Idioma" if l == "es" else "Idioma"}"><span>{"Idioma" if l == "es" else "Idioma"}:</span>'
             f'<strong lang="{l}" aria-current="true">{LINGUE_EE[l]["nome"]}</strong>'
-            f'<a href="{rel}{perc_ee(o, chiave)}" lang="{o}" hreflang="{o}">{LINGUE_EE[o]["nome"]}</a>'
-            f'<a href="{rel}" lang="en" hreflang="en">English</a></nav>')
+            + (f'<a href="{rel}{perc_ee(o, chiave)}" lang="{o}" hreflang="{o}">{LINGUE_EE[o]["nome"]}</a>'
+               if perc_ee(o, chiave) not in TOLTE else "")   # 29/12/2026: pagina gemella unita all'indice: niente link
+            + f'<a href="{rel}" lang="en" hreflang="en">English</a></nav>')
 
 
 def avviso_ee(l):
@@ -13522,7 +13400,6 @@ def pagina_ee_stato(l, s):
 {fonte_rif_ee(l, (("Cálculo nuestro con las cifras de la tabla." if es else "Cálculo nosso com os valores da tabela.") if not (s == "Spain" and SMI_CAMBIATO) else
                    (f"Cálculo nuestro con el salario mínimo de {ANNO_SMI} ({SMI_ORA['decreto_es']})." if es else f"Cálculo nosso com o salário mínimo de {ANNO_SMI} ({SMI_ORA['decreto_es']}).")) + (" " + conv + "." if conv else ""))}
 {specifico}
-{confronto_ee(s, l)}
 <h2>{"Además del dinero" if es else "Além do dinheiro"}</h2>
 <p>{"Para estancias de hasta 90 días en cualquier período de 180 días, el artículo 6 del Código de fronteras Schengen pide:" if es else "Para estadias de até 90 dias em qualquer período de 180 dias, o artigo 6 do Código das Fronteiras Schengen exige:"}</p>
 {condiciones_ee(l)}
@@ -17280,7 +17157,7 @@ def pagina_h1_indice():
 <li>{link_bls_h1()} (jobs by area, US mean and median).</li>
 <li>{link_fr_h1("regola")}; {link_fr_h1("proclamazione")}; {link_fr_h1("tassa")}; {link_fr_h1("salari_dol")}.</li></ul>
 <p><a href="lottery-odds/">H-1B lottery odds by wage level</a> · <a href="{rel}{SEZ_OPT}">US OPT and STEM OPT: fees and deadlines</a> · <a href="{rel}work-visa-salary-thresholds/">Work visa salary thresholds</a></p>"""
-    titolo = f"H-1B Wage Levels {ANNO_SAL_H1}: Prevailing Wage Level 1-4 Calculator"   # 13/11/2026: "h1b wage levels" 1.600 us
+    titolo = f"H-1B Wage Levels {ANNO_SAL_H1}: Prevailing Wage Level 1-4 Calculator"   # 13/11/2026: "h1b wage levels" 1.600 us (63 caratteri)
     descr = (f"H-1B wage levels 1 to 4 for {len(OCC_TUTTE_H1)} occupations in {len(AREE_H1)} US areas: OFLC prevailing wages July 2026–June 2027 and the lottery entries each level gives.")
     pagina(percorso, titolo, descr, corpo, jsonld_extra=[ld_faq(faq)], briciole=[("H-1B wage level", percorso)], ordina=True, script=H1B_JS, css_extra=CSS_STUDIO)
 
@@ -17343,6 +17220,7 @@ def pagina_h1_odds():
 
 
 def titolo_h1(varianti):
+    # 29/12/2026: titoli H-1B come a HEAD (sezione con visite da Google in crescita dopo dicembre: non si tocca)
     return next((v for v in varianti if len(v) <= 70), varianti[-1])
 
 
@@ -17573,6 +17451,11 @@ _DOVE_RIF = "\n<h2>How to read these figures</h2>"
 def testo_impronta_prova(testo, box, sw):
     """La pagina Paese dei rifiuti come era prima della prova: senza il riquadro HelloSafe in alto e con il riquadro SafetyWing (che il filtro
     V5 toglie dopo) al vecchio posto, subito prima di «How to read these figures». Ferma la generazione se i pezzi non ci sono una volta sola."""
+    # 29/12/2026: le pagine Paese non hanno più il riquadro SafetyWing né «How to read these figures» (sw = ""): l'impronta vede la pagina
+    # senza il riquadro HelloSafe, come le altre pagine Paese.
+    if not sw:
+        assert testo.count(box) == 1, "prova HelloSafe: riquadro non trovato"
+        return testo.replace(box, "", 1)
     assert testo.count(box) == 1 and testo.count("\n" + _DOVE_RIF) == 1, "prova HelloSafe: riquadro o vecchio posto non trovati"
     return testo.replace(box, "", 1).replace("\n" + _DOVE_RIF, "\n" + sw + _DOVE_RIF, 1)
 
@@ -17751,9 +17634,9 @@ VISTI_ASS = [
      "chiavi": ["pt_estudantes", "pt_formacao", "pt_viagem"], "box": "hs"},
     {"id": "italy-digital-nomad-visa", "paese": "Italy", "nome": "Italy digital nomad visa", "cat": "Digital nomad",
      "programma": "italy-digital-nomad-visa", "query": None,
-     "obbligo": "Yes", "minimo": "Medical care and hospital stays; the Boston consulate asks for at least €30,000 (or $50,000)",
-     "locale": "Not stated", "viaggio": "The Boston consulate asks for travel medical insurance", "durata": "The period of the stay",
-     "chiavi": ["it_dn_decreto", "it_boston_polizza", "it_boston_minimo"], "box": None},
+     "obbligo": "Yes", "minimo": "Medical care and hospital stays; no minimum amount on the Boston consulate page",
+     "locale": "Not stated", "viaggio": "Not stated", "durata": "The period of the stay",
+     "chiavi": ["it_dn_decreto", "it_boston_polizza"], "box": None},   # 29/12/2026: nuova pagina del consolato di Boston, senza cifra minima
     {"id": "italy-student-visa", "paese": "Italy", "nome": "Italy student visa (university)", "cat": "Student",
      "programma": None, "query": None, "link": f"{SEZ_IT}health-insurance/",
      "obbligo": "Yes", "minimo": "Medical care and hospital stays (circular MUR/MAECI 2026-2028)",
@@ -17858,7 +17741,7 @@ def _ufficiale_gk(visto):
                 'you may not need to buy a policy at all.')
     if visto == "italy-digital-nomad-visa":
         return (f'The Italian decree on digital nomads asks that applicants {cita_ass("it_dn_decreto")}. The Consulate General of Italy in Boston asks for: '
-                f'{cita_ass("it_boston_polizza")} It adds: {cita_ass("it_boston_minimo")}')
+                f'{cita_ass("it_boston_polizza")}')
     if visto == "croatia-digital-nomad-visa":
         return f'The Croatian Ministry of the Interior asks digital nomads for {cita_ass("hr_seguro")}. It names no minimum amount.'
     if visto == "hungary-white-card":
@@ -17874,7 +17757,7 @@ def _nota_gk(visto):
                 "repatriation: ask the consulate where you apply which kind of policy it accepts for your route.")
     if visto == "italy-digital-nomad-visa":
         return ("The cover figure in the quote is Genki's description of its own product. Compare the policy with the official words above (medical care and "
-                "hospital stays, valid in Italy, for the whole stay; at least €30,000 in Boston): other Italian consulates publish their own document lists.")
+                "hospital stays, valid in Italy, for the whole stay; in Boston also medical evacuation and repatriation): other Italian consulates publish their own document lists.")
     if visto == "croatia-digital-nomad-visa":
         return ("Note the difference: the official page accepts “travel or private health insurance” for the time you plan to be in Croatia; it is Genki that "
                 "says its travel product stops at 12 months and points to its long-term product for a longer permit.")
@@ -20296,6 +20179,7 @@ def main():
     print(f"Secondo sfoltimento del 26/12: {len(TOLTE_2)} pagine senza visite (1/11-25/12) non più generate, 301 verso la pagina più vicina sopra di loro "
           f"({sum(1 for p in TOLTE_2 if '#' in RINVII[p])} con l'ancora della riga); "
           f"{sum(1 for p in _RINVII_DATI if p not in TOLTE_2 and _RINVII_DATI[p] != RINVII[p])} 301 del 5/12 portati all'arrivo finale.")
+    print(f"Unione del 29/12: {len(TOLTE_3)} pagine figlie unite alla pagina madre (301 con l'ancora della riga dove sono le cifre, in un salto anche dal vecchio host e dal ramo).")
     print(f"Rimozione del 5/12: {len(RIMOZIONE['rimosse'])} pagine fuori indice non più generate ({sum(1 for v in RIMOZIONE['rimosse'].values() if v['rinvio'] is not None)} con 301, "
           f"{sum(1 for v in RIMOZIONE['rimosse'].values() if v['rinvio'] is None)} con 404), {len(UNITE)} unite all'indice della sezione (301 verso l'ancora), "
           f"{len(RIENTRATE)} rientrate in indice senza pubblicità; {len(righe_rinvii())} righe in {FILE_RINVII}.")

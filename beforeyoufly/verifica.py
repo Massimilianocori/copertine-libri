@@ -1083,7 +1083,8 @@ def controlla_liquidi_0511():
         if not a or a["iata"] != iata or a["regola"] != regola:
             errori.append(f"liquidi nuovo {s_}: manca nei dati o sigla/regola diversa da {iata}/{regola}")
             continue
-        if a["controllato_il"] != "2026-11-05" or a.get("lettura") != "diretta" or a.get("http") != 200 or not re.fullmatch(r"[0-9a-f]{16}", a.get("impronta", "")) \
+        # 29/12/2026: la data può solo avanzare (riletture successive con il client semplice); prima era fissa al 5/11
+        if a["controllato_il"] < "2026-11-05" or a.get("lettura") != "diretta" or a.get("http") != 200 or not re.fullmatch(r"[0-9a-f]{16}", a.get("impronta", "")) \
                 or not a["url"].startswith("https://") or not a["citazioni"]:
             errori.append(f"liquidi nuovo {s_}: data, lettura diretta, HTTP 200, impronta, URL https o citazioni mancanti")
         rel = f"liquids/{s_}/index.html"

@@ -43,6 +43,22 @@ REGOLE DEL SECONDO GIRO
    id = ultimo pezzo del percorso (es. mexico-residency/#fees), quello; se no, nessuna ancora.
 3. Una pagina del primo giro il cui 301 porta a una pagina tolta ora: genera.py segue la catena e scrive il 301 verso l'arrivo finale
    (un salto solo); il dato del primo giro non cambia. Una pagina «rientrata» del primo giro tolta ora resta scritta tra le rientrate.
+
+UNIONE DEL 29/12/2026 (audit indipendente del 29/12, dopo l'aggiornamento principale di Google di novembre: pagine figlie che ripetono
+la pagina madre). Primo e secondo giro INTATTI; chiave nuova "unione_2026_12_29", scritta UNA volta da
+
+    python3 -I visaincome/raccolta/rimozione.py --2026-12-29
+
+REGOLE DELL'UNIONE (elenco chiuso, 57 pagine, tabella «certe» dell'audit; nessuna pagina facoltativa):
+1. visa-refusal-rates/<paese>/easiest-schengen-visa/ (20) -> visa-refusal-rates/<paese>/ (la pagina Paese ha già la sezione #easiest;
+   il 301 porta alla pagina, senza ancora: Netlify non garantisce l'ancora nell'arrivo).
+2. visa-refusal-rates/schengen/<Stato>/ (15) -> visa-refusal-rates/ (tabella per Stato nell'indice: tasso, domande, visti, fonte).
+3. nurses-abroad/{ghana,india,nigeria,pakistan}/ (4) -> nurses-abroad/.
+4. moved-to/<nazionalità>/<Paese UE>/ (9: le foglie UE ancora online) -> moved-to/<nazionalità>/. Restano british/canada, indians/canada,
+   chinese/uk, sri-lankans/uk (altra fonte).
+5. es/cuanto-dinero-para-entrar-a-{alemania,francia,italia,portugal,suiza}/ -> es/; pt/quanto-dinheiro-para-entrar-na-{alemanha,franca,
+   italia,suica}/ -> pt/ (9; restano es España, pt Espanha e Portugal; gli hreflang delle coppie escono con le pagine).
+Ogni pagina dell'elenco deve esistere ed essere in indice al momento della scrittura (sito/ generato da HEAD).
 """
 import io
 import json
@@ -238,8 +254,90 @@ def secondo_giro():
           + ", ".join(f"{k} {v}" for k, v in sorted(per.items())))
 
 
+# ---------------------------------------------------------------- unione del 29/12/2026 (regole nella docstring)
+GIRO_3 = "unione_2026_12_29"
+FACILI_3 = ["algeria", "china", "egypt", "ghana", "india", "jordan", "kazakhstan", "kenya", "kuwait", "lebanon", "morocco", "nigeria",
+            "pakistan", "philippines", "saudi-arabia", "senegal", "serbia", "tunisia", "turkiye", "vietnam"]
+STATI_3 = ["austria", "bulgaria", "denmark", "germany", "greece", "hungary", "italy", "luxembourg", "malta", "netherlands", "poland",
+           "romania", "slovenia", "spain", "switzerland"]
+INF_3 = ["ghana", "india", "nigeria", "pakistan"]
+TR_3 = ["americans/spain", "bangladeshis/portugal", "canadians/france", "egyptians/germany", "filipinos/italy", "indians/germany",
+        "indians/italy", "pakistanis/germany", "pakistanis/portugal"]
+EE_3 = ["es/cuanto-dinero-para-entrar-a-alemania", "es/cuanto-dinero-para-entrar-a-francia", "es/cuanto-dinero-para-entrar-a-italia",
+        "es/cuanto-dinero-para-entrar-a-portugal", "es/cuanto-dinero-para-entrar-a-suiza", "pt/quanto-dinheiro-para-entrar-na-alemanha",
+        "pt/quanto-dinheiro-para-entrar-na-franca", "pt/quanto-dinheiro-para-entrar-na-italia", "pt/quanto-dinheiro-para-entrar-na-suica"]
+
+# 29/12/2026 (revisione indipendente): i 26 council con pagina propria si uniscono ORA alla pagina del loro Stato (riga della tabella con
+# id="council-<slug>"), non in un lotto successivo; nessuno ha 5 o più visite Google dall'8/12 (audit, periodo C). Stato del council =
+# pagina di Stato che lo elenca nella sua tabella (letto dal sito del 29/12).
+CER_3 = {"belmont": "western-australia", "blacktown": "new-south-wales", "brimbank": "victoria", "bundaberg": "queensland",
+         "canada-bay": "new-south-wales", "canterbury-bankstown": "new-south-wales", "casey": "victoria", "cockburn": "western-australia",
+         "cumberland": "new-south-wales", "dandenong": "victoria", "glenorchy": "tasmania", "gosnells": "western-australia",
+         "hobart": "tasmania", "hornsby": "new-south-wales", "hume": "victoria", "liverpool": "new-south-wales", "manningham": "victoria",
+         "melbourne": "victoria", "melton": "victoria", "penrith": "new-south-wales", "shepparton": "victoria", "stirling": "western-australia",
+         "stonnington": "victoria", "swan": "western-australia", "west-torrens": "south-australia", "wollongong": "new-south-wales"}
+SEZ_CER_3 = "australian-citizenship-ceremony-wait-times/"
+
+
+def elenco_terzo_giro():
+    """{pagina: (arrivo, gruppo)} dell'unione del 29/12/2026 (stesso elenco in verifica.py, controllo 44)."""
+    out = {}
+    for s in FACILI_3:
+        out[f"visa-refusal-rates/{s}/easiest-schengen-visa/"] = (f"visa-refusal-rates/{s}/", "easiest")
+    for s in STATI_3:   # revisione del 29/12: ancora della riga dello Stato nella tabella dell'indice
+        out[f"visa-refusal-rates/schengen/{s}/"] = (f"visa-refusal-rates/#r-schengen-{s}", "stato schengen")
+    for s in INF_3:
+        out[f"nurses-abroad/{s}/"] = (f"nurses-abroad/#r-{s}", "nurses-abroad")
+    for s in TR_3:
+        out[f"moved-to/{s}/"] = (f"moved-to/{s.split('/')[0]}/", "moved-to UE")
+    for s in EE_3:
+        out[f"{s}/"] = (s.split("/")[0] + "/#t-ee", "entrar a Europa")
+    for s, st in CER_3.items():
+        out[f"{SEZ_CER_3}{s}/"] = (f"{SEZ_CER_3}{st}/#council-{s}", "council")
+    return out
+
+
+def terzo_giro():
+    import re
+    R = json.loads((DATI / "rimozione.json").read_text(encoding="utf-8"))
+    prima = json.dumps({k: v for k, v in R.items() if k != GIRO_3}, ensure_ascii=False, indent=0)
+    sito = RADICE / "sito"
+    in_indice = set()
+    for f in sito.glob("sitemap-*.xml"):
+        if "vecchi" not in f.name:
+            in_indice |= {u[len("https://visaincomechecker.com/"):] for u in re.findall(r"<loc>(.*?)</loc>", f.read_text(encoding="utf-8"))}
+    el = elenco_terzo_giro()
+    # rieseguibile (revisione del 29/12): l'indice prima dell'unione = sitemap di oggi + pagine già unite da questa stessa chiave
+    if GIRO_3 in R:
+        in_indice |= set(R[GIRO_3]["tolte"])
+        assert len(in_indice) == R[GIRO_3]["in_indice_prima"], (len(in_indice), R[GIRO_3]["in_indice_prima"])
+    gia = set(R["rimosse"]) | set(R["unite"]) | set(R.get("sfoltimento_2026_12_26", {}).get("tolte", {}))
+    assert not set(el) & gia, sorted(set(el) & gia)
+    mancano = sorted(p for p in el if p not in in_indice)
+    assert not mancano, mancano
+    for p, (a, _) in el.items():
+        assert a.split("#")[0] in in_indice and a.split("#")[0] not in el, (p, a)
+    R[GIRO_3] = {
+        "_nota": "Unione del 29/12/2026 (audit indipendente del 29/12: pagine figlie che ripetono la pagina madre). Scritto UNA volta da "
+                 "raccolta/rimozione.py --2026-12-29 (regole lì): non modificare a mano. Le chiavi dei giri precedenti non cambiano. "
+                 "'tolte' = pagine unite alla pagina madre: genera.py non le genera, toglie i link verso di loro e scrive i 301 "
+                 "('rinvio' = pagina madre, con l'ancora della riga o della tabella dove sono finite le cifre; le pagine «easiest» e moved-to "
+                 "senza ancora) per il dominio, il vecchio indirizzo netlify.app e l'indirizzo di ramo. Riscritto dopo la revisione del 29/12 "
+                 "(ancore, 26 council uniti alla pagina del loro Stato).",
+        "fatto_il": "2026-12-29", "fonte": "audit indipendente del 29/12/2026, tabella «Da unire» (unioni certe)",
+        "in_indice_prima": len(in_indice),
+        "tolte": {p: {"rinvio": a, "gruppo": g} for p, (a, g) in sorted(el.items())},
+    }
+    assert json.dumps({k: v for k, v in R.items() if k != GIRO_3}, ensure_ascii=False, indent=0) == prima
+    (DATI / "rimozione.json").write_text(json.dumps(R, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    from collections import Counter
+    print(f"Unione del 29/12: in indice {len(in_indice)}, unite {len(el)}: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(g for _, g in el.values()).items())))
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--2026-12-26"]:
+    if sys.argv[1:] == ["--2026-12-29"]:
+        terzo_giro()
+    elif sys.argv[1:] == ["--2026-12-26"]:
         secondo_giro()
     else:
         main()

@@ -87,16 +87,16 @@
    "sha256_testo": "604ef046cf9c8edf040974fd1622611e78ec05e9d1ffff0e910f83679d80897e"
   },
   "it_boston": {
-   "titolo": "Consulate General of Italy in Boston, Digital nomad / remote worker visa",
+   "titolo": "Consulate General of Italy in Boston, Digital Nomads Visa (Self-Employment)",
    "editore": "Italian Ministry of Foreign Affairs",
-   "url": "https://consboston.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/digital-nomad-remote-worker/",
+   "url": "https://consboston.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/digital-nomads-visa-self-employment/",
    "lingua": "en",
    "http": 200,
-   "letto_il": "2026-11-07",
-   "byte": 63949,
-   "sha256": "b428e65b5ce57f26fbf1984202db986a8d2b0e303618617d1a140265a58ea3bd",
+   "letto_il": "2026-12-29",
+   "byte": 57522,
+   "sha256": "b7c8fa4c80aa81adbb13ae0fc5f9cc04575b2c3743d3849a8a81fd2fa339b260",
    "formato": "html",
-   "sha256_testo": "eda017bae5268b2ad5bb10f91db65a865443083c8a57378d091f203f63cd3268"
+   "sha256_testo": "84f29d60f14d83fc0990f6c8d83ee986637a58f2aef795165f018dbac8286414"
   },
   "hr_mup": {
    "titolo": "Croatian Ministry of the Interior, Temporary stay of digital nomads",
@@ -280,12 +280,7 @@
   },
   "it_boston_polizza": {
    "fonte": "it_boston",
-   "frammento": "Letter or certificate of travel medical insurance showing coverage for medical expenses, hospitalization costs and repatriation for medical reasons, for the days you are outside the United States."
-  },
-  "it_boston_minimo": {
-   "fonte": "it_boston",
-   "frammento": "Insurance coverage must not be less than 30,000 Euro (or $50,000).",
-   "valore": 30000
+   "frammento": "Health insurance covering medical treatment, hospitalization, medical evacuation and repatriation, valid throughout Italy and for the entire duration of the stay."
   },
   "hr_seguro": {
    "fonte": "hr_mup",
@@ -629,5 +624,5 @@
    ]
   }
  },
- "impronta": "2b9eae4fb829f98039e8"
+ "impronta": "0e04382863d67f61978a"
 }

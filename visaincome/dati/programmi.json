@@ -514,7 +514,7 @@
    "nome": "digital nomad visa",
    "nome_ufficiale": "Visto per nomadi digitali e lavoratori da remoto",
    "categoria": "digital-nomad",
-   "reddito": "Minimum annual income from lawful sources. The Italian Consulate in Boston states that the income must derive from the work you will perform from Italy: passive income such as social security, rents or stocks is not considered.",
+   "reddito": "Minimum annual income from lawful sources.",
    "descrizione": "Italy's visa for highly qualified remote workers and digital nomads (decree of 29 February 2024, Official Gazette no. 79 of 4 April 2024).",
    "varianti": [
     {
@@ -532,7 +532,6 @@
     }
    ],
    "note": [
-    "Only income from your remote or self-employed work counts, according to the consulate: pensions, rents and investment income do not.",
     "Other requirements in the decree: health insurance, accommodation, at least six months' experience in the work you will do remotely, and a contract or binding offer for highly qualified work.",
     "The decree does not say whether the income is gross or net."
    ],
@@ -549,13 +548,13 @@
      "nota": "Art. 3: minimum annual income from lawful sources not lower than three times the minimum level for exemption from healthcare co-payments; family reunification under art. 29 of the Consolidated Act."
     },
     {
-     "titolo": "Digital nomad / remote worker visa",
+     "titolo": "Digital Nomads Visa (Self-Employment)",
      "editore": "Consulate General of Italy in Boston (Ministry of Foreign Affairs)",
-     "url": "https://consboston.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/digital-nomad-remote-worker/",
+     "url": "https://consboston.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/digital-nomads-visa-self-employment/",
      "formato": "consulate page",
-     "controllato_il": "2026-12-14",
+     "controllato_il": "2026-12-29",
      "http": 200,
-     "nota": "Minimum legal income no less than €24,789 a year; the income must derive from the work the applicant will perform; passive income (social security, rents, stocks) is not considered."
+     "nota": "Proof of sufficient annual income: 'annual income of at least three times the minimum level set by law for exemption from healthcare cost-sharing (Category E02)'."
     }
    ]
   },
@@ -919,10 +918,39 @@
      "formato": "government page",
      "controllato_il": "2026-12-14",
      "http": 200,
-     "nota": "In 2026 at least €55,678 (annual salary plus special payments)."
+     "nota": "In 2026 at least €55,678 (annual salary plus special payments): the 2026 amount, read on 14 December 2026. The 2027 amount (at least €57,791 from 1 January 2027) was read on the same page on 29 December 2026; the page no longer shows the 2026 amount."
     }
    ],
-   "nota_pagamenti": "Austrian salaries are usually paid 14 times a year: choose 14 if that is your case (the threshold is the yearly total including special payments)."
+   "nota_pagamenti": "Austrian salaries are usually paid 14 times a year: choose 14 if that is your case (the threshold is the yearly total including special payments).",
+   "nuovo": {
+    "dal": "2027-01-01",
+    "anno": 2027,
+    "valuta": "EUR",
+    "periodo": "year",
+    "atto": "Migration.gv.at, EU Blue Card page",
+    "testo": "The official migration website of the Austrian Federal Government now gives the 2027 minimum: the average gross annual income of full-time employees, at least €57,791 in 2027 (annual salary plus special payments). The page no longer shows the 2026 amount.",
+    "fonti": [
+     {
+      "titolo": "EU Blue Card",
+      "editore": "Migration.gv.at – official website of the Austrian Federal Government on migration",
+      "url": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/",
+      "formato": "government page",
+      "controllato_il": "2026-12-29",
+      "http": 200,
+      "nota": "'will earn at least the average gross annual income of full-time employees (in 2027: at least € 57,791; annual salary plus special payments)'",
+      "frammenti": {
+       "soglia": "in 2027: at least € 57,791; annual salary plus special payments"
+      }
+     }
+    ],
+    "varianti": {
+     "std": {
+      "valore": 57791,
+      "etichetta": "average gross annual income of full-time employees, 2027",
+      "regola": "At least the average gross annual income of full-time employees: €57,791 in 2027 (annual salary plus special payments)."
+     }
+    }
+   }
   },
   {
    "slug": "france-eu-blue-card",

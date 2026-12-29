@@ -49,8 +49,10 @@ FONTI = {
                "url": "https://vistos.mne.gov.pt/en/national-visas/necessary-documentation/residency", "lingua": "en"},
     "it_dn": {"titolo": "Decree of 29 February 2024 on digital nomads and remote workers, Gazzetta Ufficiale no. 79 of 4 April 2024", "editore": "Gazzetta Ufficiale della Repubblica Italiana",
               "url": "https://www.gazzettaufficiale.it/eli/gu/2024/04/04/79/sg/pdf", "lingua": "it", "formato": "pdf"},
-    "it_boston": {"titolo": "Consulate General of Italy in Boston, Digital nomad / remote worker visa", "editore": "Italian Ministry of Foreign Affairs",
-                  "url": "https://consboston.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/digital-nomad-remote-worker/", "lingua": "en"},
+    # 29/12/2026: la pagina «digital-nomad-remote-worker» risponde 404; il consolato ha ora due pagine (lavoro autonomo e dipendente) con lo
+    # stesso elenco dei documenti. Nessuna cifra minima di copertura (la soglia di €30,000 / $50,000 non c'è più): lettura it_boston_minimo tolta.
+    "it_boston": {"titolo": "Consulate General of Italy in Boston, Digital Nomads Visa (Self-Employment)", "editore": "Italian Ministry of Foreign Affairs",
+                  "url": "https://consboston.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/digital-nomads-visa-self-employment/", "lingua": "en"},
     "hr_mup": {"titolo": "Croatian Ministry of the Interior, Temporary stay of digital nomads", "editore": "Ministarstvo unutarnjih poslova",
                "url": "https://mup.gov.hr/aliens-281621/stay-and-work/temporary-stay-of-digital-nomads/286833", "lingua": "en"},
     "hu_oif": {"titolo": "National Directorate-General for Aliens Policing, White Card (digital nomad stay)", "editore": "Országos Idegenrendészeti Főigazgatóság",
@@ -97,8 +99,7 @@ LETTURE = {
     "pt_formacao": ("pt_res", "if they prove they have the means, travel insurance and insurance of health."),
     # Italia, nomadi digitali
     "it_dn_decreto": ("it_dn", "dispongano di una assicurazione sanitaria per cure mediche e ricovero ospedaliero valida per il territorio nazionale e per il periodo del soggiorno"),
-    "it_boston_polizza": ("it_boston", "Letter or certificate of travel medical insurance showing coverage for medical expenses, hospitalization costs and repatriation for medical reasons, for the days you are outside the United States."),
-    "it_boston_minimo": ("it_boston", "Insurance coverage must not be less than 30,000 Euro (or $50,000).", 30000),
+    "it_boston_polizza": ("it_boston", "Health insurance covering medical treatment, hospitalization, medical evacuation and repatriation, valid throughout Italy and for the entire duration of the stay."),
     # Croazia
     "hr_seguro": ("hr_mup", "proof of health insurance for the period of time that you plan to be in Croatia (travel or private health insurance must cover the territory of the Republic of Croatia)"),
     # Ungheria
