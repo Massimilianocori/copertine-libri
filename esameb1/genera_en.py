@@ -36,7 +36,7 @@ COPPIE = [
     ("en/income-requirement-italian-citizenship/", "reddito-minimo-cittadinanza/index.html", []),
     ("en/apply-italian-citizenship-by-residence/", "cittadinanza/index.html", ["reddito-minimo-cittadinanza/index.html"]),
     ("en/carta-di-soggiorno-requirements/", "carta-di-soggiorno/index.html", ["reddito-minimo-cittadinanza/index.html", "esonero-test-italiano/index.html"]),  # pagina italiana dal 13/11/2026
-    ("en/family-reunification-income/", "reddito-ricongiungimento-familiare/index.html", []),
+    # 29/12/2026 (pacchetto finale): en/family-reunification-income/ tolta con la pagina italiana (rinvio 301 in dati/struttura.json)
     ("en/privacy/", "privacy.html", []),
 ]
 # Pagina italiana → pagina inglese (letto da genera.pagina() per gli hreflang e per il link «English» del menu).
@@ -358,7 +358,6 @@ GUIDE = [  # (percorso relativo a /en/, icona, titolo, sottotitolo)
     ("income-requirement-italian-citizenship/", "euro", "Income requirement", "citizenship and carta di soggiorno, calculator"),
     ("apply-italian-citizenship-by-residence/", "edificio", "How to apply for citizenship", "ALI portal, fee, legal time limit"),
     ("carta-di-soggiorno-requirements/", "doc", "Carta di soggiorno requirements", "years, income, A2 test"),
-    ("family-reunification-income/", "pin", "Family reunification income", "table by number of family members"),
     ("cils/", "scudo", "CILS (Siena)", "dates, cost, results"),
     ("celi/", "scudo", "CELI (Perugia)", "dates, cost, results"),
     ("plida/", "scudo", "PLIDA (Dante Alighieri)", "dates, cost, results"),
@@ -366,7 +365,7 @@ GUIDE = [  # (percorso relativo a /en/, icona, titolo, sottotitolo)
 ]
 
 
-PIEDE_SENZA = ("family-reunification-income/",)
+PIEDE_SENZA = ()  # 29/12/2026: la pagina del ricongiungimento è tolta
 
 
 def griglia_guide(G, rel, salta=None):
@@ -389,7 +388,9 @@ def pagina_en(G, percorso, titolo, descrizione, corpo, it=None, jsonld=None):
     import genera_lingue as LG  # qui e non in cima: genera_lingue importa questo modulo (COPPIE)
     # hreflang (31/10/2026): tutte le lingue con la pagina equivalente (it, en, uk, ro), x-default = italiano (o inglese se manca)
     alternati = LG.alternati(G, "en", percorso)
-    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    # 29/12/2026 (pacchetto finale): niente FAQPage né EducationEvent; WebPage con publisher EsameB1; riga «By EsameB1» sotto l'H1
+    ld = G.jsonld_pagina(percorso, titolo, "en", G.jsonld_ripulito(percorso, jsonld))
+    corpo = G.con_curatore(G.fonti_una_volta(corpo), rel_root, "en")
     if not G.modulo_ammesso(percorso):  # 27/12/2026 (piano di recupero 5.13): il modulo solo nel calendario in inglese
         corpo = G.senza_modulo(corpo, f"{rel}b1-exam-dates/#avvisami")
     avvisami = "#avvisami" if 'id="avvisami"' in corpo else f"{rel}b1-exam-dates/#avvisami"
@@ -1631,8 +1632,7 @@ def pagina_redditi(G):
 <div data-r="carta_solo" hidden><div class="c-tit"></div><div class="c-soglia"></div><div class="c-esito"></div><div class="c-chi small"></div></div>
 <div data-r="carta_famiglia" hidden><div class="c-tit"></div><div class="c-soglia"></div><div class="c-esito"></div><div class="c-chi small"></div></div>
 <p class="small" data-quattordici hidden>With 2 or more children under 14, for family reunification the law asks for at least {eur_c(annuo * 2)} a year: for the carta di soggiorno ask the Questura whether this applies to you too.</p>
-<p class="small">The calculator only uses the official thresholds. It cannot know whether your income is «taxable», which years it refers to, or whether your documents are fine: <strong>the Prefecture (citizenship) or the Questura (carta di soggiorno) decides</strong>.
-To bring family members to Italy see the <a href="../family-reunification-income/">family reunification income</a>.</p>
+<p class="small">The calculator only uses the official thresholds. It cannot know whether your income is «taxable», which years it refers to, or whether your documents are fine: <strong>the Prefecture (citizenship) or the Questura (carta di soggiorno) decides</strong>.</p>
 </div>
 <p class="small">The calculation stays in your browser: we save nothing.</p>
 </section>
@@ -1931,7 +1931,7 @@ By law the nulla osta must be issued within {giorni_no} days of the application.
                              f"Family reunification Italy {anno}: income table")
     descr = G.descrizione_pagina(
         f"Family reunification in Italy {anno}: at least {eur(uno[1])} a year with 1 family member, + {eur(annuo / 2)} for each extra member. Table, rules and sources.")
-    pagina_en(G, "en/family-reunification-income/", titolo, descr, corpo, it="reddito-ricongiungimento-familiare/index.html")
+    pagina_en(G, "en/family-reunification-income/", titolo, descr, corpo, it="reddito-ricongiungimento-familiare/index.html")  # non più chiamata (29/12/2026)
 
 
 def privacy(G):
@@ -1967,7 +1967,6 @@ def genera(G, prossime):
     pagina_redditi(G)
     pagina_domanda(G)
     pagina_carta(G)
-    pagina_ricongiungimento(G)
     privacy(G)
     scritte = {p["en"][:-10] for p in PAGINE}
     attese = {c[0] for c in COPPIE}

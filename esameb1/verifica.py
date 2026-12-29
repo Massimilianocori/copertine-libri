@@ -254,7 +254,7 @@ SOGLIA_PAROLE_PROPRIE = 200  # la stessa di genera.py (MIN_PAROLE_PROPRIE_ADSENS
 SCRIPT_ADSENSE = "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
 SOGLIA_SOMIGLIANZA = 0.6  # la stessa di genera.py (MAX_SOMIGLIANZA_ADSENSE), scritta a mano apposta: mai sopra 0,6
 # Pagine che l'audit dal vivo del 6/12/2026 vuole senza script AdSense (somiglianza 0,60–0,63 misurata là), scritte a mano apposta
-SENZA_SCRIPT_AUDIT = ("esempi/c1/index.html", "esempi/c2/index.html")  # fino al 14/12/2026 anche due pagine CPIA, ora sezioni di /cpia/
+SENZA_SCRIPT_AUDIT = ()  # 29/12/2026: /esempi/c1/ e /esempi/c2/ tolte con un 301 (pacchetto finale); prima ("esempi/c1/index.html", "esempi/c2/index.html")  # fino al 14/12/2026 anche due pagine CPIA, ora sezioni di /cpia/
 
 
 def controlli_cancello(err):
@@ -344,7 +344,23 @@ def controlli_cancello(err):
     for rel in SENZA_SCRIPT_AUDIT:
         if rel not in testi:
             err.append(f"{rel}: pagina dell'audit del 6/12/2026 che non esiste più (togliere da SENZA_SCRIPT_AUDIT se è voluto)")
-    return con_script, len(sotto), sotto, simili, tutte_proprie
+    # 29/12/2026 (pacchetto finale, audit punto 4): per le pagine città una seconda misura, «parole proprie rispetto alle pagine generali»:
+    # come sopra, ma è comune anche un gruppo di 5 parole che c'è in /cittadinanza/, /sedi/ o in una pagina /ente/ (testo copiato da una
+    # pagina generale, che la misura del cancello, «in almeno 3 pagine», contava come proprio). È la misura di MIN_PROPRIE_CITTA.
+    hub = set()
+    for rel, g in insiemi.items():
+        if rel in ("cittadinanza/index.html", "sedi/index.html") or rel.startswith("ente/"):
+            hub |= g
+    proprie_hub = {}
+    for rel, (w, _) in testi.items():
+        if not rel.startswith("citta/"):
+            continue
+        comune = [False] * len(w)
+        for i, g in enumerate(gruppi[rel]):
+            if quante[g] >= 3 or g in hub:
+                comune[i:i + 5] = [True] * 5
+        proprie_hub[rel] = comune.count(False)
+    return con_script, len(sotto), sotto, simili, tutte_proprie, proprie_hub
 
 
 ETICHETTE_CONTATTI = {"it": "Contatti", "en": "Contact (in Italian)", "uk": "Контакти (італійською)", "ro": "Contact (în italiană)"}
@@ -396,7 +412,8 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia, simili=()):
         rel = str(f.relative_to(SITO)).replace("index.html", "")
         if "9999-12-31" in h:
             err.append(f"{rel}: segnaposto della data del formato citabile rimasto nella pagina")
-        if rel not in attese and ('class="cit-agg"' in h or 'class="card cit"' in h or 'class="cit card"' in h or '"@type": "WebPage"' in h):
+        # 29/12/2026: ogni pagina ha ora un nodo WebPage (publisher EsameB1): il segno del formato citabile nel JSON-LD è «isBasedOn»
+        if rel not in attese and ('class="cit-agg"' in h or 'class="card cit"' in h or 'class="cit card"' in h or '"isBasedOn"' in h):
             err.append(f"{rel}: elementi del formato citabile in una pagina fuori da dati/citabile.json")
     if not attese:
         return 0
@@ -426,14 +443,15 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia, simili=()):
         # b) una sola data, uguale ovunque
         giorno = registro.get(rel, [None])[0]
         m = re.search(r'<time class="cit-agg" datetime="(20\d\d-\d\d-\d\d)">([^<]+)</time>', riq)
-        nodi = [n for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S) for n in [json.loads(b)] if isinstance(n, dict)]
+        nodi = [n for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h, re.S) for x in [json.loads(b)]
+                for n in (x.get("@graph", [x]) if isinstance(x, dict) else x) if isinstance(n, dict)]  # 29/12/2026: un solo script con @graph
         web = [n for n in nodi if n.get("@type") == "WebPage"]
         if not m or not giorno or m.group(1) != giorno or m.group(2) != f"{int(giorno[8:])} {mesi[int(giorno[5:7]) - 1]} {giorno[:4]}":
             err.append(f"{rel}: «Pagina aggiornata il» diversa dal registro dati/lastmod.json ({giorno})")
         if len(web) != 1 or web[0].get("dateModified") != giorno or web[0].get("url") != URL + rel or lastmod_sitemap.get(URL + rel) != giorno:
             err.append(f"{rel}: dateModified, indirizzo o lastmod della sitemap diversi dal registro ({giorno})")
-        if not nodi or nodi[0].get("@type") != "FAQPage":
-            err.append(f"{rel}: il primo JSON-LD deve restare il FAQPage")
+        if any(n.get("@type") == "FAQPage" for n in nodi):  # 29/12/2026 (audit punto 7): FAQPage tolto ovunque; prima doveva essere il primo nodo
+            err.append(f"{rel}: FAQPage nel JSON-LD (tolto dal 29/12/2026)")
         # c) la data fuori dall'impronta
         altra = re.sub(r'(<time class="cit-agg" datetime=")[^"]*(">)[^<]*', r"\g<1>2001-01-01\g<2>1 gennaio 2001", h).replace(f'"dateModified": "{giorno}"', '"dateModified": "2001-01-01"')
         if rel not in sotto_soglia and (altra == h or genera.impronta_contenuto(altra) != genera.impronta_contenuto(h)
@@ -499,6 +517,7 @@ def controlli_citabile(err, registro, lastmod_sitemap, sotto_soglia, simili=()):
 
 
 # 9/12/2026: le stesse 12 città di genera.CITTA_RIQUADRO (GoatCounter, visite da Google 9-15/11/2026), scritte qui una seconda volta apposta
+CITTA_PRATICA_DATI = ("roma", "bologna", "firenze")  # 29/12/2026: «in pratica» costruita dai dati (sedi.json), scritta a mano apposta
 CITTA_RIQUADRO = ("milano", "bologna", "torino", "brescia", "parma", "bari", "como", "verona", "monza", "lecco", "roma", "bergamo")
 MIN_PAROLE_GUIDA = 200
 
@@ -512,11 +531,13 @@ def controlli_indagine(err):
     guide = json.loads((dati / "guida_citta.json").read_text(encoding="utf-8"))["citta"]
     LOCALE = json.loads((dati / "locale_citta.json").read_text(encoding="utf-8"))["citta"]
     MIN_PAROLE_LOCALE = 150
+    MIN_PAROLE_PRATICA_DATI = 80
     con_riquadro, parole_guida = 0, {}
     for f in sorted((SITO / "citta").glob("*/index.html")):
         sl, h = f.parent.name, f.read_text(encoding="utf-8")
         rel = f"citta/{sl}/index.html"
-        m = re.search(r'</h1>\s*<div class="risposta" id="prossimo-esame"[^>]*>(.*?)<p class="lead">', h, re.S)
+        # 29/12/2026: tra il titolo e il riquadro c'è la riga «A cura di EsameB1 · Come lavoriamo» (audit punto 1)
+        m = re.search(r'</h1>\s*(?:<p class="a-cura">.*?</p>\s*)?<div class="risposta" id="prossimo-esame"[^>]*>(.*?)<p class="lead">', h, re.S)
         if (sl in CITTA_RIQUADRO) != bool(m) or h.count('id="prossimo-esame"') != (1 if sl in CITTA_RIQUADRO else 0):
             err.append(f"{rel}: riquadro «Prossimo esame e iscrizioni» {'assente o non subito sotto il titolo' if sl in CITTA_RIQUADRO else 'in una città fuori elenco'}")
         if m:
@@ -548,25 +569,38 @@ def controlli_indagine(err):
                 err.append(f"{rel}: sezione «Iscriversi all'esame B1» senza fonti con data")
         # testo locale del 14/12 (sera): sezione «in pratica» solo nelle città di dati/locale_citta.json, con le fonti e la data di lettura
         lp = re.search(r'<section>\s*<h2 id="in-pratica">(.*?)</section>', h, re.S)
-        if (sl in LOCALE) != bool(lp) or h.count('id="in-pratica"') != (1 if sl in LOCALE else 0):
-            err.append(f"{rel}: sezione locale «in pratica» {'assente' if sl in LOCALE else 'in una città senza testo in locale_citta.json'}")
+        # 29/12/2026 (pacchetto finale, audit punto 4): anche le città senza testo locale né guida (Roma, Bologna, Firenze) hanno la
+        # sezione, costruita solo dai dati (genera.pratica_da_dati); prima doveva mancare. Stesse regole: parole minime, fonti con data.
+        dai_dati = sl in CITTA_PRATICA_DATI
+        if (sl in LOCALE or dai_dati) != bool(lp) or h.count('id="in-pratica"') != (1 if (sl in LOCALE or dai_dati) else 0):
+            err.append(f"{rel}: sezione locale «in pratica» {'assente' if sl in LOCALE or dai_dati else 'in una città senza testo in locale_citta.json'}")
         if lp:
             t = testo(re.sub(r'<p class="small">.*?</p>', " ", lp.group(1), flags=re.S))
             n_loc = len(re.findall(r"\w+", t))
-            if n_loc < MIN_PAROLE_LOCALE:
-                err.append(f"{rel}: sezione locale «in pratica» con {n_loc} parole (minimo {MIN_PAROLE_LOCALE})")
+            # 29/12/2026: la sezione costruita dai dati (Roma, Bologna, Firenze) ha il minimo più basso, MIN_PAROLE_PRATICA_DATI, e
+            # almeno 2 blocchi di fatti (h3): non si allunga il testo per passare il conto
+            minimo = MIN_PAROLE_PRATICA_DATI if dai_dati else MIN_PAROLE_LOCALE
+            if n_loc < minimo or (dai_dati and lp.group(1).count("<h3") < 2):
+                err.append(f"{rel}: sezione locale «in pratica» con {n_loc} parole (minimo {minimo}) o, se costruita dai dati, meno di 2 blocchi")
             if "{" in t or "}" in t or "[[" in t or "@" in t:
                 err.append(f"{rel}: segnaposto, link non reso o indirizzo email nella sezione locale «in pratica»")
             passate = [x for x in re.findall(r'data-via="(\d{4}-\d\d-\d\d)"', lp.group(1)) if date.fromisoformat(x) < oggi]
             if passate:
                 err.append(f"{rel}: nella sezione locale «in pratica» c'è un blocco o un paragrafo con scadenza già passata ({', '.join(passate)})")
-            for b in LOCALE[sl]["blocchi"]:
+            for b in LOCALE.get(sl, {}).get("blocchi", []):
                 if b.get("fino_al") and date.fromisoformat(b["fino_al"]) < oggi and escape(b["titolo"], quote=False) in lp.group(1):
                     err.append(f"{rel}: il blocco locale «{b['titolo'][:40]}» è in pagina dopo il suo «fino_al» ({b['fino_al']})")
                 if b.get("fino_al") and date.fromisoformat(b["fino_al"]) >= oggi and f'data-via="{b["fino_al"]}"' not in lp.group(1):
                     err.append(f"{rel}: il blocco locale «{b['titolo'][:40]}» ha «fino_al» ma in pagina non porta data-via")
             if not re.search(r"Fonti lette (il |l')\d", unescape(lp.group(1))) or "<a href=" not in lp.group(1).rsplit('<p class="small">', 1)[-1]:
                 err.append(f"{rel}: sezione locale «in pratica» senza fonti con data")
+    # 29/12/2026 (revisione del pacchetto finale): la riga «Prova B1 online gratis: N domande» (genera.riga_prova_online) dice il numero
+    # di domande che ci sono davvero in /prova-b1-online/ (una domanda = un elemento con data-giusta)
+    n_prova = (SITO / "prova-b1-online" / "index.html").read_text(encoding="utf-8").count("data-giusta=")
+    for f in sorted(SITO.rglob("*.html")):
+        for n in re.findall(r"Prova B1 online gratis: (\d+) domande", f.read_text(encoding="utf-8")):
+            if int(n) != n_prova:
+                err.append(f"{f.relative_to(SITO).as_posix()}: la riga della prova online dice {n} domande, in /prova-b1-online/ sono {n_prova}")
     evidenza = 0
     for rel in ["index.html", "risultati/index.html"] + [f"risultati/{f.parent.name}/index.html" for f in sorted((SITO / "risultati").glob("*/index.html"))]:
         h = (SITO / rel).read_text(encoding="utf-8")
@@ -851,8 +885,12 @@ MAX_QUOTA_SCHELETRO_ALTRE = 0.25
 # Parole proprie (misura del cancello) delle 12 città con il riquadro «Prossimo esame», il 27/12/2026: possono solo salire.
 # Seconda revisione (27/12/2026, sera): Milano 1598→1575, Bari 783→781, Parma 600→596 (il prezzo ripetuto due volte ora sta una volta sola,
 # nel blocco «Quanto costa» della guida locale), Como 462→458 (nota delle date del riquadro al singolare con un ente solo).
-MIN_PROPRIE_CITTA = {"milano": 1575, "bologna": 302, "torino": 896, "brescia": 530, "parma": 596, "bari": 781, "como": 458, "verona": 467,
-                     "monza": 471, "lecco": 430, "roma": 1035, "bergamo": 553}
+# 29/12/2026 (pacchetto finale, audit punto 4): misura nuova, «parole proprie rispetto alle pagine generali» (controlli_cancello: è comune
+# anche il testo uguale a /cittadinanza/, /sedi/, /ente/). Prima il blocco della Prefettura copiato da /cittadinanza/ contava come proprio:
+# con la misura nuova, sulle pagine del 28/12, Roma 88, Bologna 54, Firenze 66 parole proprie; oggi 266, 158, 261 (sezione «in pratica»
+# dai dati). Valori del 29/12/2026 con la misura nuova; possono solo salire.
+MIN_PROPRIE_CITTA = {"milano": 874, "bologna": 158, "torino": 505, "brescia": 359, "parma": 437, "bari": 444, "como": 367, "verona": 234,
+                     "monza": 315, "lecco": 269, "roma": 266, "bergamo": 394, "firenze": 261}
 PIEDE_VIETATI = ("ricongiungimento-familiare/", "permesso-soggiorno-motivi-familiari/", "idoneita-alloggiativa/", "decreto-flussi-click-day/",
                  "family-reunification-income/")
 MAX_QUOTA_SCHELETRO = 0.20  # pagine città: quota di parole in gruppi di 5 parole presenti in almeno metà delle pagine città (misura del piano)
@@ -864,6 +902,7 @@ RE_RIQUADRI_LIBRO = re.compile(r'<div class="libro-mini(?: libro-(?:dopo|sito)"[
 def parole_main_piano(h):
     """Parole del <main> come le misura il piano: senza nav, script, stili, icone, menu a tendina e moduli."""
     m = re.sub(r"<(nav|script|style|svg|select|form)\b.*?</\1>", " ", m_main(h), flags=re.S | re.I)
+    m = re.sub(r'<p class="a-cura">.*?</p>', " ", m, flags=re.S)  # 29/12/2026: riga «A cura di EsameB1» del sito, uguale ovunque come il menu
     return re.findall(r"\w+", unescape(re.sub(r"<[^>]+>", " ", m)).lower())
 
 
@@ -992,9 +1031,9 @@ def controlli_citta_enti(err, proprie):
         # 28/12/2026: le parole proprie scendono anche per un cambio vero degli elenchi ufficiali (una sede in meno a Milano il
         # 28/12). Il pavimento ferma i tagli di testo, non i dati: errore sotto il 90 % del valore del 27/12, avviso sotto il 100 %.
         if sl in MIN_PROPRIE_CITTA and r is not None and r < 0.9 * MIN_PROPRIE_CITTA[sl]:
-            err.append(f"{rel}: {r} parole proprie, meno del 90 % di {MIN_PROPRIE_CITTA[sl]} (valore del 27/12/2026): testo tagliato?")
+            err.append(f"{rel}: {r} parole proprie, meno del 90 % di {MIN_PROPRIE_CITTA[sl]} (valore del 29/12/2026, rispetto alle pagine generali): testo tagliato?")
         elif sl in MIN_PROPRIE_CITTA and r is not None and r < MIN_PROPRIE_CITTA[sl]:
-            print(f"  avviso: {rel}: {r} parole proprie, sotto le {MIN_PROPRIE_CITTA[sl]} del 27/12/2026 (controllare che siano i dati, non il testo)")
+            print(f"  avviso: {rel}: {r} parole proprie, sotto le {MIN_PROPRIE_CITTA[sl]} del 29/12/2026 (controllare che siano i dati, non il testo)")
         controllate += 1
     return controllate
 
@@ -1079,8 +1118,9 @@ def controlli_piano_recupero(err, sitemap):
     m_h = m_main(home)
     i_faq = m_h.find("Domande frequenti</h2>")
     faq_vis = m_h[i_faq:m_h.find("</section>", i_faq)].count("<details><summary>") if i_faq >= 0 else 0  # 27/12/2026: anche nell'HTML visibile
-    if max(faq_home, faq_vis) > MAX_FAQ_HOME or faq_home != faq_vis:
-        err.append(f"index.html: {faq_home} domande nel JSON-LD e {faq_vis} visibili (al massimo {MAX_FAQ_HOME}, uguali)")
+    # 29/12/2026: il FAQPage è tolto (audit punto 7): nel JSON-LD 0 domande, visibili al massimo MAX_FAQ_HOME (prima: uguali nei due posti)
+    if faq_vis > MAX_FAQ_HOME or faq_home:
+        err.append(f"index.html: {faq_home} domande nel JSON-LD (devono essere 0: FAQPage tolto) e {faq_vis} visibili (al massimo {MAX_FAQ_HOME})")
     for f in ("pagina-tolta.html", "privacy.html", "contatti/index.html"):
         t = testo((SITO / f).read_text(encoding="utf-8"))
         if f != "pagina-tolta.html" and re.search(r"\bavvisi (sulle|delle) date|Avvisami|iscritto agli avvisi|riquadro del libro «CILS B1 Cittadinanza» \(in preparazione\)", t):
@@ -1246,6 +1286,15 @@ def controlli_somiglianza(err, sitemap):
 MESI_V = ("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
 
 
+def _tipi_ld(x):
+    """Tutti i @type di un JSON-LD, anche annidati (29/12/2026)."""
+    if isinstance(x, dict):
+        return ([x["@type"]] if "@type" in x else []) + [t for v in x.values() for t in _tipi_ld(v)]
+    if isinstance(x, list):
+        return [t for v in x for t in _tipi_ld(v)]
+    return []
+
+
 def controlli_punti_prefetture(err, pagine):
     oggi = date.fromisoformat(os.environ["ESAMEB1_OGGI"]) if os.environ.get("ESAMEB1_OGGI") else date.today()
     rx = re.compile(r"(\d{1,2})°? (" + "|".join(MESI_V) + r")(?: (\d{4}))?")
@@ -1319,6 +1368,7 @@ def main():
         if "<!--piu-usate:" in f.read_text(encoding="utf-8"):
             err.append(f"{f.relative_to(SITO)}: segnaposto «più usate» non riempito")
     n_link = n_faq = 0
+    n_tipi = collections.Counter()  # 29/12/2026
     tit, des = collections.defaultdict(list), collections.defaultdict(list)
     for f in pagine:
         h = f.read_text(encoding="utf-8")
@@ -1347,6 +1397,16 @@ def main():
                 err.append(f"{rel}: JSON-LD non valido")
                 continue
             grafo = ld.get("@graph", [ld]) if isinstance(ld, dict) else ld
+            # 29/12/2026 (pacchetto finale, audit punto 7): niente FAQPage, EducationEvent né Offer; ogni pagina ha un WebPage con publisher EsameB1
+            tipi = [t for t in _tipi_ld(ld)]
+            for vietato in ("FAQPage", "EducationEvent", "Offer"):
+                if vietato in tipi:
+                    err.append(f"{rel}: JSON-LD con {vietato} (tolto dal 29/12/2026)")
+            web = [n for n in grafo if isinstance(n, dict) and n.get("@type") == "WebPage"]
+            if f.name not in ("404.html", "pagina-tolta.html") and (len(web) != 1 or web[0].get("publisher") != {"@type": "Organization", "name": "EsameB1", "url": "https://esameb1.eu/"}
+                                                                  or web[0].get("url") != canon):
+                err.append(f"{rel}: JSON-LD senza un solo WebPage con l'indirizzo della pagina e il publisher Organization EsameB1")
+            n_tipi.update(tipi)
             for nodo in grafo:
                 if isinstance(nodo, dict) and nodo.get("@type") == "FAQPage":
                     for q in nodo["mainEntity"]:
@@ -1388,13 +1448,13 @@ def main():
         err.append(f"description doppia «{k[:60]}»: {v}")
     n_cpia = controlli_cpia(err)
     n_piede = controlli_piede_contatti(err)
-    con_script, sotto, sotto_soglia, simili, proprie = controlli_cancello(err)
+    con_script, sotto, sotto_soglia, simili, proprie, proprie_hub = controlli_cancello(err)
     n_citta, n_tolti, sotto_300, con_libro = controlli_struttura(err, sitemap, proprie)
     n_cit = controlli_citabile(err, registro, dict(voci), sotto_soglia, set(simili))
     riga_clic = controlli_clic_affiliati(err, sotto_soglia)
     n_cils = controlli_libro_cils(err, registro, sotto_soglia)
     piano = controlli_piano_recupero(err, sitemap)
-    n_citta_enti = controlli_citta_enti(err, proprie)
+    n_citta_enti = controlli_citta_enti(err, proprie_hub)
     n_riq, parole_guida, n_evid = controlli_indagine(err)
     n_adesso = controlli_adesso(err)
     n_dopo = controlli_libro_dopo(err)
@@ -1426,7 +1486,8 @@ def main():
     print(f"punti delle Prefetture: {n_punti} punti in dati/prefetture_locali.json, {n_scaduti} con date o termini già passati e in nessuna pagina")
     for a in avvisi_sim:
         print("AVVISO:", a)
-    print(f"pagine {len(pagine)}, in sitemap {len(sitemap)}, link interni {n_link}, domande FAQ {n_faq}, errori {len(err)}")
+    print("dati strutturati (tipi nel JSON-LD, 29/12/2026): " + ", ".join(f"{t} {n}" for t, n in n_tipi.most_common()))
+    print(f"pagine {len(pagine)}, in sitemap {len(sitemap)}, link interni {n_link}, domande FAQ nel JSON-LD {n_faq}, errori {len(err)}")
     for e in err[:60]:
         print("ERRORE:", e)
     sys.exit(1 if err else 0)

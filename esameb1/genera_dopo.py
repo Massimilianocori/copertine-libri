@@ -445,7 +445,7 @@ nello stesso centro o in un altro. Se al primo tentativo ne superi solo una, puo
 rilasciato da uno degli enti certificatori riconosciuti elencati nell'allegato A, e tra questi c'è la Società Dante Alighieri (PLIDA). <a href="../../esonero-test-italiano/#a2-esonero">Chi non fa il test A2, con le fonti</a>.
 Il PLIDA A2 inItalia serve a chi ha bisogno solo dell'A2, per esempio un tuo familiare: {Q("plida_faq", "Il certificato PLIDA A2")} {Q("plida_a2", "Puoi fare questo esame")}.
 Tra gli altri usi dei certificati, le FAQ PLIDA elencano {Q("plida_faq", "richiedere il visto")} e {Q("plida_faq", "iscriversi all")}.
-Le prove d'esempio ufficiali: <a href="../../esempi/plida-a2/">PLIDA A2</a> · <a href="../../esempi/plida-b2/">PLIDA B2</a>.</p>
+Le prove d'esempio ufficiali: <a href="../../esempi/a2/#plida">PLIDA A2</a> · <a href="../../esempi/b2/#plida">PLIDA B2</a>.</p>
 <div class="fonte">{G.ic("doc")}<span>Fonti: <a href="{escape(dm["url"])}" rel="noopener">{escape(dm["nome"])}</a>, letto il {G.data_breve(G.esoneri["verificato_il"])} · {A("plida_faq")} · {A("plida_a2")}, lette il {G.data_breve(D["verificato_il"])}</span></div>
 </section>"""
 
@@ -701,8 +701,19 @@ def file_html(G, gruppo):
         f'<li><span class="fi">{G.ic(G.ICONA_FILE[f["formato"]])}</span><div><a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>'
         f'<span class="cosa">{escape(f["contenuto"][0].upper() + f["contenuto"][1:])}.</span></div>'
         f'<div class="meta"><strong>{f["formato"]}</strong><span>{escape(G.peso(f["byte"]))}</span></div></li>' for f in D["esempi"][gruppo])
-    return (f'<ul class="file-lista">{righe}</ul><div class="fonte">{G.ic("ok")}<span>Link controllati il {v}: i {len(D["esempi"][gruppo])} file si aprono '
-            'sul sito cils.unistrasi.it (stato 200), con il formato e la dimensione indicati.</span></div>')
+    return (f'<ul class="file-lista">{righe}</ul><div class="fonte">{G.ic("doc")}<span>File sul sito cils.unistrasi.it · link controllati il {v}</span></div>')
+
+
+def file_plida(G, gruppo):
+    """29/12/2026 (pacchetto finale): le pagine /esempi/plida-a2/ e /esempi/plida-b2/ sono unite in /esempi/a2/ e /esempi/b2/ con un 301.
+    Qui l'elenco dei loro file ufficiali (dati/esempi_ufficiali.json), sul sito della Società Dante Alighieri, con la data del controllo."""
+    U = json.loads((G.DATI / "esempi_ufficiali.json").read_text(encoding="utf-8"))
+    righe = "".join(
+        f'<li><span class="fi">{G.ic(G.ICONA_FILE[f["formato"]])}</span><div><a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>'
+        f'<span class="cosa">{escape(f["contenuto"][0].upper() + f["contenuto"][1:])}.</span></div>'
+        f'<div class="meta"><strong>{f["formato"]}</strong><span>{escape(G.peso(f["byte"]))}</span></div></li>' for f in U["gruppi"][gruppo]["file"] if f.get("url"))
+    return (f'<ul class="file-lista">{righe}</ul><div class="fonte">{G.ic("doc")}<span>File sul sito della Società Dante Alighieri '
+            f'(cms.plida.dante.global), link controllati il {G.data_breve(U["verificato_il"])}.</span></div>')
 
 
 def scheda_ente(G, s, titolo, corpo, bottone_k, bottone_testo=None):
@@ -711,8 +722,7 @@ def scheda_ente(G, s, titolo, corpo, bottone_k, bottone_testo=None):
 
 
 def pagina_livello(G, livello, prossime):
-    per_ente = ('<a href="../cils-a2/">CILS A2, file per file</a><a href="../celi-1/">CELI 1 (A2)</a><a href="../plida-a2/">PLIDA A2, file per file</a>' if livello == "a2" else
-                '<a href="../cils-b2/">CILS B2, file per file</a><a href="../celi-3/">CELI 3 (B2)</a><a href="../plida-b2/">PLIDA B2, file per file</a>')
+    per_ente = ""  # 29/12/2026: le pagine per ente (CILS A2, CELI 1, PLIDA A2, CILS B2, CELI 3, PLIDA B2) sono unite qui con un 301
     v = G.data_breve(D["verificato_il"])
     celi_nota = ("I file stanno sul sito www.unistrapg.it, che dal nostro server non si apre (certificato del sito incompleto): "
                  "per questo qui c'è solo il link alla pagina ufficiale del CVCL, dove li scarichi.")
@@ -741,8 +751,8 @@ def pagina_livello(G, livello, prossime):
             scheda_ente(G, "PLIDA", "PLIDA A2 inItalia",
                         f"<p>È l'esame PLIDA per il permesso di soggiorno UE: {Q('plida_a2', 'Puoi fare questo esame')}. Sulla pagina ufficiale trovi la guida all'esame e il link "
                         f"{Q('plida_a2', 'Scarica qui la Prova')}. Nelle FAQ la Società Dante Alighieri scrive: {Q('plida_faq', 'Il certificato PLIDA A2')} "
-                        "I file si scaricano dalla pagina ufficiale con un indirizzo che cambia: per questo non mettiamo link diretti.</p>"
-                        f"{fonte(G, 'plida_a2', 'plida_faq')}", "plida_a2", "Pagina ufficiale PLIDA A2 inItalia"),
+                        "I file della prova d'esempio, letti il 5 dicembre 2026 sul sito della Società Dante Alighieri, sono qui sotto.</p>"
+                        f"{file_plida(G, 'plida_a2')}{fonte(G, 'plida_a2', 'plida_faq')}", "plida_a2", "Pagina ufficiale PLIDA A2 inItalia"),
             scheda_ente(G, "CERT.IT", "CERT.IT A2 (Roma Tre)",
                         f"<p>{Q('certit_a2', 'In fondo alla pagina')} Lì trovi l'esempio di esame e 4 file audio della prova di ascolto. "
                         f"{Q('certit_a2', 'Le sezioni Ascolto')} {Q('certit_a2', 'La sezione Produzione orale')} {Q('certit_a2', 'L’esame è superato')} "
@@ -798,8 +808,8 @@ def pagina_livello(G, livello, prossime):
             scheda_ente(G, "PLIDA", "PLIDA B2",
                         "<p>Nella pagina «Preparati all'esame» scegli il livello B2 e scarichi i materiali. Nelle FAQ la Società Dante Alighieri scrive che i certificati PLIDA "
                         f"si possono presentare per {Q('plida_faq', 'richiedere il visto')} e per {Q('plida_faq', 'iscriversi all’Università')}. "
-                        "I file si scaricano dalla pagina ufficiale con un indirizzo che cambia: per questo non mettiamo link diretti.</p>"
-                        f"{fonte(G, 'plida_prepara', 'plida_faq')}", "plida_prepara", "Pagina ufficiale PLIDA: Preparati all'esame"),
+                        "I file della prova d'esempio, letti il 5 dicembre 2026 sul sito della Società Dante Alighieri, sono qui sotto.</p>"
+                        f"{file_plida(G, 'plida_b2')}{fonte(G, 'plida_prepara', 'plida_faq')}", "plida_prepara", "Pagina ufficiale PLIDA: Preparati all'esame"),
             scheda_ente(G, "CERT.IT", "CERT.IT B2 (Roma Tre)",
                         f"<p>{Q('certit_b2', 'In fondo alla pagina')} Lì trovi l'esempio di esame e 3 file audio della prova di ascolto. "
                         f"{Q('certit_b2', 'Le sezioni Ascolto, Lettura e Produzione scritta')} {Q('certit_b2', 'La sezione Produzione orale')} "
@@ -883,7 +893,7 @@ def pagina_livello(G, livello, prossime):
 <nav aria-label="Altri esempi e guide">
 <section>
 <h2>{G.ic("libro")}Altri esempi</h2>
-<div class="altre">{per_ente}<a href="../">Prove d'esempio B1</a><a href="../ascolto/">Ascolto B1: gli audio ufficiali</a><a href="../prova-orale/">Prova orale B1: i file ufficiali</a><a href="../{altro}/">Prove d'esempio {altro.upper()}</a><a href="../a1/">Prove d'esempio A1</a><a href="../c1/">Prove d'esempio C1</a><a href="../c2/">Prove d'esempio C2</a><a href="../cils-b1-standard/">CILS B1 standard</a><a href="../confronto/">I 4 esami B1 a confronto</a><a href="../simulazione/">Simulazione</a></div>
+<div class="altre">{per_ente}<a href="../">Prove d'esempio B1</a><a href="../ascolto/">Ascolto B1: gli audio ufficiali</a><a href="../prova-orale/">Prova orale B1: i file ufficiali</a><a href="../{altro}/">Prove d'esempio {altro.upper()}</a><a href="../cils-b1-standard/">CILS B1 standard</a><a href="../confronto/">I 4 esami B1 a confronto</a><a href="../simulazione/">Simulazione</a></div>
 <h2>{G.ic("info")}Altre guide</h2>
 {G.link_guide("../../", salta="esempi/")}
 </section>
@@ -932,8 +942,7 @@ def controlli(G):
         for r in ricerche:
             if not misurate.get(r):
                 errori.append(f"{p}: la ricerca «{r}» di una domanda frequente non è misurata (dati/parole_dopo_esame.json)")
-        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
-        for q in json.loads(ld.group(1))["mainEntity"]:
+        for q in G.faq_di(p):  # 29/12/2026: FAQPage tolto dal JSON-LD, le domande restano visibili
             if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
                 errori.append(f"{p}: domanda frequente non visibile: {q['name']}")
     if errori:

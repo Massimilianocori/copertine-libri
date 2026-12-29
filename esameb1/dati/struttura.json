@@ -192,7 +192,7 @@
   "uk/dokhid-dlia-hromadianstva/": "reddito-minimo-cittadinanza/",
   "uk/hromadianstvo-italii/": "cittadinanza/",
   "uk/karta-di-soggiorno/": "carta-di-soggiorno/",
-  "uk/vozziednannia-simi/": "reddito-ricongiungimento-familiare/",
+  "uk/vozziednannia-simi/": "carta-di-soggiorno/",
   "uk/tymchasovyi-zakhyst/": "carta-di-soggiorno/",
   "ro/": "",
   "ro/examen-b1-cetatenie/": "come-funziona/",
@@ -204,7 +204,22 @@
   "ro/cetatenie-italiana/": "cittadinanza/",
   "ro/carta-di-soggiorno/": "carta-di-soggiorno/",
   "ro/rezidenta-italia-cetateni-ue/": "cittadinanza/",
-  "decreto-flussi-click-day/": "carta-di-soggiorno/"
+  "decreto-flussi-click-day/": "carta-di-soggiorno/",
+  "idoneita-alloggiativa/": "carta-di-soggiorno/",
+  "ricongiungimento-familiare/": "carta-di-soggiorno/",
+  "ricongiungimento-familiare-documenti/": "carta-di-soggiorno/",
+  "reddito-ricongiungimento-familiare/": "carta-di-soggiorno/",
+  "permesso-soggiorno-motivi-familiari/": "carta-di-soggiorno/",
+  "en/family-reunification-income/": "en/carta-di-soggiorno-requirements/",
+  "esempi/celi-1/": "esempi/a2/",
+  "esempi/cils-a2/": "esempi/a2/",
+  "esempi/plida-a2/": "esempi/a2/",
+  "esempi/celi-3/": "esempi/b2/",
+  "esempi/cils-b2/": "esempi/b2/",
+  "esempi/plida-b2/": "esempi/b2/",
+  "esempi/a1/": "esempi/",
+  "esempi/c1/": "esempi/",
+  "esempi/c2/": "esempi/"
  },
  "sotto_soglia_note": [
   "citta/alessandria/index.html",
@@ -237,5 +252,27 @@
  ],
  "_nota_lingue": "18/12/2026: sezioni /uk/ e /ro/ tolte (21 pagine: /uk/ 3 e /ro/ 7 visite in 30 giorni; Search Console: 112 indirizzi «Rilevata, ma non indicizzata»). Ogni pagina rinvia (301) all'equivalente italiano, o inglese se manca.",
  "_nota_flussi": "27/12/2026 (piano di recupero, azione 7; revisione): /decreto-flussi-click-day/ tolta (visti per lavoro, nessun legame con l'esame B1; 0 visite in ottobre-novembre). Nessuna pagina la sostituisce: risponde 410 (pagina tolta) con la pagina /pagina-tolta.html, in noindex. I dati restano in dati/flussi.json. 29/12/2026: su richiesta di Massimiliano (pagine tolte -> 301 alla pagina più vicina per argomento) non risponde più 410: rinvio 301 a /carta-di-soggiorno/ (permesso di soggiorno, il tema più vicino rimasto).",
- "tolte_410": []
+ "tolte_410": [],
+ "_nota_pacchetto_finale": "29/12/2026, pacchetto finale di qualità (audit del 29/12, punti 2 e 5): tolte con 301 le 5 pagine sul ricongiungimento familiare, il permesso per motivi familiari e l'idoneità alloggiativa (diritto dell'immigrazione, fuori dal tema dell'esame) e la gemella inglese, verso /carta-di-soggiorno/ (e /en/carta-di-soggiorno-requirements/); unite con 301 le 6 pagine d'esempio «ente × livello» non B1 (CELI 1, CILS A2, PLIDA A2 -> /esempi/a2/; CELI 3, CILS B2, PLIDA B2 -> /esempi/b2/) e tolte /esempi/a1/, /esempi/c1/, /esempi/c2/ (-> /esempi/). Regola: si teneva una pagina con almeno 10 visite da Google dall'1/11/2026 (GoatCounter, referrer Google, esameb1.eu + esameb1.netlify.app): nessuna ne aveva più di 4. uk/vozziednannia-simi/ ora rinvia a /carta-di-soggiorno/ (un solo salto). Dopo questo pacchetto la struttura è ferma.",
+ "visite_google_pacchetto_finale": {
+  "periodo": "2026-11-01 / 2026-12-29",
+  "fonte": "https://rete-siti.goatcounter.com/api/v0/stats/toprefs/Google (letto il 29/12/2026)",
+  "visite": {
+   "idoneita-alloggiativa/": 0,
+   "ricongiungimento-familiare/": 0,
+   "ricongiungimento-familiare-documenti/": 0,
+   "reddito-ricongiungimento-familiare/": 1,
+   "permesso-soggiorno-motivi-familiari/": 0,
+   "en/family-reunification-income/": 4,
+   "esempi/celi-1/": 0,
+   "esempi/cils-a2/": 0,
+   "esempi/plida-a2/": 0,
+   "esempi/celi-3/": 0,
+   "esempi/cils-b2/": 0,
+   "esempi/plida-b2/": 0,
+   "esempi/a1/": 0,
+   "esempi/c1/": 0,
+   "esempi/c2/": 1
+  }
+ }
 }

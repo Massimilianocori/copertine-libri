@@ -111,8 +111,7 @@ def tabella_file(G, *gruppi, nota_celi=None, nota_certit=None):
     return ('<div class="tab-wrap ris-tab liv-tab"><table class="conf"><thead><tr><th scope="col">Ente</th><th scope="col">Esame</th>'
             '<th scope="col">Parte</th><th scope="col">Formato</th><th scope="col">File ufficiale</th></tr></thead>'
             f'<tbody>{"".join(righe_file(G, x) for x in gruppi)}</tbody></table></div>'
-            f'<div class="fonte">{G.ic("ok")}<span>Link controllati il {V(G)}: {"gli" if n in (8, 11) else "i"} {n} file con link diretto si aprono {"sui siti" if "," in siti else "sul sito"} {escape(siti)} '
-            f'(stato 200), con il formato e la dimensione indicati.{nota_senza}</span></div>')
+            f'<div class="fonte">{G.ic("doc")}<span>File {"sui siti" if "," in siti else "sul sito"} {escape(siti)} · link controllati il {V(G)}.{nota_senza}</span></div>')
 
 
 def scheda(G, s, titolo, corpo, fonte_k, bottone=None, ancora=None):
@@ -150,7 +149,7 @@ def come_usare(G, nome, passi=(), extra=""):
 COME_USARE_LINK = """<section>
 <h2 id="come-usare">Cosa farne</h2>
 <p>Come fare una prova d'esempio dall'inizio alla fine (tempi veri e ordine delle prove, ascolto, foglio delle risposte, parole da contare, orale), con le regole che gli enti scrivono per il B1:
-<a href="../#esercitarti">come esercitarti</a>. Un piano di prova in due giorni con i file CILS è nella <a href="../c1/#piano">pagina C1</a>.</p>
+<a href="../#esercitarti">come esercitarti</a>.</p>
 </section>"""
 
 
@@ -235,8 +234,8 @@ def scrivi(G, slug, briciola, occhiello, h1, lead, bottoni, blocchi, domande, al
 
 
 ALTRI = [("../", "Prove d'esempio B1"), ("../ascolto/", "Ascolto B1: gli audio ufficiali"), ("../prova-orale/", "Prova orale B1: i file ufficiali"),
-         ("../cils-b1-standard/", "CILS B1 standard"), ("../a1/", "Prove d'esempio A1"), ("../a2/", "Prove d'esempio A2"),
-         ("../b2/", "Prove d'esempio B2"), ("../c1/", "Prove d'esempio C1"), ("../c2/", "Prove d'esempio C2"), ("../confronto/", "I 4 esami B1 a confronto")]
+         ("../cils-b1-standard/", "CILS B1 standard"), ("../a2/", "Prove d'esempio A2"),
+         ("../b2/", "Prove d'esempio B2"), ("../confronto/", "I 4 esami B1 a confronto")]  # 29/12/2026: A1, C1 e C2 tolte (301 a /esempi/)
 
 
 def altri(salta):
@@ -864,8 +863,8 @@ def pagina_celi2(G, prossime):
     tabella = ('<div class="tab-wrap ris-tab liv-tab"><table class="conf"><thead><tr><th scope="col">Ente</th><th scope="col">Esame</th>'
                '<th scope="col">Parte</th><th scope="col">Formato</th><th scope="col">File ufficiale</th></tr></thead>'
                f'<tbody>{"".join(righe)}</tbody></table></div>'
-               f'<div class="fonte">{G.ic("ok")}<span>Link controllati il {V(G)}: i {n_aperti} file con link diretto si aprono sul sito cvcl.unistrapg.it (stato 200), '
-               f"con il formato e la dimensione indicati. Lo zip l'abbiamo scaricato intero e aperto. Gli altri {n_no} link delle due pagine del CVCL portano a www.unistrapg.it: "
+               f'<div class="fonte">{G.ic("doc")}<span>{n_aperti} file sul sito cvcl.unistrapg.it · link controllati il {V(G)}. '
+               f"Lo zip l'abbiamo scaricato intero e aperto. Gli altri {n_no} link delle due pagine del CVCL portano a www.unistrapg.it: "
                f"dal nostro server quel sito non si apre (errore di certificato, visto il 25 novembre 2026), il {V(G)} non li abbiamo aperti e non mettiamo link a file che non abbiamo aperto. "
                "Li scarichi dalle due pagine del CVCL.</span></div>")
 
@@ -983,8 +982,11 @@ def genera(G, prossime):
     carica(G)
     PAGINE.clear()
     pagina_b1_standard(G, prossime)
+    # 29/12/2026 (pacchetto finale, audit punto 5): /esempi/a1/, /esempi/c1/, /esempi/c2/ non si generano più (fuori dal B1, nessuna
+    # visita da Google dall'1/11): rinvio 301 a /esempi/ in dati/struttura.json. pagina_livello() resta per riaprirle.
     for liv in ("a1", "c1", "c2"):
-        pagina_livello(G, liv, prossime)
+        if f"esempi/{liv}/" not in G.RINVII:
+            pagina_livello(G, liv, prossime)
     global DATA
     DATA = "verificato_il_prove"  # le due pagine del 26/11/2026 hanno la loro data di controllo
     try:
@@ -1013,8 +1015,7 @@ def controlli(G):
         for frase in re.findall(r"«([^»]+)»", testo):
             if frase.lower() not in da_fonti:
                 errori.append(f"{p}: il testo tra virgolette «{frase}» non è tra le frasi citate")
-        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
-        for q in json.loads(ld.group(1))["mainEntity"]:
+        for q in G.faq_di(p):  # 29/12/2026: FAQPage tolto dal JSON-LD, le domande restano visibili
             if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
                 errori.append(f"{p}: domanda frequente non visibile: {q['name']}")
         # 16/12/2026: il riquadro «dopo l'esercizio» (G.libro_dopo) ha la sua etichetta e si conta a parte: 2 link dove la pagina lo ha
@@ -1044,9 +1045,12 @@ def controlli(G):
                     errori.append(f"{p}: link a un file fuori dai siti degli enti: {u}")
             if not 0 <= main.find('id="libro"') < main.find("<h2 id="):
                 errori.append(f"{p}: il riquadro del libro non è subito sotto il titolo")
-            if f'controllato il {G.data_breve(D["verificato_il_prove"])}' not in main:
+            # 29/12/2026 (audit punto 3): la data si scrive una volta (genera.fonti_una_volta), anche come «link controllati il …»
+            if not re.search(r"controllat[oaie] il " + re.escape(G.data_breve(D["verificato_il_prove"])), main):
                 errori.append(f"{p}: manca la data di controllo delle pagine del 26/11/2026")
-    urls = {f["url"] for g in D["gruppi"].values() for f in g["file"] if f.get("url")}
+    # 29/12/2026: i gruppi A1, C1 e C2 restano nei dati, ma le loro pagine sono tolte con un 301 (dati/struttura.json): non si cercano
+    tolti = {liv.upper() for liv in ("a1", "c1", "c2") if f"esempi/{liv}/" in G.RINVII}
+    urls = {f["url"] for g in D["gruppi"].values() if g.get("livello") not in tolti for f in g["file"] if f.get("url")}
     tutte = " ".join((G.SITO / p / "index.html").read_text(encoding="utf-8") for p in PAGINE)
     for u in urls:
         if escape(u) not in tutte:

@@ -2,432 +2,372 @@
 "_nota": "Scritto da genera.py: percorso -> [data dell'ultima modifica del contenuto, impronta]. Non modificare a mano.",
 "pagine": {
 "": [
-"2026-12-28",
-"9d9a342088a8b8956203"
+"2026-12-29",
+"60fa63c8b0654f20270a"
 ],
 "carta-di-soggiorno/": [
-"2026-11-15",
-"f9d138aad8ef9dbb270e"
+"2026-12-29",
+"307b4aa9873102829e2e"
 ],
 "chi-siamo/": [
-"2026-12-28",
-"c61958d33f8d621f0ac4"
+"2026-12-29",
+"cdd2e532070504832cea"
 ],
 "citta/alessandria/": [
-"2026-12-28",
-"708b45ea54f160e70c85"
+"2026-12-29",
+"675b378c384be47e7a11"
 ],
 "citta/bari/": [
-"2026-12-28",
-"45c20e8d610f3942c15e"
+"2026-12-29",
+"a2e28f090ff153cb0c69"
 ],
 "citta/bergamo/": [
-"2026-12-28",
-"e28a1fc658cc66d3736b"
+"2026-12-29",
+"ace1bd83cb00c8aedcff"
 ],
 "citta/bologna/": [
-"2026-12-27",
-"73e5dcb5e044afea9d75"
+"2026-12-29",
+"fc46e224eb86a0a4055f"
 ],
 "citta/brescia/": [
-"2026-12-28",
-"fff224e9ddcba2855aee"
+"2026-12-29",
+"a6689e271a1bf90b3341"
 ],
 "citta/busto-arsizio/": [
-"2026-12-28",
-"3485cdd0dc01a0a030c5"
+"2026-12-29",
+"483801a6d0b23705ed64"
 ],
 "citta/catania/": [
-"2026-12-28",
-"9951d1c58a9ab3cdd34c"
+"2026-12-29",
+"c06222e7c12e30f6dbf2"
 ],
 "citta/como/": [
-"2026-12-28",
-"f716e01f3455130f0cc3"
+"2026-12-29",
+"fab7335f86cfed17e7c1"
 ],
 "citta/crema/": [
-"2026-12-28",
-"dcde5dba6bd4bbbe6b8d"
+"2026-12-29",
+"311f8c63286af148864d"
 ],
 "citta/firenze/": [
-"2026-12-27",
-"b2d4ae4f2f50c58ea1e4"
+"2026-12-29",
+"29c69e1426fe181576f8"
 ],
 "citta/genova/": [
-"2026-12-28",
-"20438ca4d8589d810f94"
+"2026-12-29",
+"8b54391f70c411483bed"
 ],
 "citta/lecco/": [
-"2026-12-28",
-"8e0634cf555a5ee51605"
+"2026-12-29",
+"2154993b266d43632695"
 ],
 "citta/macerata/": [
-"2026-12-28",
-"497e0102d4de84c0cee7"
+"2026-12-29",
+"e9cb1556991975aba391"
 ],
 "citta/milano/": [
-"2026-12-28",
-"24a6d6e5820044276583"
+"2026-12-29",
+"6d245b96d9ca8566d61b"
 ],
 "citta/modena/": [
-"2026-12-28",
-"5af69fb6b064c15e6522"
+"2026-12-29",
+"47391554c9bc257f44f0"
 ],
 "citta/monza/": [
-"2026-12-28",
-"f3441b114e1b269d7de8"
+"2026-12-29",
+"9a5df96b801aaf71db01"
 ],
 "citta/napoli/": [
-"2026-12-28",
-"be9bbe7f33d72fa43e4c"
+"2026-12-29",
+"fcc655ffea8dc973ac29"
 ],
 "citta/parma/": [
-"2026-12-27",
-"263c885ba25893b56958"
+"2026-12-29",
+"c0a7914d69891a80dc25"
 ],
 "citta/perugia/": [
-"2026-12-28",
-"412d3197a774aad9be58"
+"2026-12-29",
+"d5e53b90ef8eeaf21a21"
 ],
 "citta/prato/": [
-"2026-12-28",
-"1dfe45291c9565097cfb"
+"2026-12-29",
+"5152e66c07941f9cd8c5"
 ],
 "citta/reggio-emilia/": [
-"2026-12-28",
-"536853d1828253c3d859"
+"2026-12-29",
+"418d2b2a755e7d6cd9de"
 ],
 "citta/roma/": [
-"2026-12-27",
-"53fd500eb02a07f769ec"
+"2026-12-29",
+"4bfc1381de5cd469da80"
 ],
 "citta/torino/": [
-"2026-12-28",
-"cdc73c1997d4cc439cf5"
+"2026-12-29",
+"cb0c76d551a0cec8594a"
 ],
 "citta/udine/": [
-"2026-12-28",
-"52e5fd5f4f1efafbd81d"
+"2026-12-29",
+"0435a84abdf34fc9b832"
 ],
 "citta/venezia/": [
-"2026-12-28",
-"42f9753ada82b8dd5f67"
+"2026-12-29",
+"25f9d4d15378efd3585b"
 ],
 "citta/verona/": [
-"2026-12-28",
-"893c0e813e7356fa9686"
+"2026-12-29",
+"c611a5c9253409f08471"
 ],
 "citta/vicenza/": [
-"2026-12-28",
-"602c71009d5a5f0ea209"
+"2026-12-29",
+"eabc470efcfbd7434df6"
 ],
 "cittadinanza-per-matrimonio/": [
-"2026-12-27",
-"50f644115b18cb646620"
+"2026-12-29",
+"95a06cf14b0b56e359cb"
 ],
 "cittadinanza/": [
-"2026-12-28",
-"ad22cdbf82a04b3d5000"
+"2026-12-29",
+"8b954e04cd1eba6f824b"
 ],
 "come-funziona/": [
-"2026-12-28",
-"6cc5280ba348fca5fc4f"
+"2026-12-29",
+"801b2ba65fcfc0eb8e6d"
 ],
 "come-lavoriamo/": [
-"2026-12-27",
-"982643a5f41e45aa83d0"
+"2026-12-29",
+"3d03b490d433b739e65a"
 ],
 "contatti/": [
-"2026-12-27",
-"ea1565a55aee73008c60"
+"2026-12-29",
+"c686f3039b8a0d50d112"
 ],
 "costo/": [
-"2026-12-27",
-"9975625717cc4290d15f"
+"2026-12-29",
+"e7fec9dc824d7601567c"
 ],
 "cpia/": [
-"2026-12-27",
-"f92a100a18e6c2b513d6"
+"2026-12-29",
+"539ca1648c31ed64a181"
 ],
 "dopo-esame/": [
-"2026-12-27",
-"3b61adc786fa6a95bcc2"
+"2026-12-29",
+"44f8cd9dc8cc0b48761d"
 ],
 "dopo-esame/celi/": [
-"2026-12-26",
-"2c65dd8244f928f7274e"
+"2026-12-29",
+"01f9b324eaa68015401e"
 ],
 "dopo-esame/cert-it/": [
-"2026-12-26",
-"e0335560cc46984598c4"
+"2026-12-29",
+"697bbf8401e73a73af98"
 ],
 "dopo-esame/cils/": [
-"2026-12-27",
-"1b1c8ffc625633198134"
+"2026-12-29",
+"8a718c727a7eb0d06ff4"
 ],
 "dopo-esame/non-superato/": [
-"2026-12-27",
-"b4cf6674457f5278a696"
+"2026-12-29",
+"a528ce39ee859a7bbffb"
 ],
 "dopo-esame/plida/": [
-"2026-12-26",
-"08f8b236feb6b103e93d"
+"2026-12-29",
+"e96240af0e94df095cc1"
 ],
 "en/": [
-"2026-12-28",
-"fb8ad62f60d54cf668d4"
+"2026-12-29",
+"7508f5f7f11c21bbdf65"
 ],
 "en/apply-italian-citizenship-by-residence/": [
-"2026-12-27",
-"4de984b7def67617dca5"
+"2026-12-29",
+"4fef6d4e1e598f2b4b07"
 ],
 "en/b1-exam-cost/": [
-"2026-12-28",
-"15379ebbff7b46719760"
+"2026-12-29",
+"b62de076fd6f90c74cc8"
 ],
 "en/b1-exam-dates/": [
-"2026-12-27",
-"4fa95df8b70821107e03"
+"2026-12-29",
+"a8351bb25eaccc09f44a"
 ],
 "en/b1-exam-results/": [
-"2026-12-27",
-"d7eadfb7b41097328f43"
+"2026-12-29",
+"4329744c052d31b9545a"
 ],
 "en/b1-practice-test/": [
-"2026-12-27",
-"dbc601fdde8ff04470b4"
+"2026-12-29",
+"a867221865be948fb75e"
 ],
 "en/carta-di-soggiorno-requirements/": [
-"2026-12-27",
-"d27ba7a1c50504e04af8"
+"2026-12-29",
+"acbfaaffe19f083bd497"
 ],
 "en/celi/": [
-"2026-12-27",
-"f207cb2ba2f1f5eaa680"
+"2026-12-29",
+"0a9445a68a85424554fe"
 ],
 "en/cert-it/": [
-"2026-12-27",
-"995df1ec8e04f05c4bb7"
+"2026-12-29",
+"29c428d473cf235f64b2"
 ],
 "en/cils/": [
-"2026-12-28",
-"05b994d134387fa08e7b"
-],
-"en/family-reunification-income/": [
-"2026-12-27",
-"56031db7d7d5e3c984cd"
+"2026-12-29",
+"154ae8d6ca078cbe04e7"
 ],
 "en/income-requirement-italian-citizenship/": [
-"2026-12-27",
-"7cdf362cf20f6aa55cb0"
+"2026-12-29",
+"a146c508e5f2f45da8fb"
 ],
 "en/italian-b1-exam-for-citizenship/": [
-"2026-12-28",
-"2ffca840aac31a9fa79a"
+"2026-12-29",
+"9a5426039cd5ef8db6c5"
 ],
 "en/language-test-exemptions/": [
-"2026-12-27",
-"8dc9e52d7a5a85e35a17"
+"2026-12-29",
+"4697a8d9081193652490"
 ],
 "en/plida/": [
-"2026-12-28",
-"b352245df4c4ed653d04"
+"2026-12-29",
+"2883e39abaf27638674a"
 ],
 "en/privacy/": [
-"2026-12-27",
-"702b5436775ff8efa22f"
+"2026-12-29",
+"dc76f9f1d9a64fb44dda"
 ],
 "en/sample-papers/": [
-"2026-12-27",
-"de5ad5bdfbb351642b74"
+"2026-12-29",
+"95c00d7187aedca2cdac"
 ],
 "ente/celi/": [
-"2026-12-27",
-"43605e2aaa9b35e7b97a"
+"2026-12-29",
+"1af06e5a546f63e5c476"
 ],
 "ente/certit/": [
-"2026-12-27",
-"7a52f099bc5557a3d787"
+"2026-12-29",
+"79dce15b55034b171233"
 ],
 "ente/cils/": [
-"2026-12-28",
-"079b3a769615c6ff1b34"
+"2026-12-29",
+"a3858e2f9e439a79768a"
 ],
 "ente/plida/": [
-"2026-12-28",
-"98892c8881618f3acab2"
+"2026-12-29",
+"1c2165f838f209619762"
 ],
 "esempi/": [
-"2026-12-27",
-"22532a5f849770932cd9"
-],
-"esempi/a1/": [
-"2026-12-27",
-"514b562eba3a5c7b3094"
+"2026-12-29",
+"c8981e653321584707c8"
 ],
 "esempi/a2/": [
-"2026-12-23",
-"4fa34e1b94d0f4b09b89"
+"2026-12-29",
+"d62cefa3f211cc25e2bb"
 ],
 "esempi/ascolto/": [
-"2026-12-27",
-"f2295f0693c5b4f1a9e0"
+"2026-12-29",
+"03e071410a8de4cc6030"
 ],
 "esempi/b2/": [
-"2026-12-23",
-"4f192905276d56a538ac"
-],
-"esempi/c1/": [
-"2026-12-27",
-"cda6e0f75d29767327dd"
-],
-"esempi/c2/": [
-"2026-12-27",
-"9972c7be9afee0c003eb"
-],
-"esempi/celi-1/": [
-"2026-12-23",
-"d6cfaa9bc71bbcb793e0"
+"2026-12-29",
+"4a5e02a7253aa5334127"
 ],
 "esempi/celi-2/": [
-"2026-12-27",
-"9ad9593f63768a68b64b"
-],
-"esempi/celi-3/": [
-"2026-12-23",
-"8c508866ecc9e28cd0ef"
+"2026-12-29",
+"5cb4ee058db758474f85"
 ],
 "esempi/celi/": [
-"2026-12-27",
-"3761e22cf1e945c33545"
+"2026-12-29",
+"933604e77ac8344a4f36"
 ],
 "esempi/certit/": [
-"2026-12-27",
-"f5def98b0261127d90a9"
-],
-"esempi/cils-a2/": [
-"2026-12-23",
-"3b2e0fc268b153163638"
+"2026-12-29",
+"e054cb9eac4e940e8d37"
 ],
 "esempi/cils-b1-standard/": [
-"2026-12-23",
-"8c6076b020e79b42cb82"
-],
-"esempi/cils-b2/": [
-"2026-12-23",
-"87b7b8d691b0d94e9572"
+"2026-12-29",
+"de2489a2ef8e3dc4405c"
 ],
 "esempi/cils/": [
-"2026-12-27",
-"8fc91a26566f7c4372f8"
+"2026-12-29",
+"b2143fd0b9eb5a4ffb14"
 ],
 "esempi/confronto/": [
-"2026-12-28",
-"2e96402c749325a3dabd"
-],
-"esempi/plida-a2/": [
-"2026-12-23",
-"133cde10702882cd08bd"
-],
-"esempi/plida-b2/": [
-"2026-12-23",
-"2df01aaaca90d101f6da"
+"2026-12-29",
+"e223fd3a6f5df595ab41"
 ],
 "esempi/plida/": [
-"2026-12-27",
-"c67296bc8ccc604be6fd"
+"2026-12-29",
+"7e8cef0985b88ffc0582"
 ],
 "esempi/prova-orale/": [
-"2026-12-27",
-"bb8f63125b2a8f6cbf10"
+"2026-12-29",
+"403e96897d153462352d"
 ],
 "esempi/prova-scritta/": [
-"2026-12-27",
-"dd664e9236c37c36364f"
+"2026-12-29",
+"47400ca792b581991a7a"
 ],
 "esempi/simulazione/": [
-"2026-12-27",
-"1becbfd4bc0d6ca88fff"
+"2026-12-29",
+"4fdfc86475382ab743d1"
 ],
 "esenzioni-e-domande/": [
-"2026-12-27",
-"7452519d6755fdde2b18"
+"2026-12-29",
+"76362210b2e90e40a449"
 ],
 "esonero-test-italiano/": [
-"2026-12-27",
-"43cc2ce68ce506702713"
-],
-"idoneita-alloggiativa/": [
-"2026-12-27",
-"31bd27abf6250d37fd2c"
+"2026-12-29",
+"2284cdd52fb17e58f22e"
 ],
 "iscrizione/": [
-"2026-12-28",
-"9627e1552e503d61bedf"
+"2026-12-29",
+"5bde4e96e462eaf8b207"
 ],
 "libro/": [
-"2026-12-27",
-"7f2a40a55019563cc31b"
-],
-"permesso-soggiorno-motivi-familiari/": [
-"2026-11-15",
-"a0b0af228596d11d4815"
+"2026-12-29",
+"f8bb80f899a53077815d"
 ],
 "pratica-cittadinanza/": [
-"2026-12-14",
-"351fb2e79115e4820f9a"
+"2026-12-29",
+"2787c6d33f02eb98d173"
 ],
 "privacy.html": [
-"2026-12-27",
-"ab918cc45c304784bced"
+"2026-12-29",
+"56c03676051df3b100fe"
 ],
 "prova-b1-online/": [
-"2026-12-14",
-"29925807c5c16d72ff99"
+"2026-12-29",
+"dd409e385b26d339bfb9"
 ],
 "reddito-minimo-cittadinanza/": [
-"2026-12-27",
-"8a1e147437bba1699245"
-],
-"reddito-ricongiungimento-familiare/": [
-"2026-12-27",
-"e85dbcb5cb07066f4799"
-],
-"ricongiungimento-familiare-documenti/": [
-"2026-11-15",
-"b642aade504c1616d44b"
-],
-"ricongiungimento-familiare/": [
-"2026-11-15",
-"eef287ec2a24bb5f3fb1"
+"2026-12-29",
+"36a3bc015d94470a307e"
 ],
 "risultati/": [
-"2026-12-27",
-"9e26246c19d39491a9fc"
+"2026-12-29",
+"526bc5cab08aa8d1dccc"
 ],
 "risultati/celi/": [
-"2026-12-26",
-"10a9282dd468ee9e5224"
+"2026-12-29",
+"6a7843ddd1c168df5254"
 ],
 "risultati/cert-it/": [
-"2026-12-26",
-"8a783e1efbd83e0db128"
+"2026-12-29",
+"41ffdbe7e6822bc8f16e"
 ],
 "risultati/cils/": [
-"2026-12-26",
-"d40761a0ff470f5dbf08"
+"2026-12-29",
+"d83c81b0ae2aab2ab00f"
 ],
 "risultati/plida/": [
-"2026-12-26",
-"5563d34efd662c4a607d"
+"2026-12-29",
+"2be9daff522293de7e39"
 ],
 "sedi/": [
-"2026-12-28",
-"d762d4cc8dc20c94649a"
+"2026-12-29",
+"062ee78e2202622f88f1"
 ],
 "test-italiano-a2/": [
-"2026-12-26",
-"82707cbc2adefad11744"
+"2026-12-29",
+"a313eb987e47d029d641"
 ]
 }
 }

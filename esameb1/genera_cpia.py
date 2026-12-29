@@ -62,10 +62,13 @@ def cit(c, x):
         prima.append(escape(x["nota"][0].upper() + x["nota"][1:]))
     etichetta = f'<strong>{" · ".join(prima)}</strong> · ' if prima else ""
     rivista = f' · la pagina dice: ultima revisione {GD(f["revisione"])}' if f.get("revisione") else ""
+    # 29/12/2026 (pacchetto finale, audit punto 3): la data di lettura sotto ogni frase solo se è diversa da quella del CPIA, che è
+    # scritta una volta, nella riga delle fonti in fondo alla sezione
+    letta = f' · letta il {GD(f["letta_il"])}' if f["letta_il"] != c["letto_il"] else ""
     return (f'<blockquote style="margin:10px 0;padding:10px 14px;border-left:4px solid var(--brand);background:var(--surface);border-radius:8px;min-width:0">'
             f'<p style="margin:0 0 6px;overflow-wrap:anywhere">«{escape(x["testo"])}»</p>'
             f'<footer class="small" style="overflow-wrap:anywhere">{etichetta}Dal sito del CPIA, {"" if f["nome"] == "pagina iniziale" else "pagina "}'
-            f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a> · letta il {GD(f["letta_il"])}{rivista}</footer></blockquote>')
+            f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["nome"])}</a>{letta}{rivista}</footer></blockquote>')
 
 
 def indirizzo(s):
@@ -110,7 +113,7 @@ def blocco_tema(G, c, chiave, titolo, icona, cosa):
     if voci:
         corpo = '<p>Il sito del CPIA scrive:</p>' + "".join(cit(c, x) for x in voci)
     else:
-        corpo = (f'<p>Nelle pagine del sito del CPIA che abbiamo letto il {GD(c["letto_il"])} non abbiamo trovato {cosa}. '
+        corpo = (f'<p>Nelle pagine del sito del CPIA elencate in fondo alla sezione non abbiamo trovato {cosa}. '
                  f'Non vuol dire che il servizio non c\'è: chiedi alla segreteria o guarda il <a href="{escape(c["sito"])}" rel="noopener">sito ufficiale</a>.</p>')
     return f'<h4 id="{c["slug"]}-{chiave.replace("_", "-")}">{G.ic(icona)}{titolo}</h4>{corpo}{extra_tema(G, c, chiave)}'
 
@@ -161,8 +164,7 @@ def blocco_cpia(G, c):
     return f"""<article class="cpia-blocco" id="{c["slug"]}">
 <h3>{G.ic("edificio")}{escape(c["nome"])}</h3>
 <p>Il {escape(c["nome"])} (nome ufficiale «{escape(c["nome_anagrafe"])}», codice {escape(c["codice"])}) ha la sede centrale in {escape(dove)}.
-Nell'anagrafe delle scuole del Ministero per l'anno scolastico {escape(a["anno_scolastico"])} ha {n} {"sede aperta" if n == 1 else "sedi aperte"} al pubblico{f" e {carc} {'sede' if carc == 1 else 'sedi'} in carcere" if carc else ""}.
-Sito del CPIA letto il {GD(c["letto_il"])}.</p>
+Nell'anagrafe delle scuole del Ministero per l'anno scolastico {escape(a["anno_scolastico"])} ha {n} {"sede aperta" if n == 1 else "sedi aperte"} al pubblico{f" e {carc} {'sede' if carc == 1 else 'sedi'} in carcere" if carc else ""}.</p>
 <div class="fatti">{schede}</div>
 <details><summary>{"La sede" if n == 1 else f"Le {n} sedi"} del {escape(c["nome"])}, con gli indirizzi{G.ic("giu")}</summary>
 <div class="tab-wrap ris-tab"><table class="conf"><thead><tr><th scope="col">Sede</th><th scope="col">Indirizzo</th><th scope="col">Tipo</th></tr></thead>
@@ -226,7 +228,7 @@ Per ora {len(ordinati)} CPIA su {a["n_cpia"]}: abbiamo cominciato da quelli più
 <ul>
 <li><strong>Nome, codice, sedi e indirizzi</strong> vengono dall'anagrafe delle scuole statali del Ministero. «Centro territoriale» è il nome che l'anagrafe dà alle sedi dove si fanno i corsi (spesso dentro un'altra scuola).
 L'anagrafe non scrive orari e telefoni delle sedi, e l'elenco può essere diverso da quello del sito del CPIA, perché le sedi dei corsi cambiano durante l'anno.</li>
-<li><strong>Le frasi tra virgolette</strong> sono copiate parola per parola dal sito del CPIA, con il link alla pagina e il giorno della lettura.</li>
+<li><strong>Le frasi tra virgolette</strong> sono copiate parola per parola dal sito del CPIA, con il link alla pagina; il giorno della lettura è nella riga delle fonti in fondo a ogni sezione.</li>
 <li><strong>Il test di italiano A2</strong> si prenota con una domanda alla Prefettura, non al CPIA: nella guida al <a href="../test-italiano-a2/">test di italiano A2</a> trovi come funziona e chi non deve farlo
 (<a href="../esonero-test-italiano/">esonero</a>); i requisiti della <a href="../carta-di-soggiorno/">carta di soggiorno</a> sono in un'altra guida.</li>
 <li><strong>«Cosa non abbiamo trovato»</strong>: abbiamo letto le pagine elencate in fondo a ogni sezione, non tutto il sito. La segreteria del CPIA ha la risposta.</li>
@@ -369,8 +371,7 @@ def controlli(G):
         e.append(f"{percorso}: «Non Disponibile» in pagina, oppure manca la fonte del Ministero o la data di lettura")
     if 'data-libro-proprio="si"' in main or "sponsored" in main:
         e.append(f"{percorso}: riquadro del libro o link sponsorizzato nella pagina dei CPIA (non previsti dal 14/12/2026)")
-    ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
-    for q in json.loads(ld.group(1))["mainEntity"]:
+    for q in G.faq_di(percorso):  # 29/12/2026: FAQPage tolto dal JSON-LD, le domande restano visibili
         if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
             e.append(f"{percorso}: domanda frequente non visibile: {q['name']}")
     if e:

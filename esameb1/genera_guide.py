@@ -188,7 +188,7 @@ Sono due strade diverse, con regole diverse: qui sotto quello che scrivono le fo
 {tab}
 <p>Gli esami A2 degli enti pensati per chi vive in Italia sono il CILS A2 integrazione in Italia, il CELI 1 i e il PLIDA A2 inItalia. Degli esami CELI per immigrati il CVCL scrive che,
 {_qf(G, "esempi_ufficiali", "celi_immigrati", "in particolare nella parte orale")}. Le prove d'esempio ufficiali, con PDF e audio:
-<a href="../esempi/cils-a2/">CILS A2</a> · <a href="../esempi/celi-1/">CELI 1</a> · <a href="../esempi/plida-a2/">PLIDA A2</a> · <a href="../esempi/a2/">tutti gli esempi A2</a>.
+<a href="../esempi/a2/#cils">CILS A2</a> · <a href="../esempi/a2/#celi">CELI 1</a> · <a href="../esempi/a2/#plida">PLIDA A2</a>.
 Quale strada ti conviene dipende dal tuo caso: se hai dubbi, chiedi alla Prefettura o a un patronato.</p>
 {fonti}
 </section>"""
@@ -365,7 +365,7 @@ Il permesso vale 10 anni (5 per i minorenni) e alla scadenza si rinnova con nuov
 <div class="fatti">
 {_scheda(G, "orologio", "Almeno 5 anni con un permesso valido", "Il Portale Immigrazione precisa: un permesso per un motivo che si può rinnovare senza limiti (famiglia, lavoro subordinato a tempo indeterminato, lavoro autonomo, asilo, motivi religiosi, apolidia). Le assenze dall'Italia non interrompono i 5 anni se sono inferiori a 6 mesi consecutivi e in tutto non più di 10 mesi, salvo gravi motivi documentati.", "tu9", "portale_imm")}
 {_scheda(G, "euro", "Reddito almeno pari all'assegno sociale", f"Nel {anno} l'assegno sociale è {G.euro_c(annuo)} l'anno. Se chiedi il permesso anche per i familiari vale la regola del ricongiungimento: + {G.euro_c(meta)} per ognuno. <a href=\"../reddito-minimo-cittadinanza/#carta-di-soggiorno\">Calcolatore e dettagli</a>.", "tu9")}
-{_scheda(G, "edificio", "Un alloggio idoneo", "Un alloggio nei parametri della legge regionale per l'edilizia residenziale pubblica, oppure con l'idoneità igienico-sanitaria accertata dall'ASL. Il Portale Immigrazione chiede la fotocopia del certificato di idoneità alloggiativa nelle domande con i figli minori. Ai titolari di protezione internazionale la documentazione sull'alloggio non è richiesta. Nel testo dell'art. 9 l'alloggio è scritto insieme al reddito per i familiari: se chiedi il permesso solo per te, chiedi alla Questura se vuole questo documento. <a href=\"../idoneita-alloggiativa/\">Idoneità alloggiativa: come si chiede al Comune</a>.", "tu9", "portale_imm")}
+{_scheda(G, "edificio", "Un alloggio idoneo", "Un alloggio nei parametri della legge regionale per l'edilizia residenziale pubblica, oppure con l'idoneità igienico-sanitaria accertata dall'ASL. Il Portale Immigrazione chiede la fotocopia del certificato di idoneità alloggiativa nelle domande con i figli minori. Ai titolari di protezione internazionale la documentazione sull'alloggio non è richiesta. Nel testo dell'art. 9 l'alloggio è scritto insieme al reddito per i familiari: se chiedi il permesso solo per te, chiedi alla Questura se vuole questo documento.", "tu9", "portale_imm")}
 {_scheda(G, "voce", "Il test di italiano A2", "Il rilascio dipende dal superamento di un test di italiano, salvo esonero (per esempio con un certificato A2 o B1 di un ente riconosciuto). <a href=\"../test-italiano-a2/\">Come funziona il test A2</a>.", "tu9")}
 </div>
 <p><strong>Chi non può chiederlo</strong> (art. 9, comma 3), tra gli altri: chi è in Italia per studio o formazione professionale, per protezione temporanea o cure mediche, chi aspetta la decisione sulla protezione internazionale,
@@ -374,7 +374,7 @@ chi ha un permesso di breve durata. Non si rilascia a chi è pericoloso per l'or
 <h3 id="reddito">Reddito minimo {anno}</h3>
 {tab}
 <p class="small">Importi annui: assegno sociale {anno} ({escape(A["fonte"].split("«")[0].strip().rstrip(","))}) più la metà per ogni familiare. L'art. 9 rinvia ai parametri del ricongiungimento (art. 29, comma 3, lettera b),
-che per due o più figli sotto i 14 anni chiede «in ogni caso» un reddito non inferiore al doppio dell'assegno sociale ({G.euro_c(annuo * 2)}): come si applica al tuo caso lo conferma la Questura. <a href="../reddito-ricongiungimento-familiare/">Tabella del ricongiungimento</a>.</p>
+che per due o più figli sotto i 14 anni chiede «in ogni caso» un reddito non inferiore al doppio dell'assegno sociale ({G.euro_c(annuo * 2)}): come si applica al tuo caso lo conferma la Questura.</p>
 </section>
 <section>
 <h2 id="documenti">{G.ic("doc")}Documenti da allegare</h2>
@@ -1434,11 +1434,13 @@ def genera(G):
     pagina_carta(G)
     pagina_matrimonio(G)
     pagina_pratica(G)
-    pagina_ricongiungimento_guida(G)
-    pagina_ricongiungimento_documenti(G)
-    pagina_motivi_familiari(G)
-    pagina_idoneita(G)
-    return list(PAGINE)
+    # 29/12/2026 (pacchetto finale, audit punto 2): ricongiungimento, documenti, motivi familiari e idoneità alloggiativa sono fuori dal tema
+    # dell'esame e senza visite da Google dall'1/11: non si generano più, rinvio 301 a /carta-di-soggiorno/ (dati/struttura.json).
+    for p, f in (("ricongiungimento-familiare/", pagina_ricongiungimento_guida), ("ricongiungimento-familiare-documenti/", pagina_ricongiungimento_documenti),
+                 ("permesso-soggiorno-motivi-familiari/", pagina_motivi_familiari), ("idoneita-alloggiativa/", pagina_idoneita)):
+        if p not in G.RINVII:
+            f(G)
+    return [p for p in PAGINE if p not in G.RINVII]
 
 
 def controlli(G):
@@ -1447,6 +1449,8 @@ def controlli(G):
     citazioni = _cit() + " " + " ".join(c["testo"] for c in G.CITT["citazioni"])
     errori = []
     for p, cifre in CIFRE.items():
+        if p in G.RINVII:  # 29/12/2026: pagina tolta con un 301
+            continue
         h = (G.SITO / p / "index.html").read_text(encoding="utf-8")
         main = h[h.find("<main"):h.find("</main>")]
         for in_pagina, in_fonte in cifre:
@@ -1454,13 +1458,14 @@ def controlli(G):
                 errori.append(f"{p}: «{in_pagina}» non è più nella pagina")
             if in_fonte not in citazioni:
                 errori.append(f"{p}: «{in_fonte}» non è nelle frasi citate (fonte cambiata?)")
-        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
-        for q in json.loads(ld.group(1))["mainEntity"]:
+        for q in G.faq_di(p):  # 29/12/2026: FAQPage tolto dal JSON-LD, le domande restano visibili
             if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
                 errori.append(f"{p}: domanda frequente non visibile: {q['name']}")
     # tre pagine del 14/11/2026: ogni testo tra «» è una frase citata (o un pezzo di frase citata) oppure il titolo di una fonte
     da_fonti = (_cit() + " " + " ".join(f["nome"] for f in GUIDE["fonti"].values())).lower()
     for p in RICERCHE:
+        if p in G.RINVII:  # 29/12/2026: pagina tolta con un 301
+            continue
         h = (G.SITO / p / "index.html").read_text(encoding="utf-8")
         main = unescape(re.sub(r"<[^>]+>", "", h[h.find("<main"):h.find("</main>")]))
         for frase in re.findall(r"«([^»]+)»", main):
@@ -1469,6 +1474,8 @@ def controlli(G):
     parole = json.loads((G.DATI / "parole_ricongiungimento.json").read_text(encoding="utf-8"))["parole"]
     parole = {**parole, **json.loads((G.DATI / "parole_idoneita.json").read_text(encoding="utf-8"))["parole"]}  # /idoneita-alloggiativa/
     for p, ricerche in RICERCHE.items():
+        if p in G.RINVII:
+            continue
         for r in ricerche:
             if not parole.get(r):
                 errori.append(f"{p}: la ricerca «{r}» di una domanda frequente non è misurata (dati/parole_ricongiungimento.json, dati/parole_idoneita.json)")

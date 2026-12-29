@@ -29,7 +29,7 @@
    "regola": "indice_b1",
    "visite_base": 76,
    "chatgpt_base": 49,
-   "titolo": "Test lingua italiana B1 per cittadinanza online: prove gratis",
+   "titolo": "Esempi d&#x27;esame B1 cittadinanza: prove ufficiali, PDF e audio",
    "h1": "Esempi d'esame B1 per la cittadinanza: le prove ufficiali gratis, PDF e audio",
    "description": "Test di italiano B1 per la cittadinanza online: prove ufficiali gratuite (CILS, CELI 2 i, PLIDA, CERT.IT) con PDF, audio e soluzioni. Durata e punteggio.",
    "nel_verdetto": true
@@ -63,98 +63,6 @@
    "h1": "CERT.IT B1: l&#x27;esempio d&#x27;esame ufficiale e com&#x27;è fatto l&#x27;esame",
    "description": "CERT.IT B1: esempio d&#x27;esame ufficiale gratis (MP3, ZIP), prove, durata, punteggio per superare e cosa fare se non superi.",
    "nel_verdetto": true
-  },
-  "esempi/a1/": {
-   "regola": "file",
-   "nome": "A1",
-   "gruppi": [
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "cils_a1"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "cils_a1i"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "celi_a1"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "celi_a1i"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "plida_a1"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "certit_a1"
-    }
-   ],
-   "visite_base": 1,
-   "chatgpt_base": 1,
-   "titolo": "Esame italiano A1: prove d&#x27;esempio ufficiali, PDF e audio",
-   "h1": "Esame di italiano A1: le prove d&#x27;esempio ufficiali, con PDF e audio",
-   "description": "Esame di italiano A1: le prove d&#x27;esempio ufficiali di CILS (16 file PDF e MP3), PLIDA Juniores, CELI Impatto e CERT.IT, con audio e soluzioni.",
-   "nel_verdetto": false
-  },
-  "esempi/c1/": {
-   "regola": "file",
-   "nome": "C1",
-   "gruppi": [
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "cils_c1"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "celi_c1"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "plida_c1"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "certit_c1"
-    }
-   ],
-   "visite_base": 0,
-   "chatgpt_base": 0,
-   "titolo": "Esame italiano C1: prove d&#x27;esempio ufficiali, PDF e audio",
-   "h1": "Esame di italiano C1: le prove d&#x27;esempio ufficiali, con PDF e audio",
-   "description": "Esame di italiano C1: le prove d&#x27;esempio ufficiali di CILS TRE-C1 (10 file PDF e MP3), PLIDA C1 (5 file), CELI 4 e CERT.IT C1, con audio e soluzioni.",
-   "nel_verdetto": false
-  },
-  "esempi/c2/": {
-   "regola": "file",
-   "nome": "C2",
-   "gruppi": [
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "cils_c2"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "celi_c2"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "plida_c2"
-    },
-    {
-     "dati": "esempi_livelli",
-     "gruppo": "certit_c2"
-    }
-   ],
-   "visite_base": 0,
-   "chatgpt_base": 0,
-   "titolo": "Esame italiano C2: prove d&#x27;esempio ufficiali, PDF e audio",
-   "h1": "Esame di italiano C2: le prove d&#x27;esempio ufficiali, con PDF e audio",
-   "description": "Esame di italiano C2: le prove d&#x27;esempio ufficiali di CILS QUATTRO-C2 (10 file PDF e MP3), PLIDA C2, CELI 5 e CERT.IT C2, con audio e soluzioni.",
-   "nel_verdetto": false
   },
   "esempi/cils-b1-standard/": {
    "regola": "file",
@@ -226,116 +134,6 @@
    "description": "Test di italiano A2: le prove d&#x27;esempio ufficiali di CILS (14 file PDF e MP3), CELI, PLIDA e CERT.IT, con ascolto e orale, e i punti per superare.",
    "nel_verdetto": false,
    "ex_controllo": true
-  },
-  "esempi/cils-b2/": {
-   "regola": "file",
-   "nome": "CILS B2",
-   "gruppi": [
-    {
-     "dati": "esempi_ufficiali",
-     "gruppo": "cils_b2"
-    }
-   ],
-   "visite_base": 0,
-   "chatgpt_base": 0,
-   "titolo": "CILS B2 prove d&#x27;esame: PDF, audio e soluzioni ufficiali | EsameB1",
-   "h1": "CILS B2 (DUE-B2): l&#x27;esempio d&#x27;esame ufficiale, PDF, audio e soluzioni",
-   "description": "CILS DUE-B2: l&#x27;esempio d&#x27;esame ufficiale gratis, 9 file (8 PDF e 1 MP3) con audio, soluzioni e criteri. Tempi delle prove e punti per superare.",
-   "nel_verdetto": false,
-   "nata_il": "2026-12-05"
-  },
-  "esempi/celi-3/": {
-   "regola": "file",
-   "nome": "CELI 3 (B2)",
-   "gruppi": [
-    {
-     "dati": "esempi_ufficiali",
-     "gruppo": "celi_3"
-    }
-   ],
-   "visite_base": 0,
-   "chatgpt_base": 0,
-   "titolo": "CELI 3 (B2) prove d&#x27;esame: gli esempi ufficiali del CVCL",
-   "h1": "CELI 3 (B2): gli esempi d&#x27;esame ufficiali e i documenti del CVCL",
-   "description": "CELI 3 (B2): cosa pubblica il CVCL di Perugia, 2 esempi d&#x27;esame in zip e 7 documenti PDF, dove si scaricano, come si supera l&#x27;esame, a cosa serve.",
-   "nel_verdetto": false,
-   "nata_il": "2026-12-05"
-  },
-  "esempi/plida-b2/": {
-   "regola": "file",
-   "nome": "PLIDA B2",
-   "gruppi": [
-    {
-     "dati": "esempi_ufficiali",
-     "gruppo": "plida_b2"
-    }
-   ],
-   "visite_base": 0,
-   "chatgpt_base": 0,
-   "titolo": "PLIDA B2 prova d&#x27;esempio: PDF, audio e criteri ufficiali",
-   "h1": "PLIDA B2: la prova d&#x27;esempio ufficiale, PDF, audio e criteri di valutazione",
-   "description": "PLIDA B2: la prova d&#x27;esempio ufficiale gratis della Dante Alighieri, 6 file (2 ZIP e 4 PDF) con audio e criteri. Durata delle prove e punti per superare.",
-   "nel_verdetto": false,
-   "nata_il": "2026-12-05"
-  },
-  "esempi/cils-a2/": {
-   "regola": "file",
-   "nome": "CILS A2",
-   "gruppi": [
-    {
-     "dati": "esempi_ufficiali",
-     "gruppo": "cils_a2i"
-    },
-    {
-     "dati": "esempi_ufficiali",
-     "gruppo": "cils_a2"
-    }
-   ],
-   "visite_base": 0,
-   "chatgpt_base": 0,
-   "titolo": "CILS A2 prove d&#x27;esame: PDF, audio e soluzioni ufficiali | EsameB1",
-   "h1": "CILS A2: gli esempi d&#x27;esame ufficiali, PDF e audio (integrazione in Italia e standard)",
-   "description": "CILS A2: i due esempi d&#x27;esame ufficiali gratis, A2 integrazione in Italia (7 file) e A2 standard (9 file), con audio. Tempi e punti per superare.",
-   "nel_verdetto": false,
-   "nata_il": "2026-12-05"
-  },
-  "esempi/celi-1/": {
-   "regola": "file",
-   "nome": "CELI 1 (A2)",
-   "gruppi": [
-    {
-     "dati": "esempi_ufficiali",
-     "gruppo": "celi_1i"
-    },
-    {
-     "dati": "esempi_ufficiali",
-     "gruppo": "celi_1"
-    }
-   ],
-   "visite_base": 0,
-   "chatgpt_base": 0,
-   "titolo": "CELI 1 (A2) prove d&#x27;esame: gli esempi ufficiali del CVCL",
-   "h1": "CELI 1 e CELI 1 i (A2): gli esempi d&#x27;esame ufficiali e i documenti del CVCL",
-   "description": "CELI 1 e CELI 1 i (A2): cosa pubblica il CVCL di Perugia, 2 esempi d&#x27;esame in zip per esame più i documenti PDF. Struttura, durata e risultato.",
-   "nel_verdetto": false,
-   "nata_il": "2026-12-05"
-  },
-  "esempi/plida-a2/": {
-   "regola": "file",
-   "nome": "PLIDA A2",
-   "gruppi": [
-    {
-     "dati": "esempi_ufficiali",
-     "gruppo": "plida_a2"
-    }
-   ],
-   "visite_base": 0,
-   "chatgpt_base": 0,
-   "titolo": "PLIDA A2 prova d&#x27;esempio: PDF, audio e criteri ufficiali",
-   "h1": "PLIDA A2: la prova d&#x27;esempio ufficiale, PDF, audio e criteri di valutazione",
-   "description": "PLIDA A2: la prova d&#x27;esempio ufficiale gratis della Dante Alighieri, 6 file (2 ZIP e 4 PDF) con audio e criteri. Durata delle prove e punti per superare.",
-   "nel_verdetto": false,
-   "nata_il": "2026-12-05"
   }
  },
  "controllo": {},
@@ -387,5 +185,6 @@
    }
   },
   "limiti": "5 giorni invece di 4 settimane; il formato risulta costruito il 27/11/2026 ma «pubblicato_il» non è mai stato scritto; controllo di 3 pagine non tirate a sorte. Rapporto 0,91: nessun effetto misurabile del formato in questi 5 giorni (soglia del sì 1,5; soglia dello stop 0,7)."
- }
+ },
+ "_nota_29_12": "29/12/2026 (pacchetto finale): tolte da «pagine» le 9 pagine d'esempio non B1 rinviate con 301 (dati/struttura.json): esempi/a1/, esempi/c1/, esempi/c2/, esempi/cils-b2/, esempi/celi-3/, esempi/plida-b2/, esempi/cils-a2/, esempi/celi-1/, esempi/plida-a2/. Titolo di /esempi/ cambiato (audit punto 8: non prometteva più un test online che la pagina non ha)."
 }

@@ -107,8 +107,7 @@ def tabella_file(G, *gruppi):
                 f'{NOTA_CELI}</span></div>')
     n = sum(len(D["gruppi"][x]["file"]) for x in diretti)
     siti = list(dict.fromkeys(G.host(f["url"]) for x in diretti for f in D["gruppi"][x]["file"]))
-    return (testa + f'<div class="fonte">{G.ic("ok")}<span>Link controllati il {V(G)}: i {n} file con link diretto si aprono sul sito '
-            f'{escape(" e ".join(siti))} (stato 200), con il formato e la dimensione indicati.</span></div>')
+    return (testa + f'<div class="fonte">{G.ic("doc")}<span>File sul sito {escape(" e ".join(siti))} · link controllati il {V(G)}</span></div>')
 
 
 # 23/12/2026 (somiglianza tra le pagine di /esempi/): al posto dei tre consigli uguali in tutte le pagine d'esempio, una frase con il link
@@ -611,7 +610,10 @@ def genera(G, prossime):
     PAGINE.clear()
     C = contenuti(G)
     for slug in SLUG:
-        pagina(G, slug, C[slug], prossime)
+        # 29/12/2026 (pacchetto finale, audit punto 5): le 6 pagine «ente × livello» non B1 sono unite con un 301 in /esempi/a2/ e
+        # /esempi/b2/ (dati/struttura.json, «rinvii»); il codice resta per riaprirle.
+        if f"esempi/{slug}/" not in G.RINVII:
+            pagina(G, slug, C[slug], prossime)
     return list(PAGINE)
 
 
@@ -631,8 +633,7 @@ def controlli(G):
         for frase in re.findall(r"«([^»]+)»", testo):
             if frase.lower() not in da_fonti:
                 errori.append(f"{p}: il testo tra virgolette «{frase}» non è tra le frasi citate")
-        ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', h, re.S)
-        for q in json.loads(ld.group(1))["mainEntity"]:
+        for q in G.faq_di(p):  # 29/12/2026: FAQPage tolto dal JSON-LD, le domande restano visibili
             if escape(q["name"]) not in main or escape(q["acceptedAnswer"]["text"]) not in main:
                 errori.append(f"{p}: domanda frequente non visibile: {q['name']}")
         libro = re.findall(r'<a [^>]*data-libro-proprio="si"[^>]*>', main)
@@ -647,10 +648,10 @@ def controlli(G):
                 errori.append(f"{p}: link vietato (file non aperto): {u}")
             if re.search(r"\.(pdf|mp3|zip)$", u, re.I) and G.host(u) not in host_enti:
                 errori.append(f"{p}: link a un file fuori dai siti degli enti: {u}")
-        if f'controllato il {V(G)}' not in main:
+        if not re.search(r"controllat[oaie] il " + re.escape(V(G)), main):  # 29/12/2026: la data una volta sola, in qualunque forma
             errori.append(f"{p}: manca la data di controllo")
     tutte = " ".join((G.SITO / p / "index.html").read_text(encoding="utf-8") for p in PAGINE)
-    for g in D["gruppi"].values():
+    for g in (D["gruppi"].values() if PAGINE else ()):  # 29/12/2026: con le 6 pagine tolte (301) i dati restano, senza pagina
         for f in g["file"]:
             if f.get("url") and escape(f["url"]) not in tutte:
                 errori.append(f"file di dati/esempi_ufficiali.json non usato in nessuna pagina: {f['url']}")

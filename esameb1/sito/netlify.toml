@@ -102,6 +102,42 @@
   force = true
 
 [[redirects]]
+  from = "https://esameb1.netlify.app/ricongiungimento-familiare-documenti/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ricongiungimento-familiare-documenti"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/permesso-soggiorno-motivi-familiari/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/permesso-soggiorno-motivi-familiari"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/reddito-ricongiungimento-familiare/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/reddito-ricongiungimento-familiare"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://esameb1.netlify.app/ro/rezidenta-italia-cetateni-ue/*"
   to = "https://esameb1.eu/cittadinanza/"
   status = 301
@@ -110,6 +146,18 @@
 [[redirects]]
   from = "https://esameb1.netlify.app/ro/rezidenta-italia-cetateni-ue"
   to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/en/family-reunification-income/*"
+  to = "https://esameb1.eu/en/carta-di-soggiorno-requirements/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/en/family-reunification-income"
+  to = "https://esameb1.eu/en/carta-di-soggiorno-requirements/"
   status = 301
   force = true
 
@@ -146,6 +194,18 @@
 [[redirects]]
   from = "https://esameb1.netlify.app/cittadinanza/reggio-emilia"
   to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ricongiungimento-familiare/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/ricongiungimento-familiare"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
   status = 301
   force = true
 
@@ -246,6 +306,18 @@
   force = true
 
 [[redirects]]
+  from = "https://esameb1.netlify.app/idoneita-alloggiativa/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/idoneita-alloggiativa"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://esameb1.netlify.app/ro/carta-di-soggiorno/*"
   to = "https://esameb1.eu/carta-di-soggiorno/"
   status = 301
@@ -283,13 +355,13 @@
 
 [[redirects]]
   from = "https://esameb1.netlify.app/uk/vozziednannia-simi/*"
-  to = "https://esameb1.eu/reddito-ricongiungimento-familiare/"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://esameb1.netlify.app/uk/vozziednannia-simi"
-  to = "https://esameb1.eu/reddito-ricongiungimento-familiare/"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
   status = 301
   force = true
 
@@ -798,6 +870,30 @@
   force = true
 
 [[redirects]]
+  from = "https://esameb1.netlify.app/esempi/plida-a2/*"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/plida-a2"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/plida-b2/*"
+  to = "https://esameb1.eu/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/plida-b2"
+  to = "https://esameb1.eu/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://esameb1.netlify.app/citta/avellino/*"
   to = "https://esameb1.eu/sedi/"
   status = 301
@@ -890,6 +986,30 @@
 [[redirects]]
   from = "https://esameb1.netlify.app/cpia/brescia-1"
   to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/cils-a2/*"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/cils-a2"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/cils-b2/*"
+  to = "https://esameb1.eu/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/cils-b2"
+  to = "https://esameb1.eu/esempi/b2/"
   status = 301
   force = true
 
@@ -1166,6 +1286,30 @@
 [[redirects]]
   from = "https://esameb1.netlify.app/cpia/torino-2"
   to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/celi-1/*"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/celi-1"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/celi-3/*"
+  to = "https://esameb1.eu/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/celi-3"
+  to = "https://esameb1.eu/esempi/b2/"
   status = 301
   force = true
 
@@ -1578,6 +1722,42 @@
   force = true
 
 [[redirects]]
+  from = "https://esameb1.netlify.app/esempi/a1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/a1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/c1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/c1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/c2/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://esameb1.netlify.app/esempi/c2"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://esameb1.netlify.app/ro/*"
   to = "https://esameb1.eu/"
   status = 301
@@ -1698,6 +1878,42 @@
   force = true
 
 [[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ricongiungimento-familiare-documenti/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ricongiungimento-familiare-documenti"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/permesso-soggiorno-motivi-familiari/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/permesso-soggiorno-motivi-familiari"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/reddito-ricongiungimento-familiare/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/reddito-ricongiungimento-familiare"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/rezidenta-italia-cetateni-ue/*"
   to = "https://esameb1.eu/cittadinanza/"
   status = 301
@@ -1706,6 +1922,18 @@
 [[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/rezidenta-italia-cetateni-ue"
   to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/en/family-reunification-income/*"
+  to = "https://esameb1.eu/en/carta-di-soggiorno-requirements/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/en/family-reunification-income"
+  to = "https://esameb1.eu/en/carta-di-soggiorno-requirements/"
   status = 301
   force = true
 
@@ -1742,6 +1970,18 @@
 [[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cittadinanza/reggio-emilia"
   to = "https://esameb1.eu/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ricongiungimento-familiare/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ricongiungimento-familiare"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
   status = 301
   force = true
 
@@ -1842,6 +2082,18 @@
   force = true
 
 [[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/idoneita-alloggiativa/*"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/idoneita-alloggiativa"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/carta-di-soggiorno/*"
   to = "https://esameb1.eu/carta-di-soggiorno/"
   status = 301
@@ -1879,13 +2131,13 @@
 
 [[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/vozziednannia-simi/*"
-  to = "https://esameb1.eu/reddito-ricongiungimento-familiare/"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
   status = 301
   force = true
 
 [[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/uk/vozziednannia-simi"
-  to = "https://esameb1.eu/reddito-ricongiungimento-familiare/"
+  to = "https://esameb1.eu/carta-di-soggiorno/"
   status = 301
   force = true
 
@@ -2394,6 +2646,30 @@
   force = true
 
 [[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/plida-a2/*"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/plida-a2"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/plida-b2/*"
+  to = "https://esameb1.eu/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/plida-b2"
+  to = "https://esameb1.eu/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/citta/avellino/*"
   to = "https://esameb1.eu/sedi/"
   status = 301
@@ -2486,6 +2762,30 @@
 [[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/brescia-1"
   to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/cils-a2/*"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/cils-a2"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/cils-b2/*"
+  to = "https://esameb1.eu/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/cils-b2"
+  to = "https://esameb1.eu/esempi/b2/"
   status = 301
   force = true
 
@@ -2762,6 +3062,30 @@
 [[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/cpia/torino-2"
   to = "https://esameb1.eu/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/celi-1/*"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/celi-1"
+  to = "https://esameb1.eu/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/celi-3/*"
+  to = "https://esameb1.eu/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/celi-3"
+  to = "https://esameb1.eu/esempi/b2/"
   status = 301
   force = true
 
@@ -3174,6 +3498,42 @@
   force = true
 
 [[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/a1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/a1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/c1/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/c1"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/c2/*"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/esempi/c2"
+  to = "https://esameb1.eu/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://ccr-b7fd6b9e-n096cr--esameb1.netlify.app/ro/*"
   to = "https://esameb1.eu/"
   status = 301
@@ -3314,6 +3674,42 @@
 # «/uk/vartist-ispytu-b1/*» mandava tutto alla home. verifica.py simula l'ordine.
 # Netlify non documenta i rinvii verso un'ancora (#): si rinvia alla pagina, che ha in cima l'indice per arrivare alla sezione.
 [[redirects]]
+  from = "/ricongiungimento-familiare-documenti/*"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ricongiungimento-familiare-documenti"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/permesso-soggiorno-motivi-familiari/*"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/permesso-soggiorno-motivi-familiari"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reddito-ricongiungimento-familiare/*"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reddito-ricongiungimento-familiare"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/ro/rezidenta-italia-cetateni-ue/*"
   to = "/cittadinanza/"
   status = 301
@@ -3322,6 +3718,18 @@
 [[redirects]]
   from = "/ro/rezidenta-italia-cetateni-ue"
   to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/family-reunification-income/*"
+  to = "/en/carta-di-soggiorno-requirements/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/family-reunification-income"
+  to = "/en/carta-di-soggiorno-requirements/"
   status = 301
   force = true
 
@@ -3358,6 +3766,18 @@
 [[redirects]]
   from = "/cittadinanza/reggio-emilia"
   to = "/cittadinanza/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ricongiungimento-familiare/*"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ricongiungimento-familiare"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
@@ -3458,6 +3878,18 @@
   force = true
 
 [[redirects]]
+  from = "/idoneita-alloggiativa/*"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/idoneita-alloggiativa"
+  to = "/carta-di-soggiorno/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/ro/carta-di-soggiorno/*"
   to = "/carta-di-soggiorno/"
   status = 301
@@ -3495,13 +3927,13 @@
 
 [[redirects]]
   from = "/uk/vozziednannia-simi/*"
-  to = "/reddito-ricongiungimento-familiare/"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/uk/vozziednannia-simi"
-  to = "/reddito-ricongiungimento-familiare/"
+  to = "/carta-di-soggiorno/"
   status = 301
   force = true
 
@@ -4010,6 +4442,30 @@
   force = true
 
 [[redirects]]
+  from = "/esempi/plida-a2/*"
+  to = "/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/plida-a2"
+  to = "/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/plida-b2/*"
+  to = "/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/plida-b2"
+  to = "/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/citta/avellino/*"
   to = "/sedi/"
   status = 301
@@ -4102,6 +4558,30 @@
 [[redirects]]
   from = "/cpia/brescia-1"
   to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/cils-a2/*"
+  to = "/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/cils-a2"
+  to = "/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/cils-b2/*"
+  to = "/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/cils-b2"
+  to = "/esempi/b2/"
   status = 301
   force = true
 
@@ -4378,6 +4858,30 @@
 [[redirects]]
   from = "/cpia/torino-2"
   to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/celi-1/*"
+  to = "/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/celi-1"
+  to = "/esempi/a2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/celi-3/*"
+  to = "/esempi/b2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/celi-3"
+  to = "/esempi/b2/"
   status = 301
   force = true
 
@@ -4786,6 +5290,42 @@
 [[redirects]]
   from = "/cpia/parma"
   to = "/cpia/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/a1/*"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/a1"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/c1/*"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/c1"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/c2/*"
+  to = "/esempi/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/esempi/c2"
+  to = "/esempi/"
   status = 301
   force = true
 
