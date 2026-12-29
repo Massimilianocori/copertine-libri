@@ -1,0 +1,556 @@
+TRACCE AUDIO DEL LIBRO "TEST ITALIANO A2 PERMESSO DI SOGGIORNO" (40 tracce)
+Pagina da creare: https://esameb1.eu/audio-a2 (il codice QR stampato nel libro porta qui: l'indirizzo non deve cambiare mai).
+Regole per la voce: italiano standard, velocità lenta (circa 110-120 parole al minuto), pausa di mezzo secondo tra le battute e di 2 secondi tra un messaggio e l'altro.
+I nomi prima dei due punti (Donna, Impiegato, Persona 1...) NON si leggono; "Annuncio 1", "Messaggio 1", "Persona 1", "Notizia 1" invece SI leggono.
+Nei dialoghi servono due voci diverse, con il sesso indicato. Ogni file contiene il testo una volta sola.
+
+
+################ SIMULAZIONE 1. Il Comune e la famiglia
+
+=== Traccia 01 (file: a2-traccia-01.mp3) - All'ufficio anagrafe
+Voci: Impiegata F, Uomo M
+Impiegata: Buongiorno, prego. Che cosa Le serve?
+Uomo: Buongiorno. Ho cambiato casa due settimane fa. Prima abitavo in via Verdi, adesso abito in via Manzoni 12. Devo dirlo al Comune, vero?
+Impiegata: Sì, deve fare il cambio di indirizzo. Ha un documento?
+Uomo: Certo, ecco il permesso di soggiorno e il passaporto.
+Impiegata: Bene. La casa è Sua o è in affitto?
+Uomo: È in affitto. Ho portato una copia del contratto.
+Impiegata: Perfetto. Vive da solo?
+Uomo: No, con mia moglie e mia figlia di sei anni.
+Impiegata: Allora deve scrivere anche i loro nomi. Ecco il modulo. Lo può compilare qui, a quel tavolo.
+Uomo: Va bene. Quanto costa?
+Impiegata: Niente, è gratis. Nei prossimi giorni un vigile viene a casa Sua per un controllo.
+Uomo: Lavoro tutto il giorno, torno alle sei di sera.
+Impiegata: Non c'è problema: lo scriva sul modulo.
+
+=== Traccia 02 (file: a2-traccia-02.mp3) - Un messaggio dalla scuola
+Voci: F (Paola)
+Buongiorno, signora Kaur. Sono Paola, della segreteria della scuola elementare Rodari. La chiamo per Suo figlio Arjun.
+Giovedì prossimo la classe di Arjun va in gita allo zoo. I bambini partono dalla scuola alle otto e mezza e tornano alle quattro del pomeriggio. Viaggiano in pullman con due maestre.
+Suo figlio deve portare il pranzo da casa, una bottiglia d'acqua e una giacca, perché fa ancora freddo. Non deve portare soldi e neanche il telefono.
+La gita costa quindici euro. Può pagare con il telefono o con il computer, ma non in contanti.
+C'è un problema: non abbiamo ancora il foglio con la Sua firma. Senza firma Arjun non può partire. Per favore, porti il foglio in segreteria entro martedì. Siamo aperti tutte le mattine dalle otto alle dieci.
+Se ha domande, può telefonare a scuola e chiedere di me. Grazie e buona giornata.
+
+
+################ SIMULAZIONE 2. La salute
+
+=== Traccia 03 (file: a2-traccia-03.mp3) - Dal medico di famiglia
+Voci: Dottore M, Donna F
+Dottore: Buongiorno, signora Popescu. Che cosa succede?
+Donna: Buongiorno, dottore. Da tre giorni ho mal di gola e la notte ho la tosse.
+Dottore: Ha anche la febbre?
+Donna: Ieri sera avevo trentotto. Stamattina no.
+Dottore: Vediamo. Apra la bocca, per favore. Sì, la gola è rossa. Prende già qualche medicina?
+Donna: No, bevo solo tè con il miele.
+Dottore: Va bene. Le do uno sciroppo per la tosse. Lo prenda due volte al giorno, la mattina e la sera, dopo i pasti.
+Donna: Per quanti giorni?
+Dottore: Per cinque giorni. E deve riposare. Che lavoro fa?
+Donna: Lavoro in un ristorante, in cucina.
+Dottore: Allora resti a casa fino a venerdì. Le faccio il certificato per il lavoro.
+Donna: Grazie. Devo tornare da Lei?
+Dottore: Solo se la febbre torna. In questo caso mi telefoni.
+
+=== Traccia 04 (file: a2-traccia-04.mp3) - La voce automatica dell'ospedale
+Voci: F, voce automatica
+Benvenuti al centro prenotazioni dell'ospedale San Carlo. Il servizio è attivo dal lunedì al venerdì, dalle otto alle diciotto, e il sabato dalle otto alle tredici.
+Prima di parlare con l'operatore preparate la ricetta del medico, la tessera sanitaria e una penna per scrivere.
+Per prenotare una visita o un esame, premete uno. Per spostare o cancellare un appuntamento, premete due. Per sapere quanto costa una visita, premete tre.
+Attenzione: se non potete venire, dovete cancellare l'appuntamento almeno due giorni prima. Se non lo fate, dovete pagare la visita.
+Il giorno della visita arrivate quindici minuti prima. Per gli esami del sangue non serve l'appuntamento: potete venire dal lunedì al sabato, dalle sette alle nove e mezza. Non dovete mangiare niente prima dell'esame. Potete bere solo acqua.
+Il risultato degli esami è pronto dopo tre giorni. Lo potete leggere anche sul nostro sito.
+Restate in linea. Un operatore risponde appena possibile.
+
+
+################ SIMULAZIONE 3. Il lavoro
+
+=== Traccia 05 (file: a2-traccia-05.mp3) - Un colloquio di lavoro
+Voci: Direttrice F, Ragazzo M
+Direttrice: Buongiorno, si sieda. Lei è Tariq, vero?
+Ragazzo: Sì, buongiorno. Sono Tariq Mahmood.
+Direttrice: Ho letto la Sua domanda. Lei cerca un lavoro come cameriere. Ha già lavorato in un albergo?
+Ragazzo: In un albergo no. Ho lavorato due anni in una pizzeria a Rimini.
+Direttrice: Bene. Parla altre lingue?
+Ragazzo: Parlo urdu e inglese. Capisco un po' il francese.
+Direttrice: L'inglese è importante per noi. Il lavoro è dal martedì alla domenica, dalle sei e mezza alle undici di mattina, per la colazione. Il lunedì è libero.
+Ragazzo: Per me va bene. Abito qui vicino e vengo in bicicletta.
+Direttrice: Il contratto è di sei mesi, da aprile a settembre. La divisa la diamo noi. Lei deve comprare solo le scarpe nere.
+Ragazzo: D'accordo. Quando posso cominciare?
+Direttrice: Prima deve fare un giorno di prova, sabato. È pagato, naturalmente. Poi decidiamo.
+
+=== Traccia 06 (file: a2-traccia-06.mp3) - Cinque annunci alla radio
+Voci: 5 voci, a scelta
+Annuncio 1: Cerchiamo una persona con la patente per portare i pacchi nelle case. Diamo noi il furgone. Lavoro dal lunedì al sabato, solo la mattina.
+Annuncio 2: Famiglia con un nonno di ottantacinque anni cerca una persona gentile. Deve preparare il pranzo, dare le medicine e fare compagnia. Offriamo una camera nella nostra casa.
+Annuncio 3: Panificio in centro cerca un aiuto. Si comincia alle quattro di mattina. Devi preparare il pane e i dolci insieme a noi.
+Annuncio 4: Vuoi lavorare all'aria aperta? Cerchiamo tre persone per tagliare l'erba e curare le piante nei parchi della città. Il lavoro è da marzo a ottobre.
+Annuncio 5: Grande negozio di scarpe cerca due persone per aiutare i clienti e stare alla cassa. Serve un buon italiano. Si lavora anche la domenica, una volta al mese.
+
+
+################ SIMULAZIONE 4. La casa
+
+=== Traccia 07 (file: a2-traccia-07.mp3) - Una telefonata per un appartamento
+Voci: Proprietario M, Donna F
+Proprietario: Pronto?
+Donna: Buongiorno, mi chiamo Hanna Melnyk. Ho visto l'annuncio per l'appartamento in via dei Mille. È ancora libero?
+Proprietario: Sì, è libero dal primo ottobre.
+Donna: Quante stanze ci sono?
+Proprietario: C'è una camera grande, un soggiorno con la cucina e il bagno. È al secondo piano, con l'ascensore.
+Donna: È già arredato?
+Proprietario: In cucina c'è tutto, anche la lavatrice. In camera non ci sono mobili.
+Donna: Il letto e l'armadio li ho io. Quanto costa?
+Proprietario: Cinquecentocinquanta euro al mese. La luce e il gas si pagano a parte.
+Donna: Ho un cane piccolo. È un problema?
+Proprietario: No, nessun problema. Anche la signora del primo piano ha un cane.
+Donna: Bene! Posso vedere la casa?
+Proprietario: Certo. Va bene domani alle cinque e mezza?
+Donna: Domani finisco di lavorare alle sei. Possiamo fare alle sei e mezza?
+Proprietario: D'accordo, alle sei e mezza davanti al portone.
+
+=== Traccia 08 (file: a2-traccia-08.mp3) - Il messaggio dell'amministratore
+Voci: M (Marco Ferri)
+Buonasera a tutti. Sono Marco Ferri, l'amministratore del palazzo di via Dante 20.
+La settimana prossima cominciano i lavori sulle scale. I muratori arrivano lunedì mattina alle otto e restano fino a giovedì. Lavorano fino alle cinque del pomeriggio.
+In questi giorni potete usare le scale, ma fate attenzione, perché il pavimento può essere bagnato. L'ascensore funziona sempre, tranne mercoledì mattina. Mercoledì, dalle nove a mezzogiorno, viene un tecnico per il controllo.
+Per favore, togliete dalle scale le biciclette, le scarpe e le piante. Potete metterle in cantina. La chiave della cantina è dalla signora Bruni, al piano terra.
+Un'ultima cosa: martedì manca l'acqua dalle dieci alle undici. Preparate qualche bottiglia.
+Se avete dei problemi, mandatemi un'e-mail. Non telefonate la sera, per favore. Grazie per la pazienza e buona serata.
+
+
+################ SIMULAZIONE 5. La spesa e i negozi
+
+=== Traccia 09 (file: a2-traccia-09.mp3) - Cambiare un vestito
+Voci: Commesso M, Donna F
+Commesso: Buongiorno, La posso aiutare?
+Donna: Sì, grazie. Sabato ho comprato questa giacca per mio marito, ma è troppo piccola.
+Commesso: Che taglia è?
+Donna: È una media. Mio marito porta la grande.
+Commesso: Ha lo scontrino?
+Donna: Sì, eccolo.
+Commesso: Benissimo. Guardo subito se abbiamo la grande. Mi dispiace, in nero è finita. C'è in blu e in grigio.
+Donna: Il grigio non gli piace. Vediamo la blu. Quanto costa?
+Commesso: Lo stesso prezzo, sessanta euro.
+Donna: È bella. Ma se non gli piace, posso avere i soldi?
+Commesso: No, signora, i soldi no. Può cambiare la giacca ancora una volta, oppure Le do un buono. Ha trenta giorni di tempo.
+Donna: Va bene, prendo la blu. Mi dà una borsa, per favore?
+Commesso: Certo. La borsa costa venti centesimi.
+
+=== Traccia 10 (file: a2-traccia-10.mp3) - Al supermercato
+Voci: F o M
+Gentili clienti, benvenuti al supermercato Buonaspesa.
+Questa settimana ci sono molte offerte. Nel reparto frutta trovate le arance a un euro e venti al chilo. Se comprate due pacchi di pasta, il terzo è gratis. Il pane è fresco tutto il giorno: il nostro forno lavora fino alle sette di sera.
+Solo oggi, nel reparto pesce, c'è uno sconto del trenta per cento. Prendete il numero e aspettate il vostro turno.
+Avete la tessera del supermercato? Con la tessera avete altri sconti. È gratuita: chiedetela al punto informazioni, vicino all'uscita. Serve solo un documento.
+Da lunedì cambia il nostro orario: siamo aperti dalle otto alle ventuno, anche la domenica.
+Vi ricordiamo che non si può entrare con i cani, ma davanti all'ingresso c'è un posto per loro, con l'acqua.
+Grazie e buona spesa!
+
+
+################ SIMULAZIONE 6. I trasporti
+
+=== Traccia 11 (file: a2-traccia-11.mp3) - Alla biglietteria della stazione
+Voci: Uomo M, Impiegata F
+Uomo: Buongiorno. Vorrei un biglietto per Bologna, per domani mattina.
+Impiegata: Buongiorno. A che ora vuole partire?
+Uomo: Devo essere a Bologna prima delle undici.
+Impiegata: Allora c'è un treno veloce alle nove e dieci, che arriva alle dieci. Oppure un regionale alle otto e cinque, che arriva alle dieci e venti.
+Uomo: Quanto costano?
+Impiegata: Il treno veloce costa trentadue euro, il regionale tredici.
+Uomo: Prendo il regionale. Devo cambiare treno?
+Impiegata: No, è diretto. Vuole anche il ritorno?
+Uomo: No, grazie. Torno in macchina con un collega.
+Impiegata: Va bene. Come paga?
+Uomo: Con la carta. Ecco. E da quale binario parte il treno?
+Impiegata: Di solito dal binario quattro, ma domani guardi il tabellone. E si ricordi: con il biglietto di carta deve timbrare alla macchinetta verde prima di salire.
+
+=== Traccia 12 (file: a2-traccia-12.mp3) - Un annuncio in metropolitana
+Voci: F o M
+Attenzione, prego. Informiamo i passeggeri che oggi, giovedì, c'è uno sciopero dei trasporti.
+La metropolitana funziona regolarmente fino alle nove di mattina. Poi si ferma e riparte alle diciassette. Dopo le venti e trenta non ci sono altri treni.
+Gli autobus circolano, ma sono meno del solito. Potete aspettare anche trenta minuti.
+La fermata Ospedale è chiusa per lavori fino a sabato. Chi deve andare all'ospedale può scendere alla fermata Giardini e prendere l'autobus gratuito davanti all'uscita. L'autobus passa ogni dieci minuti.
+I biglietti di oggi sono validi anche domani. Gli abbonamenti non cambiano.
+Per altre informazioni potete chiedere al personale con la giacca arancione, oppure guardare il nostro sito.
+Vi ricordiamo di non lasciare borse o valigie sui treni e di non fumare in stazione. Tenete il biglietto fino all'uscita. Ci scusiamo per il disagio.
+
+
+################ SIMULAZIONE 7. La scuola e i corsi
+
+=== Traccia 13 (file: a2-traccia-13.mp3) - L'iscrizione al corso
+Voci: Segretario M, Donna F
+Segretario: Buonasera, mi dica.
+Donna: Buonasera. Vorrei iscrivermi al corso di italiano.
+Segretario: Certo. Ha già studiato l'italiano?
+Donna: Un po', da sola, con il telefono. Vivo in Italia da due anni. Capisco abbastanza, ma scrivo male.
+Segretario: Allora prima facciamo un piccolo test, per vedere il Suo livello. È mercoledì alle quattro.
+Donna: Va bene. Quando comincia il corso?
+Segretario: Il quindici ottobre. Ci sono due gruppi: uno la mattina, dalle nove alle undici, e uno la sera, dalle sette alle nove.
+Donna: La mattina lavoro. Per me va bene la sera.
+Segretario: Benissimo. Le lezioni sono il lunedì e il giovedì.
+Donna: Quanto costa?
+Segretario: Il corso è gratuito. Paga solo dieci euro per l'assicurazione. Il libro lo diamo noi.
+Donna: Che documenti servono?
+Segretario: Il permesso di soggiorno e il codice fiscale. Può portarli mercoledì.
+
+=== Traccia 14 (file: a2-traccia-14.mp3) - Cinque messaggi vocali
+Voci: 1 F, 2 M, 3 F o M, 4 F, 5 F
+Messaggio 1: Buongiorno, sono la mamma di Lina, della prima A. Oggi mia figlia ha la febbre e non viene a scuola. Forse torna mercoledì. Per favore, lo dica alla maestra.
+Messaggio 2: Pronto, sono il signor Rossi, il padre di Matteo. Vorrei parlare con la professoressa di matematica, perché mio figlio ha dei problemi. Quando posso venire? Io sono libero il lunedì.
+Messaggio 3: Buonasera, ho visto che da voi c'è un corso di computer per adulti. Vorrei sapere quanto costa e quando comincia. Non ho mai usato un computer!
+Messaggio 4: Ciao Anna, sono Miriam. Oggi non ho sentito la maestra. Quali pagine devono fare i bambini per domani? Mi mandi una foto del quaderno?
+Messaggio 5: Buongiorno, sono la nonna di Sara. Oggi alle quattro mia figlia lavora, quindi vengo io a prendere la bambina all'uscita. Ho già il foglio firmato.
+
+
+################ SIMULAZIONE 8. Feste e inviti
+
+=== Traccia 15 (file: a2-traccia-15.mp3) - Una festa di compleanno
+Voci: Giulia F, Aisha F (due voci femminili diverse)
+Giulia: Pronto, Aisha? Sono Giulia.
+Aisha: Ciao Giulia! Come stai?
+Giulia: Bene! Ti chiamo perché sabato è il mio compleanno. Faccio una festa a casa mia. Vieni?
+Aisha: Che bello! A che ora?
+Giulia: Alle otto. Mangiamo la pizza e poi c'è la torta.
+Aisha: Sabato lavoro fino alle otto. Posso arrivare alle nove?
+Giulia: Certo, ti aspettiamo per la torta! Puoi venire anche con tuo marito.
+Aisha: Lui questa settimana è a Milano per lavoro. Porto mia sorella, va bene?
+Giulia: Benissimo! Siamo una quindicina di persone.
+Aisha: Che cosa porto da bere? O preferisci un dolce?
+Giulia: Il dolce lo fa mia madre. Porta delle bibite, senza alcol, per i ragazzi.
+Aisha: D'accordo. E per il regalo?
+Giulia: Niente regali, davvero! Porta la musica del tuo Paese, così balliamo.
+
+=== Traccia 16 (file: a2-traccia-16.mp3) - La festa del quartiere
+Voci: M
+Cari ascoltatori, questo fine settimana c'è una bella festa: è la Festa dei Popoli, al parco della Pace.
+Si comincia sabato alle sedici, con i giochi per i bambini. Alle diciotto ci sono le danze: quest'anno ballano gruppi del Perù, del Senegal, dell'Ucraina e dell'India. La sera si mangia insieme. Ogni famiglia può portare un piatto del suo Paese. Se non volete cucinare, potete comprare un piatto per cinque euro.
+Domenica la festa continua dalle dieci alle venti. A mezzogiorno il sindaco saluta i nuovi cittadini.
+L'ingresso è libero per tutti. Non venite in macchina, perché il parcheggio del parco è chiuso: c'è un autobus speciale dalla stazione, ogni venti minuti.
+E se piove? Nessun problema: la festa si fa nella palestra della scuola, in via Colombo.
+Cerchiamo anche dei volontari per preparare i tavoli. Se volete aiutare, venite sabato mattina alle nove.
+
+
+################ SIMULAZIONE 9. La posta e la banca
+
+=== Traccia 17 (file: a2-traccia-17.mp3) - All'ufficio postale
+Voci: Impiegato M, Uomo M (due voci maschili diverse)
+Impiegato: Numero ottantadue! Buongiorno.
+Uomo: Buongiorno. Vorrei spedire questo pacco in Romania.
+Impiegato: Che cosa c'è dentro?
+Uomo: Dei vestiti e dei giochi per i miei nipoti.
+Impiegato: Lo metta qui, per favore. Sono quattro chili. Può scegliere: la spedizione normale costa ventisei euro e ci mette dieci giorni. Quella veloce costa quarantuno euro e ci mette tre giorni.
+Uomo: Non ho fretta. Prendo la normale. Il compleanno di mio nipote è a fine mese.
+Impiegato: Bene. Deve scrivere qui il nome e l'indirizzo di chi riceve il pacco, e qui i Suoi dati.
+Uomo: Posso sapere dov'è il pacco durante il viaggio?
+Impiegato: Sì, sulla ricevuta c'è un codice. Con quello può controllare su internet.
+Uomo: Perfetto. Vorrei anche pagare questa bolletta della luce.
+Impiegato: Certo. Sono cinquantotto euro, più due euro per il servizio.
+
+=== Traccia 18 (file: a2-traccia-18.mp3) - Un messaggio dalla banca
+Voci: M (Luca Neri)
+Buongiorno, signora Diop. Sono Luca Neri, della Banca del Lago, l'agenzia di corso Italia.
+La Sua nuova carta è arrivata. Può venire a prenderla in agenzia da domani. Deve portare un documento valido e la carta vecchia. La carta vecchia funziona ancora fino al trentuno del mese.
+Il codice segreto della carta non glielo do io: arriva a casa Sua per posta, in una busta chiusa. Per favore, non lo scriva sul telefono e non lo dica a nessuno.
+Le ricordo i nostri orari: siamo aperti dal lunedì al venerdì, dalle otto e trenta alle tredici e trenta. Il pomeriggio riceviamo solo con l'appuntamento.
+Un'ultima cosa importante. In questi giorni molte persone ricevono messaggi falsi, che sembrano della banca. Chiedono il codice o la password. Noi non chiediamo mai questi dati per telefono o per messaggio. Se riceve un messaggio così, non risponda e mi chiami subito.
+Grazie e buona giornata.
+
+
+################ SIMULAZIONE 10. Il tempo libero
+
+=== Traccia 19 (file: a2-traccia-19.mp3) - In piscina
+Voci: Ragazza F, Uomo M
+Ragazza: Ciao, posso aiutarti?
+Uomo: Sì, vorrei delle informazioni sui corsi di nuoto.
+Ragazza: Per te?
+Uomo: Per me e per mio figlio. Ha sette anni e ha un po' paura dell'acqua.
+Ragazza: Non è un problema. I bambini della sua età hanno lezione il martedì e il venerdì alle cinque. Sono solo in otto, con due istruttori.
+Uomo: E per gli adulti?
+Ragazza: Alla stessa ora c'è un corso per adulti nella piscina grande. Così potete venire insieme.
+Uomo: Ottimo! Quanto costa?
+Ragazza: Sessanta euro al mese per te e quarantacinque per tuo figlio. La prima lezione è di prova e non si paga.
+Uomo: Che cosa dobbiamo portare?
+Ragazza: Il costume, la cuffia, le ciabatte e un asciugamano. E poi il certificato del medico.
+Uomo: La cuffia non ce l'ho.
+Ragazza: La puoi comprare qui, costa cinque euro.
+
+=== Traccia 20 (file: a2-traccia-20.mp3) - Che cosa fare in città
+Voci: F o M
+Buongiorno! Ecco le notizie per il fine settimana nella nostra città.
+Sabato pomeriggio, alle tre, in biblioteca c'è un incontro per i bambini dai quattro agli otto anni. Un attore legge storie di animali. I posti sono pochi, quindi bisogna prenotare.
+Sabato sera, al cinema Aurora, c'è un film italiano con i sottotitoli in inglese. Comincia alle nove e il biglietto costa quattro euro.
+Domenica i musei della città sono gratuiti, perché è la prima domenica del mese. Al Museo della Scienza ci sono spesso molte persone: è meglio andare la mattina presto.
+Domenica pomeriggio, allo stadio, gioca la nostra squadra di calcio. Le donne e i ragazzi sotto i quattordici anni entrano gratis.
+E il tempo? Sabato c'è il sole, ma domenica può piovere, soprattutto la mattina. Portate l'ombrello!
+Buon fine settimana a tutti.
+
+
+################ SIMULAZIONE 11. I documenti e gli uffici
+
+=== Traccia 21 (file: a2-traccia-21.mp3) - In un ufficio per stranieri
+Voci: Impiegata F, Uomo M
+Impiegata: Buongiorno, si accomodi. Come La posso aiutare?
+Uomo: Buongiorno. Il mio permesso di soggiorno scade fra due mesi. Che cosa devo fare?
+Impiegata: Deve chiedere il rinnovo. È meglio non aspettare. Lei lavora?
+Uomo: Sì, lavoro in una ditta di trasporti, con un contratto a tempo indeterminato.
+Impiegata: Molto bene. Allora Le do l'elenco dei documenti. Servono il passaporto, il permesso, il codice fiscale, il contratto e le ultime buste paga.
+Uomo: Il passaporto lo devo portare o basta una copia?
+Impiegata: Porti l'originale e una copia di tutte le pagine.
+Uomo: Mi può aiutare Lei a compilare la domanda?
+Impiegata: Certo, è il nostro lavoro. Il servizio è gratuito. Però deve prendere un appuntamento. Va bene martedì alle dieci?
+Uomo: Martedì lavoro. Giovedì è possibile?
+Impiegata: Giovedì alle undici e un quarto.
+Uomo: Perfetto. Grazie mille.
+
+=== Traccia 22 (file: a2-traccia-22.mp3) - In quale ufficio?
+Voci: 1 M, 2-5 a scelta
+Persona 1: Mio figlio è nato ieri in ospedale. Io e mia moglie siamo felicissimi! Si chiama Adam e pesa tre chili e mezzo. Adesso dobbiamo registrare la nascita del bambino. Dove andiamo?
+Persona 2: Ieri sera, sull'autobus, qualcuno mi ha rubato il portafoglio, con tutti i documenti. Devo fare la denuncia, così poi posso chiedere i documenti nuovi.
+Persona 3: Ho comprato una macchina e devo imparare a guidare. Voglio fare le lezioni e poi l'esame. Ho un po' paura, ma per il lavoro è necessario.
+Persona 4: Ho finito la mia medicina per la pressione. Ho qui la ricetta del dottore. Mi serve oggi, perché la devo prendere stasera prima di dormire.
+Persona 5: Ho perso il lavoro il mese scorso. Cerco qualcuno che mi aiuti a trovare un altro lavoro e a scrivere il curriculum.
+
+
+################ SIMULAZIONE 12. In viaggio
+
+=== Traccia 23 (file: a2-traccia-23.mp3) - In albergo
+Voci: Portiere M, Donna F
+Portiere: Buonasera, benvenuta all'albergo Miramare.
+Donna: Buonasera. Ho una prenotazione. Mi chiamo Natalia Kowalska.
+Portiere: Un attimo… Sì, una camera doppia per tre notti, da venerdì a lunedì.
+Donna: Esatto. Mio marito arriva domani mattina.
+Portiere: Va bene. Mi dà un documento, per favore?
+Donna: Ecco la carta d'identità. La camera ha la vista sul mare?
+Portiere: Mi dispiace, no. Ha la vista sul giardino. È più tranquilla, però.
+Donna: Non importa. A che ora è la colazione?
+Portiere: Dalle sette alle dieci, al primo piano. È compresa nel prezzo.
+Donna: Perfetto. C'è un parcheggio?
+Portiere: Sì, dietro l'albergo. Costa otto euro al giorno.
+Donna: Va bene. E la password di internet?
+Portiere: È sul foglio in camera. Ecco la chiave: camera duecentotré, secondo piano. L'ascensore è a destra.
+
+=== Traccia 24 (file: a2-traccia-24.mp3) - In aeroporto
+Voci: F o M
+Buongiorno. Annuncio per i passeggeri del volo per Casablanca delle quattordici e venti.
+Il volo parte in ritardo, perché l'aereo è arrivato tardi da Parigi. Il nuovo orario di partenza è alle sedici e dieci. Cambia anche l'uscita: non è più la numero nove, ma la numero ventidue.
+I passeggeri di questo volo possono avere gratis un panino e una bottiglia d'acqua. Andate al bar vicino all'uscita ventidue e mostrate la carta d'imbarco.
+Le famiglie con bambini piccoli e le persone in sedia a rotelle salgono per prime. Preparate il passaporto e la carta d'imbarco.
+Ricordiamo che potete portare in aereo solo una borsa piccola. Le valigie grandi devono andare con gli altri bagagli.
+Un'altra informazione: abbiamo trovato una giacca rossa da bambino vicino al controllo dei passaporti. Se è vostra, venite all'ufficio informazioni, al piano terra.
+Grazie per l'attenzione e buon viaggio.
+
+
+################ SIMULAZIONE 13. Riparare e comprare
+
+=== Traccia 25 (file: a2-traccia-25.mp3) - Il telefono rotto
+Voci: Ragazzo M, Tecnica F
+Ragazzo: Buongiorno. Ieri mi è caduto il telefono e adesso lo schermo è rotto.
+Tecnica: Vediamo… Sì, il vetro è rotto, ma il telefono funziona. Quando l'ha comprato?
+Ragazzo: Un anno e mezzo fa.
+Tecnica: Purtroppo la garanzia non paga quando il telefono cade. La riparazione costa settanta euro.
+Ragazzo: Settanta? È tanto! Un telefono nuovo quanto costa?
+Tecnica: Un modello come questo, circa duecentocinquanta. Le conviene ripararlo.
+Ragazzo: Va bene. Quando è pronto?
+Tecnica: Oggi abbiamo molto lavoro. Domani dopo le quattro.
+Ragazzo: Mi serve per il lavoro! Come faccio senza?
+Tecnica: Possiamo darLe un telefono vecchio fino a domani, gratis.
+Ragazzo: Ah, grazie! Perdo le fotografie?
+Tecnica: No, le foto e i numeri restano. Però è sempre meglio fare una copia. Mi scrive qui il nome e il numero di un'altra persona?
+
+=== Traccia 26 (file: a2-traccia-26.mp3) - Una lavatrice nuova
+Voci: F o M
+Buongiorno, signor Bianchi. La chiamo dal negozio Casa Facile, per la Sua lavatrice.
+La consegna è venerdì. I nostri ragazzi arrivano tra le dieci e mezzogiorno. Prima di arrivare Le telefonano, così Lei può scendere ad aprire il portone.
+I ragazzi portano la lavatrice in casa e la collegano all'acqua. Questo servizio è già pagato. Portano via gratis anche la lavatrice vecchia. Se vuole, può comprare un anno di garanzia in più. Costa quindici euro e si paga ai ragazzi.
+Per favore, venerdì mattina chiuda l'acqua e tolga i mobili che sono davanti alla lavatrice vecchia. Se nel palazzo non c'è l'ascensore, ci avvisi subito, perché dobbiamo mandare tre persone e non due.
+Il libretto delle istruzioni e la garanzia sono dentro la lavatrice. La garanzia è di due anni: non butti lo scontrino!
+Se venerdì non è a casa, mi richiami entro domani. Grazie e buona giornata.
+
+
+################ SIMULAZIONE 14. Mangiare insieme
+
+=== Traccia 27 (file: a2-traccia-27.mp3) - Al ristorante
+Voci: Cameriere M, Cliente M (due voci maschili diverse)
+Cameriere: Buonasera, avete prenotato?
+Cliente: No. C'è un tavolo per due?
+Cameriere: Dentro sì. Fuori dovete aspettare mezz'ora.
+Cliente: Va bene dentro, grazie. Che cosa ci consiglia?
+Cameriere: Oggi abbiamo la pasta con le zucchine e il pesce al forno. La carne è finita.
+Cliente: Io prendo la pasta. Mia moglie non può mangiare il formaggio. C'è nella pasta?
+Cameriere: Sì, ma la possiamo fare senza. Lo dico in cucina.
+Cliente: Perfetto, allora due porzioni di pasta: una senza formaggio. E un'insalata grande per due.
+Cameriere: Da bere?
+Cliente: Una bottiglia d'acqua naturale.
+Cameriere: Volete anche un dolce?
+Cliente: Decidiamo dopo. Scusi, si può pagare con la carta?
+Cameriere: Certo. Pagate alla cassa, quando uscite. Il pane e il coperto costano due euro a persona.
+
+=== Traccia 28 (file: a2-traccia-28.mp3) - Una ricetta alla radio
+Voci: F
+Ciao a tutti! Oggi vi do una ricetta facile ed economica: la frittata di patate. È per quattro persone e si prepara in quaranta minuti.
+Che cosa vi serve? Sei uova, tre patate, una cipolla, un po' d'olio e un po' di sale.
+Prima di tutto lavate le patate e tagliatele a pezzi piccoli. Tagliate anche la cipolla. Mettete l'olio nella padella e cuocete le patate e la cipolla per quindici minuti. Mescolate spesso.
+Intanto rompete le uova in un piatto grande e aggiungete il sale. Quando le patate sono morbide, mettetele nelle uova.
+Adesso rimettete tutto nella padella. Cuocete per cinque minuti, poi girate la frittata con un piatto. Attenzione, la padella è molto calda! Cuocete ancora per tre minuti.
+Potete mangiarla calda o fredda. Il giorno dopo è ancora più buona, magari nel panino, al lavoro. Io la mangio con un'insalata di pomodori. Buon appetito!
+
+
+################ SIMULAZIONE 15. La famiglia e i figli
+
+=== Traccia 29 (file: a2-traccia-29.mp3) - All'asilo
+Voci: Mamma F, Maestra F (due voci femminili diverse)
+Mamma: Buongiorno, sono la mamma di Ibrahim. È il suo primo giorno.
+Maestra: Buongiorno! Ciao Ibrahim! Io sono Lucia. Signora, è un po' preoccupata?
+Mamma: Un po' sì. A casa parliamo bambara e lui conosce poche parole di italiano.
+Maestra: Stia tranquilla. I bambini imparano in fretta. In questa classe ci sono altri quattro bambini che parlano un'altra lingua.
+Mamma: Ah, bene. Quanto resta oggi?
+Maestra: Oggi solo due ore, fino alle undici. Lei può stare qui con lui la prima mezz'ora. Domani resta fino al pranzo e la settimana prossima tutto il giorno.
+Mamma: A pranzo mangia tutto, ma non la carne di maiale.
+Maestra: L'ha scritto sul modulo, vero? Allora la cucina lo sa già.
+Mamma: Ho portato i vestiti per cambiarsi e le pantofole.
+Maestra: Perfetto. Manca solo una sua foto, per l'armadietto.
+Mamma: La porto domani.
+
+=== Traccia 30 (file: a2-traccia-30.mp3) - Di chi parlano?
+Voci: 1 a scelta, 2 F, 3 F, 4 a scelta, 5 M
+Persona 1: Ha ottant'anni, ma è molto forte. Vive ancora nel mio paese, in una casa con il giardino. È la madre di mio padre. La domenica le telefono sempre e lei mi racconta le notizie del paese.
+Persona 2: Abbiamo tre anni di differenza. Da piccole litigavamo ogni giorno, adesso siamo molto vicine. Lei è infermiera, come nostra madre.
+Persona 3: Ci siamo conosciuti a un corso di italiano. Dopo un anno ci siamo sposati. Lui cucina meglio di me e la domenica prepara sempre il pranzo!
+Persona 4: Lavoriamo nello stesso ufficio da sei anni. A mezzogiorno mangiamo insieme e qualche volta lei mi accompagna a casa con la macchina.
+Persona 5: È nata a maggio e pesa già sette chili. Di notte si sveglia spesso, così io e mia moglie siamo sempre stanchi. Ma quando ride è bellissima!
+
+
+################ SIMULAZIONE 16. Farmacia ed emergenze
+
+=== Traccia 31 (file: a2-traccia-31.mp3) - Una telefonata al 112
+Voci: Operatore M, Donna F
+Operatore: Centododici, emergenza. Dove si trova?
+Donna: Sono in viale Europa, davanti al supermercato. C'è stato un incidente!
+Operatore: Stia calma. Che cosa è successo?
+Donna: Un ragazzo è caduto dal motorino. È a terra e non si alza.
+Operatore: È sveglio? Parla?
+Donna: Sì, parla. Dice che gli fa male la gamba. Ha anche del sangue sulla mano.
+Operatore: Aveva il casco?
+Donna: Sì, ce l'ha ancora in testa.
+Operatore: Non lo tocchi e non gli tolga il casco. Quanti anni ha, più o meno?
+Donna: Circa diciotto. C'è anche una signora in una macchina, ma lei sta bene.
+Operatore: L'ambulanza sta arrivando, ci mette cinque minuti. Come si chiama Lei?
+Donna: Mi chiamo Doina Rusu.
+Operatore: Signora Rusu, resti vicino al ragazzo e tenga il telefono acceso. Se cambia qualcosa, richiami subito.
+
+=== Traccia 32 (file: a2-traccia-32.mp3) - Consigli per il caldo
+Voci: M (dottor Ferrara)
+Buongiorno, sono il dottor Ferrara. In questi giorni fa molto caldo: oggi in città arriviamo a trentotto gradi. Ecco alcuni consigli, soprattutto per gli anziani e per i bambini piccoli.
+Non uscite tra le undici e le sei del pomeriggio. Se dovete uscire, mettete un cappello e portate dell'acqua. Bevete almeno due litri d'acqua al giorno, anche se non avete sete. Mangiate frutta e verdura e fate pasti leggeri.
+In casa chiudete le finestre di giorno e apritele di notte. Se avete un vicino anziano che vive da solo, telefonategli o andate a trovarlo.
+Non lasciate mai i bambini o gli animali in macchina, neanche per pochi minuti: è molto pericoloso.
+Se una persona ha mal di testa e si sente debole, portatela in un posto fresco e datele da bere. Se non sta meglio, o se non risponde, chiamate subito il centododici.
+Il Comune ha aperto la piscina di via Roma: fino a domenica gli anziani entrano gratis.
+
+
+################ SIMULAZIONE 17. Turni, ferie e contratto
+
+=== Traccia 33 (file: a2-traccia-33.mp3) - Cambiare un turno
+Voci: Nadia F, Pedro M
+Nadia: Ciao Pedro, hai un minuto?
+Pedro: Certo, dimmi.
+Nadia: Sabato ho il turno di pomeriggio, ma è la festa della scuola di mia figlia. Puoi fare il cambio con me?
+Pedro: Sabato… Io lavoro la mattina, dalle sei alle due. Tu quando finisci?
+Nadia: Comincio alle due e finisco alle dieci di sera. Se vuoi, io faccio la mattina e tu il pomeriggio.
+Pedro: Sabato sera ho una cena, ma comincia tardi. Va bene, si può fare.
+Nadia: Grazie! Mi salvi la vita!
+Pedro: Però mi devi un favore. A Natale vorrei essere a casa.
+Nadia: Io non festeggio il Natale, quindi posso lavorare io.
+Pedro: Perfetto! Dobbiamo dirlo alla caposala?
+Nadia: Sì, dobbiamo scriverlo sul foglio dei turni e lei deve firmare. Ci vado io adesso.
+Pedro: Va bene. Ricordati di scrivere anche la data di Natale!
+
+=== Traccia 34 (file: a2-traccia-34.mp3) - Il primo giorno di lavoro
+Voci: F (Silvia Greco)
+Buongiorno a tutti e benvenuti nella nostra azienda. Mi chiamo Silvia Greco e sono la responsabile del personale.
+Oggi è il vostro primo giorno. Tra poco vi do il cartellino con il vostro nome e la vostra foto. Dovete passarlo nella macchina all'ingresso quando entrate e quando uscite. Se lo dimenticate a casa, ditelo in portineria.
+Si lavora otto ore, con mezz'ora di pausa per il pranzo. La mensa è al primo piano e un pasto costa tre euro. Potete anche portare il pranzo da casa.
+Lo stipendio arriva il dieci di ogni mese. Entro oggi dovete darmi il numero del vostro conto in banca.
+Se siete malati, telefonate prima delle otto e poi andate dal medico. Per le ferie, invece, dovete fare la domanda almeno un mese prima.
+Adesso andiamo a vedere il magazzino. Mettete le scarpe di sicurezza, per favore. Alle undici c'è il corso sulla sicurezza, in sala riunioni. È obbligatorio per tutti.
+
+
+################ SIMULAZIONE 18. Il quartiere e i rifiuti
+
+=== Traccia 35 (file: a2-traccia-35.mp3) - Dove butto questo?
+Voci: Uomo M, Vicina F
+Uomo: Buongiorno signora Lidia. Scusi, abito qui da una settimana e non capisco bene i bidoni. Dove butto questa bottiglia di vetro?
+Vicina: Il vetro va nel bidone verde. La plastica nel giallo, la carta nel blu.
+Uomo: E gli avanzi del cibo?
+Vicina: Nel bidone marrone, con i sacchetti speciali. Li dà il Comune, gratis.
+Uomo: Ho anche una sedia rotta. La posso lasciare qui vicino ai bidoni?
+Vicina: No, assolutamente! Si prende la multa. Per le cose grandi deve telefonare al numero verde. Vengono a prenderle davanti al portone.
+Uomo: Costa molto?
+Vicina: No, è gratuito, ma deve aspettare qualche giorno.
+Uomo: Ho capito. E quando si portano fuori i bidoni?
+Vicina: Il lunedì sera la carta, il mercoledì sera la plastica. Il calendario è appeso nell'ingresso, vicino alle cassette della posta.
+Uomo: Grazie, è stata molto gentile.
+Vicina: Si figuri! Se ha bisogno, io sto al secondo piano.
+
+=== Traccia 36 (file: a2-traccia-36.mp3) - Lavori in via Garibaldi
+Voci: M (ispettore Moretti)
+Buongiorno, sono l'ispettore Moretti, della polizia locale.
+Da lunedì cominciano i lavori in via Garibaldi. Durano tre settimane. La strada è chiusa alle auto, dalla farmacia fino alla scuola. I pedoni possono passare, ma solo sul marciapiede di destra.
+Chi deve portare i bambini a scuola può fermarsi in piazza Mazzini. Da lì la scuola è a cinque minuti a piedi. In piazza trovate due vigili, dalle sette e mezza alle otto e mezza.
+L'autobus numero tre cambia strada e passa in via Verdi. La fermata è davanti al panificio.
+Il mercato del venerdì non si fa in via Garibaldi, ma nel parcheggio dello stadio.
+Per favore, da domenica sera non lasciate le macchine in via Garibaldi. Lunedì mattina le portiamo via, e per riaverle dovete pagare.
+I negozi della strada restano aperti. Anzi, venite a trovarli: i negozianti ne hanno bisogno. Grazie per la collaborazione.
+
+
+################ SIMULAZIONE 19. Il tempo, la natura, gli animali
+
+=== Traccia 37 (file: a2-traccia-37.mp3) - Dal veterinario
+Voci: Veterinario M, Donna F
+Veterinario: Buongiorno. Chi abbiamo qui?
+Donna: Si chiama Micio. Ha quattro anni. Da due giorni non mangia quasi niente.
+Veterinario: Beve?
+Donna: Sì, beve molto. E dorme sempre, di solito invece corre per tutta la casa.
+Veterinario: Vive in casa o esce?
+Donna: Esce in giardino la sera. Lunedì è tornato con una ferita alla zampa.
+Veterinario: Vediamo… Ecco, qui c'è una piccola infezione. Forse ha litigato con un altro gatto. Non è grave.
+Donna: Meno male! Mia figlia ha pianto tutta la notte.
+Veterinario: Gli faccio subito una puntura. Poi Lei deve dargli queste pastiglie, una al giorno per una settimana.
+Donna: Non le vuole mai!
+Veterinario: Le metta nel cibo, in un pezzetto di pesce. E per qualche giorno lo tenga in casa.
+Donna: Va bene. Quando torniamo?
+Veterinario: Lunedì prossimo, per un controllo. Il controllo non si paga.
+
+=== Traccia 38 (file: a2-traccia-38.mp3) - Il tempo in Italia
+Voci: a scelta
+Notizia 1: A Torino e in tutto il Piemonte oggi prendete l'ombrello! L'acqua cade dal cielo da questa notte e continua fino a sera. Domani va un po' meglio.
+Notizia 2: Sulle montagne della Valle d'Aosta è tutto bianco: ci sono già trenta centimetri. Se partite in macchina, portate le catene. I bambini sono felici: possono sciare!
+Notizia 3: Nella zona di Bologna questa mattina non si vede niente a dieci metri. Guidate piano e accendete le luci. L'aeroporto è chiuso e molti treni sono in ritardo.
+Notizia 4: In Sicilia si sta benissimo: cielo azzurro, ventisei gradi e tante persone in spiaggia. E siamo solo ad aprile!
+Notizia 5: A Trieste è difficile camminare per strada: cadono i rami degli alberi e volano i cappelli. I parchi sono chiusi.
+
+
+################ SIMULAZIONE 20. Prova generale
+
+=== Traccia 39 (file: a2-traccia-39.mp3) - Il corso per la patente
+Voci: Donna F, Impiegato M
+Donna: Buongiorno, vorrei prendere la patente. Ho la patente del mio Paese, ma qui non è più valida.
+Impiegato: Da quanto tempo è residente in Italia?
+Donna: Da tre anni.
+Impiegato: Allora deve fare l'esame: prima la teoria e poi la pratica. Da dove viene?
+Donna: Dall'India. L'esame di teoria è in italiano?
+Impiegato: Sì. Sono trenta domande, vero o falso. Può fare al massimo tre errori.
+Donna: Mamma mia! E come mi preparo?
+Impiegato: Le lezioni sono la sera, dal lunedì al giovedì, alle sette. Con il libro Le diamo anche un'applicazione per fare gli esercizi sul telefono.
+Donna: Lavoro fino alle sette e mezza. Posso arrivare un po' dopo?
+Impiegato: C'è anche un corso il sabato mattina, dalle nove a mezzogiorno.
+Donna: Quello va benissimo! Quando comincia?
+Impiegato: Il prossimo comincia il sei marzo. Per iscriversi servono un documento, il codice fiscale, due foto e il certificato del medico.
+
+=== Traccia 40 (file: a2-traccia-40.mp3) - La biblioteca del quartiere
+Voci: F (Marina)
+Buongiorno a tutti e benvenuti alla biblioteca Calvino. Mi chiamo Marina e vi spiego come funziona.
+La biblioteca è aperta dal martedì al sabato, dalle nove alle diciannove. Il lunedì mattina è aperta solo per le scuole.
+Per prendere i libri serve la tessera. È gratuita e si fa subito: basta un documento. Potete prendere cinque libri e due film alla volta e tenerli per un mese. Se vi serve più tempo, potete telefonare.
+Al piano terra ci sono i libri per i bambini e i giornali. Al primo piano trovate i romanzi e una sala silenziosa per studiare. In fondo a destra c'è uno scaffale con libri in quindici lingue e libri facili per chi studia l'italiano.
+Ci sono anche otto computer. Li potete usare gratis per un'ora al giorno, ma dovete prenotare.
+Il giovedì, alle diciotto, c'è un gruppo di conversazione in italiano. Venite, si beve il tè e si parla! Adesso facciamo un giro insieme.
