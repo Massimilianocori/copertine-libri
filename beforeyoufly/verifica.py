@@ -7251,6 +7251,7 @@ def controlla_taglio():
             c["con_301"] += 1
             anc = f"#{x['ancora']}" if x.get("ancora") else ""   # 15/12/2026: pagine sottili unite all'indice, rinvio alla riga della tabella
             attese.append([f"https://{G.VECCHI['host']}/{u}", f"{G.URL_SITO}/{x['a']}{anc}", "301!"])
+            attese.append([f"https://ccr-b7fd6b9e-n096cr--before-you-fly.netlify.app/{u}", f"{G.URL_SITO}/{x['a']}{anc}", "301!"])   # 29/12/2026: ramo in un salto
             attese.append([f"/{u}", f"/{x['a']}{anc}", "301"])
             if anc and x["a"] in online and f' id="{x["ancora"]}"' not in online[x["a"]].read_text(encoding="utf-8"):
                 errori.append(f"taglio: il rinvio di {u} porta a un'ancora che non esiste ({x['a']}{anc})")

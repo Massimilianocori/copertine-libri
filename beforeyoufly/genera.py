@@ -11773,6 +11773,8 @@ def scrivi_rinvii():
         if ancora and f' id="{x["ancora"]}"' not in _file_di(x["a"]).read_text(encoding="utf-8"):
             raise SystemExit(f"rinvio di {u}: l'indice {x['a']} non ha la riga con id {x['ancora']}")
         righe.append(f"https://{vecchio}/{u} {URL_SITO}/{x['a']}{ancora} 301!")
+        # 29/12/2026: anche l'indirizzo di ramo in un solo salto (prima: ramo -> /indice/ sul ramo -> dominio, due salti)
+        righe.append(f"https://ccr-b7fd6b9e-n096cr--before-you-fly.netlify.app/{u} {URL_SITO}/{x['a']}{ancora} 301!")
         righe.append(f"/{u} /{x['a']}{ancora} 301")
     (SITO / "_redirects").write_text("\n".join(righe) + "\n", encoding="utf-8")
     (DATI / "taglio_stato.json").write_text(json.dumps({

@@ -229,7 +229,7 @@ def url_sitemap(host):
 
 
 def tolte(sito):
-    cart = os.path.join(RADICE, sito, "sito")
+    cart = os.path.join(os.environ.get("QUALITA_SITI", RADICE), sito, "sito")
     regole = []
     p = os.path.join(cart, "_redirects")
     if os.path.exists(p):
