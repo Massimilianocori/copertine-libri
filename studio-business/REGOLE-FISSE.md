@@ -39,6 +39,9 @@ Da controllare PRIMA di proporre un business, non dopo.
 - **Ogni pubblicazione deve essere efficace** (Massimiliano, 15/12/2026): prima di pubblicare, nella riga di DA-PUBBLICARE si scrive lo scopo (quale numero deve muovere: AdSense, visite da Google su quali pagine, clic sul libro), il valore di partenza e la data del controllo (14 giorni dopo). Al controllo si scrive l'esito nel cruscotto; se una pubblicazione dello stesso tipo non ha mosso niente due volte di fila, quel tipo di lavoro si ferma.
 - Mai chiedere a Massimiliano di ricaricare crediti prima del rinnovo mensile del 19: si pianifica il lavoro sui crediti del mese.
 
+## NOME DI MASSIMILIANO SUI SITI: NO (29/12/2026)
+- Massimiliano: «non serve il mio nome, all'inizio il sito funzionava e non c'era». Nessun nome come autore o curatore su nessun sito; firma solo «A cura di <sito>». `CURATORE = None` in esameb1/genera.py resta così.
+
 ## SCADENZA FISSA DEL RECUPERO (29/12/2026, Massimiliano: «ogni volta c'è qualche settimana e non si finisce mai»)
 - Mai più «qualche settimana» senza data. Date fisse: **10/1/2027** primo numero (impressioni Search Console EsameB1, soglia 150/giorno); **31/1/2027** decisione.
 - Il 31/1: se EsameB1 non ha almeno **300 impressioni al giorno** (media degli ultimi 7 giorni, foto di Search Console), stop ai crediti su EsameB1: resta acceso solo per date e sedi, nessun lavoro nuovo. Stessa regola per Visa, Before You Fly, PagaCCNL e Payroll con soglia = metà del loro picco di novembre in impressioni.
