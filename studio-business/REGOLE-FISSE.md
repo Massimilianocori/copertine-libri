@@ -39,6 +39,11 @@ Da controllare PRIMA di proporre un business, non dopo.
 - **Ogni pubblicazione deve essere efficace** (Massimiliano, 15/12/2026): prima di pubblicare, nella riga di DA-PUBBLICARE si scrive lo scopo (quale numero deve muovere: AdSense, visite da Google su quali pagine, clic sul libro), il valore di partenza e la data del controllo (14 giorni dopo). Al controllo si scrive l'esito nel cruscotto; se una pubblicazione dello stesso tipo non ha mosso niente due volte di fila, quel tipo di lavoro si ferma.
 - Mai chiedere a Massimiliano di ricaricare crediti prima del rinnovo mensile del 19: si pianifica il lavoro sui crediti del mese.
 
+## SCADENZA FISSA DEL RECUPERO (29/12/2026, Massimiliano: «ogni volta c'è qualche settimana e non si finisce mai»)
+- Mai più «qualche settimana» senza data. Date fisse: **10/1/2027** primo numero (impressioni Search Console EsameB1, soglia 150/giorno); **31/1/2027** decisione.
+- Il 31/1: se EsameB1 non ha almeno **300 impressioni al giorno** (media degli ultimi 7 giorni, foto di Search Console), stop ai crediti su EsameB1: resta acceso solo per date e sedi, nessun lavoro nuovo. Stessa regola per Visa, Before You Fly, PagaCCNL e Payroll con soglia = metà del loro picco di novembre in impressioni.
+- Si dice a Massimiliano il numero e la decisione lo stesso giorno, senza rinvii.
+
 ## ESAMEB1: UN SOLO PIANO, POI FERMO (regola del 27/12/2026)
 Causa del crollo trovata il 27/12: aggiornamento di Google del 10-24/11/2026 (giudizio «poco valore» sull'intero sito, come AdSense), non un guasto tecnico. Finora si sono curati i sintomi (indicizzazione pagina per pagina, ritocchi singoli): non serve. Da oggi:
 1. Un solo piano di recupero (esameb1-piano-recupero), costruito in UNA volta: pagine città, home, enti e date rifatte con informazioni uniche; pagine senza valore unite o tolte; promozione del libro ridotta a un punto per pagina, dove serve al lettore.
