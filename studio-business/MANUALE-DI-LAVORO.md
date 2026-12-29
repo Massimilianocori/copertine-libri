@@ -1,5 +1,7 @@
 # Manuale di lavoro: regole e obblighi (vincolante)
 
+> **Dal 29/12/2026 per i siti vale anche `PIANO-ANTI-ERRORE.md`** (errori imparati con la regola e il controllo che li impedisce, sequenza fissa A-G, controlli `strumenti/qualita.py`). Dove i due testi dicono cose diverse vale il più severo.
+
 Massimiliano, 26/11/2026: «crea tutte le regole e obblighi di lavoro, segui il piano minuziosamente, ricontrolla il lavoro quando hai finito. Solo così evitiamo cazzate».
 
 Questo manuale vale per me, per ogni agente e per ogni routine automatica. Se una regola qui e una in REGOLE-FISSE.md sembrano in conflitto, vale la più prudente e lo si scrive a Massimiliano.

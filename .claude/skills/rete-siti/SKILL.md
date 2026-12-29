@@ -11,6 +11,7 @@ Scrivi sempre in italiano semplice: Massimiliano non è tecnico. Frasi brevi, nu
 
 ## 0. Prima di tutto
 Leggi, in quest'ordine:
+0. `studio-business/PIANO-ANTI-ERRORE.md`: **vincolante per ogni lavoro su un sito** (29/12/2026). Sequenza A-G, `strumenti/qualita.py contenuto` prima e `qualita.py live` dopo ogni pubblicazione; «fatto» solo dopo il controllo online.
 1. `studio-business/CRUSCOTTO-RETE.md`: stato di ogni sito, numeri, decisioni in corso. **È la memoria della rete**: ciò che non c'è scritto lì non esiste per la sessione dopo.
 2. `studio-business/STRATEGIA.md`: direzione, cancello fiscale (sez. 10), piano di crescita (sez. 11).
 3. `studio-business/REGOLE-FISSE.md`: regole di Massimiliano e standard di qualità.

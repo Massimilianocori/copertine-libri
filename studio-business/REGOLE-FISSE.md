@@ -1,5 +1,7 @@
 # Regole fisse di Massimiliano (valide per qualsiasi idea futura)
 
+> **VINCOLANTE (29/12/2026, Massimiliano: «non devi più sbagliare», «ogni volta segui il piano, controlla tutto ogni volta»): ogni lavoro su un sito segue `studio-business/PIANO-ANTI-ERRORE.md` passo per passo (errori imparati, sequenza A-G, controlli `strumenti/qualita.py contenuto` prima e `qualita.py live` dopo ogni pubblicazione). «Fatto» solo dopo il controllo online.**
+
 > **VINCOLANTE (26/11/2026): prima di qualsiasi lavoro leggere e seguire `studio-business/MANUALE-DI-LAVORO.md` (prima, durante, cancello di pubblicazione, ricontrollo dopo) e scrivere la scheda di `PIANO-OBBLIGATORIO.md`.**
 
 
