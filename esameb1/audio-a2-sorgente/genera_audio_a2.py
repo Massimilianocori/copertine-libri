@@ -7,7 +7,8 @@ Ogni pezzo viene ritrascritto con faster-whisper «small» e rigenerato se la so
 
 Regole del file dei testi (A2_testi_audio.txt): italiano standard, lento (110-120 parole al minuto), 0,5 s tra le
 battute, 2 s tra un messaggio e l'altro; i nomi prima dei due punti non si leggono, «Annuncio N», «Messaggio N»,
-«Persona N», «Notizia N» sì; voci col sesso indicato; ogni file contiene il testo UNA volta.
+«Persona N», «Notizia N» sì; voci col sesso indicato.
+Ogni file contiene il testo DUE volte (richiesta di Massimiliano del 30/12/2026): testo, 10 s di silenzio, lo stesso audio.
 
 Uso: python genera_audio_a2.py A2_testi_audio.txt CARTELLA_USCITA [numeri tracce...]
 Variabili: THREADS (thread torch), TEMPO (velocità applicata a ogni pezzo con rubberband, <1 = più lento).
@@ -33,6 +34,7 @@ PAUSA_BATTUTA = 0.5      # tra le battute e tra i paragrafi
 PAUSA_FRASE = 0.25       # tra i pezzi della stessa battuta
 PAUSA_ELEMENTI = 2.0     # tra un messaggio (annuncio, persona, notizia) e l'altro
 PAUSA_DOPO_NUMERO = 0.8  # dopo «Annuncio uno.»
+PAUSA_RIPETIZIONE = 9.0  # + 1 s di coda della prima lettura = 10 s di silenzio tra le due letture
 
 # Voce di ogni testo letto da una persona sola, e degli elementi numerati (scelte dove il file dice «a scelta» o «F o M»)
 VOCE_UNICA = {2: F, 4: F, 8: M, 10: F, 12: M, 16: M, 18: M, 20: F, 24: M, 26: F, 28: F, 32: M, 34: F, 36: M, 40: F}
@@ -212,7 +214,9 @@ def rendi(n, nome_file, titolo, corpo, uscita):
                 parti.append(silenzio(PAUSA_BATTUTA))
             parti.append(sintesi(t, v))
     parti.append(silenzio(1.0))
-    audio = np.concatenate(parti)
+    una = np.concatenate(parti)
+    # 30/12/2026 (Massimiliano): il testo due volte, come al test: testo, 10 secondi di pausa, lo stesso audio
+    audio = np.concatenate([una, silenzio(PAUSA_RIPETIZIONE), una[int(SR * 0.7):]])
     audio = audio / max(1e-6, np.abs(audio).max()) * 0.89
     wav = uscita / nome_file.replace(".mp3", ".wav")
     sf.write(wav, audio, SR, subtype="PCM_16")

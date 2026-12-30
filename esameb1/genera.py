@@ -7653,6 +7653,7 @@ Le date e le sedi dell'esame sono nel <a href="../#date">calendario</a>.</p>"""
 # esameb1.eu/audio-a2: l'indirizzo non cambia mai. Titoli dal file dei testi (audio-a2-sorgente/A2_testi_audio.txt), durate in
 # dati/audio_a2.json (misurate sui file), MP3 in esameb1/audio-a2/ (main() li copia in sito/audio-a2/). Come /audio-libro/:
 # noindex, fuori sitemap, senza AdSense e fuori dal menu. Niente testi delle tracce e niente soluzioni (rovinano l'esercizio).
+# Àncore #t01 … #t40: i QR del libro puntano a esameb1.eu/audio-a2#tNN, non cambiarle.
 CARTELLA_AUDIO_A2 = RADICE / "audio-a2"
 # finché i 40 MP3 non sono pronti dati/audio_a2.json non esiste e la pagina non si genera; dopo, ogni file mancante ferma la generazione
 AUDIO_A2 = json.loads((DATI / "audio_a2.json").read_text(encoding="utf-8")) if (DATI / "audio_a2.json").exists() else None
@@ -7695,7 +7696,7 @@ def pagina_audio_a2():
         for k, t, f in tr:
             byte = (CARTELLA_AUDIO_A2 / f).stat().st_size
             righe.append(
-                f'<li id="traccia-{k:02d}" style="display:block;padding:14px 0;border-top:1px solid var(--linea,#ddd)">'
+                f'<li id="t{k:02d}" style="display:block;padding:14px 0;border-top:1px solid var(--linea,#ddd)">'
                 f'<div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:2.4rem;font-weight:800;line-height:1;min-width:3.2rem">{k:02d}</span>'
                 f'<span style="font-weight:600">{escape(t)}</span></div>'
                 f'<audio controls preload="none" src="../audio-a2/{f}" style="display:block;width:100%;margin-top:10px">'
@@ -7708,7 +7709,7 @@ def pagina_audio_a2():
     totale = sum(dur.values())
     corpo = f"""<section class="hero">
 <h1>Audio del libro Test Italiano A2 Permesso di Soggiorno</h1>
-<p class="lead">Le 40 tracce delle 20 simulazioni del libro, due per simulazione. Si ascoltano qui o si scaricano in MP3, gratis.</p>
+<p class="lead">Le 40 tracce delle 20 simulazioni del libro, due per simulazione. Si ascoltano qui o si scaricano in MP3, gratis. In ogni traccia il testo si sente due volte, con 10 secondi di pausa in mezzo.</p>
 <p><strong>Le voci sono sintetiche. Ascolta ogni traccia due volte, come al test.</strong></p>
 </section>
 <h2 id="indice">Indice delle simulazioni</h2>
