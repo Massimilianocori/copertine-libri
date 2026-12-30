@@ -468,3 +468,5 @@ Prossima misura: lunedì 30/11 (indicatore del recupero) e ogni mattina.
 
 **30/12/2026, EsameB1 pubblicato (42ce0bf3e):** la sitemap dei 65 vecchi indirizzi ora si legge sul vecchio host esameb1.netlify.app (200, noindex); prima finiva anche lei in 301 verso esameb1.eu e Search Console della proprietà vecchia non poteva leggerla. Azione di Massimiliano: Search Console → proprietà esameb1.netlify.app → Sitemap → invia `sitemap-vecchi-indirizzi.xml`. Così Google rilegge i vecchi URL e trova i 301 corretti il 29/12.
 30/12: Massimiliano ha inviato sitemap-vecchi-indirizzi.xml nella proprietà esameb1.netlify.app.
+
+**30/12/2026, sitemap dei vecchi indirizzi per tutti i siti:** PagaCCNL (63 URL) e Payroll (21 URL) pubblicati (4c8d31b6d), leggibili sul vecchio host, live 0 errori. Visa e BYF: codice pronto (c12210312), escono con la pubblicazione del 1/1. Azione di Massimiliano: inviare `sitemap-vecchi-indirizzi.xml` nelle proprietà paga-ccnl.netlify.app e payroll-tax-by-state.netlify.app oggi; visa-income-checker.netlify.app e before-you-fly.netlify.app dal 1/1.
