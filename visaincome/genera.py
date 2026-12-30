@@ -15828,6 +15828,19 @@ def extra():
   # da GitHub); visaincome/dati/cambi.json è solo il valore di riserva scritto nelle pagine.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
 
+# 30/12/2026: unica eccezione al 301 del vecchio indirizzo: la sitemap dei vecchi URL resta leggibile su visa-income-checker.netlify.app,
+# così Search Console (proprietà del vecchio indirizzo) fa rileggere a Google i vecchi URL e trova i 301 verso il dominio.
+[[redirects]]
+  from = "https://visa-income-checker.netlify.app/sitemap-vecchi-indirizzi.xml"
+  to = "/sitemap-vecchi-indirizzi.xml"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/sitemap-vecchi-indirizzi.xml"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # Dominio proprio dall'8/11/2026: il vecchio indirizzo visa-income-checker.netlify.app porta al nuovo, pagina per pagina.
 [[redirects]]
   from = "https://visa-income-checker.netlify.app/*"

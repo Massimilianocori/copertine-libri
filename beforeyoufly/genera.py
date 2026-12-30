@@ -12001,6 +12001,19 @@ def extra():
   # Deploy only when something changed in beforeyoufly/sito.
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
 
+# 30/12/2026: unica eccezione al 301 del vecchio indirizzo: la sitemap dei vecchi URL resta leggibile su before-you-fly.netlify.app,
+# così Search Console (proprietà del vecchio indirizzo) fa rileggere a Google i vecchi URL e trova i 301 verso il dominio.
+[[redirects]]
+  from = "https://before-you-fly.netlify.app/sitemap-vecchi-indirizzi.xml"
+  to = "/sitemap-vecchi-indirizzi.xml"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/sitemap-vecchi-indirizzi.xml"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
 # Dominio proprio dall'8/11/2026: il vecchio indirizzo before-you-fly.netlify.app porta al nuovo, pagina per pagina.
 [[redirects]]
   from = "https://before-you-fly.netlify.app/*"
