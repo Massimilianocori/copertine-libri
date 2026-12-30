@@ -25,7 +25,7 @@ QUI = Path(__file__).resolve().parent
 RIF = {"F": QUI.parent / "audio-libro" / "voci" / "ref-F.flac", "M": QUI.parent / "audio-libro" / "voci" / "ref-M.flac"}
 SOGLIA, TENTATIVI = 0.95, 4
 MAX_CARATTERI = 200
-TEMPO = float(os.environ.get("TEMPO", "1.0"))
+TEMPO = float(os.environ.get("TEMPO", "0.75"))  # 30/12/2026: Chatterbox parla a ~170 parole/min; 0,75 → ~125 nel parlato, ~115 con le pause
 CFG = float(os.environ.get("CFG", "0.5"))  # cfg_weight di Chatterbox: più basso = parlato più lento e posato
 F, M, M2, F2 = "F", "M", "M2", "F2"
 
@@ -130,6 +130,7 @@ def pezzo(g, voce, seme):
         torch.manual_seed(seme * 10 + k)
         t0 = time.time()
         a = taglia(MODELLO.generate(dire, language_id="it", cfg_weight=CFG).squeeze().numpy().astype(np.float32))
+        a = ritocca(a, {M2: 0.89, F2: 0.92}.get(voce, 1.0), TEMPO)  # il controllo si fa sull'audio definitivo (rallentato)
         sec = time.time() - t0
         segs, _ = WHISPER.transcribe(librosa.resample(a, orig_sr=SR, target_sr=16000), language="it", beam_size=5)
         trascr = " ".join(s.text for s in segs).strip()
@@ -142,7 +143,7 @@ def pezzo(g, voce, seme):
         if s >= SOGLIA:
             break
     LOG.append(migliore[0])
-    a = ritocca(migliore[1], {M2: 0.89, F2: 0.92}.get(voce, 1.0), TEMPO)
+    a = migliore[1]
     PAROLATO[0] += len(normalizza(g))
     PAROLATO[1] += len(a) / SR
     return a
