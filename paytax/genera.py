@@ -93,6 +93,9 @@ FAQ = carica("faq.json")["faq"]
 AFF = carica("affiliati.json")
 ORDINE = motore.ORDINE
 OGGI = date.today()
+# 30/12/2026: l'amnistia QLD sulla riduzione regionale finisce il 31/12/2026; dal 1/1/2027 le frasi lo dicono al passato.
+AMN_FINITA = OGGI > date(2026, 12, 31)
+AMN = "a temporary amnesty, which ended on 31 December 2026," if AMN_FINITA else "a temporary amnesty, until 31 December 2026,"
 
 MESI = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
@@ -700,7 +703,7 @@ STATI = {
         "esempi": ["qld_annual_deduction", "qld_fixed_periodic", "qld_levy_112m", "qld_levy_interstate", "qld_levy_group"],
         "mensile": "The monthly deduction starts at <strong>$108,333</strong>.[[qld_deductions]] Register within 7 days of the first month in which your Australian wages (or your group's) exceed <strong>$25,000 a week</strong>.[[qld_register]]",
         "scadenze": "Periodic returns are due 7 days after the end of the month (December 2026: 14 January 2027). There is no June periodic return; the 2026-27 annual return is due on <strong>21 July 2027</strong>.[[qld_due]]",
-        "cambiato": "Rates and threshold are unchanged. The regional discount runs until 30 June 2030; on 11 November 2026 QRO announced a temporary amnesty, until 31 December 2026, for certain employers who incorrectly claimed it.[[qld_regional,qld_amnesty]]",
+        "cambiato": "Rates and threshold are unchanged. The regional discount runs until 30 June 2030; on 11 November 2026 QRO announced " + AMN + " for certain employers who incorrectly claimed it.[[qld_regional,qld_amnesty]]",
         "extra": [
             ("Mental health levy",
              "The levy is 0.25% of Queensland taxable wages above the primary threshold of $10 million, plus 0.5% above the additional threshold of $100 million. Both thresholds are shared by the "
@@ -1112,7 +1115,7 @@ def regionale():
     corpo += "<h2>Regional Queensland</h2><div class=\"testo\">"
     corpo += rim.t("<p>Regional Queensland is defined by seven ABS statistical areas (SA4): Cairns, Central Queensland, Darling Downs – Maranoa, Mackay – Isaac – Whitsunday, Queensland – Outback, "
                    "Townsville and Wide Bay. Short-term residents such as working holiday makers and PALM scheme workers generally do not have their principal place of residence there.[[qld_regional]]</p>"
-                   "<p>On 11 November 2026 QRO announced a temporary amnesty, until 31 December 2026, for certain employers who incorrectly claimed the discount.[[qld_amnesty]]</p></div>")
+                   "<p>On 11 November 2026 QRO announced " + AMN + " for certain employers who incorrectly claimed the discount.[[qld_amnesty]]</p></div>")
     corpo += "<h2>The 48 regional Victorian councils</h2><div class=\"testo\">"
     corpo += rim.t("<p>" + ", ".join(CONSIGLI_VIC) + ". The six alpine resorts (Mt Baw Baw, Mt Buller, Mt Hotham, Mt Stirling, Falls Creek and Lake Mountain) also count.[[vic_regional]]</p></div>")
     corpo += "<h2>Victoria: monthly returns versus the annual test</h2><div class=\"testo\">"
@@ -1348,7 +1351,7 @@ def cambiamenti():
     corpo += "<h2>The other states</h2><div class=\"testo\"><ul>"
     corpo += rim.t("<li><strong>NSW</strong>: $1,200,000 and 5.45%, as every year since 2022-23.[[nsw_rates]]</li>"
                    "<li><strong>Victoria</strong>: $1,000,000 and the 50% phase-out, both from 2025-26; the two surcharges for Australian wages above $10 million continue, the COVID-19 debt surcharge until 30 June 2033.[[vic_rates,vic_surcharges]]</li>"
-                   "<li><strong>Queensland</strong>: unchanged rates; regional discount to 30 June 2030 with an amnesty until 31 December 2026 for certain incorrect claims; "
+                   "<li><strong>Queensland</strong>: unchanged rates; regional discount to 30 June 2030 with an amnesty " + ("that ended on" if AMN_FINITA else "until") + " 31 December 2026 for certain incorrect claims; "
                    "the Home Ownership and Other Legislation Amendment Act 2026, assented on 22 October 2026, confirms the Commissioner may exclude a set of persons from a group.[[qld_regional,qld_amnesty,qld_hoola]]</li>"
                    "<li><strong>Western Australia</strong>: $1,000,000, 5.5%, diminishing to $7.5m.[[wa_calc]]</li>"
                    "<li><strong>South Australia</strong>: $1,500,000 and up to 4.95%.[[sa_rates]]</li>"
