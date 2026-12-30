@@ -1326,6 +1326,48 @@ def controlli_punti_prefetture(err, pagine):
     return n, scaduti
 
 
+def controlli_audio_a2(err, sitemap):
+    """30/12/2026: pagina esameb1.eu/audio-a2 del libro A2 (QR stampato nel libro: indirizzo e àncore #t01-#t40 non cambiano mai).
+    40 tracce in ordine con file esistenti, àncore, titolo esatto, riga sulle voci, noindex, niente AdSense, fuori sitemap,
+    nessuna frase dei testi delle tracce (niente trascrizioni né soluzioni), intestazioni noindex dei 40 MP3."""
+    if not (SITO.parent / "dati" / "audio_a2.json").exists():
+        return
+    pag = SITO / "audio-a2" / "index.html"
+    if not pag.is_file():
+        err.append("audio-a2: manca sito/audio-a2/index.html")
+        return
+    h = pag.read_text(encoding="utf-8")
+    src = re.findall(r'<audio [^>]*src="\.\./audio-a2/(a2-traccia-(\d\d)\.mp3)"', h)
+    if [int(n) for _, n in src] != list(range(1, 41)):
+        err.append(f"audio-a2: servono 40 lettori audio in ordine 01-40, trovati {len(src)}")
+    for f, _ in src:
+        if not (SITO / "audio-a2" / f).is_file():
+            err.append(f"audio-a2: manca il file {f}")
+        if f'href="../audio-a2/{f}" download' not in h:
+            err.append(f"audio-a2: manca il link per scaricare {f}")
+    for n in range(1, 41):
+        if h.count(f'id="t{n:02d}"') != 1:
+            err.append(f"audio-a2: àncora #t{n:02d} mancante o doppia")
+    if "<h1>Audio del libro Test Italiano A2 Permesso di Soggiorno</h1>" not in h:
+        err.append("audio-a2: titolo h1 diverso da quello stampato nel libro")
+    if "Le voci sono sintetiche. Ascolta ogni traccia due volte, come al test." not in h:
+        err.append("audio-a2: manca la riga «Le voci sono sintetiche. Ascolta ogni traccia due volte, come al test.»")
+    if 'content="noindex' not in h or "adsbygoogle" in h or "pagead2" in h:
+        err.append("audio-a2: deve essere noindex e senza AdSense")
+    if any(u.rstrip("/").endswith("/audio-a2") for u in sitemap):
+        err.append("audio-a2: non deve stare nella sitemap")
+    testi = (SITO.parent / "audio-a2-sorgente" / "A2_testi_audio.txt").read_text(encoding="utf-8")
+    corpo = unescape(re.sub(r"<[^>]+>", " ", h))
+    for riga in testi.splitlines():
+        riga = re.sub(r"^[A-ZÀ-Ü][\wà-ü' ]{0,20}( \d)?: ", "", riga.strip())
+        if len(riga) > 40 and not riga.startswith(("===", "#", "Voci:", "TRACCE", "Pagina", "Regole", "I nomi", "Nei dialoghi", "Nella pagina")) and riga[:40] in corpo:
+            err.append(f"audio-a2: la pagina contiene il testo di una traccia: «{riga[:50]}…»")
+    toml = (SITO / "netlify.toml").read_text(encoding="utf-8")
+    for n in range(1, 41):
+        if f'for = "/audio-a2/a2-traccia-{n:02d}.mp3"' not in toml:
+            err.append(f"audio-a2: netlify.toml senza intestazioni per a2-traccia-{n:02d}.mp3")
+
+
 def main():
     err = []
     pagine = sorted(SITO.rglob("*.html"))
@@ -1348,6 +1390,7 @@ def main():
     for u, giorno in voci:
         if registro.get(u[len(URL):], [None])[0] != giorno or not re.fullmatch(r"20\d\d-\d\d-\d\d", giorno):
             err.append(f"sitemap: lastmod di {u} diverso dal registro dati/lastmod.json")
+    controlli_audio_a2(err, sitemap)  # 30/12/2026
     robots = (SITO / "robots.txt").read_text(encoding="utf-8")
     if robots.count("Sitemap:") != 1 or f"Sitemap: {URL}sitemap.xml" not in robots:
         err.append("robots.txt: deve indicare solo sitemap.xml")
