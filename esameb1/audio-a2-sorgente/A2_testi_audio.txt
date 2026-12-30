@@ -2,7 +2,8 @@ TRACCE AUDIO DEL LIBRO "TEST ITALIANO A2 PERMESSO DI SOGGIORNO" (40 tracce)
 Pagina da creare: https://esameb1.eu/audio-a2 (il codice QR stampato nel libro porta qui: l'indirizzo non deve cambiare mai).
 Regole per la voce: italiano standard, velocità lenta (circa 110-120 parole al minuto), pausa di mezzo secondo tra le battute e di 2 secondi tra un messaggio e l'altro.
 I nomi prima dei due punti (Donna, Impiegato, Persona 1...) NON si leggono; "Annuncio 1", "Messaggio 1", "Persona 1", "Notizia 1" invece SI leggono.
-Nei dialoghi servono due voci diverse, con il sesso indicato. Ogni file contiene il testo una volta sola.
+Nei dialoghi servono due voci diverse, con il sesso indicato. Ogni file contiene il testo DUE volte, come al test: testo, pausa di 10 secondi, lo stesso testo (basta ripetere lo stesso audio nel file).
+Nella pagina ogni traccia ha la sua àncora: #t01 per la traccia 01, #t02 per la traccia 02 … #t40 per la traccia 40. I codici QR stampati nel libro portano a https://esameb1.eu/audio-a2#t01 ecc.: aprono la pagina già sulla traccia giusta. Se il sito aggiunge la barra finale (/audio-a2/), l'àncora deve continuare a funzionare.
 
 
 ################ SIMULAZIONE 1. Il Comune e la famiglia
