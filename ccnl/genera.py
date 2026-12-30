@@ -2147,12 +2147,28 @@ def extra():
         a_ = arrivo_rinvio(p_)   # 29/12/2026: con l'ancora della riga del livello nell'indice, come beforeyoufly
         righe += [f"{HOST_VECCHIO}/{p_} {URL_SITO}/{a_} 301!", f"{HOST_RAMO}/{p_} {URL_SITO}/{a_} 301!", f"/{p_} /{a_} 301"]
     (SITO / "_redirects").write_text("\n".join(righe) + "\n", encoding="utf-8")
+    _vecchi = json.loads((DATI / "vecchi_indirizzi.json").read_text(encoding="utf-8"))  # 30/12/2026
+    (SITO / "sitemap-vecchi-indirizzi.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{_vecchi['host']}{escape(p)}</loc></url>\n" for p in _vecchi["percorsi"]) + "</urlset>\n", encoding="utf-8")
     (SITO / "netlify.toml").write_text("""[build]
   publish = "."
   command = ""
   # Pubblica solo se è cambiato qualcosa in ccnl/sito (ogni pubblicazione consuma crediti Netlify).
   # Impostazioni del sito su Netlify: Base directory = ccnl/sito, Build command vuoto, Publish directory = "."
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+# 30/12/2026: unica eccezione al 301 del vecchio indirizzo: la sitemap dei vecchi URL resta leggibile su paga-ccnl.netlify.app,
+# così Search Console (proprietà del vecchio indirizzo) fa rileggere a Google i vecchi URL e trova i 301 verso il dominio.
+[[redirects]]
+  from = "https://paga-ccnl.netlify.app/sitemap-vecchi-indirizzi.xml"
+  to = "/sitemap-vecchi-indirizzi.xml"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/sitemap-vecchi-indirizzi.xml"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 # Dominio proprio dal 13/11/2026: il vecchio indirizzo paga-ccnl.netlify.app porta al nuovo, pagina per pagina.
 [[redirects]]

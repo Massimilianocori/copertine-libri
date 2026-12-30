@@ -1,0 +1,27 @@
+{
+ "_nota": "30/12/2026: tutti gli indirizzi mai stati nelle sitemap di payroll-tax-by-state.netlify.app (storia git), controllati il 30/12: ognuno arriva con un solo 301 a una pagina 200 del dominio. genera.py scrive sito/sitemap-vecchi-indirizzi.xml, leggibile sul vecchio host (eccezione al 301 in netlify.toml), da inviare a mano nella proprietà Search Console del vecchio indirizzo. Non sta nell'indice delle sitemap né in robots.txt.",
+ "host": "https://payroll-tax-by-state.netlify.app",
+ "percorsi": [
+  "/",
+  "/about/",
+  "/act/",
+  "/calculator/",
+  "/due-dates/",
+  "/grouping/",
+  "/how-we-check/",
+  "/interstate-wages/",
+  "/nsw/",
+  "/nt/",
+  "/over-the-threshold/",
+  "/payday-super/",
+  "/privacy/",
+  "/qld/",
+  "/regional-rates/",
+  "/sa/",
+  "/tas/",
+  "/thresholds-history/",
+  "/vic/",
+  "/wa/",
+  "/what-changed-2026-27/"
+ ]
+}

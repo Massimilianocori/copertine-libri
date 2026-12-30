@@ -2573,12 +2573,28 @@ def extra():
     MON.scrivi_ads_txt(SITO_ID, SITO)
     voci = "".join(f"<url><loc>{URL_SITO}/{u}</loc><lastmod>{d}</lastmod></url>" for u, d in date_lastmod())
     (SITO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{voci}</urlset>\n', encoding="utf-8")
+    _vecchi = json.loads((DATI / "vecchi_indirizzi.json").read_text(encoding="utf-8"))  # 30/12/2026
+    (SITO / "sitemap-vecchi-indirizzi.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{_vecchi['host']}{escape(p)}</loc></url>\n" for p in _vecchi["percorsi"]) + "</urlset>\n", encoding="utf-8")
     (SITO / "netlify.toml").write_text("""[build]
   publish = "."
   command = ""
   # Pubblica solo se è cambiato qualcosa in paytax/sito (ogni pubblicazione consuma crediti Netlify).
   # Impostazioni del sito su Netlify: Base directory = paytax/sito, Build command vuoto, Publish directory = "."
   ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+# 30/12/2026: unica eccezione al 301 del vecchio indirizzo: la sitemap dei vecchi URL resta leggibile su payroll-tax-by-state.netlify.app,
+# così Search Console (proprietà del vecchio indirizzo) fa rileggere a Google i vecchi URL e trova i 301 verso il dominio.
+[[redirects]]
+  from = "https://payroll-tax-by-state.netlify.app/sitemap-vecchi-indirizzi.xml"
+  to = "/sitemap-vecchi-indirizzi.xml"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/sitemap-vecchi-indirizzi.xml"
+  [headers.values]
+    X-Robots-Tag = "noindex"
 
 # Dominio proprio dal 13/11/2026: il vecchio indirizzo payroll-tax-by-state.netlify.app porta al nuovo, pagina per pagina.
 [[redirects]]
