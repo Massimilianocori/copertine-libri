@@ -11,3 +11,7 @@ Dati: GoatCounter 1/11-29/12 (visite da Google, ChatGPT, Bing per pagina), seoda
 | Payroll | 153 visite, 127 su /due-dates/ | Nessun prodotto adatto (pubblico di aziende australiane, poche visite). | Niente da aggiungere. Decisione il 31/1. |
 
 Conclusione: l'unica idea con domanda vera è il **libro colf e badanti**, da mettere su PagaCCNL (sezione lavoro domestico) e da vendere soprattutto su Amazon.it. Prima della scrittura: prova BookBeam del collega dei libri.
+
+## Correzione di Massimiliano (30/12, sera)
+«Quelle sono le ricerche di gente che cerca personale, non il libro.» Giusto: «colf» e «badante» le cerca chi vuole assumere qualcuno o cerca lavoro. Le ricerche da datore di lavoro («contratto badante» 1.900, «busta paga colf» 1.300, «contratto colf» 1.000) trovano risposte gratuite (INPS, Assindatcolf, calcolatori), e «libro badanti» fa 0. **Nessuna prova che un libro venda. Idea scartata.** Per i 4 siti fermi non c'è un libro da fare: resta solo la prova HelloSafe su Visa (verdetto 11/1), poi la decisione del 31/1.
+Regola per i prossimi studi: misurare le ricerche di chi compra (libro, guida, manuale, esercizi, quiz) e non quelle dell'argomento.
