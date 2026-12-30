@@ -1259,7 +1259,7 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
     # 27/12/2026 (piano di recupero 5.8, azione 7): il piede segue solo il percorso B1 → cittadinanza (la carta di soggiorno resta: è il
     # ponte test A2 / esonero dal B1). Ricongiungimento, permesso per motivi familiari, idoneità alloggiativa e decreto flussi non sono
     # più nel piede: le prime tre restano linkate tra loro e dalle guide, il decreto flussi è tolto (rinvio 301).
-    piede_famiglia = "" if percorso.startswith("audio-libro/") else (
+    piede_famiglia = "" if percorso.startswith(("audio-libro/", "audio-a2/")) else (
         f'<li><a href="{rel}dopo-esame/">Dopo l\'esame: certificato</a></li>'  # 15/11/2026
         f'<li><a href="{rel}cpia/">CPIA: sedi e corsi</a></li>')  # 20/11/2026
     testo = f"""<!DOCTYPE html>
@@ -7649,6 +7649,77 @@ Le date e le sedi dell'esame sono nel <a href="../#date">calendario</a>.</p>"""
                               "gratis. Voce sintetica."), corpo, indicizza=False)
 
 
+# Audio del libro A2 (30/12/2026): le 40 tracce del libro «Test Italiano A2 Permesso di Soggiorno». Il QR del libro porta a
+# esameb1.eu/audio-a2: l'indirizzo non cambia mai. Titoli dal file dei testi (audio-a2-sorgente/A2_testi_audio.txt), durate in
+# dati/audio_a2.json (misurate sui file), MP3 in esameb1/audio-a2/ (main() li copia in sito/audio-a2/). Come /audio-libro/:
+# noindex, fuori sitemap, senza AdSense e fuori dal menu. Niente testi delle tracce e niente soluzioni (rovinano l'esercizio).
+CARTELLA_AUDIO_A2 = RADICE / "audio-a2"
+# finché i 40 MP3 non sono pronti dati/audio_a2.json non esiste e la pagina non si genera; dopo, ogni file mancante ferma la generazione
+AUDIO_A2 = json.loads((DATI / "audio_a2.json").read_text(encoding="utf-8")) if (DATI / "audio_a2.json").exists() else None
+
+
+def struttura_audio_a2():
+    """[(numero, titolo simulazione, [(traccia, titolo, file)])] dal file dei testi: 20 simulazioni da 2 tracce."""
+    testo = (RADICE / "audio-a2-sorgente" / "A2_testi_audio.txt").read_text(encoding="utf-8")
+    sim = []
+    for riga in testo.splitlines():
+        m = re.match(r"^#+ SIMULAZIONE (\d+)\. (.+?)\s*$", riga)
+        if m:
+            sim.append((int(m.group(1)), m.group(2), []))
+            continue
+        m = re.match(r"^=== Traccia (\d+) \(file: (a2-traccia-\d+\.mp3)\) - (.+?)\s*$", riga)
+        if m:
+            sim[-1][2].append((int(m.group(1)), m.group(3), m.group(2)))
+    attese = [(k, [2 * k - 1, 2 * k]) for k in range(1, 21)]
+    if [(n, [t[0] for t in tr]) for n, _, tr in sim] != attese:
+        raise SystemExit("audio-a2: servono 20 simulazioni con le tracce 1-2, 3-4 … 39-40")
+    for _, _, tr in sim:
+        for n, _, f in tr:
+            if f != f"a2-traccia-{n:02d}.mp3" or not (CARTELLA_AUDIO_A2 / f).exists():
+                raise SystemExit(f"audio-a2: manca {f}")
+    return sim
+
+
+def pagina_audio_a2():
+    if AUDIO_A2 is None:
+        print("audio-a2: dati/audio_a2.json non c'è ancora, pagina non generata")
+        return
+    sim = struttura_audio_a2()
+    dur = {t["numero"]: t["durata_s"] for t in AUDIO_A2["tracce"]}
+    if sorted(dur) != list(range(1, 41)):
+        raise SystemExit("audio-a2: dati/audio_a2.json deve avere le durate delle 40 tracce")
+    indice = "".join(f'<li><a href="#simulazione-{n}">{n}. {escape(t)}</a></li>' for n, t, _ in sim)
+    blocchi = []
+    for n, titolo_sim, tr in sim:
+        righe = []
+        for k, t, f in tr:
+            byte = (CARTELLA_AUDIO_A2 / f).stat().st_size
+            righe.append(
+                f'<li id="traccia-{k:02d}" style="display:block;padding:14px 0;border-top:1px solid var(--linea,#ddd)">'
+                f'<div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:2.4rem;font-weight:800;line-height:1;min-width:3.2rem">{k:02d}</span>'
+                f'<span style="font-weight:600">{escape(t)}</span></div>'
+                f'<audio controls preload="none" src="../audio-a2/{f}" style="display:block;width:100%;margin-top:10px">'
+                f'<a href="../audio-a2/{f}">Ascolta la traccia {k:02d}</a></audio>'
+                f'<p class="small" style="margin:6px 0 0">{durata(dur[k])} min · {peso(byte)} · '
+                f'<a href="../audio-a2/{f}" download aria-label="Scarica la traccia {k:02d} in MP3">Scarica la traccia {k:02d} (MP3)</a></p></li>')
+        blocchi.append(f'<h2 id="simulazione-{n}">Simulazione {n}. {escape(titolo_sim)}</h2>'
+                       f'<ul style="list-style:none;padding:0;margin:0">{"".join(righe)}</ul>'
+                       f'<p class="small" style="margin:4px 0 18px"><a href="#indice">Torna all\'indice</a></p>')
+    totale = sum(dur.values())
+    corpo = f"""<section class="hero">
+<h1>Audio del libro Test Italiano A2 Permesso di Soggiorno</h1>
+<p class="lead">Le 40 tracce delle 20 simulazioni del libro, due per simulazione. Si ascoltano qui o si scaricano in MP3, gratis.</p>
+<p><strong>Le voci sono sintetiche. Ascolta ogni traccia due volte, come al test.</strong></p>
+</section>
+<h2 id="indice">Indice delle simulazioni</h2>
+<ol style="padding-left:1.4rem;line-height:1.9">{indice}</ol>
+<p class="small">40 file MP3, circa {round(totale / 60)} minuti in tutto.</p>
+{"".join(blocchi)}"""
+    pagina("audio-a2/index.html", titolo_pagina("Audio del libro Test Italiano A2 Permesso di Soggiorno"),
+           descrizione_pagina("Le 40 tracce audio del libro «Test Italiano A2 Permesso di Soggiorno»: 20 simulazioni, da ascoltare o "
+                              "scaricare in MP3, gratis. Voce sintetica."), corpo, indicizza=False)
+
+
 def pagina_libro():
     """27/12/2026 (piano di recupero 5.11): pagina /libro/, in indice. Cosa c'è nel libro e per chi è, solo con i fatti già nel repository:
     le 4 simulazioni (una per ente) e le 17 tracce audio di dati/audio_libro.json (titoli e durate), la guida ai 4 esami, i modelli di email
@@ -7996,7 +8067,9 @@ def extra(urls):
 
 # Tracce audio del libro (12/11/2026): cache lunga, fuori dai risultati di ricerca. Se una traccia cambia, cambiarle nome.
 """ + "".join(f'[[headers]]\n  for = "/audio-libro/{file_audio(t["numero"])}"\n  [headers.values]\n'
-              f'    Cache-Control = "public, max-age=31536000"\n    X-Robots-Tag = "noindex"\n\n' for t in AUDIO_LIBRO["tracce"]))
+              f'    Cache-Control = "public, max-age=31536000"\n    X-Robots-Tag = "noindex"\n\n' for t in AUDIO_LIBRO["tracce"])
+              + "".join(f'[[headers]]\n  for = "/audio-a2/a2-traccia-{n:02d}.mp3"\n  [headers.values]\n'
+              f'    Cache-Control = "public, max-age=31536000"\n    X-Robots-Tag = "noindex"\n\n' for n in (range(1, 41) if AUDIO_A2 is not None else [])))
     rinvii_vecchi_host_diretti()  # 29/12/2026: un solo 301 dai vecchi indirizzi .netlify.app alla pagina finale
     pagina("404.html", "Pagina non trovata | EsameB1", "Pagina non trovata.",
            '<section class="hero"><span class="occhiello">Errore 404</span><h1>Pagina non trovata</h1><p class="lead">Torna al <a href="/">calendario delle date</a>.</p>'
@@ -8096,6 +8169,10 @@ def main():
     (SITO / "audio-libro").mkdir()  # tracce del libro (12/11/2026): solo gli MP3, non lo script che li genera
     for t in AUDIO_LIBRO["tracce"]:
         shutil.copy(CARTELLA_AUDIO / file_audio(t["numero"]), SITO / "audio-libro" / file_audio(t["numero"]))
+    if AUDIO_A2 is not None:  # tracce del libro A2 (30/12/2026)
+        (SITO / "audio-a2").mkdir()
+        for n in range(1, 41):
+            shutil.copy(CARTELLA_AUDIO_A2 / f"a2-traccia-{n:02d}.mp3", SITO / "audio-a2" / f"a2-traccia-{n:02d}.mp3")
     for nome, contenuto in conserva.items():
         (SITO / nome).write_bytes(contenuto)
     home(prossime)
@@ -8158,6 +8235,7 @@ def main():
     privacy()
     urls.append("privacy.html")
     pagina_audio_libro()  # noindex: non va in sitemap
+    pagina_audio_a2()  # 30/12/2026: QR del libro A2; noindex, fuori sitemap
     urls += EN.genera(sys.modules[__name__], prossime)  # sezione inglese /en/ (genera_en.py)
     urls += LG.genera(sys.modules[__name__], prossime) if "uk" in LG.ORDINE else []  # sezioni /uk/ e /ro/ (tolte il 18/12/2026) (genera_lingue.py, pagine in genera_lingue_pagine.py)
     extra(urls)
