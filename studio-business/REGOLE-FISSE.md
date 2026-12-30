@@ -241,8 +241,12 @@ Ogni push sul ramo mette in coda una build per OGNI progetto Netlify collegato (
 - **(21/12/2026)** Un commit con `[skip netlify]` che cambia una cartella `sito/` NON è al sicuro: resta in attesa e va online con il primo push senza `[skip netlify]`, di qualunque sito (ogni progetto confronta con il SUO ultimo commit pubblicato). Quindi: in `sito/` si committa solo lavoro già revisionato e pronto ad andare online; il lavoro non revisionato resta fuori dal commit; prima di ogni pubblicazione controllare con `git diff --stat <ultimo commit pubblicato del sito> HEAD -- <sito>/sito` quali siti partono insieme e trattarli come un unico lotto (stessi controlli per tutti).
 - Se dopo il merge l'ultimo commit è un "Merge…", aggiungere un commit vuoto di note solo se serve davvero; altrimenti va bene così.
 
-## Netlify Personal dal 19/11/2026
-Massimiliano ha fatto l'upgrade a Personal il 19/11 (9 $/mese, 1.000 crediti al mese, pacchetti da 500 crediti a 5 $). Lo stop alle pubblicazioni è finito. Avvisarlo quando restano meno di ~100 crediti.
+## Netlify: di nuovo piano FREE (Massimiliano, 30/12/2026)
+Il 30/12 Massimiliano ha chiesto il passaggio da Personal (9 $/mese) a Free. Fino alla fine del periodo pagato (circa 18/1/2027) restano i 1.000 crediti; dal ciclo dopo **300 crediti al mese**, e se si superano Netlify sospende TUTTI i siti fino al ciclo seguente.
+- Dal 19/1/2027: al massimo **15 pubblicazioni al mese** in tutto (circa 15 crediti l'una, margine per banda e moduli), solo EsameB1 salvo errori gravi sugli altri siti.
+- Prima di ogni pubblicazione contare quelle del ciclo (coppie giorno × sito/ senza [skip netlify] dal 19 del mese). A 12 pubblicazioni: avvisare Massimiliano e pubblicare solo correzioni di date sbagliate.
+- Le tracce audio (B1 e A2) consumano banda: se Netlify segnala consumo alto, avvisare subito.
+(Storico: Personal dal 19/11/2026, 1.000 crediti al mese.)
 
 ## CONTROLLI OBBLIGATORI (regola rigida, Massimiliano 19/11/2026: «non puoi lasciare le cose senza controlli»; «se non facciamo questo perdiamo di credibilità»)
 Con 24 siti serve metodo. Queste regole valgono sempre, prima di qualsiasi lavoro nuovo:
