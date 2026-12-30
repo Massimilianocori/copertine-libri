@@ -44,6 +44,13 @@ Da controllare PRIMA di proporre un business, non dopo.
 ## NOME DI MASSIMILIANO SUI SITI: NO (29/12/2026)
 - Massimiliano: «non serve il mio nome, all'inizio il sito funzionava e non c'era». Nessun nome come autore o curatore su nessun sito; firma solo «A cura di <sito>». `CURATORE = None` in esameb1/genera.py resta così.
 
+## SOLO ESAMEB1 E LIBRI (decisione di Massimiliano, 30/12/2026)
+«Che cazzo stiamo lavorando a fare su siti che non portano a niente.» Incassi dei siti al 30/12: 0 €. L'unico guadagno vero è il libro B1 (e da gennaio l'A2).
+- Lavoro e crediti SOLO su EsameB1, e solo per ciò che porta a vendere i libri B1 e A2.
+- Visa Income, Before You Fly, PagaCCNL, Payroll: FERMI. Restano online come sono, niente riletture, niente costruzioni, niente pubblicazioni. Uniche eccezioni già fissate: le ricostruzioni del 1/1 (Visa cifre 2027, PagaCCNL) e del 2/1 (Payroll, amnistia QLD), solo per non lasciare cifre o frasi sbagliate. Routine di questi siti disattivate il 30/12.
+- 31/1/2027: si decide quali chiudere. Domini dei siti chiusi: non rinnovare (scadono a novembre 2027; togliere il rinnovo automatico su Namecheap).
+- Nessun dominio, sito o abbonamento nuovo senza un prodotto da vendere dietro.
+
 ## SCADENZA FISSA DEL RECUPERO (29/12/2026, Massimiliano: «ogni volta c'è qualche settimana e non si finisce mai»)
 - Mai più «qualche settimana» senza data. Date fisse: **10/1/2027** primo numero (impressioni Search Console EsameB1, soglia 150/giorno); **31/1/2027** decisione.
 - Il 31/1: se EsameB1 non ha almeno **300 impressioni al giorno** (media degli ultimi 7 giorni, foto di Search Console), stop ai crediti su EsameB1: resta acceso solo per date e sedi, nessun lavoro nuovo. Stessa regola per Visa, Before You Fly, PagaCCNL e Payroll con soglia = metà del loro picco di novembre in impressioni.
