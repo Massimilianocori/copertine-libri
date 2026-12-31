@@ -48,7 +48,12 @@
   "esempi/",
   "ente/",
   "libro/",
-  "dopo-esame/non-superato/"
+  "dopo-esame/non-superato/",
+  "citta/",
+  "cittadinanza/",
+  "risultati/",
+  "reddito-minimo-cittadinanza/",
+  "en/"
  ],
  "libro_diretto": [
   "esempi/",
@@ -69,7 +74,7 @@
   "ente/",
   "dopo-esame/non-superato/"
  ],
- "_nota_libro": "Piano di recupero del 27/12/2026 (studio-business/ESAMEB1-PIANO-RECUPERO.md, 5.11): il riquadro del libro sta solo dove chi legge prepara il B1. Un riquadro al massimo per pagina. Link diretto ad Amazon solo nelle 12 pagine B1 di /esempi/ di «libro_diretto» e nella pagina /libro/; home e /ente/ hanno un riquadro che porta a /libro/ (in home sotto i passi, in /ente/ dopo «Come prepararti»). Niente libro nelle pagine d'esempio degli altri livelli, in /dopo-esame/, /risultati/, città e guide. Il riquadro «libro CILS in preparazione» è tolto. 27/12/2026 (revisione): anche /dopo-esame/non-superato/ (chi non ha superato si prepara di nuovo), con il riquadro verso /libro/.",
+ "_nota_libro": "Piano di recupero del 27/12/2026 (studio-business/ESAMEB1-PIANO-RECUPERO.md, 5.11): il riquadro del libro sta solo dove chi legge prepara il B1. Un riquadro al massimo per pagina. Link diretto ad Amazon solo nelle 12 pagine B1 di /esempi/ di «libro_diretto» e nella pagina /libro/; home e /ente/ hanno un riquadro che porta a /libro/ (in home sotto i passi, in /ente/ dopo «Come prepararti»). Niente libro nelle pagine d'esempio degli altri livelli, in /dopo-esame/, /risultati/, città e guide. Il riquadro «libro CILS in preparazione» è tolto. 27/12/2026 (revisione): anche /dopo-esame/non-superato/ (chi non ha superato si prepara di nuovo), con il riquadro verso /libro/. 31/12/2026 (Massimiliano: «vende senza sito ma potrebbe vendere molto di più con il sito»): dati GoatCounter, clic sul libro ogni 100 pagine viste 5 il 3-16/12 (libro su 136 pagine, 29 clic in 2 settimane) e 2 il 17-30/12 (libro su 18 pagine, 6 clic); il 17-30/12 124 delle 295 viste erano su pagine senza libro (città, /cittadinanza/, /sedi/, /risultati/, /en/). Il libro torna, una striscia per pagina con link diretto ad Amazon, nelle pagine di chi prepara il B1 per la cittadinanza: città, /cittadinanza/, /risultati/, /reddito-minimo-cittadinanza/ e le pagine in inglese. Il libro conta più di AdSense, rifiutato due volte. Misura il 14/1/2027: clic sul libro ogni 100 viste. /sedi/ e /cpia/ restano senza (controlli di genera_sedi.py e genera_cpia.py: sono elenchi).",
  "modulo_solo_in": [
   "",
   "citta/",

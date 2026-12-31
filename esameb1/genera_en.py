@@ -393,6 +393,9 @@ def pagina_en(G, percorso, titolo, descrizione, corpo, it=None, jsonld=None):
     corpo = G.con_curatore(G.fonti_una_volta(corpo), rel_root, "en")
     if not G.modulo_ammesso(percorso):  # 27/12/2026 (piano di recupero 5.13): il modulo solo nel calendario in inglese
         corpo = G.senza_modulo(corpo, f"{rel}b1-exam-dates/#avvisami")
+    # 31/12/2026 (dati/struttura.json, «_nota_libro»): una striscia del libro in fondo al contenuto, link diretto ad Amazon
+    if G.libro_ammesso(percorso) and "privacy" not in percorso and not G._RE_LIBRO_PROPRIO.search(corpo):
+        corpo = corpo.rstrip() + "\n" + G.libro_mini_en(rel_root, "libro-en") + "\n"
     avvisami = "#avvisami" if 'id="avvisami"' in corpo else f"{rel}b1-exam-dates/#avvisami"
     # 27/12/2026 (piano di recupero 5.8): come nel piede italiano, niente pagina del ricongiungimento familiare nel piede
     guide_piede = "".join(f'<li><a href="{rel}{h}">{t}</a></li>' for h, _, t, _ in GUIDE if h not in PIEDE_SENZA)

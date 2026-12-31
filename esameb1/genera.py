@@ -1237,6 +1237,12 @@ def pagina(percorso, titolo, descrizione, corpo, jsonld=None, base=None, indiciz
     # /dopo-esame/ (dati/struttura.json, «libro_solo_in»). Dalle altre pagine si toglie qui, in un punto solo; disegno e link invariati.
     # 27/12/2026 (piano di recupero 5.11): un riquadro al massimo per pagina, e solo dove chi legge prepara il B1 (un_solo_libro).
     corpo = un_solo_libro(chiave_cit, corpo)
+    # 31/12/2026 (dati/struttura.json, «_nota_libro»): nelle pagine ammesse che non hanno un riquadro del libro (città, /cittadinanza/,
+    # /risultati/, /reddito-minimo-cittadinanza/, pagine in inglese; non /sedi/ e /cpia/) la striscia torna in fondo al contenuto, una sola, con link diretto ad Amazon.
+    if (chiave_cit != "libro/" and libro_ammesso(chiave_cit) and not libro_verso_pagina(chiave_cit)
+            and "privacy" not in chiave_cit and not _RE_LIBRO_PROPRIO.search(corpo)):
+        _sez = chiave_cit.split("/")[0] or "home"
+        corpo = corpo.rstrip() + "\n" + (libro_mini_en(rel, f"libro-en") if _sez == "en" else libro_mini(rel, f"libro-{_sez}")) + "\n"
     corpo, dopo_main = articoli_date(corpo), articoli_date(dopo_main)
     if not modulo_ammesso(percorso):  # 27/12/2026 (piano di recupero 5.13): il modulo solo dove si cercano date e scadenze
         corpo, dopo_main = senza_modulo(corpo, f"{rel or './'}#avvisami"), senza_modulo(dopo_main, f"{rel or './'}#avvisami")
@@ -1642,6 +1648,16 @@ def con_libro_cils(corpo, chiave):
 
 
 COPERTINA_LIBRO = "libro-b1.jpg"  # copertina in esameb1/assets/ (se manca: segnaposto «B1»); main() la copia in sito/
+
+
+def libro_mini_en(rel="", clic="libro-en"):
+    """31/12/2026: la striscia di libro_mini per le pagine in inglese (il libro è in italiano: lo dice)."""
+    cop = (f'<a href="{LIBRO_URL}" rel="noopener" target="_blank" data-libro-proprio="si" data-goatcounter-click="esameb1.eu/clic/{clic}" class="cop">'
+           f'<img src="{rel}{COPERTINA_LIBRO}" alt="Cover of the book {LIBRO_TITOLO}" width="64" height="83" loading="lazy"></a>'
+           if (RADICE / "assets" / COPERTINA_LIBRO).exists() else "")
+    return (f'<div class="libro-mini">{cop}<div><strong>Book (in Italian): {LIBRO_TITOLO}</strong>'
+            f'<small>One practice exam with answers for each exam board ({", ".join(SIMULAZIONI_LIBRO)}), plus email and speaking templates.</small>'
+            f'<a class="btn" href="{LIBRO_URL}" rel="noopener" target="_blank" data-libro-proprio="si" data-goatcounter-click="esameb1.eu/clic/{clic}">{ic("libro")}See the book on Amazon</a></div></div>')
 
 
 def libro_mini(rel="", clic="libro-pagine"):

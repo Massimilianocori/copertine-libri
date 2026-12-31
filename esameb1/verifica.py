@@ -114,7 +114,8 @@ def controlli_cpia(err):
 
 LIBRO_NOSTRO = "B0HRS46GSB"  # il nostro libro su Amazon: l'unico link che conta come «riquadro del libro»
 # Sezioni dove il riquadro del libro può stare (14/12/2026), scritte qui a mano apposta: devono coincidere con dati/struttura.json
-LIBRO_SOLO_IN = ("", "esempi/", "ente/", "libro/", "dopo-esame/non-superato/")  # 27/12/2026 (piano di recupero 5.11): via /dopo-esame/ tranne «non superato», più /libro/
+LIBRO_SOLO_IN = ("", "esempi/", "ente/", "libro/", "dopo-esame/non-superato/",  # 27/12/2026 (piano di recupero 5.11): via /dopo-esame/ tranne «non superato», più /libro/
+                 "citta/", "cittadinanza/", "risultati/", "reddito-minimo-cittadinanza/", "en/")  # 31/12/2026: striscia del libro dove si prepara il B1 per la cittadinanza
 MIN_PAROLE_PROPRIE_SITEMAP = 300  # scritta a mano apposta: deve coincidere con dati/struttura.json
 SITI_404 = ("poloparitariosanpietro.it/DanteAlighieriIsernia",)  # link esterni che il 14/12/2026 rispondevano 404: non devono tornare
 # Parole dei prodotti non usciti tolti il 14/12/2026 (pagina /per-le-scuole/, Pass, riquadro «Libro in arrivo»)
@@ -211,7 +212,7 @@ def controlli_struttura(err, sitemap, proprie):
                 err.append(f"{rel}: link a un indirizzo tolto: {href}")
         if LIBRO_NOSTRO in h:
             con_libro[percorso.split("/")[0] + "/" if "/" in percorso else percorso] += 1
-            if not (percorso in LIBRO_DIRETTO or percorso == "libro/"):  # 27/12/2026: il link ad Amazon solo nelle pagine B1 di /esempi/ e in /libro/
+            if not (percorso in LIBRO_DIRETTO or percorso == "libro/" or percorso.startswith(LIBRO_STRISCIA)):  # 27/12/2026 (31/12: + LIBRO_STRISCIA): il link ad Amazon solo nelle pagine B1 di /esempi/ e in /libro/
                 err.append(f"{rel}: link ad Amazon al libro fuori dalle pagine B1 di /esempi/ e da /libro/")
         senza_cils = RE_LIBRO_CILS.sub(" ", h)
         for modello in PRODOTTI_TOLTI:
@@ -876,6 +877,8 @@ RE_LIBRO_CILS = re.compile(r'<section class="card libro-cils" id="libro-cils".*?
 LIBRO_DIRETTO = ("esempi/", "esempi/cils/", "esempi/celi/", "esempi/plida/", "esempi/certit/", "esempi/celi-2/", "esempi/cils-b1-standard/",
                  "esempi/ascolto/", "esempi/prova-orale/", "esempi/prova-scritta/", "esempi/simulazione/", "esempi/confronto/")
 LIBRO_VERSO_PAGINA = ("", "ente/", "dopo-esame/non-superato/")
+# 31/12/2026: pagine con la striscia del libro e link diretto ad Amazon oltre a /esempi/ B1 e /libro/ (dati/struttura.json, «libro_solo_in»)
+LIBRO_STRISCIA = tuple(v for v in LIBRO_SOLO_IN if v and v not in ("esempi/", "ente/", "libro/") and v not in LIBRO_VERSO_PAGINA)
 MODULO_SOLO_IN = ("", "citta/", "ente/", "iscrizione/", "en/b1-exam-dates/")
 TOLTE_410 = ()  # 29/12/2026: decreto-flussi-click-day/ ora 301 a carta-di-soggiorno/ (richiesta di Massimiliano)  # pagine tolte dal piano senza una pagina che le sostituisca: 410 verso /pagina-tolta.html
 # 27/12/2026 (revisione): le 12 città con più visite prima del calo (piano, tabella 2b): tetto dello scheletro 20 %; le altre 15 al 25 %, finché
@@ -1051,6 +1054,10 @@ def controlli_piano_recupero(err, sitemap):
     if (tuple(S["libro_diretto"]) != LIBRO_DIRETTO or tuple(S["libro_verso_pagina"]) != LIBRO_VERSO_PAGINA
             or tuple(S["modulo_solo_in"]) != MODULO_SOLO_IN):
         err.append("piano di recupero: «libro_diretto», «libro_verso_pagina» o «modulo_solo_in» di dati/struttura.json diversi da verifica.py")
+    # 31/12/2026: la striscia del libro con link diretto ad Amazon torna anche nelle pagine di chi prepara il B1 per la cittadinanza
+    # (città, /cittadinanza/, /risultati/, /reddito-minimo-cittadinanza/, inglese): sono le voci di «libro_solo_in» oltre a home,
+    # /esempi/, /ente/, /libro/ e alle pagine «verso /libro/».
+    striscia = LIBRO_STRISCIA
     n_riq, n_amazon, n_moduli, max_riq = 0, 0, 0, 0
     citta_w = {}
     for f in sorted(SITO.rglob("*.html")):
@@ -1063,7 +1070,8 @@ def controlli_piano_recupero(err, sitemap):
         if len(riq) > 1:
             err.append(f"{rel}: {len(riq)} riquadri del libro (al massimo uno per pagina)")
         verso = any((v == "" and p == "") or (v and p.startswith(v)) for v in LIBRO_VERSO_PAGINA)
-        if riq and not (p in LIBRO_DIRETTO or verso or p == "libro/"):
+        diretto = p in LIBRO_DIRETTO or p == "libro/" or any(p.startswith(v) for v in striscia)
+        if riq and not (diretto or verso):
             err.append(f"{rel}: riquadro del libro in una pagina dove chi legge non prepara il B1")
         if verso and riq and ('class="libro-mini libro-sito"' not in riq[0] or LIBRO_NOSTRO in h):
             err.append(f"{rel}: in home e in /ente/ il riquadro del libro porta a /libro/, non ad Amazon")
@@ -1075,8 +1083,8 @@ def controlli_piano_recupero(err, sitemap):
             err.append(f"{rel}: pagina d'esempio di un altro livello con il link alla pagina del libro (il libro è sul B1)")
         if LIBRO_NOSTRO in h or RE_AMAZON.search(h):  # 27/12/2026: per dominio (amazon.*, amzn.*), non solo per codice del libro
             n_amazon += 1
-            if not (p in LIBRO_DIRETTO or p == "libro/"):
-                err.append(f"{rel}: link ad Amazon fuori dalle pagine B1 di /esempi/ e da /libro/")
+            if not diretto:
+                err.append(f"{rel}: link ad Amazon fuori dalle pagine dove chi legge prepara il B1 (dati/struttura.json)")
         if p.startswith(("", "en/")) and rel.endswith(".html"):
             for frase in sospese(h):
                 err.append(f"{rel}: testo che finisce con «:» e non ha niente dopo: «{frase}»")
@@ -1092,7 +1100,7 @@ def controlli_piano_recupero(err, sitemap):
             if re.search(r'<a href="(?:\.\./|\./)*(?:en/)?' + re.escape(v) + r'"(?![^>]*hreflang)', piede):
                 err.append(f"{rel}: nel piede c'è ancora il link a {v}")
         if p.startswith("citta/") and p.count("/") == 2 and URL + p in sitemap:
-            citta_w[p] = parole_main_piano(h)
+            citta_w[p] = parole_main_piano(RE_RIQUADRI_LIBRO.sub("", h))  # 31/12/2026: la striscia del libro non è testo della pagina
     libro = SITO / "libro" / "index.html"
     if not libro.exists() or URL + "libro/" not in sitemap or LIBRO_NOSTRO not in libro.read_text(encoding="utf-8"):
         err.append("libro/: la pagina del libro non esiste, non è in sitemap o non ha il link ad Amazon")

@@ -44,6 +44,11 @@ Da controllare PRIMA di proporre un business, non dopo.
 ## NOME DI MASSIMILIANO SUI SITI: NO (29/12/2026)
 - Massimiliano: «non serve il mio nome, all'inizio il sito funzionava e non c'era». Nessun nome come autore o curatore su nessun sito; firma solo «A cura di <sito>». `CURATORE = None` in esameb1/genera.py resta così.
 
+## IL LIBRO PRIMA DI ADSENSE (31/12/2026, Massimiliano: «vende senza sito ma potrebbe vendere molto di più con il sito»)
+- Il sito EsameB1 esiste per vendere i libri. Nessuna modifica toglie o sposta il libro per piacere ad AdSense o a Google senza misurare prima e dopo.
+- Ogni modifica che tocca il libro (dove sta, testo, link) si misura entro 7 giorni: clic sul libro ogni 100 pagine viste (`studio-business/strumenti/clic_libro.py`). Se scende, si torna indietro lo stesso giorno.
+- Errore del 14-27/12/2026: libro tolto da 118 pagine per AdSense, clic ogni 100 viste da 5 a 2, visto solo il 31/12.
+
 ## SOLO ESAMEB1 E LIBRI (decisione di Massimiliano, 30/12/2026)
 «Che cazzo stiamo lavorando a fare su siti che non portano a niente.» Incassi dei siti al 30/12: 0 €. L'unico guadagno vero è il libro B1 (e da gennaio l'A2).
 - Lavoro e crediti SOLO su EsameB1, e solo per ciò che porta a vendere i libri B1 e A2.
