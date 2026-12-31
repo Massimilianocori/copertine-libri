@@ -60,6 +60,7 @@ Da controllare PRIMA di proporre un business, non dopo.
 - Mai più «qualche settimana» senza data. Date fisse: **10/1/2027** primo numero (impressioni Search Console EsameB1, soglia 150/giorno); **31/1/2027** decisione.
 - Il 31/1: se EsameB1 non ha almeno **300 impressioni al giorno** (media degli ultimi 7 giorni, foto di Search Console), stop ai crediti su EsameB1: resta acceso solo per date e sedi, nessun lavoro nuovo. Stessa regola per Visa, Before You Fly, PagaCCNL e Payroll con soglia = metà del loro picco di novembre in impressioni.
 - Si dice a Massimiliano il numero e la decisione lo stesso giorno, senza rinvii.
+- 31/12/2026, Massimiliano: «Non compro più niente. Se si fa si lascia senza dominio». Se il 31/1 EsameB1 resta sotto soglia, l'eventuale sito nuovo dei libri (audio gratis, esercizi d'esempio, una pagina per libro; testi nuovi, mai copie di esameb1.eu) va su un indirizzo gratuito *.netlify.app, senza dominio e senza spese. Conta nelle 15 pubblicazioni al mese del piano gratuito Netlify.
 
 ## ESAMEB1: UN SOLO PIANO, POI FERMO (regola del 27/12/2026)
 Causa del crollo trovata il 27/12: aggiornamento di Google del 10-24/11/2026 (giudizio «poco valore» sull'intero sito, come AdSense), non un guasto tecnico. Finora si sono curati i sintomi (indicizzazione pagina per pagina, ritocchi singoli): non serve. Da oggi:
