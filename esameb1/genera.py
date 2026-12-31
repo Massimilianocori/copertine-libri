@@ -7689,7 +7689,7 @@ def pagina_audio_a2():
     dur = {t["numero"]: t["durata_s"] for t in AUDIO_A2["tracce"]}
     if sorted(dur) != list(range(1, 41)):
         raise SystemExit("audio-a2: dati/audio_a2.json deve avere le durate delle 40 tracce")
-    indice = "".join(f'<li><a href="#simulazione-{n}">{n}. {escape(t)}</a></li>' for n, t, _ in sim)
+    indice = "".join(f'<li><a href="#simulazione-{n}">Simulazione {n}. {escape(t)}</a> <span class="small">(tracce {2 * n - 1:02d}-{2 * n:02d})</span></li>' for n, t, _ in sim)
     blocchi = []
     for n, titolo_sim, tr in sim:
         righe = []
@@ -7699,7 +7699,7 @@ def pagina_audio_a2():
                 f'<li id="t{k:02d}" style="display:block;padding:14px 0;border-top:1px solid var(--linea,#ddd)">'
                 f'<div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:2.4rem;font-weight:800;line-height:1;min-width:3.2rem">{k:02d}</span>'
                 f'<span style="font-weight:600">{escape(t)}</span></div>'
-                f'<audio controls preload="none" src="../audio-a2/{f}" style="display:block;width:100%;margin-top:10px">'
+                f'<audio controls preload="none" aria-label="Traccia {k:02d}: {escape(t)}" src="../audio-a2/{f}" style="display:block;width:100%;height:54px;margin-top:10px">'
                 f'<a href="../audio-a2/{f}">Ascolta la traccia {k:02d}</a></audio>'
                 f'<p class="small" style="margin:6px 0 0">{durata(dur[k])} min · {peso(byte)} · '
                 f'<a href="../audio-a2/{f}" download aria-label="Scarica la traccia {k:02d} in MP3">Scarica la traccia {k:02d} (MP3)</a></p></li>')
@@ -7713,9 +7713,11 @@ def pagina_audio_a2():
 <p><strong>Le voci sono sintetiche. Ascolta ogni traccia due volte, come al test.</strong></p>
 </section>
 <h2 id="indice">Indice delle simulazioni</h2>
-<ol style="padding-left:1.4rem;line-height:1.9">{indice}</ol>
+<ul style="list-style:none;padding-left:0;line-height:1.9">{indice}</ul>
 <p class="small">40 file MP3, circa {round(totale / 60)} minuti in tutto.</p>
-{"".join(blocchi)}"""
+{"".join(blocchi)}
+<script>/* QR del libro: esameb1.eu/audio-a2#tNN. Ripete il salto alla traccia a pagina caricata (i lettori audio cambiano l'altezza). */
+addEventListener("load",function(){{var e=location.hash&&document.getElementById(location.hash.slice(1));if(e)setTimeout(function(){{e.scrollIntoView()}},50)}});</script>"""
     pagina("audio-a2/index.html", titolo_pagina("Audio del libro Test Italiano A2 Permesso di Soggiorno"),
            descrizione_pagina("Le 40 tracce audio del libro «Test Italiano A2 Permesso di Soggiorno»: 20 simulazioni, da ascoltare o "
                               "scaricare in MP3, gratis. Voce sintetica."), corpo, indicizza=False)
@@ -8070,7 +8072,7 @@ def extra(urls):
 """ + "".join(f'[[headers]]\n  for = "/audio-libro/{file_audio(t["numero"])}"\n  [headers.values]\n'
               f'    Cache-Control = "public, max-age=31536000"\n    X-Robots-Tag = "noindex"\n\n' for t in AUDIO_LIBRO["tracce"])
               + "".join(f'[[headers]]\n  for = "/audio-a2/a2-traccia-{n:02d}.mp3"\n  [headers.values]\n'
-              f'    Cache-Control = "public, max-age=31536000"\n    X-Robots-Tag = "noindex"\n\n' for n in (range(1, 41) if AUDIO_A2 is not None else [])))
+              f'    Cache-Control = "public, max-age=86400"\n    X-Robots-Tag = "noindex"\n\n' for n in (range(1, 41) if AUDIO_A2 is not None else [])))
     rinvii_vecchi_host_diretti()  # 29/12/2026: un solo 301 dai vecchi indirizzi .netlify.app alla pagina finale
     pagina("404.html", "Pagina non trovata | EsameB1", "Pagina non trovata.",
            '<section class="hero"><span class="occhiello">Errore 404</span><h1>Pagina non trovata</h1><p class="lead">Torna al <a href="/">calendario delle date</a>.</p>'

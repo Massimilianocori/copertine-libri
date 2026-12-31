@@ -251,7 +251,7 @@ if __name__ == "__main__":
     for n, nome_file, titolo, corpo in tutte:
         if scelte and n not in scelte:
             continue
-        LOG, CONTATORE, PAROLATO = [], [n * 1000], [0, 0.0]
+        LOG, CONTATORE, PAROLATO = [], [n * 1000 + int(os.environ.get("SEME", "0"))], [0, 0.0]  # SEME: altri semi per rifare una traccia
         t0 = time.time()
         durata, peso = rendi(n, nome_file, titolo, corpo, uscita)
         sotto = [x for x in LOG if x["somiglianza"] < SOGLIA]

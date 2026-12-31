@@ -1,0 +1,445 @@
+{
+ "_nota": "Tracce del libro «Test Italiano A2 Permesso di Soggiorno», pagina /audio-a2/ (noindex, fuori sitemap, senza AdSense). File in esameb1/audio-a2/, generati con audio-a2-sorgente/genera_audio_a2.py e controllati il 31/12/2026 con controlla_audio_a2.py: testo due volte con 10 s di silenzio, somiglianza della ritrascrizione di ciascuna lettura con il testo della stessa traccia.",
+ "tracce": [
+  {
+   "numero": 1,
+   "titolo": "All'ufficio anagrafe",
+   "durata_s": 152,
+   "somiglianza": [
+    0.97,
+    0.977
+   ],
+   "parole_al_minuto_con_pause": 112.6,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 2,
+   "titolo": "Un messaggio dalla scuola",
+   "durata_s": 145,
+   "somiglianza": [
+    0.962,
+    0.962
+   ],
+   "parole_al_minuto_con_pause": 130.3,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 3,
+   "titolo": "Dal medico di famiglia",
+   "durata_s": 149,
+   "somiglianza": [
+    0.992,
+    0.976
+   ],
+   "parole_al_minuto_con_pause": 107.2,
+   "silenzio_s": 10.4
+  },
+  {
+   "numero": 4,
+   "titolo": "La voce automatica dell'ospedale",
+   "durata_s": 174,
+   "somiglianza": [
+    0.969,
+    0.99
+   ],
+   "parole_al_minuto_con_pause": 114.3,
+   "silenzio_s": 10.3
+  },
+  {
+   "numero": 5,
+   "titolo": "Un colloquio di lavoro",
+   "durata_s": 150,
+   "somiglianza": [
+    0.981,
+    0.97
+   ],
+   "parole_al_minuto_con_pause": 115.6,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 6,
+   "titolo": "Cinque annunci alla radio",
+   "durata_s": 169,
+   "somiglianza": [
+    0.975,
+    0.957
+   ],
+   "parole_al_minuto_con_pause": 104.5,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 7,
+   "titolo": "Una telefonata per un appartamento",
+   "durata_s": 164,
+   "somiglianza": [
+    0.958,
+    0.979
+   ],
+   "parole_al_minuto_con_pause": 112.0,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 8,
+   "titolo": "Il messaggio dell'amministratore",
+   "durata_s": 160,
+   "somiglianza": [
+    0.938,
+    0.949
+   ],
+   "parole_al_minuto_con_pause": 108.1,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 9,
+   "titolo": "Cambiare un vestito",
+   "durata_s": 140,
+   "somiglianza": [
+    0.966,
+    0.953
+   ],
+   "parole_al_minuto_con_pause": 111.1,
+   "silenzio_s": 10.7
+  },
+  {
+   "numero": 10,
+   "titolo": "Al supermercato",
+   "durata_s": 139,
+   "somiglianza": [
+    0.986,
+    0.971
+   ],
+   "parole_al_minuto_con_pause": 128.6,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 11,
+   "titolo": "Alla biglietteria della stazione",
+   "durata_s": 148,
+   "somiglianza": [
+    0.956,
+    0.943
+   ],
+   "parole_al_minuto_con_pause": 106.8,
+   "silenzio_s": 10.3
+  },
+  {
+   "numero": 12,
+   "titolo": "Un annuncio in metropolitana",
+   "durata_s": 173,
+   "somiglianza": [
+    0.961,
+    0.954
+   ],
+   "parole_al_minuto_con_pause": 105.8,
+   "silenzio_s": 10.7
+  },
+  {
+   "numero": 13,
+   "titolo": "L'iscrizione al corso",
+   "durata_s": 155,
+   "somiglianza": [
+    0.976,
+    0.976
+   ],
+   "parole_al_minuto_con_pause": 105.2,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 14,
+   "titolo": "Cinque messaggi vocali",
+   "durata_s": 174,
+   "somiglianza": [
+    0.899,
+    0.935
+   ],
+   "parole_al_minuto_con_pause": 107.2,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 15,
+   "titolo": "Una festa di compleanno",
+   "durata_s": 137,
+   "somiglianza": [
+    0.992,
+    0.992
+   ],
+   "parole_al_minuto_con_pause": 114.1,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 16,
+   "titolo": "La festa del quartiere",
+   "durata_s": 165,
+   "somiglianza": [
+    0.963,
+    0.957
+   ],
+   "parole_al_minuto_con_pause": 115.4,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 17,
+   "titolo": "All'ufficio postale",
+   "durata_s": 158,
+   "somiglianza": [
+    0.973,
+    0.977
+   ],
+   "parole_al_minuto_con_pause": 105.0,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 18,
+   "titolo": "Un messaggio dalla banca",
+   "durata_s": 174,
+   "somiglianza": [
+    0.974,
+    0.97
+   ],
+   "parole_al_minuto_con_pause": 113.0,
+   "silenzio_s": 10.3
+  },
+  {
+   "numero": 19,
+   "titolo": "In piscina",
+   "durata_s": 145,
+   "somiglianza": [
+    1.0,
+    0.992
+   ],
+   "parole_al_minuto_con_pause": 115.8,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 20,
+   "titolo": "Che cosa fare in città",
+   "durata_s": 142,
+   "somiglianza": [
+    0.993,
+    0.993
+   ],
+   "parole_al_minuto_con_pause": 126.5,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 21,
+   "titolo": "In un ufficio per stranieri",
+   "durata_s": 158,
+   "somiglianza": [
+    1.0,
+    1.0
+   ],
+   "parole_al_minuto_con_pause": 104.0,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 22,
+   "titolo": "In quale ufficio?",
+   "durata_s": 171,
+   "somiglianza": [
+    0.972,
+    0.937
+   ],
+   "parole_al_minuto_con_pause": 104.9,
+   "silenzio_s": 10.4
+  },
+  {
+   "numero": 23,
+   "titolo": "In albergo",
+   "durata_s": 151,
+   "somiglianza": [
+    0.937,
+    0.921
+   ],
+   "parole_al_minuto_con_pause": 103.7,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 24,
+   "titolo": "In aeroporto",
+   "durata_s": 164,
+   "somiglianza": [
+    0.95,
+    0.947
+   ],
+   "parole_al_minuto_con_pause": 119.3,
+   "silenzio_s": 10.3
+  },
+  {
+   "numero": 25,
+   "titolo": "Il telefono rotto",
+   "durata_s": 151,
+   "somiglianza": [
+    1.0,
+    1.0
+   ],
+   "parole_al_minuto_con_pause": 105.9,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 26,
+   "titolo": "Una lavatrice nuova",
+   "durata_s": 154,
+   "somiglianza": [
+    0.974,
+    0.993
+   ],
+   "parole_al_minuto_con_pause": 126.9,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 27,
+   "titolo": "Al ristorante",
+   "durata_s": 150,
+   "somiglianza": [
+    0.991,
+    0.966
+   ],
+   "parole_al_minuto_con_pause": 101.0,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 28,
+   "titolo": "Una ricetta alla radio",
+   "durata_s": 154,
+   "somiglianza": [
+    0.97,
+    0.97
+   ],
+   "parole_al_minuto_con_pause": 125.4,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 29,
+   "titolo": "All'asilo",
+   "durata_s": 140,
+   "somiglianza": [
+    0.97,
+    0.97
+   ],
+   "parole_al_minuto_con_pause": 123.0,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 30,
+   "titolo": "Di chi parlano?",
+   "durata_s": 170,
+   "somiglianza": [
+    0.959,
+    0.938
+   ],
+   "parole_al_minuto_con_pause": 107.5,
+   "silenzio_s": 10.4
+  },
+  {
+   "numero": 31,
+   "titolo": "Una telefonata al 112",
+   "durata_s": 148,
+   "somiglianza": [
+    0.968,
+    0.972
+   ],
+   "parole_al_minuto_con_pause": 109.1,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 32,
+   "titolo": "Consigli per il caldo",
+   "durata_s": 171,
+   "somiglianza": [
+    0.957,
+    0.981
+   ],
+   "parole_al_minuto_con_pause": 120.2,
+   "silenzio_s": 10.3
+  },
+  {
+   "numero": 33,
+   "titolo": "Cambiare un turno",
+   "durata_s": 143,
+   "somiglianza": [
+    0.992,
+    0.992
+   ],
+   "parole_al_minuto_con_pause": 115.5,
+   "silenzio_s": 10.3
+  },
+  {
+   "numero": 34,
+   "titolo": "Il primo giorno di lavoro",
+   "durata_s": 154,
+   "somiglianza": [
+    0.972,
+    0.972
+   ],
+   "parole_al_minuto_con_pause": 132.9,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 35,
+   "titolo": "Dove butto questo?",
+   "durata_s": 166,
+   "somiglianza": [
+    1.0,
+    0.993
+   ],
+   "parole_al_minuto_con_pause": 108.0,
+   "silenzio_s": 10.3
+  },
+  {
+   "numero": 36,
+   "titolo": "Lavori in via Garibaldi",
+   "durata_s": 165,
+   "somiglianza": [
+    0.976,
+    0.941
+   ],
+   "parole_al_minuto_con_pause": 115.1,
+   "silenzio_s": 10.1
+  },
+  {
+   "numero": 37,
+   "titolo": "Dal veterinario",
+   "durata_s": 146,
+   "somiglianza": [
+    0.95,
+    0.949
+   ],
+   "parole_al_minuto_con_pause": 114.7,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 38,
+   "titolo": "Il tempo in Italia",
+   "durata_s": 169,
+   "somiglianza": [
+    0.978,
+    0.97
+   ],
+   "parole_al_minuto_con_pause": 101.8,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 39,
+   "titolo": "Il corso per la patente",
+   "durata_s": 165,
+   "somiglianza": [
+    0.955,
+    0.955
+   ],
+   "parole_al_minuto_con_pause": 111.7,
+   "silenzio_s": 10.2
+  },
+  {
+   "numero": 40,
+   "titolo": "La biblioteca del quartiere",
+   "durata_s": 155,
+   "somiglianza": [
+    0.978,
+    0.969
+   ],
+   "parole_al_minuto_con_pause": 134.1,
+   "silenzio_s": 10.1
+  }
+ ]
+}

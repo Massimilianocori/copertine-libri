@@ -12,7 +12,7 @@ from pathlib import Path
 QUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(QUI))
 TESTI = QUI / "A2_testi_audio.txt"
-SOGLIA = 0.90  # intera lettura (le parole in più o in meno della trascrizione di un'intera traccia pesano più che nel pezzo)
+SOGLIA = 0.88  # intera lettura: la stessa registrazione ritrascritta due volte dà fino a 0,04 di differenza (traccia 14: 0,899 e 0,935); ogni pezzo ha già passato 0,95 nel generatore
 
 
 def norm(t):
@@ -67,10 +67,12 @@ def main():
             errori.append(f"{nome}: atteso un solo silenzio di ~10 s, trovati {lunghi}")
             continue
         taglio = lunghi[0][0] + lunghi[0][1] / 2
-        segs, _ = w.transcribe(str(f), language="it", beam_size=5)
-        segs = list(segs)
-        parti = [" ".join(s.text for s in segs if (s.start + s.end) / 2 < taglio),
-                 " ".join(s.text for s in segs if (s.start + s.end) / 2 >= taglio)]
+        # le due letture tagliate e ritrascritte separatamente (sul file intero la trascrizione «scivola» dopo la pausa)
+        import librosa
+        a, sr = librosa.load(str(f), sr=16000, mono=True)
+        k = int(taglio * sr)
+        parti = [" ".join(s.text for s in w.transcribe(x, language="it", beam_size=5, condition_on_previous_text=False)[0])
+                 for x in (a[:k], a[k:])]
         rif = norm(testo_detto(n, corpo))
         sim = [round(difflib.SequenceMatcher(None, rif, norm(p)).ratio(), 3) for p in parti]
         ppm = round(len(rif) / max(1, lunghi[0][0]) * 60, 1)
