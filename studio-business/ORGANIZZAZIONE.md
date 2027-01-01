@@ -134,10 +134,9 @@ Visa Income: fino al 9/12/2026 vale il fermo della strategia di recupero (solo d
 
 | Gruppo | Siti | Cosa si fa |
 |---|---|---|
-| **Spingere** (> 1.000 visite al mese, 80 % delle ore di costruzione) | EsameB1 (~2.800/mese), Visa Income (~2.200), Before You Fly (~1.650) | 2 pubblicazioni a settimana ciascuno; titoli misurati, sezioni nuove dalla coda, riquadri, Journey |
-| **Provare** (online da < 45 giorni; 20 % delle ore, solo lavori ≥ 50 €/ora) | Paga CCNL, Payroll Tax (gli altri 8 del gruppo: chiusi il 5/12/2026, sez. 0) | Aggiornamenti di cadenza; pagine "X per <attività>"; verdetto il 10/12 e a 45 giorni |
-| **Tenere fermi** (costano zero) | nessuno (Cruise Health Scores, Aste in Chiaro, Tourist Tax, Balcony Solar Europe: chiusi il 5/12/2026) | Solo dati; Tourist Tax: tariffe 2027 e Stay22; Balcony Solar: Germania solo con l'ok sull'Impressum |
-| **Chiusi** | EsamiDiStato (28/11/2026); FloodCost, ApprovedCondos, Italy Strikes e gli altri 15 della sez. 0 (5/12/2026) | Nessuna ora; aggiornamento mensile o fermo |
+| **Spingere** (decisione di Massimiliano del 30/12/2026, REGOLE-FISSE «SOLO ESAMEB1 E LIBRI») | EsameB1 (dicembre: 1.171 pagine viste, 131 da Google, 43 clic sul libro; novembre 1.606 / 467 / 14) | Solo ciò che vende i libri B1 e A2; dati (date, sedi) sempre giusti; misura il 10/1 e il 14/1, decisione il 31/1 |
+| **Fermi** (online come sono, nessun lavoro) | Visa Income (dicembre 978 / Google 133; novembre 1.202 / 335), Before You Fly (1.091 / 400; 933 / 322), PagaCCNL (114 / 6; 165 / 97), Payroll (230 / 126; 81 / 26) | Nessuna pubblicazione; eccezioni già fatte: cifre 2027 Visa e PagaCCNL (1/1), Payroll amnistia QLD (2/1). Il 31/1 si decide quali chiudere |
+| **Chiusi** | EsamiDiStato (28/11/2026); FloodCost, ApprovedCondos, Italy Strikes e gli altri della sez. 0 (5/12/2026) | Nessuna ora |
 
 **Togliere un sito (regola di Massimiliano, 19/11/2026: «se qualcuno non funziona si tolgono»).** Ogni 1° del mese, per ogni sito online da almeno 90 giorni (i siti stagionali: dopo la loro stagione):
 - **meno di 100 visite al mese** e nessuna crescita negli ultimi 2 mesi → **si toglie**;
@@ -146,6 +145,7 @@ Visa Income: fino al 9/12/2026 vale il fermo della strategia di recupero (solo d
 Come: proposta a Massimiliano con i numeri (visite, impressioni, incassi) e il suo sì; poi è lui a cancellare il progetto su Netlify, io tolgo il sito da `indexnow.py`, `salute.py` e dal cruscotto. Primo giro: 1/12/2026.
 
 **Ciclo mensile (il 1° del mese; il primo è la previsione del 30/11).**
+*1/1/2027:* ciclo fatto senza agente di previsione: portafoglio già deciso il 30/12 (un solo sito da spingere), previsione di PIANO-FATTURATO invariata finché non arrivano le copie vere di KDP di dicembre (chieste a Massimiliano). Congelati: Visa, Before You Fly, PagaCCNL, Payroll (tutti, dal 30/12). Resa vera per 1.000 visite: 0 € da AdSense e affiliazioni (nessun incasso); il libro B1 non ha ancora il dato KDP del mese.
 1. GoatCounter del mese per sito e per sezione; crescita sul mese prima; quota Tier 1.
 2. Search Console: foto di Massimiliano (Rendimento 28 giorni + Pagine) dei 3 siti da spingere e dei siti arrivati a 30, 45, 90 giorni.
 3. Pannelli: AdSense, Grow, Awin, Amazon, Wise, HelloSafe, SafetyWing, Stay22, Viator, KDP → clic, vendite, € per sito. Da qui la resa vera per 1.000 visite, che sostituisce le stime.
