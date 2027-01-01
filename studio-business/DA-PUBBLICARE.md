@@ -447,3 +447,5 @@ Pubblicato il 31/12/2026: esameb1.eu/audio-a2 → 301 a /audio-a2/, 200; prova d
 Pubblicato il 1/1/2027 (commit 85c8ae36b): libro online su 68 pagine, una striscia per pagina (controllate online /citta/verona/, /en/, /en/b1-exam-dates/, /risultati/cils/, /cittadinanza/; /sedi/ e /cpia/ senza); frasi «non ancora pubblicate» ora al 31/12; qualita.py live 0 errori. Misura il 14/1: clic sul libro ogni 100 viste (prima 2, obiettivo almeno 4).
 
 Pubblicato il 1/1/2027, Visa Income (commit ef6dc7c8b): cifre 2027 in vigore, controllate online: Germania Blue Card 2027 (53.100 / 48.108,60 €), Austria 57.791 €, Olanda HSM 6.168 €, Spagna nomadi digitali 36.008 €; qualita.py live 0 errori; IndexNow inviato. Sito di nuovo FERMO (regola «SOLO ESAMEB1 E LIBRI»).
+
+Pubblicato il 1/1/2027, PagaCCNL (commit 128cf2b40): pagine logistica con i minimi dal 1° gennaio 2027 (5° livello e G1, indice), controllate online; qualita.py live 0 errori; IndexNow inviato. Lavoro domestico: tabella 2027 non ancora uscita, le pagine lo dicono (avviso di verifica.py). Sito di nuovo FERMO.
