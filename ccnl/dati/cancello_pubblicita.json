@@ -29,13 +29,13 @@
    "adsense": false
   },
   "colf-badanti/index.html": {
-   "parole_proprie": 1130,
-   "somiglianza": 0.136,
+   "parole_proprie": 842,
+   "somiglianza": 0.15,
    "adsense": true
   },
   "come-lavoriamo/index.html": {
-   "parole_proprie": 876,
-   "somiglianza": 0.093,
+   "parole_proprie": 881,
+   "somiglianza": 0.094,
    "adsense": true
   },
   "contatti/index.html": {
@@ -44,52 +44,52 @@
    "adsense": false
   },
   "index.html": {
-   "parole_proprie": 1024,
-   "somiglianza": 0.142,
+   "parole_proprie": 1039,
+   "somiglianza": 0.143,
    "adsense": true
   },
   "lavoro-domestico/index.html": {
-   "parole_proprie": 597,
-   "somiglianza": 0.136,
+   "parole_proprie": 501,
+   "somiglianza": 0.15,
    "adsense": true
   },
   "lavoro-domestico/livello-cs/index.html": {
-   "parole_proprie": 677,
+   "parole_proprie": 614,
    "somiglianza": 0.0,
    "adsense": true
   },
   "logistica-trasporto-merci/5-livello/index.html": {
-   "parole_proprie": 559,
-   "somiglianza": 0.281,
+   "parole_proprie": 540,
+   "somiglianza": 0.282,
    "adsense": true
   },
   "logistica-trasporto-merci/index.html": {
-   "parole_proprie": 3027,
-   "somiglianza": 0.103,
+   "parole_proprie": 2902,
+   "somiglianza": 0.093,
    "adsense": true
   },
   "logistica-trasporto-merci/livello-g1/index.html": {
-   "parole_proprie": 351,
-   "somiglianza": 0.281,
+   "parole_proprie": 344,
+   "somiglianza": 0.282,
    "adsense": true
   },
   "metalmeccanici-industria/index.html": {
-   "parole_proprie": 457,
-   "somiglianza": 0.142,
+   "parole_proprie": 471,
+   "somiglianza": 0.143,
    "adsense": true
   },
   "metalmeccanici-industria/livello-c2/index.html": {
-   "parole_proprie": 365,
+   "parole_proprie": 363,
    "somiglianza": 0.0,
    "adsense": true
   },
   "multiservizi-pulizie/1-livello/index.html": {
-   "parole_proprie": 410,
+   "parole_proprie": 411,
    "somiglianza": 0.0,
    "adsense": true
   },
   "multiservizi-pulizie/index.html": {
-   "parole_proprie": 1474,
+   "parole_proprie": 1480,
    "somiglianza": 0.098,
    "adsense": true
   },
@@ -104,12 +104,12 @@
    "adsense": true
   },
   "preavviso/lavoro-domestico/index.html": {
-   "parole_proprie": 895,
+   "parole_proprie": 896,
    "somiglianza": 0.134,
    "adsense": true
   },
   "preavviso/logistica-trasporto-merci/index.html": {
-   "parole_proprie": 1478,
+   "parole_proprie": 1597,
    "somiglianza": 0.175,
    "adsense": true
   },
@@ -125,7 +125,7 @@
   },
   "preavviso/terziario-commercio/index.html": {
    "parole_proprie": 1643,
-   "somiglianza": 0.123,
+   "somiglianza": 0.122,
    "adsense": true
   },
   "privacy/index.html": {
@@ -134,7 +134,7 @@
    "adsense": false
   },
   "terziario-commercio/5-livello/index.html": {
-   "parole_proprie": 573,
+   "parole_proprie": 584,
    "somiglianza": 0.301,
    "adsense": true
   },
@@ -144,7 +144,7 @@
    "adsense": true
   },
   "terziario-commercio/quadro/index.html": {
-   "parole_proprie": 388,
+   "parole_proprie": 396,
    "somiglianza": 0.301,
    "adsense": true
   },
@@ -154,13 +154,13 @@
    "adsense": true
   },
   "tredicesima/lavoro-domestico/index.html": {
-   "parole_proprie": 482,
+   "parole_proprie": 485,
    "somiglianza": 0.247,
    "adsense": true
   },
   "tredicesima/logistica-trasporto-merci/index.html": {
-   "parole_proprie": 994,
-   "somiglianza": 0.213,
+   "parole_proprie": 1019,
+   "somiglianza": 0.215,
    "adsense": true
   },
   "tredicesima/metalmeccanici-industria/index.html": {
