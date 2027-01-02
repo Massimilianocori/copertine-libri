@@ -7726,7 +7726,7 @@ def pagina_audio_a2():
     corpo = f"""<section class="hero">
 <h1>Audio del libro Test Italiano A2 Permesso di Soggiorno</h1>
 <p class="lead">Le 40 tracce delle 20 simulazioni del libro, due per simulazione. Si ascoltano qui o si scaricano in MP3, gratis. In ogni traccia il testo si sente due volte, con 10 secondi di pausa in mezzo.</p>
-<p><strong>Le voci sono sintetiche. Ascolta ogni traccia due volte, come al test.</strong></p>
+<p><strong>Le voci sono sintetiche.</strong></p>
 </section>
 <h2 id="indice">Indice delle simulazioni</h2>
 <ul style="list-style:none;padding-left:0;line-height:1.9">{indice}</ul>

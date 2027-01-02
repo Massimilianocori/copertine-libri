@@ -1358,8 +1358,10 @@ def controlli_audio_a2(err, sitemap):
             err.append(f"audio-a2: àncora #t{n:02d} mancante o doppia")
     if "<h1>Audio del libro Test Italiano A2 Permesso di Soggiorno</h1>" not in h:
         err.append("audio-a2: titolo h1 diverso da quello stampato nel libro")
-    if "Le voci sono sintetiche. Ascolta ogni traccia due volte, come al test." not in h:
-        err.append("audio-a2: manca la riga «Le voci sono sintetiche. Ascolta ogni traccia due volte, come al test.»")
+    if "<strong>Le voci sono sintetiche.</strong>" not in h:
+        err.append("audio-a2: manca la riga «Le voci sono sintetiche.»")
+    if "Ascolta ogni traccia due volte" in h:  # 2/1/2027, Massimiliano: il testo è già due volte in ogni file
+        err.append("audio-a2: c'è ancora «Ascolta ogni traccia due volte» (il testo si ripete già dentro ogni file)")
     if 'content="noindex' not in h or "adsbygoogle" in h or "pagead2" in h:
         err.append("audio-a2: deve essere noindex e senza AdSense")
     if any(u.rstrip("/").endswith("/audio-a2") for u in sitemap):
