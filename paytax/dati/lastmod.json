@@ -2,40 +2,40 @@
  "_nota": "Scritto da genera.py (date_lastmod): data e impronta del contenuto di ogni pagina della sitemap. verifica.py rifà l'impronta. Non modificare a mano.",
  "pagine": {
   "": [
-   "2026-12-14",
-   "f8c891ee3ae71d7acb2a"
+   "2027-01-02",
+   "b0ea3ceccbab08da06f2"
   ],
   "calculator/": [
    "2026-11-11",
    "33f628470a880d5acd79"
   ],
   "nsw/": [
-   "2026-12-13",
-   "823a7409ca32fad3087d"
+   "2027-01-02",
+   "68ed84ad3fdf5784eeb8"
   ],
   "vic/": [
-   "2026-12-13",
-   "3fcc4c626dfc539460d9"
+   "2027-01-02",
+   "7adb9ef22f4c5ce654e3"
   ],
   "qld/": [
-   "2026-12-13",
-   "5d93d36aa62a9bcb3d17"
+   "2027-01-02",
+   "7e9b7e22b7278591bc0a"
   ],
   "wa/": [
-   "2026-12-13",
-   "0077237fdacd20bfcb19"
+   "2027-01-02",
+   "4ce30aacad32bd28cbfd"
   ],
   "sa/": [
    "2026-12-29",
    "4d2e97a936c82cfb3de9"
   ],
   "tas/": [
-   "2026-12-13",
-   "500e06d0ff67913dbc98"
+   "2027-01-02",
+   "15079bee793cceb0ea9f"
   ],
   "act/": [
-   "2026-12-29",
-   "478c6b6131bec196f132"
+   "2027-01-02",
+   "b8b180eecb881a2cd433"
   ],
   "nt/": [
    "2026-12-29",
@@ -50,8 +50,8 @@
    "f746cfaf01c3f9538776"
   ],
   "regional-rates/": [
-   "2026-11-11",
-   "3522038e3c974a0468de"
+   "2027-01-02",
+   "8468da385cce190fe117"
   ],
   "thresholds-history/": [
    "2026-11-11",
@@ -62,8 +62,8 @@
    "124583f0e453e8f7a921"
   ],
   "what-changed-2026-27/": [
-   "2026-11-11",
-   "ea73f4f884d97daecda2"
+   "2027-01-02",
+   "52c19a79f343a493c92f"
   ],
   "payday-super/": [
    "2026-12-29",
