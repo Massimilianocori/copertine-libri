@@ -451,3 +451,5 @@ Pubblicato il 1/1/2027, Visa Income (commit ef6dc7c8b): cifre 2027 in vigore, co
 Pubblicato il 1/1/2027, PagaCCNL (commit 128cf2b40): pagine logistica con i minimi dal 1° gennaio 2027 (5° livello e G1, indice), controllate online; qualita.py live 0 errori; IndexNow inviato. Lavoro domestico: tabella 2027 non ancora uscita, le pagine lo dicono (avviso di verifica.py). Sito di nuovo FERMO.
 
 Pubblicato il 2/1/2027, Payroll (commit 15a69fbce): amnistia del Queensland scritta al passato («ended on 31 December 2026») su /qld/, /regional-rates/, /what-changed-2026-27/, controllato online; nessun «until 31 December 2026» rimasto; qualita.py live 0 errori; IndexNow inviato. Ultima pubblicazione prima del fermo.
+
+Pubblicato il 2/1/2027, EsameB1 (commit e0b0538cf, richiesta di Massimiliano): tolta da /audio-a2/ la frase «Ascolta ogni traccia due volte, come al test.» (il testo è già due volte in ogni file); resta «Le voci sono sintetiche.». Cambiata solo quella riga; MP3, indirizzi e àncore invariati; prova da telefono online: 40 tracce partono, àncore giuste; qualita.py live 0 errori.
